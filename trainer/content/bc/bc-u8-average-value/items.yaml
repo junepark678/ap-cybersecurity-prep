@@ -410,7 +410,6 @@ items:
     options:
     - id: a
       correct: false
-      trap: other-average
       content:
       - type: paragraph
         text: \(y = 3\)
@@ -674,7 +673,6 @@ items:
     options:
     - id: a
       correct: false
-      trap: other-average
       content:
       - type: paragraph
         text: \(5\)
@@ -727,7 +725,6 @@ items:
     unit: null
     near:
     - value: '3'
-      trap: other-average
       feedback: This is the average over one period. \([0, 9]\) holds two periods and one more unit, where \(f\) is larger than usual.
     - value: 8/3
       feedback: This counts two periods and leaves out the last unit, from 8 to 9.

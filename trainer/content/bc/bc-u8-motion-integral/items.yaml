@@ -421,7 +421,6 @@ items:
       feedback: 'The areas between the graph and the axis differ: 12 and about 14.6.'
     - id: d
       correct: false
-      trap: initial-position
       content:
       - type: paragraph
         text: This cannot be told without its starting position.

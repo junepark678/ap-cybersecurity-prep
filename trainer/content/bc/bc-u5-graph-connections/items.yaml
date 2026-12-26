@@ -1124,7 +1124,6 @@ items:
     options:
     - id: a
       correct: false
-      trap: slope-not-height
       content:
       - type: paragraph
         text: |-

@@ -595,7 +595,6 @@ items:
     unit: null
     near:
     - value: '-2.4'
-      trap: function-for-derivative
       feedback: |-
         This is \(f'(3)\). Length grows at \(\sqrt{1 + f'(x)^{2}}\), which is positive.
     - value: '6.76'

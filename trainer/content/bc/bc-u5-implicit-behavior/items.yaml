@@ -476,7 +476,6 @@ items:
       feedback: At \(y = 0\), \(\frac{dy}{dx} = -\frac{2x}{x} = -2\).
     - id: b
       correct: false
-      trap: dy-dx-flipped
       content:
       - type: paragraph
         text: Both have slope \(-\frac{1}{2}\).
@@ -491,7 +490,6 @@ items:
         Moving the terms without \(y'\) across the equals sign changes their sign.
     - id: d
       correct: false
-      trap: slope-sign
       content:
       - type: paragraph
         text: One has slope 2 and the other \(-2\).
@@ -529,7 +527,6 @@ items:
       feedback: True, and it shows that there is no vertical tangent, not that there is no level one.
     - id: b
       correct: false
-      trap: slope-sign
       content:
       - type: paragraph
         text: \(x\) is positive on the curve, so the slope is negative at every point of it.
@@ -571,7 +568,7 @@ items:
     options:
     - id: a
       correct: false
-      trap: slope-sign
+      trap: second-sign
       content:
       - type: paragraph
         text: Decreasing, and concave down
@@ -701,7 +698,6 @@ items:
     options:
     - id: a
       correct: false
-      trap: slope-sign
       content:
       - type: paragraph
         text: The top, \(4 - 2x\), changes from positive to negative as \(x\) passes 2.

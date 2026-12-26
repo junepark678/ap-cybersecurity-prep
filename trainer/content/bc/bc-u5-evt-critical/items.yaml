@@ -804,28 +804,28 @@ items:
   passage: null
   stem:
   - type: paragraph
-    text: Let \(f(x) = 2x + \left|x^{2} - 4\right|\). What is the absolute minimum value of \(f\) on \([-3, 1]\)?
+    text: Let \(f(x) = 2x + \left|x^{2} - 9\right|\). What is the absolute minimum value of \(f\) on \([-5, 0]\)?
   answer:
     kind: numeric
     accept:
-    - '-4'
+    - '-6'
     tolerance: null
     entry: plain
     unit: null
     near:
-    - value: '-1'
+    - value: '6'
       trap: derivative-undefined
       feedback: |-
-        This compares only the ends and the zero of \(f'\). \(f\) has a corner at \(x = -2\), where \(f'\) does not exist.
-    - value: '-2'
+        This compares the ends only. \(f\) has a corner at \(x = -3\), where \(f'\) does not exist.
+    - value: '-3'
       trap: place-for-value
       feedback: This is where the minimum occurs. The question asks for the value there.
-    - value: '5'
+    - value: '9'
       feedback: This is the greatest value, not the least.
   explanation:
   - type: paragraph
     text: |-
-      \(f'\) does not exist at \(x = -2\) and is 0 nowhere inside except at the end \(x = 1\). The values are \(f(-3) = -1\), \(f(-2) = -4\) and \(f(1) = 5\), so the least is \(-4\).
+      \(f'\) does not exist at \(x = -3\) and is 0 nowhere in \((-5, 0)\). The values are \(f(-5) = 6\), \(f(-3) = -6\) and \(f(0) = 9\), so the least is \(-6\).
   origin:
     kind: authored
     author: sonnet-5.6
@@ -848,26 +848,27 @@ items:
     long_description: The graph of f′ is drawn through the points (0, 2), (3, 2), (5, -2), (7, -2) and (8, 2), with straight segments.
     caption: The graph of f′.
   - type: paragraph
-    text: The function \(f\) is continuous, its derivative is shown for \(0 \le x \le 8\), and \(f(3) = 4\). What is the absolute minimum value of \(f\) on \([0, 8]\)?
+    text: The function \(f\) is continuous, its derivative is shown for \(0 \le x \le 8\), and \(f(3) = 2\). What is the absolute minimum value of \(f\) on \([0, 8]\)?
   answer:
     kind: numeric
     accept:
-    - '-2'
+    - '-4'
     tolerance: null
     entry: plain
     unit: null
     near:
-    - value: -1/2
+    - value: -5/2
       trap: ends-forgotten
-      feedback: This is the value at the critical point inside the interval. The left end is lower.
-    - value: '10'
+      feedback: This is the value at the critical point \(x = 7.5\) inside the interval. The left end is lower.
+    - value: '8'
       feedback: |-
         Going back from 3 to 0 takes the area away from \(f(3)\), since \(f' > 0\) there.
-    - value: '0'
-      feedback: This is the value at \(x = 8\). Compare it with \(x = 0\) and with the critical points.
+    - value: '-2'
+      feedback: |-
+        This is the value at \(x = 8\), and also the lowest height of the graph of \(f'\). Neither is the least value of \(f\).
   explanation:
   - type: paragraph
-    text: The candidates are \(x = 0\), 4, 7.5 and 8. \(f(0) = 4 - 6 = -2\), \(f(4) = 5\), \(f(7.5) = -\frac{1}{2}\) and \(f(8) = 0\).
+    text: The candidates are \(x = 0\), 4, 7.5 and 8. \(f(0) = 2 - 6 = -4\), \(f(4) = 3\), \(f(7.5) = -\frac{5}{2}\) and \(f(8) = -2\).
   origin:
     kind: authored
     author: sonnet-5.6

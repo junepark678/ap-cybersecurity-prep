@@ -108,15 +108,15 @@ more:
 - level: medium
   prompt:
   - type: paragraph
-    text: Car P starts 10 km east of a crossing and drives west at 1 km per minute. At the same moment car Q leaves the crossing and drives north at 2 km per minute. What is the least distance between them?
+    text: At time 0 a point P is at \((10, 0)\) and moves left at 1 unit per second. At the same time a point Q leaves \((0, 0)\) and moves up at 2 units per second. What is the least distance between them?
   - type: paragraph
-    text: 1. \(10\) km
+    text: 1. \(10\)
   - type: paragraph
-    text: 2. \(2\) km
+    text: 2. \(2\)
   - type: paragraph
-    text: 3. \(4\sqrt{5}\) km
+    text: 3. \(4\sqrt{5}\)
   - type: paragraph
-    text: 4. \(8\) km
+    text: 4. \(8\)
   steps:
   - do:
     - type: paragraph
@@ -125,10 +125,10 @@ more:
   - do:
     - type: paragraph
       text: The derivative \(10t - 20\) is 0 at \(t = 2\), where the square is \(64 + 16 = 80\).
-    why: So the distance is \(4\sqrt{5}\) km. Choice 2 is the time, and choice 4 counts car P only.
+    why: So the distance is \(4\sqrt{5}\). Choice 2 is the time, and choice 4 counts the move of P only.
   answer:
   - type: paragraph
-    text: 'Choice 3: \(4\sqrt{5}\) km.'
+    text: 'Choice 3: \(4\sqrt{5}\).'
 - level: hard
   prompt:
   - type: paragraph

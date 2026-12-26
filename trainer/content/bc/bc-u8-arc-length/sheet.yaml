@@ -70,15 +70,15 @@ more:
   prompt:
   - type: paragraph
     text: |-
-      A cable hangs so that its height above the ground is \(h(x)\) meters at \(x\) meters from a post. What does \(\int_{0}^{20} \sqrt{1 + h'(x)^{2}}\,dx\) give?
+      A roller coaster track has height \(h(x)\) meters at \(x\) meters along the ground. What does \(\int_{0}^{20} \sqrt{1 + h'(x)^{2}}\,dx\) give?
   - type: paragraph
-    text: 1. The length of the cable from \(x = 0\) to \(x = 20\).
+    text: 1. The length of the track from \(x = 0\) to \(x = 20\).
   - type: paragraph
-    text: 2. The drop in height of the cable from \(x = 0\) to \(x = 20\).
+    text: 2. The drop in height of the track from \(x = 0\) to \(x = 20\).
   - type: paragraph
-    text: 3. The area under the cable from \(x = 0\) to \(x = 20\).
+    text: 3. The area under the track from \(x = 0\) to \(x = 20\).
   - type: paragraph
-    text: 4. The average height of the cable over these 20 meters.
+    text: 4. The average height of the track over these 20 meters.
   steps:
   - do:
     - type: paragraph
@@ -87,11 +87,11 @@ more:
     why: The form of the integrand shows what it adds up. Choice 2 would be a difference of two values of \(h\).
   - do:
     - type: paragraph
-      text: Adding the pieces from 0 to 20 gives the length of the cable.
+      text: Adding the pieces from 0 to 20 gives the length of the track.
     why: Choice 3 integrates \(h\) itself, and choice 4 also divides that by 20.
   answer:
   - type: paragraph
-    text: 'Choice 1: The length of the cable from \(x = 0\) to \(x = 20\).'
+    text: 'Choice 1: The length of the track from \(x = 0\) to \(x = 20\).'
 - level: medium
   prompt:
   - type: paragraph

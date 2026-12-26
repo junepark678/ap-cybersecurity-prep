@@ -683,7 +683,6 @@ items:
       options:
       - id: a
         correct: false
-        trap: wrong-side
         content:
         - type: paragraph
           text: \(f\) has a relative minimum between \(x = 5\) and \(x = 7\).
@@ -698,7 +697,6 @@ items:
           There are at least two. \(f'\) can change sign more often between the values shown.
       - id: c
         correct: false
-        trap: zero-not-change
         content:
         - type: paragraph
           text: \(f\) is increasing on the whole interval from \(x = 1\) to \(x = 3\).

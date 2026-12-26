@@ -356,7 +356,6 @@ items:
     options:
     - id: a
       correct: false
-      trap: domain-ends
       content:
       - type: paragraph
         text: |-
@@ -376,7 +375,6 @@ items:
       feedback: True, and it does not say that the greatest value is at \(c\).
     - id: d
       correct: false
-      trap: domain-ends
       content:
       - type: paragraph
         text: \(V(c)\) is greater than \(V(0)\), so \(V\) has been rising on the way to \(x = c\).
@@ -412,7 +410,6 @@ items:
     options:
     - id: a
       correct: false
-      trap: critical-not-value
       content:
       - type: paragraph
         text: \(x = 6\)
@@ -425,7 +422,6 @@ items:
       feedback: Here the gap between the curves is widest, 3.
     - id: c
       correct: false
-      trap: domain-ends
       content:
       - type: paragraph
         text: \(x = 0\)
@@ -559,7 +555,6 @@ items:
     options:
     - id: a
       correct: false
-      trap: critical-not-value
       content:
       - type: paragraph
         text: \(x = 2\)
@@ -666,7 +661,6 @@ items:
       feedback: The point of tangency is at \(x = 1\).
     - id: d
       correct: false
-      trap: domain-ends
       content:
       - type: paragraph
         text: \(\frac{1}{2}\)
@@ -703,14 +697,12 @@ items:
       feedback: 'This writes \(r^{2} + h^{2} = 3\). Only half the height goes into the right triangle: \(r^{2} + \frac{h^{2}}{4} = 3\).'
     - id: b
       correct: false
-      trap: constraint
       content:
       - type: paragraph
         text: \(4\sqrt{3}\pi\)
       feedback: This is the volume of the sphere. The cylinder does not fill it.
     - id: c
       correct: false
-      trap: critical-not-value
       content:
       - type: paragraph
         text: \(\frac{9\sqrt{3}\pi}{4}\)
