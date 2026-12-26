@@ -123,39 +123,39 @@ more:
 - level: hard
   prompt:
   - type: paragraph
-    text: In a jar, 20% of the marbles are glass. After 10 more glass marbles are put in, 36% of the marbles are glass. How many marbles were in the jar at first?
+    text: A stamp was bought for $1,500 and gains the same number of dollars in value each year. After 3 years it is worth $1,770. The gain in one year is what percent of the price paid?
   - type: paragraph
-    text: 1. 40
+    text: 1. 6
   - type: paragraph
-    text: 2. 62.5
+    text: 2. 18
   - type: paragraph
-    text: 3. 50
+    text: 3. 90
   - type: paragraph
-    text: 4. 26
+    text: 4. 118
   steps:
   - do:
     - type: paragraph
-      text: Let n be the first number. Then 0.2n + 10 = 0.36(n + 10).
-    why: Both the glass marbles and all the marbles grow by 10.
+      text: The gain over 3 years is 1,770 − 1,500 = 270 dollars, or 90 dollars a year.
+    why: The same number of dollars is gained each year.
   - do:
     - type: paragraph
-      text: 'So 10 − 3.6 = 0.16n, and n = 40: choice 1.'
-    why: Collect the terms with n.
+      text: 90 of 1,500 is 6%, choice 1.
+    why: The percent is taken of the price paid.
   - do:
     - type: paragraph
-      text: Rule out 62.5. It takes 10 to be 16% of the first number.
-    why: That forgets that the jar also gained 10.
+      text: Rule out 18. It is the percent gained in all 3 years.
+    why: One year is asked.
   - do:
     - type: paragraph
-      text: Rule out 50. It takes 10 to be 20%.
-    why: The 10 are not a share of the first jar.
+      text: Rule out 90. It is the number of dollars gained in a year.
+    why: Turn it into a percent of 1,500.
   - do:
     - type: paragraph
-      text: Rule out 26. It adds 16 and 10.
-    why: Percent points are not marbles.
+      text: Rule out 118. It is the later value as a percent of the price paid.
+    why: The gain is only the part above 100%, over 3 years.
   answer:
   - type: paragraph
-    text: 40 marbles, choice 1.
+    text: 6%, choice 1.
 - level: hard
   prompt:
   - type: paragraph

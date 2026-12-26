@@ -55,67 +55,71 @@ more:
 - level: easy
   prompt:
   - type: paragraph
-    text: Four rays from one point make four angles that fill the whole turn. Three of the angles measure 90, 120 and 80 degrees. What is the measure of the fourth?
+    text: Three angles lie side by side and together make a straight line. Two of them measure 45 and 65 degrees. What is the measure, in degrees, of the third?
   - type: paragraph
-    text: 1. 10
+    text: 1. 20
   - type: paragraph
     text: 2. 70
   - type: paragraph
     text: 3. 110
   - type: paragraph
-    text: 4. 290
+    text: 4. 250
   steps:
   - do:
     - type: paragraph
-      text: The four angles fill a full turn of 360.
-    why: No angle is left out.
+      text: Angles that make a straight line add to 180.
+    why: A straight line is half of a full turn.
   - do:
     - type: paragraph
-      text: 360 minus 290 is 70, choice 2.
-    why: The three given angles add to 290.
+      text: 180 minus 110 is 70, choice 2.
+    why: The two given angles add to 110.
   - do:
     - type: paragraph
-      text: Rule out choice 1. It takes 80 from 90.
-    why: Every given angle counts.
+      text: Rule out 20. It takes 45 from 65.
+    why: Both given angles come off 180.
   - do:
     - type: paragraph
-      text: Rule out choices 3 and 4. One takes 250 from 360, and one is the sum of the three.
-    why: Add all three, then subtract.
+      text: Rule out 110 and 250. One is the sum of the two, and the other takes it from 360.
+    why: A straight line is 180, not 360.
   answer:
   - type: paragraph
-    text: 70, choice 2.
+    text: 70 degrees, choice 2.
 - level: medium
   prompt:
   - type: paragraph
-    text: The four interior angles of a quadrilateral measure x, 2x, 3x and 4x degrees. What is the measure of the largest angle?
+    text: In a triangle, angle A is twice angle B, and angle C is 20 degrees more than angle B. What is the measure, in degrees, of angle A?
   - type: paragraph
-    text: 1. 36
+    text: 1. 40
   - type: paragraph
-    text: 2. 72
+    text: 2. 60
   - type: paragraph
-    text: 3. 120
+    text: 3. 100
   - type: paragraph
-    text: 4. 144
+    text: 4. 80
   steps:
   - do:
     - type: paragraph
-      text: The angles of a quadrilateral add to 360.
-    why: It splits into two triangles.
+      text: Call angle B x. Then A is 2x and C is x + 20.
+    why: Write all three with one letter.
   - do:
     - type: paragraph
-      text: 10x equals 360, so x is 36 and the largest is 144, choice 4.
-    why: The largest is 4x.
+      text: 4x + 20 = 180, so x = 40 and angle A is 80, choice 4.
+    why: The angles of a triangle add to 180.
   - do:
     - type: paragraph
-      text: Rule out choice 1. It is x itself.
-    why: The question asks for 4x.
+      text: Rule out 40. It is angle B.
+    why: The question asks for A.
   - do:
     - type: paragraph
-      text: Rule out choices 2 and 3. The first is 2x, and the second is a third of 360.
-    why: Neither is 4x.
+      text: Rule out 60. It is angle C.
+    why: Read which angle is asked.
+  - do:
+    - type: paragraph
+      text: Rule out 100. It adds 20 to twice x.
+    why: The 20 belongs to angle C.
   answer:
   - type: paragraph
-    text: 144, choice 4.
+    text: 80 degrees, choice 4.
 - level: hard
   prompt:
   - type: paragraph

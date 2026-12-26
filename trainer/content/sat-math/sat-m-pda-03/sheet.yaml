@@ -87,35 +87,39 @@ more:
 - level: medium
   prompt:
   - type: paragraph
-    text: A student's first 4 test scores have a mean of 85. What must the mean of the next 2 scores be for the mean of all 6 to be 88?
+    text: One class of 12 students has a mean score of 70 on a puzzle test, and another class of 18 students has a mean score of 80. What is the mean score of all 30 students?
   - type: paragraph
-    text: 1. 91
+    text: 1. 75
   - type: paragraph
-    text: 2. 94
+    text: 2. 76
   - type: paragraph
-    text: 3. 88
+    text: 3. 74
   - type: paragraph
-    text: 4. 97
+    text: 4. 150
   steps:
   - do:
     - type: paragraph
-      text: Six tests with a mean of 88 total 528. The first four total 340.
-    why: Turn each mean into a total.
+      text: The first class totals 12 · 70 = 840, and the second totals 18 · 80 = 1,440.
+    why: A mean times a count is a total.
   - do:
     - type: paragraph
-      text: 'The last two must total 188, a mean of 94: choice 2.'
-    why: Divide what is left by the number of tests left.
+      text: All 30 students total 2,280, so their mean is 76, choice 2.
+    why: Divide the whole total by the whole count.
   - do:
     - type: paragraph
-      text: Rule out 91. It adds the 3 points of difference once to 88.
-    why: Four tests are 3 short each, and two tests must make that up.
+      text: Rule out 75. It averages the two means.
+    why: The second class is larger and counts more.
   - do:
     - type: paragraph
-      text: Rule out 88 and 97.
-    why: With 88 the mean of six stays below 88, and 97 goes past it.
+      text: Rule out 74. It gives the larger weight to the lower mean.
+    why: The 18 students are the ones with 80.
+  - do:
+    - type: paragraph
+      text: Rule out 150. It adds the two means.
+    why: A mean of all lies between the two.
   answer:
   - type: paragraph
-    text: 94, choice 2.
+    text: 76, choice 2.
 - level: hard
   prompt:
   - type: paragraph

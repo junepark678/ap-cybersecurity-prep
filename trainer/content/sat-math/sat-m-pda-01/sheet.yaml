@@ -125,71 +125,75 @@ more:
 - level: hard
   prompt:
   - type: paragraph
-    text: Gold paint is mixed from yellow and brown in the ratio 3 to 1. Bronze paint is mixed from the same yellow and brown in the ratio 1 to 1. Equal volumes of the two paints are poured together. What is the ratio of yellow to brown in the new paint?
+    text: One kind of light string has 16 bulbs in each meter, and another has 12 bulbs in each meter. A decorator needs 240 bulbs. How many more meters are needed with the second kind than with the first?
   - type: paragraph
-    text: 1. 4 to 2
+    text: 1. 5
   - type: paragraph
-    text: 2. 5 to 3
+    text: 2. 4
   - type: paragraph
-    text: 3. 2 to 1
+    text: 3. 20
   - type: paragraph
-    text: 4. 3 to 5
+    text: 4. 960
   steps:
   - do:
     - type: paragraph
-      text: Take 4 liters of each. Gold gives 3 yellow and 1 brown; bronze gives 2 and 2.
-    why: Equal volumes have to be split by their own numbers of parts.
+      text: The first kind needs 240 ÷ 16 = 15 meters, and the second needs 240 ÷ 12 = 20 meters.
+    why: Bulbs per meter turns into meters by division.
   - do:
     - type: paragraph
-      text: 'Together there are 5 liters of yellow and 3 of brown: 5 to 3, choice 2.'
-    why: Add like to like.
+      text: So the second kind needs 20 − 15 = 5 meters more, choice 1.
+    why: Compare the two lengths, not the two rates.
   - do:
     - type: paragraph
-      text: Rule out 4 to 2 and 2 to 1. They add the ratio numbers, 3 + 1 and 1 + 1.
-    why: That treats 4 parts of one paint as if they were as much as 2 parts of the other.
+      text: Rule out 4. It is the difference of the rates, in bulbs per meter.
+    why: The question asks for meters.
   - do:
     - type: paragraph
-      text: Rule out 3 to 5. It gives brown to yellow.
-    why: The order of the words sets the order of the numbers.
+      text: Rule out 20. It is all the second kind needs.
+    why: Take the first length from it.
+  - do:
+    - type: paragraph
+      text: Rule out 960. It multiplies 240 by 4.
+    why: Fewer bulbs in a meter cannot make the lengths differ by more than a whole string.
   answer:
   - type: paragraph
-    text: 5 to 3, choice 2.
+    text: 5 meters, choice 1.
 - level: hard
   prompt:
   - type: paragraph
-    text: A square tile with sides of 20 centimeters has a mass of 600 grams. A square tile of the same material and thickness has sides of 50 centimeters. What is its mass, in kilograms?
+    text: A pancake mix for 4 people uses 200 grams of flour and 2 eggs. A cook has 1.5 kilograms of flour and 11 eggs. For how many people, at most, can the cook make the mix in the same proportions?
   - type: paragraph
-    text: 1. 1.5
+    text: 1. 30
   - type: paragraph
-    text: 2. 9.375
+    text: 2. 52
   - type: paragraph
-    text: 3. 1.9
+    text: 3. 26
   - type: paragraph
-    text: 4. 3.75
+    text: 4. 22
   steps:
   - do:
     - type: paragraph
-      text: The sides are 50 ÷ 20 = 2.5 times as long, so the face is 2.5 · 2.5 = 6.25 times as large.
-    why: The thickness stays, so only the two directions of the face grow.
+      text: The flour is 1,500 ÷ 200 = 7.5 times one mix, enough for 30 people.
+    why: Put the flour in grams first.
   - do:
     - type: paragraph
-      text: 'The mass is 6.25 · 600 = 3750 grams, or 3.75 kilograms: choice 4.'
-    why: Mass follows the volume.
+      text: The eggs are 11 ÷ 2 = 5.5 times one mix, enough for 22 people.
+    why: Each ingredient sets its own limit.
   - do:
     - type: paragraph
-      text: Rule out 1.5. It multiplies by 2.5 once.
-    why: Both sides of the square grow.
+      text: The eggs run out first, so the answer is 22, choice 4.
+    why: Every person needs both.
   - do:
     - type: paragraph
-      text: Rule out 9.375. It multiplies by 2.5 three times.
-    why: The thickness does not change.
+      text: Rule out 30. It looks at the flour alone.
+    why: There are not eggs enough for 30.
   - do:
     - type: paragraph
-      text: Rule out 1.9. It adds 30 centimeters' worth of mass in a straight line.
-    why: Mass is not a fixed amount per centimeter of side.
+      text: Rule out 52 and 26. They add the two limits and take their mean.
+    why: The smaller limit decides.
   answer:
   - type: paragraph
-    text: 3.75 kilograms, choice 4.
+    text: 22 people, choice 4.
 traps:
   - id: wrong-way
     wrong: 'Multiply where you should divide, or turn a rate or a ratio upside down.'
