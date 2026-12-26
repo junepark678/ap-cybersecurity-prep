@@ -906,7 +906,7 @@ def _change_to_the_line(q) -> mpmath.mpf:
     return lines["y"] - round(start)
 
 
-def _log_tail(q) -> mpmath.mpf:
+def _printed_tail(q) -> mpmath.mpf:
     low, high, body, _ = deep.integral(deep.tex(q)[-1])
     if high != r"\infty":
         raise ValueError("another integral")
@@ -949,6 +949,6 @@ CHECKS = {
         r"dashed line is a horizontal asymptote.",
     ),
     "s17": when_asked(
-        "What is the value of this integral? Give a decimal to three places.", _log_tail
+        "What is the value of this integral? Give a decimal to three places.", _printed_tail
     ),
 }

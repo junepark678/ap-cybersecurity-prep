@@ -116,7 +116,7 @@ A release holds these questions:
 | --- | ---: | ---: | ---: |
 | Cybersecurity | 1152 | 1466 | 24 |
 | SAT Reading and Writing | 1230 | 0 | 10 |
-| SAT Math | 684 | 4320 | 20 |
+| SAT Math | 684 | 4299 | 20 |
 
 <!-- trainer-counts:end -->
 

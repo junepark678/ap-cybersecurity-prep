@@ -733,7 +733,7 @@ items:
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: cy-1-3-s18
-  rev: 1
+  rev: 2
   difficulty: medium
   est_seconds: 65
   tags:
@@ -746,26 +746,26 @@ items:
     style: ordered
     items: [Ran a bought kit unchanged against a large bank., 'Paid for a tool, then altered it when a
         filter began stopping it.', Found a flaw nobody had recorded in a ticket machine., Downloaded
-        a free tool and spent a week learning its settings., Wrote their own program to use a flaw published
-        years ago.]
+        a free tool and spent a week learning its settings., Edited a bought tool so that its screens show their
+        nickname.]
   stem:
   - {type: paragraph, text: 'How many of the five does the analyst count as high-skilled?'}
   answer:
     kind: numeric
-    accept: ['3']
+    accept: ['2']
     tolerance: null
     entry: plain
     unit: null
     near:
-    - {value: '2', feedback: 'Writing a tool counts even when the flaw is old, so the fifth intruder is
-        one.'}
+    - {value: '3', feedback: 'A change to a tool counts when it gets round a defense. A nickname on the
+        screen does not.'}
     - {value: '4', feedback: 'Learning a tool’s settings, or aiming at a bank, meets none of the three
         tests.'}
-    - {value: '1', feedback: 'Changing a tool and writing one count, as well as finding a flaw.'}
+    - {value: '1', feedback: 'Changing a tool to get round a filter counts, as well as finding a flaw.'}
     - {value: '5', feedback: The first and fourth only ran tools that others had made.}
   explanation:
   - {type: paragraph, text: 'Each intruder is judged on the three tests. The fame of the target, the time
-      spent and the age of the flaw do not decide it.'}
+      spent and a change made for show do not decide it.'}
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: machine, hook: 'cy._topic_1_3:s18'}
 - id: cy-1-3-s19
@@ -946,18 +946,18 @@ items:
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: cy-1-3-s23
-  rev: 1
+  rev: 2
   difficulty: medium
   est_seconds: 65
   tags:
     lo: [1.3.A]
     code: 3.D
   passage:
-  - {type: paragraph, text: 'A week after a restaurant banned a customer for shouting at the staff, someone
-      wiped the booking list through a login left open on the host’s tablet. Investigators recover four
-      messages that the customer sent.'}
+  - {type: paragraph, text: 'A week after a pizzeria barred a customer for shouting at the staff, its
+      list of bookings was wiped one night and a rude note was left in its place. The manager is sure
+      that the customer did it to get even.'}
   stem:
-  - {type: paragraph, text: 'Which message best shows that the motive was revenge?'}
+  - {type: paragraph, text: 'Which finding counts most against the manager’s idea?'}
   answer:
     kind: choice
     order: shuffle
@@ -965,29 +965,30 @@ items:
     - id: a
       correct: true
       content:
-      - {type: paragraph, text: 'To the manager, on the night of the ban: “You will be sorry you threw
-          me out like that.”'}
-      feedback: It ties the harm to a wrong that the customer feels was done to them.
+      - {type: paragraph, text: 'Forty other places on the same booking service were wiped that night
+          and got the same note'}
+      feedback: A wipe that hits forty businesses alike was not aimed at this one.
     - id: b
       correct: false
       content:
-      - {type: paragraph, text: 'To a friend, that Friday: “Eighty tables booked there tonight. Watch
-          what happens.”'}
-      feedback: It shows that the customer meant harm and picked the night. It gives no reason.
+      - {type: paragraph, text: 'The customer has said nothing about the wipe, either online or to
+          people who know them'}
+      feedback: Silence is common whatever the motive, so it says little either way.
     - id: c
       correct: false
       content:
-      - {type: paragraph, text: 'To a rival, before the wipe: “I can get you their booking list for 200.”'}
-      feedback: That would point to money as the motive.
+      - {type: paragraph, text: 'The login to the booking list had been left open on a tablet at the
+          front door'}
+      feedback: That shows how easy the act may have been. It says nothing about why it was done.
     - id: d
       correct: false
       content:
-      - {type: paragraph, text: 'To a friend, afterwards: “Everyone in town is talking about it, and about
-          me.”'}
-      feedback: That points to a wish to be noticed.
+      - {type: paragraph, text: 'The wipe was made late at night, hours after the pizzeria had closed
+          its doors'}
+      feedback: The hour suits a person with a grudge as well as anybody else.
   explanation:
-  - {type: paragraph, text: 'Revenge aims to repay a wrong. Evidence for it ties the act to a grievance,
-      not merely to a chance to do harm or to a gain.'}
+  - {type: paragraph, text: 'Revenge picks its target, the one that did the wrong. A sweep across many
+      businesses that did this customer no harm points to some other motive.'}
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: cy-1-3-s24

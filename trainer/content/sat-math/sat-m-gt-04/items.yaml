@@ -216,7 +216,7 @@ items:
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: machine, hook: 'sat_math.m_gt_04:s09'}
   - id: sat-m-gt-04-s10
-    rev: 1
+    rev: 2
     difficulty: easy
     est_seconds: 45
     tags:
@@ -225,29 +225,31 @@ items:
     passage: null
     stem:
     - type: figure
-      src: figures/touching.svg
-      sha256: d9a98c3c623e963255eb967f09afba85378f07e98547bfbf3bc55a0501031c82
-      alt: Two circles of different sizes that touch at one point, with a segment joining their centers.
-      long_description: Two circles touch at one point, each outside the other. A circle with center A has a radius labeled 7. A segment joins the centers A and B and is labeled 10.
+      src: figures/parallel.svg
+      sha256: dcd513ec083f2f2162df6df912cb132c821d269cd6850b35f5d1c1cadd009a6d
+      alt: A circle that fits between two parallel lines and touches both of them.
+      long_description: Two parallel lines lie one above the other. A circle between them touches each line at one point. A dashed segment that joins the two lines at right angles to them is labeled 12.
     - type: paragraph
-      text: In the figure, the circles with centers \(A\) and \(B\) touch at exactly one point. What is the radius of the circle with center \(B\)?
+      text: In the figure, the two lines are parallel, and the circle touches each of them at exactly one point. The distance between the lines is 12. The area of the circle is \(k\pi\). What is the value of \(k\)?
     answer:
       kind: numeric
       accept:
-      - '3'
+      - '36'
       tolerance: null
       entry: sat
       unit: null
       near:
-      - value: '17'
-        feedback: This adds 7 to the distance between the centers. That distance is already the two radii together.
-      - value: '5'
-        feedback: This halves the segment, as if the circles were the same size.
+      - value: '144'
+        trap: radius-mixed
+        feedback: This squares 12, which is the diameter of the circle. The radius is 6.
+      - value: '12'
+        trap: circle-measure-mixed
+        feedback: This gives the circumference, 12π. The question asks for the area.
     explanation:
     - type: paragraph
-      text: 'The segment between the centers passes through the point where the circles touch, so it is one radius plus the other:'
+      text: 'The circle reaches from one line to the other, so its diameter is 12 and its radius is 6. The area is then:'
     - type: math-display
-      tex: 10 - 7 = 3
+      tex: \pi \cdot 6^{2} = 36\pi
     origin:
       kind: authored
       author: sonnet-5.6
@@ -825,7 +827,7 @@ items:
       kind: machine
       hook: sat_math.m_gt_04:s23
   - id: sat-m-gt-04-s24
-    rev: 1
+    rev: 2
     difficulty: hard
     est_seconds: 110
     tags:
@@ -833,32 +835,34 @@ items:
       code: null
     passage: null
     stem:
-    - type: figure
-      src: figures/chords.svg
-      sha256: 218d922c2359aab12d84bdc9adf65992a9e889cd1f1359d1111bc1bebd33c979
-      alt: A circle with center O, two parallel chords on it, and a radius to the end of one chord.
-      long_description: A circle has center O. Chords AB and CD are parallel, with AB above O and CD below O. Segment AB is labeled 16, segment CD is labeled 12 and radius OB is labeled 10.
     - type: paragraph
-      text: In the figure, chords \(AB\) and \(CD\) are parallel, and \(O\) is the center. What is the distance between the two chords?
+      text: In the \(xy\)-plane, the line \(y = x + k\), where \(k\) is a positive constant, touches the circle below at exactly one point.
+    - type: math-display
+      tex: x^{2} + y^{2} = 50
+    - type: paragraph
+      text: What is the value of \(k\)?
     answer:
       kind: numeric
       accept:
-      - '14'
+      - '10'
       tolerance: null
       entry: sat
       unit: null
       near:
-      - value: '2'
-        feedback: This subtracts the two distances from the center. The chords are on opposite sides of O, so add them.
-      - value: '6'
-        feedback: This is the distance from the center to AB only. Add the distance on the other side to CD.
-      - value: '8'
-        feedback: This is the distance from the center to CD only. Add the distance on the other side to AB.
+      - value: '5'
+        feedback: This is the size of each coordinate at the point where they touch. The point is (−5, 5), so k is 10.
+      - value: '50'
+        trap: radius-mixed
+        feedback: This takes the right side of the equation as k. That number is the square of the radius.
+      - value: '100'
+        feedback: This is k². The question asks for k.
     explanation:
     - type: paragraph
-      text: 'A perpendicular from O cuts each chord in half. With radius 10, its distances to AB and CD are \(\sqrt{100 - 64} = 6\) and \(\sqrt{100 - 36} = 8\). The chords lie on opposite sides:'
+      text: 'Put x + k in for y:'
     - type: math-display
-      tex: 6 + 8 = 14
+      tex: 2x^{2} + 2kx + k^{2} - 50 = 0
+    - type: paragraph
+      text: One point of contact means exactly one root, so the discriminant is 0. That gives 4k² − 8(k² − 50) = 0, or k² = 100. Since k is positive, k = 10.
     origin:
       kind: authored
       author: sonnet-5.6

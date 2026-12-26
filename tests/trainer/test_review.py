@@ -2,11 +2,12 @@
 
 from __future__ import annotations
 
+import json
 from typing import Any
 
 import pytest
 import yaml
-from apcy.trainer import cli, review
+from apcy.trainer import cli, review, templates
 from apcy.trainer.load import Report, load
 from conftest import ROOT, Tree, make_item, paragraph
 
@@ -360,3 +361,34 @@ def test_listed_words_may_not_begin_one_another(tree: Tree) -> None:
     path.write_text(yaml.safe_dump(table), encoding="utf-8")
     with pytest.raises(ValueError, match="begins or ends another"):
         review.read_lines(path)
+
+
+def test_a_withdrawn_variant_is_not_asked_and_the_next_one_stands_in(
+    tree: Tree, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    def variants(skill: str, only: object = None) -> list[dict]:
+        stem = paragraph("What is the value of x?")
+        return [
+            {"id": f"{skill}-t1m-{number:03d}", "rev": 1, "difficulty": "medium", "stem": stem}
+            for number in (1, 2, 3)
+            if skill == SKILL
+        ]
+
+    def sample() -> list[str]:
+        bank, _ = load(tree.root)
+        return [item.id for item in review.chosen_variants(bank.skills[SKILL])]
+
+    def withdraw(*ids: str) -> None:
+        rows = [{"id": ident, "revs": "all", "reason": "mock", "void": False} for ident in ids]
+        (tree.root / "trainer/withdrawn.yaml").write_text(json.dumps({"withdrawn": rows}))
+
+    monkeypatch.setattr(templates, "variants", variants)
+    tree.items(SKILL, [make_item(SKILL)])
+    (first,) = sample()
+    withdraw(first)
+    (second,) = sample()
+    assert second != first
+    withdraw(first, second)
+    assert sample() not in ([first], [second])
+    withdraw(*(f"{SKILL}-t1m-{number:03d}" for number in (1, 2, 3)))
+    assert sample() == []

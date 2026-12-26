@@ -336,3 +336,12 @@ reviews:
   note: medium; no second option is defensible. The given Taylor polynomial implies f(x)−5=2x³+o(x³) near
     0, which changes sign across 0; therefore there is neither a relative maximum nor minimum.
   ruling: null
+- item: bc-u10-taylor-polynomial-t1m-023
+  rev: 1
+  hash: f954736bc2e9735bb448f3941e43e7a46bbb7c6218e2644c1f8172bb26c608a2
+  author: sonnet-5.6
+  solver: luna
+  given: 2/9
+  agrees: true
+  note: 'level: easy; the coefficient is fʺ(2)/2! = 2/9.'
+  ruling: null

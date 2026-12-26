@@ -7,8 +7,10 @@ import json
 from pathlib import Path
 
 import pytest
-from apcy.trainer import cli
-from apcy.trainer.compile import compile_packs, payload, pool
+from apcy.trainer import cli, templates
+from apcy.trainer.compile import build, compile_packs, payload, pool
+from apcy.trainer.load import load
+from apcy.yamlio import load_yaml
 from conftest import ROOT, Tree, make_item
 
 SKILL = "sat-m-a-01"
@@ -36,12 +38,13 @@ def test_the_drills_compile_with_stable_ids_and_identical_bytes(tmp_path: Path) 
         if item["origin"]["kind"] == "drill" and item["origin"]["from"].startswith("drill-")
     }
     drills = sorted((ROOT / "study/drills").glob("unit-*/topic-*/items/q*.yaml"))
-    assert len(items) == len(drills) == 85
+    assert len(drills) == 85
     expected = {
         f"cy-{path.parts[-3].removeprefix('topic-').replace('.', '-')}-d{int(path.stem[1:]):02d}"
         for path in drills
     }
-    assert set(items) == expected
+    withdrawn = load_yaml(ROOT / "trainer/withdrawn.yaml")["withdrawn"]
+    assert set(items) == expected - {row["id"] for row in withdrawn}
     first = items["cy-1-1-d01"]
     assert first["skill"] == "cy-1-1" and first["origin"]["from"] == "drill-1-1-q01"
     assert [option["id"] for option in first["answer"]["options"]] == list("abcd")
@@ -142,3 +145,22 @@ def test_compile_can_be_limited_to_programs(tree: Tree, monkeypatch: pytest.Monk
     assert [pack["id"] for pack in index["packs"]] == ["sat-m-a"]
     assert {skill["program"] for skill in index["skills"]} == {"sat-math"}
     assert cli.main(["compile", "--program", "sat-math", "--program", "cy", "-o", "both"]) == 1
+
+
+def test_a_withdrawn_variant_is_in_no_pack_or_pool(
+    tree: Tree, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    def variants(skill: str, only: object = None) -> list[dict]:
+        return [variant(number) for number in (1, 2, 3) if skill == SKILL]
+
+    monkeypatch.setattr(templates, "variants", variants)
+    row = {"id": f"{SKILL}-t1m-002", "revs": "all", "reason": "mock", "void": False}
+    (tree.root / "trainer/withdrawn.yaml").write_text(json.dumps({"withdrawn": [row]}))
+    bank, report = load(tree.root)
+    assert report.problems == []
+    files = build(bank)
+    kept = [f"{SKILL}-t1m-001", f"{SKILL}-t1m-003"]
+    assert [item["id"] for item in payload(files["packs/sat-m-a.js"])["items"]] == kept
+    index = payload(files["index.js"])
+    assert [entry["id"] for entry in index["pools"][SKILL]] == kept
+    assert index["voids"] == []

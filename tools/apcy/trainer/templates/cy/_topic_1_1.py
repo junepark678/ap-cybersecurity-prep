@@ -2,8 +2,7 @@
 
 The topic has no template, so this file's name starts with ``_``. Each check reads the printed
 question and works the rule through by itself: a rating or score rule against the message, a rule
-list from the top against the request, a table of accounts against what was given away, and a set
-of times against a clock that runs fast.
+list from the top against the request, and a set of times against a clock that runs fast.
 """
 
 from __future__ import annotations
@@ -123,22 +122,6 @@ def _s30(q) -> str:
     return str(total)
 
 
-def _s39(q) -> str:
-    (table,) = [block for block in q.passage if block["type"] == "table"]
-    rows = {row[0]: row[1:] for row in table["rows"]}
-    asked = re.search(r"the (\w+) account", plain_text(q.stem))[1]
-    needs, money = rows[asked.capitalize()]
-    told = _text(q).rsplit("A worker", 1)[1]
-    given = set()
-    if "password both accounts share" in told:
-        given.add("password")
-    if re.search(r"code just texted for the (\w+)", told)[1] == asked:
-        given.add("code")
-    likelihood = "High" if set(needs.split(", ")) <= given else "Low"
-    impact = "High" if money == "yes" else "Low"
-    return _option(q, rf"^{likelihood} likelihood, {impact.lower()} impact")
-
-
 def _s41(q) -> str:
     wrong = re.search(r"runs (\d+) minutes (fast|slow)", _text(q))
     ahead = int(wrong[1]) if wrong[2] == "fast" else -int(wrong[1])
@@ -219,7 +202,6 @@ CHECKS = {
     "s30": _s30,
     "s33": _s33,
     "s37": _s37,
-    "s39": _s39,
     "s40": _s40,
     "s41": _s41,
 }

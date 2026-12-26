@@ -4,12 +4,14 @@ from __future__ import annotations
 
 import hashlib
 import json
+import re
 from pathlib import Path
 from typing import Any
 
 from apcy.mathtex import check_math_text, check_tex
 from apcy.schemas import schema_errors
 from apcy.trainer.compile import compile_packs
+from apcy.trainer.load import TEMPLATE_KEY
 from apcy.yamlio import load_yaml
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -155,4 +157,15 @@ def test_fixture_covers_what_later_issues_need() -> None:
     assert [row["id"] in voids for row in withdrawn] == [row["void"] for row in withdrawn]
     assert any(not row["void"] for row in withdrawn)
     assert any(live.get(ident) == 2 and revs == [1] for ident, revs in voids.items())
-    assert load_yaml(ROOT / "trainer/withdrawn.yaml")["withdrawn"] == []
+
+
+def test_each_withdrawn_row_of_the_bank_names_one_locked_question() -> None:
+    rows = load_yaml(ROOT / "trainer/withdrawn.yaml")["withdrawn"]
+    assert len({row["id"] for row in rows}) == len(rows)
+    for row in rows:
+        ident = row["id"]
+        skill = re.sub(r"-(?:[sd]\d+|t\d+[emh]-\d+)$", "", ident)
+        (path,) = (ROOT / "trainer/content").glob(f"*/{skill}/lock.json")
+        lock = json.loads(path.read_text(encoding="utf-8"))
+        variant = TEMPLATE_KEY.search(ident)
+        assert variant[1] in lock["templates"] if variant else ident in lock["items"], ident

@@ -14,24 +14,6 @@ def _option(printed, text):
     return next(key for key, content in printed.options.items() if content[0]["text"] == text)
 
 
-def _cloned_rows(printed):
-    """The two log rows that read one badge in two buildings sooner than a drive allows."""
-    drive = int(re.search(r"(\d+)-minute drive", printed.passage[0]["text"]).group(1))
-    reads = []
-    for row in _block(printed, "log")["rows"]:
-        clock, door, badge, _ = row["text"].split()
-        hours, minutes = clock.split(":")
-        reads.append((row["n"], 60 * int(hours) + int(minutes), door == "annex-door", badge))
-    pairs = [
-        (first[0], second[0])
-        for index, first in enumerate(reads)
-        for second in reads[index + 1 :]
-        if first[3] == second[3] and first[2] != second[2] and second[1] - first[1] < drive
-    ]
-    ((first, second),) = pairs
-    return _option(printed, f"Rows {first} and {second}")
-
-
 def _first_rule(printed):
     """The first door rule that fits the request."""
     asked = printed.passage[-1]["text"]
@@ -84,4 +66,4 @@ def _exposed_findings(printed):
     return sum(reach == "anyone" and holds != "neither" for _, holds, reach in rows)
 
 
-CHECKS = {"s16": _cloned_rows, "s21": _first_rule, "s27": _stop_order, "s40": _exposed_findings}
+CHECKS = {"s21": _first_rule, "s27": _stop_order, "s40": _exposed_findings}

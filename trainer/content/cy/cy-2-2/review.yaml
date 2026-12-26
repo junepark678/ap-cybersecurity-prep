@@ -412,3 +412,12 @@ reviews:
   note: 'level: medium; putting the computer and its exposed ports behind a locked barrier on the staff
     side addresses physical access.'
   ruling: null
+- item: cy-2-2-s16
+  rev: 2
+  hash: f2e5b8662a0d1ec6aead034aa91e994decb004f704b73c5aa51bb050c924c3cf
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: easy; the stranger retrieved discarded slips from the bin to learn the current code.'
+  ruling: null

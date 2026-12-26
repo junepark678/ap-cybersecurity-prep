@@ -404,3 +404,13 @@ reviews:
   note: 'level: hard; The box leaves at 17:20, before the meeting ends at 17:30 and while the projector
     is still in use, so it could not hold that projector.'
   ruling: null
+- item: cy-2-4-s13
+  rev: 2
+  hash: 927e46db88bd7ca79dbcb0e430196a504e30e698329c3e46e9695b0250f008f0
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: easy; the watched camera provides detection, while the deadbolt, bar, and mesh physically
+    impede entry.'
+  ruling: null

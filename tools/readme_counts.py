@@ -111,7 +111,9 @@ def trainer_inventory(root: Path) -> str:
                 if row["id"] in revs:
                     written -= row["revs"] == "all" or revs[row["id"]] in row["revs"]
                     continue
-                variant = re.fullmatch(rf"{re.escape(skill.name)}-(.+)-\d{{3}}", row["id"])
+                variant = re.fullmatch(
+                    rf"{re.escape(skill.name)}-(t\d{{1,2}})[emh]-\d{{3}}", row["id"]
+                )
                 if variant and (family := lock["templates"].get(variant[1])):
                     generated -= row["revs"] == "all" or family["version"] in row["revs"]
         lines.append(f"| {PROGRAMS[program]} | {written} | {generated} | {sheets} |")
