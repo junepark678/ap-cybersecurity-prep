@@ -77,8 +77,9 @@ another set. A run removes what none has read for 14 days, and the oldest
 beyond 1 GiB.
 
 `--cold` neither reads nor writes the place; deleting the directory empties it.
-`make check`, hosted CI and release builds do not use it: a fresh tree there
-starts with no proofs.
+`make check`, hosted CI and release builds do not use it unless
+`APCY_TEMPLATE_CACHE` is set for them: a fresh tree there starts with no proofs.
+A template or module edited while a build runs is proved, but not kept.
 
 Publication requires every selected job to pass. The default publishes both
 successes only if both pass. A single-job run writes only that job's status.

@@ -92,6 +92,7 @@ import platform
 import re
 import sys
 import tempfile
+import time
 from collections.abc import Callable, Collection, Iterator, Sequence
 from concurrent.futures import ProcessPoolExecutor
 from contextlib import contextmanager, suppress
@@ -111,6 +112,7 @@ from apcy.package import canonical_json
 from apcy.schemas import schema_dir, schema_errors
 from apcy.trainer import mathread, mathwrite
 
+_STARTED = time.time_ns()  # the modules this process runs are as they were by now
 ROOT = Path(__file__).resolve().parents[3]
 TEMPLATE_ROOT = Path(__file__).with_name("templates")
 SOURCE_ROOT = Path(__file__).resolve().parents[2]
@@ -514,6 +516,16 @@ def _unnamed(path: Path, opened: list[str]) -> list[str]:
         if file.is_relative_to(ROOT) and not installed and file not in named:
             found.add(file.relative_to(ROOT).as_posix())
     return sorted(found)
+
+
+def _edited(path: Path, begun: int) -> bool:
+    """Whether a source changed while this process ran, so that the proof may not be of what the
+    name was made from: ``path`` is read anew by each build, the rest is imported once."""
+    path = path.resolve()
+    others = {*source_closure(path, Path(__file__)), *schema_dir().glob("*.schema.json")} - {path}
+    return path.stat().st_ctime_ns > begun or any(
+        file.stat().st_ctime_ns > _STARTED for file in others
+    )
 
 
 def _fixed(function: Callable, *args):
@@ -1062,7 +1074,7 @@ def _run_template(path: Path, skill: str, key: str) -> tuple[list[dict], list[Fa
 
 
 def _unit(args: tuple) -> tuple[list[dict], list[Failure]]:
-    path, skill, key, stored = args
+    path, skill, key, stored, begun = args
     try:
         with _watching() as opened:
             items, failures = _run_template(path, skill, key)
@@ -1072,7 +1084,7 @@ def _unit(args: tuple) -> tuple[list[dict], list[Failure]]:
         ]
     except Exception as error:
         return [], [Failure(skill, key, "", None, _describe(error))]
-    if stored is not None and not failures:
+    if stored is not None and not failures and not _edited(path, begun):
         _keep(stored, items)
     return items, failures
 
@@ -1081,17 +1093,22 @@ def _unit(args: tuple) -> tuple[list[dict], list[Failure]]:
 
 
 @contextmanager
-def _filling(cache: Path | None) -> Iterator[None]:
+def _filling(cache: Path | None) -> Iterator[Callable | None]:
     """One process at a time fills a cache. Those that wait then read what it made: several gates
-    load the bank at once."""
+    load the bank at once. Yields what a worker calls first: it inherits the lock, and would hold
+    it for ever if this process were killed."""
     if cache is None:
-        yield
+        yield None
         return
     cache = Path(cache)
     cache.parent.mkdir(parents=True, exist_ok=True)
     with cache.with_name(cache.name + ".lock").open("a") as lock:
-        fcntl.flock(lock, fcntl.LOCK_EX)
-        yield
+        try:
+            fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        except BlockingIOError:
+            print(f"Waiting for the build that holds {lock.name}", file=sys.stderr, flush=True)
+            fcntl.flock(lock, fcntl.LOCK_EX)
+        yield lock.close
 
 
 def _skill_named(path: Path) -> str | None:
@@ -1116,6 +1133,7 @@ def build(
     wanted = {skill} if isinstance(skill, str) else skill
     units = []
     keys: set[tuple[str, str]] = set()
+    begun = time.time_ns()
     drawings = {} if cache is None else {name: _drawings_digest(name) for name in PREFIXES}
     for path in discover(root):
         try:
@@ -1137,25 +1155,25 @@ def build(
                 if cache is not None:
                     name = _cache_key(path, template.key, drawings[path.parent.name])
                     stored = Path(cache) / f"{name}.proof"
-                units.append((path, owner, template.key, stored))
+                units.append((path, owner, template.key, stored, begun))
     # Only what has to be generated is worth a process: reading a proved template is not.
     kept = {unit: _read(unit[3]) for unit in units}
     made = {unit: (items, []) for unit, items in kept.items() if items is not None}
     if len(made) < len(units):
-        with _filling(cache):
+        with _filling(cache) as release:
             # Another process may have proved some while this one waited.
             late = {unit: _read(unit[3]) for unit in units if unit not in made}
             made.update((unit, (items, [])) for unit, items in late.items() if items is not None)
             fresh = [unit for unit in units if unit not in made]
             workers = min(processes or min(8, os.cpu_count() or 1), len(fresh))
             if workers > 1:
-                with ProcessPoolExecutor(workers) as pool:
+                with ProcessPoolExecutor(workers, initializer=release) as pool:
                     made.update(zip(fresh, pool.map(_unit, fresh)))
             else:
                 made.update((unit, _unit(unit)) for unit in fresh)
     outputs = [made[unit] for unit in units]
     asked: dict[tuple[str, str], str] = {}
-    for (path, owner, key, _), (items, failures) in zip(units, outputs):
+    for (path, owner, key, *_), (items, failures) in zip(units, outputs):
         result.variants.setdefault(owner, []).extend(items)
         result.failures.extend(failures)
         for item in items:

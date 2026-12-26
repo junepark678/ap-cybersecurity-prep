@@ -5,10 +5,12 @@ from __future__ import annotations
 import ast
 import collections
 import copy
+import fcntl
 import inspect
 import json
 import os
 import re
+import signal
 import subprocess
 import sys
 import textwrap
@@ -669,6 +671,56 @@ def test_a_build_waits_for_one_that_is_filling_the_same_cache(tmp_path):
         assert not done
     second.join(60)
     assert done[0].failures == []
+
+
+def test_a_killed_build_lets_the_next_one_in(tmp_path):
+    slow = """
+    def solve(q, honest=solve):
+        import time
+        time.sleep(0.2)
+        return honest(q)
+
+    TEMPLATES = [Template(key, 1, ("easy",), draw, solve) for key in ("t1", "t2")]
+    """
+    root, cache = module(tmp_path, slow), tmp_path / "cache"
+    code = (
+        "import sys; from pathlib import Path; from apcy.trainer import template as engine; "
+        "engine.build(root=Path(sys.argv[1]), cache=Path(sys.argv[2]), processes=2)"
+    )
+    env = {**os.environ, "PYTHONPATH": str(Path(engine.__file__).parents[2])}
+    build = subprocess.Popen(
+        [sys.executable, "-c", code, str(root), str(cache)], env=env, start_new_session=True
+    )
+    lock = tmp_path / "cache.lock"
+    try:
+        until = time.monotonic() + 30
+        while not lock.exists() and time.monotonic() < until:
+            time.sleep(0.05)
+        time.sleep(1)  # its workers are at work
+        build.kill()
+        build.wait()
+        with lock.open("a") as held:
+            fcntl.flock(held, fcntl.LOCK_EX | fcntl.LOCK_NB)
+    finally:
+        os.killpg(build.pid, signal.SIGKILL)  # the workers outlive it
+
+
+@pytest.mark.parametrize("edited", ["the template", "a module it imports"])
+def test_a_proof_is_not_kept_when_its_source_was_edited_meanwhile(tmp_path, monkeypatch, edited):
+    root, cache = module(tmp_path), tmp_path / "cache"
+    (path,) = root.glob("*/*.py")
+    if edited == "the template":
+        run = engine._run_template
+
+        def meanwhile(*args):
+            path.write_text(path.read_text() + "\n# edited\n")
+            return run(*args)
+
+        monkeypatch.setattr(engine, "_run_template", meanwhile)
+    else:
+        monkeypatch.setattr(engine, "_STARTED", 0)
+    assert engine.build(root=root, cache=cache, processes=1).failures == []
+    assert not list(cache.glob("*.proof"))
 
 
 def test_a_changed_drawing_is_not_answered_from_the_cache(tmp_path, monkeypatch):
