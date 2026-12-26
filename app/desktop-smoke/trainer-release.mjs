@@ -5,7 +5,7 @@
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
-import { cpSync, existsSync, readFileSync, readdirSync, statSync, writeFileSync } from 'node:fs';
+import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 
 import { PACKAGE } from '../e2e-android/device.mjs';
@@ -15,7 +15,6 @@ import { NAMES } from './trainer-controls.mjs';
 const DAY = 86_400_000, DAYS = 14, PER_DEVICE = 700, SEED = 559;
 const sha256 = file => createHash('sha256').update(readFileSync(file)).digest('hex');
 const localDay = (t, zone) => new Intl.DateTimeFormat('en-CA', { timeZone: zone }).format(t);
-const anonymous = name => name.replace(/[0-9a-f]{16,}/g, '<id>');
 
 /** Mulberry32: the same fortnight on every run. */
 function random(seed) {
@@ -50,7 +49,7 @@ const PLAN = {
 };
 
 export function releaseSteps(ctx) {
-  const { options, out, scratch, sdk, phone, adb, sh, note, until, sleep, zone } = ctx;
+  const { options, sdk, image, phone, adb, sh, note, until, sleep, zone } = ctx;
 
   // ---- What the apps have open ---------------------------------------------------------------------------------------
 
@@ -343,6 +342,317 @@ export function releaseSteps(ctx) {
       assert.deepEqual(seen.phone.socketLinesOfTheAppUid, [], 'the app holds no socket on the phone');
       assert.deepEqual(seen.desktop.interfaces, ['lo'], 'the desktop container has only loopback');
     },
+
+    /** Progress and saved mock exam attempts made with the previous release are unchanged after the update. */
+    async update() {
+      for (const name of ['previous-apk', 'previous-appdir', 'previous-kit', 'release-apk', 'release-appdir']) assert.ok(options[name], `--${name} is needed`);
+      await updatePhone();
+      await updateDesktop();
+    },
+
+    /** Neither app opens a network connection. */
+    async 'no-network'() {
+      for (const name of ['release-apk', 'release-appdir']) assert.ok(options[name], `--${name} is needed`);
+      const tools = join(sdk, 'build-tools');
+      const aapt2 = join(tools, readdirSync(tools).sort().at(-1), 'aapt2');
+      const permissions = execFileSync(aapt2, ['dump', 'permissions', resolve(options['release-apk'])], { encoding: 'utf8' }).trim().split('\n');
+      note('permissions of the release APK (aapt2)', permissions);
+      assert.ok(permissions.length && !permissions.some(line => line.includes("'android.permission.INTERNET'")), 'the release APK has no INTERNET permission');
+      await startUnderStrace();
+      await setUnderStrace();
+    },
   };
+
+  // ---- The update ----------------------------------------------------------------------------------------------------
+
+  const versionOf = () => {
+    const text = sh(`dumpsys package ${PACKAGE}`);
+    return `${/versionName=(\S+)/.exec(text)?.[1]} (${/versionCode=(\d+)/.exec(text)?.[1]})`;
+  };
+  const words = async () => (await ctx.device.screen()).filter(node => node.app === PACKAGE && node.words).map(node => node.words);
+  const onScreen = async pattern => (await ctx.device.screen()).find(node => node.app === PACKAGE && pattern.test(node.words));
+  /** The release build cannot be debugged: its own controls by their names in the accessibility tree, by touch. */
+  async function tapping(pattern, { within = 30_000 } = {}) {
+    const node = await ctx.device.find(pattern, { within });
+    ctx.device.touch(node);
+    await sleep(700);
+    return node;
+  }
+  /** "I don't know" and on, until `count` answers were given or, without one, the set says Finish and is left behind. */
+  async function answerByTaps(count = Infinity) {
+    let given = 0;
+    for (let turns = 0; turns < 400; turns += 1) {
+      const nodes = (await ctx.device.screen()).filter(node => node.app === PACKAGE);
+      const named = pattern => nodes.find(node => pattern.test(node.words));
+      const unknown = named(NAMES.dontKnow), on = named(NAMES.goOn);
+      if (unknown) {
+        ctx.device.touch(unknown);
+        given += 1;
+      } else if (on) {
+        ctx.device.touch(on);
+        // The next question is on screen and waits: that is where a count ends.
+        if (given >= count) { await sleep(900); return given; }
+        if (/^Finish$/.test(on.words)) {
+          await tapping(NAMES.done);
+          return given;
+        }
+      }
+      await sleep(700);
+    }
+    throw new Error(`the set did not end after ${given} answers: ${(await words()).join(' | ')}`);
+  }
+  /** The private log as it lies on the phone, read as root. */
+  const phoneState = () => ({ log: phone.log(), draft: phone.draft() });
+  /** Every line of `before` is in `after`, byte for byte, and what came new is listed. */
+  function kept(label, before, after) {
+    assert.equal(after.log.dev, before.log.dev, `${label}: the same device id`);
+    const held = new Set(after.log.lines.map(({ raw }) => raw));
+    assert.deepEqual(before.log.lines.filter(({ raw }) => !held.has(raw)), [], `${label}: every line is still there, byte for byte`);
+    assert.equal(after.log.lines.length, after.log.records.length, `${label}: no record twice`);
+    const old = new Set(before.log.lines.map(({ raw }) => raw));
+    return after.log.lines.filter(({ raw }) => !old.has(raw)).map(({ type }) => type);
+  }
+
+  async function updatePhone() {
+    phone.install(options['previous-apk']);
+    const uid = appUid(), watching = watch(null, uid, 4000);
+    try {
+      note('phone: previous release', `${versionOf()} ${sha256(options['previous-apk']).slice(0, 16)}`);
+      ctx.device.launch();
+      await tapping(NAMES.startFirst, { within: 60_000 });
+      await tapping(NAMES.leave);
+      // Short sets, so that a whole one is soon done.
+      await tapping(/^2 min$/);
+      await tapping(/^Start 2 minutes/);
+      const first = await answerByTaps();
+      note('phone: answers of the whole set', first);
+      await tapping(/^Start 2 minutes/);
+      const second = await answerByTaps(Math.max(2, Math.ceil(first / 2)));
+      note('phone: answers of the half set, left open', second);
+      const before = { ...phoneState(), words: await words() };
+      assert.equal(before.log.answers.length, first + second);
+      note('phone: log before the update', ctx.counts(before.log));
+      await ctx.device.shot('update-phone-before');
+      ctx.device.key('HOME');
+      await sleep(1500);
+      adb(['install', '-r', resolve(options['release-apk'])]);
+      note('phone: new release over it (adb install -r)', `${versionOf()} ${sha256(options['release-apk']).slice(0, 16)}`);
+      ctx.device.launch();
+      await until(async () => (await words()).length > 3, 'the updated app to draw', 60_000, 500);
+      await sleep(2000);
+      await ctx.device.shot('update-phone-after');
+      const opened = await words();
+      const after = phoneState();
+      note('phone: lines new right after the first start', kept('phone', before, after));
+      // Where the new build opens with a question by itself, the same question is looked for; then the way by Start.
+      const nextUp = await onScreen(NAMES.nextUp);
+      const same = list => before.words.filter(line => line.length > 30).every(line => list.includes(line));
+      note('phone: opens', nextUp ? 'with Next up' : 'on Start');
+      if (nextUp) {
+        note('phone: the question that was waiting is the one shown', same(opened));
+        if (nextUp.checked) { ctx.device.touch(nextUp); await sleep(1500); }
+      }
+      if (!await onScreen(NAMES.dontKnow)) await tapping(NAMES.resume);
+      await ctx.device.find(NAMES.dontKnow);
+      assert.ok(same(await words()), 'the question that was waiting is back');
+      await ctx.device.shot('update-phone-continued');
+      await answerByTaps(2);
+      const last = phoneState();
+      note('phone: lines new after two more answers', kept('phone', before, last));
+      const added = last.log.answers.filter(({ id }) => !before.log.answers.some(one => one.id === id)).map(({ raw }) => JSON.parse(raw));
+      assert.equal(added.length, 2);
+      assert.deepEqual(added.map(({ set }) => set), [before.draft.set, before.draft.set], 'the open set goes on');
+      assert.equal(added[0].item, before.draft.item, 'and with the question that was waiting');
+      note('phone: open set went on', { set: `${before.draft.set.slice(0, 8)}…`, numbers: added.map(({ n }) => n) });
+    } finally {
+      note('phone: network during the update', watching());
+    }
+    assert.deepEqual(ctx.current()['phone: network during the update'].phone.socketLinesOfTheAppUid, [], 'the app holds no socket on the phone');
+  }
+
+  /** The saved attempts, as the app keeps them. */
+  const stored = desktop => desktop.page(() => Object.fromEntries(Object.keys(localStorage).filter(key => key.includes(':attempt')).sort().map(key => [key, localStorage.getItem(key)])));
+  /** Sits an exam from Home by its own controls: all of it, or `stopAfter` answered questions and one more page. */
+  function sit(desktop, exam, stopAfter) {
+    return desktop.page(async (exam, stopAfter) => {
+      const has = selector => [...document.querySelectorAll(selector)].find(shown);
+      (await until(() => has(`[data-exam="${exam}"] button`), 'the exam on Home')).click();
+      await until(() => has('.Setup'), 'Setup');
+      typeIn(await until(() => has('input[name="studentName"]'), 'the name field'), 'Synthetic learner');
+      await wait(100);
+      has('input[name="timing"][value="untimed"]')?.click();
+      await press(/^Begin/);
+      let answered = 0;
+      for (const end = Date.now() + 150000; Date.now() < end; await wait(60)) {
+        if (has('.Completion')) return { answered };
+        const dialog = has('[role="dialog"]');
+        if (dialog) {
+          const box = dialog.querySelector('input[type="checkbox"]');
+          if (box && !box.checked) box.click();
+          await wait(100);
+          find(/^End Section$/)?.click();
+          continue;
+        }
+        const pane = has('.QuestionPane[data-question]');
+        if (pane && pane.querySelector('[data-option]') && !pane.querySelector('[data-option][aria-checked="true"]')) {
+          const options = [...pane.querySelectorAll('[data-option]')];
+          options[answered % options.length].click();
+          answered += 1;
+          await wait(60);
+          find(/^Next$/)?.click();
+          if (answered === stopAfter) { await wait(500); return { answered, at: has('.QuestionPane[data-question]')?.dataset.question }; }
+          continue;
+        }
+        (find(/^Skip Break$/) || find(/^Start$/) || find(/^Next$/))?.click();
+      }
+      throw new Error('the page: the exam did not end, at ' + [...document.querySelectorAll('button')].filter(shown).map(label).join(' ; '));
+    }, exam, stopAfter);
+  }
+  const home = async desktop => { await desktop.client.refresh(); await desktop.ready(); };
+  /** What an attempt shows when it is opened from Home: the score of a finished one, the place and choice of another. */
+  async function opened(desktop, id) {
+    await home(desktop);
+    return desktop.page(async id => {
+      const has = selector => [...document.querySelectorAll(selector)].find(shown);
+      (await until(() => has(`[data-attempt="${CSS.escape(id)}"] button`), 'the attempt on Home')).click();
+      await until(() => has('.Results') || has('.QuestionPane[data-question]'), 'the attempt to open');
+      await wait(500);
+      if (has('.Results')) return { score: document.querySelector('[data-figure="mcq-correct"]')?.textContent.trim() };
+      const at = has('.QuestionPane[data-question]').dataset.question;
+      find(/^Back$/)?.click();
+      await wait(400);
+      const before = has('.QuestionPane[data-question]');
+      const shownBefore = { question: before.dataset.question, chosen: before.querySelector('[data-option][aria-checked="true"]')?.dataset.option };
+      find(/^Next$/)?.click();
+      await wait(400);
+      return { at, shownBefore };
+    }, id);
+  }
+  const trainerFiles = desktop => ({ log: desktop.log(), draft: desktop.draft() });
+
+  async function updateDesktop() {
+    const desktop = new ctx.Desktop(ctx.nodeA, null, { appdir: options['previous-appdir'], kit: options['previous-kit'], release: true, isolated: true });
+    ctx.desktop = desktop;
+    let watching = null;
+    try {
+      await desktop.start();
+      watching = watch(() => desktop, null, 2000);
+      const exams = await desktop.page(async () => { await until(() => document.querySelector('[data-exam]'), 'the exams'); return [...new Set([...document.querySelectorAll('[data-exam]')].map(node => node.dataset.exam))]; });
+      note('desktop: exams on Home', exams);
+      // The first is sat to its end, the second left in the middle.
+      note('desktop: finished attempt', { exam: exams[0], ...await sit(desktop, exams[0]) });
+      await home(desktop);
+      note('desktop: attempt in progress', { exam: exams[1] ?? exams[0], ...await sit(desktop, exams[1] ?? exams[0], 7) });
+      await home(desktop);
+      await desktop.go('Start');
+      await desktop.page(async () => {
+        for (let k = 0; k < 9; k += 1) await respond(k % 3 === 0 ? 'right' : k % 3 === 1 ? 'wrong' : 'unknown');
+        await press(NAMES.goOn);
+        await until(asking, 'the next question');
+      });
+      const before = { attempts: await stored(desktop), ...trainerFiles(desktop) };
+      const records = Object.values(before.attempts).map(text => JSON.parse(text));
+      assert.equal(records.length, 2, 'two saved attempts');
+      const attempts = records.map(record => { const snapshot = record.snapshot ?? record; return { id: (snapshot.attempt ?? snapshot.state).id }; });
+      note('desktop: log before the update', ctx.counts(before.log));
+      // Home is the page it is left on, so that the next start begins there and opens each attempt itself.
+      await home(desktop);
+      for (const attempt of attempts) attempt.shows = await opened(desktop, attempt.id);
+      note('desktop: what the two attempts show', attempts.map(({ shows }) => shows));
+      await home(desktop);
+      const beforeStop = await stored(desktop);
+      await sleep(3000);
+      await desktop.stop();
+      assert.deepEqual(trainerFiles(desktop).log.lines.map(({ raw }) => raw), before.log.lines.map(({ raw }) => raw));
+
+      Object.assign(desktop, { appdir: resolve(options['release-appdir']), kit: resolve(options.kit) });
+      await desktop.start();
+      const inTrainer = await desktop.client.execute('return !!document.querySelector(".TrainerPage")');
+      note('desktop: the new release opens', inTrainer ? 'in the Trainer' : 'on Home');
+      if (inTrainer) await desktop.page(async () => { await press(NAMES.home); });
+      await home(desktop);
+      assert.deepEqual(await stored(desktop), beforeStop, 'the saved attempts are unchanged, byte for byte');
+      note('desktop: lines new right after the first start', kept('desktop', before, trainerFiles(desktop)));
+      for (const attempt of attempts) assert.deepEqual(await opened(desktop, attempt.id), attempt.shows, 'an attempt opens as before');
+      note('desktop: both attempts open unchanged', true);
+      await desktop.shot('update-desktop-attempt');
+      await home(desktop);
+      await desktop.go('Start');
+      await desktop.page(async () => { await wait(500); if (!asking()) await press(NAMES.resume); await until(asking, 'the open set'); await respond('wrong'); await press(NAMES.goOn); await respond('unknown'); });
+      const last = trainerFiles(desktop);
+      note('desktop: lines new after two more answers', kept('desktop', before, last));
+      const added = last.log.answers.filter(({ id }) => !before.log.answers.some(one => one.id === id)).map(({ raw }) => JSON.parse(raw));
+      assert.deepEqual(added.map(({ set }) => set), [before.draft.set, before.draft.set], 'the open set goes on');
+      await desktop.shot('update-desktop-trainer');
+    } finally {
+      if (watching) note('desktop: network during the update', watching());
+      await desktop.stop();
+    }
+    assert.deepEqual(ctx.current()['desktop: network during the update'].desktop.interfaces, ['lo']);
+  }
+
+  // ---- No network on the desktop -------------------------------------------------------------------------------------
+
+  /** What a trace of socket calls holds of the internet: the calls themselves, without ports and pids. */
+  function internetCalls(trace) {
+    const lines = trace.split('\n').filter(Boolean);
+    const internet = lines.filter(line => /AF_INET6?\b/.test(line));
+    const remote = internet.filter(line => /\b(connect|sendto|sendmsg)\(/.test(line) && !/"127\.\d+\.\d+\.\d+"|"::1"|::ffff:127\./.test(line));
+    const shape = line => line.replace(/^\d+\s+/, '').replace(/htons\(\d+\)/, 'htons(…)').replace(/^(\w+)\(\d+,/, '$1(…,').replace(/= .*/, '').trim();
+    return { traced: lines.length, internet: [...new Set(internet.map(shape))], remote: [...new Set(remote.map(shape))] };
+  }
+  const release = () => new ctx.Desktop(ctx.nodeA, null, { appdir: options['release-appdir'], release: true, isolated: true });
+
+  /** The app from its first instruction, with no automation, under strace. */
+  async function startUnderStrace() {
+    const desktop = release();
+    const trace = join(desktop.profile.root, 'logs/start.strace');
+    const env = Object.entries({ ...desktop.env, TZ: zone })
+      .filter(([name]) => /^(HOME|XDG_|GDK_|NO_AT|LIBGL|TZ$)/.test(name)).flatMap(([name, value]) => ['-e', `${name}=${value}`]);
+    const script = `Xvfb :99 -screen 0 1440x900x24 -nolisten tcp -nolisten local >/dev/null 2>&1 &
+      for i in $(seq 200); do [ -S /tmp/.X11-unix/X99 ] && break; sleep 0.1; done
+      export DISPLAY=:99
+      timeout -s INT 20 strace -f -qq -e trace=socket,connect,sendto,sendmsg -o ${desktop.profile.root}/logs/start.strace dbus-run-session -- /app/AppRun >/dev/null 2>&1
+      cat /proc/net/dev`;
+    const { stdout } = await ctx.run('podman', ['run', '--rm', '--pull=never', '--network=none', '--userns=keep-id', '--hostname', 'computer', '--cap-add=SYS_PTRACE',
+      '--security-opt', 'label=disable', '-v', `${desktop.profile.root}:${desktop.profile.root}`, '-v', `${desktop.appdir}:/app:ro`, ...env, image, 'bash', '-c', script], { timeout: 90_000 });
+    assert.ok(existsSync(join(desktop.dataFolder)), 'the app started and made its data folder');
+    const seen = internetCalls(readFileSync(trace, 'utf8'));
+    note('desktop: interfaces in the container', stdout.split('\n').slice(2).filter(line => line.includes(':')).map(line => line.split(':')[0].trim()));
+    note('desktop: 20 s from the start, without automation, under strace', seen);
+    assert.ok(seen.traced > 20, 'strace saw the app');
+    assert.deepEqual(seen.remote, [], 'no connect or send to anything but this container');
+  }
+
+  /** A set of answers in the release build, with strace attached to the app's processes. */
+  async function setUnderStrace() {
+    const desktop = release();
+    ctx.desktop = desktop;
+    try {
+      await desktop.start();
+      await desktop.go('Start');
+      await desktop.page(async () => { await atQuestion(); await answerKeys(); });
+      const trace = `${desktop.seen}/logs/set.strace`;
+      // The processes that carry this run's token, by the numbers they have inside the container.
+      const pids = desktop.pids().map(pid => /^NSpid:\s+(.*)$/m.exec(readFileSync(`/proc/${pid}/status`, 'utf8'))[1].trim().split(/\s+/).at(-1));
+      assert.ok(pids.length, 'the app is running');
+      const tracing = ctx.spawn('podman', ['exec', desktop.container, 'strace', '-f', '-qq', '-e', 'trace=socket,connect,sendto,sendmsg', '-o', trace, ...pids.flatMap(pid => ['-p', pid])], { stdio: 'inherit' });
+      await sleep(3000);
+      await desktop.page(async () => { for (let k = 0; k < 12; k += 1) await respond(k % 2 ? 'right' : 'wrong'); });
+      const sockets = { samples: 0, sockets: new Set(), interfaces: new Set() };
+      desktopSockets(desktop, sockets);
+      await ctx.run('podman', ['exec', desktop.container, 'bash', '-c', 'for p in /proc/[0-9]*; do [ "$(cat $p/comm 2>/dev/null)" = strace ] && kill -INT ${p#/proc/}; done; true']);
+      await until(() => tracing.exitCode !== null || tracing.signalCode, 'strace to end', 30_000);
+      const seen = internetCalls(readFileSync(join(desktop.profile.root, 'logs/set.strace'), 'utf8'));
+      note('desktop: processes traced', pids.length);
+      note('desktop: a set of 12 answers under strace', seen);
+      note('desktop: internet sockets the app\'s processes hold meanwhile', [...sockets.sockets]);
+      assert.ok(seen.traced > 0, 'strace saw the app');
+      assert.deepEqual(seen.remote, []);
+    } finally {
+      await desktop.stop();
+    }
+  }
+
   return steps;
 }

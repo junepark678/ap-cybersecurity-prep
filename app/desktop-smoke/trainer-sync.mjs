@@ -1203,7 +1203,7 @@ const steps = {
 };
 
 Object.assign(steps, releaseSteps({
-  options, out, scratch, sdk, image, zone, phone, fork, adb, sh, note, until, sleep, fresh, converge, compare, noneLostOrDoubled, ownAnswers, logOf, Desktop,
+  options, sdk, image, zone, phone, fork, device, adb, sh, note, until, sleep, fresh, converge, compare, noneLostOrDoubled, ownAnswers, counts, run, spawn, Desktop,
   get desktop() { return desktop; },
   set desktop(one) { desktop = one; },
   get nodeA() { return nodeA; },
