@@ -1,0 +1,639 @@
+schema_version: 1
+skill: bc-u6-parts
+items:
+- id: bc-u6-parts-s01
+  rev: 1
+  difficulty: easy
+  est_seconds: 50
+  tags: {lo: [], code: null}
+  passage: null
+  stem:
+  - type: paragraph
+    text: You want to find \(\int x^{2} \ln x\,dx\) by parts.
+  - type: paragraph
+    text: Which choice of \(u\) and \(dv\) leads to an integral you can do at once?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - {id: a, correct: true, content: [{type: paragraph, text: '\(u = \ln x\) and \(dv = x^{2}\,dx\)'}], feedback: 'Then \(du = \frac{1}{x}\,dx\), and \(\int v\,du\) is the integral of a power.'}
+    - {id: b, correct: false, trap: product-rule, content: [{type: paragraph, text: '\(u = x^{2}\) and \(dv = \ln x\,dx\)'}], feedback: 'This needs an antiderivative of \(\ln x\) first, and the integral left over still has a logarithm.'}
+    - {id: c, correct: false, trap: product-rule, content: [{type: paragraph, text: '\(u = x\) and \(dv = x \ln x\,dx\)'}], feedback: Here \(dv\) is as hard to integrate as the question itself.}
+    - {id: d, correct: false, trap: product-rule, content: [{type: paragraph, text: '\(u = x^{2} \ln x\) and \(dv = dx\)'}], feedback: 'Then \(\int v\,du\) has \(x^{2} \ln x\) in it again.'}
+  explanation:
+  - type: paragraph
+    text: Take \(u\) to be the factor that gets simpler when differentiated and that you cannot easily integrate. Here that is \(\ln x\).
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: bc-u6-parts-s02
+  rev: 1
+  difficulty: medium
+  est_seconds: 90
+  tags: {lo: [], code: null}
+  passage: null
+  stem:
+  - type: paragraph
+    text: The function \(f\) has a continuous derivative, \(f(2) = 5\), and \(\int_{0}^{2} x f'(x)\,dx = 4\).
+  - type: paragraph
+    text: What is \(\int_{0}^{2} f(x)\,dx\)?
+  answer:
+    kind: numeric
+    accept:
+    - '6'
+    tolerance: null
+    entry: plain
+    unit: null
+    near:
+    - {value: '14', trap: parts-sign, feedback: 'This adds the two parts. The rule is \(\int u\,dv = uv - \int v\,du\).'}
+    - {value: '1', trap: lost-constant, feedback: 'This takes \(uv\) as \(f(2)\) alone. It is \(x f(x)\), which is \(2 \cdot 5\) at the upper end.'}
+    - {value: '-6', trap: parts-sign, feedback: 'The sign is reversed. Solve \(4 = 10 - \int_{0}^{2} f\) for the integral.'}
+  explanation:
+  - type: paragraph
+    text: Take \(u = x\) and \(dv = f'(x)\,dx\).
+  - type: math-display
+    tex: 4 = \left[x f(x)\right]_{0}^{2} - \int_{0}^{2} f(x)\,dx = 10 - \int_{0}^{2} f(x)\,dx
+  - type: paragraph
+    text: So the integral is 6.
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: machine, hook: 'bc.u6_parts:s02'}
+- id: bc-u6-parts-s03
+  rev: 1
+  difficulty: hard
+  est_seconds: 180
+  tags: {lo: [], code: null}
+  passage: null
+  stem:
+  - type: paragraph
+    text: What is \(\int_{0}^{\pi} e^{x} \sin x\,dx\)? Give a decimal to three places.
+  answer:
+    kind: numeric
+    accept:
+    - '12.070'
+    tolerance: '0.001'
+    entry: plain
+    unit: null
+    near:
+    - {value: '24.141', trap: lost-constant, feedback: 'After two rounds the integral \(I\) stands on both sides: \(2I = e^{\pi} + 1\). This leaves out the 2.'}
+    - {value: '11.070', trap: parts-sign, feedback: 'This is \(\frac{e^{\pi} - 1}{2}\). At 0 the term \(-e^{x}\cos x\) is \(-1\), and it is subtracted.'}
+  explanation:
+  - type: paragraph
+    text: Integrate by parts twice, taking the exponential as u both times. The first integral comes back.
+  - type: math-display
+    tex: I = \left[-e^{x}\cos x + e^{x}\sin x\right]_{0}^{\pi} - I
+  - type: math-display
+    tex: I = \frac{e^{\pi} + 1}{2} \approx 12.070
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: machine, hook: 'bc.u6_parts:s03'}
+- id: bc-u6-parts-s05
+  rev: 1
+  difficulty: easy
+  est_seconds: 50
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: paragraph
+    text: Integration by parts with \(u = x\) is used on \(\int x \sec^{2} x\,dx\).
+  - type: paragraph
+    text: Which of these is the result of that step?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - type: math-inline
+        tex: x\tan x - \int \tan x\,dx
+      feedback: \(dv = \sec^{2} x\,dx\) gives \(v = \tan x\), and \(du = dx\).
+    - id: b
+      correct: false
+      trap: parts-sign
+      content:
+      - type: math-inline
+        tex: x\tan x + \int \tan x\,dx
+      feedback: Parts subtracts \(\int v\,du\).
+    - id: c
+      correct: false
+      content:
+      - type: math-inline
+        tex: \tan x - \int x\tan x\,dx
+      feedback: The first term is \(uv = x\tan x\), and the integral is of \(v\,du = \tan x\,dx\).
+    - id: d
+      correct: false
+      content:
+      - type: math-inline
+        tex: x\sec^{2} x - \int \sec^{2} x\,dx
+      feedback: This keeps \(dv\) as \(v\). \(v\) is its antiderivative, \(\tan x\).
+  explanation:
+  - type: paragraph
+    text: \(\int u\,dv = uv - \int v\,du\) with \(u = x\) and \(v = \tan x\).
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: machine
+    hook: bc.u6_parts:s05
+- id: bc-u6-parts-s06
+  rev: 1
+  difficulty: easy
+  est_seconds: 60
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: paragraph
+    text: To find \(\int x \cos x\,dx\) by parts, a student takes \(u = x\) and \(dv = \cos x\,dx\).
+  - type: paragraph
+    text: Which statement explains why this choice is better than \(u = \cos x\) and \(dv = x\,dx\)?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - type: paragraph
+        text: The integral left over has \(\sin x\) alone, but the other choice leaves \(x^{2} \sin x\).
+      feedback: Differentiating \(x\) removes it, and integrating it raises its power.
+    - id: b
+      correct: false
+      trap: product-rule
+      content:
+      - type: paragraph
+        text: A power of \(x\) has to be \(u\) in every integral that is done by parts.
+      feedback: In \(\int x \ln x\,dx\) the power is in \(dv\).
+    - id: c
+      correct: false
+      content:
+      - type: paragraph
+        text: Both choices are correct uses of the rule, so each gives a true equation.
+      feedback: True, and that is why the choice has to be judged by the integral that is left over.
+    - id: d
+      correct: false
+      trap: product-rule
+      content:
+      - type: paragraph
+        text: \(\cos x\) cannot be \(u\), since its derivative never becomes a constant.
+      feedback: \(\cos x\) serves as \(u\) in \(\int e^{x} \cos x\,dx\).
+  explanation:
+  - type: paragraph
+    text: A good choice makes \(\int v\,du\) simpler than the integral given.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: blind
+- id: bc-u6-parts-s07
+  rev: 1
+  difficulty: medium
+  est_seconds: 70
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: paragraph
+    text: Which choice of \(u\) and \(dv\) finishes \(\int x^{3} e^{x^{2}}\,dx\) with one use of parts?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - type: paragraph
+        text: \(u = x^{2}\) and \(dv = x e^{x^{2}}\,dx\)
+      feedback: \(v = \frac{1}{2}e^{x^{2}}\), and \(\int v\,du = \int x e^{x^{2}}\,dx\).
+    - id: b
+      correct: false
+      trap: product-rule
+      content:
+      - type: paragraph
+        text: \(u = x^{3}\) and \(dv = e^{x^{2}}\,dx\)
+      feedback: \(e^{x^{2}}\) has no antiderivative that can be written down.
+    - id: c
+      correct: false
+      trap: product-rule
+      content:
+      - type: paragraph
+        text: \(u = e^{x^{2}}\) and \(dv = x^{3}\,dx\)
+      feedback: This leaves \(\int \frac{x^{4}}{4} \cdot 2x e^{x^{2}}\,dx\), with a higher power than before.
+    - id: d
+      correct: false
+      trap: product-rule
+      content:
+      - type: paragraph
+        text: \(u = x e^{x^{2}}\) and \(dv = x^{2}\,dx\)
+      feedback: Then \(du\) is a sum of two terms, and \(\int v\,du\) is longer than the integral given.
+  explanation:
+  - type: paragraph
+    text: \(dv\) needs a factor \(x\) beside \(e^{x^{2}}\), and \(x^{2}\) is left for \(u\).
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: blind
+- id: bc-u6-parts-s09
+  rev: 1
+  difficulty: easy
+  est_seconds: 60
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: paragraph
+    text: One step of integration by parts, with \(u = x\), gave this.
+  - type: math-display
+    tex: \int x\,g(x)\,dx = \frac{x}{2}\sin 2x - \int \frac{1}{2}\sin 2x\,dx
+  - type: paragraph
+    text: What is \(g(x)\)?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - type: math-inline
+        tex: \cos 2x
+      feedback: \(v = \frac{1}{2}\sin 2x\), and \(dv = \cos 2x\,dx\).
+    - id: b
+      correct: false
+      trap: lost-constant
+      content:
+      - type: math-inline
+        tex: 2\cos 2x
+      feedback: 'The derivative of \(\frac{1}{2}\sin 2x\) is \(\cos 2x\): the 2 from the inside cancels the \(\frac{1}{2}\).'
+    - id: c
+      correct: false
+      content:
+      - type: math-inline
+        tex: \frac{1}{2}\sin 2x
+      feedback: This is \(v\). \(g\) is its derivative.
+    - id: d
+      correct: false
+      content:
+      - type: math-inline
+        tex: x\cos 2x
+      feedback: The \(x\) is \(u\). It is already in front of \(g\).
+  explanation:
+  - type: paragraph
+    text: In \(uv - \int v\,du\) with \(u = x\), \(v = \frac{1}{2}\sin 2x\), so \(g = v'\).
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: machine
+    hook: bc.u6_parts:s09
+- id: bc-u6-parts-s11
+  rev: 1
+  difficulty: medium
+  est_seconds: 90
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: paragraph
+    text: It is true that \(\int_{0}^{1} x^{2} e^{x}\,dx = e - 2\).
+  - type: paragraph
+    text: What is \(\int_{0}^{1} x^{3} e^{x}\,dx\)? Give a decimal to three places.
+  answer:
+    kind: numeric
+    accept:
+    - '0.563'
+    tolerance: '0.001'
+    entry: plain
+    unit: null
+    near:
+    - value: '2'
+      trap: lost-constant
+      feedback: This is \(e - (e - 2)\). With \(u = x^{3}\), \(du = 3x^{2}\,dx\), and the 3 is missing.
+    - value: '4.873'
+      trap: parts-sign
+      feedback: This is \(e + 3(e - 2)\). Parts subtracts \(\int v\,du\).
+  explanation:
+  - type: paragraph
+    text: One step of parts gives \(e - 3\int_{0}^{1} x^{2} e^{x}\,dx = e - 3(e - 2) = 6 - 2e \approx 0.563\).
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: machine
+    hook: bc.u6_parts:s11
+- id: bc-u6-parts-s12
+  rev: 1
+  difficulty: hard
+  est_seconds: 150
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: paragraph
+    text: \(f''\) is continuous, \(\int_{0}^{\pi} f(x)\sin x\,dx = 9\), and \(f\) takes these values.
+  - type: table
+    columns:
+    - \(x\)
+    - \(0\)
+    - \(\pi\)
+    rows:
+    - - \(f(x)\)
+      - \(1\)
+      - \(2\)
+  - type: paragraph
+    text: What is \(\int_{0}^{\pi} f''(x)\sin x\,dx\)?
+  answer:
+    kind: numeric
+    accept:
+    - '-6'
+    tolerance: null
+    entry: plain
+    unit: null
+    near:
+    - value: '-9'
+      feedback: This drops the term \(f(x)\cos x\) at the two ends.
+    - value: '-10'
+      trap: parts-sign
+      feedback: This takes \(\cos \pi\) as 1. It is \(-1\).
+    - value: '6'
+      trap: parts-sign
+      feedback: 'The signs of the two rounds are lost: the first round puts a minus in front of all that follows.'
+  explanation:
+  - type: paragraph
+    text: 'Parts twice: \(\int f'''' \sin x = -\int f'' \cos x = -\left[f \cos x\right]_{0}^{\pi} - \int f \sin x = 3 - 9 = -6\).'
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: machine
+    hook: bc.u6_parts:s12
+- id: bc-u6-parts-s13
+  rev: 1
+  difficulty: hard
+  est_seconds: 130
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: paragraph
+    text: What is \(\int_{0}^{4} e^{\sqrt{x}}\,dx\)? Give a decimal to three places.
+  answer:
+    kind: numeric
+    accept:
+    - '16.778'
+    tolerance: '0.001'
+    entry: plain
+    unit: null
+    near:
+    - value: '6.389'
+      trap: lost-constant
+      feedback: This is \(e^{2} - 1\). With \(t = \sqrt{x}\), \(dx = 2t\,dt\), so the integrand in \(t\) is \(2t e^{t}\).
+    - value: '29.556'
+      feedback: This is \(4e^{2}\), the term \(uv\) at the top. \(\int 2e^{t}\,dt\) is still to be subtracted.
+  explanation:
+  - type: paragraph
+    text: With \(t = \sqrt{x}\) the integral is \(\int_{0}^{2} 2t e^{t}\,dt = \left[2t e^{t} - 2e^{t}\right]_{0}^{2} = 2e^{2} + 2\).
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: machine
+    hook: bc.u6_parts:s13
+- id: bc-u6-parts-s14
+  rev: 1
+  difficulty: hard
+  est_seconds: 100
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: paragraph
+    text: A student uses parts on \(\int \frac{dx}{x}\) with \(u = \frac{1}{x}\) and \(dv = dx\), gets \(\int \frac{dx}{x} = 1 + \int \frac{dx}{x}\), and concludes that \(0 = 1\).
+  - type: paragraph
+    text: Which statement explains the error?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - type: paragraph
+        text: The two indefinite integrals stand for antiderivatives that may differ by a constant.
+      feedback: So they cannot be canceled as if they were one number.
+    - id: b
+      correct: false
+      content:
+      - type: paragraph
+        text: Parts cannot be used when \(dv = dx\), since there is only one factor.
+      feedback: It is the usual way to integrate \(\ln x\).
+    - id: c
+      correct: false
+      content:
+      - type: paragraph
+        text: \(\frac{1}{x}\) is not defined at \(x = 0\), so the student's equation holds only on an interval without 0.
+      feedback: True, and on such an interval the equation is right as it stands. The error comes after it.
+    - id: d
+      correct: false
+      content:
+      - type: paragraph
+        text: \(uv\) is \(x \cdot \frac{1}{x} = 1\) only for \(x > 0\), so the 1 should be left out.
+      feedback: \(uv = 1\) for every \(x \ne 0\).
+  explanation:
+  - type: paragraph
+    text: Between two limits the term \(uv = 1\) is \(\left[1\right]_{a}^{b} = 0\), and nothing is wrong.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: blind
+- id: bc-u6-parts-s15
+  rev: 1
+  difficulty: hard
+  est_seconds: 130
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: paragraph
+    text: What is \(\int_{1}^{e} \left(\ln x\right)^{2}\,dx\)? Give a decimal to three places.
+  answer:
+    kind: numeric
+    accept:
+    - '0.718'
+    tolerance: '0.001'
+    entry: plain
+    unit: null
+    near:
+    - value: '0.333'
+      feedback: This is \(\frac{\left(\ln x\right)^{3}}{3}\). There is no factor \(\frac{1}{x}\), so the power rule does not apply.
+    - value: '2.718'
+      feedback: This is \(uv\) alone. \(\int_{1}^{e} 2\ln x\,dx = 2\) is still to be subtracted.
+    - value: '4.718'
+      trap: parts-sign
+      feedback: This is \(e + 2\). Parts subtracts \(\int v\,du\).
+  explanation:
+  - type: paragraph
+    text: 'With \(u = \left(\ln x\right)^{2}\): \(e - 2\int_{1}^{e} \ln x\,dx = e - 2 \approx 0.718\).'
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: machine
+    hook: bc.u6_parts:s15
+- id: bc-u6-parts-s16
+  rev: 1
+  difficulty: medium
+  est_seconds: 130
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: figure
+    src: figures/rising.svg
+    sha256: 5f48536a2ac97a82d4adfdc13d03833441b6288c5f1d0ab25254e8469b0281ff
+    alt: Graph of an increasing function f made of two straight segments, x from 0 to 3.
+    long_description: 'The graph of f runs straight from each point to the next: (0, 2), (1, 3), (3, 7).'
+    caption: The graph of f.
+  - type: paragraph
+    text: The graph of \(f\) is shown, and \(g\) is the inverse of \(f\).
+  - type: paragraph
+    text: What is \(\int_{2}^{7} g(y)\,dy\)?
+  answer:
+    kind: numeric
+    accept:
+    - '8.5'
+    tolerance: null
+    entry: plain
+    unit: null
+    near:
+    - value: '12.5'
+      feedback: This is \(\int_{0}^{3} f(x)\,dx\). The integral of the inverse is the rest of the rectangle.
+    - value: '-12.5'
+      feedback: \(\left[x f(x)\right]_{0}^{3} = 21\) comes first, and the integral of \(f\) is taken from it.
+    - value: '2.5'
+      feedback: The rectangle is \(3 \cdot 7 - 0 \cdot 2 = 21\), not \(3 \cdot 5\).
+  explanation:
+  - type: paragraph
+    text: With \(y = f(x)\) the integral is \(\int_{0}^{3} x f'(x)\,dx = \left[x f(x)\right]_{0}^{3} - \int_{0}^{3} f = 21 - 12.5 = 8.5\).
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: machine
+    hook: bc.u6_parts:s16
+- id: bc-u6-parts-s17
+  rev: 1
+  difficulty: medium
+  est_seconds: 60
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: paragraph
+    text: \(f'\) is continuous, and \(f\) takes these values.
+  - type: table
+    columns:
+    - \(x\)
+    - \(0\)
+    - \(2\)
+    rows:
+    - - \(f(x)\)
+      - \(3\)
+      - \(1\)
+  - type: paragraph
+    text: What is \(\int_{0}^{2} e^{x}\left(f(x) + f'(x)\right)\,dx\)? Give a decimal to three places.
+  answer:
+    kind: numeric
+    accept:
+    - '4.389'
+    tolerance: '0.001'
+    entry: plain
+    unit: null
+    near:
+    - value: '7.389'
+      feedback: This is the value at 2. At 0 the function \(e^{x} f(x)\) is 3, not 0.
+    - value: '-2'
+      feedback: This is \(f(2) - f(0)\). The function differentiated is \(e^{x} f(x)\).
+    - value: '10.389'
+      feedback: The value at 0 is subtracted, not added.
+  explanation:
+  - type: paragraph
+    text: The integrand is the derivative of \(e^{x} f(x)\), so the value is \(e^{2} \cdot 1 - 3 \approx 4.389\).
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: machine
+    hook: bc.u6_parts:s17
+- id: bc-u6-parts-s19
+  rev: 1
+  difficulty: hard
+  est_seconds: 180
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: paragraph
+    text: \(p\) is a polynomial of degree 2, and \(F_1' = f\), \(F_2' = F_1\), \(F_3' = F_2\), where \(f\) is continuous.
+  - type: table
+    columns:
+    - \(x\)
+    - \(0\)
+    - \(1\)
+    rows:
+    - - \(p(x)\)
+      - \(0\)
+      - \(1\)
+    - - \(p'(x)\)
+      - \(0\)
+      - \(2\)
+    - - \(p''(x)\)
+      - \(2\)
+      - \(2\)
+    - - \(F_1(x)\)
+      - \(3\)
+      - \(5\)
+    - - \(F_2(x)\)
+      - \(1\)
+      - \(4\)
+    - - \(F_3(x)\)
+      - \(2\)
+      - \(9\)
+  - type: paragraph
+    text: What is \(\int_{0}^{1} p(x) f(x)\,dx\)?
+  answer:
+    kind: numeric
+    accept:
+    - '11'
+    tolerance: null
+    entry: plain
+    unit: null
+    near:
+    - value: '-3'
+      feedback: This stops after two rounds. \(\int p'' F_2\) is still left, and it is \(\left[p'' F_3\right]_{0}^{1}\).
+    - value: '15'
+      feedback: 'The last term is taken at both ends: \(2 \cdot 9 - 2 \cdot 2 = 14\).'
+    - value: '27'
+      trap: parts-sign
+      feedback: 'The signs alternate: the second term is subtracted.'
+  explanation:
+  - type: paragraph
+    text: 'Parts three times: \(\left[p F_1 - p'' F_2 + p'''' F_3\right]_{0}^{1} = 5 - 8 + 14 = 11\).'
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: machine
+    hook: bc.u6_parts:s19

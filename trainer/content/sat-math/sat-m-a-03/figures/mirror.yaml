@@ -1,0 +1,9 @@
+schema_version: 1
+id: mirror
+kind: function-graph
+title: Graph of a line
+window: {x: [-2, 8], y: [-2, 6]}
+grid: {step: 1}
+scale: 36
+curves:
+  - {id: line, expr: '4-(2/3)*x', domain: [-2, 8]}

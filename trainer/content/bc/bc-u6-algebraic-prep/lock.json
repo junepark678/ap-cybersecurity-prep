@@ -1,0 +1,82 @@
+{
+ "items": {
+  "bc-u6-algebraic-prep-s01": {
+   "hash": "5044b2b59c58b263c130a60c832e7d3d420e031ec0e371326d0e1ade0ae2ba47",
+   "rev": 1
+  },
+  "bc-u6-algebraic-prep-s02": {
+   "hash": "d6cb62d2b88e2e1c814b7e5d90a831c14984a20808a0e5e116754b74a1ebc22c",
+   "rev": 1
+  },
+  "bc-u6-algebraic-prep-s03": {
+   "hash": "45389e08aa6264b8afe86bda2122bc6d37c41f3173cafb55c163cf48ce991bbf",
+   "rev": 1
+  },
+  "bc-u6-algebraic-prep-s04": {
+   "hash": "f56af54c1f41dfee8c76f66542474a682fd7a9a9dbd1796a24ffc01bcccfd21f",
+   "rev": 1
+  },
+  "bc-u6-algebraic-prep-s05": {
+   "hash": "3ebb63cc4a3032b4235ef247f6326d63293a99520c311d4879c4b7cdc2aae570",
+   "rev": 1
+  },
+  "bc-u6-algebraic-prep-s06": {
+   "hash": "f3620a44562bf0bb7378643c761bdc6ee1de32fa751b82695a30785492ad3085",
+   "rev": 1
+  },
+  "bc-u6-algebraic-prep-s07": {
+   "hash": "6d34c36c98b363182ae55b321f4f719b57d34b2361fac41e195ef3bb3f4eba8a",
+   "rev": 1
+  },
+  "bc-u6-algebraic-prep-s08": {
+   "hash": "294955921274da8c1684d49e94b42f149bee5cf906b8447471d0e099ebfacc0b",
+   "rev": 1
+  },
+  "bc-u6-algebraic-prep-s09": {
+   "hash": "45c62f5d1c1c6075ae7f59a0e843c4b6aaa2dbd6dfb081704d53a5b3ba20af8e",
+   "rev": 1
+  },
+  "bc-u6-algebraic-prep-s10": {
+   "hash": "665fe9574325f94e804f9d019915087bef38e416591b41ec6b6b39ae1e61abf0",
+   "rev": 1
+  },
+  "bc-u6-algebraic-prep-s11": {
+   "hash": "b757565e89016030cc193b8f30fd0251444512d879c7298db3f7ae630199f295",
+   "rev": 1
+  },
+  "bc-u6-algebraic-prep-s12": {
+   "hash": "ef57c47fc9d1d264403e2af4393a8655fa21cb510054d415603519f00fd086fa",
+   "rev": 1
+  },
+  "bc-u6-algebraic-prep-s13": {
+   "hash": "18a957bce5256a222ccce9f190b0ee67fa61960e5f1312aac0ac7b05e189b00c",
+   "rev": 1
+  },
+  "bc-u6-algebraic-prep-s14": {
+   "hash": "f98a7cdd08e5b0e3e81bd11a97916f2e23a9784c74b2a5a78e49f2a993b90250",
+   "rev": 1
+  },
+  "bc-u6-algebraic-prep-s15": {
+   "hash": "9118ec24501f5a83df511ee331d75608623f49dd7c702c37e735357aecc7f72f",
+   "rev": 1
+  },
+  "bc-u6-algebraic-prep-s16": {
+   "hash": "9bf20c22b55641473234f42106d23ed24793ce564cb679ab3763cbd0b12d2d85",
+   "rev": 1
+  }
+ },
+ "schema_version": 1,
+ "skill": "bc-u6-algebraic-prep",
+ "templates": {
+  "t1": {
+   "count": 120,
+   "digest": "85495126fdbe031057d7a0e89a73c7ddaa099126e220c7ae382868c9253da199",
+   "version": 1
+  },
+  "t2": {
+   "count": 120,
+   "digest": "af4e4f858863188f6457f4c43794ce9fe9cec74fe7bda6fdc8e648d570830b9f",
+   "version": 1
+  }
+ }
+}

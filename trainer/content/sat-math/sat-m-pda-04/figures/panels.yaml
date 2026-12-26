@@ -1,0 +1,32 @@
+schema_version: 1
+id: panels
+kind: scatterplot
+title: Solar panels and energy on one sunny day
+x_label: Number of panels
+y_label: Energy (kilowatt-hours)
+x:
+  min: 0
+  max: 12
+  step: 2
+y:
+  min: 0
+  max: 40
+  step: 5
+points:
+- x: 2
+  y: 15
+- x: 4
+  y: 25
+- x: 6
+  y: 20
+- x: 8
+  y: 30
+- x: 10
+  y: 35
+- x: 12
+  y: 40
+scale: 6
+x_scale: 24
+line:
+  slope: '2.5'
+  intercept: 10

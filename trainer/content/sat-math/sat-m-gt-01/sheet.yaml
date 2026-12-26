@@ -30,6 +30,187 @@ worked:
       - do: [{type: paragraph, text: 'Rule out 70. It is the pool and walk together.'}]
         why: 'The pool is not part of the walk.'
     answer: [{type: paragraph, text: '30, choice 3.'}]
+more:
+- level: easy
+  prompt:
+  - type: paragraph
+    text: A round trampoline has a surface of 49π square feet. A strip of padding goes once around its edge. How many feet long is the strip?
+  - type: paragraph
+    text: 1. \(14\pi\)
+  - type: paragraph
+    text: 2. \(7\pi\)
+  - type: paragraph
+    text: 3. \(49\pi\)
+  - type: paragraph
+    text: 4. \(98\pi\)
+  steps:
+  - do:
+    - type: paragraph
+      text: The area of a circle is pi times the radius squared, so the radius squared is 49 and the radius is 7.
+    why: Go back to the radius first.
+  - do:
+    - type: paragraph
+      text: The distance around is 2 times pi times 7, which is 14 pi, choice 1.
+    why: Every measure of a circle comes from its radius.
+  - do:
+    - type: paragraph
+      text: Rule out choice 2. It is pi times the radius.
+    why: The distance around uses the diameter, twice the radius.
+  - do:
+    - type: paragraph
+      text: Rule out choice 3. It repeats the area.
+    why: A strip around the edge is a length.
+  - do:
+    - type: paragraph
+      text: Rule out choice 4. It takes 49 as the radius.
+    why: 49 is the radius squared.
+  answer:
+  - type: paragraph
+    text: 14π feet, choice 1.
+- level: medium
+  prompt:
+  - type: paragraph
+    text: A jar of honey shaped like a cylinder, with radius 3 inches and height 10 inches, stands in a box 6 by 6 by 10 inches. How much room in the box is left around the jar, in cubic inches?
+  - type: paragraph
+    text: 1. \(90\pi\)
+  - type: paragraph
+    text: 2. \(360 - 90\pi\)
+  - type: paragraph
+    text: 3. \(360 - 360\pi\)
+  - type: paragraph
+    text: 4. \(36 - 9\pi\)
+  steps:
+  - do:
+    - type: paragraph
+      text: The box holds 6 times 6 times 10, which is 360.
+    why: Whole first.
+  - do:
+    - type: paragraph
+      text: The jar takes up pi times 9 times 10, which is 90 pi. The rest is 360 minus 90 pi, choice 2.
+    why: Take the part from the whole.
+  - do:
+    - type: paragraph
+      text: Rule out choice 1. It is the jar itself.
+    why: The question asks for what is left.
+  - do:
+    - type: paragraph
+      text: Rule out choice 3. It uses 6, the diameter, as the radius.
+    why: A radius is half of that.
+  - do:
+    - type: paragraph
+      text: Rule out choice 4. It compares areas of the two ends.
+    why: Room in a box is a volume.
+  answer:
+  - type: paragraph
+    text: Choice 2.
+- level: hard
+  prompt:
+  - type: paragraph
+    text: Each edge of a cube is made 50% longer. By what percent does the volume of the cube increase?
+  - type: paragraph
+    text: 1. 50
+  - type: paragraph
+    text: 2. 150
+  - type: paragraph
+    text: 3. 337.5
+  - type: paragraph
+    text: 4. 237.5
+  steps:
+  - do:
+    - type: paragraph
+      text: Each edge is multiplied by 1.5.
+    why: Turn the percent into a factor.
+  - do:
+    - type: paragraph
+      text: The volume is multiplied by 1.5 three times, 3.375. That is an increase of 237.5%, choice 4.
+    why: Volume uses three lengths.
+  - do:
+    - type: paragraph
+      text: Rule out choice 1. It is the increase of one edge.
+    why: All three dimensions grow.
+  - do:
+    - type: paragraph
+      text: Rule out choice 2. It adds 50 three times.
+    why: Factors multiply.
+  - do:
+    - type: paragraph
+      text: Rule out choice 3. It is the new volume as a percent of the old.
+    why: An increase takes away the 100%.
+  answer:
+  - type: paragraph
+    text: 237.5%, choice 4.
+- level: hard
+  prompt:
+  - type: paragraph
+    text: Three faces of a rectangular box that meet at one corner have areas of 12, 15 and 20 square centimeters. What is the volume of the box, in cubic centimeters?
+  - type: paragraph
+    text: 1. 47
+  - type: paragraph
+    text: 2. 94
+  - type: paragraph
+    text: 3. 60
+  - type: paragraph
+    text: 4. 3,600
+  steps:
+  - do:
+    - type: paragraph
+      text: The three areas are the products of the edges in pairs.
+    why: Name the edges a, b and c.
+  - do:
+    - type: paragraph
+      text: Multiplying all three gives a b c squared, which is 3,600. So the volume is 60, choice 3.
+    why: Each edge appears twice.
+  - do:
+    - type: paragraph
+      text: Rule out choices 1 and 2. They add areas, giving an area and not a volume.
+    why: Adding faces gives surface area.
+  - do:
+    - type: paragraph
+      text: Rule out choice 4. It is the square of the volume.
+    why: Take the square root.
+  answer:
+  - type: paragraph
+    text: 60, choice 3.
+- level: medium
+  prompt:
+  - type: paragraph
+    text: A puppet show platform has two levels. The lower one is a box 6 feet long, 4 feet wide and 1 foot high. The upper one is a box 6 feet long, 2 feet wide and 1 foot high, set on the lower one so that their long back sides make one flat wall. Every outside surface, the back included, will be carpeted, except the bottom. How many square feet of carpet are needed?
+  - type: paragraph
+    text: 1. 72
+  - type: paragraph
+    text: 2. 60
+  - type: paragraph
+    text: 3. 84
+  - type: paragraph
+    text: 4. 48
+  steps:
+  - do:
+    - type: paragraph
+      text: Seen from above, the two levels together cover a 6 by 4 floor space once, so the flat parts have 24 square feet.
+    why: What the upper level hides, its own top replaces.
+  - do:
+    - type: paragraph
+      text: The back is 6 by 2, 12. In front are two upright strips of 6 each, 12. Each end is a step shape of 4 + 2, so the ends give 12.
+    why: Look from one side at a time.
+  - do:
+    - type: paragraph
+      text: The total is 24 + 12 + 12 + 12 = 60, choice 2.
+    why: Only outside faces are counted, and the back is one of them.
+  - do:
+    - type: paragraph
+      text: Rule out choice 1. It adds both boxes without their bottoms, 44 and 28.
+    why: That counts the strip of the lower top that is hidden.
+  - do:
+    - type: paragraph
+      text: Rule out choice 3. It also counts the 24 square feet underneath.
+    why: The bottom is not carpeted.
+  - do:
+    - type: paragraph
+      text: Rule out choice 4. It takes the hidden strip of 12 from 72 twice.
+    why: The upper box's bottom was never counted.
+  answer:
+  - type: paragraph
+    text: 60 square feet, choice 2.
 traps:
   - id: wrong-measure
     wrong: 'Give an area for a distance around, a volume for a surface, or the length found on the way.'

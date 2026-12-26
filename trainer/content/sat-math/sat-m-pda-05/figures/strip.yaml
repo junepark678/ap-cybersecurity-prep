@@ -1,0 +1,47 @@
+schema_version: 1
+id: strip
+kind: geometry
+title: A rectangle cut into two rectangles
+scale: 36
+points:
+- id: A
+  x: 0
+  y: 0
+  label: A
+- id: E
+  x: 3
+  y: 0
+  label: E
+- id: B
+  x: 8
+  y: 0
+  label: B
+- id: C
+  x: 8
+  y: 4
+  label: C
+- id: F
+  x: 3
+  y: 4
+  label: F
+- id: D
+  x: 0
+  y: 4
+  label: D
+segments:
+- from: A
+  to: E
+  label: '3'
+- from: E
+  to: B
+  label: '5'
+- from: B
+  to: C
+- from: C
+  to: F
+- from: F
+  to: D
+- from: D
+  to: A
+- from: E
+  to: F

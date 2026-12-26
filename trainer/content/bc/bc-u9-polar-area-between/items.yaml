@@ -1,0 +1,169 @@
+schema_version: 1
+skill: bc-u9-polar-area-between
+items:
+  - id: bc-u9-polar-area-between-s01
+    rev: 1
+    difficulty: easy
+    est_seconds: 45
+    tags: {lo: [], code: null}
+    passage: null
+    stem:
+      - type: paragraph
+        text: 'For \(\alpha \le \theta \le \beta\), with \(\beta - \alpha \le 2\pi\), a region lies outside \(r = g(\theta)\) and inside \(r = f(\theta)\), where \(f(\theta) > g(\theta) > 0\). Which expression is its area?'
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - id: a
+          correct: true
+          content: [{type: math-display, tex: '\frac{1}{2}\int_{\alpha}^{\beta} \left(f(\theta)^{2} - g(\theta)^{2}\right) \, d\theta'}]
+          feedback: 'The outer sector area less the inner sector area.'
+        - id: b
+          correct: false
+          trap: square-of-difference
+          content: [{type: math-display, tex: '\frac{1}{2}\int_{\alpha}^{\beta} \left(f(\theta) - g(\theta)\right)^{2} \, d\theta'}]
+          feedback: 'Each radius is squared before the areas are subtracted.'
+        - id: c
+          correct: false
+          trap: wrong-limits
+          content: [{type: math-display, tex: '\int_{\alpha}^{\beta} \left(f(\theta)^{2} - g(\theta)^{2}\right) \, d\theta'}]
+          feedback: 'A sector has area \(\frac{1}{2}r^{2}\) for each unit of angle, so a half is missing.'
+        - id: d
+          correct: false
+          trap: square-of-difference
+          content: [{type: math-display, tex: '\int_{\alpha}^{\beta} \left(f(\theta) - g(\theta)\right)^{2} \, d\theta'}]
+          feedback: 'The half is missing, and each radius is squared before subtracting.'
+    explanation:
+      - type: paragraph
+        text: 'Each thin slice is a sector of radius \(f\) with a sector of radius \(g\) cut out of it.'
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: machine, hook: 'bc._u9_polar_area_between:s01'}
+  - id: bc-u9-polar-area-between-s02
+    rev: 1
+    difficulty: easy
+    est_seconds: 50
+    tags: {lo: [], code: null}
+    passage: null
+    stem:
+      - type: paragraph
+        text: 'A region lies outside \(r = 1\) and inside \(r = 3\), for \(0 \le \theta \le \pi\). Its area is \(k\pi\). What is k?'
+    answer:
+      kind: numeric
+      accept: ['4']
+      tolerance: null
+      entry: plain
+      unit: null
+      near:
+        - {value: '2', trap: square-of-difference, feedback: 'This squares the difference of the radii.'}
+        - {value: '8', trap: wrong-limits, feedback: 'The formula has a factor \(\frac{1}{2}\).'}
+        - {value: '9/2', trap: wrong-region, feedback: 'The inner half disc has not been taken away.'}
+    explanation:
+      - type: math-display
+        tex: '\frac{1}{2}\left(3^{2} - 1^{2}\right) \cdot \pi = 4\pi'
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: machine, hook: 'bc._u9_polar_area_between:s02'}
+  - id: bc-u9-polar-area-between-s03
+    rev: 1
+    difficulty: medium
+    est_seconds: 100
+    tags: {lo: [], code: null}
+    passage: null
+    stem:
+      - type: figure
+        src: figures/circle-outside-cardioid.svg
+        sha256: a4f428f1c9f13e9fc8f728a7be6db05f34ed56713d92160d6f1841be7538ab8a
+        alt: 'Polar graphs of the circle r = 3 cos θ, drawn dashed, and the cardioid r = 1 + cos θ, drawn solid. The part inside the circle and outside the cardioid is shaded.'
+        long_description: 'A dashed circle of diameter 3 lies to the right of the pole and passes through it. A solid heart-shaped curve reaches 2 to the right and has its point at the pole. The two curves cross once above and once below the horizontal axis. The crescent to the right, inside the circle and outside the heart-shaped curve, is shaded.'
+        caption: 'The graphs of r = 3 cos θ (dashed) and r = 1 + cos θ (solid).'
+      - type: paragraph
+        text: 'Which expression gives the area of the shaded region?'
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - id: a
+          correct: true
+          content: [{type: math-display, tex: '\frac{1}{2}\int_{-\frac{\pi}{3}}^{\frac{\pi}{3}} \left(\left(3\cos\theta\right)^{2} - \left(1 + \cos\theta\right)^{2}\right) \, d\theta'}]
+          feedback: 'The curves cross where \(\cos\theta = \frac{1}{2}\), and the circle is the outer curve between those angles.'
+        - id: b
+          correct: false
+          trap: square-of-difference
+          content: [{type: math-display, tex: '\frac{1}{2}\int_{-\frac{\pi}{3}}^{\frac{\pi}{3}} \left(3\cos\theta - 1 - \cos\theta\right)^{2} \, d\theta'}]
+          feedback: 'The limits are right, but each radius must be squared before subtracting.'
+        - id: c
+          correct: false
+          trap: wrong-limits
+          content: [{type: math-display, tex: '\frac{1}{2}\int_{-\frac{\pi}{2}}^{\frac{\pi}{2}} \left(\left(3\cos\theta\right)^{2} - \left(1 + \cos\theta\right)^{2}\right) \, d\theta'}]
+          feedback: 'These are the angles of the whole circle. Beyond \(\frac{\pi}{3}\) the cardioid is outside it.'
+        - id: d
+          correct: false
+          trap: wrong-limits
+          content: [{type: math-display, tex: '\frac{1}{2}\int_{-\frac{\pi}{2}}^{\frac{\pi}{2}} \left(3\cos\theta - 1 - \cos\theta\right)^{2} \, d\theta'}]
+          feedback: 'The limits are those of the circle, and the difference of the radii is squared.'
+    explanation:
+      - type: paragraph
+        text: 'Set \(3\cos\theta = 1 + \cos\theta\), so \(\cos\theta = \frac{1}{2}\). Between those angles the circle is farther out.'
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: machine, hook: 'bc._u9_polar_area_between:s03'}
+  - id: bc-u9-polar-area-between-s04
+    rev: 1
+    difficulty: hard
+    est_seconds: 120
+    tags: {lo: [], code: null}
+    passage: null
+    stem:
+      - type: paragraph
+        text: 'How many points do the curves \(r = 1\) and \(r = 2\sin 2\theta\) have in common?'
+    answer:
+      kind: numeric
+      accept: ['8']
+      tolerance: null
+      entry: plain
+      unit: null
+      near:
+        - {value: '4', trap: missed-points, feedback: 'The solutions of \(2\sin 2\theta = 1\) give only half of them. Points with \(r = -1\) lie on the circle too.'}
+        - {value: '2', trap: missed-points, feedback: 'All four petals cross the circle, each twice.'}
+    explanation:
+      - type: paragraph
+        text: 'The rose has four petals of length 2 and each crosses the circle of radius 1 twice. Solving \(2\sin 2\theta = 1\) misses the petals drawn with negative \(r\).'
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: machine, hook: 'bc._u9_polar_area_between:s04'}
+  - id: bc-u9-polar-area-between-s05
+    rev: 1
+    difficulty: hard
+    est_seconds: 180
+    tags: {lo: [], code: null}
+    passage: null
+    stem:
+      - type: paragraph
+        text: 'What is the area of the region inside both \(r = 1 + \cos\theta\) and \(r = 1 - \cos\theta\)?'
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - id: a
+          correct: true
+          content: [{type: math-inline, tex: '\frac{3\pi}{2} - 4'}]
+          feedback: 'On every ray the region ends at the curve nearer the pole, and there are four equal pieces.'
+        - id: b
+          correct: false
+          trap: wrong-region
+          content: [{type: math-inline, tex: '\frac{3\pi}{2} + 4'}]
+          feedback: 'This uses the curve farther from the pole on every ray. It is the area inside at least one of the curves.'
+        - id: c
+          correct: false
+          trap: wrong-region
+          content: [{type: math-inline, tex: '\frac{3\pi}{4} - 2'}]
+          feedback: 'This is one of two equal halves.'
+        - id: d
+          correct: false
+          trap: wrong-region
+          content: [{type: math-inline, tex: '\frac{3\pi}{4} + 2'}]
+          feedback: 'This is half of the area inside at least one of the curves. Inside both means inside the nearer curve on every ray.'
+    explanation:
+      - type: paragraph
+        text: 'For \(0 \le \theta \le \frac{\pi}{2}\) the curve \(1 - \cos\theta\) is nearer the pole, and there are four equal pieces.'
+      - type: math-display
+        tex: '4 \cdot \frac{1}{2}\int_{0}^{\frac{\pi}{2}} \left(1 - \cos\theta\right)^{2} \, d\theta = \frac{3\pi}{2} - 4'
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: machine, hook: 'bc._u9_polar_area_between:s05'}

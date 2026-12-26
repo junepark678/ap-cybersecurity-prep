@@ -34,6 +34,96 @@ worked:
     why: The listener would lose the name; the VPN provider could see it instead.
   answer:
   - {type: paragraph, text: 'That the customer visited a salary review site, but not what they read'}
+more:
+- level: easy
+  prompt:
+  - {type: paragraph, text: 'An intruder closes a butcher shop’s online orders and leaves a note: “My
+      faith teaches that selling this is wrong. I will not stand by.”'}
+  - {type: paragraph, text: 'Which motive does the note show?'}
+  - {type: paragraph, text: 1. Greed}
+  - {type: paragraph, text: 2. Revenge}
+  - {type: paragraph, text: 3. Beliefs}
+  - {type: paragraph, text: 4. Recognition}
+  steps:
+  - do:
+    - {type: paragraph, text: 'Look for what the writer wants to get: no money and no credit is asked
+        for.'}
+    why: That rules out choices 1 and 4.
+  - do:
+    - {type: paragraph, text: 'Look for a wrong done to the writer: none is named.'}
+    why: Revenge needs a grievance.
+  - do:
+    - {type: paragraph, text: 'Read the reason given: what the writer’s faith teaches.'}
+    why: A personal conviction is what the course calls beliefs.
+  answer:
+  - {type: paragraph, text: 3. Beliefs}
+- level: medium
+  prompt:
+  - {type: paragraph, text: 'A guest’s phone is set to join, without asking, any network it has joined
+      before. The guest once used one named Airport-Free. A network of that name now shows in a town café.'}
+  - {type: paragraph, text: 'What is the risk?'}
+  - {type: paragraph, text: '1. None, as the phone has joined that name before'}
+  - {type: paragraph, text: 2. The café is jamming the phone’s other networks}
+  - {type: paragraph, text: 3. HTTPS stops working on a network with a reused name}
+  - {type: paragraph, text: 4. The phone may join a copy of that network with nobody checking it}
+  steps:
+  - do:
+    - {type: paragraph, text: 'Ask what the phone compares: the name.'}
+    why: Anyone can give a network that name, so joining it before shows nothing about this one. Choice
+      1 fails.
+  - do:
+    - {type: paragraph, text: Look for signs of noise or of broken encryption.}
+    why: Neither is described, and a name does not change how HTTPS works, so 2 and 3 fail.
+  - do:
+    - {type: paragraph, text: 'Ask who would be checking the name: nobody.'}
+    why: The check a person would make is skipped, so choice 4 fits.
+  answer:
+  - {type: paragraph, text: 4. A copy could be joined unnoticed. Forget old networks or turn off automatic
+      joining.}
+- level: hard
+  prompt:
+  - {type: paragraph, text: Guests’ phones at a diner lose Wi-Fi each time the old microwave in the kitchen
+      runs. They come back when it stops. The cabled register is fine.}
+  - {type: paragraph, text: 'Is this jamming by an adversary?'}
+  - {type: paragraph, text: '1. No, since the noise comes from an appliance and nobody is using it to
+      block anyone'}
+  - {type: paragraph, text: '2. Yes, since wireless devices fail while the cabled one works'}
+  - {type: paragraph, text: '3. Yes, since the failures come and go with a source of noise'}
+  - {type: paragraph, text: '4. No, since the cabled register would fail too in a real attack'}
+  steps:
+  - do:
+    - {type: paragraph, text: 'Note the pattern: wireless fails and cable works, in step with one machine.'}
+    why: That shows radio interference. It is the pattern jamming makes too.
+  - do:
+    - {type: paragraph, text: 'Ask what else the term needs: someone doing it on purpose.'}
+    why: An old appliance in daily use is not an adversary, so 2 and 3 go too far.
+  - do:
+    - {type: paragraph, text: 'Test choice 4: a cable does not use the radio.'}
+    why: Radio noise leaves it alone in an attack as well, so that reason is wrong.
+  answer:
+  - {type: paragraph, text: '1. No. It is interference to fix, by repairing or moving the microwave'}
+- level: hard
+  prompt:
+  - {type: paragraph, text: 'A traveler on a hotel’s open Wi-Fi turns on a trusted VPN and then signs
+      in to a small club’s site whose address begins http, not https.'}
+  - {type: paragraph, text: 'Where could the password be read?'}
+  - {type: paragraph, text: '1. On the hotel’s Wi-Fi, and nowhere else'}
+  - {type: paragraph, text: 2. From the VPN company onward to the site}
+  - {type: paragraph, text: '3. Nowhere, since the VPN encrypts it'}
+  - {type: paragraph, text: 4. Only on the traveler’s own phone}
+  steps:
+  - do:
+    - {type: paragraph, text: 'Trace the first leg, from the phone to the VPN company.'}
+    why: The VPN encrypts it, so the hotel cannot read it. Choice 1 fails.
+  - do:
+    - {type: paragraph, text: 'Trace the second leg, from the VPN company to the site.'}
+    why: The site uses http, so nothing encrypts the password once it leaves the tunnel.
+  - do:
+    - {type: paragraph, text: Choose the answer that covers both legs.}
+    why: The VPN company and others between it and the site could read it, so 3 and 4 are wrong.
+  answer:
+  - {type: paragraph, text: 2. From the VPN company onward to the site. A VPN covers the trip to its operator
+      and no further}
 traps:
 - {id: one-sign, wrong: 'Calling something an attack from one sign, such as a repeated name or a dropped connection.', right: 'Look for the combination: a copied name on an unknown access point, or wireless failing as a group while cables work.'}
 - {id: one-clue, wrong: 'Judging skill or motive from one clue, such as a slogan or a bought kit.', right: 'Judge skill by what was done with the tools, and motive by what was wanted.'}

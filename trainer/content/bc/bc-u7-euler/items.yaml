@@ -1,0 +1,636 @@
+schema_version: 1
+skill: bc-u7-euler
+items:
+- id: bc-u7-euler-s01
+  rev: 1
+  difficulty: easy
+  est_seconds: 80
+  tags: {lo: [], code: null}
+  passage: null
+  stem:
+  - type: paragraph
+    text: The function \(f\) has \(f(1) = 4\). The table gives values of its derivative.
+  - type: table
+    columns:
+    - \(x\)
+    - \(1\)
+    - \(1.5\)
+    - \(2\)
+    rows:
+    - - \(f'(x)\)
+      - \(2\)
+      - \(3\)
+      - \(5\)
+  - type: paragraph
+    text: Use Euler's method with 2 steps of equal size to approximate \(f(2)\).
+  answer:
+    kind: numeric
+    accept:
+    - '6.5'
+    tolerance: null
+    entry: plain
+    unit: null
+    near:
+    - {value: '8', trap: old-slope, feedback: This uses the slopes at the ends of the steps. Each step takes the slope where it begins.}
+    - {value: '9', trap: step-size, feedback: 'Each slope is multiplied by the step size, \(0.5\).'}
+    - {value: '5', trap: step-size, feedback: This is one step. Two steps of size \(0.5\) reach 2.}
+  explanation:
+  - type: math-display
+    tex: f(2) \approx 4 + 0.5 \cdot 2 + 0.5 \cdot 3 = 6.5
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: machine, hook: 'bc.u7_euler:s01'}
+- id: bc-u7-euler-s02
+  rev: 1
+  difficulty: medium
+  est_seconds: 70
+  tags: {lo: [], code: null}
+  passage: null
+  stem:
+  - type: paragraph
+    text: A solution of \(\frac{dy}{dx} = g(x)\) is increasing and concave down for \(0 \le x \le 2\). Euler's method starting at \(x = 0\) gives \(E_2\) with 2 steps and \(E_4\) with 4 steps for \(y(2)\).
+  - type: paragraph
+    text: Which order do these numbers have?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - {id: a, correct: true, content: [{type: math-inline, tex: y(2) < E_4 < E_2}], feedback: 'Each step takes the slope at its left end, and the slope is falling. Shorter steps follow the fall more closely.'}
+    - {id: b, correct: false, trap: concave-side, content: [{type: math-inline, tex: E_2 < E_4 < y(2)}], feedback: This is the order for a solution that is concave up.}
+    - {id: c, correct: false, trap: step-size, content: [{type: math-inline, tex: y(2) < E_2 < E_4}], feedback: 'More steps bring the value closer to the solution, not farther.'}
+    - {id: d, correct: false, trap: concave-side, content: [{type: math-inline, tex: E_4 < E_2 < y(2)}], feedback: 'A falling slope taken at the left end of each step is too large, so both values are too large.'}
+  explanation:
+  - type: paragraph
+    text: Concave down means the slope is falling, so each step uses a slope that is too large. The values with more steps are nearer.
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: bc-u7-euler-s03
+  rev: 1
+  difficulty: medium
+  est_seconds: 80
+  tags: {lo: [], code: null}
+  passage: null
+  stem:
+  - type: paragraph
+    text: The function \(y\) solves \(\frac{dy}{dx} = x + y\) with \(y(1) = 3\). One step of Euler's method of size \(h\) gives the approximation \(3.8\).
+  - type: paragraph
+    text: What is \(h\)?
+  answer:
+    kind: numeric
+    accept:
+    - '0.2'
+    tolerance: null
+    entry: plain
+    unit: null
+    near:
+    - {value: '0.8', trap: step-size, feedback: 'This is the change in \(y\). Divide it by the slope, 4.'}
+    - {value: '0.267', trap: old-slope, feedback: 'This divides \(0.8\) by 3, the value of \(y\). The slope is \(x + y = 4\).'}
+  explanation:
+  - type: math-display
+    tex: 3 + h(1 + 3) = 3.8 \Rightarrow h = 0.2
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: machine, hook: 'bc.u7_euler:s03'}
+- id: bc-u7-euler-s04
+  rev: 1
+  difficulty: hard
+  est_seconds: 120
+  tags: {lo: [], code: null}
+  passage: null
+  stem:
+  - type: paragraph
+    text: Consider \(\frac{dy}{dx} = x - y\).
+  - type: paragraph
+    text: For which value of \(y(0)\) does Euler's method give the exact value of the solution after every step, whatever the step size?
+  answer:
+    kind: numeric
+    accept:
+    - '-1'
+    tolerance: null
+    entry: plain
+    unit: null
+    near:
+    - {value: '0', trap: concave-side, feedback: This makes the first slope 0. The solution through it still bends.}
+    - {value: '1', trap: concave-side, feedback: 'With \(y(0) = 1\) the first slope is \(-1\), but the slope then changes.'}
+  explanation:
+  - type: paragraph
+    text: Euler's method is exact when the solution is a straight line, since each tangent line is then the solution.
+  - type: math-display
+    tex: \frac{d^{2}y}{dx^{2}} = 1 - (x - y) = 0 \Rightarrow y = x - 1
+  - type: paragraph
+    text: That line has \(y(0) = -1\).
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: machine, hook: 'bc.u7_euler:s04'}
+- id: bc-u7-euler-s05
+  rev: 1
+  difficulty: hard
+  est_seconds: 100
+  tags: {lo: [], code: null}
+  passage: null
+  stem:
+  - type: paragraph
+    text: Let \(y = f(x)\) be the solution of \(\frac{dy}{dx} = x - y^{2}\) with \(f(2) = 1\). The second derivative of \(f\) does not change sign for \(2 \le x \le 2.2\).
+  - type: paragraph
+    text: The line tangent to the graph of \(f\) at \(x = 2\) is used to approximate \(f(2.2)\). Which gives the approximation and says how it compares with \(f(2.2)\)?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - {id: a, correct: true, content: [{type: paragraph, text: 'The approximation is \(1.2\), and it is too large.'}], feedback: 'The slope is 1. The second derivative is 1 minus 2y times the slope, which is negative, so the tangent line lies above the graph.'}
+    - {id: b, correct: false, trap: concave-side, content: [{type: paragraph, text: 'The approximation is \(1.2\), and it is too small.'}], feedback: 'The derivative of the right side is \(1 - 2y\frac{dy}{dx}\), which is \(-1\) at the point. The y term carries dy/dx.'}
+    - {id: c, correct: false, trap: step-size, content: [{type: paragraph, text: 'The approximation is \(2\), and it is too large.'}], feedback: 'The slope 1 is multiplied by the change in x, which is 0.2.'}
+    - {id: d, correct: false, trap: step-size, content: [{type: paragraph, text: 'The approximation is \(2\), and it is too small.'}], feedback: 'The slope is multiplied by 0.2, and the second derivative at the point is negative.'}
+  explanation:
+  - type: paragraph
+    text: The slope at \((2, 1)\) is \(2 - 1 = 1\), so the line is \(y = 1 + (x - 2)\). Differentiate the equation for the bend.
+  - type: math-display
+    tex: \frac{d^{2}y}{dx^{2}} = 1 - 2y\frac{dy}{dx} = 1 - 2(1)(1) = -1
+  - type: paragraph
+    text: The graph is concave down, so it lies below its tangent line.
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: machine, hook: 'bc.u7_euler:s05'}
+- id: bc-u7-euler-s06
+  rev: 1
+  difficulty: easy
+  est_seconds: 60
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: paragraph
+    text: Euler's method is used on \(\frac{dy}{dx} = x + y\).
+  - type: paragraph
+    text: Which statement explains why the second step does not use the slope of the first step again?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - type: paragraph
+        text: The slope given by the equation depends on the point, and the first step has moved to a new one.
+      feedback: Each step reads \(x + y\) where it starts.
+    - id: b
+      correct: false
+      content:
+      - type: paragraph
+        text: 'The first step ends at a point that is, in general, not on the solution curve.'
+      feedback: 'True, and it is why the later slopes are only estimates. It is not the reason for a new slope: the equation gives a slope for each point, and the point has changed.'
+    - id: c
+      correct: false
+      trap: old-slope
+      content:
+      - type: paragraph
+        text: 'Each step uses the slope at its far end, and the two steps have different far ends.'
+      feedback: 'Each step uses the slope at the point where it starts. The second step starts where the first one ended, and that is why it reads a new slope.'
+    - id: d
+      correct: false
+      content:
+      - type: paragraph
+        text: The step size gets smaller after each step, so the slope has to change.
+      feedback: All the steps here have one size.
+  explanation:
+  - type: paragraph
+    text: Euler's method follows the slope at the current point for one step, then looks again.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: blind
+- id: bc-u7-euler-s07
+  rev: 1
+  difficulty: easy
+  est_seconds: 70
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: figure
+    src: figures/polygon.svg
+    sha256: 3a5b46f9139ca228bec6215d1a51fd81f64cebeed827670c6475abac8734d15f
+    alt: Points joined by straight segments, at x = 0, 1, 2 and 3.
+    long_description: The points are (0, 1), (1, 2), (2, 4), (3, 8), each joined to the next by a straight segment.
+    caption: Euler's method with step size 1.
+  - type: paragraph
+    text: The figure shows the points that Euler's method gives with step size 1, starting at \((0, 1)\).
+  - type: paragraph
+    text: Which equation was used?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - type: math-inline
+        tex: \frac{dy}{dx} = y
+      feedback: The slopes of the segments are 1, 2 and 4, the value of \(y\) where each starts.
+    - id: b
+      correct: false
+      content:
+      - type: math-inline
+        tex: \frac{dy}{dx} = x + 1
+      feedback: This gives the slopes 1, 2 and 3.
+    - id: c
+      correct: false
+      content:
+      - type: math-inline
+        tex: \frac{dy}{dx} = x^{2} + 1
+      feedback: This gives the slopes 1, 2 and 5.
+    - id: d
+      correct: false
+      content:
+      - type: math-inline
+        tex: \frac{dy}{dx} = 2x + 1
+      feedback: This gives the slopes 1, 3 and 5.
+  explanation:
+  - type: paragraph
+    text: The slope of each segment is the slope of the equation at its left end.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: machine
+    hook: bc.u7_euler:s07
+- id: bc-u7-euler-s08
+  rev: 1
+  difficulty: easy
+  est_seconds: 45
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: paragraph
+    text: One step of Euler's method takes the point \((0, 2)\) to \((0.4, 3.4)\).
+  - type: paragraph
+    text: What is the value of \(\frac{dy}{dx}\) at \((0, 2)\)?
+  answer:
+    kind: numeric
+    accept:
+    - '3.5'
+    tolerance: null
+    entry: plain
+    unit: null
+    near:
+    - value: '1.4'
+      trap: step-size
+      feedback: This is the change in \(y\). Divide it by the step, 0.4.
+    - value: '8.5'
+      feedback: This is \(\frac{3.4}{0.4}\). Only the change in \(y\), 1.4, is divided by the step.
+  explanation:
+  - type: paragraph
+    text: \(\frac{3.4 - 2}{0.4} = 3.5\).
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: machine
+    hook: bc.u7_euler:s08
+- id: bc-u7-euler-s09
+  rev: 1
+  difficulty: medium
+  est_seconds: 90
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: paragraph
+    text: Euler's method with \(n\) equal steps of size \(h\) is used on \(\frac{dy}{dx} = g(x)\) from \(y(a) = 0\) to \(x = b\).
+  - type: paragraph
+    text: Which is the number that it gives?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - type: paragraph
+        text: The left Riemann sum of \(g\) on \([a, b]\) with \(n\) subintervals
+      feedback: Step \(k\) adds \(h\,g\) at its left end.
+    - id: b
+      correct: false
+      trap: old-slope
+      content:
+      - type: paragraph
+        text: The right Riemann sum of \(g\) on \([a, b]\) with \(n\) subintervals
+      feedback: Each step reads the slope where it starts, not where it ends.
+    - id: c
+      correct: false
+      content:
+      - type: paragraph
+        text: The trapezoidal sum of \(g\) on \([a, b]\) with \(n\) subintervals
+      feedback: A step uses one slope, not the average of two.
+    - id: d
+      correct: false
+      content:
+      - type: paragraph
+        text: The integral \(\int_{a}^{b} g(x)\,dx\), for every \(n\)
+      feedback: That is the exact solution, which the method only estimates.
+  explanation:
+  - type: paragraph
+    text: \(y\) after \(n\) steps is \(h\left(g(a) + g(a + h) + \cdots + g(b - h)\right)\).
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: blind
+- id: bc-u7-euler-s10
+  rev: 1
+  difficulty: medium
+  est_seconds: 110
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: paragraph
+    text: \(\frac{dy}{dx} = F(x, y)\) with \(y(0) = 1\). The table gives values of \(F(x, y)\).
+  - type: table
+    columns:
+    - \(F(x, y)\)
+    - \(x = 0\)
+    - \(x = 0.5\)
+    - \(x = 1\)
+    rows:
+    - - \(y = 1\)
+      - \(2\)
+      - \(3\)
+      - \(4\)
+    - - \(y = 2\)
+      - \(4\)
+      - \(6\)
+      - \(7\)
+    - - \(y = 3\)
+      - \(8\)
+      - \(9\)
+      - \(10\)
+  - type: paragraph
+    text: What does Euler's method with 2 steps of equal size give for \(y(1)\)?
+  answer:
+    kind: numeric
+    accept:
+    - '5'
+    tolerance: null
+    entry: plain
+    unit: null
+    near:
+    - value: '3.5'
+      feedback: 'The second slope is \(F(0.5, 2)\): the first step has moved \(y\) to 2, so read the row \(y = 2\).'
+    - value: '3'
+      trap: old-slope
+      feedback: This uses the slope \(F(0, 1) = 2\) for both steps.
+    - value: '12'
+      trap: step-size
+      feedback: Each slope is multiplied by the step size 0.5 before it is added.
+  explanation:
+  - type: paragraph
+    text: \(y_1 = 1 + 0.5 \cdot F(0, 1) = 2\), and \(y_2 = 2 + 0.5 \cdot F(0.5, 2) = 5\).
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: machine
+    hook: bc.u7_euler:s10
+- id: bc-u7-euler-s11
+  rev: 1
+  difficulty: medium
+  est_seconds: 90
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: paragraph
+    text: Euler's method with \(n\) equal steps estimates \(y(1)\) for \(\frac{dy}{dx} = y\), \(y(0) = 1\).
+  - type: paragraph
+    text: What number do the estimates approach as \(n \to \infty\)? Give a decimal to three places.
+  answer:
+    kind: numeric
+    accept:
+    - '2.718'
+    tolerance: '0.001'
+    entry: plain
+    unit: null
+    near:
+    - value: '2'
+      trap: step-size
+      feedback: This is the estimate with one step. Smaller steps follow the solution \(e^{x}\) more closely.
+  explanation:
+  - type: paragraph
+    text: The estimate is \(\left(1 + \frac{1}{n}\right)^{n}\), which approaches \(y(1) = e \approx 2.718\).
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: machine
+    hook: bc.u7_euler:s11
+- id: bc-u7-euler-s12
+  rev: 1
+  difficulty: easy
+  est_seconds: 90
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: figure
+    src: figures/tangent.svg
+    sha256: 6684ee3f25bdb49d84f479c5192a8f6936825244803d7f3c80858a9b98369ae0
+    alt: A rising curve and a dashed tangent line that touches it at x = 1.
+    long_description: The solid curve y = f(x) rises through (1, 0.5) and ends at (3, 4.5). The dashed line touches it at (1, 0.5) and ends at (3, 2.5).
+    caption: A solution and a tangent line.
+  - type: paragraph
+    text: The graph shows a solution \(f\) and its tangent line at \(x = 1\). One step of Euler's method goes from \(x = 1\) to \(x = 3\) and gives the estimate \(E\) of \(f(3)\).
+  - type: paragraph
+    text: What is \(E - f(3)\)?
+  answer:
+    kind: numeric
+    accept:
+    - '-2'
+    tolerance: null
+    entry: plain
+    unit: null
+    near:
+    - value: '2'
+      feedback: 'This is \(f(3) - E\). The estimate, 2.5, comes first.'
+    - value: '2.5'
+      feedback: 'This is the estimate \(E\). Subtract \(f(3) = 4.5\).'
+  explanation:
+  - type: paragraph
+    text: One step follows the tangent line to 2.5, and the curve is at 4.5.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: machine
+    hook: bc.u7_euler:s12
+- id: bc-u7-euler-s13
+  rev: 1
+  difficulty: hard
+  est_seconds: 100
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: paragraph
+    text: Euler's method with step size \(h\) is used on \(\frac{dy}{dx} = -3y\) with \(y(0) = 4\).
+  - type: paragraph
+    text: What is the largest \(h\) for which no value is negative? Give a decimal to three places.
+  answer:
+    kind: numeric
+    accept:
+    - '0.333'
+    tolerance: '0.001'
+    entry: plain
+    unit: null
+    near:
+    - value: '0.667'
+      feedback: Up to this size the values shrink in size, but they change sign after \(h = \frac{1}{3}\).
+    - value: '0.25'
+      feedback: The first value does not set the size. Each step multiplies \(y\) by \(1 - 3h\).
+  explanation:
+  - type: paragraph
+    text: Each step gives \(y_{new} = (1 - 3h)y\), which needs \(1 - 3h \ge 0\).
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: machine
+    hook: bc.u7_euler:s13
+- id: bc-u7-euler-s14
+  rev: 1
+  difficulty: hard
+  est_seconds: 110
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: paragraph
+    text: \(\frac{dy}{dx} = 1 + y^{2}\) with \(y(0) = 1\). Euler's method gives a value below \(y(0.2)\).
+  - type: paragraph
+    text: Which argument explains this?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - type: paragraph
+        text: \(y'' = 2y\,y'\) is positive here, so the solution is concave up and lies above each of its tangent lines.
+      feedback: The first step is along a tangent line, and later steps start too low with slopes too small.
+    - id: b
+      correct: false
+      trap: concave-side
+      content:
+      - type: paragraph
+        text: \(y' = 1 + y^{2}\) is positive, so \(y\) goes up, and Euler's method always ends below a function that goes up.
+      feedback: \(y = \sqrt{x}\) goes up for \(x > 0\), and from \(x = 1\) a step of Euler's method ends above it.
+    - id: c
+      correct: false
+      content:
+      - type: paragraph
+        text: \(1 + y^{2}\) is at least 1, so the true slope is larger than every slope that the method uses.
+      feedback: A lower bound on the slope does not compare the two.
+    - id: d
+      correct: false
+      trap: concave-side
+      content:
+      - type: paragraph
+        text: The second derivative of \(1 + y^{2}\) with respect to \(y\) is 2, so the method underestimates.
+      feedback: Concavity of the solution in \(x\) decides, which is \(y''\).
+  explanation:
+  - type: paragraph
+    text: 'Differentiate the equation: \(y'''' = 2y\,y''\).'
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: blind
+- id: bc-u7-euler-s15
+  rev: 1
+  difficulty: hard
+  est_seconds: 130
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: paragraph
+    text: \(\frac{dy}{dx} = g(x)\) and \(y(0) = 0\). The table gives values of \(g\).
+  - type: table
+    columns:
+    - \(x\)
+    - \(0\)
+    - \(0.5\)
+    - \(1\)
+    - \(1.5\)
+    rows:
+    - - \(g(x)\)
+      - \(1\)
+      - \(4\)
+      - \(5\)
+      - \(11\)
+  - type: paragraph
+    text: Euler's method estimates \(y(2)\). By how much does the value with 4 steps exceed the value with 2 steps? Give a fraction or a decimal.
+  answer:
+    kind: numeric
+    accept:
+    - '4.5'
+    tolerance: null
+    entry: plain
+    unit: null
+    near:
+    - value: '15'
+      trap: step-size
+      feedback: This adds the slopes at 0.5 and 1.5 without the step size.
+    - value: '7.5'
+      trap: step-size
+      feedback: The 2 steps have size 1, not 0.5.
+  explanation:
+  - type: paragraph
+    text: Four steps give \(0.5(1 + 4 + 5 + 11) = 10.5\), and two give \(1 \cdot (1 + 5) = 6\).
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: machine
+    hook: bc.u7_euler:s15
+- id: bc-u7-euler-s16
+  rev: 1
+  difficulty: hard
+  est_seconds: 150
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: paragraph
+    text: For \(\frac{dy}{dx} = y\) with \(y(0) = 2\), Euler's method is used to estimate \(y(h)\) with one step and with two equal steps.
+  - type: paragraph
+    text: The two estimates differ by 0.32. What is \(h > 0\)?
+  answer:
+    kind: numeric
+    accept:
+    - '0.8'
+    tolerance: null
+    entry: plain
+    unit: null
+    near:
+    - value: '0.64'
+      feedback: This takes the difference to be \(\frac{h}{2}\). Two steps give \(2\left(1 + \frac{h}{2}\right)^{2}\).
+  explanation:
+  - type: paragraph
+    text: \(2\left(1 + \frac{h}{2}\right)^{2} - 2(1 + h) = \frac{h^{2}}{2} = 0.32\), so \(h = 0.8\).
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: machine
+    hook: bc.u7_euler:s16

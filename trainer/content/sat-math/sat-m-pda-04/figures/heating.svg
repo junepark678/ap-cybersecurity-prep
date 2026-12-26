@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="406" height="462" viewBox="0 0 406 462" role="img" font-family="sans-serif" font-size="12">
+<title>Heating oil used by a house</title>
+<rect width="406" height="462" fill="#ffffff"/>
+<g id="frame" data-kind="scatterplot" data-ymin="0" data-ymax="45" data-left="62" data-top="40" data-scale="8" data-xmin="0" data-xmax="16" data-xscale="20">
+<text class="title" x="62" y="22" font-weight="bold" fill="#111111">Heating oil used by a house</text>
+<g class="grid" stroke="#d0d0d0" stroke-width="0.6">
+<line x1="62" y1="400" x2="382" y2="400"/>
+<line x1="62" y1="360" x2="382" y2="360"/>
+<line x1="62" y1="320" x2="382" y2="320"/>
+<line x1="62" y1="280" x2="382" y2="280"/>
+<line x1="62" y1="240" x2="382" y2="240"/>
+<line x1="62" y1="200" x2="382" y2="200"/>
+<line x1="62" y1="160" x2="382" y2="160"/>
+<line x1="62" y1="120" x2="382" y2="120"/>
+<line x1="62" y1="80" x2="382" y2="80"/>
+<line x1="62" y1="40" x2="382" y2="40"/>
+<line x1="62" y1="40" x2="62" y2="400"/>
+<line x1="102" y1="40" x2="102" y2="400"/>
+<line x1="142" y1="40" x2="142" y2="400"/>
+<line x1="182" y1="40" x2="182" y2="400"/>
+<line x1="222" y1="40" x2="222" y2="400"/>
+<line x1="262" y1="40" x2="262" y2="400"/>
+<line x1="302" y1="40" x2="302" y2="400"/>
+<line x1="342" y1="40" x2="342" y2="400"/>
+<line x1="382" y1="40" x2="382" y2="400"/>
+</g>
+<g class="axes" stroke="#111111" stroke-width="1.4" fill="none">
+<line x1="62" y1="400" x2="382" y2="400"/>
+<line x1="62" y1="40" x2="62" y2="400"/>
+</g>
+<g class="ticks" fill="#111111" text-anchor="end">
+<text x="54" y="404">0</text>
+<text x="54" y="324">10</text>
+<text x="54" y="244">20</text>
+<text x="54" y="164">30</text>
+<text x="54" y="84">40</text>
+</g>
+<g class="ticks" fill="#111111" text-anchor="middle">
+<text x="62" y="418">0</text>
+<text x="102" y="418">2</text>
+<text x="142" y="418">4</text>
+<text x="182" y="418">6</text>
+<text x="222" y="418">8</text>
+<text x="262" y="418">10</text>
+<text x="302" y="418">12</text>
+<text x="342" y="418">14</text>
+<text x="382" y="418">16</text>
+</g>
+<line class="fit" data-slope="-2" data-intercept="40" x1="62" y1="80" x2="382" y2="336" stroke="#111111" stroke-width="1.6" stroke-dasharray="7 4"/>
+<circle class="mark" data-x="2" data-y="35" cx="102" cy="120" r="4" fill="#111111" stroke="#111111" stroke-width="1.6"/>
+<circle class="mark" data-x="4" data-y="35" cx="142" cy="120" r="4" fill="#111111" stroke="#111111" stroke-width="1.6"/>
+<circle class="mark" data-x="6" data-y="25" cx="182" cy="200" r="4" fill="#111111" stroke="#111111" stroke-width="1.6"/>
+<circle class="mark" data-x="8" data-y="25" cx="222" cy="200" r="4" fill="#111111" stroke="#111111" stroke-width="1.6"/>
+<circle class="mark" data-x="10" data-y="20" cx="262" cy="240" r="4" fill="#111111" stroke="#111111" stroke-width="1.6"/>
+<circle class="mark" data-x="12" data-y="15" cx="302" cy="280" r="4" fill="#111111" stroke="#111111" stroke-width="1.6"/>
+<circle class="mark" data-x="14" data-y="15" cx="342" cy="280" r="4" fill="#111111" stroke="#111111" stroke-width="1.6"/>
+<circle class="mark" data-x="16" data-y="5" cx="382" cy="360" r="4" fill="#111111" stroke="#111111" stroke-width="1.6"/>
+<text class="x-title" x="222" y="444" text-anchor="middle" fill="#111111">Outdoor temperature (°C)</text>
+<text class="y-title" x="62" y="34" text-anchor="start" fill="#111111" font-style="italic">Oil used in a day (liters)</text>
+</g>
+</svg>

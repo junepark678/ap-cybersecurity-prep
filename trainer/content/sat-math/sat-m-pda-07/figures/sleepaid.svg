@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="381" height="364" viewBox="0 0 381 364" role="img" font-family="sans-serif" font-size="12">
+<title>Results of a trial of a night-time routine</title>
+<rect width="381" height="364" fill="#ffffff"/>
+<g id="frame" data-kind="bar-graph" data-ymin="0" data-ymax="80" data-left="62" data-top="62" data-scale="3" data-count="2" data-catw="56">
+<text class="title" x="62" y="22" font-weight="bold" fill="#111111">Results of a trial of a night-time routine</text>
+<g class="grid" stroke="#d0d0d0" stroke-width="0.6">
+<line x1="62" y1="302" x2="174" y2="302"/>
+<line x1="62" y1="278" x2="174" y2="278"/>
+<line x1="62" y1="254" x2="174" y2="254"/>
+<line x1="62" y1="230" x2="174" y2="230"/>
+<line x1="62" y1="206" x2="174" y2="206"/>
+<line x1="62" y1="182" x2="174" y2="182"/>
+<line x1="62" y1="158" x2="174" y2="158"/>
+<line x1="62" y1="134" x2="174" y2="134"/>
+<line x1="62" y1="110" x2="174" y2="110"/>
+<line x1="62" y1="86" x2="174" y2="86"/>
+<line x1="62" y1="62" x2="174" y2="62"/>
+</g>
+<g class="axes" stroke="#111111" stroke-width="1.4" fill="none">
+<line x1="62" y1="302" x2="174" y2="302"/>
+<line x1="62" y1="62" x2="62" y2="302"/>
+</g>
+<g class="ticks" fill="#111111" text-anchor="end">
+<text x="54" y="306">0</text>
+<text x="54" y="282">8</text>
+<text x="54" y="258">16</text>
+<text x="54" y="234">24</text>
+<text x="54" y="210">32</text>
+<text x="54" y="186">40</text>
+<text x="54" y="162">48</text>
+<text x="54" y="138">56</text>
+<text x="54" y="114">64</text>
+<text x="54" y="90">72</text>
+<text x="54" y="66">80</text>
+</g>
+<g class="ticks" fill="#111111" text-anchor="middle">
+<text x="90" y="320">Routine</text>
+<text x="146" y="320">Without</text>
+</g>
+<rect class="bar" data-series="s0" data-category="Routine" data-value="48" x="72.64" y="158" width="17.36" height="144" fill="#555555" stroke="#111111" stroke-width="1"/>
+<rect class="bar" data-series="s0" data-category="Without" data-value="24" x="128.64" y="230" width="17.36" height="72" fill="#555555" stroke="#111111" stroke-width="1"/>
+<rect class="bar" data-series="s1" data-category="Routine" data-value="32" x="90" y="206" width="17.36" height="96" fill="#bdbdbd" stroke="#111111" stroke-width="1"/>
+<rect class="bar" data-series="s1" data-category="Without" data-value="32" x="146" y="206" width="17.36" height="96" fill="#bdbdbd" stroke="#111111" stroke-width="1"/>
+<text class="x-title" x="118" y="346" text-anchor="middle" fill="#111111">Group</text>
+<text class="y-title" x="62" y="56" text-anchor="start" fill="#111111" font-style="italic">Number of people</text>
+<rect class="swatch" x="62" y="30" width="12" height="12" fill="#555555" stroke="#111111" stroke-width="1"/>
+<text class="legend" x="80" y="40" fill="#111111">Fell asleep sooner</text>
+<rect class="swatch" x="222" y="30" width="12" height="12" fill="#bdbdbd" stroke="#111111" stroke-width="1"/>
+<text class="legend" x="240" y="40" fill="#111111">Did not</text>
+</g>
+</svg>

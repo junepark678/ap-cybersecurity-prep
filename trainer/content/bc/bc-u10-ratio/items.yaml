@@ -1,0 +1,145 @@
+schema_version: 1
+skill: bc-u10-ratio
+items:
+  - id: bc-u10-ratio-s01
+    rev: 1
+    difficulty: easy
+    est_seconds: 45
+    tags: {lo: [], code: null}
+    passage: null
+    stem:
+      - type: paragraph
+        text: 'No term of the series \(\sum_{n=1}^{\infty} a_{n}\) is 0, and \(\lim_{n \to \infty} \left|\dfrac{a_{n+1}}{a_{n}}\right| = \dfrac{1}{2}\).'
+      - type: paragraph
+        text: 'Which of these must be true?'
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - id: a
+          correct: true
+          content: [{type: paragraph, text: 'The series converges absolutely.'}]
+          feedback: 'The limit of the ratio of sizes is below 1, which is what the ratio test asks for.'
+        - id: b
+          correct: false
+          trap: not-the-limit
+          content: [{type: paragraph, text: 'The terms \(a_{n}\) approach \(\dfrac{1}{2}\).'}]
+          feedback: 'The number \(\dfrac{1}{2}\) is the limit of the ratio of one term to the one before. The terms themselves approach 0.'
+        - id: c
+          correct: false
+          trap: not-the-limit
+          content: [{type: paragraph, text: 'The series diverges, because the limit is not 0.'}]
+          feedback: 'It is the terms whose limit must be 0 for convergence. The limit of their ratio only has to be below 1.'
+        - id: d
+          correct: false
+          trap: not-the-limit
+          content: [{type: paragraph, text: 'Each term has half the size of the term before it.'}]
+          feedback: 'The ratio only approaches \(\dfrac{1}{2}\). Any number of early terms can behave differently.'
+    explanation:
+      - type: paragraph
+        text: 'The ratio test says that a limit below 1 gives absolute convergence, whatever the signs of the terms.'
+      - type: paragraph
+        text: 'The limit is about the ratio far out. It gives neither the size of the terms nor the value of the sum.'
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+  - id: bc-u10-ratio-s02
+    rev: 1
+    difficulty: medium
+    est_seconds: 80
+    tags: {lo: [], code: null}
+    passage: null
+    stem:
+      - type: paragraph
+        text: 'The series with these terms converges by the ratio test.'
+      - type: math-display
+        tex: 'a_{n} = \frac{7^{n}}{n!}'
+      - type: paragraph
+        text: 'What is the least positive integer \(n\) for which \(a_{n+1} < a_{n}\)?'
+    answer:
+      kind: numeric
+      accept: ['7']
+      tolerance: null
+      entry: plain
+      unit: null
+      near:
+        - {value: '6', feedback: 'At \(n = 6\) the ratio is exactly 1, so \(a_{7} = a_{6}\). The question asks for a term that is smaller.'}
+        - {value: '1', trap: not-the-limit, feedback: 'The limit of the ratio is 0, which describes the terms far out. The first terms grow.'}
+        - {value: '8', feedback: 'At \(n = 7\) the ratio is \(\dfrac{7}{8}\), which is already below 1.'}
+    explanation:
+      - type: paragraph
+        text: 'Divide the next term by this one. The powers of 7 leave 7, and the factorials leave one factor underneath.'
+      - type: math-display
+        tex: '\frac{a_{n+1}}{a_{n}} = \frac{7}{n + 1}'
+      - type: paragraph
+        text: 'This is below 1 when \(n + 1 > 7\), so the first such \(n\) is 7. The limit is 0, so the series converges, although its first terms grow.'
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: machine, hook: 'bc.u10_ratio:s02'}
+  - id: bc-u10-ratio-s03
+    rev: 1
+    difficulty: hard
+    est_seconds: 120
+    tags: {lo: [], code: null}
+    passage: null
+    stem:
+      - type: paragraph
+        text: 'No term of the sequence \(a_{n}\) is 0, and \(\lim_{n \to \infty} \left|\dfrac{a_{n+1}}{a_{n}}\right| = \dfrac{1}{3}\). Nothing else is known about the sequence.'
+      - type: paragraph
+        text: 'For how many positive integers \(k\) must the series \(\sum_{n=1}^{\infty} k^{n} a_{n}^{2}\) converge?'
+    answer:
+      kind: numeric
+      accept: ['8']
+      tolerance: null
+      entry: plain
+      unit: null
+      near:
+        - {value: '9', trap: one-decides, feedback: 'At \(k = 9\) the limit is exactly 1. Such a series need not converge: with \(a_{n} = 3^{-n}\) every term is 1.'}
+        - {value: '2', trap: not-the-limit, feedback: 'The square was not carried into the ratio. The ratio of the squares approaches \(\dfrac{1}{9}\).'}
+        - {value: '3', feedback: 'Some larger values of \(k\) also give a limit below 1. Square the \(\dfrac{1}{3}\) before comparing.'}
+    explanation:
+      - type: paragraph
+        text: 'Take the ratio of the new terms. The powers of \(k\) leave \(k\), and the squares square the known ratio.'
+      - type: math-display
+        tex: '\lim_{n \to \infty} \left|\frac{k^{n+1} a_{n+1}^{2}}{k^{n} a_{n}^{2}}\right| = k \cdot \left(\frac{1}{3}\right)^{2} = \frac{k}{9}'
+      - type: paragraph
+        text: 'For \(k\) from 1 to 8 the limit is below 1, so the series must converge. At \(k = 9\) the test says nothing, and above 9 the series diverges.'
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+  - id: bc-u10-ratio-s04
+    rev: 1
+    difficulty: medium
+    est_seconds: 75
+    tags: {lo: [], code: null}
+    passage: null
+    stem:
+      - type: paragraph
+        text: 'Which pair of series shows that when the limit of \(\left|\dfrac{a_{n+1}}{a_{n}}\right|\) is 1, a series may converge and may diverge?'
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - id: a
+          correct: true
+          content: [{type: paragraph, text: '\(\sum_{n=1}^{\infty} \dfrac{1}{n}\) and \(\sum_{n=1}^{\infty} \dfrac{1}{n^{2}}\)'}]
+          feedback: 'Both ratios approach 1. The first series diverges and the second converges.'
+        - id: b
+          correct: false
+          trap: one-decides
+          content: [{type: paragraph, text: '\(\sum_{n=1}^{\infty} n\) and \(\sum_{n=1}^{\infty} n^{2}\)'}]
+          feedback: 'Both ratios approach 1, but both series diverge, so the pair shows only one outcome.'
+        - id: c
+          correct: false
+          trap: one-decides
+          content: [{type: paragraph, text: '\(\sum_{n=1}^{\infty} \dfrac{1}{n^{3}}\) and \(\sum_{n=1}^{\infty} \dfrac{1}{n^{4}}\)'}]
+          feedback: 'Both ratios approach 1, but both series converge, so the pair shows only one outcome.'
+        - id: d
+          correct: false
+          trap: not-the-limit
+          content: [{type: paragraph, text: '\(\sum_{n=1}^{\infty} \dfrac{1}{2^{n}}\) and \(\sum_{n=1}^{\infty} 2^{n}\)'}]
+          feedback: 'One converges and one diverges, but their ratios approach \(\dfrac{1}{2}\) and 2, not 1.'
+    explanation:
+      - type: paragraph
+        text: 'A pair that shows the test is silent at 1 needs two things: both limits equal to 1, and different outcomes.'
+      - type: paragraph
+        text: 'Every power of \(n\) has ratio limit 1. The series \(\sum \dfrac{1}{n}\) diverges and \(\sum \dfrac{1}{n^{2}}\) converges.'
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: machine, hook: 'bc.u10_ratio:s04'}

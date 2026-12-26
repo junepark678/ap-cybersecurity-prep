@@ -55,6 +55,103 @@ worked:
       - do: [{type: paragraph, text: "Test the choices against each text in turn. The first is wider than Text 1 and denied by Text 2. The third suits neither on buttons. Neither says the fourth."}]
         why: "A statement that fits only one text is not common ground."
     answer: [{type: paragraph, text: "Some small repairs are worth doing for oneself."}]
+more:
+  - level: easy
+    prompt:
+      - type: paragraph
+        text: "Text 1: The town pool should stay open until nine on summer evenings. Many people cannot get there before work lets out, and by then the worst of the heat is over."
+      - type: paragraph
+        text: "Text 2: Late hours mean splashing and shouting under my window, and I have complained about it. Still, after a day on my feet I have been glad to slip in at eight."
+      - type: paragraph
+        text: "Based on the texts, both authors would most likely agree with which statement?"
+      - type: paragraph
+        text: "1. Evening hours at the pool bring no trouble to anyone who lives close by."
+      - type: paragraph
+        text: "2. The noise made by evening swimmers outweighs what the late hours give."
+      - type: paragraph
+        text: "3. An evening swim is welcome to people who are busy during the day."
+      - type: paragraph
+        text: "4. The pool should close earlier on school nights than it does on weekends."
+    steps:
+      - do: [{type: paragraph, text: "Note what each writer says in favor: Text 1 argues for people at work, and Text 2 reports going in at eight after a long day."}]
+        why: "Common ground is often stated by one writer and shown by what the other does."
+      - do: [{type: paragraph, text: "Test the other three against both texts. Text 2 has complained, so there is trouble; Text 2 still goes, and Text 1 would not call the noise greater than the gain; neither compares school nights with weekends."}]
+        why: "A statement fails if even one writer would refuse it or gives no ground for it."
+    answer: [{type: paragraph, text: "An evening swim is welcome to people who are busy during the day."}]
+  - level: medium
+    prompt:
+      - type: paragraph
+        text: "Text 1: The letters in our town archive from the 1890s are full of grumbling about late mail. The postal service of those years was evidently poor."
+      - type: paragraph
+        text: "Text 2: The grumbling is there. But a person who writes that a letter due on Tuesday did not arrive until Wednesday is a person who expected it on Tuesday. To me these pages show how much people had come to count on the mail."
+      - type: paragraph
+        text: "Based on the texts, how would the author of Text 2 most likely respond to the conclusion in Text 1?"
+      - type: paragraph
+        text: "1. The mail of those years was never really late, whatever the letters may say."
+      - type: paragraph
+        text: "2. The complaints may tell us more about what people expected than about poor service."
+      - type: paragraph
+        text: "3. Letters of complaint cannot tell a historian anything about the past."
+      - type: paragraph
+        text: "4. The service grew worse as more people came to depend upon it."
+    steps:
+      - do: [{type: paragraph, text: "Sort what Text 2 accepts from what it disputes. It accepts that the complaints exist, then reads them another way."}]
+        why: "“The grumbling is there” grants the evidence but not yet the conclusion."
+      - do: [{type: paragraph, text: "Test the first and third choices. A letter a day late was late, and Text 2 itself learns something from the letters."}]
+        why: "Both turn a new reading of the evidence into a rejection of it."
+      - do: [{type: paragraph, text: "Test the fourth. Text 2 says that people came to count on the mail, not that this made it worse."}]
+        why: "Joining two ideas from a text with a cause of your own adds what is not there."
+      - do: [{type: paragraph, text: "The second keeps the complaints and moves what they are evidence of, from the service to what people expected of it."}]
+        why: "That matches the last sentence of Text 2."
+    answer: [{type: paragraph, text: "The complaints may tell us more about what people expected than about poor service."}]
+  - level: hard
+    prompt:
+      - type: paragraph
+        text: "Text 1: Cooks who care for their knives should sharpen them seldom. Every pass over the stone wears away steel that can never be put back."
+      - type: paragraph
+        text: "Text 2: I want my knives to outlast me, and it is true that the stone takes a little metal each time. But a dull knife gets forced. People saw and twist with it until the edge chips, and grinding out a chip takes away more than a year of light touches."
+      - type: paragraph
+        text: "Based on the texts, how would the author of Text 2 most likely respond to the advice in Text 1?"
+      - type: paragraph
+        text: "1. Knives should be sharpened after every use, however much steel that costs."
+      - type: paragraph
+        text: "2. The stone takes so little metal that the worry about wear has no basis."
+      - type: paragraph
+        text: "3. The advice is sound, since a blade that is often ground soon chips at the edge."
+      - type: paragraph
+        text: "4. The concern about wear is fair, but long delay can cost a knife more steel."
+    steps:
+      - do: [{type: paragraph, text: "Find the shared aim before the quarrel: both writers want the knife to keep its steel."}]
+        why: "When the aim is shared, the reply usually turns on whether the advice serves it."
+      - do: [{type: paragraph, text: "Test the second and third. Text 2 grants that metal is lost, and blames chips on forcing a dull blade, not on grinding."}]
+        why: "Each reverses a sentence of Text 2."
+      - do: [{type: paragraph, text: "Weigh the first and fourth, which both favor the stone. Text 2 compares a chip with a year of light touches; it never asks for sharpening after every use."}]
+        why: "Arguing against too little of something is not arguing for as much of it as possible."
+    answer: [{type: paragraph, text: "The concern about wear is fair, but long delay can cost a knife more steel."}]
+  - level: hard
+    prompt:
+      - type: paragraph
+        text: "Text 1: In our district, students in classrooms with plants on the sills score higher on tests of attention than students in bare rooms. Plants evidently help children to concentrate."
+      - type: paragraph
+        text: "Text 2: Before buying pots, look at which rooms have them. In my school they are the rooms with tall south windows. Nothing survives a term on the sills of the others."
+      - type: paragraph
+        text: "Based on the texts, how would the author of Text 2 most likely respond to the conclusion in Text 1?"
+      - type: paragraph
+        text: "1. The higher scores may be due to the light that also keeps the plants alive."
+      - type: paragraph
+        text: "2. Plants can do nothing whatever to help a child pay attention."
+      - type: paragraph
+        text: "3. Students in rooms with plants do not in fact score higher than others."
+      - type: paragraph
+        text: "4. The higher scores are real, but they show what plants do only in bright rooms."
+    steps:
+      - do: [{type: paragraph, text: "Ask why Text 2 mentions the windows. The rooms with plants differ from the rest in a second way."}]
+        why: "When two things come together, a third may bring both."
+      - do: [{type: paragraph, text: "Test the third and fourth. Text 2 does not dispute the scores. With no bright room left without plants, they cannot show what plants do even there."}]
+        why: "One denies the finding, and the other keeps a conclusion for the very rooms where nothing was compared."
+      - do: [{type: paragraph, text: "Weigh the first against the second. Showing that the light might explain the scores does not show that plants have no effect."}]
+        why: "A rival cause makes a conclusion unproven, not false."
+    answer: [{type: paragraph, text: "The higher scores may be due to the light that also keeps the plants alive."}]
 traps:
   - id: swapped
     wrong: "Handing one writer the other’s view, or a point only the other made."

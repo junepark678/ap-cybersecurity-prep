@@ -1,0 +1,27 @@
+schema_version: 1
+id: deck
+kind: geometry
+title: A sandbox with a deck around it
+scale: 24
+to_scale: false
+points:
+  - {id: A, x: 0, y: 0}
+  - {id: B, x: 13, y: 0}
+  - {id: C, x: 13, y: 9}
+  - {id: D, x: 0, y: 9}
+  - {id: E, x: 2, y: 2}
+  - {id: F, x: 11, y: 2}
+  - {id: G, x: 11, y: 7}
+  - {id: H, x: 2, y: 7}
+  - {id: M, x: 11, y: "4.5"}
+  - {id: N, x: 13, y: "4.5"}
+segments:
+  - {from: A, to: B}
+  - {from: B, to: C}
+  - {from: C, to: D}
+  - {from: D, to: A}
+  - {from: E, to: F, label: "9 ft"}
+  - {from: F, to: G}
+  - {from: G, to: H}
+  - {from: H, to: E, label: "5 ft"}
+  - {from: M, to: N, label: "x ft"}

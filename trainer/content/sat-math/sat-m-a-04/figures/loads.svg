@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="198" height="426" viewBox="0 0 198 426" role="img" font-family="sans-serif" font-size="12">
+<title>Weights of two loads</title>
+<rect width="198" height="426" fill="#ffffff"/>
+<g id="frame" data-kind="bar-graph" data-ymin="0" data-ymax="36" data-left="62" data-top="40" data-scale="9" data-count="2" data-catw="56">
+<text class="title" x="62" y="22" font-weight="bold" fill="#111111">Weights of two loads</text>
+<g class="grid" stroke="#d0d0d0" stroke-width="0.6">
+<line x1="62" y1="364" x2="174" y2="364"/>
+<line x1="62" y1="346" x2="174" y2="346"/>
+<line x1="62" y1="328" x2="174" y2="328"/>
+<line x1="62" y1="310" x2="174" y2="310"/>
+<line x1="62" y1="292" x2="174" y2="292"/>
+<line x1="62" y1="274" x2="174" y2="274"/>
+<line x1="62" y1="256" x2="174" y2="256"/>
+<line x1="62" y1="238" x2="174" y2="238"/>
+<line x1="62" y1="220" x2="174" y2="220"/>
+<line x1="62" y1="202" x2="174" y2="202"/>
+<line x1="62" y1="184" x2="174" y2="184"/>
+<line x1="62" y1="166" x2="174" y2="166"/>
+<line x1="62" y1="148" x2="174" y2="148"/>
+<line x1="62" y1="130" x2="174" y2="130"/>
+<line x1="62" y1="112" x2="174" y2="112"/>
+<line x1="62" y1="94" x2="174" y2="94"/>
+<line x1="62" y1="76" x2="174" y2="76"/>
+<line x1="62" y1="58" x2="174" y2="58"/>
+<line x1="62" y1="40" x2="174" y2="40"/>
+</g>
+<g class="axes" stroke="#111111" stroke-width="1.4" fill="none">
+<line x1="62" y1="364" x2="174" y2="364"/>
+<line x1="62" y1="40" x2="62" y2="364"/>
+</g>
+<g class="ticks" fill="#111111" text-anchor="end">
+<text x="54" y="368">0</text>
+<text x="54" y="332">4</text>
+<text x="54" y="296">8</text>
+<text x="54" y="260">12</text>
+<text x="54" y="224">16</text>
+<text x="54" y="188">20</text>
+<text x="54" y="152">24</text>
+<text x="54" y="116">28</text>
+<text x="54" y="80">32</text>
+<text x="54" y="44">36</text>
+</g>
+<g class="ticks" fill="#111111" text-anchor="middle">
+<text x="90" y="382">A</text>
+<text x="146" y="382">B</text>
+</g>
+<rect class="bar" data-series="weight" data-category="A" data-value="34" x="72.64" y="58" width="34.72" height="306" fill="#555555" stroke="#111111" stroke-width="1"/>
+<rect class="bar" data-series="weight" data-category="B" data-value="20" x="128.64" y="184" width="34.72" height="180" fill="#555555" stroke="#111111" stroke-width="1"/>
+<text class="x-title" x="118" y="408" text-anchor="middle" fill="#111111">Load</text>
+<text class="y-title" x="62" y="34" text-anchor="start" fill="#111111" font-style="italic">Weight (pounds)</text>
+</g>
+</svg>

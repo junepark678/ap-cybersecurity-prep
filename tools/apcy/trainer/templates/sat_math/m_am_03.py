@@ -942,6 +942,374 @@ def _drawn_vertex(q) -> Fraction:
     return max(values) if downward else min(values)
 
 
+def _rule(tex: str, **fixed) -> Callable:
+    """The right side of ``y = ...`` as a function of x."""
+    left, right = mathread.read_equation(tex)
+    if tuple(left.variables) != ("y",):
+        raise ValueError(f"an equation of another shape: {tex!r}")
+    return lambda x, **at: c.value(right, x=Fraction(x), **{**fixed, **at})
+
+
+def _fitted(q) -> Callable:
+    """The parabola through the points of the figure's description."""
+    return _through_points(c.drawn_points(q))
+
+
+GRID = [Fraction(n, 4) for n in range(-200, 201)]
+
+
+def _meet(first: Callable, second: Callable) -> list[tuple[Fraction, Fraction]]:
+    """Both points where a line meets a parabola, found among quarters."""
+    found = [(x, first(x)) for x in GRID if first(x) == second(x)]
+    if len(found) != 2:
+        raise ValueError("two solutions with quarter coordinates were expected")
+    return found
+
+
+def _graphed(q) -> str:
+    c.page(q, r"Which system of equations is graphed\?")
+    (figure,) = [block for block in q.stem if block["type"] == "figure"]
+    words = figure["long_description"].replace("\u2212", "-")
+    parabola, line = re.search(r"A parabola (.+?)\. A straight line (.+?)\.", words).groups()
+
+    def fits(content) -> bool:
+        rules = [_rule(tex) for tex in re.findall(r"\\\((.+?)\\\)", content[0]["text"])]
+        drawn = (_named(parabola), _named(line))
+        return all(rule(x) == y for rule, points in zip(rules, drawn) for x, y in points)
+
+    (found,) = [ident for ident, content in q.options.items() if fits(content)]
+    return found
+
+
+def _slope_from_solution(q) -> Fraction:
+    said, _ = c.page(
+        q,
+        r"In this system, \\\(m\\\) is a constant, and one solution \\\(\(x, y\)\\\) has "
+        r"\\\(x = (-?\d+)\\\)\.",
+        r"What is the value of \\\(m\\\)\?",
+    )
+    parabola, line = _displayed(q)
+    x = Fraction(said[1])
+    return c.only([c.root(lambda m: _rule(parabola)(x) - _rule(line)(x, m=m))])
+
+
+def _common_row(q) -> Fraction:
+    c.page(
+        q,
+        r"The table gives values of a quadratic function \\\(f\\\) and a linear function \\\(g\\\) "
+        r"at six values of \\\(x\\\)\.",
+        r"The system \\\(y = f\(x\)\\\) and \\\(y = g\(x\)\\\) has a solution "
+        r"\\\(\(x, y\)\\\) with "
+        r"\\\(x > 0\\\)\. What is the value of \\\(x \+ y\\\) in that solution\?",
+    )
+    rows = [tuple(map(Fraction, row)) for row in c.cells(q)]
+    _through_points([(x, f) for x, f, _ in rows])
+    _through_points([(x, g) for x, _, g in rows[:2]])
+    steps = {(b[2] - a[2]) / (b[0] - a[0]) for a, b in zip(rows, rows[1:])}
+    if len(steps) != 1:
+        raise ValueError("g is not linear")
+    ((x, y),) = [(x, f) for x, f, g in rows if f == g and x > 0]
+    return x + y
+
+
+def _line_for(q) -> str:
+    (asked,) = c.page(
+        q,
+        r"Which equation, together with \\\(y = x\^\{2\}\\\), forms a system whose solutions are "
+        r"\\\(\((-?\d+), (\d+)\)\\\) and \\\(\((-?\d+), (\d+)\)\\\)\?",
+    )
+    p, u, r, v = map(int, asked.groups())
+    if (p * p, r * r) != (u, v):
+        raise ValueError("a named point is not on the parabola")
+    return _one(q, lambda tex: _rule(tex)(p) == u and _rule(tex)(r) == v)
+
+
+def _two_numbers(q) -> Fraction:
+    said, _ = c.page(
+        q,
+        r"The product of two positive numbers is (\d+), and one of them is (\d+) more than the "
+        r"other\.",
+        r"What is the greater of the two numbers\?",
+    )
+    product, more = map(int, said.groups())
+    (greater,) = [n for n in GRID if n > more and n * (n - more) == product]
+    return greater
+
+
+def _negative_root(q) -> Fraction:
+    c.page(
+        q,
+        r"In this system, one solution \\\(\(x, y\)\\\) has a negative value of \\\(x\\\)\. What "
+        r"is that value of \\\(x\\\)\?",
+    )
+    curve, line = _displayed(q)
+    found = re.fullmatch(r"(\d+)x - y = (-?\d+)", line)
+    slope, total = int(found[1]), int(found[2])
+    meeting = _meet(_rule(curve), lambda x: slope * x - total)
+    return c.only([x for x, _ in meeting if x < 0])
+
+
+def _with_table_line(q) -> Fraction:
+    c.page(
+        q,
+        r"The table gives two values of the linear function \\\(g\\\)\. What is the y-coordinate "
+        r"of the solution to the system \\\(y = f\(x\)\\\) and \\\(y = g\(x\)\\\) that has a "
+        r"negative x-coordinate\?",
+    )
+    g = _through_points([tuple(map(Fraction, row)) for row in c.cells(q)])
+    ((_, y),) = [point for point in _meet(_fitted(q), g) if point[0] < 0]
+    return y
+
+
+def _cloth(q) -> str:
+    """The rectangle is found from the words; only one system is true of its sides."""
+    said, _ = c.page(
+        q,
+        r"A rectangular tablecloth has length \\\(l\\\) feet and width \\\(w\\\) feet\. Its length "
+        r"is (\d+) feet more than twice its width, and its area is (\d+) square feet\.",
+        r"Which system of equations models this situation\?",
+    )
+    more, area = map(int, said.groups())
+    (width,) = [w for w in GRID if w > 0 and (w + w + more) * w == area]
+    sides = {"l": width + width + more, "w": width}
+
+    def fits(content) -> bool:
+        spans = re.findall(r"\\\((.+?)\\\)", content[0]["text"])
+        pairs = [mathread.read_equation(tex) for tex in spans]
+        return all(c.value(a, **sides) == c.value(b, **sides) for a, b in pairs)
+
+    (found,) = [ident for ident, content in q.options.items() if fits(content)]
+    return found
+
+
+def _level_first(q) -> Fraction:
+    said, _ = c.page(
+        q,
+        r"A gymnast leaves a trampoline, and a camera on a pole beside it starts to rise at the "
+        r"same moment\. After \\\(t\\\) seconds the gymnast is \\\((.+?)\\\) meters above the "
+        r"floor\. The camera starts ([\d.]+) meters above the floor and rises ([\d.]+) meters "
+        r"each second\.",
+        r"How high above the floor, in meters, is the gymnast the first time the gymnast and the "
+        r"camera are level\?",
+    )
+    gymnast = mathread.read_expr(said[1])
+    start, rate = Fraction(said[2]), Fraction(said[3])
+    first = min(t for t in GRID if t >= 0 and c.value(gymnast, t=t) == start + rate * t)
+    return start + rate * first
+
+
+def _wrong_step(q) -> str:
+    """The first step whose equation no longer has the gap of the one before, up to a factor."""
+    _, one, two, three, _, _ = c.page(
+        q,
+        r"A student solves the system \\\(x\^\{2\} \+ y\^\{2\} = \d+\\\) and \\\(y = [^\\]+\\\) "
+        r"and writes these steps\.",
+        r"Step 1: \\\((.+)\\\)",
+        r"Step 2: \\\((.+)\\\)",
+        r"Step 3: \\\((.+)\\\)",
+        r"Step 4: \\\(x = \\sqrt\{12\}\\\) or \\\(x = -\\sqrt\{12\}\\\)",
+        r"In which step does the first mistake appear\?",
+    )
+    circle, line = re.findall(r"\\\((.+?)\\\)", q.stem[0]["text"])
+    left, right = mathread.read_equation(circle)
+    y = _rule(line)
+
+    def system(x: int) -> Fraction:
+        return c.value(left, x=Fraction(x), y=y(x)) - c.value(right)
+
+    def gap(tex: str) -> Callable:
+        a, b = mathread.read_equation(tex)
+        return lambda x: c.value(a, x=Fraction(x)) - c.value(b, x=Fraction(x))
+
+    before = system
+    number = 4
+    for index, tex in enumerate((one[1], two[1], three[1]), 1):
+        after = gap(tex)
+        points = (-3, 0, 1, 4, 9)
+        ratio = {after(x) / before(x) for x in points if before(x)}
+        if len(ratio) != 1 or any(not before(x) and after(x) for x in points):
+            number = index
+            break
+        before = after
+    (found,) = [i for i, content in q.options.items() if plain_text(content) == f"Step {number}"]
+    return found
+
+
+def _wider(q) -> Fraction:
+    said, _ = c.page(
+        q,
+        r"A system is made of \\\((y = x\^\{2\})\\\) and \\\((y = [^\\]+)\\\)\. The second "
+        r"equation is then changed to \\\((y = [^\\]+)\\\)\.",
+        r"By how much does the distance between the x-coordinates of the two solutions grow\?",
+    )
+    parabola, old, new = (_rule(tex) for tex in said.groups())
+
+    def apart(line: Callable) -> Fraction:
+        (low, _), (high, _) = _meet(parabola, line)
+        return high - low
+
+    return apart(new) - apart(old)
+
+
+def _other_height(q) -> Fraction:
+    said, _ = c.page(
+        q,
+        r"In this system, \\\(k\\\) is a constant, and \\\(\((-?\d+), (-?\d+)\)\\\) is one "
+        r"solution\.",
+        r"What is the y-coordinate of the other solution\?",
+    )
+    x, y = map(Fraction, said.groups())
+    parabola, line = _displayed(q)
+    first, second = _rule(parabola), _rule(line)
+    if second(x) != y:
+        raise ValueError("the named point is not on the line")
+    k = c.only([c.root(lambda k: first(x, k=k) - y)])
+    ((_, other),) = [point for point in _meet(lambda at: first(at, k=k), second) if point[0] != x]
+    return other
+
+
+def _single_point(q) -> Fraction:
+    """Each positive k and each x among quarters: the two sides must be equal at x, and the
+    difference the same on both sides of x, which is a root that is also the turning point."""
+    c.page(
+        q,
+        r"In this system, \\\(k\\\) is a positive constant, and the system has exactly one "
+        r"solution \\\(\(x, y\)\\\)\. What is the value of \\\(y\\\)\?",
+    )
+    curve, line = _displayed(q)
+    square, start = map(int, re.fullmatch(r"y = (\d+)x\^\{2\} \+ (\d+)", curve).groups())
+    added = int(re.fullmatch(r"y = kx \+ (\d+)", line)[1])
+    found = set()
+    for k in (k for k in GRID if k > 0):
+
+        def gap(x, k=k):
+            return square * x * x + start - (k * x + added)
+
+        found |= {k * x + added for x in GRID if gap(x) == 0 and gap(x - 1) == gap(x + 1)}
+    return c.only(found)
+
+
+def _touching_line(q) -> Fraction:
+    """The line touches from below at the lowest value of f(x) - mx."""
+    said, _ = c.page(
+        q,
+        r"In the system \\\(y = f\(x\)\\\) and \\\(y = (\d+)x \+ k\\\), \\\(k\\\) is a constant, "
+        r"and the system has exactly one solution\.",
+        r"What is the value of \\\(k\\\)\?",
+    )
+    f = _fitted(q)
+    if f(1) + f(-1) <= 2 * f(0):
+        raise ValueError("the parabola does not open upward")
+    return min(f(x) - int(said[1]) * x for x in GRID)
+
+
+def _always(q) -> str:
+    """Each claim against every pair of constants that gives exactly one solution."""
+    c.page(
+        q,
+        r"In the system \\\(y = x\^\{2\} \+ c\\\) and \\\(y = mx\\\), \\\(c\\\) and \\\(m\\\) are "
+        r"constants with \\\(m \\ne 0\\\)\. The system has exactly one solution \\\(\(x, y\)\\\)\.",
+        r"Which of these must be true\?",
+    )
+    cases = []
+    for m in (n for n in range(-8, 9) if n):
+        for quarter in range(-80, 81):
+            constant = Fraction(quarter, 4)
+            roots = [x for x in GRID if x * x + constant == m * x]
+            if len(roots) == 1 and m * m - 4 * constant == 0:
+                cases.append({"c": constant, "m": Fraction(m), "x": roots[0]})
+
+    def holds(tex: str, case: dict) -> bool:
+        if "=" in tex:
+            left, right = mathread.read_equation(tex)
+            return c.value(left, **case) == c.value(right, **case)
+        return c.holds(tex, **case)
+
+    return _one(q, lambda tex: all(holds(tex, case) for case in cases))
+
+
+def _circle_count(q) -> str:
+    """The sign changes and zeros of x^2 + (x^2 + p)^2 - r, stepped through in eighths."""
+    c.page(q, r"How many solutions does this system have\?")
+    circle, parabola = _displayed(q)
+    left, right = mathread.read_equation(circle)
+    y = _rule(parabola)
+
+    def gap(x: Fraction) -> Fraction:
+        return c.value(left, x=x, y=y(x)) - c.value(right)
+
+    values = [gap(Fraction(n, 8)) for n in range(-160, 161)]
+    count = sum(v == 0 for v in values) + sum(a * b < 0 for a, b in zip(values, values[1:]))
+    words = ("Zero", "One", "Two", "Three", "Four")[count]
+    (found,) = [i for i, content in q.options.items() if plain_text(content) == words]
+    return found
+
+
+def _level_apart(q) -> Fraction:
+    said, _ = c.page(
+        q,
+        r"The line \\\(y = k\\\) meets the graph of \\\(y = f\(x\)\\\) at two points whose "
+        r"x-coordinates differ by (\d+)\.",
+        r"What is the value of \\\(k\\\)\?",
+    )
+    f = _fitted(q)
+    ((low, height),) = [(x, f(x)) for x in GRID if f(x) == min(map(f, GRID))]
+    half = Fraction(int(said[1]), 2)
+    if f(low - half) != f(low + half):
+        raise ValueError("not level")
+    return f(low + half)
+
+
+def _through_vertex(q) -> Fraction:
+    c.page(
+        q,
+        r"In this system, \\\(a\\\) is a constant, and the system has exactly one solution\. The "
+        r"graph of \\\(y = mx\\\) passes through the point that is that solution\.",
+        r"What is the value of \\\(m\\\)\?",
+    )
+    parabola, level = _displayed(q)
+    if level != "y = a":
+        raise ValueError("another second equation")
+    f = _rule(parabola)
+    lowest = min(map(f, GRID))
+    (x,) = [x for x in GRID if f(x) == lowest]
+    return lowest / x
+
+
+def _shared_factor(q) -> Fraction:
+    said, _ = c.page(
+        q,
+        r"The graph of the linear function \\\(g\\\) is shown\. A system is made of "
+        r"\\\(y = g\(x\)\\\) and \\\(y = (\d*)\(x - (\d+)\)\(x \+ (\d+)\)\\\)\.",
+        r"What is the value of \\\(y\\\) in the solution that has a negative value of \\\(x\\\)\?",
+    )
+    lead, left, right = (int(part or 1) for part in said.groups())
+    points = c.drawn_points(q)
+    (p, u), (r, v) = points[:2]
+
+    def line(x):
+        return u + Fraction(v - u, r - p) * (x - p)
+
+    if any(line(x) != y for x, y in points):
+        raise ValueError("the described points are not on one line")
+    meeting = _meet(line, lambda x: lead * (x - left) * (x + right))
+    return c.only([y for x, y in meeting if x < 0])
+
+
+def _both_sides(q) -> Fraction:
+    """s32: the least integer height whose level line meets the parabola on both sides of x = 0."""
+    c.page(
+        q,
+        r"In the equation \\\(f\(x\) = k\\\), \\\(k\\\) is an integer constant, and the equation "
+        r"has one positive solution and one negative solution\.",
+        r"What is the least possible value of \\\(k\\\)\?",
+    )
+    f = _fitted(q)
+    if f(10) + f(-10) <= 2 * f(0):
+        raise ValueError("the parabola does not open upward")
+    return Fraction(next(k for k in range(-50, 51) if f(0) - k < 0))
+
+
 CHECKS = {
     "s01": _drawn_pair,
     "s02": _negative_x,
@@ -955,4 +1323,24 @@ CHECKS = {
     "s10": _product_of_x,
     "s11": _drawn_crossing,
     "s12": _drawn_vertex,
+    "s13": _graphed,
+    "s14": _slope_from_solution,
+    "s15": _common_row,
+    "s16": _line_for,
+    "s17": _two_numbers,
+    "s18": _negative_root,
+    "s19": _with_table_line,
+    "s20": _cloth,
+    "s21": _level_first,
+    "s22": _wrong_step,
+    "s23": _wider,
+    "s24": _other_height,
+    "s25": _single_point,
+    "s26": _touching_line,
+    "s27": _always,
+    "s28": _circle_count,
+    "s29": _level_apart,
+    "s30": _through_vertex,
+    "s31": _shared_factor,
+    "s32": _both_sides,
 }

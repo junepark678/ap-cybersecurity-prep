@@ -1493,6 +1493,388 @@ def _ticket_price(q) -> Fraction:
     return found
 
 
+def _paragraphs(q) -> list[str]:
+    return [block["text"] for block in q.stem if block["type"] == "paragraph"]
+
+
+def _drawn(q) -> tuple[Fraction, Fraction]:
+    """Slope and value at 0 of the line through every point the figure's description names."""
+    points = c.drawn_points(q)
+    (p, u), (r, v) = points[:2]
+    slope = Fraction(v - u, r - p)
+    if any(u + slope * (x - p) != y for x, y in points):
+        raise ValueError("the described points are not on one line")
+    return slope, u - slope * p
+
+
+def _true(tex: str, x, y, **fixed) -> bool:
+    a, b, k = _coefficients(tex, **fixed)
+    return a * x + b * y + k == 0
+
+
+def _job_point(q) -> str:
+    said, _ = c.page(
+        q,
+        r"Rosa earns \$(\d+) for each hour of tutoring and \$(\d+) for each hour of "
+        r"lifeguarding\.",
+        r"Which statement is shown by the point where the graph meets the x-axis\?",
+    )
+    tutoring, guarding = map(int, said.groups())
+    slope, start = _drawn(q)
+    total = guarding * start
+    if tutoring * (-start / slope) != total:
+        raise ValueError("the graph does not show these rates")
+
+    def fits(content) -> bool:
+        words = content[0]["text"]
+        if found := re.fullmatch(r"Tutoring for (\d+) hours and not lifeguarding earns .+", words):
+            return tutoring * int(found[1]) == total
+        if found := re.fullmatch(r"Lifeguarding for (\d+) hours and not tutoring earns .+", words):
+            return guarding * int(found[1]) == total
+        if found := re.fullmatch(r"Each hour of tutoring brings Rosa (\d+) dollars\.", words):
+            return tutoring == int(found[1])
+        if found := re.fullmatch(r"Rosa has to work (\d+) hours in all, however .+", words):
+            hours = int(found[1])
+            return all(x + slope * x + start == hours for x in (0, 2, 4))
+        raise ValueError(f"unknown statement: {words}")
+
+    (right,) = [ident for ident, content in q.options.items() if fits(content)]
+    return right
+
+
+def _slope_shown(q) -> Fraction:
+    c.page(q, r"What is the slope of the line shown\?")
+    return _drawn(q)[0]
+
+
+def _parallel_to(q) -> str:
+    (asked,) = c.page(
+        q,
+        r"In the xy-plane, which equation has a graph parallel to the graph of \\\((.+)\\\)\?",
+    )
+    a, b, k = _coefficients(asked[1])
+
+    def fits(tex: str) -> bool:
+        p, r, s = _coefficients(tex)
+        return p * b == r * a and (p * k != s * a or r * k != s * b)
+
+    return _one_option(q, fits)
+
+
+def _table_of_solutions(q) -> str:
+    (asked,) = c.page(q, r"Which table gives three solutions of \\\((.+)\\\)\?")
+
+    def fits(content) -> bool:
+        rows = [[int(cell[2:-2]) for cell in row] for row in content[0]["rows"]]
+        return all(_true(asked[1], x, y) for x, y in rows)
+
+    (right,) = [ident for ident, content in q.options.items() if fits(content)]
+    return right
+
+
+def _far_along(q) -> Fraction:
+    (asked,) = c.page(
+        q,
+        r"The line shown goes on without end\. What is the y-coordinate of the point on it with "
+        r"\\\(x = (-?\d+)\\\)\?",
+    )
+    slope, start = _drawn(q)
+    return slope * int(asked[1]) + start
+
+
+def _level(q) -> str:
+    (asked,) = c.page(
+        q,
+        r"In the xy-plane, which equation has a horizontal line through \\\(\((-?\d+), "
+        r"(-?\d+)\)\\\) as its graph\?",
+    )
+    x, y = map(int, asked.groups())
+
+    def fits(tex: str) -> bool:
+        a, b, k = _coefficients(tex)
+        return a == 0 and b != 0 and b * y + k == 0
+
+    return _one_option(q, fits)
+
+
+def _same_line(q) -> str:
+    (asked,) = c.page(q, r"Which equation is equivalent to \\\((.+)\\\)\?")
+    a, b, k = _coefficients(asked[1])
+
+    def fits(tex: str) -> bool:
+        p, r, s = _coefficients(tex)
+        return p * b == r * a and p * k == s * a and r * k == s * b
+
+    return _one_option(q, fits)
+
+
+def _parallel_constant(q) -> Fraction:
+    said, _ = c.page(
+        q,
+        r"In the xy-plane, the graph of \\\((.+)\\\), where \\\(k\\\) is a constant, is parallel "
+        r"to the graph of \\\((.+)\\\)\.",
+        r"What is the value of \\\(k\\\)\?",
+    )
+    a, b, _rest = _coefficients(said[2])
+    found = []
+    for k in (Fraction(n) for n in range(-60, 61) if n):
+        p, r, _rest = _coefficients(said[1], k=k)
+        if p * b == r * a:
+            found.append(k)
+    return c.only(found)
+
+
+def _clear_of_third(q) -> str:
+    """s17: each printed line is walked left of the y-axis."""
+    c.page(
+        q,
+        r"In the xy-plane, which of these equations has a graph with no point in the third "
+        r"quadrant, where x and y are both negative\?",
+    )
+
+    def clear(tex: str) -> bool:
+        a, b, k = _coefficients(tex)
+        return all(-(a * Fraction(-n, 4) + k) / b >= 0 for n in range(1, 401))
+
+    return _one_option(q, clear)
+
+
+def _triangle_area(q) -> Fraction:
+    said, _ = c.page(
+        q,
+        r"In the xy-plane, the graph of \\\((.+)\\\) makes a right triangle with the x-axis and "
+        r"the y-axis\.",
+        r"The area of a right triangle is half the product of its two shorter sides\. What is the "
+        r"area of this triangle\?",
+    )
+    a, b, k = _coefficients(said[1])
+    corners = [(Fraction(0), Fraction(0)), (-k / a, Fraction(0)), (Fraction(0), -k / b)]
+    twice = sum(p * s - r * q_ for (p, q_), (r, s) in zip(corners, corners[1:] + corners[:1]))
+    return abs(twice) / 2
+
+
+def _two_tables(q) -> str:
+    """s19: the two lines through the tabled points, compared."""
+    c.page(
+        q,
+        r"The first table gives three points of line \\\(j\\\) in the xy-plane, and the second "
+        r"gives three points of line \\\(k\\\)\.",
+        r"Which statement is true\?",
+    )
+    lines = []
+    tables = [block for block in q.stem if block["type"] == "table"]
+    for block, name in zip(tables, "jk", strict=True):
+        if block["columns"] != [r"\(x\)", rf"\(y\) on line \({name}\)"]:
+            raise ValueError("another table")
+        points = [(int(x[2:-2]), int(y[2:-2])) for x, y in block["rows"]]
+        (p, u), (r, v) = points[:2]
+        slope = Fraction(v - u, r - p)
+        if any(y - u != slope * (x - p) for x, y in points):
+            raise ValueError("the tabled points are not on one line")
+        lines.append((slope, u - slope * p))
+    (m, b), (n, d) = lines
+    if m == n:
+        found = "are the same line." if b == d else "are parallel and do not meet."
+    else:
+        found = (
+            "are perpendicular." if m * n == -1 else "cross at one point but are not perpendicular."
+        )
+    wanted = rf"Lines \(j\) and \(k\) {found}"
+    (ident,) = [i for i, content in q.options.items() if content[0]["text"] == wanted]
+    return ident
+
+
+def _given_up(q) -> Fraction:
+    """s20: the drawn line's fall for one step to the right."""
+    c.page(
+        q,
+        r"For each additional meter of silk that is bought for the same total, how many fewer "
+        r"meters of cotton can be bought\?",
+    )
+    (figure,) = [block for block in q.stem if block["type"] == "figure"]
+    if "x meters of silk and y meters of cotton" not in figure["caption"]:
+        raise ValueError("another graph")
+    slope, _start = _drawn(q)
+    return -slope
+
+
+def _true_statement(q) -> str:
+    (asked,) = c.page(
+        q, r"Which statement about the graph of \\\((.+)\\\) in the xy-plane is true\?"
+    )
+    a, b, k = _coefficients(asked[1])
+    slope = -a / b
+
+    def fits(content) -> bool:
+        words = content[0]["text"]
+        if found := re.fullmatch(r"It crosses the y-axis at \(0, (-?\d+)\)\.", words):
+            return b * int(found[1]) + k == 0
+        if found := re.fullmatch(r"It crosses the x-axis at \((-?\d+), 0\)\.", words):
+            return a * int(found[1]) + k == 0
+        if words == "It falls from left to right.":
+            return slope < 0
+        if found := re.fullmatch(r"Its slope is (\d+)/(\d+)\.", words):
+            return slope == Fraction(int(found[1]), int(found[2]))
+        raise ValueError(f"unknown statement: {words}")
+
+    (right,) = [ident for ident, content in q.options.items() if fits(content)]
+    return right
+
+
+def _numbers_beside(q) -> Fraction:
+    (asked,) = c.page(
+        q,
+        r"The graph of \\\(ax \+ by = (\d+)\\\), where \\\(a\\\) and \\\(b\\\) are constants, is "
+        r"shown\. What is the value of \\\(a \+ b\\\)\?",
+    )
+    total = int(asked[1])
+    slope, start = _drawn(q)
+    across = -start / slope
+    return Fraction(total) / across + Fraction(total) / start
+
+
+def _lettered_crossings(q) -> str:
+    c.page(
+        q,
+        r"In the xy-plane, a line crosses the x-axis at \\\(\(p, 0\)\\\) and the y-axis at "
+        r"\\\(\(0, q\)\\\), where \\\(p\\\) and \\\(q\\\) are positive constants\.",
+        r"Which equation has this line as its graph\?",
+    )
+
+    def fits(tex: str) -> bool:
+        left, right = mathread.read_equation(tex)
+
+        def holds(x, y, p, q_) -> bool:
+            at = {"x": x, "y": y, "p": p, "q": q_}
+            return c.value(left, **at) == c.value(right, **at)
+
+        return all(holds(p, 0, p, q_) and holds(0, q_, p, q_) for p, q_ in ((3, 7), (5, 2), (4, 9)))
+
+    return _one_option(q, fits)
+
+
+def _shared_crossing(q) -> Fraction:
+    said, _ = c.page(
+        q,
+        r"A second line passes through \\\(\((-?\d+), (-?\d+)\)\\\) and crosses the x-axis at the "
+        r"same point as the line shown\.",
+        r"What is the y-coordinate of the point where the second line crosses the y-axis\?",
+    )
+    x, y = map(int, said.groups())
+    slope, start = _drawn(q)
+    across = -start / slope
+    return y + Fraction(0 - y) / (across - x) * (0 - x)
+
+
+def _slope_constant(q) -> Fraction:
+    said, _ = c.page(
+        q,
+        r"In the xy-plane, the graph of \\\((.+)\\\), where \\\(k\\\) is a constant, has slope "
+        r"\\\(\\frac\{(\d+)\}\{(\d+)\}\\\)\.",
+        r"What is the value of \\\(k\\\)\?",
+    )
+    slope = Fraction(int(said[2]), int(said[3]))
+    found = []
+    for k in (Fraction(n, 12) for n in range(-720, 721)):
+        a, b, _rest = _coefficients(said[1], k=k)
+        if b and -a / b == slope:
+            found.append(k)
+    return c.only(found)
+
+
+def _shop_pairs(q) -> Fraction:
+    said, _ = c.page(
+        q,
+        r"A museum shop sells magnets for \$(\d+) each and posters for \$(\d+) each\. Tess spent "
+        r"exactly \$(\d+) and bought at least one of each\.",
+        r"How many different pairs of a number of magnets and a number of posters are possible\?",
+    )
+    first, second, total = map(int, said.groups())
+    count = sum(
+        first * m + second * p == total for m in range(1, total + 1) for p in range(1, total + 1)
+    )
+    return Fraction(count)
+
+
+def _lettered_points(q) -> Fraction:
+    said, _ = c.page(
+        q,
+        r"In the xy-plane, a line passes through \\\(\(a, b\)\\\), \\\(\(a \+ (\d+), b - "
+        r"(\d+)\)\\\) and \\\(\(0, (\d+)\)\\\), where \\\(a\\\) and \\\(b\\\) are constants\.",
+        r"What is the x-coordinate of the point where the line crosses the x-axis\?",
+    )
+    over, down, start = map(int, said.groups())
+    return c.only([c.root(lambda x: start - Fraction(down, over) * x)])
+
+
+def _dearer_bowl(q) -> Fraction:
+    said, _ = c.page(
+        q,
+        r"A drink costs \$(\d+) at this stall\. Then the price of a bowl goes up by \$(\d+), and "
+        r"the total stays the same\.",
+        r"At what value of \\\(x\\\) does the graph for the new prices meet the x-axis\?",
+    )
+    drink, rise = map(int, said.groups())
+    slope, start = _drawn(q)
+    total = drink * start
+    bowl = total / (-start / slope)
+    return total / (bowl + rise)
+
+
+def _crossing_on_axis(q) -> Fraction:
+    said, _ = c.page(
+        q,
+        r"In the xy-plane, line \\\(p\\\) is the graph of \\\((.+)\\\)\. Line \\\(q\\\) is "
+        r"perpendicular to line \\\(p\\\), and the two lines cross on the y-axis\.",
+        r"What is the x-coordinate of the point where line \\\(q\\\) crosses the x-axis\?",
+    )
+    a, b, k = _coefficients(said[1])
+    start = -k / b
+    # a direction along p is (b, -a), so q goes along (a, b)
+    return c.only([c.root(lambda x: start + Fraction(b, a) * x)])
+
+
+def _signs(q) -> str:
+    """Each statement, tried with several equations that all have the drawn line as graph."""
+    c.page(
+        q,
+        r"The graph of \\\(ax \+ by = c\\\), where \\\(a\\\), \\\(b\\\) and \\\(c\\\) are "
+        r"nonzero constants, is shown\. Which statement must be true\?",
+    )
+    slope, start = _drawn(q)
+    triples = [(-slope * t, Fraction(t), start * t) for t in (1, -1, 5, -7)]
+
+    def fits(tex: str) -> bool:
+        parts = relations_of(tex)
+        return all(parts(a, b, k) for a, b, k in triples)
+
+    def relations_of(tex: str):
+        if found := re.fullmatch(r"(ac|ab|bc) ([<>]) 0", tex):
+            one, other = found[1]
+
+            def judged(a, b, k):
+                at = {"a": a, "b": b, "c": k}
+                product = at[one] * at[other]
+                return product < 0 if found[2] == "<" else product > 0
+
+            return judged
+        if found := re.fullmatch(r"a = (\d+)b", tex):
+            return lambda a, b, k: a == int(found[1]) * b
+        raise ValueError(f"unknown statement: {tex}")
+
+    return _one_option(q, fits)
+
+
+def _mirrored(q) -> str:
+    c.page(
+        q,
+        r"Line \\\(n\\\) is the mirror image of line \\\(m\\\), shown, across the y-axis\. Which "
+        r"equation has line \\\(n\\\) as its graph\?",
+    )
+    images = [(-x, y) for x, y in c.drawn_points(q)]
+    return _one_option(q, lambda tex: all(_true(tex, x, y) for x, y in images))
+
+
 CHECKS = {
     "s02": _graph,
     "s03": _crossing,
@@ -1501,4 +1883,27 @@ CHECKS = {
     "s06": _turned,
     "s07": _table_equation,
     "s08": _ticket_price,
+    "s09": _job_point,
+    "s10": _slope_shown,
+    "s11": _parallel_to,
+    "s12": _table_of_solutions,
+    "s13": _far_along,
+    "s14": _level,
+    "s15": _same_line,
+    "s16": _parallel_constant,
+    "s17": _clear_of_third,
+    "s18": _triangle_area,
+    "s19": _two_tables,
+    "s20": _given_up,
+    "s21": _true_statement,
+    "s22": _numbers_beside,
+    "s23": _lettered_crossings,
+    "s24": _shared_crossing,
+    "s25": _slope_constant,
+    "s26": _shop_pairs,
+    "s27": _lettered_points,
+    "s28": _dearer_bowl,
+    "s29": _crossing_on_axis,
+    "s30": _signs,
+    "s31": _mirrored,
 }

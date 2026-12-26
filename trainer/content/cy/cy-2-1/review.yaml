@@ -199,3 +199,301 @@ reviews:
   note: 'level: medium; annual expected losses are $1,600, $800, $8,000, and $800; no unclear wording
     or missing fact.'
   ruling: null
+- item: cy-2-1-s21
+  rev: 1
+  hash: d3967a8309863ed1d311f063db9b9483cb935a7da0d46fbce4ec8de79566c59b
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium; the service-disruption aim matters more than payment; the page does not state
+    a coercive or political purpose explicitly.'
+  ruling: null
+- item: cy-2-1-s31
+  rev: 1
+  hash: 408480cb52eb563b0e25fab0a7495eaef553f738e9529e4dd70e0ef918f1a9e3
+  author: sonnet-5.6
+  solver: luna
+  given: '3'
+  agrees: true
+  note: 'level: easy; three ratings are numeric quantities or counts, while High is qualitative.'
+  ruling: null
+- item: cy-2-1-s34
+  rev: 1
+  hash: 973e3fe7af3d0abf0204eb7f74ce4aea0e23651fc825d9d4b820e3e2cbc513a3
+  author: sonnet-5.6
+  solver: luna
+  given: '1000'
+  agrees: true
+  note: 'level: medium; four $400 break-ins cost $1,600 yearly, which is $1,000 more than the alarm.'
+  ruling: null
+- item: cy-2-1-s13
+  rev: 1
+  hash: 300bfbfbb37eb33f5b4294fa995a0c960497ff090396b641febee4c3981fdf2e
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium; the message invokes the rest of the team as social proof.'
+  ruling: null
+- item: cy-2-1-s15
+  rev: 1
+  hash: 4db749a8bcc1b286b9c8b25432b164846734a56d3df0fcc3f3a934c099c2bca7
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: easy; the claimed lightning damage is the made-up reason for the call.'
+  ruling: null
+- item: cy-2-1-s24
+  rev: 1
+  hash: 03fca079e27d85bc18dc5194b2e5a80484d4ba186e727b23e6eb43c035300126
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium; the print server and its remote tool were not said to be cleaned or rebuilt.'
+  ruling: null
+- item: cy-2-1-s26
+  rev: 1
+  hash: 6ae130f7eeac2327d90912741a9c3777cfee42c8f1fb57505088fba81f303618
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: easy; the supplier list is openly available on the website.'
+  ruling: null
+- item: cy-2-1-s27
+  rev: 1
+  hash: 31660a6d00a2b10169886c63d40a4e7bb0021a83b71125309e55a09177000a3b
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium; the unlatched window is an exploitable weakness.'
+  ruling: null
+- item: cy-2-1-s28
+  rev: 1
+  hash: 31276d59c6d0f66c798aaa17f384e1bf13dd06c472a3eb066d3a062e7e085eca
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium; the record gives likelihood and final rating but no severity of harm.'
+  ruling: null
+- item: cy-2-1-s33
+  rev: 1
+  hash: d5678d2ca0d09df88cdc742af947606b18a26c34852807e7d6f492837e54ec6c
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: easy; no change is made and the small risk is kept under review.'
+  ruling: null
+- item: cy-2-1-s35
+  rev: 1
+  hash: f3b0774cc8adf1d09c473fa38d6507a330e268face177e309161bef59a4d917e
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium; cameras reduce expected loss to $100, below the $200 acceptance threshold.'
+  ruling: null
+- item: cy-2-1-s37
+  rev: 1
+  hash: 4e23ee55cf7db0f3ca8ae9eb5921ace65d7bbbbfb8871a2f4cbbd563c81328d5
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: true
+  note: 'level: easy; the visitor reading owners’ numbers is an unauthorized disclosure.'
+  ruling: null
+- item: cy-2-1-s38
+  rev: 1
+  hash: 05c2195f7dfde67e491bded95ac6f33ae2f9ec26a4df8368c2d2a3998643d63c
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium; disk encryption is the missing technical control.'
+  ruling: null
+- item: cy-2-1-s39
+  rev: 1
+  hash: 60840bf1d27de4fb65ffc471d597b5d70e94cfa5adcf503e97e9707705349702
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium; an odd-hour sign-in alert detects suspicious activity.'
+  ruling: null
+- item: cy-2-1-s41
+  rev: 1
+  hash: 43c81b23a2e984e91feda0e150d6720d61bfa1feee857f7bad80d8f3c6c45c96
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: true
+  note: 'level: medium; network segmentation belongs with network or data controls, not the physical perimeter.'
+  ruling: null
+- item: cy-2-1-s43
+  rev: 1
+  hash: cf020537f24003dec50a18869287598e42c9436c442c331d25f88b7e4942bb33
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: true
+  note: 'level: hard; losing the shared password compromises both the payroll files and their backup copy.'
+  ruling: null
+- item: cy-2-1-s44
+  rev: 1
+  hash: facdda530184d6b9004bb314134f7f295104fdf0821b20ac454037f40cd40a3d
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: true
+  note: 'level: medium; the stolen password is rejected because the required sign-in code is absent.'
+  ruling: null
+- item: cy-2-1-s14
+  rev: 1
+  hash: 8a401456850158b84901d0c2431b3203474c4373ade3d5c5a34ab3b13ffd42b6
+  author: sonnet-5.6
+  solver: luna
+  given: d
+  agrees: true
+  note: 'level: easy — Voicemail 4 threatens reputational harm; no wording issue.'
+  ruling: null
+- item: cy-2-1-s16
+  rev: 1
+  hash: 5362a96d1034e75302e30a69a2234686a9e3cf6ebe65189d2d8e3a35ecf50884
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium — Both requests use ordinary established procedures; no wording issue.'
+  ruling: null
+- item: cy-2-1-s17
+  rev: 1
+  hash: 926c74b789dc24682e8c85c7daa3327c3cf1722cb08bfd8706d5091b3f0ee4aa
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: easy — The deadline and threatened loss of pay create urgency; no wording issue.'
+  ruling: null
+- item: cy-2-1-s18
+  rev: 1
+  hash: ef874db2b7faf0be4809ea0519ab13b8edc7fbb985fb6d29be49a359509746cb
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium — The ransom demand supports a money motive while attribution is unknown; no wording
+    issue.'
+  ruling: null
+- item: cy-2-1-s19
+  rev: 1
+  hash: 242616c4709f2e1cfb60daf4f2de9581502747363db95a3fb84a6015c0e23051
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium — The named editor acting with legitimate access is an insider; no wording issue.'
+  ruling: null
+- item: cy-2-1-s20
+  rev: 1
+  hash: 625510cd5ee5494c9d8ccefae23c5da5506cc58196a8eeba1c6f82c44e4cc652
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium — The outsider attacks to advance a cause and shame the landlord; no wording issue.'
+  ruling: null
+- item: cy-2-1-s22
+  rev: 1
+  hash: 52f793e0131b17b32caae2536b1117156575fe77f92b562a743683f7f6b95323
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: false
+  note: 'level: hard — Reconnaissance, delivery, exploitation/access, then persistence gives 3, 2, 1,
+    4; no wording issue.'
+  ruling:
+    by: opus-5.6
+    verdict: keep
+    why: The solver put the move to the payroll server before the program that starts with the reception
+      computer. The course's phases put persistence before lateral movement, and the question asks for
+      the course's order, so 3, 2, 4, 1 stands.
+- item: cy-2-1-s23
+  rev: 1
+  hash: bb923b42e39e8932b0743952797a5d75a0695f4f3bc282a398ab0abe9d584c94
+  author: sonnet-5.6
+  solver: luna
+  given: d
+  agrees: true
+  note: 'level: medium — A recurring task that calls out nightly provides persistence; no wording issue.'
+  ruling: null
+- item: cy-2-1-s25
+  rev: 1
+  hash: 1c9eccac315cb47d9d4220ebaec27aa05b960cb23fa1cc5cfeaa35f37fff1880
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: hard — Deleting the uploaded tool and sign-in records hides evidence, while deleting results
+    is destructive action; no wording issue.'
+  ruling: null
+- item: cy-2-1-s29
+  rev: 1
+  hash: a610a8529810a937a5c6414628aebdf3bd3ca0744c2b32da19691c25c25b8c59
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium — South has repeatedly attracted a skilled crew, the skill needed to exploit the
+    shared flaw; no wording issue.'
+  ruling: null
+- item: cy-2-1-s32
+  rev: 1
+  hash: 3128fcb6fc94fe8d62e0f186cde6dbb882b2dddfbf885d700d51d91b5212649b
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium — The policy covers stock after forced entry, while a visitor simply carries these
+    flowers away; no wording issue.'
+  ruling: null
+- item: cy-2-1-s36
+  rev: 1
+  hash: 420599f355e7f4579578de15614b6c144e36d0035b0a954e850958f7f509ea24
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: false
+  note: 'level: medium — The firm keeps the activity and bears the fraud loss by funding it through fares;
+    no wording issue.'
+  ruling:
+    by: opus-5.6
+    verdict: keep
+    why: The solver read the unchanged ticket sales as accepting the loss. The firm no longer bears it,
+      because the added 10 cents a fare brings in the whole $4,000, and the course names passing a cost
+      to consumers as a way to transfer a risk.
+- item: cy-2-1-s40
+  rev: 1
+  hash: ab4b4252e7587a17e7f2b30925d853ab14eb8e1e362e8abcb497af67fddbefa9
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium — Without phone signal, the second factor may prevent timely access to needed files;
+    no wording issue.'
+  ruling: null
+- item: cy-2-1-s42
+  rev: 1
+  hash: 4d3ca32fbadcd9445c7b5552146141204e19818890b6d537e2502f6fb4c783c4
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: hard — The outsider can sign in as a teacher and teacher and office staff share the same
+    access; disk encryption and the locked room do not restrict an authenticated remote session.'
+  ruling: null

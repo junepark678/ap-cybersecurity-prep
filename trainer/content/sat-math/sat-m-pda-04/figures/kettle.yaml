@@ -1,0 +1,37 @@
+schema_version: 1
+id: kettle
+kind: scatterplot
+title: Boiling water in a kettle
+x_label: Water (cups)
+y_label: Time to boil (seconds)
+x:
+  min: 0
+  max: 8
+  step: 1
+y:
+  min: 0
+  max: 400
+  step: 20
+points:
+- x: 1
+  y: 80
+- x: 2
+  y: 100
+- x: 3
+  y: 160
+- x: 4
+  y: 180
+- x: 5
+  y: 280
+- x: 6
+  y: 260
+- x: 7
+  y: 300
+- x: 8
+  y: 360
+scale: 1
+x_scale: 40
+label_every: 2
+line:
+  slope: 40
+  intercept: 30

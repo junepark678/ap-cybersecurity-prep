@@ -1031,6 +1031,178 @@ def _same_values(q) -> str:
     return found
 
 
+def _figure_words(q) -> str:
+    (figure,) = [block for block in q.stem if block["type"] == "figure"]
+    return figure["long_description"]
+
+
+def _notched(q) -> str:
+    """s13: the square less the square cut from it, at several sides."""
+    c.page(q, r"Which expression gives the area of the shape that is left\?")
+    words = _figure_words(q)
+    cut = int(re.search(r"edges of the cut are each labeled (\d+)", words)[1])
+    if "bottom side and left side are each labeled x" not in words:
+        raise ValueError("another figure than the one this check reads")
+    return _one(q, lambda tex: _values(tex) == [x * x - cut * cut for x in POINTS])
+
+
+def _equal_to_printed(q) -> str:
+    """s14, s15, s16, s18, s22, s23, s24: the option with the values of the printed
+    expression."""
+    (asked,) = c.page(
+        q,
+        r"Which expression is equivalent to \\\((.+?)\\\)"
+        r"(?:, where \\\(x > 0\\\)|, where \\\(x\\\) and \\\(y\\\) are positive)?\?",
+    )
+    wanted = _values(asked[1])
+    return _one(q, lambda tex: _values(tex) == wanted)
+
+
+def _table_of_values(q) -> str:
+    """s17: each option is put at the three numbers of the table."""
+    c.page(q, r"Which expression has the values shown in the table\?")
+    rows = [(Fraction(x), Fraction(y)) for x, y in c.cells(q)]
+
+    def fits(tex: str) -> bool:
+        expression = mathread.read_expr(tex)
+        return all(c.value(expression, x=x) == y for x, y in rows)
+
+    return _one(q, fits)
+
+
+def _which_divides(q) -> str:
+    """s19: a factor is one whose zero makes the whole expression zero."""
+    (asked,) = c.page(q, r"Which of these is a factor of \\\((.+?)\\\)\?")
+    whole = mathread.read_expr(asked[1])
+
+    def divides(tex: str) -> bool:
+        factor = mathread.read_expr(tex)
+        return c.value(whole, x=c.root(lambda x: c.value(factor, x=x))) == 0
+
+    return _one(q, divides)
+
+
+def _constant_left(q) -> Fraction:
+    """s20: the constant that makes the two sides agree, checked at other points."""
+    (given, _) = c.page(
+        q,
+        r"For all \\\(x\\\), \\\((.+?)\\\), where \\\(k\\\) is a constant\.",
+        r"What is the value of \\\(k\\\)\?",
+    )
+    left, right = mathread.read_equation(given[1])
+
+    def gap(x: Fraction, k: Fraction) -> Fraction:
+        return c.value(left, x=x) - c.value(right, x=x, k=k)
+
+    found = c.root(lambda k: gap(Fraction(1), k))
+    if any(gap(x, found) for x in POINTS):
+        raise ValueError("no constant makes the two sides equal")
+    return found
+
+
+def _fourth_part(q) -> Fraction:
+    """s21: areas in one column stand in the ratio of the heights of the rows."""
+    c.page(
+        q,
+        r"A rectangle is cut into four smaller rectangles by one upright line and one level "
+        r"line\. The table shows the areas of the four parts in the places where they lie\.",
+        r"What is the area of the bottom right part\?",
+    )
+    (table,) = [block for block in q.stem if block["type"] == "table"]
+    (top, left, right), (bottom, below, missing) = table["rows"]
+    if (top, bottom, missing) != ("Top", "Bottom", "?"):
+        raise ValueError("another table")
+    parts = [mathread.read_expr(cell[2:-2]) for cell in (left, right, below)]
+
+    def fourth(x: Fraction) -> Fraction:
+        first, beside, under = (c.value(part, x=x) for part in parts)
+        return beside * under / first
+
+    return c.only({fourth(x) for x in POINTS})
+
+
+def _frame_area(q) -> str:
+    """s25: the outer rectangle less the painting, at several widths."""
+    c.page(q, r"Which expression gives the area of the frame alone, in square inches\?")
+    words = _figure_words(q)
+    long, high = map(int, re.search(r"sides labeled (\d+) and (\d+)", words).groups())
+    wanted = [(long + 2 * x) * (high + 2 * x) - long * high for x in POINTS]
+    return _one(q, lambda tex: _values(tex) == wanted)
+
+
+def _squares_sum(q) -> Fraction:
+    """s26: x and y are found as the two roots and squared."""
+    (given, _) = c.page(
+        q,
+        r"The numbers \\\(x\\\) and \\\(y\\\) satisfy \\\(\(x \+ y\)\^\{2\} = (\d+)\\\) and "
+        r"\\\(xy = (\d+)\\\)\.",
+        r"What is the value of \\\(x\^\{2\} \+ y\^\{2\}\\\)\?",
+    )
+    total, product = int(given[1]) ** 0.5, int(given[2])
+    under = (total * total - 4 * product) ** 0.5
+    found = sum(((total + sign * under) / 2) ** 2 for sign in (1, -1))
+    return Fraction(found).limit_denominator(1000)
+
+
+def _from_difference(q) -> Fraction:
+    """s27: every pair of halves against the two facts."""
+    (given, _) = c.page(
+        q,
+        r"Two numbers \\\(x\\\) and \\\(y\\\) have a difference \\\(x - y = (\d+)\\\), and "
+        r"\\\(x\^\{2\} - y\^\{2\} = (\d+)\\\)\.",
+        r"What is the value of \\\(x\\\)\?",
+    )
+    apart, squares = int(given[1]), int(given[2])
+    halves = [Fraction(n, 2) for n in range(-100, 101)]
+    return c.only({x for x in halves if x**2 - (x - apart) ** 2 == squares})
+
+
+def _box_volume(q) -> str:
+    """s28: length, width and depth of the folded box, at several depths."""
+    c.page(
+        q,
+        r"The four squares are cut out and the sides are folded up to make an open box\.",
+        r"Which expression gives the volume of the box, in cubic inches\?",
+    )
+    words = _figure_words(q)
+    long = int(re.search(r"top side labeled (\d+)", words)[1])
+    high = int(re.search(r"right side labeled (\d+)", words)[1])
+    wanted = [x * (long - 2 * x) * (high - 2 * x) for x in POINTS]
+    return _one(q, lambda tex: _values(tex) == wanted)
+
+
+def _from_two_values(q) -> Fraction:
+    """s29: every pair of whole constants against the two rows."""
+    c.page(
+        q,
+        r"The table gives two values of \\\(\(x \+ a\)\(x \+ b\)\\\), where \\\(a\\\) and "
+        r"\\\(b\\\) are constants\.",
+        r"What is the value of \\\(a \+ b\\\)\?",
+    )
+    rows = [(int(x), int(y)) for x, y in c.cells(q)]
+    return c.only(
+        {
+            Fraction(a + b)
+            for a in range(-50, 51)
+            for b in range(-50, 51)
+            if all((x + a) * (x + b) == y for x, y in rows)
+        }
+    )
+
+
+def _common_power(q) -> Fraction:
+    """s30: the left side is divided by the power at several whole x."""
+    (given, _) = c.page(
+        q,
+        r"The expression \\\(2\^\{x \+ (\d+)\} - 2\^\{x\}\\\) can be written as "
+        r"\\\(k \\cdot 2\^\{x\}\\\), where \\\(k\\\) is a constant\.",
+        r"What is the value of \\\(k\\\)\?",
+    )
+    shift = int(given[1])
+    two = Fraction(2)
+    return c.only({(two ** (x + shift) - two**x) / two**x for x in range(-3, 6)})
+
+
 CHECKS = {
     "s01": _courtyard,
     "s02": _linear_coefficient,
@@ -1044,4 +1216,22 @@ CHECKS = {
     "s10": _taken_away,
     "s11": _same_power,
     "s12": _same_values,
+    "s13": _notched,
+    "s14": _equal_to_printed,
+    "s15": _equal_to_printed,
+    "s16": _equal_to_printed,
+    "s17": _table_of_values,
+    "s18": _equal_to_printed,
+    "s19": _which_divides,
+    "s20": _constant_left,
+    "s21": _fourth_part,
+    "s22": _equal_to_printed,
+    "s23": _equal_to_printed,
+    "s24": _equal_to_printed,
+    "s25": _frame_area,
+    "s26": _squares_sum,
+    "s27": _from_difference,
+    "s28": _box_volume,
+    "s29": _from_two_values,
+    "s30": _common_power,
 }

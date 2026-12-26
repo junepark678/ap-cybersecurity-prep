@@ -1,0 +1,258 @@
+schema_version: 1
+skill: bc-u10-interval
+reviews:
+- item: bc-u10-interval-s01
+  rev: 1
+  hash: 96c1d818e4157f8deacfbd1fd01bfd55d9d564b0d0ed90d02a80e662fd107f7e
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium; n!^(1/n) grows without bound, so the radius is zero and only x=2 converges; wording
+    is clear.'
+  ruling: null
+- item: bc-u10-interval-s03
+  rev: 1
+  hash: 8745a6611084e94857f22ae542c6d8ffb86a988458c02442657c67ad8edf063b
+  author: sonnet-5.6
+  solver: luna
+  given: '5'
+  agrees: true
+  note: 'level: medium; convergence without absolute convergence at x=4 places it at an endpoint, 5 units
+    from center -1; wording is clear.'
+  ruling: null
+- item: bc-u10-interval-t1e-030
+  rev: 1
+  hash: 816b1e5a6a2ead1401fbf53ace85c22d2437d87e121bb4a933169548e20e295b
+  author: sonnet-5.6
+  solver: luna
+  given: 1/6
+  agrees: true
+  note: 'level: easy; nth-root growth of 6^n/sqrt(n) is 6, so R=1/6; requested form is satisfied.'
+  ruling: null
+- item: bc-u10-interval-t1e-029
+  rev: 1
+  hash: 5ccda2f738179a2aa77b9a6302b11f76905fcf7acfed4c134d7a4d1288ad8542
+  author: sonnet-5.6
+  solver: luna
+  given: '3'
+  agrees: true
+  note: 'level: easy; coefficient root tends to 1/3, so the radius is 3; wording is clear.'
+  ruling: null
+- item: bc-u10-interval-t1h-011
+  rev: 1
+  hash: 05d2f663999c6cbb951d17defce8ce2b0feb80d77f59e8d5e236354326b9358c
+  author: sonnet-5.6
+  solver: luna
+  given: '14'
+  agrees: true
+  note: 'level: hard; with center 5, known distances 4 and 11 leave 1 integer at the near boundary, 12
+    strictly between, and 1 at the far boundary uncertain; wording is clear.'
+  ruling: null
+- item: bc-u10-interval-t1h-021
+  rev: 1
+  hash: 92dc72fa209cb6f2cb836f5955f4b1325c4c638a14c0f95ac652d3ef2c6efb95
+  author: sonnet-5.6
+  solver: luna
+  given: '12'
+  agrees: true
+  note: 'level: medium; center 9 and guaranteed radius at least 6 force convergence at distances below
+    6 (11 integers) plus given x=15; wording is clear.'
+  ruling: null
+- item: bc-u10-interval-t1h-033
+  rev: 1
+  hash: 756702b1af625020bb9b78e2321e3d860e2f51077468b006647fab3684c3f9bf
+  author: sonnet-5.6
+  solver: luna
+  given: '8'
+  agrees: true
+  note: 'level: hard; distances 7 through 11 leave one unknown at each boundary and six unknown integers
+    at distances 8 through 10; given endpoints are fixed; wording is clear.'
+  ruling: null
+- item: bc-u10-interval-t1h-013
+  rev: 1
+  hash: 0a476e4a0f1fdfa5c5774b6e3366fea1ebb6590ac3922204f874ae3f15603133
+  author: sonnet-5.6
+  solver: luna
+  given: '4'
+  agrees: true
+  note: 'level: hard; at center -4, unknown integers occur at distance 8 opposite the given convergence,
+    both at distance 9, and distance 10 opposite given divergence; wording is clear.'
+  ruling: null
+- item: bc-u10-interval-t1h-001
+  rev: 1
+  hash: a201b2f497195705e7c0b59bbc811a19bf8f9e7701e776c33e89aa18ec33d3ec
+  author: sonnet-5.6
+  solver: luna
+  given: '14'
+  agrees: true
+  note: 'level: medium; radius is at least 7, forcing 13 integers at distance below 7, and x=6 is also
+    given convergent; wording is clear.'
+  ruling: null
+- item: bc-u10-interval-t1h-029
+  rev: 1
+  hash: 3a16e0770b0d224a4fdcdd4d60f6fef48885aaf94831b98aabb39c28a35b9da8
+  author: sonnet-5.6
+  solver: luna
+  given: '14'
+  agrees: true
+  note: 'level: hard; distances 9 through 16 leave one unknown opposite each supplied endpoint and 12
+    integers at distances 10 through 15; wording is clear.'
+  ruling: null
+- item: bc-u10-interval-t1h-030
+  rev: 1
+  hash: 581583951a4ce15dafe23d95f3a4e26061b91049d7cf59205a1906241b0977c0
+  author: sonnet-5.6
+  solver: luna
+  given: '16'
+  agrees: false
+  note: 'level: medium; radius at least 8 forces the 15 integers strictly within distance 8 of -8, plus
+    the given convergent integer -16; wording is clear.'
+  ruling:
+    by: opus-5.6
+    verdict: keep
+    why: The question asks for the integers that stay in doubt, and the solver counted those that are
+      settled. The radius is from 8 to 10, so -18, -17, 0 and 1 are in doubt, while -16 and 2 are given.
+- item: bc-u10-interval-t1h-028
+  rev: 1
+  hash: 1e3be5a2f560c27974fd19c0b2c298a7a83a21f3ce430dccac88af1d7088496c
+  author: sonnet-5.6
+  solver: luna
+  given: '12'
+  agrees: true
+  note: 'level: hard; distances 3 through 9 leave one unknown at each boundary and ten integers at distances
+    4 through 8; given endpoint statuses are fixed; wording is clear.'
+  ruling: null
+- item: bc-u10-interval-t1h-007
+  rev: 1
+  hash: 1338dc7d702c5ade0a5f46f6470aca15786fc8119a10dcef534d4019f38cfefc
+  author: sonnet-5.6
+  solver: luna
+  given: '12'
+  agrees: true
+  note: 'level: hard; at center -5, distance 3 opposite x=-8 and distance 9 opposite x=-14 are uncertain,
+    as are both integers at each distance 4 through 8; wording is clear.'
+  ruling: null
+- item: bc-u10-interval-t1h-032
+  rev: 1
+  hash: 417208ac7eccdcff11c2ed7ed9004fa84d149018c991daacdffba5f7927d380f
+  author: sonnet-5.6
+  solver: luna
+  given: '8'
+  agrees: true
+  note: 'level: medium; radius at least 4 guarantees convergence at the seven integers strictly within
+    distance 4 of -3, plus given x=-7; wording is clear.'
+  ruling: null
+- item: bc-u10-interval-t1h-027
+  rev: 1
+  hash: 75c4ac0a86d8fdd6f1fd9526af2204d6a317e87ad1180daedcf82066be883126
+  author: sonnet-5.6
+  solver: luna
+  given: 2/9
+  agrees: true
+  note: 'level: hard; the coefficient ratio tends to 81/4 and the power is (x-5)^(2n), so R=sqrt(4/81)=2/9;
+    requested form is satisfied.'
+  ruling: null
+- item: bc-u10-interval-t1h-025
+  rev: 1
+  hash: 615a201ac73c1633c26f495f2c07df89998eab492469576684abba055eb2ac8a
+  author: sonnet-5.6
+  solver: luna
+  given: '18'
+  agrees: true
+  note: 'level: hard; R=9, the left endpoint x=-13 gives terms 1/sqrt(n) and diverges, while x=5 gives
+    alternating 1/sqrt(n); integers -12 through 5 total 18.'
+  ruling: null
+- item: bc-u10-interval-t1h-005
+  rev: 1
+  hash: cf83963581a31ed2364c08406911dea1f37fe2998ac73a879f93cbacab0f0980
+  author: sonnet-5.6
+  solver: luna
+  given: '6'
+  agrees: true
+  note: 'level: hard; (n!)^2/(2n)! has nth-root limit 1/4, then division by 9^n gives radius 6 in x; wording
+    is clear.'
+  ruling: null
+- item: bc-u10-interval-t1m-036
+  rev: 1
+  hash: 26d6f457add280713300a861c361e15ad05ba82faca13e1cfdffd8341d11fc8b
+  author: sonnet-5.6
+  solver: luna
+  given: 1/7
+  agrees: true
+  note: 'level: easy; the series in 49(x-1)^2 converges when 49(x-1)^2<1, giving R=1/7; requested form
+    is satisfied.'
+  ruling: null
+- item: bc-u10-interval-t1m-017
+  rev: 1
+  hash: 864a988d4b06af86e86562bfcbd960e7da12fa10f1b33ea8d6699b43ee0037a8
+  author: sonnet-5.6
+  solver: luna
+  given: 7/5
+  agrees: true
+  note: 'level: medium; |5x-4|<7 means |x-4/5|<7/5, so the radius in x is 7/5; wording is clear.'
+  ruling: null
+- item: bc-u10-interval-t2e-018
+  rev: 1
+  hash: 939924c58aa757ae452aa304732767c2a72d1b1b26086d06b63018352709b08b
+  author: sonnet-5.6
+  solver: luna
+  given: d
+  agrees: true
+  note: 'level: medium; |x+2|<8 and both endpoint terms fail to approach zero, giving (-10, 6); wording
+    is clear.'
+  ruling: null
+- item: bc-u10-interval-t2e-015
+  rev: 1
+  hash: cbf45d7f351b1d4cdd9fd26d92fc7fcac59c3818e44325c4bd51325fb64297e0
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: true
+  note: 'level: easy; x=20 is distance 4 from center 16 and lies strictly inside radius 6, so convergence
+    is guaranteed; wording is clear.'
+  ruling: null
+- item: bc-u10-interval-t2h-016
+  rev: 1
+  hash: 6847bb0761ad15489406cbb938c5c6925c9c816b4b3eee5f5809c7d9df3f4dfd
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: false
+  note: 'level: medium; geometric ratio 3x-2 must satisfy -1<3x-2<1, and both endpoints diverge; wording
+    is clear.'
+  ruling:
+    by: opus-5.6
+    verdict: keep
+    why: The solver's own note has -1 < 3x - 2 < 1 with both ends diverging, which is the open interval
+      from 1/3 to 1, the key. It marked the letter of another interval.
+- item: bc-u10-interval-t2h-010
+  rev: 1
+  hash: acb2f2a07cb7fd2da9f03de9e9e85fc691336777e0a1c3f40c22421121e7996a
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: true
+  note: 'level: hard; radius must be between 5 and 7, and only [0,12] includes x=11 while excluding divergent
+    x=13; wording is clear.'
+  ruling: null
+- item: bc-u10-interval-t2m-012
+  rev: 1
+  hash: dc17a8261b0bf913b6d6e55912afc4b1e2b6374479a87cb73ae22325d2a123f9
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: true
+  note: 'level: medium; radius 2 around 7 gives endpoints 5 and 9, with alternating convergence at 5 and
+    harmonic-root divergence at 9; wording is clear.'
+  ruling: null
+- item: bc-u10-interval-t2m-029
+  rev: 1
+  hash: dc6ed2029d43a737c5b81f0a6f58dbe68b7a111b9ae2d458e06e6aa51ec67c59
+  author: sonnet-5.6
+  solver: luna
+  given: d
+  agrees: true
+  note: 'level: hard; divergence at distance 10 bounds the radius above by 10, so x=-13 at distance 11
+    must diverge; wording is clear.'
+  ruling: null

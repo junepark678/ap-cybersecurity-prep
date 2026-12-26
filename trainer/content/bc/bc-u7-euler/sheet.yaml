@@ -1,0 +1,170 @@
+schema_version: 1
+skill: bc-u7-euler
+rev: 1
+title: Euler's method
+minutes: 4
+key_idea:
+- type: paragraph
+  text: First note where you start and how long each step is; the step is negative when x goes down.
+- type: paragraph
+  text: 'Then repeat: new y = old y + step times the slope at the old point. Both the new x and the new y go into the next slope.'
+- type: paragraph
+  text: 'To tell whether the values are too large or too small, look at the second derivative. Concave up: the values lie below the solution. Concave down: above.'
+worked:
+- prompt:
+  - type: paragraph
+    text: Let \(\frac{dy}{dx} = x + 2y\) and \(y(0) = 1\). Approximate \(y(1)\) with 2 steps.
+  steps:
+  - do:
+    - type: paragraph
+      text: The step is \(0.5\). The first slope is \(0 + 2 = 2\), so \(y_1 = 2\).
+    why: Slope at the start, times the step.
+  - do:
+    - type: paragraph
+      text: The second slope is \(0.5 + 4 = 4.5\).
+    why: Both the new x and the new y.
+  - do:
+    - type: paragraph
+      text: \(y_2 = 2 + 0.5 \cdot 4.5 = 4.25\)
+    why: Add the step times the slope.
+  answer:
+  - type: paragraph
+    text: \(y(1) \approx 4.25\)
+- prompt:
+  - type: paragraph
+    text: Is that approximation too large or too small?
+  steps:
+  - do:
+    - type: paragraph
+      text: \(\frac{d^{2}y}{dx^{2}} = 1 + 2\frac{dy}{dx} = 1 + 2x + 4y\)
+    why: Differentiate again, with the chain rule for y.
+  - do:
+    - type: paragraph
+      text: It is positive for \(x \ge 0\) and \(y \ge 1\).
+    why: The solution rises from 1, so this holds on the whole interval.
+  answer:
+  - type: paragraph
+    text: The solution is concave up, so 4.25 is too small.
+traps:
+- id: old-slope
+  wrong: Keep the first slope for every step, or take the slope at the end of a step.
+  right: Each step takes the slope at the point where it begins.
+- id: step-size
+  wrong: Leave out the step size, take the wrong one, or lose its sign going left.
+  right: 'Write the step first: end minus start, over the number of steps.'
+- id: concave-side
+  wrong: Decide too large or too small from whether y rises, or differentiate without the chain rule.
+  right: The second derivative decides, and y terms carry dy/dx.
+checks:
+- bc-u7-euler-s01
+- bc-u7-euler-s04
+see_also: []
+more:
+- level: easy
+  prompt:
+  - type: paragraph
+    text: For \(\frac{dy}{dx} = y\) with \(y(0) = 8\), Euler's method takes 2 equal steps from \(x = 0\) back to \(x = -1\). What does it give for \(y(-1)\), and how does that compare with the solution?
+  - type: paragraph
+    text: 1. 18, too large
+  - type: paragraph
+    text: 2. 0, too small
+  - type: paragraph
+    text: 3. 2, too large
+  - type: paragraph
+    text: 4. 2, too small
+  steps:
+  - do:
+    - type: paragraph
+      text: \(h = \frac{-1 - 0}{2} = -0.5\)
+    why: 'End minus start: going left, the step is negative.'
+  - do:
+    - type: paragraph
+      text: \(y_1 = 8 - 0.5 \cdot 8 = 4\)
+    why: The slope is taken where the step begins.
+  - do:
+    - type: paragraph
+      text: \(y_2 = 4 - 0.5 \cdot 4 = 2\)
+    why: The new point has its own slope.
+  - do:
+    - type: paragraph
+      text: \(y = 8e^{x}\), so \(y(-1) \approx 2.94 > 2\)
+    why: A concave up curve lies above its tangent lines on both sides of the point.
+  answer:
+  - type: paragraph
+    text: 4. 2, too small
+- level: medium
+  prompt:
+  - type: paragraph
+    text: One step of Euler's method of size 0.5 on \(\frac{dy}{dx} = x + y\), from \(x = 1\), ends at 5. What was \(y(1)\)?
+  - type: paragraph
+    text: 1. 2
+  - type: paragraph
+    text: 2. 3
+  - type: paragraph
+    text: 3. 1.75
+  - type: paragraph
+    text: 4. 4
+  steps:
+  - do:
+    - type: paragraph
+      text: \(y(1) = a\)
+    why: The unknown is the height at the start of the step.
+  - do:
+    - type: paragraph
+      text: \(a + 0.5\left(1 + a\right) = 5\)
+    why: The slope is taken at the start \((1, a)\), not at the end of the step.
+  - do:
+    - type: paragraph
+      text: \(1.5a = 4.5\), so \(a = 3\)
+    why: The unknown stands in the height and in the slope.
+  answer:
+  - type: paragraph
+    text: 2. 3
+- level: hard
+  prompt:
+  - type: paragraph
+    text: Euler's method with \(n\) equal steps estimates \(y(1)\) for \(\frac{dy}{dx} = 2x\), \(y(0) = 0\). What is the least \(n\) for which the error is less than 0.1?
+  - type: paragraph
+    text: 1. \(10\)
+  - type: paragraph
+    text: 2. \(5\)
+  - type: paragraph
+    text: 3. \(11\)
+  - type: paragraph
+    text: 4. \(20\)
+  steps:
+  - do:
+    - type: paragraph
+      text: The estimate is \(\frac{2}{n^{2}}(0 + 1 + \cdots + (n - 1)) = 1 - \frac{1}{n}\).
+    why: A formula for every \(n\) saves trying them one by one.
+  - do:
+    - type: paragraph
+      text: The error \(\frac{1}{n}\) is less than 0.1 when \(n > 10\).
+    why: At 10 the error equals 0.1, which is not less.
+  answer:
+  - type: paragraph
+    text: 3. \(11\)
+- level: hard
+  prompt:
+  - type: paragraph
+    text: Euler's method with step size 1 is used twice on \(\frac{dy}{dx} = y^{2}\), \(y(0) = 1\), and gives 6 for \(y(2)\). What does the solution do?
+  - type: paragraph
+    text: 1. It grows without bound before \(x = 2\), so it has no value there
+  - type: paragraph
+    text: 2. It is a little above 6 at \(x = 2\)
+  - type: paragraph
+    text: 3. It is a little below 6 at \(x = 2\)
+  - type: paragraph
+    text: 4. It equals 6 at \(x = 2\)
+  steps:
+  - do:
+    - type: paragraph
+      text: Separating gives \(y = \frac{1}{1 - x}\).
+    why: Solve where you can before trusting an estimate.
+  - do:
+    - type: paragraph
+      text: It has no value at \(x = 1\) or beyond on this solution.
+    why: The method steps across the gap and returns a number all the same.
+  answer:
+  - type: paragraph
+    text: 1. It grows without bound before \(x = 2\), so it has no value there

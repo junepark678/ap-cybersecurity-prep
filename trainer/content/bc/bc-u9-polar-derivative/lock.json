@@ -1,0 +1,42 @@
+{
+ "items": {
+  "bc-u9-polar-derivative-s01": {
+   "hash": "5c2893c38325c16c0157347837adae42de16081f67076df99159c6531cb325e9",
+   "rev": 1
+  },
+  "bc-u9-polar-derivative-s02": {
+   "hash": "7d018b2e1bc58e012ea8110f81c6867c61b47a21d2f7d842d99a34aa80252919",
+   "rev": 1
+  },
+  "bc-u9-polar-derivative-s03": {
+   "hash": "d5f144b51b0911d8bd8c3068bbf6b77203b9d4b1800381bed5b2a71ce97be11b",
+   "rev": 1
+  },
+  "bc-u9-polar-derivative-s04": {
+   "hash": "e594b7d4ae84a43a098c3333b218b15da20f83e0b152ded1558a4454faad4011",
+   "rev": 1
+  },
+  "bc-u9-polar-derivative-s05": {
+   "hash": "c3b14b0fcdb19b52c2ed43f226594cb31f1ee22874324ffeaea18895d8e840ba",
+   "rev": 1
+  },
+  "bc-u9-polar-derivative-s06": {
+   "hash": "54435a50934ec512cc06248d07ced46ade8ad2b8482e9947654ae68265f9e4f1",
+   "rev": 1
+  }
+ },
+ "schema_version": 1,
+ "skill": "bc-u9-polar-derivative",
+ "templates": {
+  "t1": {
+   "count": 80,
+   "digest": "7911479997f076fc87da9311ce4682f09ad196d27af6f14627a7988bea141921",
+   "version": 1
+  },
+  "t2": {
+   "count": 120,
+   "digest": "31dbedd8187cfab3b1c9b2e359f6b8971128b4275cb3801f37a11ed33e2a2a9e",
+   "version": 1
+  }
+ }
+}

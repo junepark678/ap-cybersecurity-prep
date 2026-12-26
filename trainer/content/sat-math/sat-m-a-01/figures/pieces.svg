@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="388" height="106" viewBox="0 0 388 106" role="img" font-family="sans-serif" font-size="14">
+<title>Segment AB with points P and Q</title>
+<rect width="388" height="106" fill="#ffffff"/>
+<g id="frame" data-kind="geometry" data-left="44" data-top="48" data-scale="30" data-xmin="0" data-ymax="0">
+<text class="title" x="12" y="22" font-weight="bold" fill="#111111">Segment AB with points P and Q</text>
+<g class="shapes" stroke="#111111" stroke-width="1.8" fill="none">
+<line class="segment" data-from="A" data-to="P" x1="44" y1="48" x2="134" y2="48"/>
+<line class="segment" data-from="P" data-to="Q" x1="134" y1="48" x2="269" y2="48"/>
+<line class="segment" data-from="Q" data-to="B" x1="269" y1="48" x2="344" y2="48"/>
+</g>
+<g class="labels" fill="#111111" text-anchor="middle">
+<circle class="vertex" data-id="A" cx="44" cy="48" r="3"/>
+<circle class="vertex" data-id="P" cx="134" cy="48" r="3"/>
+<circle class="vertex" data-id="Q" cx="269" cy="48" r="3"/>
+<circle class="vertex" data-id="B" cx="344" cy="48" r="3"/>
+<text class="point-label" data-id="A" x="30" y="53">A</text>
+<text class="point-label" data-id="P" x="124.1" y="43.1">P</text>
+<text class="point-label" data-id="Q" x="278.9" y="62.9">Q</text>
+<text class="point-label" data-id="B" x="358" y="53">B</text>
+<text class="segment-label" data-from="A" data-to="P" x="89" y="38">x</text>
+<text class="segment-label" data-from="P" data-to="Q" x="201.5" y="38">x + 4</text>
+<text class="segment-label" data-from="Q" data-to="B" x="306.5" y="38">8</text>
+</g>
+<text class="note" x="12" y="96" fill="#111111" font-style="italic">Not drawn to scale.</text>
+</g>
+</svg>

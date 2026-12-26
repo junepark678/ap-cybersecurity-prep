@@ -14,6 +14,8 @@ export interface SyncState {
   error: NativeError | null;
   /** When a pass with the folder last finished without an error. */
   passedAt: number | null;
+  /** The folder holds neither Syncthing's marker nor a file of another device: nothing seems to copy it. */
+  unsynced: boolean;
   devices: DeviceSummary[];
   /** Records kept but not counted, because a newer app version made them. */
   newer: number;

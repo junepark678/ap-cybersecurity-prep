@@ -1,0 +1,199 @@
+schema_version: 1
+skill: bc-u9-polar-derivative
+items:
+  - id: bc-u9-polar-derivative-s01
+    rev: 1
+    difficulty: easy
+    est_seconds: 45
+    tags: {lo: [], code: null}
+    passage: null
+    stem:
+      - type: paragraph
+        text: 'For the polar curve \(r = 3 + 2\cos\theta\), \(x = r\cos\theta\).'
+      - type: paragraph
+        text: 'What is \(\frac{dx}{d\theta}\) at \(\theta = \frac{\pi}{2}\)?'
+    answer:
+      kind: numeric
+      accept: ['-3']
+      tolerance: null
+      entry: plain
+      unit: null
+      near:
+        - {value: '-2', trap: r-not-y, feedback: 'This is \(\frac{dr}{d\theta}\). The question asks about \(x\).'}
+        - {value: '0', trap: missing-term, feedback: 'The term \(-r\sin\theta\) is missing.'}
+        - {value: '3', trap: missing-term, feedback: 'The derivative of \(\cos\theta\) is \(-\sin\theta\).'}
+    explanation:
+      - type: math-display
+        tex: '\frac{dx}{d\theta} = -2\sin\theta\cos\theta - \left(3 + 2\cos\theta\right)\sin\theta = -3'
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: machine, hook: 'bc._u9_polar_derivative:s01'}
+  - id: bc-u9-polar-derivative-s02
+    rev: 1
+    difficulty: medium
+    est_seconds: 50
+    tags: {lo: [], code: null}
+    passage: null
+    stem:
+      - type: paragraph
+        text: 'A polar curve \(r = f(\theta)\) has \(f(2) = -3\) and \(f''(2) = 5\).'
+      - type: paragraph
+        text: 'At \(\theta = 2\), what is the rate of change, with respect to \(\theta\), of the distance from the origin to the point on the curve?'
+    answer:
+      kind: numeric
+      accept: ['-5']
+      tolerance: null
+      entry: plain
+      unit: null
+      near:
+        - {value: '5', trap: sign-of-r, feedback: 'This is \(\frac{dr}{d\theta}\). The distance is \(|r|\), and here \(r < 0\).'}
+        - {value: '-3', trap: r-not-y, feedback: 'This is \(r\) itself, not a rate.'}
+        - {value: '3', trap: r-not-y, feedback: 'This is the distance, not its rate of change.'}
+    explanation:
+      - type: paragraph
+        text: 'The distance is \(|r|\). Near \(\theta = 2\), \(r\) is negative, so the distance is \(-r\) and its rate is \(-f''(2) = -5\).'
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: machine, hook: 'bc._u9_polar_derivative:s02'}
+  - id: bc-u9-polar-derivative-s03
+    rev: 1
+    difficulty: medium
+    est_seconds: 80
+    tags: {lo: [], code: null}
+    passage: null
+    stem:
+      - type: paragraph
+        text: 'For the spiral \(r = \theta\), which of these is \(\frac{dy}{dx}\)?'
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - id: a
+          correct: true
+          content: [{type: math-inline, tex: '\frac{\sin\theta + \theta\cos\theta}{\cos\theta - \theta\sin\theta}'}]
+          feedback: 'Both \(x\) and \(y\) are differentiated with the product rule, \(y\) on top.'
+        - id: b
+          correct: false
+          trap: upside-down
+          content: [{type: math-inline, tex: '\frac{\cos\theta - \theta\sin\theta}{\sin\theta + \theta\cos\theta}'}]
+          feedback: 'This is \(\frac{dx}{dy}\).'
+        - id: c
+          correct: false
+          trap: missing-term
+          content: [{type: math-inline, tex: '\frac{\sin\theta - \theta\cos\theta}{\cos\theta + \theta\sin\theta}'}]
+          feedback: 'The signs of the second terms are wrong.'
+        - id: d
+          correct: false
+          trap: upside-down
+          content: [{type: math-inline, tex: '\frac{\cos\theta + \theta\sin\theta}{\sin\theta - \theta\cos\theta}'}]
+          feedback: 'The quotient is upside down and the signs of the second terms are wrong.'
+    explanation:
+      - type: paragraph
+        text: 'With \(x = \theta\cos\theta\) and \(y = \theta\sin\theta\), divide \(\sin\theta + \theta\cos\theta\) by \(\cos\theta - \theta\sin\theta\).'
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: machine, hook: 'bc._u9_polar_derivative:s03'}
+  - id: bc-u9-polar-derivative-s04
+    rev: 1
+    difficulty: hard
+    est_seconds: 120
+    tags: {lo: [], code: null}
+    passage: null
+    stem:
+      - type: paragraph
+        text: 'The polar curve \(r = 2 + 4\cos\theta\) passes through the origin when \(\theta = \frac{2\pi}{3}\).'
+      - type: paragraph
+        text: 'What is the slope of the line tangent to the curve there?'
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - id: a
+          correct: true
+          content: [{type: math-inline, tex: '-\sqrt{3}'}]
+          feedback: 'Where \(r = 0\) the curve leaves the origin along the ray of that angle, so the slope is \(\tan\frac{2\pi}{3}\).'
+        - id: b
+          correct: false
+          trap: missing-term
+          content: [{type: math-inline, tex: '\sqrt{3}'}]
+          feedback: 'A sign is lost. The line through the origin at this angle falls.'
+        - id: c
+          correct: false
+          trap: r-not-y
+          content: [{type: math-inline, tex: '-2\sqrt{3}'}]
+          feedback: 'This is \(\frac{dr}{d\theta}\), the rate at which \(r\) changes. The slope is \(\frac{dy}{dx}\).'
+        - id: d
+          correct: false
+          trap: r-not-y
+          content: [{type: math-inline, tex: '2\sqrt{3}'}]
+          feedback: 'This is \(\frac{dr}{d\theta}\) with its sign lost, and \(\frac{dr}{d\theta}\) is not the slope.'
+    explanation:
+      - type: paragraph
+        text: 'Where \(r = 0\), \(\frac{dy}{dx} = \frac{r''\sin\theta}{r''\cos\theta} = \tan\theta\), and \(\tan\frac{2\pi}{3} = -\sqrt{3}\).'
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: machine, hook: 'bc._u9_polar_derivative:s04'}
+  - id: bc-u9-polar-derivative-s05
+    rev: 1
+    difficulty: hard
+    est_seconds: 120
+    tags: {lo: [], code: null}
+    passage: null
+    stem:
+      - type: paragraph
+        text: 'A particle moves along the polar curve \(r = 3 + 2\sin\theta\) so that \(\frac{d\theta}{dt} = 4\).'
+      - type: paragraph
+        text: 'What is \(\frac{dx}{dt}\) when \(\theta = \frac{\pi}{6}\)?'
+    answer:
+      kind: numeric
+      accept: ['-2']
+      tolerance: null
+      entry: plain
+      unit: null
+      near:
+        - {value: '-1/2', trap: missing-term, feedback: 'This is \(\frac{dx}{d\theta}\). Multiply by \(\frac{d\theta}{dt} = 4\).'}
+        - {value: '-8', trap: missing-term, feedback: 'The term \(\frac{dr}{d\theta}\cos\theta\) is missing.'}
+    explanation:
+      - type: math-display
+        tex: '\frac{dx}{d\theta} = 2\cos\theta\cos\theta - \left(3 + 2\sin\theta\right)\sin\theta = \frac{3}{2} - 2 = -\frac{1}{2}'
+      - type: paragraph
+        text: 'Then \(\frac{dx}{dt} = -\frac{1}{2} \cdot 4 = -2\).'
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: machine, hook: 'bc._u9_polar_derivative:s05'}
+  - id: bc-u9-polar-derivative-s06
+    rev: 1
+    difficulty: hard
+    est_seconds: 130
+    tags: {lo: [], code: null}
+    passage: null
+    stem:
+      - type: paragraph
+        text: 'Consider the part of the curve \(r = 1 + \cos\theta\) with \(0 \le \theta \le \pi\).'
+      - type: paragraph
+        text: 'What is the greatest \(y\)-coordinate of a point on it?'
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - id: a
+          correct: true
+          content: [{type: math-inline, tex: '\frac{3\sqrt{3}}{4}'}]
+          feedback: 'The tangent line is level where \(\frac{dy}{d\theta} = 0\), at \(\theta = \frac{\pi}{3}\), and \(y = \frac{3}{2}\sin\frac{\pi}{3}\).'
+        - id: b
+          correct: false
+          trap: upside-down
+          content: [{type: math-inline, tex: '\frac{\sqrt{3}}{4}'}]
+          feedback: 'This is \(y\) at \(\theta = \frac{2\pi}{3}\), where \(\frac{dx}{d\theta} = 0\) and the tangent line is upright.'
+        - id: c
+          correct: false
+          trap: missing-term
+          content: [{type: math-inline, tex: '1'}]
+          feedback: 'This is \(y\) at \(\theta = \frac{\pi}{2}\), where only the term \(r\cos\theta\) of \(\frac{dy}{d\theta}\) is 0.'
+        - id: d
+          correct: false
+          trap: r-not-y
+          content: [{type: math-inline, tex: '2'}]
+          feedback: 'This is the greatest \(r\), the distance from the origin. The height is \(y = r\sin\theta\).'
+    explanation:
+      - type: math-display
+        tex: 'y = \left(1 + \cos\theta\right)\sin\theta, \quad \frac{dy}{d\theta} = \cos\theta + \cos 2\theta = 0 \text{ at } \theta = \frac{\pi}{3}'
+      - type: paragraph
+        text: 'At the ends \(y = 0\), so the level point is the highest: \(y = \frac{3}{2} \cdot \frac{\sqrt{3}}{2}\).'
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: machine, hook: 'bc._u9_polar_derivative:s06'}

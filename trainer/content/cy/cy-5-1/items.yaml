@@ -447,3 +447,1306 @@ items:
       - {type: paragraph, text: "Rate each file from what it holds and how likely misuse is now. One change of network lowers the likelihood for the notes but leaves staff access loose."}
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
+
+  - id: cy-5-1-s12
+    rev: 1
+    difficulty: hard
+    est_seconds: 90
+    tags: {lo: ["5.1.A"], code: "1.B"}
+    passage:
+      - {type: paragraph, text: "Each of these four items, taken from a surveyor’s van, holds the same job files."}
+      - type: code
+        text: |-
+          laptop:    encrypted, switched off
+          tablet:    encrypted, left unlocked
+          USB stick: not encrypted
+          phone:     encrypted, switched off
+    stem:
+      - {type: paragraph, text: "From which can the thief read the files without a password?"}
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - id: a
+          correct: true
+          content: [{type: paragraph, text: "The tablet and the USB stick"}]
+          feedback: "The stick was never encrypted, and the tablet was open when it was taken."
+        - id: b
+          correct: false
+          content: [{type: paragraph, text: "The USB stick alone"}]
+          feedback: "The tablet is encrypted, but it was left unlocked, so its files open for whoever holds it."
+          trap: one-guard
+        - id: c
+          correct: false
+          content: [{type: paragraph, text: "The laptop and the USB stick"}]
+          feedback: "The laptop was switched off, so its encrypted drive stays scrambled."
+        - id: d
+          correct: false
+          content: [{type: paragraph, text: "The tablet, the USB stick and the phone"}]
+          feedback: "The phone was switched off with its storage encrypted."
+    explanation:
+      - {type: paragraph, text: "Ask two things of each device: whether the data is encrypted, and whether it was locked when it left."}
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+
+  - id: cy-5-1-s13
+    rev: 1
+    difficulty: medium
+    est_seconds: 65
+    tags: {lo: ["5.1.A"], code: "1.B"}
+    passage:
+      - {type: paragraph, text: "An intruder has a bookkeeper’s password. The account’s rights:"}
+      - type: code
+        text: |-
+          rent ledger:   read
+          ledger backup: read, change
+          deeds:         nothing
+    stem:
+      - {type: paragraph, text: "Which one right, taken away, leaves the intruder unable to damage anything?"}
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - id: a
+          correct: false
+          content: [{type: paragraph, text: "Change on the rent ledger"}]
+          feedback: "The account holds no such right: the live ledger is already read-only."
+        - id: b
+          correct: false
+          content: [{type: paragraph, text: "Read on the rent ledger"}]
+          feedback: "Reading damages nothing."
+        - id: c
+          correct: false
+          content: [{type: paragraph, text: "Read on the ledger backup"}]
+          feedback: "Without reading, the right to change the backup would still stand."
+        - id: d
+          correct: true
+          content: [{type: paragraph, text: "Change on the ledger backup"}]
+          feedback: "It is the account’s one right to alter anything, and it falls on the copy meant for recovery."
+    explanation:
+      - {type: paragraph, text: "Loose rights on a backup matter even when the live file is protected."}
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+
+  - id: cy-5-1-s14
+    rev: 1
+    difficulty: easy
+    est_seconds: 45
+    tags: {lo: ["5.1.B"], code: "1.A"}
+    passage:
+      - {type: paragraph, text: "Four jobs on a court booking page, and where each is done:"}
+      - type: list
+        style: unordered
+        items:
+          - "Checking the date format: web server"
+          - "Totaling the price: visitor’s browser"
+          - "Showing free courts: visitor’s browser"
+          - "Confirming the fee is paid: web server"
+    stem:
+      - {type: paragraph, text: "With the page open, the network drops. Which two jobs can still run?"}
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - id: a
+          correct: false
+          content: [{type: paragraph, text: "Showing free courts and confirming the fee"}]
+          feedback: "The fee is confirmed on the web server."
+        - id: b
+          correct: false
+          content: [{type: paragraph, text: "Checking the date format and confirming the fee"}]
+          feedback: "Both of these run on the web server."
+        - id: c
+          correct: true
+          content: [{type: paragraph, text: "Totaling the price and showing free courts"}]
+          feedback: "Code sent with the page runs in the browser, so these need no trip to the server."
+        - id: d
+          correct: false
+          content: [{type: paragraph, text: "Checking the date format and totaling the price"}]
+          feedback: "Here the date check is done by the web server, which cannot be reached."
+    explanation:
+      - {type: paragraph, text: "An application is split: some instructions run in the browser and some on the server."}
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+
+  - id: cy-5-1-s15
+    rev: 1
+    difficulty: hard
+    est_seconds: 90
+    tags: {lo: ["5.1.A"], code: "1.B"}
+    passage:
+      - {type: paragraph, text: "A bus depot’s booking program reads settings.txt each time it starts, and stops if that file is damaged. An intruder has the cleaner’s password."}
+      - type: table
+        columns: ["File", "Cleaner", "Program"]
+        rows:
+          - ["settings.txt", "change", "read"]
+          - ["bookings", "none", "change"]
+          - ["driver pay", "none", "none"]
+    stem:
+      - {type: paragraph, text: "What can the intruder do to the booking service?"}
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - id: a
+          correct: false
+          content: [{type: paragraph, text: "No harm: the account cannot open bookings"}]
+          feedback: "The bookings are shut to it, but the program depends on a file the account can overwrite."
+        - id: b
+          correct: true
+          content: [{type: paragraph, text: "Stop it from starting the next time"}]
+          feedback: "The cleaner’s account may change settings.txt, and a damaged file keeps the program from starting."
+        - id: c
+          correct: false
+          content: [{type: paragraph, text: "Read the passengers it has booked"}]
+          feedback: "The program may change bookings, but the intruder holds the cleaner’s account, which has no right to them."
+          trap: whose-rights
+        - id: d
+          correct: false
+          content: [{type: paragraph, text: "Drop a rider from a bus"}]
+          feedback: "That would take the right to change bookings, which is the program’s and not the cleaner’s."
+    explanation:
+      - {type: paragraph, text: "Loose access to a file an application relies on can interrupt the application, even where its data stays out of reach."}
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+
+  - id: cy-5-1-s16
+    rev: 1
+    difficulty: easy
+    est_seconds: 45
+    tags: {lo: ["5.1.C"], code: "1.C"}
+    passage:
+      - {type: paragraph, text: "Thieves have taken a community theater’s laptop. Before the theft, this is where its files were."}
+      - {type: paragraph, text: "The price list was on the laptop and on the shared drive. The seating plan was on the laptop and on an office USB stick. The cast notes were on the laptop and nowhere else. The roster was on the shared drive."}
+    stem:
+      - {type: paragraph, text: "Which file’s availability has the theater lost?"}
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - id: a
+          correct: true
+          content: [{type: paragraph, text: "The cast notes"}]
+          feedback: "The stolen laptop held the one copy."
+        - id: b
+          correct: false
+          content: [{type: paragraph, text: "The price list"}]
+          feedback: "The shared drive still has it."
+        - id: c
+          correct: false
+          content: [{type: paragraph, text: "The seating plan"}]
+          feedback: "The stick in the office still has it."
+        - id: d
+          correct: false
+          content: [{type: paragraph, text: "The roster"}]
+          feedback: "It was not on the laptop."
+    explanation:
+      - {type: paragraph, text: "Availability is lost when the people who need the data can no longer get at it."}
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+
+  - id: cy-5-1-s17
+    rev: 1
+    difficulty: medium
+    est_seconds: 65
+    tags: {lo: ["5.1.A"], code: "1.B"}
+    passage:
+      - {type: paragraph, text: "A food pantry has just removed administrator rights from its volunteers’ accounts. An intruder holds one volunteer’s password."}
+      - type: code
+        text: |-
+          shift schedule: read
+          donor letters:  read, edit
+          account books:  no access
+          setup files:    no access
+    stem:
+      - {type: paragraph, text: "What can the intruder still overwrite?"}
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - id: a
+          correct: false
+          content: [{type: paragraph, text: "The shift schedule"}]
+          feedback: "Volunteers may read it and no more."
+        - id: b
+          correct: false
+          content: [{type: paragraph, text: "The account books"}]
+          feedback: "A volunteer account has no right to them."
+        - id: c
+          correct: false
+          content: [{type: paragraph, text: "The setup files"}]
+          feedback: "A volunteer account has no right to them, and it is no longer an administrator."
+        - id: d
+          correct: true
+          content: [{type: paragraph, text: "The donor letters"}]
+          feedback: "The folder’s own permission allows editing, whatever the account type."
+    explanation:
+      - {type: paragraph, text: "Fixing one excess leaves the others standing. Each folder’s own permissions still decide what a standard account may do."}
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+
+  - id: cy-5-1-s18
+    rev: 1
+    difficulty: easy
+    est_seconds: 45
+    tags: {lo: ["5.1.A"], code: "1.A"}
+    passage:
+      - {type: paragraph, text: "These are the accounts at a law office:"}
+      - type: code
+        text: |-
+          senior partner: standard
+            also edits:   billing
+          office manager: standard
+            also edits:   payroll
+          receptionist:   administrator
+            also edits:   nothing
+          summer intern:  standard
+            also edits:   archive
+    stem:
+      - {type: paragraph, text: "Whose stolen password would let an intruder change the server’s settings?"}
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - id: a
+          correct: false
+          content: [{type: paragraph, text: "The office manager’s"}]
+          feedback: "The manager can edit payroll, not the system."
+          trap: whose-rights
+        - id: b
+          correct: false
+          content: [{type: paragraph, text: "The summer intern’s"}]
+          feedback: "A standard account with edit rights on the archive cannot change the server’s settings."
+        - id: c
+          correct: true
+          content: [{type: paragraph, text: "The receptionist’s"}]
+          feedback: "That account is an administrator, whatever the job."
+        - id: d
+          correct: false
+          content: [{type: paragraph, text: "The senior partner’s"}]
+          feedback: "The partner’s account is a standard one. Rank does not give it system rights."
+          trap: whose-rights
+    explanation:
+      - {type: paragraph, text: "Judge an account by what it is allowed to do, not by who holds it."}
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+
+  - id: cy-5-1-s19
+    rev: 1
+    difficulty: hard
+    est_seconds: 90
+    tags: {lo: ["5.1.A"], code: "1.B"}
+    passage:
+      - {type: paragraph, text: "Each Sunday at 23:00, a choir backs up its shared folder. The folder’s log for the week that followed:"}
+      - type: log
+        rows:
+          - {n: 1, text: "Mon 18:02 srao add songs.docx"}
+          - {n: 2, text: "Wed 19:40 aeze add seating.docx"}
+          - {n: 3, text: "Fri 10:15 mgreco delete dues.xlsx"}
+          - {n: 4, text: "Sat 09:00 jreyes delete songs.docx"}
+      - {type: paragraph, text: "On Saturday evening the folder is restored from that Sunday’s backup."}
+    stem:
+      - {type: paragraph, text: "Which deleted work does the restore fail to bring back?"}
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - id: a
+          correct: false
+          content: [{type: paragraph, text: "Nothing that was deleted this week"}]
+          feedback: "A file added after the backup and then deleted has no copy."
+        - id: b
+          correct: true
+          content: [{type: paragraph, text: "songs.docx"}]
+          feedback: "It was added on Monday, after the backup ran, so the backup never held it."
+        - id: c
+          correct: false
+          content: [{type: paragraph, text: "dues.xlsx"}]
+          feedback: "It was in the folder when the backup ran, so the restore returns it."
+        - id: d
+          correct: false
+          content: [{type: paragraph, text: "songs.docx and dues.xlsx"}]
+          feedback: "The dues file was there on Sunday, so it comes back."
+    explanation:
+      - {type: paragraph, text: "A backup holds the folder as it was when it ran. Work added and lost between backups is gone."}
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+
+  - id: cy-5-1-s20
+    rev: 1
+    difficulty: easy
+    est_seconds: 45
+    tags: {lo: ["5.1.A"], code: "1.A"}
+    passage:
+      - {type: paragraph, text: "At a museum, the summer guide hands out the leaflets and reads the exhibit notes aloud to visitors."}
+      - {type: paragraph, text: "The guide’s account can read the leaflets and the exhibit notes, and has no access to the donor list."}
+    stem:
+      - {type: paragraph, text: "What should change?"}
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - id: a
+          correct: true
+          content: [{type: paragraph, text: "Nothing: the rights match the two tasks"}]
+          feedback: "Both tasks need reading, and the guide can alter nothing."
+        - id: b
+          correct: false
+          content: [{type: paragraph, text: "Take away the read right on exhibit notes"}]
+          feedback: "The guide reads the notes aloud, so the job needs that right."
+        - id: c
+          correct: false
+          content: [{type: paragraph, text: "Add a right to edit the exhibit notes"}]
+          feedback: "Reading aloud changes nothing, so editing would go past the job."
+        - id: d
+          correct: false
+          content: [{type: paragraph, text: "Nothing: read rights can do no harm anywhere"}]
+          feedback: "Reading can expose what a job does not need. Here the rights fit, which is the reason."
+    explanation:
+      - {type: paragraph, text: "Excess is what an account may do beyond its work. Sometimes there is none."}
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+
+  - id: cy-5-1-s21
+    rev: 1
+    difficulty: medium
+    est_seconds: 65
+    tags: {lo: ["5.1.A"], code: "1.B"}
+    passage:
+      - {type: paragraph, text: "These are the settings of a clinic’s records program."}
+      - type: code
+        text: |-
+          run_as  = administrator
+          encrypt = no
+          share   = everyone: read
+          backup  = off
+      - {type: paragraph, text: "The server’s drive is stolen."}
+    stem:
+      - {type: paragraph, text: "Which one line has to change to keep the next thief from reading the records?"}
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - id: a
+          correct: false
+          content: [{type: paragraph, text: [{code: "run_as  = administrator"}]}]
+          feedback: "That decides what the running program may do. A drive in a thief’s hands runs none of it."
+        - id: b
+          correct: false
+          content: [{type: paragraph, text: [{code: "share   = everyone: read"}]}]
+          feedback: "Sharing rules apply to people reaching the running server, not to a drive read elsewhere."
+        - id: c
+          correct: false
+          content: [{type: paragraph, text: [{code: "backup  = off"}]}]
+          feedback: "A backup gets the clinic its records back. It does nothing to the stolen copy."
+        - id: d
+          correct: true
+          content: [{type: paragraph, text: [{code: "encrypt = no"}]}]
+          feedback: "An encrypted drive gives a thief nothing readable without the key."
+    explanation:
+      - {type: paragraph, text: "Each setting guards against something. Match the line to what actually happened."}
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+
+  - id: cy-5-1-s22
+    rev: 1
+    difficulty: easy
+    est_seconds: 45
+    tags: {lo: ["5.1.A"], code: "1.A"}
+    passage:
+      - {type: paragraph, text: "A dental office plans to remove administrator rights from each staff account. The booking program and email run fine without them. The office manager also installs the X-ray viewer’s monthly update, signed in with that same account."}
+    stem:
+      - {type: paragraph, text: "What needs a new arrangement before the change?"}
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - id: a
+          correct: false
+          content: [{type: paragraph, text: "The hygienist’s sign-in to the email"}]
+          feedback: "Reading and sending mail needs no administrator rights."
+        - id: b
+          correct: false
+          content: [{type: paragraph, text: "The dentist’s chart reading"}]
+          feedback: "Opening a chart depends on permission to the file, not on being an administrator."
+        - id: c
+          correct: true
+          content: [{type: paragraph, text: "The manager’s monthly update of the viewer"}]
+          feedback: "Installing needs administrator rights, so someone has to be given a separate way to do it."
+        - id: d
+          correct: false
+          content: [{type: paragraph, text: "The receptionist’s daily booking work"}]
+          feedback: "The booking program runs fine without the rights."
+    explanation:
+      - {type: paragraph, text: "Removing excess rights can also remove one a task really uses. Find that task and give it a narrow route."}
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+
+  - id: cy-5-1-s23
+    rev: 1
+    difficulty: easy
+    est_seconds: 45
+    tags: {lo: ["5.1.B"], code: "1.A"}
+    passage:
+      - {type: paragraph, text: "A form copies each entry into its buffer with no length check. The sizes, in bytes:"}
+      - type: table
+        columns: ["Field", "Buffer", "Entry sent"]
+        rows:
+          - ["name", "40", "38"]
+          - ["city", "20", "26"]
+          - ["code", "8", "8"]
+          - ["note", "200", "150"]
+    stem:
+      - {type: paragraph, text: "Which entry writes past its buffer?"}
+    answer:
+      kind: choice
+      order: fixed
+      options:
+        - id: a
+          correct: false
+          content: [{type: paragraph, text: "name"}]
+          feedback: "38 bytes fit inside 40."
+        - id: b
+          correct: true
+          content: [{type: paragraph, text: "city"}]
+          feedback: "26 bytes into a 20-byte buffer leaves 6 bytes to land in neighboring memory."
+        - id: c
+          correct: false
+          content: [{type: paragraph, text: "code"}]
+          feedback: "8 bytes fill the buffer exactly and go no further."
+        - id: d
+          correct: false
+          content: [{type: paragraph, text: "note"}]
+          feedback: "150 is the longest entry, but its buffer holds 200."
+    explanation:
+      - {type: paragraph, text: "Overflow is decided by the entry compared with its own buffer, not by how long the entry is."}
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: machine, hook: "cy._topic_5_1:s23"}
+
+  - id: cy-5-1-s24
+    rev: 1
+    difficulty: medium
+    est_seconds: 65
+    tags: {lo: ["5.1.B"], code: "1.A"}
+    passage:
+      - {type: paragraph, text: "Visitors’ scripts should not reach the managers’ browsers at a craft shop."}
+      - type: table
+        columns: ["Page", "Shows text as", "Read by"]
+        rows:
+          - ["reviews", "markup", "shoppers"]
+          - ["help tickets", "text", "managers"]
+          - ["gallery captions", "markup", "managers"]
+          - ["search results", "text", "shoppers"]
+    stem:
+      - {type: paragraph, text: "Which one page has to change to protect the managers?"}
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - id: a
+          correct: true
+          content: [{type: paragraph, text: "The gallery captions"}]
+          feedback: "Words there are treated as markup, and managers read them."
+        - id: b
+          correct: false
+          content: [{type: paragraph, text: "The help tickets"}]
+          feedback: "Managers read them, but the words are shown as text and do not run."
+        - id: c
+          correct: false
+          content: [{type: paragraph, text: "The reviews"}]
+          feedback: "A script would run there, in shoppers’ browsers. The table shows no manager reading them."
+        - id: d
+          correct: false
+          content: [{type: paragraph, text: "The search results"}]
+          feedback: "They are shown as text, and shoppers read them."
+    explanation:
+      - {type: paragraph, text: "A script runs for someone when the page treats the text as markup and that person opens the page."}
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+
+  - id: cy-5-1-s25
+    rev: 1
+    difficulty: medium
+    est_seconds: 65
+    tags: {lo: ["5.1.B"], code: "1.B"}
+    passage:
+      - {type: paragraph, text: "While a teacher reads a post on a school forum, a script saved in it runs. How this school’s site is set up:"}
+      - type: code
+        text: |-
+          sign-in token:  hidden from scripts
+          class list:     printed on the page
+          password file:  kept on the server
+          lesson drafts:  in a folder on the PC
+    stem:
+      - {type: paragraph, text: "Which item has the site failed to keep away from such a script?"}
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - id: a
+          correct: false
+          content: [{type: paragraph, text: "The teacher’s sign-in token"}]
+          feedback: "Tokens are often within reach, but this site keeps its token from scripts."
+        - id: b
+          correct: false
+          content: [{type: paragraph, text: "The server’s password file"}]
+          feedback: "It stays on the server. A script in the browser has no way to open it."
+        - id: c
+          correct: false
+          content: [{type: paragraph, text: "The drafts in the teacher’s folder"}]
+          feedback: "A page script cannot open files on the computer."
+        - id: d
+          correct: true
+          content: [{type: paragraph, text: "The class list shown on the page"}]
+          feedback: "It is part of the page, which scripts on that page can read."
+    explanation:
+      - {type: paragraph, text: "A script reaches what the page and the browser make available to it, and no further."}
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+
+  - id: cy-5-1-s26
+    rev: 1
+    difficulty: hard
+    est_seconds: 90
+    tags: {lo: ["5.1.B"], code: "1.B"}
+    passage:
+      - {type: paragraph, text: "A clinic’s booking site has three parts. The clerk’s PC also answers web requests, for invoices."}
+      - type: table
+        columns: ["Part", "Runs on", "Reads files by name"]
+        rows:
+          - ["photo gallery", "web server", "no"]
+          - ["invoice export", "clerk’s PC", "yes"]
+          - ["form checks", "browser", "no"]
+      - {type: paragraph, text: "A request with ../ steps in a file name arrives, and the part that reads it takes the name as given."}
+    stem:
+      - {type: paragraph, text: "Whose files could it reach?"}
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - id: a
+          correct: false
+          content: [{type: paragraph, text: "Those on the visitor’s computer"}]
+          feedback: "The form checks run there and read no files."
+        - id: b
+          correct: false
+          content: [{type: paragraph, text: "Those on each of the three computers"}]
+          feedback: "Directory traversal happens where a requested name is used to open a file."
+        - id: c
+          correct: true
+          content: [{type: paragraph, text: "Those on the clerk’s PC"}]
+          feedback: "The invoice export is the part that opens files by name, and it runs there."
+        - id: d
+          correct: false
+          content: [{type: paragraph, text: "Those on the web server"}]
+          feedback: "The gallery runs there but opens no file by a requested name."
+          trap: wrong-route
+    explanation:
+      - {type: paragraph, text: "Find the part that turns the name into a file read, then ask which computer it runs on."}
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+
+  - id: cy-5-1-s27
+    rev: 1
+    difficulty: medium
+    est_seconds: 65
+    tags: {lo: ["5.1.B"], code: "1.B"}
+    passage:
+      - {type: paragraph, text: "A link that carries a script in its address is mailed to falbrecht, dkeane and ptehrani. The site echoes the address into the page and saves nothing. falbrecht clicks it. dkeane deletes the mail. ptehrani never opens it and forwards it to cbrandt, who clicks it."}
+    stem:
+      - {type: paragraph, text: "In whose browsers does the script run?"}
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - id: a
+          correct: false
+          content: [{type: paragraph, text: "falbrecht’s alone, as the first one it was sent to"}]
+          feedback: "The link works for anyone who follows it, whoever it was first sent to."
+        - id: b
+          correct: true
+          content: [{type: paragraph, text: "falbrecht’s and cbrandt’s"}]
+          feedback: "A reflected script runs for whoever sends the request by following the link, and these two did."
+        - id: c
+          correct: false
+          content: [{type: paragraph, text: "falbrecht’s and ptehrani’s"}]
+          feedback: "ptehrani passed the link on without opening it. cbrandt is the one who followed it."
+        - id: d
+          correct: false
+          content: [{type: paragraph, text: "falbrecht’s, dkeane’s and ptehrani’s"}]
+          feedback: "Receiving a link runs nothing. Someone has to follow it."
+    explanation:
+      - {type: paragraph, text: "Reflected XSS travels with the link. It reaches the people who click, not the people who were addressed."}
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+
+  - id: cy-5-1-s28
+    rev: 1
+    difficulty: medium
+    est_seconds: 65
+    tags: {lo: ["5.1.B"], code: "1.B"}
+    passage:
+      - {type: paragraph, text: "This site serves its files from the folder /srv/help/docs."}
+    stem:
+      - {type: paragraph, text: "How many ../ steps does a path need to climb from that folder to the root directory?"}
+    answer:
+      kind: numeric
+      accept: ["3"]
+      tolerance: null
+      entry: plain
+      unit: null
+      near:
+        - value: "2"
+          feedback: "This stops at /srv, one level below the root."
+        - value: "4"
+          feedback: "The fourth step has nowhere higher to go; three already reach the root."
+        - value: "1"
+          feedback: "This stops at /srv/help."
+    explanation:
+      - {type: paragraph, text: "Each ../ climbs one level: from docs to help, to srv, and then to the root."}
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: machine, hook: "cy._topic_5_1:s28"}
+
+  - id: cy-5-1-s29
+    rev: 1
+    difficulty: hard
+    est_seconds: 90
+    tags: {lo: ["5.1.B"], code: "1.B"}
+    passage:
+      - {type: paragraph, text: "A server serves the folder /srv/shop/public and takes each path as written, starting there."}
+    stem:
+      - {type: paragraph, text: "Which of these paths reaches a file outside that folder?"}
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - id: a
+          correct: false
+          content: [{type: paragraph, text: "img/icons/../../logo.png"}]
+          feedback: "Two steps down and two back up end inside public."
+        - id: b
+          correct: false
+          content: [{type: paragraph, text: "a/../b/../c/price.txt"}]
+          feedback: "Each ../ undoes the folder before it, so the path stays in public."
+        - id: c
+          correct: false
+          content: [{type: paragraph, text: "img/../css/../map.png"}]
+          feedback: "The path goes down and back twice and never climbs above public."
+        - id: d
+          correct: true
+          content: [{type: paragraph, text: "img/../../docs/notes.txt"}]
+          feedback: "img climbs back to public, and the second ../ climbs on to /srv/shop."
+    explanation:
+      - {type: paragraph, text: "Count the net climb, not the number of ../ segments: a path leaves the folder once it goes higher than where it started."}
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: machine, hook: "cy._topic_5_1:s29"}
+
+  - id: cy-5-1-s30
+    rev: 1
+    difficulty: medium
+    est_seconds: 65
+    tags: {lo: ["5.1.B"], code: "1.A"}
+    passage:
+      - {type: paragraph, text: "Two faults turn up on a ticket site. Fault 1: a search of 900 plain letters crashes the search program. Fault 2: an address ending /pics/../../staff.txt sends back a file that is not in the picture folder."}
+    stem:
+      - {type: paragraph, text: "Which weakness does each fault point to?"}
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - id: a
+          correct: false
+          content: [{type: paragraph, text: "1: SQL injection. 2: directory traversal."}]
+          feedback: "Plain letters hold nothing a database could read as a command. Their number is what broke the program."
+        - id: b
+          correct: false
+          content: [{type: paragraph, text: "1: SQL injection. 2: stored XSS."}]
+          feedback: "Neither fault involves a database command or a saved script."
+        - id: c
+          correct: true
+          content: [{type: paragraph, text: "1: buffer overflow. 2: directory traversal."}]
+          feedback: "Sheer length breaks the first. The ../ steps in the second lead out of the folder the site serves."
+        - id: d
+          correct: false
+          content: [{type: paragraph, text: "1: buffer overflow. 2: stored XSS."}]
+          feedback: "Nothing was saved and no script ran. A file came back from another folder."
+    explanation:
+      - {type: paragraph, text: "Read the evidence for each fault on its own: length, then the path."}
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+
+  - id: cy-5-1-s31
+    rev: 1
+    difficulty: medium
+    est_seconds: 65
+    tags: {lo: ["5.1.B"], code: "1.A"}
+    passage:
+      - {type: paragraph, text: "The programs installed on a studio’s computers:"}
+      - type: table
+        columns: ["Program", "Input from", "Length checked"]
+        rows:
+          - ["photo editor", "clients’ files", "no"]
+          - ["calculator", "its own user", "no"]
+          - ["label printer", "fixed menu", "no"]
+          - ["mail viewer", "any sender", "yes"]
+    stem:
+      - {type: paragraph, text: "Which could an outsider most plausibly attack with a buffer overflow?"}
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - id: a
+          correct: false
+          content: [{type: paragraph, text: "The mail viewer"}]
+          feedback: "Anyone can send to it, but it checks the length before use."
+        - id: b
+          correct: true
+          content: [{type: paragraph, text: "The photo editor"}]
+          feedback: "Files from outside reach it, and it does not check their length."
+        - id: c
+          correct: false
+          content: [{type: paragraph, text: "The calculator"}]
+          feedback: "No length check, but the input comes from the person already using it."
+        - id: d
+          correct: false
+          content: [{type: paragraph, text: "The label printer"}]
+          feedback: "A choice from a fixed menu cannot be made overlong by an outsider."
+    explanation:
+      - {type: paragraph, text: "An installed program can be attacked from outside when outside data reaches a buffer unchecked."}
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+
+  - id: cy-5-1-s32
+    rev: 1
+    difficulty: medium
+    est_seconds: 65
+    tags: {lo: ["5.1.B"], code: "1.B"}
+    passage:
+      - {type: paragraph, text: "A stored script attack on a club’s forum has four steps:"}
+      - type: list
+        style: ordered
+        items:
+          - "The manager’s browser runs the script"
+          - "The forum saves the post"
+          - "The script sends the manager’s token away"
+          - "An intruder submits a post holding a script"
+    stem:
+      - {type: paragraph, text: "In which order do they happen?"}
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - id: a
+          correct: true
+          content: [{type: paragraph, text: "4, 2, 1, 3"}]
+          feedback: "The post is sent and saved, then runs when the manager views it, and only then can it send the token."
+        - id: b
+          correct: false
+          content: [{type: paragraph, text: "4, 1, 2, 3"}]
+          feedback: "The manager is served the post from what the forum saved, so saving comes before running."
+        - id: c
+          correct: false
+          content: [{type: paragraph, text: "4, 2, 3, 1"}]
+          feedback: "A script has to be running before it can send anything."
+        - id: d
+          correct: false
+          content: [{type: paragraph, text: "1, 4, 2, 3"}]
+          feedback: "The manager’s browser cannot run a script nobody has submitted."
+    explanation:
+      - {type: paragraph, text: "A stored script goes in, waits on the site, runs in a later visitor’s browser and then does its work."}
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+
+  - id: cy-5-1-s33
+    rev: 1
+    difficulty: easy
+    est_seconds: 45
+    tags: {lo: ["5.1.B"], code: "1.B"}
+    passage:
+      - {type: paragraph, text: "On a library’s search page, the fields are handled this way:"}
+      - {type: paragraph, text: "The site sends the author apart from the query, as a value. It checks that the year is 4 digits. It pastes the subject into the query and shows the nickname as plain text."}
+    stem:
+      - {type: paragraph, text: "Which field is open to SQL injection?"}
+    answer:
+      kind: choice
+      order: fixed
+      options:
+        - id: a
+          correct: false
+          content: [{type: paragraph, text: "author"}]
+          feedback: "The database receives it as a value, so it is not read as part of the command."
+        - id: b
+          correct: false
+          content: [{type: paragraph, text: "year"}]
+          feedback: "Four digits leave no room for command text."
+        - id: c
+          correct: true
+          content: [{type: paragraph, text: "subject"}]
+          feedback: "Text pasted into the query becomes part of the command."
+        - id: d
+          correct: false
+          content: [{type: paragraph, text: "nickname"}]
+          feedback: "This value goes to a page, and it is shown as text there."
+    explanation:
+      - {type: paragraph, text: "Injection needs typed text to become part of the instruction the database carries out."}
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+
+  - id: cy-5-1-s34
+    rev: 1
+    difficulty: medium
+    est_seconds: 65
+    tags: {lo: ["5.1.B"], code: "1.B"}
+    passage:
+      - {type: paragraph, text: "The class search of a gym builds its query from the typed text. The database account it uses:"}
+      - type: code
+        text: |-
+          account: search
+          may:     read, delete
+          tables:  classes, bookings
+    stem:
+      - {type: paragraph, text: "What could injected text in the search box do?"}
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - id: a
+          correct: false
+          content: [{type: paragraph, text: "Delete rows from the members list"}]
+          feedback: "The members list is not among the account’s tables."
+        - id: b
+          correct: false
+          content: [{type: paragraph, text: "Add a new database account"}]
+          feedback: "Nothing here lets this account manage accounts."
+        - id: c
+          correct: true
+          content: [{type: paragraph, text: "Delete rows from the bookings"}]
+          feedback: "The account may delete, and bookings is one of its tables."
+        - id: d
+          correct: false
+          content: [{type: paragraph, text: "Change the class prices"}]
+          feedback: "The account has no right to change rows."
+    explanation:
+      - {type: paragraph, text: "An injected command is limited by the rights of the account that runs the query."}
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+
+  - id: cy-5-1-s35
+    rev: 1
+    difficulty: hard
+    est_seconds: 90
+    tags: {lo: ["5.1.B"], code: "1.B"}
+    passage:
+      - {type: paragraph, text: "A hotel’s site uses two database accounts. The room search page is open to injection. The booking page is not."}
+      - type: table
+        columns: ["Account", "Used by", "May"]
+        rows:
+          - ["finder", "room search", "read rooms, rates"]
+          - ["booker", "booking page", "change guests"]
+    stem:
+      - {type: paragraph, text: "What can injection on the search page reach?"}
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - id: a
+          correct: false
+          content: [{type: paragraph, text: "The room and rate records, to change"}]
+          feedback: "finder may read them. It has no right to change them."
+        - id: b
+          correct: true
+          content: [{type: paragraph, text: "The room and rate records, to read"}]
+          feedback: "Injected commands run as finder, which may read those and nothing more."
+        - id: c
+          correct: false
+          content: [{type: paragraph, text: "The guest records, to change them"}]
+          feedback: "Changing guests is booker’s right, and the injectable page does not use that account."
+          trap: whose-rights
+        - id: d
+          correct: false
+          content: [{type: paragraph, text: "The guest records, to read them"}]
+          feedback: "finder has no access to guest records."
+    explanation:
+      - {type: paragraph, text: "An injection borrows the database account of the page it enters, and no other."}
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+
+  - id: cy-5-1-s36
+    rev: 1
+    difficulty: hard
+    est_seconds: 90
+    tags: {lo: ["5.1.B"], code: "1.A"}
+    passage:
+      - {type: paragraph, text: "A florist suspects its site puts saved reviews into the page as markup instead of as plain text. It has a test copy of the site."}
+    stem:
+      - {type: paragraph, text: "Which check on the test copy would settle that?"}
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - id: a
+          correct: true
+          content: [{type: paragraph, text: "Save a review with a bold tag and see whether the word turns bold"}]
+          feedback: "If the word is bold, the browser read the tag as markup, so a script tag would be read too."
+        - id: b
+          correct: false
+          content: [{type: paragraph, text: "Save a review with an apostrophe and see whether the page errors"}]
+          feedback: "That probes how text reaches the database. It says nothing about how the page shows it."
+          trap: wrong-route
+        - id: c
+          correct: false
+          content: [{type: paragraph, text: "Save a very long review and see whether the site keeps running"}]
+          feedback: "Length tests a buffer. It does not show how tags are treated."
+        - id: d
+          correct: false
+          content: [{type: paragraph, text: "Search the server’s access log for requests that contain ../"}]
+          feedback: "That looks for traversal attempts in paths."
+    explanation:
+      - {type: paragraph, text: "To learn how a page treats saved text, give it harmless markup and look at what comes back."}
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+
+  - id: cy-5-1-s37
+    rev: 1
+    difficulty: medium
+    est_seconds: 65
+    tags: {lo: ["5.1.B"], code: "1.A"}
+    passage:
+      - {type: paragraph, text: "A comment page saves what visitors type, script tags included, and shows it with the code below."}
+      - type: code
+        text: |-
+          saved = load_comment(id)
+          page.add_text(saved)
+      - {type: paragraph, text: "A colleague says, “A saved script will not run for readers here.”"}
+    stem:
+      - {type: paragraph, text: "Is the colleague right?"}
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - id: a
+          correct: false
+          content: [{type: paragraph, text: "Yes: loading a comment removes its tags"}]
+          feedback: "Nothing in the code removes anything."
+        - id: b
+          correct: false
+          content: [{type: paragraph, text: "No: the page adds the saved words as markup"}]
+          feedback: "The method here is add_text, which shows what it is given."
+        - id: c
+          correct: false
+          content: [{type: paragraph, text: "No: a saved script runs for each reader"}]
+          feedback: "That happens when a page adds saved words as markup. This one adds text."
+        - id: d
+          correct: true
+          content: [{type: paragraph, text: "Yes: the page adds the saved words as text"}]
+          feedback: "Text is shown, not run, so a reader sees the tags on the screen."
+    explanation:
+      - {type: paragraph, text: "What a saved script does depends on how the page puts it on the screen."}
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+
+  - id: cy-5-1-s38
+    rev: 1
+    difficulty: easy
+    est_seconds: 45
+    tags: {lo: ["5.1.C"], code: "1.C"}
+    passage:
+      - {type: paragraph, text: "Reviewers of a community center’s site found four things."}
+      - type: list
+        style: ordered
+        items:
+          - "A request can freeze the ticket program"
+          - "A volunteer can rewrite raffle results"
+          - "A script can swap the opening hours"
+          - "A request can fetch staff home addresses"
+    stem:
+      - {type: paragraph, text: "Which finding puts confidentiality at risk?"}
+    answer:
+      kind: choice
+      order: fixed
+      options:
+        - id: a
+          correct: false
+          content: [{type: paragraph, text: "Finding 1"}]
+          feedback: "A frozen program is a loss of availability."
+        - id: b
+          correct: false
+          content: [{type: paragraph, text: "Finding 2"}]
+          feedback: "Rewritten results are a loss of integrity."
+        - id: c
+          correct: false
+          content: [{type: paragraph, text: "Finding 3"}]
+          feedback: "Changed hours are a loss of integrity."
+        - id: d
+          correct: true
+          content: [{type: paragraph, text: "Finding 4"}]
+          feedback: "Someone who should not see the addresses could read them."
+    explanation:
+      - {type: paragraph, text: "Confidentiality is about who gets to read; integrity about change; availability about use."}
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+
+  - id: cy-5-1-s39
+    rev: 1
+    difficulty: medium
+    est_seconds: 65
+    tags: {lo: ["5.1.C"], code: "1.C"}
+    passage:
+      - {type: paragraph, text: "This rule rates findings at an accounting office. The office judges misuse of findings 2, 3 and 4 unlikely."}
+      - type: list
+        style: ordered
+        items:
+          - "High: sensitive or regulated data, and misuse highly likely"
+          - "Moderate: sensitive data with loose access or weak encryption"
+          - "Low: less sensitive data, even with loose access or short keys"
+      - type: table
+        columns: ["No.", "Data", "State"]
+        rows:
+          - ["1", "card numbers", "public, probed daily"]
+          - ["2", "client tax files", "weak encryption"]
+          - ["3", "event flyers", "weak encryption"]
+          - ["4", "lunch orders", "open to all staff"]
+    stem:
+      - {type: paragraph, text: "Which finding rates moderate?"}
+    answer:
+      kind: choice
+      order: fixed
+      options:
+        - id: a
+          correct: false
+          content: [{type: paragraph, text: "Finding 1"}]
+          feedback: "Card numbers that are public and probed daily rate high."
+        - id: b
+          correct: true
+          content: [{type: paragraph, text: "Finding 2"}]
+          feedback: "Tax files are sensitive and weakly encrypted, and misuse is unlikely."
+        - id: c
+          correct: false
+          content: [{type: paragraph, text: "Finding 3"}]
+          feedback: "The same weak encryption, but flyers are less sensitive, so it rates low."
+        - id: d
+          correct: false
+          content: [{type: paragraph, text: "Finding 4"}]
+          feedback: "Lunch orders are less sensitive, so loose access still rates low."
+    explanation:
+      - {type: paragraph, text: "Moderate takes sensitive data with loose access or weak encryption. Check the data before the weakness."}
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+
+  - id: cy-5-1-s40
+    rev: 1
+    difficulty: hard
+    est_seconds: 90
+    tags: {lo: ["5.1.C"], code: "1.D"}
+    passage:
+      - {type: paragraph, text: "A clinic fixes findings by rating, highest first, using this rule."}
+      - type: list
+        style: unordered
+        items:
+          - "High: sensitive or regulated data, and misuse highly likely"
+          - "Moderate: sensitive data with loose access or weak encryption"
+          - "Low: less sensitive data, even with loose access or short keys"
+      - type: list
+        style: ordered
+        items:
+          - "Patient scans, weak encryption, on a disk in a locked safe"
+          - "Public blog drafts, anyone may edit, probed hourly"
+          - "Staff birthdays, open to all staff"
+          - "Patient portal open to injection, probed daily"
+    stem:
+      - {type: paragraph, text: "Which finding is fixed first?"}
+    answer:
+      kind: choice
+      order: fixed
+      options:
+        - id: a
+          correct: false
+          content: [{type: paragraph, text: "Finding 1"}]
+          feedback: "Scans are regulated, but a disk in a locked safe is unlikely to be misused, so this is moderate."
+        - id: b
+          correct: false
+          content: [{type: paragraph, text: "Finding 2"}]
+          feedback: "Probing is frequent, but draft blog posts are less sensitive, which rates low."
+        - id: c
+          correct: false
+          content: [{type: paragraph, text: "Finding 3"}]
+          feedback: "Birthdays are personal data with loose access, which rates moderate."
+        - id: d
+          correct: true
+          content: [{type: paragraph, text: "Finding 4"}]
+          feedback: "Patient data is regulated and a portal probed daily is highly likely to be misused: high."
+    explanation:
+      - {type: paragraph, text: "A high rating takes both sensitive data and a high chance of misuse. Either one alone does not reach it."}
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+
+  - id: cy-5-1-s41
+    rev: 1
+    difficulty: hard
+    est_seconds: 90
+    tags: {lo: ["5.1.C"], code: "1.C"}
+    passage:
+      - {type: paragraph, text: "A counseling service rates a finding moderate: session notes sit in a folder that each staff member can open. It judges misuse unlikely. It rates by this rule."}
+      - type: list
+        style: unordered
+        items:
+          - "High: sensitive or regulated data, and misuse highly likely"
+          - "Moderate: sensitive data with loose access or weak encryption"
+          - "Low: less sensitive data, even with loose access or short keys"
+    stem:
+      - {type: paragraph, text: "Which new fact would raise the rating to high?"}
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - id: a
+          correct: false
+          content: [{type: paragraph, text: "The folder is found to hold clients’ card numbers as well"}]
+          feedback: "That adds sensitive data but leaves the chance of misuse where it was."
+        - id: b
+          correct: false
+          content: [{type: paragraph, text: "A second copy of the folder is found with the same access"}]
+          feedback: "Two loosely held copies are still held by trusted staff. The likelihood has not risen much."
+        - id: c
+          correct: false
+          content: [{type: paragraph, text: "The folder is found to hold twice as many notes as thought"}]
+          feedback: "More notes raise the damage a leak would do, not the chance of one."
+        - id: d
+          correct: true
+          content: [{type: paragraph, text: "A link that opens the folder is found on a public forum"}]
+          feedback: "Anyone who reads the forum can now reach the notes, so misuse becomes highly likely."
+    explanation:
+      - {type: paragraph, text: "The data is already sensitive. What separates moderate from high here is how likely misuse is."}
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+
+  - id: cy-5-1-s42
+    rev: 1
+    difficulty: medium
+    est_seconds: 65
+    tags: {lo: ["5.1.C"], code: "1.D"}
+    passage:
+      - {type: paragraph, text: "Four draft lines for a gardening club’s write-up, each giving a weakness and the attack it allows:"}
+      - type: list
+        style: ordered
+        items:
+          - "File name used as typed, so directory traversal"
+          - "Comments shown as markup, so SQL injection"
+          - "Query built by pasting, so cross-site scripting"
+          - "No length check, so directory traversal"
+    stem:
+      - {type: paragraph, text: "Which line holds together?"}
+    answer:
+      kind: choice
+      order: fixed
+      options:
+        - id: a
+          correct: true
+          content: [{type: paragraph, text: "Line 1"}]
+          feedback: "A file name used as typed can carry ../ steps out of the folder."
+        - id: b
+          correct: false
+          content: [{type: paragraph, text: "Line 2"}]
+          feedback: "Markup in a comment leads to cross-site scripting, not to a database command."
+          trap: wrong-route
+        - id: c
+          correct: false
+          content: [{type: paragraph, text: "Line 3"}]
+          feedback: "Text pasted into a query leads to SQL injection."
+          trap: wrong-route
+        - id: d
+          correct: false
+          content: [{type: paragraph, text: "Line 4"}]
+          feedback: "A missing length check leads to a buffer overflow."
+    explanation:
+      - {type: paragraph, text: "A finding should hang together: the weakness named must be the one the attack uses."}
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+
+  - id: cy-5-1-s43
+    rev: 1
+    difficulty: hard
+    est_seconds: 90
+    tags: {lo: ["5.1.C"], code: "1.D"}
+    passage:
+      - {type: paragraph, text: "At a sports club, findings are rated by this rule."}
+      - type: list
+        style: ordered
+        items:
+          - "High: sensitive or regulated data, and misuse highly likely"
+          - "Moderate: sensitive data with loose access or weak encryption"
+          - "Low: less sensitive data, even with loose access or short keys"
+      - {type: paragraph, text: "Four folders, each open to the whole staff:"}
+      - type: table
+        columns: ["No.", "Data", "Misuse"]
+        rows:
+          - ["1", "payroll", "unlikely"]
+          - ["2", "not noted", "highly likely"]
+          - ["3", "menus", "not noted"]
+          - ["4", "card numbers", "highly likely"]
+    stem:
+      - {type: paragraph, text: "Which finding cannot be rated until one more fact is found?"}
+    answer:
+      kind: choice
+      order: fixed
+      options:
+        - id: a
+          correct: false
+          content: [{type: paragraph, text: "Finding 1"}]
+          feedback: "Payroll is sensitive and loosely held, and misuse is unlikely: moderate."
+        - id: b
+          correct: true
+          content: [{type: paragraph, text: "Finding 2"}]
+          feedback: "It rates high if the data is sensitive and low if not, and the data is not noted."
+        - id: c
+          correct: false
+          content: [{type: paragraph, text: "Finding 3"}]
+          feedback: "Menus are less sensitive, so it rates low however likely misuse is."
+        - id: d
+          correct: false
+          content: [{type: paragraph, text: "Finding 4"}]
+          feedback: "Regulated data and highly likely misuse: high."
+    explanation:
+      - {type: paragraph, text: "A missing fact matters when the rating would turn on it."}
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+
+  - id: cy-5-1-s44
+    rev: 1
+    difficulty: medium
+    est_seconds: 65
+    tags: {lo: ["5.1.C"], code: "1.C"}
+    passage:
+      - {type: paragraph, text: "At a climbing gym, a script took a member’s sign-in token. The site’s log of what that stolen session then did:"}
+      - type: log
+        rows:
+          - {n: 1, text: "21:02 view member profile"}
+          - {n: 2, text: "21:03 view payment history"}
+          - {n: 3, text: "21:05 view next lesson"}
+          - {n: 4, text: "21:06 sign out"}
+    stem:
+      - {type: paragraph, text: "Which security properties has this harmed?"}
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - id: a
+          correct: true
+          content: [{type: paragraph, text: "Confidentiality alone"}]
+          feedback: "Things were read by someone outside. Nothing was changed or made unusable."
+        - id: b
+          correct: false
+          content: [{type: paragraph, text: "Confidentiality and integrity"}]
+          feedback: "The log shows viewing and no change to any record."
+        - id: c
+          correct: false
+          content: [{type: paragraph, text: "Integrity alone"}]
+          feedback: "Nothing was altered, and the records were read."
+        - id: d
+          correct: false
+          content: [{type: paragraph, text: "Confidentiality and availability"}]
+          feedback: "The member can still use each of these records."
+    explanation:
+      - {type: paragraph, text: "Name each property from what happened to the data, not from what a stolen session could have done."}
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}

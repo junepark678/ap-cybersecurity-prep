@@ -1,0 +1,581 @@
+schema_version: 1
+skill: bc-u6-improper
+items:
+- id: bc-u6-improper-s01
+  rev: 1
+  difficulty: easy
+  est_seconds: 50
+  tags: {lo: [], code: null}
+  passage: null
+  stem:
+  - type: paragraph
+    text: A student writes \(\int_{-1}^{1} \frac{1}{x^{2}}\,dx = \left[-\frac{1}{x}\right]_{-1}^{1} = -2\).
+  - type: paragraph
+    text: What is wrong?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - {id: a, correct: true, content: [{type: paragraph, text: 'The integrand has no value at 0 and grows without bound there, so the integral has to be split at 0.'}], feedback: 'Each piece then needs a limit, and neither limit is finite.'}
+    - {id: b, correct: false, trap: ignored-point, content: [{type: paragraph, text: 'The antiderivative should be \(\frac{1}{x}\), so the value is 2.'}], feedback: '\(-\frac{1}{x}\) is right: its derivative is \(\frac{1}{x^{2}}\). The fault is at \(x = 0\).'}
+    - {id: c, correct: false, trap: ignored-point, content: [{type: paragraph, text: 'The integrand has no value at 0, but a single point does not change an integral, so only the sign is wrong.'}], feedback: 'A single point does no harm when the integrand stays bounded. Here it grows without bound at 0, and neither piece has a finite limit.'}
+    - {id: d, correct: false, trap: ignored-point, content: [{type: paragraph, text: 'Nothing is wrong: the value is negative because the graph is to the left of 0 on part of the interval.'}], feedback: 'A positive integrand cannot give a negative integral. The rule used needs a continuous integrand on \([-1, 1]\).'}
+  explanation:
+  - type: paragraph
+    text: The Fundamental Theorem needs the integrand to be continuous on the whole interval. Here it is not bounded at 0, and \(\int_{0}^{1} \frac{1}{x^{2}}\,dx\) diverges.
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: bc-u6-improper-s02
+  rev: 1
+  difficulty: medium
+  est_seconds: 90
+  tags: {lo: [], code: null}
+  passage: null
+  stem:
+  - type: paragraph
+    text: Oil leaks from a tank at \(r(t) = 40e^{-t/5}\) liters per hour, where \(t\) is the time in hours since the leak began.
+  - type: paragraph
+    text: How many liters leak out if the leak goes on at this rate for all later time?
+  answer:
+    kind: numeric
+    accept:
+    - '200'
+    tolerance: null
+    entry: plain
+    unit: null
+    near:
+    - {value: '8', trap: no-limit, feedback: 'This divides 40 by 5. The antiderivative of \(e^{-t/5}\) multiplies by 5.'}
+    - {value: '40', trap: no-limit, feedback: This is the rate at \(t = 0\). The amount is the integral of the rate.}
+    - {value: '-200', trap: ignored-point, feedback: 'Subtract in the right order: the value at the upper end is the limit 0, and \(-200\) is subtracted from it.'}
+  explanation:
+  - type: math-display
+    tex: \int_{0}^{\infty} 40e^{-t/5}\,dt = \lim_{b \to \infty} 200\left(1 - e^{-b/5}\right) = 200
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: machine, hook: 'bc.u6_improper:s02'}
+- id: bc-u6-improper-s03
+  rev: 1
+  difficulty: medium
+  est_seconds: 80
+  tags: {lo: [], code: null}
+  passage: null
+  stem:
+  - type: paragraph
+    text: For a constant \(p\), \(\int_{1}^{\infty} \frac{1}{x^{p}}\,dx = 4\).
+  - type: paragraph
+    text: What is \(p\)?
+  answer:
+    kind: numeric
+    accept:
+    - '1.25'
+    tolerance: null
+    entry: plain
+    unit: null
+    near:
+    - {value: '0.75', trap: p-rule, feedback: 'This solves \(\frac{1}{1 - p} = 4\), which belongs to the interval from 0 to 1.'}
+    - {value: '0.25', trap: p-rule, feedback: This is \(p - 1\). Add the 1 back.}
+    - {value: '-3', trap: no-limit, feedback: This takes the value to be \(1 - p\). The antiderivative divides by \(1 - p\).}
+  explanation:
+  - type: paragraph
+    text: The integral is finite only when \(p > 1\), and then
+  - type: math-display
+    tex: \int_{1}^{\infty} x^{-p}\,dx = \frac{1}{p - 1}
+  - type: paragraph
+    text: \(\frac{1}{p - 1} = 4\) gives \(p = 1.25\).
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: machine, hook: 'bc.u6_improper:s03'}
+- id: bc-u6-improper-s04
+  rev: 1
+  difficulty: hard
+  est_seconds: 100
+  tags: {lo: [], code: null}
+  passage: null
+  stem:
+  - type: paragraph
+    text: Which describes all values of \(p\) for which both \(\int_{0}^{1} x^{-p}\,dx\) and \(\int_{1}^{\infty} x^{-2p}\,dx\) converge?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - {id: a, correct: true, content: [{type: math-inline, tex: '\frac{1}{2} < p < 1'}], feedback: The first needs \(p < 1\) and the second needs \(2p > 1\).}
+    - {id: b, correct: false, trap: p-rule, content: [{type: math-inline, tex: 'p > 1'}], feedback: 'This uses the rule for the tail on both. Near 0 the power must stay under 1, so the first needs \(p < 1\).'}
+    - {id: c, correct: false, trap: p-rule, content: [{type: math-inline, tex: 'p < \frac{1}{2}'}], feedback: 'This uses the rule for the point 0 on both. Far out the power must beat 1, so the second needs \(2p > 1\).'}
+    - {id: d, correct: false, trap: p-rule, content: [{type: paragraph, text: There is no such value of \(p\).}], feedback: 'That is so when both integrands are \(x^{-p}\). Here the second has \(x^{-2p}\).'}
+  explanation:
+  - type: paragraph
+    text: Near 0 the power \(x^{-p}\) is integrable when \(p < 1\). Far out, \(x^{-q}\) is integrable when \(q > 1\), and here \(q = 2p\).
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: machine, hook: 'bc.u6_improper:s04'}
+- id: bc-u6-improper-s05
+  rev: 1
+  difficulty: medium
+  est_seconds: 100
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: figure
+    src: figures/through-point.svg
+    sha256: 9b48798a02d65f339c9f5578c7d05d040f733696d10bbfc3f81d0a258f521b47
+    alt: Graph of a decreasing function f with the point (3, 4) marked on it.
+    long_description: A curve that falls as x increases, with one marked point, (3, 4), and its coordinates written beside it.
+    caption: The graph of f.
+  - type: paragraph
+    text: The graph shows \(f(x) = \frac{c}{x^{2}}\), where \(c\) is a constant.
+  - type: paragraph
+    text: What is \(\int_{2}^{\infty} f(x)\,dx\)?
+  answer:
+    kind: numeric
+    accept:
+    - '18'
+    tolerance: null
+    entry: plain
+    unit: null
+    near:
+    - value: '12'
+      feedback: This starts at the marked point, \(x = 3\). The integral starts at 2.
+    - value: '36'
+      feedback: This is \(c\). The integral is \(\frac{c}{2}\).
+  explanation:
+  - type: paragraph
+    text: \(4 = \frac{c}{9}\) gives \(c = 36\), and \(\int_{2}^{\infty} \frac{36}{x^{2}}\,dx = \frac{36}{2} = 18\).
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: machine
+    hook: bc.u6_improper:s05
+- id: bc-u6-improper-s06
+  rev: 1
+  difficulty: easy
+  est_seconds: 60
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: paragraph
+    text: A student says that \(\int_{1}^{\infty} f(x)\,dx\) must converge, because \(\lim_{x \to \infty} f(x) = 0\).
+  - type: paragraph
+    text: Which statement shows that the student is wrong?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - type: paragraph
+        text: \(\frac{1}{x}\) approaches 0, but \(\int_{1}^{b} \frac{dx}{x} = \ln b\) grows without bound.
+      feedback: One function with the property and a divergent integral is enough.
+    - id: b
+      correct: false
+      content:
+      - type: paragraph
+        text: \(\frac{1}{x^{2}}\) approaches 0, and \(\int_{1}^{\infty} \frac{dx}{x^{2}} = 1\) converges.
+      feedback: This example agrees with the student, so it shows nothing against the claim.
+    - id: c
+      correct: false
+      content:
+      - type: paragraph
+        text: A function that approaches 0 never equals 0, so the area under it has no end.
+      feedback: \(\int_{1}^{\infty} \frac{dx}{x^{2}}\) is finite although the region has no end.
+    - id: d
+      correct: false
+      content:
+      - type: paragraph
+        text: The limit of \(f\) says nothing until the value of \(f(1)\) is known.
+      feedback: The value at one point cannot settle convergence.
+  explanation:
+  - type: paragraph
+    text: The integrand has to approach 0 fast enough. \(\frac{1}{x}\) does not.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: blind
+- id: bc-u6-improper-s07
+  rev: 1
+  difficulty: easy
+  est_seconds: 45
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: figure
+    src: figures/pole.svg
+    sha256: 6fc6cde8c797292e6fdf1342ef383c804a67714d9018bdef0f8a134a1eb8cb1e
+    alt: Graph of f for x from 0 to 6, with a dashed vertical line that the curve runs up along.
+    long_description: The curve rises ever more steeply toward the dashed line from each side. The dashed line is x = 3, written beside it. Elsewhere the curve is smooth and low.
+    caption: The graph of f.
+  - type: paragraph
+    text: The graph of \(f\) is shown. The dashed line is a vertical asymptote.
+  - type: paragraph
+    text: Which of these integrals is improper?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - type: math-inline
+        tex: \int_{2}^{4} f(x)\,dx
+      feedback: \(x = 3\) lies inside \([2, 4]\), and \(f\) is unbounded there.
+    - id: b
+      correct: false
+      content:
+      - type: math-inline
+        tex: \int_{0}^{1} f(x)\,dx
+      feedback: \(f\) is continuous and bounded on \([0, 1]\).
+    - id: c
+      correct: false
+      content:
+      - type: math-inline
+        tex: \int_{4}^{6} f(x)\,dx
+      feedback: \(f\) is continuous and bounded on \([4, 6]\).
+    - id: d
+      correct: false
+      content:
+      - type: math-inline
+        tex: \int_{1}^{2} f(x)\,dx
+      feedback: The interval ends before the asymptote at 3.
+  explanation:
+  - type: paragraph
+    text: An integral over an interval that holds a point where \(f\) is unbounded is improper.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: machine
+    hook: bc.u6_improper:s07
+- id: bc-u6-improper-s08
+  rev: 1
+  difficulty: medium
+  est_seconds: 75
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: paragraph
+    text: Which statement shows that \(\int_{0}^{\infty} \sin x\,dx\) does not converge?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - type: paragraph
+        text: \(\int_{0}^{b} \sin x\,dx = 1 - \cos b\) has no limit as \(b \to \infty\).
+      feedback: This is the definition of the improper integral, and the limit fails.
+    - id: b
+      correct: false
+      content:
+      - type: paragraph
+        text: \(\sin x\) has no limit as \(x \to \infty\), so its integral cannot converge.
+      feedback: An integrand without a limit can still have a convergent integral, if its swings become narrow enough.
+    - id: c
+      correct: false
+      content:
+      - type: paragraph
+        text: \(\sin x\) is positive and negative by turns, so the areas cannot settle.
+      feedback: \(\int_{0}^{\infty} e^{-x} \sin x\,dx\) changes sign too, and it converges.
+    - id: d
+      correct: false
+      content:
+      - type: paragraph
+        text: \(\int_{0}^{2\pi} \sin x\,dx = 0\), so the value would have to be 0.
+      feedback: Ends at whole periods give 0, and other ends do not. The statement does not say this.
+  explanation:
+  - type: paragraph
+    text: The integral is \(\lim_{b \to \infty} (1 - \cos b)\), which swings between 0 and 2.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: blind
+- id: bc-u6-improper-s09
+  rev: 1
+  difficulty: medium
+  est_seconds: 90
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: figure
+    src: figures/before-tail.svg
+    sha256: 07181a60ecaa3fc7772717761562ea238a4e1645b77db40e352ffe582ded94ef
+    alt: Graph of f for x from 0 to 2 only, one straight segment.
+    long_description: 'The graph of f runs straight from each point to the next: (0, 5), (2, 2).'
+    caption: The graph of f for x from 0 to 2.
+  - type: paragraph
+    text: The graph shows \(f\) for \(0 \le x \le 2\). For \(x > 2\), \(f(x) = \frac{16}{x^{3}}\).
+  - type: paragraph
+    text: What is \(\int_{0}^{\infty} f(x)\,dx\)?
+  answer:
+    kind: numeric
+    accept:
+    - '9'
+    tolerance: null
+    entry: plain
+    unit: null
+    near:
+    - value: '2'
+      feedback: This is the part beyond 2 alone. Add the area under the segment.
+    - value: '7'
+      feedback: This is the area up to 2 alone. The part beyond 2 is \(\int_{2}^{\infty} \frac{16}{x^{3}}\,dx = 2\).
+    - value: '11'
+      feedback: The antiderivative of \(\frac{16}{x^{3}}\) is \(-\frac{8}{x^{2}}\), which gives 2 from 2 on, not 4.
+  explanation:
+  - type: paragraph
+    text: The area to 2 is 7, and \(\int_{2}^{\infty} 16x^{-3}\,dx = \frac{8}{2^{2}} = 2\).
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: machine
+    hook: bc.u6_improper:s09
+- id: bc-u6-improper-s11
+  rev: 1
+  difficulty: easy
+  est_seconds: 60
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: paragraph
+    text: For a number \(k > 0\), \(\int_{k}^{\infty} \frac{3}{x^{4}}\,dx = 0.008\).
+  - type: paragraph
+    text: What is \(k\)?
+  answer:
+    kind: numeric
+    accept:
+    - '5'
+    tolerance: null
+    entry: plain
+    unit: null
+    near:
+    - value: '125'
+      feedback: This is \(k^{3}\). Take the cube root.
+    - value: '0.2'
+      feedback: This is \(\frac{1}{k}\) for \(k = 5\). Solve \(k^{-3} = 0.008\) for \(k\).
+  explanation:
+  - type: paragraph
+    text: \(\int_{k}^{\infty} 3x^{-4}\,dx = k^{-3}\), and \(k^{-3} = 0.008\) gives \(k = 5\).
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: machine
+    hook: bc.u6_improper:s11
+- id: bc-u6-improper-s12
+  rev: 1
+  difficulty: hard
+  est_seconds: 80
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: paragraph
+    text: A student says that \(\int_{-\infty}^{\infty} x\,dx = 0\), since the areas on the two sides of 0 cancel.
+  - type: paragraph
+    text: Which of these is right?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - type: paragraph
+        text: It diverges, because \(\int_{0}^{\infty} x\,dx\) diverges, and each side must converge.
+      feedback: The two ends go to infinity independently.
+    - id: b
+      correct: false
+      content:
+      - type: paragraph
+        text: It is 0, because \(x\) is odd and \(\int_{-b}^{b} x\,dx = 0\) for every number \(b > 0\), however large.
+      feedback: Equal ends on both sides are a special choice. The definition takes two separate limits.
+    - id: c
+      correct: false
+      trap: no-limit
+      content:
+      - type: paragraph
+        text: It is 0, because \(\int_{-\infty}^{0} x\,dx\) and \(\int_{0}^{\infty} x\,dx\) are opposites.
+      feedback: Neither is a number, so they cannot be added.
+    - id: d
+      correct: false
+      content:
+      - type: paragraph
+        text: It diverges, because an integral with two infinite limits never has a value.
+      feedback: \(\int_{-\infty}^{\infty} \frac{dx}{x^{2} + 1} = \pi\) has two infinite limits and a value. What fails here is each side on its own.
+  explanation:
+  - type: paragraph
+    text: \(\int_{-\infty}^{\infty}\) is split at a point, and both parts must converge.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: blind
+- id: bc-u6-improper-s13
+  rev: 1
+  difficulty: hard
+  est_seconds: 150
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: paragraph
+    text: What is \(\int_{0}^{\infty} \frac{dx}{\sqrt{x}\,(x + 1)}\)? Give a decimal to three places.
+  answer:
+    kind: numeric
+    accept:
+    - '3.142'
+    tolerance: '0.001'
+    entry: plain
+    unit: null
+    near:
+    - value: '1.571'
+      feedback: This is \(\arctan \sqrt{x}\) at the far end. With \(u = \sqrt{x}\), \(\frac{dx}{\sqrt{x}} = 2\,du\).
+  explanation:
+  - type: paragraph
+    text: With \(u = \sqrt{x}\) the integral is \(\int_{0}^{\infty} \frac{2\,du}{u^{2} + 1} = 2 \cdot \frac{\pi}{2} \approx 3.142\). It is finite at both ends.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: machine
+    hook: bc.u6_improper:s13
+- id: bc-u6-improper-s14
+  rev: 1
+  difficulty: medium
+  est_seconds: 90
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: figure
+    src: figures/leveling.svg
+    sha256: 7474b1b094870e3bbc91ac7e68ca3ddb76976e88fe84a4164d8df787f80079dd
+    alt: Graph of a decreasing function f that starts at a marked point and levels off toward a dashed line.
+    long_description: The curve starts at the marked point (2, 5) and falls, more and more gently, toward the dashed horizontal line y = 1, which it approaches as x increases.
+    caption: The graph of f for x at least 2.
+  - type: paragraph
+    text: The graph shows \(f\) for \(x \ge 2\). \(f'\) is continuous, and the dashed line is a horizontal asymptote.
+  - type: paragraph
+    text: What is \(\int_{2}^{\infty} f'(x)\,dx\)?
+  answer:
+    kind: numeric
+    accept:
+    - '-4'
+    tolerance: null
+    entry: plain
+    unit: null
+    near:
+    - value: '-5'
+      feedback: This takes \(f(x)\) to approach 0. It approaches 1.
+    - value: '4'
+      feedback: 'This subtracts in the other order. The limit comes first: \(1 - 5\).'
+    - value: '1'
+      feedback: This is the limit of \(f\). \(f(2) = 5\) is subtracted.
+  explanation:
+  - type: paragraph
+    text: \(\int_{2}^{b} f' = f(b) - f(2)\), which approaches \(1 - 5 = -4\).
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: machine
+    hook: bc.u6_improper:s14
+- id: bc-u6-improper-s16
+  rev: 1
+  difficulty: medium
+  est_seconds: 100
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: math-display
+    tex: \int_{0}^{\infty} \frac{e^{-x}}{\left(1 - e^{-x}\right)^{2}}\,dx
+  - type: paragraph
+    text: Which statement about this integral is right?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - type: paragraph
+        text: 'It diverges: the integral from \(a\) to 1 grows without bound as \(a \to 0^{+}\).'
+      feedback: An antiderivative is \(-\frac{1}{1 - e^{-x}}\), which has no finite limit at 0.
+    - id: b
+      correct: false
+      content:
+      - type: paragraph
+        text: 'It diverges: the integrand is unbounded near 0, and no unbounded integrand has a finite integral.'
+      feedback: \(\int_{0}^{1} \frac{dx}{\sqrt{x}} = 2\), with an integrand unbounded near 0.
+    - id: c
+      correct: false
+      content:
+      - type: paragraph
+        text: 'It converges: the integrand falls off like \(e^{-x}\), so the area far out is finite.'
+      feedback: The end far out is fine. The end at 0 has to converge by itself too.
+    - id: d
+      correct: false
+      trap: no-limit
+      content:
+      - type: paragraph
+        text: It converges to \(-1\), the limit of an antiderivative as \(x \to \infty\).
+      feedback: The value at the lower end is a limit too, and there the antiderivative has no finite one.
+  explanation:
+  - type: paragraph
+    text: With \(u = 1 - e^{-x}\) the part from \(a\) to 1 is \(\left[-\frac{1}{u}\right]\), and \(\frac{1}{1 - e^{-a}}\) grows without bound.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: blind
+- id: bc-u6-improper-s17
+  rev: 1
+  difficulty: hard
+  est_seconds: 130
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: math-display
+    tex: \int_{e}^{\infty} \frac{\ln x}{x^{2}}\,dx
+  - type: paragraph
+    text: What is the value of this integral? Give a decimal to three places.
+  answer:
+    kind: numeric
+    accept:
+    - '0.736'
+    tolerance: '0.001'
+    entry: plain
+    unit: null
+    near:
+    - value: '0.368'
+      feedback: This is \(\frac{1}{e}\), the term \(uv\) alone. \(\int_{e}^{\infty} \frac{dx}{x^{2}}\) is still to be added.
+    - value: '-0.736'
+      feedback: The integrand is positive, so the value is too. The value at \(e\) is subtracted from the limit, which is 0.
+  explanation:
+  - type: paragraph
+    text: By parts an antiderivative is \(-\frac{\ln x + 1}{x}\). It approaches 0, since \(\frac{\ln x}{x} \to 0\), so the value is \(\frac{2}{e} \approx 0.736\).
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: machine
+    hook: bc.u6_improper:s17

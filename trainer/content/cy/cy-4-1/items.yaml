@@ -173,7 +173,7 @@ items:
   check:
     kind: blind
 - id: cy-4-1-s04
-  rev: 1
+  rev: 2
   difficulty: hard
   est_seconds: 90
   tags:
@@ -182,7 +182,7 @@ items:
     code: 1.C
   passage:
   - type: paragraph
-    text: 'A parcel depot rates a flaw on its sorting computer High. It can be exploited from the public
+    text: 'A package depot rates a flaw on its sorting computer High. It can be exploited from the public
       Wi-Fi, and the computer holds recipients’ addresses and runs the sorting belt. The depot’s rule:'
   - type: list
     style: unordered
@@ -605,6 +605,2039 @@ items:
   - type: paragraph
     text: Judge likelihood and harm separately, then combine them. A serious asset that is hard to get
       at lands in the middle.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: blind
+- id: cy-4-1-s11
+  rev: 1
+  difficulty: easy
+  est_seconds: 40
+  tags:
+    lo:
+    - 4.1.A
+    code: 1.A
+  passage:
+  - type: paragraph
+    text: 'A ferry terminal is listing its computers by the job each one does:'
+  - type: list
+    style: ordered
+    items:
+    - Stand-up screen that shows sailing times and does nothing else
+    - Office desktop used for accounts, drawings and email
+    - Chip inside the ticket gate that swings its arm
+    - Rack computer that hands the desks their IP addresses
+  stem:
+  - type: paragraph
+    text: Which is an information appliance?
+  answer:
+    kind: choice
+    order: fixed
+    options:
+    - id: a
+      correct: true
+      content:
+      - type: paragraph
+        text: Machine 1
+      feedback: It is built around one information task, showing the times.
+    - id: b
+      correct: false
+      content:
+      - type: paragraph
+        text: Machine 2
+      feedback: It serves a person’s varied work, so it is a personal computer.
+    - id: c
+      correct: false
+      content:
+      - type: paragraph
+        text: Machine 3
+      feedback: A chip that runs part of a larger machine is an embedded computer.
+    - id: d
+      correct: false
+      content:
+      - type: paragraph
+        text: Machine 4
+      feedback: It answers requests from other computers, which makes it a server.
+  explanation:
+  - type: paragraph
+    text: An information appliance is devoted to a narrow information task. The others are a personal
+      computer, an embedded computer and a server.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: blind
+- id: cy-4-1-s12
+  rev: 1
+  difficulty: medium
+  est_seconds: 65
+  tags:
+    lo:
+    - 4.1.A
+    code: 1.A
+  passage:
+  - type: paragraph
+    text: 'A bike shop wants to switch off an old PC to save power. No other machine at the shop hands
+      out addresses. The old PC reports:'
+  - type: code
+    text: 'service   state
+
+      dhcp      running
+
+      dns       not installed
+
+      ftp       not installed'
+  stem:
+  - type: paragraph
+    text: What stops working once it is off?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: false
+      content:
+      - type: paragraph
+        text: Site names stop being turned into IP addresses
+      feedback: DNS turns names into addresses, and it is not installed on this PC.
+    - id: b
+      correct: true
+      content:
+      - type: paragraph
+        text: Laptops that join or restart get no IP address
+      feedback: DHCP hands out the settings, and this PC is the one machine that does it.
+    - id: c
+      correct: false
+      content:
+      - type: paragraph
+        text: Staff can no longer send files to the shop’s server
+      feedback: Moving files would be FTP, which is not installed on it.
+    - id: d
+      correct: false
+      content:
+      - type: paragraph
+        text: 'Nothing yet: the router hands out the addresses'
+      feedback: The passage says no other machine hands out addresses.
+  explanation:
+  - type: paragraph
+    text: Read which service is running. DHCP gives computers their settings, so its loss shows when a
+      computer next asks for them.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: blind
+- id: cy-4-1-s13
+  rev: 1
+  difficulty: medium
+  est_seconds: 65
+  tags:
+    lo:
+    - 4.1.A
+    code: 1.A
+  passage:
+  - type: paragraph
+    text: At a museum, a visitor’s laptop opens the staff page when the visitor types 10.64.2.10, the
+      address of nas-64. Typing the name nas-64 gets an error saying the name was not found. Other pages
+      kept there open by address too.
+  stem:
+  - type: paragraph
+    text: Which check comes next?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: false
+      content:
+      - type: paragraph
+        text: Whether the DHCP service gave the laptop an IP address
+      feedback: The laptop reaches pages by address, so it has an address of its own.
+    - id: b
+      correct: false
+      content:
+      - type: paragraph
+        text: Whether the web service on nas-64 has stopped running
+      feedback: Its pages open when the address is typed, so the service is running.
+    - id: c
+      correct: false
+      content:
+      - type: paragraph
+        text: Whether a firewall on nas-64 is blocking the laptop
+      feedback: Traffic from the laptop already gets through when it uses the address.
+    - id: d
+      correct: true
+      content:
+      - type: paragraph
+        text: Whether the DNS service answers for the name nas-64
+      feedback: The address works and the name does not, which leaves the step that turns one into the
+        other.
+  explanation:
+  - type: paragraph
+    text: Name in, address out is the job of DNS. Everything that works by address has been ruled out.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: blind
+- id: cy-4-1-s14
+  rev: 1
+  difficulty: hard
+  est_seconds: 90
+  tags:
+    lo:
+    - 4.1.A
+    code: 1.A
+  passage:
+  - type: paragraph
+    text: 'A garden center’s storage computer, nas-64, records what it does:'
+  - type: log
+    rows:
+    - n: 1
+      text: 02:00 asks patch-server for updates
+    - n: 2
+      text: 02:01 gets 3 updates back
+    - n: 3
+      text: 09:00 pos-07 asks to store sales.csv
+    - n: 4
+      text: 09:00 saves sales.csv from pos-07
+    - n: 5
+      text: 10:00 patch-server asks for a list
+    - n: 6
+      text: 10:00 sends patch-server its list
+  stem:
+  - type: paragraph
+    text: At which time was nas-64 a client?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - type: paragraph
+        text: 02:00, when it asked patch-server for updates
+      feedback: It made the request there and patch-server answered it.
+    - id: b
+      correct: false
+      content:
+      - type: paragraph
+        text: 09:00, when pos-07 sent it the sales file
+      feedback: pos-07 made that request, so nas-64 served it, whichever way the file went.
+      trap: one-clue
+    - id: c
+      correct: false
+      content:
+      - type: paragraph
+        text: 10:00, when patch-server took its list
+      feedback: patch-server asked and nas-64 answered, so nas-64 was the server.
+    - id: d
+      correct: false
+      content:
+      - type: paragraph
+        text: At no time, as it is a storage computer
+      feedback: What a computer is for does not stop it asking others for things.
+      trap: one-clue
+  explanation:
+  - type: paragraph
+    text: Client and server are roles in one exchange. The same two computers can swap them later.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: blind
+- id: cy-4-1-s15
+  rev: 1
+  difficulty: medium
+  est_seconds: 65
+  tags:
+    lo:
+    - 4.1.A
+    code: 1.A
+  passage:
+  - type: paragraph
+    text: 'A brewery lists four units that have a computer inside:'
+  - type: table
+    columns:
+    - Unit
+    - What it is
+    - Network
+    rows:
+    - - '1'
+      - chip that runs a tank valve
+      - none
+    - - '2'
+      - tablet for browsing recipes
+      - Wi-Fi
+    - - '3'
+      - desk computer for accounts
+      - wired
+    - - '4'
+      - chip that reads tank heat
+      - Wi-Fi
+  stem:
+  - type: paragraph
+    text: Which is an embedded computer that is also part of the Internet of Things?
+  answer:
+    kind: choice
+    order: fixed
+    options:
+    - id: a
+      correct: false
+      content:
+      - type: paragraph
+        text: Unit 1
+      feedback: It is embedded, but with no network it is not an IoT object.
+    - id: b
+      correct: false
+      content:
+      - type: paragraph
+        text: Unit 2
+      feedback: It is networked, but it is a general mobile computer.
+    - id: c
+      correct: false
+      content:
+      - type: paragraph
+        text: Unit 3
+      feedback: It is networked, but it is a personal computer on a desk.
+    - id: d
+      correct: true
+      content:
+      - type: paragraph
+        text: Unit 4
+      feedback: It is built into the tank’s equipment and it reports over Wi-Fi.
+  explanation:
+  - type: paragraph
+    text: 'Two things have to hold: the computer is built into a piece of equipment, and that object communicates
+      over a network.'
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: machine
+    hook: cy._topic_4_1:s15
+- id: cy-4-1-s16
+  rev: 1
+  difficulty: easy
+  est_seconds: 40
+  tags:
+    lo:
+    - 4.1.A
+    code: 1.A
+  passage:
+  - type: paragraph
+    text: 'A surveyor’s office server, dc-64, does several jobs. Part of its morning record:'
+  - type: log
+    rows:
+    - n: 1
+      text: '08:00 oajayi asks: fs-records is where?'
+    - n: 2
+      text: 08:01 dpillai copies plan.pdf off it
+    - n: 3
+      text: 08:05 clund’s laptop gets its settings
+    - n: 4
+      text: 08:07 etulloch opens staff page
+  stem:
+  - type: paragraph
+    text: Which line records DHCP at work?
+  answer:
+    kind: choice
+    order: fixed
+    options:
+    - id: a
+      correct: false
+      content:
+      - type: paragraph
+        text: Line 1
+      feedback: Turning a name into an address is the job of DNS.
+    - id: b
+      correct: false
+      content:
+      - type: paragraph
+        text: Line 2
+      feedback: Moving a copy of a file is a file transfer, such as FTP.
+    - id: c
+      correct: true
+      content:
+      - type: paragraph
+        text: Line 3
+      feedback: DHCP supplies settings to a computer that asks for them.
+    - id: d
+      correct: false
+      content:
+      - type: paragraph
+        text: Line 4
+      feedback: Serving a page is the job of a web service.
+  explanation:
+  - type: paragraph
+    text: 'Match each line to what was asked for: an address for a name, a file, settings, a page.'
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: blind
+- id: cy-4-1-s17
+  rev: 1
+  difficulty: easy
+  est_seconds: 40
+  tags:
+    lo:
+    - 4.1.A
+    code: 1.A
+  passage:
+  - type: paragraph
+    text: 'A courier is sorting its equipment and notes how each of four computers is used:'
+  - type: table
+    columns:
+    - Unit
+    - Used as
+    rows:
+    - - '1'
+      - tower under the dispatch desk
+    - - '2'
+      - scanner held to read packages
+    - - '3'
+      - notebook taken home each night
+    - - '4'
+      - label printer fixed to a bench
+  stem:
+  - type: paragraph
+    text: Which is a handheld computer?
+  answer:
+    kind: choice
+    order: fixed
+    options:
+    - id: a
+      correct: false
+      content:
+      - type: paragraph
+        text: Unit 1
+      feedback: A tower stays under the desk.
+    - id: b
+      correct: true
+      content:
+      - type: paragraph
+        text: Unit 2
+      feedback: It is carried on the round, runs on its battery and is worked in one hand.
+    - id: c
+      correct: false
+      content:
+      - type: paragraph
+        text: Unit 3
+      feedback: It travels, but a notebook is a personal computer and needs a lap or a desk.
+    - id: d
+      correct: false
+      content:
+      - type: paragraph
+        text: Unit 4
+      feedback: It is fixed in place.
+  explanation:
+  - type: paragraph
+    text: A handheld computer is small enough to hold and use in the hand. The course counts a notebook
+      with personal computers, however often it travels.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: blind
+- id: cy-4-1-s18
+  rev: 1
+  difficulty: medium
+  est_seconds: 65
+  tags:
+    lo:
+    - 4.1.A
+    code: 1.A
+  passage:
+  - type: paragraph
+    text: A hotel’s asset list counts a computer as embedded when it is built into a larger machine and
+      runs a set job for that machine.
+  - type: list
+    style: ordered
+    items:
+    - Tablet set into a fridge door, used to browse the web
+    - Chip that times the lobby coffee machine
+    - Controller that levels the elevator at each floor
+    - Board that switches the boiler’s pump
+  stem:
+  - type: paragraph
+    text: Which entry does not count, although it is built into a machine?
+  answer:
+    kind: choice
+    order: fixed
+    options:
+    - id: a
+      correct: true
+      content:
+      - type: paragraph
+        text: Entry 1
+      feedback: It sits in the fridge door but runs no part of the fridge.
+    - id: b
+      correct: false
+      content:
+      - type: paragraph
+        text: Entry 2
+      feedback: It runs the coffee machine’s timing, so it counts.
+    - id: c
+      correct: false
+      content:
+      - type: paragraph
+        text: Entry 3
+      feedback: It runs a set job inside the elevator, so it counts.
+    - id: d
+      correct: false
+      content:
+      - type: paragraph
+        text: Entry 4
+      feedback: It runs the boiler’s pump, so it counts.
+  explanation:
+  - type: paragraph
+    text: Being mounted in a machine is half the test. The computer also has to do a job for that machine.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: blind
+- id: cy-4-1-s19
+  rev: 1
+  difficulty: hard
+  est_seconds: 90
+  tags:
+    lo:
+    - 4.1.A
+    code: 1.A
+  passage:
+  - type: paragraph
+    text: A new laptop joins a radio station’s network with no settings yet. Its user wants to edit a
+      jingle kept on fs-records, and types that computer’s IP address, which is printed on a label on
+      the desk.
+  - type: list
+    style: ordered
+    items:
+    - Copy the jingle from fs-records by FTP
+    - Ask DNS for the address of fs-records
+    - Get the laptop its settings from DHCP
+    - Open the copy in the sound editor
+  stem:
+  - type: paragraph
+    text: Which of these steps happen, and in what order?
+  answer:
+    kind: choice
+    order: fixed
+    options:
+    - id: a
+      correct: true
+      content:
+      - type: paragraph
+        text: 3, 1, 4
+      feedback: Settings first, then the transfer by address, then the editing.
+    - id: b
+      correct: false
+      content:
+      - type: paragraph
+        text: 3, 2, 1, 4
+      feedback: The user types the address, so no name needs looking up.
+    - id: c
+      correct: false
+      content:
+      - type: paragraph
+        text: 2, 1, 4
+      feedback: The laptop starts with no settings, so it needs step 3 first.
+    - id: d
+      correct: false
+      content:
+      - type: paragraph
+        text: 1, 4
+      feedback: With no address of its own, the laptop cannot begin the transfer.
+  explanation:
+  - type: paragraph
+    text: Each service is used when its job is needed. DHCP sets the laptop up. DNS has nothing to do
+      when the user already types an address.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: blind
+- id: cy-4-1-s20
+  rev: 1
+  difficulty: easy
+  est_seconds: 40
+  tags:
+    lo:
+    - 4.1.B
+    code: 1.A
+  passage:
+  - type: paragraph
+    text: At an eye doctor’s office, someone keeps learning the new password of the front desk PC. A software
+      scan finds nothing. A small unlisted plug sits between the keyboard cable and the PC, and it stores
+      what passes through it.
+  stem:
+  - type: paragraph
+    text: What is taking the password?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - type: paragraph
+        text: A hardware keylogger fitted in the keyboard line
+      feedback: A device on the cable that stores what is typed records keys without any program.
+    - id: b
+      correct: false
+      content:
+      - type: paragraph
+        text: A software keylogger that the scan has missed
+      feedback: The plug is already storing what passes from the keyboard.
+      trap: one-clue
+    - id: c
+      correct: false
+      content:
+      - type: paragraph
+        text: A rootkit hiding its process from the scan
+      feedback: No process is needed. The unlisted plug does the recording.
+    - id: d
+      correct: false
+      content:
+      - type: paragraph
+        text: Fileless spyware held in the computer’s memory
+      feedback: The stored keystrokes are in the plug, outside the computer.
+  explanation:
+  - type: paragraph
+    text: Keys can be recorded by hardware as well as software, and a software scan does not look at cables.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: blind
+- id: cy-4-1-s21
+  rev: 1
+  difficulty: medium
+  est_seconds: 65
+  tags:
+    lo:
+    - 4.1.B
+    code: 1.A
+  passage:
+  - type: paragraph
+    text: 'A nursery installed a free wallpaper program. Its activity log reads:'
+  - type: log
+    rows:
+    - n: 1
+      text: 08:59 program installed
+    - n: 2
+      text: 09:00 sets a new wallpaper
+    - n: 3
+      text: 09:02 opens a link to 203.0.113.73
+    - n: 4
+      text: '09:40 .73 sends: turn camera on'
+    - n: 5
+      text: 09:40 camera starts recording
+  stem:
+  - type: paragraph
+    text: Which line first shows that an outsider is giving the program commands?
+  answer:
+    kind: choice
+    order: fixed
+    options:
+    - id: a
+      correct: false
+      content:
+      - type: paragraph
+        text: Line 2
+      feedback: Setting a wallpaper is what the program offered to do.
+    - id: b
+      correct: false
+      content:
+      - type: paragraph
+        text: Line 3
+      feedback: A link is opened, but nothing has yet been sent down it.
+    - id: c
+      correct: true
+      content:
+      - type: paragraph
+        text: Line 4
+      feedback: An order arrives from the outside address.
+    - id: d
+      correct: false
+      content:
+      - type: paragraph
+        text: Line 5
+      feedback: This is the result of the order in line 4.
+  explanation:
+  - type: paragraph
+    text: A trojan with remote control shows it when commands arrive from outside. Opening a link makes
+      that possible, and line 4 shows it happening.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: blind
+- id: cy-4-1-s22
+  rev: 1
+  difficulty: hard
+  est_seconds: 90
+  tags:
+    lo:
+    - 4.1.B
+    code: 1.A
+  passage:
+  - type: paragraph
+    text: A bowling alley finds this script copied to three computers. Each runs it when switched on.
+  - type: code
+    text: "if os == \"OS 11\" and today >= \"May 1\":\n    delete_files()"
+  - type: table
+    columns:
+    - Computer
+    - System
+    - Last switched on
+    rows:
+    - - pos-07
+      - OS 11
+      - May 2
+    - - print-srv
+      - OS 12
+      - May 2
+    - - helpdesk-ws
+      - OS 11
+      - April 29
+  stem:
+  - type: paragraph
+    text: By the end of May 2, on which computers has the script deleted files?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: false
+      content:
+      - type: paragraph
+        text: pos-07 and helpdesk-ws
+      feedback: helpdesk-ws last ran it on April 29, before the date was met.
+    - id: b
+      correct: false
+      content:
+      - type: paragraph
+        text: pos-07 and print-srv
+      feedback: print-srv runs OS 12, so the first condition fails there.
+    - id: c
+      correct: false
+      content:
+      - type: paragraph
+        text: The three computers, each of them
+      feedback: Each needs OS 11 and a start on or after May 1.
+    - id: d
+      correct: true
+      content:
+      - type: paragraph
+        text: pos-07 and no other computer
+      feedback: It alone runs OS 11 and has run the script since May 1.
+  explanation:
+  - type: paragraph
+    text: A logic bomb acts when its conditions hold at the moment it runs. Here that takes both the system
+      version and the date.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: machine
+    hook: cy._topic_4_1:s22
+- id: cy-4-1-s23
+  rev: 1
+  difficulty: hard
+  est_seconds: 90
+  tags:
+    lo:
+    - 4.1.B
+    code: 1.A
+  passage:
+  - type: paragraph
+    text: 'A charity paid a ransom, used the key and got its files back. Then it found this in the log
+      from before the attack:'
+  - type: log
+    rows:
+    - n: 1
+      text: Mar 3 blohse opens package-form.exe
+    - n: 2
+      text: 'Mar 3 new service: remote-tool'
+    - n: 3
+      text: Mar 3 remote-tool calls .73
+    - n: 4
+      text: Mar 9 files on nas-64 encrypted
+  - type: paragraph
+    text: Nothing has been removed or blocked since.
+  stem:
+  - type: paragraph
+    text: What can the attacker still do?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: false
+      content:
+      - type: paragraph
+        text: Nothing, with the ransom paid and the files back
+      feedback: Paying returned the files. The tool installed on March 3 is still in place.
+    - id: b
+      correct: false
+      content:
+      - type: paragraph
+        text: Reach the computer the next time blohse opens the form
+      feedback: The service is already installed and connecting. It needs no one to open the form again.
+    - id: c
+      correct: true
+      content:
+      - type: paragraph
+        text: Take control of that computer again with remote-tool
+      feedback: The service added on March 3 is still there and its way out is not blocked.
+    - id: d
+      correct: false
+      content:
+      - type: paragraph
+        text: Encrypt nas-64 again but take no control of a computer
+      feedback: remote-tool gives control of the computer it runs on, and it is still installed.
+  explanation:
+  - type: paragraph
+    text: Restoring files undoes one effect. The remote access that was set up six days earlier is a separate
+      problem that the key does not touch.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: blind
+- id: cy-4-1-s24
+  rev: 1
+  difficulty: hard
+  est_seconds: 90
+  tags:
+    lo:
+    - 4.1.B
+    code: 1.A
+  passage:
+  - type: paragraph
+    text: 'A script found in a payroll system reads:'
+  - type: code
+    text: "gone = not account_exists('mferrer')\nidle = days_since_sign_in('mferrer')\nif gone or idle\
+      \ > 30:\n    delete_files()"
+  stem:
+  - type: paragraph
+    text: Which of these would set it off?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - type: paragraph
+        text: mferrer takes six weeks of leave and keeps the account
+      feedback: Six weeks without a sign-in is more than 30 days, and either condition is enough.
+    - id: b
+      correct: false
+      content:
+      - type: paragraph
+        text: mferrer takes two weeks of leave and keeps the account
+      feedback: The account exists, and two weeks is short of 30 days.
+    - id: c
+      correct: false
+      content:
+      - type: paragraph
+        text: The help desk resets the password of mferrer on a Friday
+      feedback: A reset leaves the account in place.
+    - id: d
+      correct: false
+      content:
+      - type: paragraph
+        text: mferrer moves desks and signs in from the new one each week
+      feedback: The account exists and is used well inside 30 days.
+  explanation:
+  - type: paragraph
+    text: A logic bomb waits for a condition. This one has two, joined by or, so test each.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: machine
+    hook: cy._topic_4_1:s24
+- id: cy-4-1-s25
+  rev: 1
+  difficulty: medium
+  est_seconds: 65
+  tags:
+    lo:
+    - 4.1.B
+    code: 1.A
+  passage:
+  - type: paragraph
+    text: 'A program is copying itself between a marina’s computers through a flaw in their file sharing
+      service. No one has to open or click anything. A colleague proposes this plan:'
+  - type: list
+    style: ordered
+    items:
+    - Unplug the computers already showing it
+    - Block file sharing between the computers not yet fixed
+    - Patch the file sharing service on each of those
+    - Tell staff to open no email attachments
+  stem:
+  - type: paragraph
+    text: Which step does nothing to stop this spread?
+  answer:
+    kind: choice
+    order: fixed
+    options:
+    - id: a
+      correct: false
+      content:
+      - type: paragraph
+        text: Step 1
+      feedback: Unplugged computers can no longer send copies.
+    - id: b
+      correct: false
+      content:
+      - type: paragraph
+        text: Step 2
+      feedback: This closes the route the copies are using.
+    - id: c
+      correct: false
+      content:
+      - type: paragraph
+        text: Step 3
+      feedback: This removes the flaw that lets the copies in.
+    - id: d
+      correct: true
+      content:
+      - type: paragraph
+        text: Step 4
+      feedback: The copies arrive through file sharing, with no one opening anything.
+  explanation:
+  - type: paragraph
+    text: A worm that uses a service flaw needs no person. Controls aimed at what people open do not touch
+      its route.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: blind
+- id: cy-4-1-s26
+  rev: 1
+  difficulty: medium
+  est_seconds: 65
+  tags:
+    lo:
+    - 4.1.B
+    code: 1.A
+  passage:
+  - type: paragraph
+    text: 'A farm’s rule is to deal first with malware that can reach another computer now without anyone’s
+      help. It has four findings:'
+  - type: list
+    style: ordered
+    items:
+    - A worm on a PC that is unplugged from the network
+    - A virus in a price sheet that staff open each day
+    - A worm on a laptop that is shut down in a drawer
+    - A program on pos-07 that is copying itself to other PCs
+  stem:
+  - type: paragraph
+    text: Which is dealt with first?
+  answer:
+    kind: choice
+    order: fixed
+    options:
+    - id: a
+      correct: false
+      content:
+      - type: paragraph
+        text: Finding 1
+      feedback: It is cut off, so nothing can travel from it now.
+    - id: b
+      correct: false
+      content:
+      - type: paragraph
+        text: Finding 2
+      feedback: A virus moves when a person opens or runs its host.
+    - id: c
+      correct: false
+      content:
+      - type: paragraph
+        text: Finding 3
+      feedback: It could spread by itself, but a computer that is off sends nothing.
+    - id: d
+      correct: true
+      content:
+      - type: paragraph
+        text: Finding 4
+      feedback: It is spreading by itself at this moment, whatever it is called.
+  explanation:
+  - type: paragraph
+    text: 'Two conditions must hold together: it spreads without help, and it can do so now.'
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: blind
+- id: cy-4-1-s27
+  rev: 1
+  difficulty: easy
+  est_seconds: 40
+  tags:
+    lo:
+    - 4.1.B
+    code: 1.A
+  passage:
+  - type: paragraph
+    text: A locksmith finds a hidden program on the shop PC. It has been sending an outsider a list of
+      the sites visited and the files opened. Tests show that it records nothing typed on the keyboard.
+  stem:
+  - type: paragraph
+    text: Which name fits what it does?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: false
+      content:
+      - type: paragraph
+        text: A keylogger that reports on what staff do
+      feedback: A keylogger records keystrokes, and the tests show that this program records none.
+      trap: one-clue
+    - id: b
+      correct: false
+      content:
+      - type: paragraph
+        text: A logic bomb that sits waiting out of sight
+      feedback: It is not waiting. It has been sending lists.
+    - id: c
+      correct: true
+      content:
+      - type: paragraph
+        text: Spyware, though not a kind that records keys
+      feedback: It reports the user’s activity to someone else, without capturing typing.
+    - id: d
+      correct: false
+      content:
+      - type: paragraph
+        text: 'A worm: it sends things out from the PC'
+      feedback: A worm sends copies of itself. This sends a record of activity.
+      trap: one-clue
+  explanation:
+  - type: paragraph
+    text: Spyware reports activity. A keylogger is the narrower kind that records keys.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: blind
+- id: cy-4-1-s28
+  rev: 1
+  difficulty: medium
+  est_seconds: 65
+  tags:
+    lo:
+    - 4.1.C
+    code: 1.B
+  passage:
+  - type: paragraph
+    text: 'A visitor with a bootable USB stick is left alone with a college lab PC. The PC’s startup settings
+      read:'
+  - type: code
+    text: 'boot order:     1 USB, 2 disk
+
+      settings lock:  password set
+
+      sign-in:        16 characters'
+  stem:
+  - type: paragraph
+    text: What stands between the visitor and starting the PC from the stick?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: false
+      content:
+      - type: paragraph
+        text: The settings password, which locks the boot order
+      feedback: It stops changes to the order. No change is needed, as USB is already first.
+      trap: half-route
+    - id: b
+      correct: false
+      content:
+      - type: paragraph
+        text: The 16-character sign-in password of the PC
+      feedback: Sign-in belongs to the system on the disk, which starts after the boot choice.
+      trap: half-route
+    - id: c
+      correct: false
+      content:
+      - type: paragraph
+        text: The disk, which the PC starts from before a stick
+      feedback: The order lists USB first and the disk second.
+    - id: d
+      correct: true
+      content:
+      - type: paragraph
+        text: 'Nothing: the PC already tries the USB port first'
+      feedback: The stick is the first thing the PC looks for, so no password comes into it.
+  explanation:
+  - type: paragraph
+    text: Locking the settings keeps them as they are. Here what they say already lets a stick start the
+      computer.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: blind
+- id: cy-4-1-s29
+  rev: 1
+  difficulty: medium
+  est_seconds: 65
+  tags:
+    lo:
+    - 4.1.C
+    code: 1.B
+  passage:
+  - type: paragraph
+    text: After stray drives turned up in its lobby, a dental practice turned autorun off on the front
+      desk PC and locked its startup settings so that it starts from disk. Drives can still be plugged
+      in.
+  stem:
+  - type: paragraph
+    text: How could a program on a planted drive still run?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: false
+      content:
+      - type: paragraph
+        text: The drive starts it as soon as it is plugged in
+      feedback: That is automatic execution, which has been turned off.
+    - id: b
+      correct: true
+      content:
+      - type: paragraph
+        text: A staff member opens the program on the drive
+      feedback: Turning off autorun leaves the choice to a person, who can still choose to run it.
+    - id: c
+      correct: false
+      content:
+      - type: paragraph
+        text: The PC starts up from the drive after a restart
+      feedback: The startup settings are locked to the disk.
+    - id: d
+      correct: false
+      content:
+      - type: paragraph
+        text: A visitor changes the startup order and reboots
+      feedback: The startup settings are locked, so a visitor cannot change the order.
+  explanation:
+  - type: paragraph
+    text: Each setting closes one route. With autorun off, the remaining route is a person running what
+      is on the drive.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: blind
+- id: cy-4-1-s30
+  rev: 1
+  difficulty: easy
+  est_seconds: 40
+  tags:
+    lo:
+    - 4.1.C
+    code: 1.B
+  passage:
+  - type: paragraph
+    text: A library clerk signs in to the office PC, then leaves to shelve books. A visitor slips in and
+      copies the member list to a USB stick. The clerk’s password is long and used nowhere else.
+  stem:
+  - type: paragraph
+    text: Which control would most likely have stopped the copy?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: false
+      content:
+      - type: paragraph
+        text: A settings password that keeps the PC from starting off a stick
+      feedback: The PC was already running. The visitor did not restart it.
+      trap: half-route
+    - id: b
+      correct: false
+      content:
+      - type: paragraph
+        text: Autorun switched off, so a stick cannot start a program by itself
+      feedback: Nothing on the stick ran. The visitor copied a file by hand.
+      trap: half-route
+    - id: c
+      correct: true
+      content:
+      - type: paragraph
+        text: A screen lock that asks for the password after two idle minutes
+      feedback: The visitor would have met a locked screen.
+    - id: d
+      correct: false
+      content:
+      - type: paragraph
+        text: A code from the clerk’s phone asked for at each new sign-in
+      feedback: No new sign-in happened. The clerk’s session was still open.
+  explanation:
+  - type: paragraph
+    text: The visitor used a session that was already open, so the control has to close that session.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: blind
+- id: cy-4-1-s31
+  rev: 1
+  difficulty: hard
+  est_seconds: 90
+  tags:
+    lo:
+    - 4.1.C
+    code: 1.B
+  passage:
+  - type: paragraph
+    text: 'An aquarium lets anyone reach its public ticket page. Remote help and file copy are for the
+      office, 10.64.5.0/24. The rest of 10.64.0.0/16 is visitor Wi-Fi. The server’s firewall:'
+  - type: table
+    columns:
+    - Rule
+    - From
+    - Allows port
+    rows:
+    - - '1'
+      - any
+      - 443 ticket page
+    - - '2'
+      - 10.64.0.0/16
+      - 3389 remote help
+    - - '3'
+      - 10.64.5.0/24
+      - 22 file copy
+    - - '4'
+      - any
+      - 'blocked: the rest'
+  stem:
+  - type: paragraph
+    text: Which rule lets in traffic that should be kept out?
+  answer:
+    kind: choice
+    order: fixed
+    options:
+    - id: a
+      correct: false
+      content:
+      - type: paragraph
+        text: Rule 1
+      feedback: Anyone is meant to reach the ticket page.
+    - id: b
+      correct: true
+      content:
+      - type: paragraph
+        text: Rule 2
+      feedback: Its range takes in the visitor Wi-Fi as well as the office.
+    - id: c
+      correct: false
+      content:
+      - type: paragraph
+        text: Rule 3
+      feedback: Its source is the office range alone.
+    - id: d
+      correct: false
+      content:
+      - type: paragraph
+        text: Rule 4
+      feedback: It blocks what the rules above did not allow.
+  explanation:
+  - type: paragraph
+    text: A rule that says any can be right and a rule that names a range can be too broad. Compare each
+      source with who should reach that service.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: machine
+    hook: cy._topic_4_1:s31
+- id: cy-4-1-s32
+  rev: 1
+  difficulty: medium
+  est_seconds: 65
+  tags:
+    lo:
+    - 4.1.C
+    code: 1.B
+  passage:
+  - type: paragraph
+    text: The same known trojan reached four of a ski hill’s computers as an email attachment.
+  - type: table
+    columns:
+    - Computer
+    - Scanner
+    - Attachment
+    rows:
+    - - pos-07
+      - 'on'
+      - opened
+    - - helpdesk-ws
+      - 'off'
+      - saved
+    - - print-srv
+      - 'on'
+      - saved
+    - - depot-laptop
+      - 'off'
+      - opened
+  stem:
+  - type: paragraph
+    text: On which computer is the trojan most likely to be running now?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: false
+      content:
+      - type: paragraph
+        text: pos-07
+      feedback: It was opened there, but a running scanner knows this trojan.
+    - id: b
+      correct: false
+      content:
+      - type: paragraph
+        text: helpdesk-ws
+      feedback: No scanner runs there, but the file was saved and not opened.
+    - id: c
+      correct: false
+      content:
+      - type: paragraph
+        text: print-srv
+      feedback: It was not opened, and a scanner is running.
+    - id: d
+      correct: true
+      content:
+      - type: paragraph
+        text: depot-laptop
+      feedback: The file was opened and no scanner was there to recognize it.
+  explanation:
+  - type: paragraph
+    text: Without anti-malware, a known threat that someone opens can run with nothing to detect or hold
+      it.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: machine
+    hook: cy._topic_4_1:s32
+- id: cy-4-1-s33
+  rev: 1
+  difficulty: easy
+  est_seconds: 40
+  tags:
+    lo:
+    - 4.1.C
+    code: 1.B
+  passage:
+  - type: paragraph
+    text: An orchard runs its greenhouse vents and watering from one PC in the shed. A flaw in the PC’s
+      unpatched remote software lets someone on the internet take it over. It holds no personal data.
+  stem:
+  - type: paragraph
+    text: What harm can an outsider now do?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: false
+      content:
+      - type: paragraph
+        text: Nothing that matters, since the PC holds no personal data
+      feedback: It runs the vents and the watering, and those can be damaged.
+    - id: b
+      correct: false
+      content:
+      - type: paragraph
+        text: Read the staff records that are kept on the shed PC
+      feedback: The passage says it holds no personal data.
+    - id: c
+      correct: true
+      content:
+      - type: paragraph
+        text: Open or shut the vents and set the watering running
+      feedback: Whoever controls the PC controls the equipment that it runs.
+    - id: d
+      correct: false
+      content:
+      - type: paragraph
+        text: Nothing until a worker in the shed opens a sent file
+      feedback: The flaw lets someone take over from the internet with no action in the shed.
+  explanation:
+  - type: paragraph
+    text: An unpatched flaw can give control of attached hardware, which matters even where there is no
+      data to steal.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: blind
+- id: cy-4-1-s34
+  rev: 1
+  difficulty: medium
+  est_seconds: 65
+  tags:
+    lo:
+    - 4.1.C
+    code: 1.B
+  passage:
+  - type: paragraph
+    text: 'An intruder used a known flaw in an old file service to take a funeral home’s family records.
+      These events are listed out of order:'
+  - type: list
+    style: ordered
+    items:
+    - Copies the family records to an outside address
+    - Sends input that trips the known flaw
+    - Finds the file service’s port open
+    - Gains control of the server
+  stem:
+  - type: paragraph
+    text: In which order did they happen?
+  answer:
+    kind: choice
+    order: fixed
+    options:
+    - id: a
+      correct: false
+      content:
+      - type: paragraph
+        text: 3, 4, 2, 1
+      feedback: Control comes from tripping the flaw, so step 2 is before step 4.
+    - id: b
+      correct: false
+      content:
+      - type: paragraph
+        text: 2, 3, 1, 4
+      feedback: The service has to be found before anything can be sent to it.
+    - id: c
+      correct: false
+      content:
+      - type: paragraph
+        text: 3, 2, 1, 4
+      feedback: Here the records are copied through control of the server, which comes first.
+    - id: d
+      correct: true
+      content:
+      - type: paragraph
+        text: 3, 2, 4, 1
+      feedback: Find the port, trip the flaw, gain control, then take the records.
+  explanation:
+  - type: paragraph
+    text: An exposed service is found, its flaw is used, and the control that results is what reaches
+      the data.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: blind
+- id: cy-4-1-s35
+  rev: 1
+  difficulty: medium
+  est_seconds: 65
+  tags:
+    lo:
+    - 4.1.C
+    code: 1.B
+  passage:
+  - type: paragraph
+    text: 'A print shop’s server has its FTP port open to the internet. The address 203.0.113.73 is not
+      one the shop or its staff use. The FTP service’s log for one night:'
+  - type: log
+    rows:
+    - n: 1
+      text: 01:00 203.0.113.73 connects
+    - n: 2
+      text: 01:00 sign-in as admin fails
+    - n: 3
+      text: 01:01 sign-in as backup fails
+    - n: 4
+      text: 01:01 203.0.113.73 disconnects
+  stem:
+  - type: paragraph
+    text: What do these lines support?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: false
+      content:
+      - type: paragraph
+        text: An outsider reached the service and got in at the second try
+      feedback: Both sign-ins are recorded as failing.
+    - id: b
+      correct: false
+      content:
+      - type: paragraph
+        text: The firewall stopped the outsider before any sign-in
+      feedback: The address connected and tried to sign in, so it was let through.
+    - id: c
+      correct: false
+      content:
+      - type: paragraph
+        text: A worker at home reached the service and mistyped twice
+      feedback: No worker uses that address, and the two tries were for two different accounts.
+    - id: d
+      correct: true
+      content:
+      - type: paragraph
+        text: An outsider reached the service and both tries failed
+      feedback: It connected from outside and neither sign-in worked.
+  explanation:
+  - type: paragraph
+    text: Reaching a service and getting into it are different findings. An open port shows the first.
+      These lines do not show the second.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: blind
+- id: cy-4-1-s36
+  rev: 1
+  difficulty: hard
+  est_seconds: 90
+  tags:
+    lo:
+    - 4.1.C
+    code: 1.B
+  passage:
+  - type: paragraph
+    text: A pool’s pump controller has a flaw that anyone on the public Wi-Fi can use. Its patch does
+      nothing until a restart, and the restart stops the pumps for ten minutes. Swimmers are in until
+      22:00, and nobody needs to reach the controller over public Wi-Fi.
+  stem:
+  - type: paragraph
+    text: Which plan closes the risk soonest and keeps the pumps running while people swim?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: false
+      content:
+      - type: paragraph
+        text: 'Install the patch and restart right away: the flaw can be used now'
+      feedback: The restart stops the pumps while swimmers are in.
+    - id: b
+      correct: false
+      content:
+      - type: paragraph
+        text: Leave the network as it is, and patch it after 22:00
+      feedback: The controller stays reachable all afternoon.
+    - id: c
+      correct: true
+      content:
+      - type: paragraph
+        text: Cut it off from public Wi-Fi now, and patch after 22:00
+      feedback: The route closes at once and the restart waits for an empty pool.
+    - id: d
+      correct: false
+      content:
+      - type: paragraph
+        text: Install the patch now and hold the restart until 22:00
+      feedback: Until the restart the patch does nothing, so the flaw stays open all afternoon.
+  explanation:
+  - type: paragraph
+    text: Removing the route does not need a restart. The patch can then be applied when stopping the
+      pumps harms nothing.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: blind
+- id: cy-4-1-s37
+  rev: 1
+  difficulty: easy
+  est_seconds: 40
+  tags:
+    lo:
+    - 4.1.D
+    code: 1.C
+  passage:
+  - type: paragraph
+    text: 'An ice rink rates findings with this table:'
+  - type: table
+    columns:
+    - Harm if used
+    - Likely
+    - Unlikely
+    rows:
+    - - Serious
+      - High
+      - Moderate
+    - - Little
+      - Low
+      - Low
+  - type: paragraph
+    text: The tablet that plays the rink’s music has a flaw that passers-by trigger often. A crash stops
+      the music until a restart. The tablet holds no data.
+  stem:
+  - type: paragraph
+    text: How does the finding rate?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: false
+      content:
+      - type: paragraph
+        text: 'High: passers-by are able to set the flaw off often'
+      feedback: That settles likelihood. The harm is little, and the table gives Low for it.
+      trap: half-rating
+    - id: b
+      correct: false
+      content:
+      - type: paragraph
+        text: Moderate, as the harm is serious but the attack unlikely
+      feedback: The attack is frequent and the harm is a short stop in the music.
+    - id: c
+      correct: true
+      content:
+      - type: paragraph
+        text: Low, as a crash does little harm however often it comes
+      feedback: In the Little row both columns read Low.
+    - id: d
+      correct: false
+      content:
+      - type: paragraph
+        text: High, as the music stopping halts the rink’s essential work
+      feedback: It stops the music until a restart. Nothing says the rink depends on it.
+  explanation:
+  - type: paragraph
+    text: Likelihood and harm are looked up together. With little harm, a frequent attack still rates
+      Low.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: machine
+    hook: cy._topic_4_1:s37
+- id: cy-4-1-s38
+  rev: 1
+  difficulty: easy
+  est_seconds: 40
+  tags:
+    lo:
+    - 4.1.D
+    code: 1.C
+  passage:
+  - type: paragraph
+    text: A food bank’s sign-in tablet is on the public Wi-Fi. It stores volunteers’ phone numbers and
+      shows the shift times that are posted on the front door. Home addresses are kept on an office computer
+      and were never on it. The team notes likelihood and harm apart, and wants to shrink one of them.
+  stem:
+  - type: paragraph
+    text: Which change lowers the harm a break-in could do, but leaves its likelihood?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: false
+      content:
+      - type: paragraph
+        text: Take the tablet off the public Wi-Fi it is now joined to
+      feedback: Fewer people can reach it, which lowers likelihood.
+    - id: b
+      correct: true
+      content:
+      - type: paragraph
+        text: Keep the phone numbers on an office computer instead
+      feedback: A break-in of the tablet would then expose less.
+    - id: c
+      correct: false
+      content:
+      - type: paragraph
+        text: Keep the home addresses on a second office computer
+      feedback: They are not on the tablet, so moving them changes nothing that a break-in of it could
+        do.
+    - id: d
+      correct: false
+      content:
+      - type: paragraph
+        text: Keep the shift times on an office computer instead of on it
+      feedback: The times are posted on the door, so moving them protects nothing.
+  explanation:
+  - type: paragraph
+    text: Harm follows from what is on the device and what it does. Likelihood follows from how an attacker
+      could get there.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: blind
+- id: cy-4-1-s39
+  rev: 1
+  difficulty: easy
+  est_seconds: 40
+  tags:
+    lo:
+    - 4.1.D
+    code: 1.C
+  passage:
+  - type: paragraph
+    text: A bookstore looks at Low findings again in June, or sooner if the device moves, gains data or
+      can be reached by more people. In March a Low was recorded for its wall display. Nothing has changed
+      since.
+  stem:
+  - type: paragraph
+    text: What should the team do about it in April?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: false
+      content:
+      - type: paragraph
+        text: 'Delete the record: a Low needs no later look'
+      feedback: The rule looks at Low findings again in June.
+    - id: b
+      correct: false
+      content:
+      - type: paragraph
+        text: Rate it again now, so that the record is fresh
+      feedback: Nothing has changed since March, and the rule waits for June or for a change.
+    - id: c
+      correct: false
+      content:
+      - type: paragraph
+        text: 'Patch it tonight: more people can now reach it'
+      feedback: Nothing has changed, so no more people can reach it.
+    - id: d
+      correct: true
+      content:
+      - type: paragraph
+        text: Leave the record as it stands until the June review
+      feedback: No trigger for an earlier look has happened.
+  explanation:
+  - type: paragraph
+    text: A recorded low rating with a review date needs no action until the date or a change in the facts.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: blind
+- id: cy-4-1-s40
+  rev: 1
+  difficulty: medium
+  est_seconds: 65
+  tags:
+    lo:
+    - 4.1.D
+    code: 1.D
+  passage:
+  - type: paragraph
+    text: 'A gym wants each rating entry to give a reason for the likelihood and a reason for the harm.
+      Four entries describe the same flaw on its door desk PC:'
+  - type: list
+    style: ordered
+    items:
+    - 'High: the maker of the software calls this flaw critical'
+    - 'High: the PC is on public Wi-Fi, where many people can try it'
+    - 'High: the PC is on public Wi-Fi, and it holds member cards'
+    - 'High: the PC holds member cards and opens the outer doors'
+  stem:
+  - type: paragraph
+    text: Which entry gives both reasons?
+  answer:
+    kind: choice
+    order: fixed
+    options:
+    - id: a
+      correct: false
+      content:
+      - type: paragraph
+        text: Entry 1
+      feedback: The maker’s label says nothing of this PC’s reach or of what would be lost.
+    - id: b
+      correct: false
+      content:
+      - type: paragraph
+        text: Entry 2
+      feedback: It explains how likely an attack is and says nothing of the harm.
+      trap: half-rating
+    - id: c
+      correct: true
+      content:
+      - type: paragraph
+        text: Entry 3
+      feedback: Public Wi-Fi gives the likelihood and member cards give the harm.
+    - id: d
+      correct: false
+      content:
+      - type: paragraph
+        text: Entry 4
+      feedback: Both facts are about harm. Who can reach the flaw is missing.
+      trap: half-rating
+  explanation:
+  - type: paragraph
+    text: A record that can be checked later says why an attack is plausible and what it would cost.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: blind
+- id: cy-4-1-s41
+  rev: 1
+  difficulty: medium
+  est_seconds: 65
+  tags:
+    lo:
+    - 4.1.D
+    code: 1.C
+  passage:
+  - type: paragraph
+    text: A print shop rated a flaw Low on a spare laptop that sat in a locked cabinet with no network.
+      Today the laptop went to the counter and joined the customer Wi-Fi. A colleague keeps the rating,
+      since what it stores has not changed.
+  stem:
+  - type: paragraph
+    text: What has the colleague missed?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: false
+      content:
+      - type: paragraph
+        text: Nothing, since moving a laptop adds no new weakness to it
+      feedback: The weakness is the same, and far more people can now reach it.
+    - id: b
+      correct: false
+      content:
+      - type: paragraph
+        text: The harm has risen now that it sits where sales happen
+      feedback: Nothing says it now does the sales or holds anything new.
+    - id: c
+      correct: true
+      content:
+      - type: paragraph
+        text: The likelihood has risen, as far more people can now reach it
+      feedback: It moved from a locked cabinet to a network that customers use.
+    - id: d
+      correct: false
+      content:
+      - type: paragraph
+        text: The likelihood has fallen, as staff can now watch the laptop
+      feedback: Watching the case does not stop someone on the Wi-Fi.
+  explanation:
+  - type: paragraph
+    text: A rating rests on both halves. A change in who can reach a device reopens likelihood even when
+      its contents are the same.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: blind
+- id: cy-4-1-s42
+  rev: 1
+  difficulty: medium
+  est_seconds: 65
+  tags:
+    lo:
+    - 4.1.D
+    code: 1.C
+  passage:
+  - type: paragraph
+    text: A lumber yard’s payroll PC has an unpatched flaw. Losing the PC would expose staff bank details.
+      The flaw works against a computer that the attacker can connect to. The yard rates by likelihood
+      and harm.
+  stem:
+  - type: paragraph
+    text: What should the team find out before rating it?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: false
+      content:
+      - type: paragraph
+        text: Which details about the staff the payroll PC stores
+      feedback: It is already known that bank details would be exposed.
+    - id: b
+      correct: false
+      content:
+      - type: paragraph
+        text: What harm the yard would suffer if the PC were lost
+      feedback: 'The harm is printed: staff bank details would be exposed.'
+    - id: c
+      correct: false
+      content:
+      - type: paragraph
+        text: Whether the flaw has already had its patch installed
+      feedback: The PC is described as having the flaw unpatched.
+    - id: d
+      correct: true
+      content:
+      - type: paragraph
+        text: Which people are able to open a connection to that PC
+      feedback: Likelihood turns on who can reach the flaw, and nothing says yet.
+  explanation:
+  - type: paragraph
+    text: The harm side is settled. The open question is how plausible an attack is, which starts with
+      who can connect.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: blind
+- id: cy-4-1-s43
+  rev: 1
+  difficulty: hard
+  est_seconds: 90
+  tags:
+    lo:
+    - 4.1.D
+    code: 1.C
+  passage:
+  - type: paragraph
+    text: 'A bus depot fixes High before Moderate, and among equals the one more people can reach. High:
+      an attack is likely and the harm serious. Moderate: the harm is serious but an attack unlikely.
+      Low: little harm.'
+  - type: table
+    columns:
+    - Finding
+    - Reachable by
+    - Attack, harm
+    rows:
+    - - '1'
+      - 200 staff
+      - likely, serious
+    - - '2'
+      - public Wi-Fi
+      - likely, little
+    - - '3'
+      - public Wi-Fi
+      - unlikely, serious
+    - - '4'
+      - 40 staff
+      - likely, serious
+  stem:
+  - type: paragraph
+    text: Which finding is fixed first?
+  answer:
+    kind: choice
+    order: fixed
+    options:
+    - id: a
+      correct: true
+      content:
+      - type: paragraph
+        text: Finding 1
+      feedback: It rates High, and more people can reach it than the other High.
+    - id: b
+      correct: false
+      content:
+      - type: paragraph
+        text: Finding 2
+      feedback: Many can reach it, but with little harm it rates Low.
+      trap: half-rating
+    - id: c
+      correct: false
+      content:
+      - type: paragraph
+        text: Finding 3
+      feedback: Serious but unlikely rates Moderate, however many can reach it.
+      trap: half-rating
+    - id: d
+      correct: false
+      content:
+      - type: paragraph
+        text: Finding 4
+      feedback: It rates High, but fewer can reach it than finding 1.
+  explanation:
+  - type: paragraph
+    text: Rate first, then break the tie. Reach decides between equal ratings and does not lift a lower
+      one.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: machine
+    hook: cy._topic_4_1:s43
+- id: cy-4-1-s44
+  rev: 1
+  difficulty: hard
+  est_seconds: 90
+  tags:
+    lo:
+    - 4.1.D
+    code: 1.C
+  passage:
+  - type: paragraph
+    text: 'A zoo orders its work High, Moderate, then Low. High: attack likely and harm serious. Moderate:
+      serious harm but unlikely. Low: little harm, however likely.'
+  - type: list
+    style: ordered
+    items:
+    - 'Feeding roster tablet: its flaw is used every week, and a wipe loses a roster that is also pinned
+      up in the barn'
+    - 'Gate controller: a stop shuts the entrance for the day; using the flaw takes the maker’s service
+      laptop'
+    - 'Donor PC: opens files from strangers daily with a reader that has a known flaw, and holds donors’
+      bank details'
+  stem:
+  - type: paragraph
+    text: In which order are the three worked on?
+  answer:
+    kind: choice
+    order: fixed
+    options:
+    - id: a
+      correct: false
+      content:
+      - type: paragraph
+        text: 3, 1, 2
+      feedback: Losing the roster is little harm, so the tablet rates Low and comes last.
+      trap: half-rating
+    - id: b
+      correct: true
+      content:
+      - type: paragraph
+        text: 3, 2, 1
+      feedback: The donor PC is High, the gate controller Moderate and the roster tablet Low.
+    - id: c
+      correct: false
+      content:
+      - type: paragraph
+        text: 1, 3, 2
+      feedback: Weekly use does not lift a little harm above Low.
+      trap: half-rating
+    - id: d
+      correct: false
+      content:
+      - type: paragraph
+        text: 2, 3, 1
+      feedback: A shut gate is serious, but an attack on it is unlikely, so the donor PC is ahead.
+      trap: half-rating
+  explanation:
+  - type: paragraph
+    text: Frequency alone does not set the order. Harm has to be more than little before likelihood can
+      raise a rating.
   origin:
     kind: authored
     author: sonnet-5.6

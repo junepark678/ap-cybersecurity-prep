@@ -1,0 +1,167 @@
+schema_version: 1
+skill: bc-u7-exponential-model
+rev: 1
+title: Exponential growth and decay
+minutes: 4
+key_idea:
+- type: paragraph
+  text: First see whether the rate is proportional to the amount itself or to its distance from a level.
+- type: paragraph
+  text: 'For \(\frac{dy}{dt} = ky\), \(y = y(0)e^{kt}\): equal times multiply by equal factors.'
+- type: paragraph
+  text: For \(\frac{dy}{dt} = k(y - A)\), the distance \(y - A\) is what behaves that way, and \(A\) is where it levels off or starts from.
+- type: paragraph
+  text: Find k from two facts by dividing and taking a logarithm.
+worked:
+- prompt:
+  - type: paragraph
+    text: A quantity with a rate proportional to itself is 50 at \(t = 0\) and 80 at \(t = 4\). Find it at \(t = 12\).
+  steps:
+  - do:
+    - type: paragraph
+      text: In 4 units of time it is multiplied by \(\frac{8}{5}\).
+    why: Equal times give equal factors.
+  - do:
+    - type: paragraph
+      text: 12 units are three such spans.
+    why: Count the spans.
+  - do:
+    - type: paragraph
+      text: \(50 \cdot \left(\frac{8}{5}\right)^{3} = 204.8\)
+    why: Apply the factor three times.
+  answer:
+  - type: paragraph
+    text: It is 204.8.
+- prompt:
+  - type: paragraph
+    text: A drink at 5 degrees warms in a room at 21 degrees and reads 13 degrees after 10 minutes. When does it read 17?
+  steps:
+  - do:
+    - type: paragraph
+      text: The difference from the room falls from 16 to 8 in 10 minutes.
+    why: Follow the difference, not the temperature.
+  - do:
+    - type: paragraph
+      text: A reading of 17 is a difference of 4.
+    why: The target is a difference too.
+  - do:
+    - type: paragraph
+      text: From 8 to 4 takes 10 more minutes.
+    why: Each halving takes as long.
+  answer:
+  - type: paragraph
+    text: After 20 minutes.
+traps:
+- id: linear-growth
+  wrong: Add the same amount in equal times, or read k as an amount per unit of time.
+  right: Equal times multiply. k is a rate for each unit of the quantity.
+- id: wrong-ratio
+  wrong: Turn the ratio of two values upside down, or use a percent or a factor as k.
+  right: Write \(y(0)e^{kT}\) with the two values in their places.
+- id: time-scale
+  wrong: Multiply by the time where you should divide, or miscount the spans.
+  right: Count how many spans fit, and check the units.
+- id: ignored-level
+  wrong: Apply the exponential to y when it is y minus a level that decays.
+  right: Subtract the level first, and add it back at the end.
+checks:
+- bc-u7-exponential-model-s02
+- bc-u7-exponential-model-s04
+see_also: []
+more:
+- level: easy
+  prompt:
+  - type: paragraph
+    text: \(y\) satisfies \(\frac{dy}{dt} = -\frac{\ln 2}{4}\,y\). What happens to \(y\) in 12 units of time?
+  - type: paragraph
+    text: 1. It is divided by 3
+  - type: paragraph
+    text: 2. It is divided by 8
+  - type: paragraph
+    text: 3. It loses three quarters
+  - type: paragraph
+    text: 4. It is divided by 6
+  steps:
+  - do:
+    - type: paragraph
+      text: \(y = y(0) \cdot 2^{-t/4}\), so it halves every 4 units.
+    why: \(\ln 2\) in the constant names a half-life.
+  - do:
+    - type: paragraph
+      text: Three half-lives leave \(\frac{1}{8}\).
+    why: The halvings multiply.
+  answer:
+  - type: paragraph
+    text: 2. It is divided by 8
+- level: medium
+  prompt:
+  - type: paragraph
+    text: A balance grows continuously at 6 percent per year. Which is its growth over one whole year?
+  - type: paragraph
+    text: 1. Exactly 6 percent
+  - type: paragraph
+    text: 2. A little less than 6 percent
+  - type: paragraph
+    text: 3. \(e^{6}\) percent
+  - type: paragraph
+    text: 4. A little more than 6 percent
+  steps:
+  - do:
+    - type: paragraph
+      text: One year multiplies the balance by \(e^{0.06}\).
+    why: The 6 percent is the rate at each instant.
+  - do:
+    - type: paragraph
+      text: \(e^{0.06} > 1.06\).
+    why: Growth earned early in the year earns growth too.
+  answer:
+  - type: paragraph
+    text: 4. A little more than 6 percent
+- level: hard
+  prompt:
+  - type: paragraph
+    text: A quantity decays at a rate proportional to its amount. It takes 8 days to fall from 90 percent to 30 percent of its start. How long does it take from 30 percent to 10 percent?
+  - type: paragraph
+    text: 1. 8 days
+  - type: paragraph
+    text: 2. \(\frac{8}{3}\) days
+  - type: paragraph
+    text: 3. 24 days
+  - type: paragraph
+    text: 4. 4 days
+  steps:
+  - do:
+    - type: paragraph
+      text: Both steps divide the amount by 3.
+    why: Compare the factors, not the differences.
+  - do:
+    - type: paragraph
+      text: 'Equal factors take equal times: 8 days.'
+    why: Where a step starts does not matter.
+  answer:
+  - type: paragraph
+    text: 1. 8 days
+- level: hard
+  prompt:
+  - type: paragraph
+    text: Sample \(P\) has twice the half-life of sample \(Q\), and both start with the same amount. When \(Q\) has one quarter left, what fraction of \(P\) is left?
+  - type: paragraph
+    text: 1. \(\frac{1}{8}\)
+  - type: paragraph
+    text: 2. \(\frac{1}{4}\)
+  - type: paragraph
+    text: 3. \(\frac{1}{2}\)
+  - type: paragraph
+    text: 4. \(\frac{1}{16}\)
+  steps:
+  - do:
+    - type: paragraph
+      text: \(Q\) has passed through two of its half-lives.
+    why: Turn the fraction into a number of half-lives.
+  - do:
+    - type: paragraph
+      text: That time is one half-life of \(P\), so half is left.
+    why: A longer half-life means fewer halvings in the same time.
+  answer:
+  - type: paragraph
+    text: 3. \(\frac{1}{2}\)

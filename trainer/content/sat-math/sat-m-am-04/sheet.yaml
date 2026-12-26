@@ -42,3 +42,64 @@ traps:
     right: 'Reread the last line of the question.'
 checks: [sat-m-am-04-s07, sat-m-am-04-s08]
 see_also: []
+more:
+  - level: easy
+    prompt:
+      - {type: paragraph, text: 'Which expression is equivalent to \(6a^{2}b + 9ab^{2}\)?'}
+      - {type: paragraph, text: '1. \(15a^{3}b^{3}\)'}
+      - {type: paragraph, text: '2. \(3ab(2a + 3b)\)'}
+      - {type: paragraph, text: '3. \(3ab(2a + 9b)\)'}
+      - {type: paragraph, text: '4. \(6ab(a + 3b)\)'}
+    steps:
+      - do: [{type: paragraph, text: 'Both terms hold 3, one a and one b, so take out \(3ab\).'}]
+        why: 'The common factor is the largest one that divides every term.'
+      - do: [{type: paragraph, text: 'What is left is \(2a\) from the first term and \(3b\) from the second: \(3ab(2a + 3b)\).'}]
+        why: 'Multiplying back must give both terms again.'
+      - do: [{type: paragraph, text: 'Choice 1 adds unlike terms, choice 3 leaves the 9 undivided, and choice 4 takes out a 6 that does not divide 9.'}]
+        why: 'At a = 1 and b = 1 the expression is 15, and choices 3 and 4 give 33 and 24. At a = 2 it tells choice 1 apart.'
+    answer: [{type: paragraph, text: '\(3ab(2a + 3b)\)'}]
+  - level: medium
+    prompt:
+      - {type: paragraph, text: 'For positive \(a\) and \(b\), which expression is equivalent to \((a^{-2}b^{3})^{-1}\)?'}
+      - {type: paragraph, text: '1. \(a^{-3}b^{2}\)'}
+      - {type: paragraph, text: '2. \(a^{2}b^{3}\)'}
+      - {type: paragraph, text: '3. \(\frac{b^{3}}{a^{2}}\)'}
+      - {type: paragraph, text: '4. \(\frac{a^{2}}{b^{3}}\)'}
+    steps:
+      - do: [{type: paragraph, text: 'Multiply each inner exponent by \(-1\): \(a^{2}b^{-3}\).'}]
+        why: 'A power of a power multiplies the exponents, for every factor inside.'
+      - do: [{type: paragraph, text: 'A negative exponent puts the factor below the line: \(\frac{a^{2}}{b^{3}}\).'}]
+        why: 'b to the power -3 is 1 over b cubed.'
+      - do: [{type: paragraph, text: 'Choice 1 adds \(-1\) to each exponent, choice 2 turns the sign of \(a\) alone, and choice 3 leaves out the outer \(-1\).'}]
+        why: 'The outer power applies to both letters.'
+    answer: [{type: paragraph, text: '\(\frac{a^{2}}{b^{3}}\)'}]
+  - level: hard
+    prompt:
+      - {type: paragraph, text: 'Which expression is equivalent to \(x^{3} + 2x^{2} - 9x - 18\)?'}
+      - {type: paragraph, text: '1. \((x + 2)(x - 3)(x + 3)\)'}
+      - {type: paragraph, text: '2. \((x - 2)(x - 3)(x + 3)\)'}
+      - {type: paragraph, text: '3. \((x + 2)(x - 3)^{2}\)'}
+      - {type: paragraph, text: '4. \((x + 2)(x^{2} + 9)\)'}
+    steps:
+      - do: [{type: paragraph, text: 'Group the terms in pairs: \(x^{2}(x + 2) - 9(x + 2)\).'}]
+        why: 'Each pair then holds the same bracket.'
+      - do: [{type: paragraph, text: 'Take the bracket out, \((x + 2)(x^{2} - 9)\), and factor the difference of squares.'}]
+        why: 'The second factor is not finished while it is a difference of two squares.'
+      - do: [{type: paragraph, text: 'Choice 2 has the constant \(+18\), choice 3 ends in \(+18\) too, and choice 4 adds 9 where 9 is subtracted.'}]
+        why: 'Putting x = 0 into a choice gives its constant at once.'
+    answer: [{type: paragraph, text: '\((x + 2)(x - 3)(x + 3)\)'}]
+  - level: hard
+    prompt:
+      - {type: paragraph, text: 'If \(x < -5\), which expression is equivalent to \(\sqrt{x^{2} + 10x + 25}\)?'}
+      - {type: paragraph, text: '1. \(x + 5\)'}
+      - {type: paragraph, text: '2. \(x - 5\)'}
+      - {type: paragraph, text: '3. \(-x - 5\)'}
+      - {type: paragraph, text: '4. \(-x + 5\)'}
+    steps:
+      - do: [{type: paragraph, text: 'The inside is a square: \((x + 5)^{2}\).'}]
+        why: 'The constant 25 and the middle term 10x belong to 5.'
+      - do: [{type: paragraph, text: 'A square root is never negative, and \(x + 5\) is negative here, so the root is \(-(x + 5)\).'}]
+        why: 'The condition on x decides the sign.'
+      - do: [{type: paragraph, text: 'At \(x = -8\) the root is 3. Choices 1, 2 and 4 give \(-3\), \(-13\) and 13.'}]
+        why: 'One number that meets the condition tells the four apart.'
+    answer: [{type: paragraph, text: '\(-x - 5\)'}]

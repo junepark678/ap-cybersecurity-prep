@@ -1,0 +1,51 @@
+schema_version: 1
+id: stage
+kind: geometry
+title: A stage seen from above
+scale: 28
+points:
+- id: A
+  x: 0
+  y: 0
+  label: A
+- id: B
+  x: 10
+  y: 0
+  label: B
+- id: C
+  x: 7
+  y: 4
+  label: C
+- id: D
+  x: 1
+  y: 4
+  label: D
+- id: E
+  x: 7
+  y: 0
+  label: E
+segments:
+- from: A
+  to: B
+  label: '10'
+  side: right
+- from: B
+  to: C
+  label: '5'
+  side: right
+- from: C
+  to: D
+  label: '6'
+  side: right
+- from: D
+  to: A
+- from: C
+  to: E
+  label: '4'
+  side: right
+  style: dashed
+angles:
+- at: E
+  from: B
+  to: C
+  right: true

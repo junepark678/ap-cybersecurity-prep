@@ -1,0 +1,174 @@
+schema_version: 1
+skill: bc-u7-separable
+rev: 1
+title: Separable differential equations
+minutes: 5
+key_idea:
+- type: paragraph
+  text: First check that the right side is a product \(g(x)\,h(y)\). You may have to factor it.
+- type: paragraph
+  text: Move every y to one side with dy and every x to the other, then integrate both sides with one constant.
+- type: paragraph
+  text: Put the initial value in at once to find the constant, before you solve for y.
+- type: paragraph
+  text: Solve for y, and take the sign or branch that passes through the given point.
+- type: paragraph
+  text: The solution lives on one interval around that point.
+worked:
+- prompt:
+  - type: paragraph
+    text: Solve \(\frac{dy}{dx} = -2xy\) with \(y(0) = -4\).
+  steps:
+  - do:
+    - type: paragraph
+      text: \(\frac{dy}{y} = -2x\,dx\), so \(\ln\left|y\right| = -x^{2} + C\).
+    why: Separate, then integrate both sides once.
+  - do:
+    - type: paragraph
+      text: \(C = \ln 4\).
+    why: Use the point while the equation is still simple.
+  - do:
+    - type: paragraph
+      text: \(y = -4e^{-x^{2}}\).
+    why: The value at 0 is negative, so take the negative sign.
+  answer:
+  - type: paragraph
+    text: \(y = -4e^{-x^{2}}\)
+- prompt:
+  - type: paragraph
+    text: Solve \(\frac{dy}{dx} = \frac{3x^{2}}{2y}\) with \(y(1) = 3\).
+  steps:
+  - do:
+    - type: paragraph
+      text: \(2y\,dy = 3x^{2}\,dx\), so \(y^{2} = x^{3} + C\).
+    why: Each side integrates to a power.
+  - do:
+    - type: paragraph
+      text: \(9 = 1 + C\), so \(C = 8\).
+    why: Find C before taking a root.
+  - do:
+    - type: paragraph
+      text: \(y = \sqrt{x^{3} + 8}\).
+    why: y is positive at the point, so take the positive root.
+  answer:
+  - type: paragraph
+    text: \(y = \sqrt{x^{3} + 8}\)
+traps:
+- id: constant-place
+  wrong: Add the constant after solving for y, or drop it until the end.
+  right: The constant joins at the integration and then passes through every later step.
+- id: bad-separation
+  wrong: Separate a sum as if it were a product, or move a factor to the wrong side.
+  right: Factor first; only a product separates.
+- id: branch-sign
+  wrong: Take the wrong sign or branch, or give the domain of the formula instead of the solution.
+  right: Keep the branch and the interval that contain the given point.
+checks:
+- bc-u7-separable-s03
+- bc-u7-separable-s04
+see_also: []
+more:
+- level: easy
+  prompt:
+  - type: paragraph
+    text: \(y\) satisfies \(\frac{dy}{dt} = \sqrt{y}\) with \(y(0) = 4\). Which is \(y\) for \(t \ge 0\)?
+  - type: paragraph
+    text: 1. \(\left(t + 2\right)^{2}\)
+  - type: paragraph
+    text: 2. \(\frac{t^{2}}{4} + 4\)
+  - type: paragraph
+    text: 3. \(\left(\frac{t}{2} + 2\right)^{2}\)
+  - type: paragraph
+    text: 4. \(\left(\frac{t}{2} + 4\right)^{2}\)
+  steps:
+  - do:
+    - type: paragraph
+      text: \(y^{-1/2}\,dy = dt\)
+    why: The root moves to the side that has dy.
+  - do:
+    - type: paragraph
+      text: \(2\sqrt{y} = t + C\)
+    why: The constant joins at the integration.
+  - do:
+    - type: paragraph
+      text: \(C = 4\)
+    why: At \(t = 0\) the left side is \(2\sqrt{4}\).
+  - do:
+    - type: paragraph
+      text: \(y = \left(\frac{t}{2} + 2\right)^{2}\)
+    why: Halve before squaring, so the constant is squared with the rest.
+  answer:
+  - type: paragraph
+    text: 3. \(\left(\frac{t}{2} + 2\right)^{2}\)
+- level: medium
+  prompt:
+  - type: paragraph
+    text: \(\frac{dy}{dx} = 1 + y^{2}\) with \(y(0) = 1\). Which is \(y\) near 0?
+  - type: paragraph
+    text: 1. \(\tan x + 1\)
+  - type: paragraph
+    text: 2. \(\tan\left(x + \frac{\pi}{4}\right)\)
+  - type: paragraph
+    text: 3. \(\tan x\)
+  - type: paragraph
+    text: 4. \(x + \frac{x^{3}}{3} + 1\)
+  steps:
+  - do:
+    - type: paragraph
+      text: \(\frac{dy}{1 + y^{2}} = dx\) gives \(\arctan y = x + C\).
+    why: The bottom depends on \(y\), so it goes to the left side.
+  - do:
+    - type: paragraph
+      text: \(C = \arctan 1 = \frac{\pi}{4}\).
+    why: The constant sits inside the tangent.
+  answer:
+  - type: paragraph
+    text: 2. \(\tan\left(x + \frac{\pi}{4}\right)\)
+- level: hard
+  prompt:
+  - type: paragraph
+    text: \(\frac{dy}{dx} = \frac{2y}{x}\) for \(x > 0\), with \(y(1) = 3\). Which is \(y\)?
+  - type: paragraph
+    text: 1. \(x^{2} + 2\)
+  - type: paragraph
+    text: 2. \(3e^{2x - 2}\)
+  - type: paragraph
+    text: 3. \(2\ln x + 3\)
+  - type: paragraph
+    text: 4. \(3x^{2}\)
+  steps:
+  - do:
+    - type: paragraph
+      text: \(\ln|y| = 2\ln x + C\).
+    why: Both sides integrate to logarithms.
+  - do:
+    - type: paragraph
+      text: \(y = Ax^{2}\), and \(A = 3\).
+    why: The constant multiplies the power after the exponential is taken.
+  answer:
+  - type: paragraph
+    text: 4. \(3x^{2}\)
+- level: hard
+  prompt:
+  - type: paragraph
+    text: \(\frac{dy}{dx} = y\ln y\) with \(y(0) = e\). What is \(y(1)\)?
+  - type: paragraph
+    text: 1. \(e^{e}\)
+  - type: paragraph
+    text: 2. \(e^{2}\)
+  - type: paragraph
+    text: 3. \(2e\)
+  - type: paragraph
+    text: 4. \(e\)
+  steps:
+  - do:
+    - type: paragraph
+      text: \(\frac{dy}{y\ln y} = dx\) gives \(\ln(\ln y) = x + C\).
+    why: With \(u = \ln y\) the left side is \(\frac{du}{u}\).
+  - do:
+    - type: paragraph
+      text: \(C = 0\), so \(\ln y = e^{x}\).
+    why: Undo the two logarithms from the outside in.
+  answer:
+  - type: paragraph
+    text: 1. \(e^{e}\)

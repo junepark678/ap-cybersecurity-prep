@@ -1,0 +1,32 @@
+schema_version: 1
+id: dartboard
+kind: geometry
+title: Two circles with the same center
+scale: 26
+points:
+- id: O
+  x: 0
+  y: 0
+  label: O
+- id: A
+  x: 2
+  y: 0
+  label: A
+- id: B
+  x: 0
+  y: 6
+  label: B
+segments:
+- from: O
+  to: A
+  label: '2'
+  side: right
+- from: O
+  to: B
+  label: '6'
+  side: left
+circles:
+- center: O
+  radius: 2
+- center: O
+  radius: 6

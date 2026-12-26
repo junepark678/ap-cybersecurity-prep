@@ -117,7 +117,7 @@ step_web() {
       content+=("trainer/content/$program")
     done
     (cd "$ROOT" && "${UV_BIN:-uv}" run --locked --offline apcy trainer compile "${only[@]}" -o "$COMPILED_RELEASE/trainer" &&
-      "${UV_BIN:-uv}" run --locked --offline apcy trainer coverage --require-full "${content[@]}") ||
+      "${UV_BIN:-uv}" run --locked --offline apcy trainer coverage --require-release "${content[@]}") ||
       { echo "the desktop release carries the Trainer and needs a complete question bank" >&2; exit 1; }
   fi
   run --network=none "${mounts[@]}" -v "$COMPILED_RELEASE:/compiled:ro" "$web_image" sh /src/app/scripts/desktop-alpine/web.sh

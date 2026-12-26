@@ -1,0 +1,38 @@
+{
+ "items": {
+  "bc-u3-rule-selection-s01": {
+   "hash": "d95505e1772e24d2c14c35a045b14ff1684e4e721beb0e4b60396da9ff1048a7",
+   "rev": 1
+  },
+  "bc-u3-rule-selection-s02": {
+   "hash": "de4ff9dc5700970a62488a9638183ab975231c300ff1cf760fe8ded34b337c00",
+   "rev": 1
+  },
+  "bc-u3-rule-selection-s03": {
+   "hash": "4188d0c13297a00e513f3b5d3eb571aba9734fbbe063042a4ce7eba3b3f02092",
+   "rev": 1
+  },
+  "bc-u3-rule-selection-s04": {
+   "hash": "6a607db303cc043c21e9a34959f6cc9262e0a8b0c7650c2c7553c582d9521046",
+   "rev": 1
+  },
+  "bc-u3-rule-selection-s05": {
+   "hash": "6d9f96b525626956a81c188e769c657e1006cfacb4611c89f9f54c19fc984d20",
+   "rev": 1
+  }
+ },
+ "schema_version": 1,
+ "skill": "bc-u3-rule-selection",
+ "templates": {
+  "t1": {
+   "count": 120,
+   "digest": "1445689c4cda8e9f3422a691b392d513ddd1f010739f80825f4ac24afc0014f6",
+   "version": 1
+  },
+  "t2": {
+   "count": 120,
+   "digest": "78445e7636a7e5b306ebe30c8e0971ab6d0ee81915be4eb4be374ca50a9bbb6a",
+   "version": 1
+  }
+ }
+}

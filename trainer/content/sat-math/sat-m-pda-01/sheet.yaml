@@ -53,6 +53,147 @@ worked:
       - do: [{type: paragraph, text: 'Rule out 324 and 972, which are 108 · 3 and 108 · 9.'}]
         why: 'Both grow the number when it should shrink.'
     answer: [{type: paragraph, text: '12 square yards, choice 1.'}]
+more:
+- level: easy
+  prompt:
+  - type: paragraph
+    text: A sprinkler system uses 18 gallons of water in 4 minutes at a constant rate. How many gallons does it use in 10 minutes?
+  - type: paragraph
+    text: 1. 24
+  - type: paragraph
+    text: 2. 45
+  - type: paragraph
+    text: 3. 72
+  - type: paragraph
+    text: 4. 180
+  steps:
+  - do:
+    - type: paragraph
+      text: 'Find the amount for one minute: 18 ÷ 4 = 4.5 gallons.'
+    why: A constant rate gives the same amount every minute.
+  - do:
+    - type: paragraph
+      text: In 10 minutes it uses 10 · 4.5 = 45 gallons, choice 2.
+    why: Ten minutes is ten times one minute.
+  - do:
+    - type: paragraph
+      text: Rule out 24. It adds the 6 extra minutes to 18.
+    why: Minutes are not gallons.
+  - do:
+    - type: paragraph
+      text: Rule out 72 and 180. They multiply 18 by 4 and by 10.
+    why: 18 gallons is the amount for 4 minutes, not for one.
+  answer:
+  - type: paragraph
+    text: 45 gallons, choice 2.
+- level: medium
+  prompt:
+  - type: paragraph
+    text: A conveyor belt carries a box 50 meters in 40 seconds. What is this speed in kilometers per hour? (1 kilometer = 1,000 meters; 1 hour = 3,600 seconds)
+  - type: paragraph
+    text: 1. 1.25
+  - type: paragraph
+    text: 2. 2.88
+  - type: paragraph
+    text: 3. 4.5
+  - type: paragraph
+    text: 4. 4,500
+  steps:
+  - do:
+    - type: paragraph
+      text: In one second the box moves 50 ÷ 40 = 1.25 meters.
+    why: Start from the amount for one.
+  - do:
+    - type: paragraph
+      text: 'In an hour that is 1.25 · 3600 = 4500 meters, or 4.5 kilometers: choice 3.'
+    why: Change the time unit first, then the length unit.
+  - do:
+    - type: paragraph
+      text: Rule out 1.25. It is in meters per second.
+    why: Neither unit has been changed.
+  - do:
+    - type: paragraph
+      text: Rule out 2.88. It divides 40 by 50 and then multiplies by 3.6.
+    why: Seconds per meter is the rate upside down.
+  - do:
+    - type: paragraph
+      text: Rule out 4,500. It is in meters per hour.
+    why: 1,000 meters make a kilometer.
+  answer:
+  - type: paragraph
+    text: 4.5 kilometers per hour, choice 3.
+- level: hard
+  prompt:
+  - type: paragraph
+    text: One kind of light string has 16 bulbs in each meter, and another has 12 bulbs in each meter. A decorator needs 240 bulbs. How many more meters are needed with the second kind than with the first?
+  - type: paragraph
+    text: 1. 5
+  - type: paragraph
+    text: 2. 4
+  - type: paragraph
+    text: 3. 20
+  - type: paragraph
+    text: 4. 960
+  steps:
+  - do:
+    - type: paragraph
+      text: The first kind needs 240 ÷ 16 = 15 meters, and the second needs 240 ÷ 12 = 20 meters.
+    why: Bulbs per meter turns into meters by division.
+  - do:
+    - type: paragraph
+      text: So the second kind needs 20 − 15 = 5 meters more, choice 1.
+    why: Compare the two lengths, not the two rates.
+  - do:
+    - type: paragraph
+      text: Rule out 4. It is the difference of the rates, in bulbs per meter.
+    why: The question asks for meters.
+  - do:
+    - type: paragraph
+      text: Rule out 20. It is all the second kind needs.
+    why: Take the first length from it.
+  - do:
+    - type: paragraph
+      text: Rule out 960. It multiplies 240 by 4.
+    why: Fewer bulbs in a meter cannot make the lengths differ by more than a whole string.
+  answer:
+  - type: paragraph
+    text: 5 meters, choice 1.
+- level: hard
+  prompt:
+  - type: paragraph
+    text: A pancake mix for 4 people uses 200 grams of flour and 2 eggs. A cook has 1.5 kilograms of flour and 11 eggs. For how many people, at most, can the cook make the mix in the same proportions?
+  - type: paragraph
+    text: 1. 30
+  - type: paragraph
+    text: 2. 52
+  - type: paragraph
+    text: 3. 26
+  - type: paragraph
+    text: 4. 22
+  steps:
+  - do:
+    - type: paragraph
+      text: The flour is 1,500 ÷ 200 = 7.5 times one mix, enough for 30 people.
+    why: Put the flour in grams first.
+  - do:
+    - type: paragraph
+      text: The eggs are 11 ÷ 2 = 5.5 times one mix, enough for 22 people.
+    why: Each ingredient sets its own limit.
+  - do:
+    - type: paragraph
+      text: The eggs run out first, so the answer is 22, choice 4.
+    why: Every person needs both.
+  - do:
+    - type: paragraph
+      text: Rule out 30. It looks at the flour alone.
+    why: There are not eggs enough for 30.
+  - do:
+    - type: paragraph
+      text: Rule out 52 and 26. They add the two limits and take their mean.
+    why: The smaller limit decides.
+  answer:
+  - type: paragraph
+    text: 22 people, choice 4.
 traps:
   - id: wrong-way
     wrong: 'Multiply where you should divide, or turn a rate or a ratio upside down.'

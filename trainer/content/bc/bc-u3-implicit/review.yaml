@@ -1,0 +1,115 @@
+schema_version: 1
+skill: bc-u3-implicit
+reviews:
+- item: bc-u3-implicit-t1e-039
+  rev: 1
+  hash: 20e844c76b21baa00ab4b8ee0015b969d2108e3890fd38af6ec7a1e11a8a5d1c
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: true
+  note: 'level: medium; differentiate x^4 + 2y^5 and isolate y'' to get (7 - 4x^3)/(10y^4); no domain
+    issue stated.'
+  ruling: null
+- item: bc-u3-implicit-t1h-029
+  rev: 1
+  hash: 03f3ffbf86065c34a4f9de17249641536754280f6746c26003f8dabb93a90edd
+  author: sonnet-5.6
+  solver: luna
+  given: d
+  agrees: true
+  note: 'level: medium; chain rule gives 9e^(x+3y)y'' = 15x^2 + 5 - 3e^(x+3y); no wording or domain issue.'
+  ruling: null
+- item: bc-u3-implicit-t1m-009
+  rev: 1
+  hash: a45883b5d8048d0e8deb9ea62ee544634dce63f87ed880e5bf8a72c95087e947
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium; differentiating e^y contributes e^y y'', yielding y'' = -(15x^2 + 2)/(e^y + 4);
+    no wording or domain issue.'
+  ruling: null
+- item: bc-u3-implicit-t2e-011
+  rev: 1
+  hash: f72117dc62919b50d39bcdf3b9247440aa9ccfe5962f58e3b3af9dcb48cdc128
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: true
+  note: 'level: medium; implicit differentiation at (3,1) gives slope -29/6 and point-slope form; the
+    stated point satisfies the curve.'
+  ruling: null
+- item: bc-u3-implicit-t2m-005
+  rev: 1
+  hash: ba149a6cdca685d98339aa58afae5d0a19aaba8d839f1a614d6b9ddc6843db0a
+  author: sonnet-5.6
+  solver: luna
+  given: d
+  agrees: true
+  note: 'level: hard; product rule and implicit chain rule give slope -1/8 at (2,1); the stated point
+    satisfies the curve.'
+  ruling: null
+- item: bc-u3-implicit-s02
+  rev: 1
+  hash: 64a35987bb4e6fe81db70d08d26d16f74ea6fe28807af1824033e0c77a4b8e4b
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium; product rule gives 2xy + x^2 y'' for x^2y, so Step 1 is the first error.'
+  ruling: null
+- item: bc-u3-implicit-t2e-006
+  rev: 1
+  hash: 6a378d01eddec505e4a6e22f4dbe7fc8d221c056993c8793d4d180ee66f7f6fc
+  author: sonnet-5.6
+  solver: luna
+  given: -10/9
+  agrees: true
+  note: 'level: medium; differentiate to 8x+9y^2y''-6=0 and substitute (2,-1).'
+  ruling: null
+- item: bc-u3-implicit-t2h-025
+  rev: 1
+  hash: 5c4f13996298c63b349bf6c3daeb8befccdac838d4be43954bf5f94ee697ea64
+  author: sonnet-5.6
+  solver: luna
+  given: '-1'
+  agrees: true
+  note: 'level: hard; horizontal tangency requires 2x+y=0, and substitution with y>0 gives (x,y)=(-1,2).'
+  ruling: null
+- item: bc-u3-implicit-t2h-005
+  rev: 1
+  hash: 503df5c42d42fa8c965f27ae625f0c58c6f4437e681f9c1ce0ec2b1f6f4c4016
+  author: sonnet-5.6
+  solver: luna
+  given: '3'
+  agrees: true
+  note: 'level: hard; vertical tangency requires -x+4y=0, and x=4y in the curve gives y=3 for x>0.'
+  ruling: null
+- item: bc-u3-implicit-t2h-024
+  rev: 1
+  hash: e3ec82e0791cb04a672f0e08bc2abf6219f5fe3ade78ae4c4ef2db60195bb867
+  author: sonnet-5.6
+  solver: luna
+  given: '-4'
+  agrees: true
+  note: 'level: hard; at (3,1), the derivative equation is 6+k+(3k+2)/5=0.'
+  ruling: null
+- item: bc-u3-implicit-t2m-008
+  rev: 1
+  hash: 8a7b89891bd4f040681d0e89228a62ba82a8b1f27267a9e06ec9203bbe4054b4
+  author: sonnet-5.6
+  solver: luna
+  given: -9/11
+  agrees: true
+  note: 'level: medium; x=3 gives y=1 as the positive point, then y''=-(2x+3y)/(3x+2y)=-9/11.'
+  ruling: null
+- item: bc-u3-implicit-t2m-010
+  rev: 1
+  hash: ca01709b24de2c715938bdebfc6676cfb081b1ba44c067561bf14a25bc200601
+  author: sonnet-5.6
+  solver: luna
+  given: 1/7
+  agrees: true
+  note: 'level: medium; x=-3 gives y=5 as the positive point, then y''=-(2x+y)/(x+2y)=1/7.'
+  ruling: null

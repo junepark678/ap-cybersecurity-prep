@@ -1,0 +1,203 @@
+schema_version: 1
+skill: bc-u3-implicit
+items:
+  - id: bc-u3-implicit-s01
+    rev: 1
+    difficulty: easy
+    est_seconds: 45
+    tags: {lo: [], code: null}
+    passage: null
+    stem:
+      - type: paragraph
+        text: 'Here \(y\) is a differentiable function of \(x\) that satisfies the equation below.'
+      - type: math-display
+        tex: 'x^{2} + xy = y^{3}'
+      - type: paragraph
+        text: 'Differentiating both sides with respect to \(x\) gives which equation?'
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - id: a
+          correct: true
+          content: [{type: math-display, tex: '2x + y + x\frac{dy}{dx} = 3y^{2}\frac{dy}{dx}'}]
+          feedback: 'The product \(xy\) gives two terms, and \(y^{3}\) is a function of \(y\), so it takes the factor \(\frac{dy}{dx}\).'
+        - id: b
+          correct: false
+          trap: chain-factor
+          content: [{type: math-display, tex: '2x + y + x\frac{dy}{dx} = 3y^{2}'}]
+          feedback: 'The derivative of \(y^{3}\) with respect to \(x\) needs the factor \(\frac{dy}{dx}\), because \(y\) changes with \(x\).'
+        - id: c
+          correct: false
+          trap: product-rule
+          content: [{type: math-display, tex: '2x + \frac{dy}{dx} = 3y^{2}\frac{dy}{dx}'}]
+          feedback: 'The term \(xy\) is a product: each factor is differentiated while the other stays, which gives \(y + x\frac{dy}{dx}\).'
+        - id: d
+          correct: false
+          trap: product-rule
+          content: [{type: math-display, tex: '2x + \frac{dy}{dx} = 3y^{2}'}]
+          feedback: 'Two things went wrong: \(xy\) needs the product rule, and \(y^{3}\) needs the factor \(\frac{dy}{dx}\).'
+    explanation:
+      - type: paragraph
+        text: 'Differentiate term by term. Every time something with \(y\) in it is differentiated, the chain rule adds a factor \(\frac{dy}{dx}\), and \(xy\) needs the product rule.'
+      - type: math-display
+        tex: '2x + \left(y + x\frac{dy}{dx}\right) = 3y^{2}\frac{dy}{dx}'
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: machine, hook: 'bc.u3_implicit:s01'}
+  - id: bc-u3-implicit-s02
+    rev: 1
+    difficulty: medium
+    est_seconds: 75
+    tags: {lo: [], code: null}
+    passage: null
+    stem:
+      - type: paragraph
+        text: 'A student finds \(\frac{dy}{dx}\) for \(x^{2}y + e^{y} = 4x\) in three steps.'
+      - type: paragraph
+        text: 'Step 1: \(2x\frac{dy}{dx} + e^{y}\frac{dy}{dx} = 4\)'
+      - type: paragraph
+        text: 'Step 2: \(\left(2x + e^{y}\right)\frac{dy}{dx} = 4\)'
+      - type: paragraph
+        text: 'Step 3: \(\frac{dy}{dx} = \frac{4}{2x + e^{y}}\)'
+      - type: paragraph
+        text: 'Which of these names the first error in the work?'
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - id: a
+          correct: true
+          content: [{type: paragraph, text: 'Step 1: the derivative of \(x^{2}y\) is a sum of two terms.'}]
+          feedback: 'By the product rule it is \(2xy + x^{2}\frac{dy}{dx}\). The student multiplied the two derivatives.'
+        - id: b
+          correct: false
+          trap: chain-factor
+          content: [{type: paragraph, text: 'Step 1: the derivative of \(e^{y}\) has no factor \(\frac{dy}{dx}\).'}]
+          feedback: 'The factor belongs there: \(y\) depends on \(x\), so the chain rule gives \(e^{y}\frac{dy}{dx}\).'
+        - id: c
+          correct: false
+          trap: solving-slip
+          content: [{type: paragraph, text: 'Step 2: the derivative \(\frac{dy}{dx}\) may not be taken out of both terms.'}]
+          feedback: 'Taking a common factor out of two terms is ordinary algebra, and \(\frac{dy}{dx}\) is a number at each point.'
+        - id: d
+          correct: false
+          trap: solving-slip
+          content: [{type: paragraph, text: 'Step 3: the right side should be \(4 - 2x - e^{y}\).'}]
+          feedback: 'The bracket multiplies \(\frac{dy}{dx}\), so it is undone by dividing, not by subtracting.'
+    explanation:
+      - type: paragraph
+        text: 'The term \(x^{2}y\) is a product of two functions of \(x\). The correct first line is below, and the later steps only carry the error forward.'
+      - type: math-display
+        tex: '2xy + x^{2}\frac{dy}{dx} + e^{y}\frac{dy}{dx} = 4'
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+  - id: bc-u3-implicit-s03
+    rev: 1
+    difficulty: medium
+    est_seconds: 90
+    tags: {lo: [], code: null}
+    passage: null
+    stem:
+      - type: paragraph
+        text: 'The differentiable function \(f\) satisfies the equation below for every \(x\) near 3, and \(f(3) = 1\).'
+      - type: math-display
+        tex: 'x^{2}f(x) + f(x)^{3} = 10'
+      - type: paragraph
+        text: 'What is \(f''(3)\)?'
+    answer:
+      kind: numeric
+      accept: ['-1/2']
+      tolerance: null
+      entry: plain
+      unit: null
+      near:
+        - {value: '-2', trap: product-rule, feedback: 'The term \(x^{2}f''(x)\) is missing. The product \(x^{2}f(x)\) has two parts.'}
+        - {value: '0', trap: product-rule, feedback: 'The term \(2x f(x)\) is missing. The product \(x^{2}f(x)\) has two parts.'}
+        - {value: '-1', trap: chain-factor, feedback: 'The derivative of \(f(x)^{3}\) is \(3f(x)^{2}f''(x)\). The factor \(f''(x)\) is missing.'}
+        - {value: '1/3', trap: solving-slip, feedback: 'The right side is a constant, so its derivative is 0, not 10.'}
+        - {value: '1/2', trap: solving-slip, feedback: 'The sign is lost: the term without \(f''\) changes sign when it moves to the other side.'}
+    explanation:
+      - type: paragraph
+        text: 'Differentiate both sides with \(f(x)\) kept as a function of \(x\), then put in \(x = 3\) and \(f(3) = 1\).'
+      - type: math-display
+        tex: '2x f(x) + x^{2}f''(x) + 3f(x)^{2}f''(x) = 0'
+      - type: math-display
+        tex: '6 + 12f''(3) = 0, \quad f''(3) = -\frac{1}{2}'
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: machine, hook: 'bc.u3_implicit:s03'}
+  - id: bc-u3-implicit-s04
+    rev: 1
+    difficulty: hard
+    est_seconds: 130
+    tags: {lo: [], code: null}
+    passage: null
+    stem:
+      - type: paragraph
+        text: 'Consider the curve below.'
+      - type: math-display
+        tex: 'xy^{2} - x^{3}y = 192'
+      - type: paragraph
+        text: 'At one point of this curve the tangent line is horizontal. What is the \(y\)-coordinate of that point?'
+    answer:
+      kind: numeric
+      accept: ['12']
+      tolerance: null
+      entry: plain
+      unit: null
+      near:
+        - {value: '2', trap: point-slip, feedback: 'This is the \(x\)-coordinate of the point. The question asks for \(y\).'}
+        - {value: '0', trap: point-slip, feedback: 'The top of \(\frac{dy}{dx}\) is also 0 when \(y = 0\), but no point of the curve has \(y = 0\).'}
+    explanation:
+      - type: paragraph
+        text: 'Differentiate, solve for \(\frac{dy}{dx}\), and set its top to 0.'
+      - type: math-display
+        tex: '\frac{dy}{dx} = \frac{3x^{2}y - y^{2}}{2xy - x^{3}}'
+      - type: paragraph
+        text: 'The top is \(y\left(3x^{2} - y\right)\). Since \(y = 0\) is not on the curve, \(y = 3x^{2}\). The point must also satisfy the curve, so substitute.'
+      - type: math-display
+        tex: '9x^{5} - 3x^{5} = 192, \quad x = 2, \quad y = 12'
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: machine, hook: 'bc.u3_implicit:s04'}
+  - id: bc-u3-implicit-s05
+    rev: 1
+    difficulty: hard
+    est_seconds: 110
+    tags: {lo: [], code: null}
+    passage: null
+    stem:
+      - type: paragraph
+        text: 'Consider the curve below.'
+      - type: math-display
+        tex: 'y^{3} - 3y = x'
+      - type: paragraph
+        text: 'Which statement about the tangent lines of this curve is true?'
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - id: a
+          correct: true
+          content: [{type: paragraph, text: 'Vertical tangent lines at \((-2, 1)\) and \((2, -1)\), and no horizontal one.'}]
+          feedback: 'Only the bottom of \(\frac{dy}{dx}\) can be 0, at \(y = \pm 1\).'
+        - id: b
+          correct: false
+          trap: point-slip
+          content: [{type: paragraph, text: 'Horizontal tangent lines at \((-2, 1)\) and \((2, -1)\), and no vertical one.'}]
+          feedback: 'At these points the bottom of \(\frac{dy}{dx}\) is 0, so the slope is undefined and the line is vertical.'
+        - id: c
+          correct: false
+          trap: solving-slip
+          content: [{type: paragraph, text: 'Vertical tangent lines at \((2, 1)\) and \((-2, -1)\), and no horizontal one.'}]
+          feedback: 'Check the points on the curve: when \(y = 1\), \(y^{3} - 3y = -2\).'
+        - id: d
+          correct: false
+          trap: point-slip
+          content: [{type: paragraph, text: 'Horizontal tangent lines at \((2, 1)\) and \((-2, -1)\), and no vertical one.'}]
+          feedback: 'The points do not lie on the curve, and the slope is undefined where \(y = \pm 1\), not 0.'
+    explanation:
+      - type: paragraph
+        text: 'Differentiating gives the slope below. Its top is 1, so it is never 0. Its bottom is 0 at \(y = \pm 1\), and the curve then gives \(x = \mp 2\).'
+      - type: math-display
+        tex: '\frac{dy}{dx} = \frac{1}{3y^{2} - 3}'
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: machine, hook: 'bc.u3_implicit:s05'}

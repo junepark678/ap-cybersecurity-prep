@@ -1,0 +1,244 @@
+schema_version: 1
+skill: bc-u9-polar-area
+reviews:
+- item: bc-u9-polar-area-t2e-003
+  rev: 1
+  hash: f93f6bac6692c7bbdd3a1721a9377edb00f983b0e62751e5f55883e3321427a3
+  author: sonnet-5.6
+  solver: luna
+  given: 529/4
+  agrees: true
+  note: 'level: medium; r=23 sin(theta) is a circle of radius 23/2, so its area coefficient is (23/2)^2.'
+  ruling: null
+- item: bc-u9-polar-area-t2e-012
+  rev: 1
+  hash: 484f1d893786109bc9a69051d0beb65a0dea8e48c254321d1a71927c65e8cce6
+  author: sonnet-5.6
+  solver: luna
+  given: 343/48
+  agrees: true
+  note: 'level: medium; integrate 49 theta squared over pi/2 to pi with the polar half factor, then divide
+    by pi cubed.'
+  ruling: null
+- item: bc-u9-polar-area-t2e-005
+  rev: 1
+  hash: 123caa6d9da226825520cd785abff7d609f86576fb2424725a4a549d92297cd5
+  author: sonnet-5.6
+  solver: luna
+  given: 9/2
+  agrees: true
+  note: 'level: medium; square r to get 9 sin(theta), then integrate with the half factor from pi/2 to
+    pi.'
+  ruling: null
+- item: bc-u9-polar-area-t2h-019
+  rev: 1
+  hash: 08819d939473acb94879c70ba0e4d95c5e59dac08393df7ee168fc8f0da14f94
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: hard; integrate the squared radius over the inner-loop interval 2pi/3 to 4pi/3 with the
+    polar half factor.'
+  ruling: null
+- item: bc-u9-polar-area-t2h-016
+  rev: 1
+  hash: 7839f8fd92cf681f1ae20c068fef1fa26f9251a7fb903ba4deaaab3537a8db51
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: true
+  note: 'level: hard; subtract inner area pi-3sqrt(3)/2 from outer area 2pi+3sqrt(3)/2.'
+  ruling: null
+- item: bc-u9-polar-area-t2h-008
+  rev: 1
+  hash: fa41c6122f3a2f9cce113b4332bcd57df2d1309f634b20b7a857de28ec0c1898
+  author: sonnet-5.6
+  solver: luna
+  given: '18'
+  agrees: true
+  note: 'level: medium; one loop runs from 0 to pi/3, giving half of 54 times the integral of sin(3theta).'
+  ruling: null
+- item: bc-u9-polar-area-t2m-030
+  rev: 1
+  hash: 99e650bb74fe8ddc783728c64b5d1d99dcfd8958675312a2fe8aa5437e359ab7
+  author: sonnet-5.6
+  solver: luna
+  given: 187/2
+  agrees: true
+  note: 'level: medium; over 0 to 2pi the cosine term vanishes and the squared-radius integral gives (162+25/2)pi
+    before halving.'
+  ruling: null
+- item: bc-u9-polar-area-t2m-008
+  rev: 1
+  hash: 71b3aca4f9a7523cb20eeaefc441a7d557ef9ce41f3e60d44048301288026bb4
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium; integrate the squared radius over pi/2 to 3pi/2 with the polar half factor; the
+    cosine term contributes -40 before halving.'
+  ruling: null
+- item: bc-u9-polar-area-t1h-009
+  rev: 1
+  hash: fa5c56477c0aec12c9a8af659be27885887d08e22f9bb0dc7dede3885b4996a6
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium; the inner loop runs from 7pi/6 to 11pi/6, and symmetry makes half its area one
+    half-integral over 3pi/2 to 11pi/6.'
+  ruling: null
+- item: bc-u9-polar-area-t1h-006
+  rev: 1
+  hash: 05654df62530a320fa5501db9a705372d7f213a08c58eb278d7f556a073d4bfe
+  author: sonnet-5.6
+  solver: luna
+  given: d
+  agrees: true
+  note: 'level: medium; the outer loop is symmetric across the x-axis, so half its area is the polar half-integral
+    from 0 to pi/3.'
+  ruling: null
+- item: bc-u9-polar-area-t1h-022
+  rev: 1
+  hash: d4bdeab18a1088140581cf5a63f8d3b8369500ea781d8c3fae5f89efbaa49f34
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: true
+  note: 'level: medium; the inner-loop zeros are 7pi/6 and 11pi/6; symmetry means the full loop area equals
+    the integral of r^2 on one half-loop.'
+  ruling: null
+- item: bc-u9-polar-area-t1h-027
+  rev: 1
+  hash: 10eb7281d9da0ce376c62ad2f3c6defae9fe607ca31692e66581e1464184a95c
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: hard; outer-loop area minus inner-loop area reduces by x-axis symmetry to the difference
+    of the two displayed half-loop integrals.'
+  ruling: null
+- item: bc-u9-polar-area-t1h-016
+  rev: 1
+  hash: ac43b95e25a5301f479b940e815c229bfaaee78833f94e25f84cd145a5cb9dab
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: true
+  note: 'level: hard; add the outer-loop area from its symmetric half and the inner-loop area from its
+    symmetric half; option C has both doubled appropriately.'
+  ruling: null
+- item: bc-u9-polar-area-t1h-023
+  rev: 1
+  hash: 38ab0ad7bde83ac1304ea92f6ba8c96643919d816f68f55da9a6d0d8a8657789
+  author: sonnet-5.6
+  solver: luna
+  given: d
+  agrees: false
+  note: 'also defensible: a. level: medium; the outer loop is symmetric across the y-axis, so its whole
+    area is the integral of r^2 from pi/2 to 7pi/6.'
+  ruling:
+    by: opus-5.6
+    verdict: keep
+    why: The solver's own note describes the key, the integral from pi/2 to 7pi/6 alone. The option it
+      marked adds the inner loop, which already lies inside that region.
+- item: bc-u9-polar-area-t1m-022
+  rev: 1
+  hash: 400706edcb3b6f1dbd60f120d1fa18422c8cb1827ffce99ab91fc19d8a7888bd
+  author: sonnet-5.6
+  solver: luna
+  given: d
+  agrees: true
+  note: 'level: medium; one petal spans -pi/10 to pi/10, and symmetry gives half its area as one half-integral
+    over 0 to pi/10.'
+  ruling: null
+- item: bc-u9-polar-area-t1m-023
+  rev: 1
+  hash: 509394cad54ab1f9191e6ade00c14dfbd0b8dca33438323b2713f2e60358ae97
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium; 0 to pi covers two of the four petals, so its polar half-integral is half the
+    total rose area.'
+  ruling: null
+- item: bc-u9-polar-area-t1m-035
+  rev: 1
+  hash: 875f20f7ab01b1a70cd5ba3e73cf6831409bfe7712728332d036dcdfbaffd201
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium; one petal spans 0 to pi/3, and symmetry about pi/6 turns its polar half-integral
+    into the displayed 0 to pi/6 integral.'
+  ruling: null
+- item: bc-u9-polar-area-t1m-020
+  rev: 1
+  hash: ab78dc52a8151ee87e4ce4158d6e0a86aa6d8079f54945c85ca9765bb5ee580d
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: true
+  note: 'level: medium; r^2 is y-axis symmetric, so the upper-half area is the integral of r^2 from 0
+    to pi/2.'
+  ruling: null
+- item: bc-u9-polar-area-t1m-002
+  rev: 1
+  hash: 510363e22a732cb3b92f380191ed3681a0ac4eed972dde9d56197940893a06ae
+  author: sonnet-5.6
+  solver: luna
+  given: d
+  agrees: true
+  note: 'level: easy; the first quadrant is exactly theta from 0 to pi/2, with the standard one-half polar
+    area factor.'
+  ruling: null
+- item: bc-u9-polar-area-t1m-010
+  rev: 1
+  hash: 9a4d2684100fc1f017b7a46a3588f6f25a43fc09afbf7fd974828924cb6ad846
+  author: sonnet-5.6
+  solver: luna
+  given: d
+  agrees: true
+  note: 'level: medium; the region right of the y-axis spans -pi/2 to pi/2 and is symmetric across that
+    axis, giving the option A integral.'
+  ruling: null
+- item: bc-u9-polar-area-t1m-006
+  rev: 1
+  hash: 9e68a95638d19779b97d84ef384405e5526f01833f1df70f0fa1c269c5ce29ca
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: true
+  note: 'level: medium; y-axis symmetry makes the whole area equal to the integral of r^2 over -pi/2 to
+    pi/2.'
+  ruling: null
+- item: bc-u9-polar-area-t1m-009
+  rev: 1
+  hash: 259df9f5aad7dcd14fcc9d1d7d8c7c78ca0ecc5932fadc4b310e2c2a479d0bd0
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: true
+  note: 'level: medium; each of five petals contributes the same area, and the integral over 0 to pi/2
+    covers all five petal halves, giving the total.'
+  ruling: null
+- item: bc-u9-polar-area-t2h-002
+  rev: 1
+  hash: 3eb0cf9ec000857bb5d2719b0623f64719660d3ffa32cf0bc83c60488928dc80
+  author: sonnet-5.6
+  solver: luna
+  given: d
+  agrees: true
+  note: 'level: hard; outer and inner loops together cover a full 2pi of the squared-radius integral,
+    yielding 48pi after the one-half factor.'
+  ruling: null
+- item: bc-u9-polar-area-t2h-014
+  rev: 1
+  hash: 3f0bdafa19216259a7c22bd0f1408b8e99497b8ece1709e0df02c86c054e983a
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: true
+  note: 'level: hard; the outer-loop interval is 5pi/6 to 13pi/6; integrating (6-12sin(theta))^2 and halving
+    gives 72pi+54sqrt(3).'
+  ruling: null

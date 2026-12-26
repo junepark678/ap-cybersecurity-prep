@@ -1,0 +1,56 @@
+schema_version: 1
+skill: bc-u9-parametric-arc-length
+rev: 1
+title: Arc length of a parametric curve
+minutes: 4
+key_idea:
+  - type: paragraph
+    text: 'Look first at whether you are given the coordinates or their derivatives. The length is \(\int \sqrt{x''(t)^{2} + y''(t)^{2}}\,dt\), so coordinates must be differentiated and derivatives used as they are. The integral counts every pass, so it gives the length of the curve only when no part is gone over twice. That is certain when \(x\) or \(y\) keeps rising, or keeps falling, on the whole interval.'
+  - type: paragraph
+    text: 'Before integrating, try to make the sum under the root a perfect square or a single term. A root of a square is a size, so split the interval where the inside changes sign.'
+worked:
+  - prompt:
+      - type: paragraph
+        text: 'Find the length of \(x = 2t\), \(y = 2t^{3/2}\) for \(0 \le t \le 1\).'
+    steps:
+      - do: [{type: paragraph, text: '\(x'' = 2\) and \(y'' = 3\sqrt{t}\), so the integrand is \(\sqrt{4 + 9t}\).'}]
+        why: 'Both coordinates are differentiated first.'
+      - do: [{type: paragraph, text: 'With \(u = 4 + 9t\), the integral is \(\frac{2}{27}u^{3/2}\) from 4 to 13.'}]
+        why: 'The substitution clears the root.'
+    answer: [{type: math-display, tex: '\frac{2}{27}\left(13\sqrt{13} - 8\right)'}]
+  - prompt:
+      - type: paragraph
+        text: 'For \(x = t^{2}\), \(y = \sin t\), which of these is the length for \(0 \le t \le 1\)?'
+      - type: paragraph
+        text: '1. \(\int_{0}^{1} \sqrt{4t^{2} + \cos^{2} t}\,dt\)'
+      - type: paragraph
+        text: '2. \(\int_{0}^{1} \sqrt{t^{4} + \sin^{2} t}\,dt\)'
+      - type: paragraph
+        text: '3. \(\int_{0}^{1} \left(2t + \cos t\right)\,dt\)'
+      - type: paragraph
+        text: '4. \(\int_{0}^{1} \sqrt{1 + \cos^{2} t}\,dt\)'
+    steps:
+      - do: [{type: paragraph, text: 'Differentiate: \(2t\) and \(\cos t\). Square, add and take the root: choice 1.'}]
+        why: 'The integrand is the speed along the curve.'
+      - do: [{type: paragraph, text: 'Choice 2 squares the coordinates.'}]
+        why: 'The derivatives are needed.'
+      - do: [{type: paragraph, text: 'Choice 3 adds the derivatives without squaring them.'}]
+        why: 'A short piece of curve is a hypotenuse.'
+      - do: [{type: paragraph, text: 'Choice 4 has 1 for the derivative of \(x\).'}]
+        why: 'That form is for a graph \(y = f(x)\).'
+    answer: [{type: paragraph, text: 'Choice 1.'}]
+traps:
+  - id: no-derivative
+    wrong: 'Square the coordinates, or use the derivatives where coordinates are given.'
+    right: 'Name what is given. The integrand is built from the derivatives of \(x\) and \(y\).'
+  - id: sum-not-root
+    wrong: 'Add the derivatives, or forget the root or a square.'
+    right: 'Square each derivative, add, and take one square root.'
+  - id: chain-factor
+    wrong: 'Lose a factor from an inner function or from an integration.'
+    right: 'Differentiate the inside too, and check the antiderivative by differentiating it.'
+  - id: lost-size
+    wrong: 'Take the root of a square to be the thing itself where it is negative.'
+    right: 'Use the absolute value and split the interval at the sign changes.'
+checks: [bc-u9-parametric-arc-length-s03, bc-u9-parametric-arc-length-s05]
+see_also: []

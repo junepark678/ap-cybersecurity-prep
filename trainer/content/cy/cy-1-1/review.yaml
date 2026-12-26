@@ -106,3 +106,233 @@ reviews:
   note: 'level: easy; the routine parent-night notice asks for no risky action; no unclear wording or
     missing fact.'
   ruling: null
+- item: cy-1-1-s20
+  rev: 1
+  hash: dd4b5e012709f901ffb9aa7b1b633917c46b37ff3e4830fc729bb589299ff6d4
+  author: sonnet-5.6
+  solver: luna
+  given: '2'
+  agrees: true
+  note: 'level: medium; the ten-minute and today deadlines give two messages a short time to act; the
+    fee message threatens loss but gives no time window, so it does not clearly meet the stated definition.'
+  ruling: null
+- item: cy-1-1-s34
+  rev: 1
+  hash: efe1f9a3a23cbc7d1dc7266caedf4ad0b3af3273863adfba65163877191a5318
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: true
+  note: 'level: medium; the member''s loan list independently confirms the drill and due date; no unclear
+    wording.'
+  ruling: null
+- item: cy-1-1-s13
+  rev: 1
+  hash: 9f8e7a99e4a44669ba2e365a924cb49a27a7c9289a0cd05aebc211a138ab2436
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: easy; .exe marks an executable file; no wording issue.'
+  ruling: null
+- item: cy-1-1-s14
+  rev: 1
+  hash: bc7b7761fe08e438788fa5bb31026939250af75a2f3eb07fca2ffb7012723d87
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: true
+  note: 'level: easy; the attendant initiated the reset from their own bookmark; no wording issue.'
+  ruling: null
+- item: cy-1-1-s15
+  rev: 1
+  hash: ff81814e70fdcf47f4a12fca84630ee012ca6c2d35a60e6b0e3a87200fb30bcd
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: true
+  note: 'level: medium; the order number is private information in the safe; no wording issue.'
+  ruling: null
+- item: cy-1-1-s17
+  rev: 1
+  hash: 2004d68b902f86165fa85000a6482ffed5280a445b5cd4829b54e6392b4e9ec5
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium; the displayed destination matches the invoice address; no wording issue.'
+  ruling: null
+- item: cy-1-1-s22
+  rev: 1
+  hash: 2e190a04c3eff917b227fa8681187dfec237e93cb47e48312b217a5f2421425a
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: true
+  note: 'level: easy; the executable was quarantined immediately and the spreadsheet was later opened;
+    no wording issue.'
+  ruling: null
+- item: cy-1-1-s25
+  rev: 1
+  hash: efecd73429ddd4994711de8eca80da3b8391709c8a6039fe55ba6023e8e2c188
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: true
+  note: 'level: medium; only the real notice sets a time limit, by Friday; no wording issue.'
+  ruling: null
+- item: cy-1-1-s26
+  rev: 1
+  hash: 510eea4f74b4596c8a80817f808882c922f479dfa3a720a76e54fd02e0bb86e5
+  author: sonnet-5.6
+  solver: luna
+  given: d
+  agrees: true
+  note: 'level: easy; inspecting the underlying address shows where the link leads; no wording issue.'
+  ruling: null
+- item: cy-1-1-s27
+  rev: 1
+  hash: c55061a7dcac590dfc3d09223f8a8be0fe307726180c80ef07e8893cd5341679
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: true
+  note: 'level: medium; both other passwords were emailed to the compromised inbox; no wording issue.'
+  ruling: null
+- item: cy-1-1-s31
+  rev: 1
+  hash: 6d5c0e13bf5c2ab7c0d27c077fb96a3c4f937fcc3eb7daade13f2cc8432dd31b
+  author: sonnet-5.6
+  solver: luna
+  given: d
+  agrees: true
+  note: 'level: easy; the message states a consequence for refusing; no wording issue.'
+  ruling: null
+- item: cy-1-1-s32
+  rev: 1
+  hash: e1f618cd025b9c58349ee4aa8cf092e0efc2ffb8337ae2a135fde06ccd4b0758
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: true
+  note: 'level: medium; keeping parts in stock addresses the stated fear of running out; no wording issue.'
+  ruling: null
+- item: cy-1-1-s36
+  rev: 1
+  hash: cf669ea5a36d0c71037e5a338f42383671b318be2dd99426de8dabca6db23ee4
+  author: sonnet-5.6
+  solver: luna
+  given: d
+  agrees: true
+  note: 'level: hard; the external forwarding rule was added before the password change and can copy future
+    mail; no wording issue.'
+  ruling: null
+- item: cy-1-1-s38
+  rev: 1
+  hash: e571352623c4de483fdca8bbfb0c00d6b789ffc1c3895deb1b95ce9ee113f836
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: true
+  note: 'level: hard; pholt''s POST record shows a form was sent to the copied page; no wording issue.'
+  ruling: null
+- item: cy-1-1-s42
+  rev: 1
+  hash: 4cc0f149725ec501c555d649d48a1515dd35ce94aeb53df0bee0ead06aeb3eb6
+  author: sonnet-5.6
+  solver: luna
+  given: d
+  agrees: true
+  note: 'level: hard; the changed password stopped working and the later outsider attempt failed; no wording
+    issue.'
+  ruling: null
+- item: cy-1-1-s43
+  rev: 1
+  hash: a28af9cb2e5add3dd16b15e511c14dba8ed1a5a6c59eb9f146517189e8d5eb02
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: true
+  note: 'level: medium; the booking app recorded the calls actually made while the desk phone was unplugged;
+    no wording issue.'
+  ruling: null
+- item: cy-1-1-s44
+  rev: 1
+  hash: 6c9d52f5a51ee9a53c29f90f1e6c1c253ce144c183a0009f63e473ecdb2206f3
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: hard; signing out before changing the known-stolen password leaves time to sign in again;
+    no wording issue.'
+  ruling: null
+- item: cy-1-1-s12
+  rev: 1
+  hash: faf62349b7bd95355cb92d84c606e9c75ae78e04b3cbab00023c472d68a30e38
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: easy; A personal fact is used as a password reset challenge question. Wording and facts
+    are clear.'
+  ruling: null
+- item: cy-1-1-s16
+  rev: 1
+  hash: b84a88b8111ed4d94ab89f2842780d25bed4a5e5d740a19ce5a24ab8ee2115a5
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: true
+  note: 'level: medium; The setting strips attachments from outside email, including supplier spreadsheets.
+    Wording and facts are clear.'
+  ruling: null
+- item: cy-1-1-s23
+  rev: 1
+  hash: d83ee2c3118cf851ca7e0822011a4103bee967dcfcba308ef2d5e1161ae9fdd3
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: true
+  note: 'level: medium; Changing a password on a computer with a keylogger exposes the new password. Wording
+    and facts are clear.'
+  ruling: null
+- item: cy-1-1-s24
+  rev: 1
+  hash: a6d3fc3f650c3e67cc13badc84a60fa738a2327f0af47d61e60c8f4708392e50
+  author: sonnet-5.6
+  solver: luna
+  given: d
+  agrees: true
+  note: 'level: easy; Forwarding a suspicious email spreads its links and files to staff. Wording and
+    facts are clear.'
+  ruling: null
+- item: cy-1-1-s28
+  rev: 1
+  hash: 461e1ad189e7c82f5d3adfb4f8f31dae2120c2eb6f51acdef67dc9311efa1606
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: true
+  note: 'level: medium; Remaining on the call lets the caller continue applying pressure. Wording and
+    facts are clear.'
+  ruling: null
+- item: cy-1-1-s35
+  rev: 1
+  hash: 79c953dcb6ce217df2f9fa7f1b7d592bf882cb4a1a778acf8b03f96a5cc07139
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: hard; The stated triage order puts a possibly running program before a disclosed secret
+    and untouched messages. Wording and facts are clear.'
+  ruling: null
+- item: cy-1-1-s45
+  rev: 1
+  hash: bdd04117706255573181301137a24ea1d84c026149834a19d22db42be21cc651
+  author: sonnet-5.6
+  solver: luna
+  given: '6'
+  agrees: true
+  note: 'level: hard; By line 6 the stranger has the staff number and the birth month and year needed
+    for the reset. Wording and facts are clear.'
+  ruling: null

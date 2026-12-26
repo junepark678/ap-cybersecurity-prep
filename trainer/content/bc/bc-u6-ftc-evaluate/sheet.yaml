@@ -1,0 +1,161 @@
+schema_version: 1
+skill: bc-u6-ftc-evaluate
+rev: 1
+title: Fundamental Theorem and definite integrals
+minutes: 5
+key_idea:
+- type: paragraph
+  text: 'First look at the integrand: is it continuous on the whole interval, and do you know an antiderivative?'
+- type: paragraph
+  text: Then \(\int_{a}^{b} f(x)\,dx = F(b) - F(a)\). With one value of \(f\) given, \(f(b) = f(a) + \int_{a}^{b} f'(x)\,dx\).
+- type: paragraph
+  text: With no formula for an antiderivative, the integral stays. Split where a formula changes or the inside of absolute value bars changes sign.
+worked:
+- prompt:
+  - type: paragraph
+    text: Find \(\int_{0}^{2} \left(3x^{2} - 2^{x}\right)dx\).
+  steps:
+  - do:
+    - type: paragraph
+      text: An antiderivative is \(x^{3} - \frac{2^{x}}{\ln 2}\).
+    why: A power goes up by 1; \(2^{x}\) keeps its form and is divided by \(\ln 2\).
+  - do:
+    - type: paragraph
+      text: At 2 it is \(8 - \frac{4}{\ln 2}\), and at 0 it is \(-\frac{1}{\ln 2}\).
+    why: 'The value at 0 is not zero: \(2^{0} = 1\).'
+  - do:
+    - type: paragraph
+      text: 'Subtract: \(8 - \frac{3}{\ln 2}\).'
+    why: Top limit minus bottom limit, with brackets around the second.
+  answer:
+  - type: paragraph
+    text: The value is \(8 - \frac{3}{\ln 2}\).
+- prompt:
+  - type: paragraph
+    text: Let \(f(1) = 5\) and \(f'(x) = \cos\left(x^{3}\right)\). Write \(f(4)\).
+  steps:
+  - do:
+    - type: paragraph
+      text: 'Start from the known value: \(f(4) = f(1) + \int_{1}^{4} f''(x)\,dx\).'
+    why: The integral of the rate is the change.
+  - do:
+    - type: paragraph
+      text: So \(f(4) = 5 + \int_{1}^{4} \cos\left(x^{3}\right)\,dx\).
+    why: No elementary antiderivative exists, and none is needed.
+  answer:
+  - type: paragraph
+    text: \(f(4) = 5 + \int_{1}^{4} \cos\left(x^{3}\right)\,dx\).
+traps:
+- id: limit-order
+  wrong: Subtract the values in the wrong order, or go from the known point the wrong way.
+  right: Top limit minus bottom limit. Going backwards turns the sign.
+- id: wrong-antiderivative
+  wrong: Differentiate where you should integrate, or use a rule on a function it does not fit.
+  right: Check an antiderivative by differentiating it.
+- id: lower-value
+  wrong: Leave out the value at the lower limit, or the value of f that you start from.
+  right: Write \(F(b) - F(a)\) in full, or \(f(a)\) plus the change.
+- id: no-antiderivative
+  wrong: Put the integrand itself in at the limits, or use the theorem where it does not apply.
+  right: The theorem needs an antiderivative and a continuous integrand.
+checks:
+- bc-u6-ftc-evaluate-s02
+- bc-u6-ftc-evaluate-s03
+see_also: []
+more:
+- level: easy
+  prompt:
+  - type: paragraph
+    text: \(F(x) = \frac{x^{4}}{4} + 10\) is an antiderivative of \(x^{3}\). What is \(\int_{0}^{2} x^{3}\,dx\)?
+  - type: paragraph
+    text: 1. \(14\)
+  - type: paragraph
+    text: 2. \(4\)
+  - type: paragraph
+    text: 3. \(24\)
+  - type: paragraph
+    text: 4. \(8\)
+  steps:
+  - do:
+    - type: paragraph
+      text: \(F(2) = 14\) and \(F(0) = 10\).
+    why: Any antiderivative will do, this one too.
+  - do:
+    - type: paragraph
+      text: \(14 - 10 = 4\).
+    why: The constant stands in both values, so it cancels.
+  answer:
+  - type: paragraph
+    text: 2. \(4\)
+- level: medium
+  prompt:
+  - type: paragraph
+    text: \(F\) is an antiderivative of the continuous function \(f\), and \(F\) is decreasing. What is true of \(\int_{2}^{5} f(x)\,dx\)?
+  - type: paragraph
+    text: 1. It is positive
+  - type: paragraph
+    text: 2. It is 0
+  - type: paragraph
+    text: 3. Its sign cannot be told
+  - type: paragraph
+    text: 4. It is negative
+  steps:
+  - do:
+    - type: paragraph
+      text: The integral is \(F(5) - F(2)\).
+    why: Turn the integral into the two values that are known to compare.
+  - do:
+    - type: paragraph
+      text: \(F\) is decreasing, so \(F(5) < F(2)\).
+    why: The later value is the smaller one.
+  answer:
+  - type: paragraph
+    text: 4. It is negative
+- level: hard
+  prompt:
+  - type: paragraph
+    text: What is \(\int_{0}^{4} \max\left(x^{2}, 2x\right)\,dx\), where \(\max\) takes the larger of the two numbers?
+  - type: paragraph
+    text: 1. \(\frac{68}{3}\)
+  - type: paragraph
+    text: 2. \(16\)
+  - type: paragraph
+    text: 3. \(\frac{64}{3}\)
+  - type: paragraph
+    text: 4. \(\frac{44}{3}\)
+  steps:
+  - do:
+    - type: paragraph
+      text: \(x^{2} = 2x\) at \(x = 2\). The larger is \(2x\) before it and \(x^{2}\) after it.
+    why: The page does not print where the rule changes, so solve for it first.
+  - do:
+    - type: paragraph
+      text: \(\int_{0}^{2} 2x\,dx + \int_{2}^{4} x^{2}\,dx = 4 + \frac{56}{3} = \frac{68}{3}\).
+    why: Each piece has its own antiderivative.
+  answer:
+  - type: paragraph
+    text: 1. \(\frac{68}{3}\)
+- level: hard
+  prompt:
+  - type: paragraph
+    text: What is \(\int_{0}^{\pi} \left|\cos x\right|\,dx\)?
+  - type: paragraph
+    text: 1. \(0\)
+  - type: paragraph
+    text: 2. \(1\)
+  - type: paragraph
+    text: 3. \(2\)
+  - type: paragraph
+    text: 4. \(\pi\)
+  steps:
+  - do:
+    - type: paragraph
+      text: \(\cos x\) changes sign at \(\frac{\pi}{2}\), so split there.
+    why: One antiderivative of \(\cos x\) does not serve for its absolute value.
+  - do:
+    - type: paragraph
+      text: Each half is 1, so the integral is 2.
+    why: \(\sin \pi - \sin 0 = 0\) would let the halves cancel.
+  answer:
+  - type: paragraph
+    text: 3. \(2\)

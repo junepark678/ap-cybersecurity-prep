@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="310" height="376" viewBox="0 0 310 376" role="img" font-family="sans-serif" font-size="12">
+<title>Hours of sleep in two groups</title>
+<rect width="310" height="376" fill="#ffffff"/>
+<g id="frame" data-kind="bar-graph" data-ymin="0" data-ymax="9" data-left="62" data-top="62" data-scale="28" data-count="4" data-catw="56">
+<text class="title" x="62" y="22" font-weight="bold" fill="#111111">Hours of sleep in two groups</text>
+<g class="grid" stroke="#d0d0d0" stroke-width="0.6">
+<line x1="62" y1="314" x2="286" y2="314"/>
+<line x1="62" y1="286" x2="286" y2="286"/>
+<line x1="62" y1="258" x2="286" y2="258"/>
+<line x1="62" y1="230" x2="286" y2="230"/>
+<line x1="62" y1="202" x2="286" y2="202"/>
+<line x1="62" y1="174" x2="286" y2="174"/>
+<line x1="62" y1="146" x2="286" y2="146"/>
+<line x1="62" y1="118" x2="286" y2="118"/>
+<line x1="62" y1="90" x2="286" y2="90"/>
+<line x1="62" y1="62" x2="286" y2="62"/>
+</g>
+<g class="axes" stroke="#111111" stroke-width="1.4" fill="none">
+<line x1="62" y1="314" x2="286" y2="314"/>
+<line x1="62" y1="62" x2="62" y2="314"/>
+</g>
+<g class="ticks" fill="#111111" text-anchor="end">
+<text x="54" y="318">0</text>
+<text x="54" y="290">1</text>
+<text x="54" y="262">2</text>
+<text x="54" y="234">3</text>
+<text x="54" y="206">4</text>
+<text x="54" y="178">5</text>
+<text x="54" y="150">6</text>
+<text x="54" y="122">7</text>
+<text x="54" y="94">8</text>
+<text x="54" y="66">9</text>
+</g>
+<g class="ticks" fill="#111111" text-anchor="middle">
+<text x="90" y="332">6</text>
+<text x="146" y="332">7</text>
+<text x="202" y="332">8</text>
+<text x="258" y="332">9</text>
+</g>
+<rect class="bar" data-series="s0" data-category="6" data-value="8" x="72.64" y="90" width="17.36" height="224" fill="#555555" stroke="#111111" stroke-width="1"/>
+<rect class="bar" data-series="s0" data-category="7" data-value="3" x="128.64" y="230" width="17.36" height="84" fill="#555555" stroke="#111111" stroke-width="1"/>
+<rect class="bar" data-series="s0" data-category="8" data-value="3" x="184.64" y="230" width="17.36" height="84" fill="#555555" stroke="#111111" stroke-width="1"/>
+<rect class="bar" data-series="s0" data-category="9" data-value="1" x="240.64" y="286" width="17.36" height="28" fill="#555555" stroke="#111111" stroke-width="1"/>
+<rect class="bar" data-series="s1" data-category="6" data-value="1" x="90" y="286" width="17.36" height="28" fill="#bdbdbd" stroke="#111111" stroke-width="1"/>
+<rect class="bar" data-series="s1" data-category="7" data-value="3" x="146" y="230" width="17.36" height="84" fill="#bdbdbd" stroke="#111111" stroke-width="1"/>
+<rect class="bar" data-series="s1" data-category="8" data-value="4" x="202" y="202" width="17.36" height="112" fill="#bdbdbd" stroke="#111111" stroke-width="1"/>
+<rect class="bar" data-series="s1" data-category="9" data-value="7" x="258" y="118" width="17.36" height="196" fill="#bdbdbd" stroke="#111111" stroke-width="1"/>
+<text class="x-title" x="174" y="358" text-anchor="middle" fill="#111111">Hours of sleep</text>
+<text class="y-title" x="62" y="56" text-anchor="start" fill="#111111" font-style="italic">Number of people</text>
+<rect class="swatch" x="62" y="30" width="12" height="12" fill="#555555" stroke="#111111" stroke-width="1"/>
+<text class="legend" x="80" y="40" fill="#111111">Group X</text>
+<rect class="swatch" x="145" y="30" width="12" height="12" fill="#bdbdbd" stroke="#111111" stroke-width="1"/>
+<text class="legend" x="163" y="40" fill="#111111">Group Y</text>
+</g>
+</svg>

@@ -1,0 +1,156 @@
+schema_version: 1
+skill: bc-u6-algebraic-prep
+rev: 1
+title: Algebraic preparation before integrating
+minutes: 5
+key_idea:
+- type: paragraph
+  text: First ask whether the top is a multiple of the derivative of the bottom or of the inside. If it is, substitute and rewrite nothing.
+- type: paragraph
+  text: 'If not, look at degrees and at the bottom. A top at least as high as the bottom: divide. One term in the bottom: split the top over it.'
+- type: paragraph
+  text: 'A quadratic bottom that does not factor: complete the square, which leads to arctangent, or under a root to arcsine.'
+- type: paragraph
+  text: Split a fraction over its top, never over its bottom.
+worked:
+- prompt:
+  - type: paragraph
+    text: Find \(\int \frac{x^{3} + 2}{x^{2}}\,dx\).
+  steps:
+  - do:
+    - type: paragraph
+      text: Split into \(x + 2x^{-2}\).
+    why: One term in the bottom lets every term of the top sit over it.
+  - do:
+    - type: paragraph
+      text: Integrate to \(\frac{x^{2}}{2} - \frac{2}{x} + C\).
+    why: Now each term is a power.
+  answer:
+  - type: paragraph
+    text: \(\frac{x^{2}}{2} - \frac{2}{x} + C\)
+- prompt:
+  - type: paragraph
+    text: Find \(\int \frac{dx}{x^{2} - 6x + 13}\).
+  steps:
+  - do:
+    - type: paragraph
+      text: Write the bottom as \((x - 3)^{2} + 4\).
+    why: It has no real roots, so it does not factor.
+  - do:
+    - type: paragraph
+      text: Use \(\int \frac{du}{u^{2} + a^{2}} = \frac{1}{a}\arctan\frac{u}{a}\) with \(a = 2\).
+    why: This is the form completing the square is for.
+  answer:
+  - type: paragraph
+    text: \(\frac{1}{2}\arctan\frac{x - 3}{2} + C\)
+traps:
+- id: bad-algebra
+  wrong: Split a fraction over its bottom, pass a root or power over a sum, or divide one integral by another.
+  right: Test the rewritten form with one number before you integrate.
+- id: wrong-method
+  wrong: 'Start a technique that does not fit the shape: substitution with no derivative present, or partial fractions on a bottom with no real roots.'
+  right: Check for the derivative first, then degrees, then whether the bottom factors.
+- id: lost-constant
+  wrong: Drop or misplace the factor in front, such as the \(\frac{1}{a}\) of the arctangent.
+  right: 'Differentiate your answer: it must give the integrand, factor and all.'
+checks:
+- bc-u6-algebraic-prep-s03
+- bc-u6-algebraic-prep-s04
+see_also: []
+more:
+- level: easy
+  prompt:
+  - type: paragraph
+    text: What is \(\int_{0}^{1} \sqrt{x}\,(x + 2)\,dx\)?
+  - type: paragraph
+    text: 1. \(\frac{26}{15}\)
+  - type: paragraph
+    text: 2. \(\frac{5}{3}\)
+  - type: paragraph
+    text: 3. \(\frac{7}{5}\)
+  - type: paragraph
+    text: 4. \(\frac{22}{15}\)
+  steps:
+  - do:
+    - type: paragraph
+      text: 'Multiply out: \(x^{3/2} + 2x^{1/2}\).'
+    why: There is no rule for a product, so make it a sum.
+  - do:
+    - type: paragraph
+      text: \(\frac{2}{5} + \frac{4}{3} = \frac{26}{15}\).
+    why: Each power is integrated on its own.
+  answer:
+  - type: paragraph
+    text: 1. \(\frac{26}{15}\)
+- level: medium
+  prompt:
+  - type: paragraph
+    text: What is \(\int_{0}^{\pi/2} \cos^{2} x\,dx\)?
+  - type: paragraph
+    text: 1. \(\frac{1}{3}\)
+  - type: paragraph
+    text: 2. \(1\)
+  - type: paragraph
+    text: 3. \(\frac{\pi}{2}\)
+  - type: paragraph
+    text: 4. \(\frac{\pi}{4}\)
+  steps:
+  - do:
+    - type: paragraph
+      text: Write \(\cos^{2} x = \frac{1 + \cos 2x}{2}\).
+    why: A square of a cosine alone has no power rule.
+  - do:
+    - type: paragraph
+      text: The integral of \(\cos 2x\) from 0 to \(\frac{\pi}{2}\) is 0, which leaves \(\frac{\pi}{4}\).
+    why: Half of the width is what remains.
+  answer:
+  - type: paragraph
+    text: 4. \(\frac{\pi}{4}\)
+- level: hard
+  prompt:
+  - type: paragraph
+    text: What is \(\int_{0}^{1} \frac{dx}{\sqrt{x + 1} + \sqrt{x}}\)?
+  - type: paragraph
+    text: 1. \(\frac{4}{3}\sqrt{2}\)
+  - type: paragraph
+    text: 2. \(\frac{4}{3}\left(\sqrt{2} - 1\right)\)
+  - type: paragraph
+    text: 3. \(\ln\left(\sqrt{2} + 1\right)\)
+  - type: paragraph
+    text: 4. \(\frac{2}{3}\left(2\sqrt{2} - 1\right)\)
+  steps:
+  - do:
+    - type: paragraph
+      text: Multiply top and bottom by \(\sqrt{x + 1} - \sqrt{x}\). The bottom becomes 1.
+    why: The difference of squares removes the roots from below.
+  - do:
+    - type: paragraph
+      text: \(\frac{2}{3}\left[(x + 1)^{3/2} - x^{3/2}\right]_{0}^{1} = \frac{2}{3}\left(2\sqrt{2} - 2\right)\).
+    why: At 0 the first term is 1, not 0.
+  answer:
+  - type: paragraph
+    text: 2. \(\frac{4}{3}\left(\sqrt{2} - 1\right)\)
+- level: hard
+  prompt:
+  - type: paragraph
+    text: What is \(\int_{0}^{1/2} \frac{x + 3}{\sqrt{1 - x^{2}}}\,dx\)?
+  - type: paragraph
+    text: 1. \(\frac{\pi}{2} - \frac{\sqrt{3}}{2}\)
+  - type: paragraph
+    text: 2. \(\frac{\pi}{2} + \frac{\sqrt{3}}{2}\)
+  - type: paragraph
+    text: 3. \(\frac{\pi}{2} + 1 - \frac{\sqrt{3}}{2}\)
+  - type: paragraph
+    text: 4. \(\frac{\pi}{6} + 3\)
+  steps:
+  - do:
+    - type: paragraph
+      text: 'Split the top: \(\frac{x}{\sqrt{1 - x^{2}}} + \frac{3}{\sqrt{1 - x^{2}}}\).'
+    why: The two parts need different rules.
+  - do:
+    - type: paragraph
+      text: \(\left[-\sqrt{1 - x^{2}} + 3\arcsin x\right]_{0}^{1/2} = 1 - \frac{\sqrt{3}}{2} + \frac{\pi}{2}\).
+    why: The root is 1 at the lower limit.
+  answer:
+  - type: paragraph
+    text: 3. \(\frac{\pi}{2} + 1 - \frac{\sqrt{3}}{2}\)

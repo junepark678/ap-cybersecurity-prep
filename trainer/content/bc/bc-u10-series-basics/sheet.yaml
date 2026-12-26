@@ -1,0 +1,53 @@
+schema_version: 1
+skill: bc-u10-series-basics
+rev: 1
+title: Sequences, partial sums and the divergence test
+minutes: 5
+key_idea:
+  - type: paragraph
+    text: 'Keep the terms \(a_{n}\) apart from the partial sums \(S_{n}\), the sum of the first \(n\) terms. A series has a sum when \(S_{n}\) has a limit. Look first at where the terms go. If they do not go to 0, the series diverges. If they do, this test, the nth term test, says nothing.'
+  - type: math-display
+    tex: 'a_{n} = S_{n} - S_{n-1}, \qquad \text{sum} = \lim_{n \to \infty} S_{n}'
+worked:
+  - prompt:
+      - type: paragraph
+        text: 'The sum of the first \(n\) terms of a series is \(S_{n} = \dfrac{2n-1}{n+3}\). Find the third term and the sum of the series.'
+    steps:
+      - do: [{type: paragraph, text: 'Take \(S_{3} - S_{2} = \dfrac{5}{6} - \dfrac{3}{5} = \dfrac{7}{30}\).'}]
+        why: 'The third term is what the third step adds.'
+      - do: [{type: paragraph, text: 'Take the limit of \(S_{n}\).'}]
+        why: 'The sum of a series is the limit of its partial sums.'
+    answer: [{type: math-display, tex: 'a_{3} = \frac{7}{30}, \qquad \text{sum} = 2'}]
+  - prompt:
+      - type: paragraph
+        text: 'About which of these series does the nth term test say nothing?'
+      - type: paragraph
+        text: '1. \(\sum_{n=1}^{\infty} \dfrac{3n}{n+4}\)'
+      - type: paragraph
+        text: '2. \(\sum_{n=1}^{\infty} \cos\left(\dfrac{1}{n}\right)\)'
+      - type: paragraph
+        text: '3. \(\sum_{n=1}^{\infty} \dfrac{n}{n^{2}+5}\)'
+      - type: paragraph
+        text: '4. \(\sum_{n=1}^{\infty} (-1)^{n}\)'
+    steps:
+      - do: [{type: paragraph, text: 'Choice 1: the terms go to 3, so it diverges.'}]
+        why: 'Equal degrees: the leading numbers give the limit.'
+      - do: [{type: paragraph, text: 'Choice 2: \(\dfrac{1}{n} \to 0\), so the terms go to \(\cos 0 = 1\). It diverges.'}]
+        why: 'The limit passes inside the cosine.'
+      - do: [{type: paragraph, text: 'Choice 3: the terms go to 0, so the test says nothing.'}]
+        why: 'This series does diverge, but another test is needed to show it.'
+      - do: [{type: paragraph, text: 'Choice 4: the terms jump between \(-1\) and 1, so it diverges.'}]
+        why: 'Terms with no limit do not go to 0.'
+    answer: [{type: paragraph, text: 'Choice 3'}]
+traps:
+  - id: terms-zero
+    wrong: 'Conclude that a series converges because its terms go to 0.'
+    right: 'Terms going to 0 is needed, and it is not enough.'
+  - id: partial-as-term
+    wrong: 'Read \(S_{n}\) as a term, or a term as the sum.'
+    right: '\(S_{n}\) is a sum of the first \(n\) terms.'
+  - id: index
+    wrong: 'Start or stop the sum one term off.'
+    right: 'Write out the first few terms and count them.'
+checks: [bc-u10-series-basics-s03, bc-u10-series-basics-s02]
+see_also: []

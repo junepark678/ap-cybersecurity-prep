@@ -1,0 +1,127 @@
+schema_version: 1
+skill: bc-u10-absolute-conditional
+reviews:
+- item: bc-u10-absolute-conditional-t1e-036
+  rev: 1
+  hash: efb31ce7bf02dfc6230fc3b300df37fefaf8a938020f49e4a31b821288904c93
+  author: sonnet-5.6
+  solver: luna
+  given: '8'
+  agrees: true
+  note: 'level: hard; the alternating-series test gives convergence for integers p >= 23, while absolute
+    convergence by the p-series test begins at p >= 31, so p = 23,...,30 gives 8 conditional cases; the
+    terms tend to zero exactly when p > 114/5, and are eventually decreasing there.'
+  ruling: null
+- item: bc-u10-absolute-conditional-t1e-028
+  rev: 1
+  hash: a7f63db3d9a4c3b37e71a14a1ec1e98e9d04cb148686c92517acb078e6987a8b
+  author: sonnet-5.6
+  solver: luna
+  given: -4/3
+  agrees: true
+  note: 'level: easy; absolute convergence requires the p-series exponent 3p+5>1, so p>-4/3; the threshold
+    is -4/3.'
+  ruling: null
+- item: bc-u10-absolute-conditional-t1e-001
+  rev: 1
+  hash: 67301db84e073b1f37590d5c0fc9fe276ebfbe49606271adfe2f806cf2eac960
+  author: sonnet-5.6
+  solver: luna
+  given: '0'
+  agrees: true
+  note: 'level: easy; absolute convergence requires 2p+1>1, hence p>0 and threshold 0.'
+  ruling: null
+- item: bc-u10-absolute-conditional-t1h-006
+  rev: 1
+  hash: 7d93f0bf4dad9a4514d42300b094da73c644dd687c1ffe818da7bdd218bde5ca
+  author: sonnet-5.6
+  solver: luna
+  given: '90'
+  agrees: true
+  note: 'level: hard; terms behave like n^(3-p/5), giving conditional convergence for integer 16<=p<=20;
+    their sum is 90.'
+  ruling: null
+- item: bc-u10-absolute-conditional-t1m-031
+  rev: 1
+  hash: 46a5d8f108d441aa696a6021c50b63222dd343eb17f700404baf928fec4544b0
+  author: sonnet-5.6
+  solver: luna
+  given: '17'
+  agrees: true
+  note: 'level: medium; absolute terms are asymptotic to n^(k-19), summable when k-19<-1, so the largest
+    integer k is 17.'
+  ruling: null
+- item: bc-u10-absolute-conditional-t1m-033
+  rev: 1
+  hash: d3ed7df7ab00580a0688286d48015423c47249d1f964d5e533cc3649c94ff8df
+  author: sonnet-5.6
+  solver: luna
+  given: '11'
+  agrees: true
+  note: 'level: hard; terms behave like n^(k-35/3): convergence needs decay (k<35/3), and k=11 gives a
+    decreasing alternating p-series of exponent 2/3; k=12 terms fail to tend to zero.'
+  ruling: null
+- item: bc-u10-absolute-conditional-t2e-039
+  rev: 1
+  hash: 28bcf9b2a010fcc074bb442d71bd881c7393d49874dd7763f7629bd2628879b2
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: true
+  note: 'level: medium; absolute values in A are comparable to 1/n^(4/3), a convergent p-series; the other
+    options'' magnitudes do not tend to zero or decay sufficiently.'
+  ruling: null
+- item: bc-u10-absolute-conditional-t2e-014
+  rev: 1
+  hash: 3d967f66a2aac07f3368d742be7278e174aa3de8c16296d76d669a327001fca6
+  author: sonnet-5.6
+  solver: luna
+  given: d
+  agrees: true
+  note: 'level: medium; D has decreasing terms tending to zero like 1/n^(3/5), so it converges alternatingly
+    but not absolutely; B does not tend to zero and A/C converge absolutely.'
+  ruling: null
+- item: bc-u10-absolute-conditional-t2h-008
+  rev: 1
+  hash: 8f78612597d8c9c0f98a0bebd420ebc47beb2e25c041927b09acb63ba1d154fa
+  author: sonnet-5.6
+  solver: luna
+  given: d
+  agrees: true
+  note: 'level: hard; 1-cos(7/n^(2/3)) is asymptotic to 49/(2n^(4/3)), so D converges absolutely; A and
+    C fail the term test and B has divergent n^(-3/4) size.'
+  ruling: null
+- item: bc-u10-absolute-conditional-t2h-001
+  rev: 1
+  hash: 25a19c80b1ad2ee18ec90a9cf2f496525852fcf00a032ed81009b3bc203e04e8
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: true
+  note: 'level: hard; e^(3/n^(2/3))-1 is asymptotic to 3/n^(2/3), yielding alternating convergence but
+    divergent absolute values; C and D converge absolutely, while B fails the term test.'
+  ruling: null
+- item: bc-u10-absolute-conditional-t2m-020
+  rev: 1
+  hash: 1ba40905b51a652aab81fee032461ee978730b2f8e52294583be2f7eed1de100
+  author: sonnet-5.6
+  solver: luna
+  given: null
+  agrees: false
+  note: 'also defensible: c, b. level: hard; B is asymptotic to 1/n and C to 1/n^(3/2), so both converge
+    absolutely; A and D fail the term test, leaving two valid options.'
+  ruling:
+    by: opus-5.6
+    verdict: keep
+    why: The solver took a term that behaves like 1/n as having a sum. The harmonic series diverges, so
+      that series converges only conditionally and one option is left.
+- item: bc-u10-absolute-conditional-t2m-008
+  rev: 1
+  hash: 023ea8713e8895e8d78fd91da2fb52bc8cc8586919da9a15b580cac315c191ea
+  author: sonnet-5.6
+  solver: luna
+  given: d
+  agrees: true
+  note: 'level: hard; B has decreasing magnitude asymptotic to n^(-2/3), so it converges conditionally;
+    C and D converge absolutely, and A fails the term test.'
+  ruling: null

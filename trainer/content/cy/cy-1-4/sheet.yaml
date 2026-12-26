@@ -33,6 +33,101 @@ worked:
     why: 'None of them qualifies.'
   answer:
   - {type: paragraph, text: 'It may have gathered public facts, and they prove nothing about who is writing'}
+more:
+- level: easy
+  prompt:
+  - {type: paragraph, text: 'A friend says, “My bank knows me by my voice when I say my phrase, so nobody
+      else can get in.”'}
+  - {type: paragraph, text: 'What should the friend be told?'}
+  - {type: paragraph, text: '1. AI can copy a voice, so add a factor that a copy does not have'}
+  - {type: paragraph, text: '2. A phrase is safe, since no recording holds it in full'}
+  - {type: paragraph, text: 3. Voices are safe if the friend posts no videos}
+  - {type: paragraph, text: 4. A longer phrase is beyond what AI can copy}
+  steps:
+  - do:
+    - {type: paragraph, text: 'Ask what the bank checks: how the voice sounds.'}
+    why: A tool that learns a voice can make it say new words, so choices 2 and 4 fail.
+  - do:
+    - {type: paragraph, text: Ask whether posting nothing would be enough.}
+    why: A voice can be recorded on a phone call too, so choice 3 is no safeguard.
+  - do:
+    - {type: paragraph, text: 'Ask what a copy would lack: something such as a code sent to the friend’s
+        phone.'}
+    why: That is a second factor, so choice 1 fits.
+  answer:
+  - {type: paragraph, text: '1. AI can copy a voice, so add a factor that a copy does not have'}
+- level: medium
+  prompt:
+  - {type: paragraph, text: 'A chatbot gives a gardener the wrong last day for a permit. The gardener
+      says, “Someone must have planted that on purpose.”'}
+  - {type: paragraph, text: 'Which answer fits what is known?'}
+  - {type: paragraph, text: '1. It was planted, since the chatbot sounded sure'}
+  - {type: paragraph, text: '2. It was planted, since the true date is public'}
+  - {type: paragraph, text: '3. It is wrong, and nothing here shows why; check the office’s own notice'}
+  - {type: paragraph, text: 4. It is private data that leaked from another user}
+  steps:
+  - do:
+    - {type: paragraph, text: 'Note what is shown: one wrong date.'}
+    why: A wrong answer has many possible causes.
+  - do:
+    - {type: paragraph, text: 'Look for signs of planting, such as many new pages repeating the claim.'}
+    why: None are given, and sounding sure is no sign, so 1 and 2 fail.
+  - do:
+    - {type: paragraph, text: Ask whether a private truth came out.}
+    why: The date is false, so it is not a leak of anything. Choice 4 fails.
+  answer:
+  - {type: paragraph, text: '3. It is wrong, and nothing here shows why. Check the date with the office
+      that sets it'}
+- level: hard
+  prompt:
+  - {type: paragraph, text: A helper takes a member’s name out of a note that now reads “Our Saturday
+      coach missed June after a hip operation.” The club’s website names one Saturday coach. The chatbot
+      trains on what it is given.}
+  - {type: paragraph, text: 'Is the note now fit to paste?'}
+  - {type: paragraph, text: '1. Yes, since the member’s name has been removed'}
+  - {type: paragraph, text: '2. Yes, since a rowing club is not a medical office'}
+  - {type: paragraph, text: '3. No, since a chatbot cannot word a note about health'}
+  - {type: paragraph, text: '4. No, since what is left and the public page point to one person'}
+  steps:
+  - do:
+    - {type: paragraph, text: 'Read what is left: the Saturday coach, June, a hip operation.'}
+    why: Each piece looks harmless taken singly.
+  - do:
+    - {type: paragraph, text: 'Set it beside what anyone can read: the website names that coach.'}
+    why: The two together identify the person, so choice 1 fails.
+  - do:
+    - {type: paragraph, text: Ask whether the kind of organization matters.}
+    why: Health details about a person are sensitive wherever they are kept, so 2 fails.
+  - do:
+    - {type: paragraph, text: Ask what the tool is needed for.}
+    why: It can word a note about a missed month without the story, so 3 is not the reason.
+  answer:
+  - {type: paragraph, text: 4. No. Ask for a general note and add the details yourself}
+- level: hard
+  prompt:
+  - {type: paragraph, text: 'A voice like a grandson’s says he has been hurt, needs money at once and
+      is too shaken to remember the family word agreed last year. He asks her to stay on the line.'}
+  - {type: paragraph, text: 'What should the grandmother do?'}
+  - {type: paragraph, text: 1. Send a small part now and the rest after he remembers}
+  - {type: paragraph, text: 2. Hang up and ring him or a parent on a saved number}
+  - {type: paragraph, text: '3. Skip the word this once, since a person in pain forgets things'}
+  - {type: paragraph, text: '4. Ask for the word again once he is calmer, and send the money then'}
+  steps:
+  - do:
+    - {type: paragraph, text: 'Note what is missing: the word, on a request for money.'}
+    why: That is the case the word was agreed for, so choice 3 gives it up.
+  - do:
+    - {type: paragraph, text: Ask whether a small payment is safe.}
+    why: Money sent to a stranger is lost whatever its size, so choice 1 fails.
+  - do:
+    - {type: paragraph, text: Ask what waiting on the line does.}
+    why: It leaves the caller in charge, gives a stranger time to find or guess a word, and delays help
+      if he is hurt. Choice 4 fails.
+  - do:
+    - {type: paragraph, text: Ask which check the caller did not choose.}
+    why: A saved number settles at once who is in trouble, so choice 2 fits.
+  answer:
+  - {type: paragraph, text: 2. Hang up and ring him or a parent on a saved number}
 traps:
 - {id: seems-genuine, wrong: 'Trusting a request because it looks, sounds or reads right, or comes from a familiar number.', right: 'Voices, faces, writing and caller numbers can be faked. Check with something a copy cannot supply.'}
 - {id: wrong-use, wrong: 'Mixing up what AI is doing: imitating a person, planting a claim, profiling a target or working on code.', right: 'Ask what the AI produced and what it was fed: a voice, a web page, a prompt, a profile or a program.'}

@@ -53,6 +53,71 @@ worked:
       - do: [{type: paragraph, text: "Place the apostrophe after the plural s, with nothing more."}]
         why: "“Neighbors’s” is not how a plural ending in s shows ownership."
     answer: [{type: paragraph, text: "neighbors’"}]
+more:
+  - level: easy
+    prompt:
+      - {type: paragraph, text: "The repair stand in the hallway of our building has lost one of ______ rubber grips."}
+      - {type: paragraph, text: "Which choice completes the text so that it follows the conventions of standard English?"}
+      - {type: paragraph, text: "1. it’s"}
+      - {type: paragraph, text: "2. it"}
+      - {type: paragraph, text: "3. its"}
+      - {type: paragraph, text: "4. its’"}
+    steps:
+      - do: [{type: paragraph, text: "Ask who owns the grips: the stand, which is one thing."}]
+        why: "The pronoun must be singular and show ownership."
+      - do: [{type: paragraph, text: "Try “it is” where “it’s” stands: “one of it is rubber grips.”"}]
+        why: "The apostrophe marks a missing letter, not ownership."
+      - do: [{type: paragraph, text: "Reject “it,” which cannot own anything, and “its’,” which is not a form of any word."}]
+        why: "Only “its” is singular and possessive."
+    answer: [{type: paragraph, text: "its"}]
+  - level: medium
+    prompt:
+      - {type: paragraph, text: "Rolled into a bundle no longer than a forearm and tied with its own cord, ______"}
+      - {type: paragraph, text: "Which choice completes the text so that it follows the conventions of standard English?"}
+      - {type: paragraph, text: "1. the camper found that the raincoat took up very little room."}
+      - {type: paragraph, text: "2. there was room for the raincoat in a side pocket."}
+      - {type: paragraph, text: "3. it took only a moment to pack the raincoat away."}
+      - {type: paragraph, text: "4. the raincoat slid easily into a side pocket."}
+    steps:
+      - do: [{type: paragraph, text: "Ask what was rolled up and tied with its own cord: the raincoat."}]
+        why: "The opening describes the noun that comes right after its comma."
+      - do: [{type: paragraph, text: "Check the first word of each choice. “The camper” was not rolled up, and “there” and this “it” name nothing that could be."}]
+        why: "Each leaves the opening describing the wrong thing, or nothing."
+      - do: [{type: paragraph, text: "Choose the sentence that begins with “the raincoat.”"}]
+        why: "Now the rolling and the cord belong to it."
+    answer: [{type: paragraph, text: "the raincoat slid easily into a side pocket."}]
+  - level: hard
+    prompt:
+      - {type: paragraph, text: "Pinned to the board inside the door of the climbing gym, half hidden by a poster for last summer’s trip, ______ the lists of routes that will be taken down on Friday."}
+      - {type: paragraph, text: "Which choice completes the text so that it follows the conventions of standard English?"}
+      - {type: paragraph, text: "1. are"}
+      - {type: paragraph, text: "2. is"}
+      - {type: paragraph, text: "3. has been"}
+      - {type: paragraph, text: "4. being"}
+    steps:
+      - do: [{type: paragraph, text: "Ask what is pinned: “the lists of routes.” They come after the blank."}]
+        why: "In a sentence turned round this way, the subject follows the verb."
+      - do: [{type: paragraph, text: "Turn it back: “The lists of routes ______ pinned to the board.”"}]
+        why: "“Lists” is plural, though the board, the door, the gym, the poster and the trip are not."
+      - do: [{type: paragraph, text: "Reject “is” and “has been,” which are singular, and “being,” which leaves no main verb."}]
+        why: "Only “are” gives the lists a present, plural verb."
+    answer: [{type: paragraph, text: "are"}]
+  - level: hard
+    prompt:
+      - {type: paragraph, text: "The habit of staring at the ice just ahead, which a new skater picks up in the first unsteady weeks and which every near fall then seems to reward, ______ far longer to lose than it took to form."}
+      - {type: paragraph, text: "Which choice completes the text so that it follows the conventions of standard English?"}
+      - {type: paragraph, text: "1. take"}
+      - {type: paragraph, text: "2. taking"}
+      - {type: paragraph, text: "3. to take"}
+      - {type: paragraph, text: "4. takes"}
+    steps:
+      - do: [{type: paragraph, text: "Find the subject: “The habit.” Skip the two clauses that begin with “which.”"}]
+        why: "“Picks up” and “seems” are verbs inside those clauses, so the habit still has none."
+      - do: [{type: paragraph, text: "Reject “taking” and “to take.”"}]
+        why: "Neither can be the main verb of a sentence."
+      - do: [{type: paragraph, text: "Choose between “take” and “takes.” The nearby words are weeks and a fall, but the subject is one habit."}]
+        why: "A singular subject takes “takes.”"
+    answer: [{type: paragraph, text: "takes"}]
 traps:
   - id: nearest-noun
     wrong: "Matching the verb or pronoun to the closest noun, often a plural tucked inside a description."

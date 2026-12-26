@@ -21,6 +21,7 @@ export const sheetText = {
   nextStep: 'Show step {n} of {count}',
   allSteps: 'Show all',
   answer: 'Answer',
+  hideSteps: 'Hide the steps',
   traps: 'Traps',
   trap: 'Trap',
   instead: 'Instead',
@@ -30,6 +31,8 @@ export const sheetText = {
   answerChecks: 'Answer {count} quick checks',
   answerCheck: 'Answer 1 quick check',
   checksDone: 'You have answered them. They come back at {time}. Until then, try other questions on this skill.',
+  moreExamples: 'More worked examples',
+  moreAbout: 'These are extra. The sheet is complete without them.',
   toQuestion: 'Back to the question',
   startFailed: 'The questions did not start.',
 
@@ -58,6 +61,10 @@ export const sheetText = {
   pausedAbout: 'The clock stands still. If you leave, you can continue from Start within 12 hours.',
   goOn: 'Continue',
   leave: 'Leave',
+
+  // When its questions are done before its time is up.
+  spare: 'The questions are done',
+  spareAbout: 'There is time left. Go on with more worked examples, or finish here.',
 
   // When its time is up.
   timeUp: 'The time is up',

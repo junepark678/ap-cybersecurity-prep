@@ -1,0 +1,158 @@
+schema_version: 1
+skill: bc-u6-partial-fractions
+rev: 1
+title: Partial fractions
+minutes: 5
+key_idea:
+- type: paragraph
+  text: 'First look at degrees: if the top is not lower than the bottom, divide.'
+- type: paragraph
+  text: Then factor the bottom. For different linear factors write one constant over each.
+- type: paragraph
+  text: Find a constant by covering its factor and putting that factor's zero into the rest.
+- type: paragraph
+  text: 'Each term integrates to a logarithm: \(\int \frac{dx}{ax + b} = \frac{1}{a}\ln\left|ax + b\right|\). Watch the minus in a factor like \(4 - x\).'
+- type: paragraph
+  text: Differentiate or add the fractions back to check.
+worked:
+- prompt:
+  - type: paragraph
+    text: Split \(\frac{x + 7}{(x - 2)(x + 1)}\).
+  steps:
+  - do:
+    - type: paragraph
+      text: 'Cover \(x - 2\) and put in 2: \(A = \frac{9}{3} = 3\).'
+    why: At the zero of its factor only that constant survives.
+  - do:
+    - type: paragraph
+      text: 'Cover \(x + 1\) and put in \(-1\): \(B = \frac{6}{-3} = -2\).'
+    why: Use the zero, which is minus one here.
+  answer:
+  - type: paragraph
+    text: \(\frac{3}{x - 2} - \frac{2}{x + 1}\)
+- prompt:
+  - type: paragraph
+    text: Find \(\int_{1}^{2} \frac{1}{x(x + 1)}\,dx\).
+  steps:
+  - do:
+    - type: paragraph
+      text: Split into \(\frac{1}{x} - \frac{1}{x + 1}\).
+    why: Cover each factor in turn.
+  - do:
+    - type: paragraph
+      text: \(\left[\ln\left|\frac{x}{x + 1}\right|\right]_{1}^{2} = \ln\frac{2}{3} - \ln\frac{1}{2}\)
+    why: Join the logarithms before the limits.
+  answer:
+  - type: paragraph
+    text: \(\ln\frac{4}{3}\)
+traps:
+- id: wrong-constant
+  wrong: Leave the other factor in the constant, or keep the constants from a split with the wrong numbers.
+  right: Cover one factor, put its zero into everything else.
+- id: wrong-root
+  wrong: Put in a zero with the wrong sign, or swap which constant goes over which factor.
+  right: x + 3 is zero at minus 3. Add the fractions back to check.
+- id: log-rule
+  wrong: Take the logarithm of the whole bottom, forget the 1/a of a factor, or combine logarithms wrongly.
+  right: Differentiate the result. A difference of logarithms is the logarithm of a quotient.
+checks:
+- bc-u6-partial-fractions-s02
+- bc-u6-partial-fractions-s04
+see_also: []
+more:
+- level: easy
+  prompt:
+  - type: paragraph
+    text: What is \(\int \frac{2x}{x^{2} - 4}\,dx\)?
+  - type: paragraph
+    text: 1. \(\ln\left|\frac{x - 2}{x + 2}\right| + C\)
+  - type: paragraph
+    text: 2. \(2\ln\left|x^{2} - 4\right| + C\)
+  - type: paragraph
+    text: 3. \(\ln\left|x^{2} - 4\right| + C\)
+  - type: paragraph
+    text: 4. \(\frac{1}{2}\ln\left|x^{2} - 4\right| + C\)
+  steps:
+  - do:
+    - type: paragraph
+      text: The top is the derivative of the bottom.
+    why: 'Look for this before splitting: it saves the whole split.'
+  - do:
+    - type: paragraph
+      text: So an antiderivative is \(\ln\left|x^{2} - 4\right|\).
+    why: The split gives the same as a sum of two logarithms.
+  answer:
+  - type: paragraph
+    text: 3. \(\ln\left|x^{2} - 4\right| + C\)
+- level: medium
+  prompt:
+  - type: paragraph
+    text: \(\frac{2}{(x - 1)(x - 2)(x - 3)} = \frac{A}{x - 1} + \frac{B}{x - 2} + \frac{C}{x - 3}\). What is \(B\)?
+  - type: paragraph
+    text: 1. \(1\)
+  - type: paragraph
+    text: 2. \(-2\)
+  - type: paragraph
+    text: 3. \(2\)
+  - type: paragraph
+    text: 4. \(-1\)
+  steps:
+  - do:
+    - type: paragraph
+      text: Multiply by \(x - 2\) and put \(x = 2\).
+    why: Every other term then has the factor 0, however many there are.
+  - do:
+    - type: paragraph
+      text: \(B = \frac{2}{(2 - 1)(2 - 3)} = -2\).
+    why: Keep the sign of each factor.
+  answer:
+  - type: paragraph
+    text: 2. \(-2\)
+- level: hard
+  prompt:
+  - type: paragraph
+    text: What is \(\int_{0}^{1/2} \frac{dx}{1 - x^{2}}\)?
+  - type: paragraph
+    text: 1. \(\frac{1}{2}\ln 3\)
+  - type: paragraph
+    text: 2. \(\ln 3\)
+  - type: paragraph
+    text: 3. \(\frac{\pi}{6}\)
+  - type: paragraph
+    text: 4. \(\frac{1}{2}\ln\frac{3}{4}\)
+  steps:
+  - do:
+    - type: paragraph
+      text: \(\frac{1}{1 - x^{2}} = \frac{1}{2}\left(\frac{1}{1 - x} + \frac{1}{1 + x}\right)\).
+    why: It looks like an arcsine, but there is no root.
+  - do:
+    - type: paragraph
+      text: \(\frac{1}{2}\left[\ln\frac{1 + x}{1 - x}\right]_{0}^{1/2} = \frac{1}{2}\ln 3\).
+    why: The term \(\frac{1}{1 - x}\) has the antiderivative \(-\ln(1 - x)\).
+  answer:
+  - type: paragraph
+    text: 1. \(\frac{1}{2}\ln 3\)
+- level: hard
+  prompt:
+  - type: paragraph
+    text: What is \(\int_{0}^{2} \frac{dx}{x^{2} - 2x - 3}\)?
+  - type: paragraph
+    text: 1. \(\frac{1}{2}\ln 3\)
+  - type: paragraph
+    text: 2. \(-\frac{1}{4}\ln 3\)
+  - type: paragraph
+    text: 3. It diverges
+  - type: paragraph
+    text: 4. \(-\frac{1}{2}\ln 3\)
+  steps:
+  - do:
+    - type: paragraph
+      text: The bottom is \((x - 3)(x + 1)\), with no root in \([0, 2]\).
+    why: Check the roots against the interval first.
+  - do:
+    - type: paragraph
+      text: \(\frac{1}{4}\left[\ln\left|\frac{x - 3}{x + 1}\right|\right]_{0}^{2} = \frac{1}{4}\left(\ln\frac{1}{3} - \ln 3\right)\).
+    why: Inside the absolute value the ends give reciprocals, so the two logarithms add.
+  answer:
+  - type: paragraph
+    text: 4. \(-\frac{1}{2}\ln 3\)

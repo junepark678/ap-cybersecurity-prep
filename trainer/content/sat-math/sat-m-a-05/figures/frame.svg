@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="358" height="226" viewBox="0 0 358 226" role="img" font-family="sans-serif" font-size="14">
+<title>A rectangle</title>
+<rect width="358" height="226" fill="#ffffff"/>
+<g id="frame" data-kind="geometry" data-left="44" data-top="48" data-scale="30" data-xmin="0" data-ymax="4">
+<text class="title" x="12" y="22" font-weight="bold" fill="#111111">A rectangle</text>
+<g class="shapes" stroke="#111111" stroke-width="1.8" fill="none">
+<line class="segment" data-from="A" data-to="B" x1="44" y1="168" x2="314" y2="168"/>
+<line class="segment" data-from="B" data-to="C" x1="314" y1="168" x2="314" y2="48"/>
+<line class="segment" data-from="C" data-to="D" x1="314" y1="48" x2="44" y2="48"/>
+<line class="segment" data-from="D" data-to="A" x1="44" y1="48" x2="44" y2="168"/>
+</g>
+<g class="labels" fill="#111111" text-anchor="middle">
+<text class="segment-label" data-from="A" data-to="B" x="179" y="186">L</text>
+<text class="segment-label" data-from="B" data-to="C" x="328" y="112">6</text>
+</g>
+<text class="note" x="12" y="216" fill="#111111" font-style="italic">Not drawn to scale.</text>
+</g>
+</svg>

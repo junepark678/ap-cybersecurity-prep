@@ -1,0 +1,648 @@
+schema_version: 1
+skill: bc-u6-ftc-evaluate
+items:
+- id: bc-u6-ftc-evaluate-s01
+  rev: 1
+  difficulty: easy
+  est_seconds: 50
+  tags: {lo: [], code: null}
+  passage: null
+  stem:
+  - type: paragraph
+    text: The function \(F\) is an antiderivative of \(f\), and \(f\) is continuous.
+  - type: table
+    columns:
+    - \(x\)
+    - \(1\)
+    - \(3\)
+    - \(6\)
+    rows:
+    - - \(f(x)\)
+      - \(2\)
+      - \(-1\)
+      - \(8\)
+    - - \(F(x)\)
+      - \(4\)
+      - \(11\)
+      - \(9\)
+  - type: paragraph
+    text: What is \(\int_{1}^{6} f(x)\,dx\)?
+  answer:
+    kind: numeric
+    accept:
+    - '5'
+    tolerance: null
+    entry: plain
+    unit: null
+    near:
+    - {value: '-5', trap: limit-order, feedback: This is \(F(1) - F(6)\). The top limit comes first.}
+    - {value: '13', trap: lower-value, feedback: '\(F(1)\) is subtracted, not added.'}
+    - {value: '6', trap: no-antiderivative, feedback: 'This is \(f(6) - f(1)\). The values needed are those of an antiderivative, \(F\).'}
+  explanation:
+  - type: paragraph
+    text: By the Fundamental Theorem the integral of \(f\) is the change in an antiderivative.
+  - type: math-display
+    tex: F(6) - F(1) = 9 - 4 = 5
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: machine, hook: 'bc.u6_ftc_evaluate:s01'}
+- id: bc-u6-ftc-evaluate-s02
+  rev: 1
+  difficulty: medium
+  est_seconds: 80
+  tags: {lo: [], code: null}
+  passage: null
+  stem:
+  - type: figure
+    src: figures/rate-a.svg
+    sha256: dd8807f19d00ce77e8f8b933e1f5f1dd1e0a184f2c50e29d29510ee01dd465bc
+    alt: Graph of the derivative of f, three straight segments for x from 0 to 7.
+    long_description: The horizontal axis x runs from 0 to 7 and the vertical axis from −3 to 3. The graph of the derivative of f is made of straight segments through the points (0, 2), (3, 2), (5, −2) and (7, 0).
+    caption: The graph of the derivative of f.
+  - type: paragraph
+    text: The graph shows \(f'\), and \(f(0) = 5\).
+  - type: paragraph
+    text: What is \(f(7)\)?
+  answer:
+    kind: numeric
+    accept:
+    - '9'
+    tolerance: null
+    entry: plain
+    unit: null
+    near:
+    - {value: '4', trap: lower-value, feedback: This is the change in \(f\). Add \(f(0) = 5\).}
+    - {value: '15', feedback: Area below the axis was counted as positive.}
+    - {value: '5', trap: no-antiderivative, feedback: 'This adds the height of \(f''\) at 7, which is 0, to \(f(0)\). Add the area under \(f''\).'}
+  explanation:
+  - type: paragraph
+    text: \(f(7)\) is \(f(0)\) plus the signed area under \(f'\).
+  - type: math-display
+    tex: f(7) = 5 + (6 + 1 - 1 - 2) = 9
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: machine, hook: 'bc.u6_ftc_evaluate:s02'}
+- id: bc-u6-ftc-evaluate-s03
+  rev: 1
+  difficulty: hard
+  est_seconds: 140
+  tags: {lo: [], code: null}
+  passage: null
+  stem:
+  - type: figure
+    src: figures/rate-b.svg
+    sha256: 344b2d4db02e130374d93d7a9fc7aa344af0d5e19b95ec9b2d9e4c9a6cdb4e0d
+    alt: Graph of the derivative of f, five straight segments for x from 0 to 8.
+    long_description: The horizontal axis x runs from 0 to 8 and the vertical axis from −3 to 3. The graph of the derivative of f is made of straight segments through the points (0, 2), (1, 0), (3, −2), (5, 0), (6, 2) and (8, 0).
+    caption: The graph of the derivative of f.
+  - type: paragraph
+    text: The graph shows \(f'\), and \(f(8) = 7\).
+  - type: paragraph
+    text: What is the least value of \(f(x)\) for \(0 \le x \le 8\)?
+  answer:
+    kind: numeric
+    accept:
+    - '4'
+    tolerance: null
+    entry: plain
+    unit: null
+    near:
+    - {value: '10', trap: limit-order, feedback: Going back from 8 to 5 subtracts the integral of \(f'\) over that stretch.}
+    - {value: '7', trap: lower-value, feedback: '\(f\) rises from 5 to 8, so it is lower at 5 than at 8.'}
+    - {value: '-2', trap: no-antiderivative, feedback: 'This is the least value of \(f''\), not of \(f\).'}
+    - {value: '3', trap: lower-value, feedback: This is how much \(f\) rises from 5 to 8. Take it from \(f(8)\).}
+  explanation:
+  - type: paragraph
+    text: \(f\) stops falling and starts rising where \(f'\) turns from negative to positive, at \(x = 5\). The ends are higher.
+  - type: math-display
+    tex: f(5) = f(8) - \int_{5}^{8} f'(x)\,dx = 7 - 3 = 4
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: machine, hook: 'bc.u6_ftc_evaluate:s03'}
+- id: bc-u6-ftc-evaluate-s04
+  rev: 1
+  difficulty: medium
+  est_seconds: 60
+  tags: {lo: [], code: null}
+  passage: null
+  stem:
+  - type: paragraph
+    text: A student writes \(\int_{-1}^{2} \frac{1}{x^{2}}\,dx = \left(-\frac{1}{2}\right) - (1) = -\frac{3}{2}\).
+  - type: paragraph
+    text: Which statement is correct?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - {id: a, correct: true, content: [{type: paragraph, text: 'The theorem cannot be used, since \(\frac{1}{x^{2}}\) is not continuous at \(x = 0\).'}], feedback: 'The integrand grows without bound inside the interval, so \(F(2) - F(-1)\) says nothing.'}
+    - {id: b, correct: false, trap: wrong-antiderivative, content: [{type: paragraph, text: 'An antiderivative is \(\frac{1}{x}\), so the value is \(\frac{3}{2}\).'}], feedback: 'The derivative of \(\frac{1}{x}\) is \(-\frac{1}{x^{2}}\), so \(-\frac{1}{x}\) is right.'}
+    - {id: c, correct: false, trap: no-antiderivative, content: [{type: paragraph, text: 'The theorem cannot be used, since the lower limit is negative.'}], feedback: 'A negative limit does no harm: \(\int_{-2}^{-1} \frac{1}{x^{2}}\,dx = \frac{1}{2}\) by the theorem. What matters is the point 0 inside this interval.'}
+    - {id: d, correct: false, trap: no-antiderivative, content: [{type: paragraph, text: 'The work is right, since \(-\frac{1}{x}\) is an antiderivative of \(\frac{1}{x^{2}}\).'}], feedback: A positive integrand cannot give a negative value here. The antiderivative must hold on the whole interval.}
+  explanation:
+  - type: paragraph
+    text: 'The Fundamental Theorem needs an integrand that is continuous on the whole interval. Here it is not: this is an improper integral, and it diverges.'
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: bc-u6-ftc-evaluate-s05
+  rev: 1
+  difficulty: medium
+  est_seconds: 60
+  tags: {lo: [], code: null}
+  passage: null
+  stem:
+  - type: paragraph
+    text: Let \(g(x) = \int_{0}^{x} \sin\left(t^{2}\right)\,dt\).
+  - type: paragraph
+    text: Which of these is equal to \(\int_{1}^{2} \sin\left(x^{2}\right)\,dx\)?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - {id: a, correct: true, content: [{type: math-inline, tex: g(2) - g(1)}], feedback: '\(g\) is an antiderivative of \(\sin\left(x^{2}\right)\), so its change gives the integral.'}
+    - {id: b, correct: false, trap: no-antiderivative, content: [{type: math-inline, tex: g'(2) - g'(1)}], feedback: \(g'\) is the integrand. This puts the integrand in at the limits.}
+    - {id: c, correct: false, trap: limit-order, content: [{type: math-inline, tex: g(1) - g(2)}], feedback: The order is top limit minus bottom limit.}
+    - {id: d, correct: false, trap: lower-value, content: [{type: math-inline, tex: g(2) + g(1)}], feedback: The value at the lower limit is subtracted.}
+  explanation:
+  - type: paragraph
+    text: \(g'(x) = \sin\left(x^{2}\right)\), so \(g\) is an antiderivative even though it has no formula.
+  - type: math-display
+    tex: \int_{1}^{2} \sin\left(x^{2}\right)\,dx = g(2) - g(1)
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: machine, hook: 'bc.u6_ftc_evaluate:s05'}
+- id: bc-u6-ftc-evaluate-s06
+  rev: 1
+  difficulty: easy
+  est_seconds: 50
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: figure
+    src: figures/anti-graph.svg
+    sha256: 6c472acdb8da856e8838c1a56b93ba9d40bd2d3d3cd59eae5aac322db0602805
+    alt: Graph of F made of straight segments, x from 0 to 6.
+    long_description: 'The graph of F runs straight from each point to the next: (0, 2), (1, 4), (3, 6), (5, 1), (6, 3).'
+    caption: The graph of F.
+  - type: paragraph
+    text: The graph of the continuous function \(F\) is shown, and \(F'(x) = f(x)\) except at the corners of the graph.
+  - type: paragraph
+    text: What is \(\int_{1}^{5} f(x)\,dx\)?
+  answer:
+    kind: numeric
+    accept:
+    - '-3'
+    tolerance: null
+    entry: plain
+    unit: null
+    near:
+    - value: '17'
+      feedback: This is the area under the graph shown. The graph is \(F\), so only its values at 1 and 5 are needed.
+    - value: '3'
+      trap: limit-order
+      feedback: This is \(F(1) - F(5)\). The value at the upper limit comes first.
+    - value: '1'
+      trap: lower-value
+      feedback: This is \(F(5)\) alone. \(F(1) = 4\) is subtracted from it.
+  explanation:
+  - type: paragraph
+    text: \(\int_{1}^{5} f(x)\,dx = F(5) - F(1) = 1 - 4 = -3\).
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: machine
+    hook: bc.u6_ftc_evaluate:s06
+- id: bc-u6-ftc-evaluate-s07
+  rev: 1
+  difficulty: easy
+  est_seconds: 45
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: paragraph
+    text: It is true that \(\frac{d}{dx}\left(x \ln x\right) = \ln x + 1\).
+  - type: paragraph
+    text: What is \(\int_{1}^{e^{2}} \left(\ln x + 1\right)\,dx\)? Give a decimal to three places.
+  answer:
+    kind: numeric
+    accept:
+    - '14.778'
+    tolerance: '0.001'
+    entry: plain
+    unit: null
+    near:
+    - value: '13.778'
+      feedback: This takes \(x \ln x\) to be 1 at \(x = 1\). There it is \(1 \cdot 0 = 0\).
+    - value: '2'
+      trap: no-antiderivative
+      feedback: This puts the limits into \(\ln x + 1\). They go into the antiderivative, \(x \ln x\).
+    - value: '7.389'
+      feedback: This takes \(\ln e^{2}\) to be 1. It is 2.
+  explanation:
+  - type: paragraph
+    text: An antiderivative is \(x \ln x\), so the integral is \(e^{2} \cdot 2 - 1 \cdot 0 = 2e^{2} \approx 14.778\).
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: machine
+    hook: bc.u6_ftc_evaluate:s07
+- id: bc-u6-ftc-evaluate-s08
+  rev: 1
+  difficulty: easy
+  est_seconds: 45
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: paragraph
+    text: The function \(f\) is continuous, \(F\) is an antiderivative of \(f\), and \(F(3) = F(9)\).
+  - type: paragraph
+    text: Which of these must be true?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - type: math-inline
+        tex: \int_{3}^{9} f(x)\,dx = 0
+      feedback: The integral is \(F(9) - F(3)\), which is 0.
+    - id: b
+      correct: false
+      content:
+      - type: math-inline
+        tex: f(x) = 0 \text{ for } 3 \le x \le 9
+      feedback: \(F\) may rise and then fall back, so \(f\) need not be 0.
+    - id: c
+      correct: false
+      content:
+      - type: math-inline
+        tex: f(3) = f(9)
+      feedback: Equal values of \(F\) say nothing about its slopes at the two ends.
+    - id: d
+      correct: false
+      trap: wrong-antiderivative
+      content:
+      - type: math-inline
+        tex: \int_{3}^{9} F(x)\,dx = 0
+      feedback: The theorem subtracts values of \(F\) to integrate \(f\), not \(F\).
+  explanation:
+  - type: paragraph
+    text: \(\int_{3}^{9} f(x)\,dx = F(9) - F(3) = 0\).
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: blind
+- id: bc-u6-ftc-evaluate-s09
+  rev: 1
+  difficulty: medium
+  est_seconds: 45
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: paragraph
+    text: The temperature in a seed vault changes at the rate \(r(t)\), in degrees per minute, where \(t\) is in minutes.
+  - type: paragraph
+    text: What does \(\int_{2}^{10} r(t)\,dt\) give?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - type: paragraph
+        text: The change in the temperature, in degrees, from minute 2 to minute 10
+      feedback: A rate added up over time gives the change of the quantity.
+    - id: b
+      correct: false
+      trap: lower-value
+      content:
+      - type: paragraph
+        text: The temperature, in degrees, at minute 10
+      feedback: The integral holds only the change after minute 2. The temperature at minute 2 is not in it.
+    - id: c
+      correct: false
+      content:
+      - type: paragraph
+        text: The average rate of change, in degrees per minute, from minute 2 to minute 10
+      feedback: An average would be this integral divided by 8.
+    - id: d
+      correct: false
+      trap: wrong-antiderivative
+      content:
+      - type: paragraph
+        text: The change in the rate, in degrees per minute, from minute 2 to minute 10
+      feedback: That is \(r(10) - r(2)\), the integral of \(r'\).
+  explanation:
+  - type: paragraph
+    text: \(r\) is the derivative of the temperature, so its integral is the change in temperature.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: blind
+- id: bc-u6-ftc-evaluate-s10
+  rev: 1
+  difficulty: medium
+  est_seconds: 75
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: paragraph
+    text: \(F\) and \(G\) are both antiderivatives of \(f\) on \([1, 4]\), with \(F(1) = 2\) and \(G(1) = 9\).
+  - type: paragraph
+    text: Which statement shows that \(G(4) - G(1) = F(4) - F(1)\)?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - type: paragraph
+        text: The derivative of \(G - F\) is 0 on \([1, 4]\), so \(G - F\) is the same at 4 as at 1.
+      feedback: A function with derivative 0 on an interval is constant there.
+    - id: b
+      correct: false
+      content:
+      - type: paragraph
+        text: \(G(1) - F(1) = 7\), and the difference of any two functions is the same at every point.
+      feedback: \(x^{2} - x\) is 0 at 1 and 12 at 4. A difference is constant only when its derivative is 0, and that has to be said.
+    - id: c
+      correct: false
+      content:
+      - type: paragraph
+        text: Two antiderivatives of \(f\) on \([1, 4]\) that are equal at one point are equal on all of \([1, 4]\), so \(F = G\) there.
+      feedback: The rule is true, but \(F(1) = 2\) and \(G(1) = 9\), so these two are equal at no point.
+    - id: d
+      correct: false
+      content:
+      - type: paragraph
+        text: \(F\) and \(G\) are both continuous on \([1, 4]\), so their changes from 1 to 4 are equal.
+      feedback: Two continuous functions can change by different amounts.
+  explanation:
+  - type: paragraph
+    text: \((G - F)' = f - f = 0\), so \(G = F + C\) and the constant cancels in the difference.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: blind
+- id: bc-u6-ftc-evaluate-s11
+  rev: 1
+  difficulty: medium
+  est_seconds: 90
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: figure
+    src: figures/museum-rate.svg
+    sha256: ce39632b93dab9b1009625b1bb8949bdb79db61ff019ff4ed6327937366fde05
+    alt: Graph of the rate r made of straight segments, t from 0 to 8.
+    long_description: 'The graph of r runs straight from each point to the next: (0, 6), (2, 6), (4, 0), (6, −4), (8, −4).'
+    caption: The graph of r, in visitors per minute.
+  - type: paragraph
+    text: A planetarium holds 40 visitors at \(t = 0\). The graph shows the net rate \(r(t)\), in visitors per minute, at which the number of visitors changes.
+  - type: paragraph
+    text: How many visitors does it hold at minute 7? Give the number.
+  answer:
+    kind: numeric
+    accept:
+    - '50'
+    tolerance: null
+    entry: plain
+    unit: null
+    near:
+    - value: '66'
+      feedback: This counts the part below the axis as arrivals. There visitors are leaving.
+    - value: '10'
+      trap: lower-value
+      feedback: This is the change from minute 0 to minute 7. The planetarium held 40 visitors at the start.
+    - value: '36'
+      trap: no-antiderivative
+      feedback: This adds \(r(7)\) to 40. The rate has to be added up over the time.
+  explanation:
+  - type: paragraph
+    text: The areas above the axis give \(12 + 6 = 18\), and those below give \(-4 - 4 = -8\). So the number is \(40 + 18 - 8 = 50\).
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: machine
+    hook: bc.u6_ftc_evaluate:s11
+- id: bc-u6-ftc-evaluate-s12
+  rev: 1
+  difficulty: medium
+  est_seconds: 50
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: paragraph
+    text: What is \(\int_{1}^{2} \frac{d}{dx}\left(x^{2} \cdot 2^{x}\right)\,dx\)?
+  answer:
+    kind: numeric
+    accept:
+    - '14'
+    tolerance: null
+    entry: plain
+    unit: null
+    near:
+    - value: '16'
+      trap: lower-value
+      feedback: This is the value at the upper limit alone. At \(x = 1\) the function is 2.
+    - value: '18'
+      feedback: The value at the lower limit is subtracted, not added.
+    - value: '-14'
+      trap: limit-order
+      feedback: This subtracts the upper value from the lower one.
+  explanation:
+  - type: paragraph
+    text: 'The integral of a derivative is the function itself: \(\left[x^{2} 2^{x}\right]_{1}^{2} = 16 - 2 = 14\).'
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: machine
+    hook: bc.u6_ftc_evaluate:s12
+- id: bc-u6-ftc-evaluate-s13
+  rev: 1
+  difficulty: hard
+  est_seconds: 120
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: paragraph
+    text: The function \(f\) is linear, \(\int_{0}^{1} f(x)\,dx = 7\), and \(\int_{0}^{3} f(x)\,dx = 33\).
+  - type: paragraph
+    text: What is \(f(0)\)?
+  answer:
+    kind: numeric
+    accept:
+    - '5'
+    tolerance: null
+    entry: plain
+    unit: null
+    near:
+    - value: '7'
+      feedback: This is the average of \(f\) on \([0, 1]\), which is \(f(\frac{1}{2})\).
+    - value: '4'
+      feedback: This is the slope of \(f\). Put it back into one of the integrals.
+    - value: '9'
+      feedback: This is \(f(1)\). The question asks for \(f(0)\).
+  explanation:
+  - type: paragraph
+    text: 'With \(f(x) = mx + c\): \(\frac{m}{2} + c = 7\) and \(\frac{9m}{2} + 3c = 33\), so \(m = 4\) and \(c = 5\).'
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: machine
+    hook: bc.u6_ftc_evaluate:s13
+- id: bc-u6-ftc-evaluate-s14
+  rev: 1
+  difficulty: medium
+  est_seconds: 90
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: paragraph
+    text: \(F'(x) = 2f(x)\), and \(G\) is an antiderivative of \(f\) with \(G(1) = 9\). The table gives values of \(F\).
+  - type: table
+    columns:
+    - \(x\)
+    - \(1\)
+    - \(5\)
+    rows:
+    - - \(F(x)\)
+      - \(4\)
+      - \(11\)
+  - type: paragraph
+    text: What is \(G(5)\)? Give a fraction or a decimal.
+  answer:
+    kind: numeric
+    accept:
+    - '12.5'
+    tolerance: null
+    entry: plain
+    unit: null
+    near:
+    - value: '16'
+      feedback: This adds the change in \(F\). \(F\) changes twice as fast as \(G\).
+    - value: '5.5'
+      feedback: This is half of \(F(5)\). Only the change in \(F\) is halved, and \(G\) starts at 9.
+    - value: '3.5'
+      trap: lower-value
+      feedback: This is the change in \(G\). Add it to \(G(1) = 9\).
+  explanation:
+  - type: paragraph
+    text: \(F\) rises by 7, so \(G\), whose derivative is half of \(F'\), rises by 3.5. \(G(5) = 12.5\).
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: machine
+    hook: bc.u6_ftc_evaluate:s14
+- id: bc-u6-ftc-evaluate-s15
+  rev: 1
+  difficulty: hard
+  est_seconds: 100
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: paragraph
+    text: \(F\) is an antiderivative of \(f\) with \(F(3) - F(1) = 5\). The function \(G\) has \(G'(x) = f(x) + 2x\) and \(G(1) = 0\).
+  - type: paragraph
+    text: What is \(G(3)\)?
+  answer:
+    kind: numeric
+    accept:
+    - '13'
+    tolerance: null
+    entry: plain
+    unit: null
+    near:
+    - value: '5'
+      feedback: This takes \(G\) to change as \(F\) does. \(G'\) has the extra term \(2x\).
+    - value: '9'
+      trap: no-antiderivative
+      feedback: This adds the change of \(2x\), which is 4. Add the integral of \(2x\), which is \(9 - 1 = 8\).
+    - value: '14'
+      trap: lower-value
+      feedback: This adds \(3^{2} = 9\). The lower limit takes away \(1^{2} = 1\).
+  explanation:
+  - type: paragraph
+    text: \(G(3) = G(1) + \int_{1}^{3} \left(f(x) + 2x\right)\,dx = 0 + 5 + (9 - 1) = 13\).
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: machine
+    hook: bc.u6_ftc_evaluate:s15
+- id: bc-u6-ftc-evaluate-s16
+  rev: 1
+  difficulty: hard
+  est_seconds: 110
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: paragraph
+    text: Let \(f(x) = 2x\) for \(x < 1\) and \(f(x) = 2\) for \(x \ge 1\). A student takes \(F(x) = x^{2}\) for \(x < 1\) and \(F(x) = 2x\) for \(x \ge 1\), and writes \(\int_{-1}^{3} f(x)\,dx = F(3) - F(-1) = 5\).
+  - type: paragraph
+    text: Which statement explains the error?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - type: paragraph
+        text: \(F\) jumps at \(x = 1\), so it is not an antiderivative of \(f\) across that point.
+      feedback: \(F\) goes from 1 to 2 there, and the jump of 1 is counted as area.
+    - id: b
+      correct: false
+      content:
+      - type: paragraph
+        text: \(f\) is not continuous at \(x = 1\), so \(f\) has no integral from \(-1\) to 3.
+      feedback: Both rules give 2 at \(x = 1\), so \(f\) is continuous.
+    - id: c
+      correct: false
+      content:
+      - type: paragraph
+        text: \(f\) has a corner at \(x = 1\), so no antiderivative of \(f\) has a second derivative there.
+      feedback: That is true and does no harm. The theorem needs a continuous integrand, not a smooth one.
+    - id: d
+      correct: false
+      content:
+      - type: paragraph
+        text: \(F(-1)\) is positive, so it has to be added to \(F(3)\) instead of subtracted.
+      feedback: The theorem subtracts the lower value whatever its sign.
+  explanation:
+  - type: paragraph
+    text: An antiderivative must be continuous. With \(F(x) = 2x - 1\) on the right, \(F(3) - F(-1) = 4\).
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: blind

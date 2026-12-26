@@ -173,3 +173,259 @@ reviews:
   note: 'level: hard; Guest reaches Labs by rule 2, then Labs reaches DMZ by rule 1; no unclear wording
     or missing fact.'
   ruling: null
+- item: cy-3-3-s34
+  rev: 1
+  hash: 6d9d851f638485b65fd19c5c0a63fadbc18e5c8105a35c8982e6ebcf0e05499b
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium; sensors need only the readings server, while office devices need web and mail;
+    no unclear wording or missing fact.'
+  ruling: null
+- item: cy-3-3-s13
+  rev: 1
+  hash: 07315c9c2824238f094a7ee0094c1627862fa09abbef096711a8c3a9837bef5a
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: true
+  note: easy; the resident-facing permit page is the public service; DMZ placement is inferred because
+    the page does not explicitly state firewall placement.
+  ruling: null
+- item: cy-3-3-s16
+  rev: 1
+  hash: aa4f14918716cf21493d97fa58fdc497cae0ff2cab98cc526fe1dc2bd499cdfa
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: medium; an unwatched public kiosk belongs in its own public-device segment; no material ambiguity.
+  ruling: null
+- item: cy-3-3-s18
+  rev: 1
+  hash: 4d3232ae34208e70e19fadeb0108de6e1b01fac4c34b730a1df5e31138e3ad92
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: medium; it can reach payroll on its own segment and the print server across the permitted boundary;
+    no material ambiguity.
+  ruling: null
+- item: cy-3-3-s19
+  rev: 1
+  hash: e9af92fbe9ff12c65a5dc7cef05de6bf389c20fa4837625a7f70d607e46c61fe
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: true
+  note: easy; address .70 falls in the labs range .64–.95; no material ambiguity.
+  ruling: null
+- item: cy-3-3-s20
+  rev: 1
+  hash: b6dd72fdbef8a501afe4f1b888728844081a82ffa4599c5eba16b707a8701807
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: true
+  note: easy; desk PC and label printer share VLAN 10; no material ambiguity.
+  ruling: null
+- item: cy-3-3-s22
+  rev: 1
+  hash: a95a3a6c84b98adff6698c11c828845debd702aa8971a2633507466ae23eb4d9
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: medium; .90 is in the source PC’s .0–.127 subnet, so office-2 receives the subnet flood; no material
+    ambiguity.
+  ruling: null
+- item: cy-3-3-s24
+  rev: 1
+  hash: 1715a31ad12ab87f64d5b5619c18eed3475a3a0e5ee422971a5f7754176a6ef6
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: true
+  note: easy; the website is now on the score PC’s segment; no material ambiguity.
+  ruling: null
+- item: cy-3-3-s25
+  rev: 1
+  hash: c43596a3fb2a6ac2794e2f459c65ac1fcc3ed4047d5c9bd97566f90269f5e061
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: true
+  note: medium; with a limit of two, the third learned address is dropped; no material ambiguity.
+  ruling: null
+- item: cy-3-3-s27
+  rev: 1
+  hash: 92f0010721658f41c7678bbb4eb6fc501ad6265fe252ca0120eb8951bab5a860
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: medium; a screened-subnet server should not initiate connections to arbitrary internal addresses;
+    no material ambiguity.
+  ruling: null
+- item: cy-3-3-s29
+  rev: 1
+  hash: 98f7c34550189d88a03bd3d837f6e8e6fc9535a0d4773ce91d9d15c0a2cf8d17
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: true
+  note: medium; port admission control limits the segment to authorized registers; no material ambiguity.
+  ruling: null
+- item: cy-3-3-s30
+  rev: 1
+  hash: 7695ff2339545a34b47d894d5d2ff431f1f219b804b03f3798d7498426a6ae27
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: medium; broadcasts do not cross VLANs, so automatic discovery stops; routed print jobs can still
+    pass; no material ambiguity.
+  ruling: null
+- item: cy-3-3-s32
+  rev: 1
+  hash: 18bf1d99c83cdfa818df8635224de8d19cdb73ded33bdf86f4b44f05f367c5f5
+  author: sonnet-5.6
+  solver: luna
+  given: d
+  agrees: true
+  note: easy; guest Wi-Fi reaching card terminals directly exposes payment systems; no material ambiguity.
+  ruling: null
+- item: cy-3-3-s35
+  rev: 1
+  hash: dacc1e2c19aed467829e5daec5b1783fb2a7025f4c31f053f1c9e026f8375106
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: medium; firewall placement does not remove the upload flaw or prevent compromise of the exposed
+    server; no material ambiguity.
+  ruling: null
+- item: cy-3-3-s37
+  rev: 1
+  hash: e89f5ce3c96f510d31dded9b4c0feae16a2b27b93edae65d04fde52b23c02d2e
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: hard; an internal database can push the limited data outward without the DMZ web server opening
+    an inward connection; no material ambiguity.
+  ruling: null
+- item: cy-3-3-s38
+  rev: 1
+  hash: 059e296a28f4dcb1d6dff8b274349a5042209a5aea11ff1c1ad66f538215ab77
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: medium; changing the IP address does not change VLAN membership, so frames remain in VLAN 40;
+    no material ambiguity.
+  ruling: null
+- item: cy-3-3-s39
+  rev: 1
+  hash: 1e8d55e22d2f105e750d30c73062c776c3de7bdbc5e375a14d1dc54bcdf2e542
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: medium; registers and gallery PCs both need the exhibit server, while card-payment tablets form
+    a separate group; no material ambiguity.
+  ruling: null
+- item: cy-3-3-s40
+  rev: 1
+  hash: 698491d9774eac2c3d5e6cdb62e55e2cb99064e032fa3afd3aaafd822861c5e5
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: easy; public kiosk first, card readers second, remaining groups after; no material ambiguity.
+  ruling: null
+- item: cy-3-3-s41
+  rev: 1
+  hash: 0441c2eae470f7da68c55ee9603eca61e6c0704c25ecc94f2a6bcf36f58e8a51
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: easy; the firewall permits public connections to the DMZ appointment page; no material ambiguity.
+  ruling: null
+- item: cy-3-3-s44
+  rev: 1
+  hash: 20e5d27d8b4cdc1b116d78586cad77ddf03316d5cc49236290832b701853c771
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: hard; office-to-file-server access allows a compromised office PC to damage shared files, which
+    this division does least to stop; no material ambiguity.
+  ruling: null
+- item: cy-3-3-s12
+  rev: 1
+  hash: f1b107d4c758b820ddb106d82bc6848edc9bdac842c4377aa56bff42ae61c41c
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: easy; separate logical groups with no frame passage are VLANs; wording is clear.'
+  ruling: null
+- item: cy-3-3-s15
+  rev: 1
+  hash: 2e09eb0781eccabf6d6dc4fbf512068e395d32f49b9ffaadb122e741457d2bcd
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: easy; traffic between subnets passes through a router; wording is clear.'
+  ruling: null
+- item: cy-3-3-s28
+  rev: 1
+  hash: 5925e44ed026771f91597ecac30b45295c9a58809a1b0b46f2d2e1e4f12e42a9
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium; after confirming guest denial, verify required staff access still works; wording
+    is clear.'
+  ruling: null
+- item: cy-3-3-s33
+  rev: 1
+  hash: 79a65e49177003a10f85397f1a314b95fbce96cf9be1c801a5389f61f5828357
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: true
+  note: 'level: medium; a 5000-address limit defeats protection for a jack used by one computer; wording
+    is clear.'
+  ruling: null
+- item: cy-3-3-s36
+  rev: 1
+  hash: cdbec7b1e2cc2e42739e5fd59361dae35981cc64ab7a8408d13b590ae03324ba
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: hard; allow only guard PC to recorder on TCP 443, with stateful replies; wording is clear.'
+  ruling: null
+- item: cy-3-3-s43
+  rev: 1
+  hash: 265f62ad6b3654b4195ccccdd797933996cefcbb6b9b06907ff909e77daa3afd
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: hard; a successful 5432 connection does not show other ports are refused; wording is clear.'
+  ruling: null
+- item: cy-3-3-s45
+  rev: 1
+  hash: ccf177b51af81321c06bb79e8c03e12c53b15cd8447e430f707a88a71a7c7c1a
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium; isolate the malware-prone boater Wi-Fi behind filtering; wording is clear.'
+  ruling: null

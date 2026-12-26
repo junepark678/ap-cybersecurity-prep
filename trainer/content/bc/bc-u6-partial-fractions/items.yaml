@@ -1,0 +1,624 @@
+schema_version: 1
+skill: bc-u6-partial-fractions
+items:
+- id: bc-u6-partial-fractions-s01
+  rev: 1
+  difficulty: easy
+  est_seconds: 50
+  tags: {lo: [], code: null}
+  passage: null
+  stem:
+  - type: paragraph
+    text: A student writes \(\int \frac{1}{x^{2} - 4}\,dx = \ln\left|x^{2} - 4\right| + C\).
+  - type: paragraph
+    text: Which statement shows the error?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - {id: a, correct: true, content: [{type: paragraph, text: 'The derivative of \(\ln\left|x^{2} - 4\right|\) is \(\frac{2x}{x^{2} - 4}\), not \(\frac{1}{x^{2} - 4}\).'}], feedback: 'The chain rule puts the derivative of the bottom on top, and the integrand does not have it.'}
+    - {id: b, correct: false, trap: log-rule, content: [{type: paragraph, text: The answer should be \(\ln\left|x - 2\right| + \ln\left|x + 2\right| + C\).}], feedback: 'That is the same function as the student''s. The two factors need the constants \(\frac{1}{4}\) and \(-\frac{1}{4}\).'}
+    - {id: c, correct: false, trap: log-rule, content: [{type: paragraph, text: 'The derivative of \(\ln\left|x^{2} - 4\right|\) is \(\frac{1}{\left|x^{2} - 4\right|}\), so the two sides agree only where \(x^{2} > 4\).'}], feedback: 'The chain rule puts \(2x\) on top, so the derivative is not \(\frac{1}{x^{2} - 4}\) on either side.'}
+    - {id: d, correct: false, trap: log-rule, content: [{type: paragraph, text: 'A logarithm can come only from a linear bottom, so this integral has no logarithm in it.'}], feedback: 'It does. Split the fraction over \(x - 2\) and \(x + 2\), and each part gives a logarithm.'}
+  explanation:
+  - type: paragraph
+    text: Differentiate the result. A logarithm of the whole bottom is right only when the top is the derivative of the bottom.
+  - type: math-display
+    tex: \int \frac{1}{x^{2} - 4}\,dx = \frac{1}{4}\ln\left|\frac{x - 2}{x + 2}\right| + C
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: bc-u6-partial-fractions-s02
+  rev: 1
+  difficulty: medium
+  est_seconds: 90
+  tags: {lo: [], code: null}
+  passage: null
+  stem:
+  - type: paragraph
+    text: It is true that \(\frac{2x^{2} + 1}{x^{2} - 1} = c + \frac{A}{x - 1} + \frac{B}{x + 1}\) for constants \(c\), \(A\) and \(B\).
+  - type: paragraph
+    text: What is \(A\)?
+  answer:
+    kind: numeric
+    accept:
+    - '1.5'
+    tolerance: null
+    entry: plain
+    unit: null
+    near:
+    - {value: '3', trap: wrong-constant, feedback: 'This is the value of \(2x^{2} + 1\) at 1. The other factor, \(x + 1 = 2\), still divides it.'}
+    - {value: '-1.5', trap: wrong-root, feedback: 'This is \(B\), found at \(x = -1\).'}
+    - {value: '2', trap: wrong-constant, feedback: 'This is \(c\), the quotient from the division.'}
+  explanation:
+  - type: paragraph
+    text: 'The degrees are equal, so divide first: \(c = 2\) and the remainder is 3.'
+  - type: math-display
+    tex: 3 = A(x + 1) + B(x - 1)
+  - type: paragraph
+    text: At \(x = 1\) this gives \(A = \frac{3}{2}\).
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: machine, hook: 'bc.u6_partial_fractions:s02'}
+- id: bc-u6-partial-fractions-s03
+  rev: 1
+  difficulty: medium
+  est_seconds: 90
+  tags: {lo: [], code: null}
+  passage: null
+  stem:
+  - type: math-display
+    tex: \int \frac{1}{x(4 - x)}\,dx
+  - type: paragraph
+    text: Which of these is this integral?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - {id: a, correct: true, content: [{type: math-inline, tex: '\frac{1}{4}\ln\left|\frac{x}{4 - x}\right| + C'}], feedback: 'Both constants are \(\frac{1}{4}\), and \(\int \frac{1}{4 - x}\,dx\) carries a minus.'}
+    - {id: b, correct: false, trap: wrong-root, content: [{type: math-inline, tex: '\frac{1}{4}\ln\left|x(4 - x)\right| + C'}], feedback: 'The factor \(4 - x\) has derivative \(-1\), so its logarithm is subtracted.'}
+    - {id: c, correct: false, trap: wrong-constant, content: [{type: math-inline, tex: '\ln\left|\frac{x}{4 - x}\right| + C'}], feedback: 'Each constant is \(\frac{1}{4}\): put \(x = 0\) and \(x = 4\) into the other factor.'}
+    - {id: d, correct: false, trap: wrong-constant, content: [{type: math-inline, tex: '\ln\left|x(4 - x)\right| + C'}], feedback: 'Each constant is \(\frac{1}{4}\), and the factor \(4 - x\) has derivative \(-1\), so its logarithm is subtracted.'}
+  explanation:
+  - type: math-display
+    tex: \frac{1}{x(4 - x)} = \frac{1/4}{x} + \frac{1/4}{4 - x}
+  - type: paragraph
+    text: Integrating the second term gives \(-\frac{1}{4}\ln\left|4 - x\right|\).
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: machine, hook: 'bc.u6_partial_fractions:s03'}
+- id: bc-u6-partial-fractions-s04
+  rev: 1
+  difficulty: hard
+  est_seconds: 180
+  tags: {lo: [], code: null}
+  passage: null
+  stem:
+  - type: paragraph
+    text: It is true that \(\int_{2}^{5} \frac{2}{x^{3} - x}\,dx = \ln k\).
+  - type: paragraph
+    text: What is \(k\)?
+  answer:
+    kind: numeric
+    accept:
+    - '1.28'
+    tolerance: null
+    entry: plain
+    unit: null
+    near:
+    - {value: '3.2', trap: wrong-constant, feedback: 'This takes the constant over \(x\) to be \(-1\). At \(x = 0\) the other factors give \((-1)(1)\), so it is \(-2\).'}
+    - {value: '50', trap: wrong-root, feedback: 'This takes the constant over \(x\) to be \(+2\). At \(x = 0\) the other factors are \((-1)(1)\), which is negative.'}
+    - {value: '0.78125', trap: log-rule, feedback: This divides the value at 2 by the value at 5. The lower limit is subtracted.}
+  explanation:
+  - type: paragraph
+    text: The bottom is \(x(x - 1)(x + 1)\).
+  - type: math-display
+    tex: \frac{2}{x^{3} - x} = -\frac{2}{x} + \frac{1}{x - 1} + \frac{1}{x + 1}
+  - type: math-display
+    tex: \left[\ln \frac{x^{2} - 1}{x^{2}}\right]_{2}^{5} = \ln \frac{24}{25} - \ln \frac{3}{4} = \ln 1.28
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: machine, hook: 'bc.u6_partial_fractions:s04'}
+- id: bc-u6-partial-fractions-s05
+  rev: 1
+  difficulty: easy
+  est_seconds: 60
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: paragraph
+    text: A student writes \(\frac{x^{2}}{x^{2} - 1} = \frac{A}{x - 1} + \frac{B}{x + 1}\).
+  - type: paragraph
+    text: Which statement shows that no constants \(A\) and \(B\) can make this true?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - type: paragraph
+        text: As \(x\) grows, the right side approaches 0 and the left side approaches 1.
+      feedback: The top must have a lower degree than the bottom, so divide first.
+    - id: b
+      correct: false
+      content:
+      - type: paragraph
+        text: \(x^{2}\) has a repeated factor, so the right side needs a term with \(x^{2}\) below.
+      feedback: The factors of the top do not set the form. The factors of the bottom do.
+    - id: c
+      correct: false
+      content:
+      - type: paragraph
+        text: The bottom has two factors and the top has degree 2, so three fractions are needed.
+      feedback: No third fraction over a linear factor exists here. What is missing is a constant term.
+    - id: d
+      correct: false
+      content:
+      - type: paragraph
+        text: The left side is never negative, but a sum of two such fractions takes both signs.
+      feedback: For \(-1 < x < 1\) with \(x \ne 0\) the left side is negative.
+  explanation:
+  - type: paragraph
+    text: Division gives \(1 + \frac{1}{x^{2} - 1}\), and only the second part splits.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: blind
+- id: bc-u6-partial-fractions-s06
+  rev: 1
+  difficulty: easy
+  est_seconds: 60
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: figure
+    src: figures/two-poles.svg
+    sha256: 05ac5e1aefc8578493e6e27fd894b04161e961a8b331f4d7db0240b509365ea9
+    alt: A graph with two dashed vertical lines, at x = −1 and x = 2, and three falling branches.
+    long_description: 'The dashed vertical lines stand at x = −1 and x = 2. Each branch of the curve falls from left to right: left of −1 from near 0 down without bound, between the lines from high above to far below, and right of 2 from high above toward 0.'
+    caption: The graph of f.
+  - type: paragraph
+    text: The graph of a rational function \(f\) is shown. The dashed lines are its asymptotes.
+  - type: paragraph
+    text: Which form can \(f(x)\) have, for constants \(A\) and \(B\)?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - type: math-inline
+        tex: \frac{A}{x + 1} + \frac{B}{x - 2}
+      feedback: The bottoms are 0 at \(-1\) and at 2.
+    - id: b
+      correct: false
+      trap: wrong-root
+      content:
+      - type: math-inline
+        tex: \frac{A}{x - 1} + \frac{B}{x + 2}
+      feedback: These are unbounded at 1 and at \(-2\).
+    - id: c
+      correct: false
+      trap: wrong-root
+      content:
+      - type: math-inline
+        tex: \frac{A}{x + 1} + \frac{B}{x + 2}
+      feedback: These are unbounded at \(-1\) and at \(-2\).
+    - id: d
+      correct: false
+      trap: wrong-root
+      content:
+      - type: math-inline
+        tex: \frac{A}{x - 1} + \frac{B}{x - 2}
+      feedback: These are unbounded at 1 and at 2.
+  explanation:
+  - type: paragraph
+    text: An asymptote at \(x = r\) comes from a factor \(x - r\) below.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: machine
+    hook: bc.u6_partial_fractions:s06
+- id: bc-u6-partial-fractions-s07
+  rev: 1
+  difficulty: easy
+  est_seconds: 60
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: paragraph
+    text: For a number \(a > 0\), \(\frac{30}{x^{2} - a^{2}} = \frac{A}{x - a} + \frac{B}{x + a}\), and \(A = 2.5\).
+  - type: paragraph
+    text: What is \(a\)?
+  answer:
+    kind: numeric
+    accept:
+    - '6'
+    tolerance: null
+    entry: plain
+    unit: null
+    near:
+    - value: '12'
+      trap: wrong-constant
+      feedback: At \(x = a\) the other factor is \(2a\), so \(A = \frac{30}{2a}\).
+    - value: '3'
+      trap: wrong-constant
+      feedback: \(A = \frac{30}{2a} = 2.5\) gives \(2a = 12\).
+  explanation:
+  - type: paragraph
+    text: 'Multiply by \(x - a\) and put \(x = a\): \(A = \frac{30}{2a}\), so \(a = 6\).'
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: machine
+    hook: bc.u6_partial_fractions:s07
+- id: bc-u6-partial-fractions-s08
+  rev: 1
+  difficulty: medium
+  est_seconds: 110
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: paragraph
+    text: \(\frac{kx + 5}{(x - 1)(x + 2)} = \frac{A}{x - 1} + \frac{B}{x + 2}\) for a constant \(k\), and \(B = 3A\).
+  - type: paragraph
+    text: What is \(k\)?
+  answer:
+    kind: numeric
+    accept:
+    - '-20'
+    tolerance: null
+    entry: plain
+    unit: null
+    near:
+    - value: '4'
+      trap: wrong-constant
+      feedback: This takes \(A = 3B\). The condition is \(B = 3A\).
+    - value: '-2'
+      trap: wrong-root
+      feedback: At \(x = -2\) the other factor is \(-3\), not 3.
+  explanation:
+  - type: paragraph
+    text: \(A = \frac{k + 5}{3}\) and \(B = \frac{2k - 5}{3}\), so \(2k - 5 = 3k + 15\).
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: machine
+    hook: bc.u6_partial_fractions:s08
+- id: bc-u6-partial-fractions-s09
+  rev: 1
+  difficulty: hard
+  est_seconds: 160
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: paragraph
+    text: \(f(x) = \frac{A}{x - 1} + \frac{B}{x + 1}\), where \(A\) and \(B\) are constants. The table gives two values.
+  - type: table
+    columns:
+    - \(x\)
+    - \(0\)
+    - \(3\)
+    rows:
+    - - \(f(x)\)
+      - \(1\)
+      - \(3.25\)
+  - type: paragraph
+    text: What is \(\int_{2}^{3} f(x)\,dx\)? Give a decimal to three places.
+  answer:
+    kind: numeric
+    accept:
+    - '4.211'
+    tolerance: '0.001'
+    entry: plain
+    unit: null
+    near:
+    - value: '4.616'
+      trap: wrong-root
+      feedback: This exchanges \(A\) and \(B\). The \(A\) belongs to \(\ln(x - 1)\).
+    - value: '2.773'
+      feedback: This is \(4\ln 2\), the first term alone. Add \(5\ln\frac{4}{3}\).
+  explanation:
+  - type: paragraph
+    text: \(-A + B = 1\) and \(\frac{A}{2} + \frac{B}{4} = 3.25\) give \(A = 4\), \(B = 5\).
+  - type: paragraph
+    text: Then \(\int_{2}^{3} f = 4\ln 2 + 5\ln\frac{4}{3} \approx 4.211\).
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: machine
+    hook: bc.u6_partial_fractions:s09
+- id: bc-u6-partial-fractions-s10
+  rev: 1
+  difficulty: medium
+  est_seconds: 100
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: paragraph
+    text: For a number \(k > 2\), \(\int_{2}^{k} \frac{1}{x(x - 1)}\,dx = \ln 1.6\).
+  - type: paragraph
+    text: What is \(k\)?
+  answer:
+    kind: numeric
+    accept:
+    - '5'
+    tolerance: null
+    entry: plain
+    unit: null
+    near:
+    - value: '2.357'
+      trap: log-rule
+      feedback: This takes the two fractions to be added. \(\frac{1}{x(x - 1)} = \frac{1}{x - 1} - \frac{1}{x}\).
+  explanation:
+  - type: paragraph
+    text: An antiderivative is \(\ln\frac{x - 1}{x}\), so \(\frac{2(k - 1)}{k} = 1.6\) and \(k = 5\).
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: machine
+    hook: bc.u6_partial_fractions:s10
+- id: bc-u6-partial-fractions-s11
+  rev: 1
+  difficulty: medium
+  est_seconds: 120
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: paragraph
+    text: \(\int_{2}^{\infty} \left(\frac{1}{x - 1} - \frac{1}{x + 1}\right) dx\) converges to \(\ln 3\).
+  - type: paragraph
+    text: Which statement explains why it may not be computed as the difference of two improper integrals?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - type: paragraph
+        text: Each of the two integrals diverges, so the difference of the logarithms has to be taken before the limit.
+      feedback: \(\ln\frac{b - 1}{b + 1} \to 0\), although each logarithm grows without bound.
+    - id: b
+      correct: false
+      content:
+      - type: paragraph
+        text: An integral of a difference is never the difference of the integrals on an infinite interval.
+      feedback: It is when both integrals converge.
+    - id: c
+      correct: false
+      content:
+      - type: paragraph
+        text: The fraction \(\frac{1}{x - 1}\) is not defined at \(x = 1\), which lies next to the interval.
+      feedback: The point 1 is outside the interval from 2 on.
+    - id: d
+      correct: false
+      content:
+      - type: paragraph
+        text: '\(\frac{1}{x - 1}\) is larger than \(\frac{1}{x + 1}\) for every \(x \ge 2\), so the two integrals can never be equal.'
+      feedback: 'The first fraction is the larger one, and that is why the integral is positive. It does not say why the two parts cannot be taken one at a time: each of them diverges.'
+  explanation:
+  - type: paragraph
+    text: \(\int_{2}^{b} = \ln\frac{b - 1}{b + 1} + \ln 3\).
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: blind
+- id: bc-u6-partial-fractions-s12
+  rev: 1
+  difficulty: hard
+  est_seconds: 150
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: paragraph
+    text: What is \(\int_{0}^{\ln 3} \frac{e^{x}}{\left(e^{x} + 1\right)\left(e^{x} + 2\right)}\,dx\)? Give a decimal to three places.
+  answer:
+    kind: numeric
+    accept:
+    - '0.182'
+    tolerance: '0.001'
+    entry: plain
+    unit: null
+    near:
+    - value: '0.303'
+      feedback: This puts the limits in \(x\) into the antiderivative in \(u\). With \(u = e^{x}\) they become 1 and 3.
+    - value: '-0.182'
+      trap: wrong-root
+      feedback: \(\frac{1}{(u + 1)(u + 2)} = \frac{1}{u + 1} - \frac{1}{u + 2}\). This has the two signs exchanged.
+  explanation:
+  - type: paragraph
+    text: 'With \(u = e^{x}\): \(\left[\ln\frac{u + 1}{u + 2}\right]_{1}^{3} = \ln\frac{4}{5} - \ln\frac{2}{3} = \ln 1.2 \approx 0.182\).'
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: machine
+    hook: bc.u6_partial_fractions:s12
+- id: bc-u6-partial-fractions-s13
+  rev: 1
+  difficulty: hard
+  est_seconds: 150
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: paragraph
+    text: What is \(\int_{2}^{3} \frac{x^{3} + 2}{x^{2} - 1}\,dx\)? Give a decimal to three places.
+  answer:
+    kind: numeric
+    accept:
+    - '3.396'
+    tolerance: '0.001'
+    entry: plain
+    unit: null
+    near:
+    - value: '0.896'
+      feedback: 'This is the two logarithms alone. The top has the higher degree, so divide first: the quotient \(x\) adds \(\frac{9 - 4}{2}\).'
+    - value: '2.585'
+      trap: wrong-root
+      feedback: 'This exchanges the two constants. \(\frac{3}{2}\) stands over \(x - 1\) and \(-\frac{1}{2}\) over \(x + 1\).'
+  explanation:
+  - type: paragraph
+    text: '\(\frac{x^{3} + 2}{x^{2} - 1} = x + \frac{x + 2}{x^{2} - 1} = x + \frac{3/2}{x - 1} - \frac{1/2}{x + 1}\), so the value is \(\frac{5}{2} + \frac{3}{2}\ln 2 - \frac{1}{2}\ln\frac{4}{3} \approx 3.396\).'
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: machine
+    hook: bc.u6_partial_fractions:s13
+- id: bc-u6-partial-fractions-s14
+  rev: 1
+  difficulty: hard
+  est_seconds: 150
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: paragraph
+    text: For a constant \(k\), \(\int_{2}^{\infty} \left(\frac{k}{x - 1} - \frac{3}{x + 1}\right) dx\) converges.
+  - type: paragraph
+    text: What is its value? Give a decimal to three places.
+  answer:
+    kind: numeric
+    accept:
+    - '3.296'
+    tolerance: '0.001'
+    entry: plain
+    unit: null
+    near:
+    - value: '1.099'
+      feedback: This takes \(k = 1\). The logarithms cancel at the far end only when \(k = 3\).
+    - value: '-3.296'
+      trap: log-rule
+      feedback: At 2 the term \(3\ln\frac{x - 1}{x + 1}\) is negative, and it is subtracted.
+  explanation:
+  - type: paragraph
+    text: It converges only for \(k = 3\). Then \(\left[3\ln\frac{x - 1}{x + 1}\right]_{2}^{\infty} = 3\ln 3 \approx 3.296\).
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: machine
+    hook: bc.u6_partial_fractions:s14
+- id: bc-u6-partial-fractions-s15
+  rev: 1
+  difficulty: medium
+  est_seconds: 80
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: figure
+    src: figures/signs.svg
+    sha256: 2ef12079ca030483e06cdc54eb0826a6347d27e586f41cb3086fd7b39e5280b6
+    alt: A graph with dashed vertical lines at x = −1 and x = 2.
+    long_description: Just right of x = −1 the curve comes down from high above, and just left of −1 it runs far down. Just left of x = 2 the curve runs up high, and just right of 2 it comes up from far below. It nears the x-axis at both far ends.
+    caption: The graph of f.
+  - type: paragraph
+    text: The graph shows \(f(x) = \frac{A}{x + 1} + \frac{B}{x - 2}\).
+  - type: paragraph
+    text: Which gives the signs of \(A\) and \(B\)?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - type: paragraph
+        text: \(A > 0\) and \(B < 0\)
+      feedback: Just right of \(-1\), \(f\) is large and positive; just right of 2 it is large and negative.
+    - id: b
+      correct: false
+      content:
+      - type: paragraph
+        text: \(A > 0\) and \(B > 0\)
+      feedback: Then \(f\) would run up without bound just right of 2.
+    - id: c
+      correct: false
+      content:
+      - type: paragraph
+        text: \(A < 0\) and \(B > 0\)
+      feedback: This is the graph upside down.
+    - id: d
+      correct: false
+      content:
+      - type: paragraph
+        text: \(A < 0\) and \(B < 0\)
+      feedback: Then \(f\) would run down without bound just right of \(-1\).
+  explanation:
+  - type: paragraph
+    text: Near an asymptote the term with that factor decides the sign.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: machine
+    hook: bc.u6_partial_fractions:s15
+- id: bc-u6-partial-fractions-s16
+  rev: 1
+  difficulty: hard
+  est_seconds: 160
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: figure
+    src: figures/marked.svg
+    sha256: 91b12730bdcfb7651417ce9c5e063d6195dce0a62dd587a2bf7f592169181182
+    alt: Part of the graph of f, between x = 0 and x = 4, with the point (2, −1) marked.
+    long_description: Between x = 0 and x = 4 the curve lies below the axis, comes up to its highest point, the marked point (2, −1), and runs far down toward both ends.
+    caption: Part of the graph of f.
+  - type: paragraph
+    text: The graph shows part of \(f(x) = \frac{c}{x(x - 4)}\), where \(c\) is a constant.
+  - type: paragraph
+    text: What is \(\int_{5}^{8} f(x)\,dx\)? Give a decimal to three places.
+  answer:
+    kind: numeric
+    accept:
+    - '0.916'
+    tolerance: '0.001'
+    entry: plain
+    unit: null
+    near:
+    - value: '3.665'
+      trap: wrong-constant
+      feedback: This is \(c\) times \(\ln\frac{5}{2}\). The split is \(\frac{c}{4}\left(\frac{1}{x - 4} - \frac{1}{x}\right)\).
+    - value: '-0.916'
+      trap: wrong-constant
+      feedback: For \(x > 4\) the integrand is positive. The split is \(\frac{1}{x - 4} - \frac{1}{x}\).
+  explanation:
+  - type: paragraph
+    text: \(-1 = \frac{c}{2(-2)}\) gives \(c = 4\). Then \(f = \frac{1}{x - 4} - \frac{1}{x}\), and \(\left[\ln\frac{x - 4}{x}\right]_{5}^{8} = \ln\frac{5}{2} \approx 0.916\).
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: machine
+    hook: bc.u6_partial_fractions:s16

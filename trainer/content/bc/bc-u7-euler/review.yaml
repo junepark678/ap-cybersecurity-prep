@@ -1,0 +1,220 @@
+schema_version: 1
+skill: bc-u7-euler
+reviews:
+- item: bc-u7-euler-t1e-028
+  rev: 1
+  hash: de3c73ab455746b60eafd6358d12cb88912f2356dd675f79de3cae008ba37392
+  author: sonnet-5.6
+  solver: luna
+  given: '2.84'
+  agrees: true
+  note: 'level: medium; with h = 0.1, Euler updates are 2 + 0.1(4) = 2.4, then 2.4 + 0.1(4.4) = 2.84.'
+  ruling: null
+- item: bc-u7-euler-t1m-005
+  rev: 1
+  hash: 9b2528af94c574e03abbb39c6af57a5fa8361bdd1b14d3283e526b3854b8d0a4
+  author: sonnet-5.6
+  solver: luna
+  given: '2.55'
+  agrees: true
+  note: 'level: medium; the backward step is h = -0.1; slopes are 13 at (4, 5) and 11.5 at (3.9, 3.7),
+    giving 5 - 1.3 - 1.15 = 2.55.'
+  ruling: null
+- item: bc-u7-euler-t2m-008
+  rev: 1
+  hash: de8b6a699b9c92714ebd58711626e1a5976d9432bc3f590d7f393c9331ab759c
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: true
+  note: 'level: medium; at y=1 this field is negative and its derivative along the solution is negative,
+    so values fall while Euler stays above; no ambiguity.'
+  ruling: null
+- item: bc-u7-euler-s02
+  rev: 1
+  hash: a88d03ecfe8e0ff4ac3fd6a2c054a68183d94005f9d570368745e4de3f610fdb
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: hard; left endpoint sums for a positive decreasing g give y(2) < E4 < E2; the strict order
+    is forced only if ''concave down'' means strictly, since weak concavity allows equality.'
+  ruling: null
+- item: bc-u7-euler-t1e-005
+  rev: 1
+  hash: b47e82bc4ed41b06926f20c2ae0fe88fa247ce8d9ab8bad0dcbceecfbbd584f7
+  author: sonnet-5.6
+  solver: luna
+  given: '-0.83'
+  agrees: true
+  note: 'level: medium; two h=0.1 updates use slopes 1 and 0.7; no ambiguity.'
+  ruling: null
+- item: bc-u7-euler-t1h-001
+  rev: 1
+  hash: 043d46bf8846d4abdd891ecf72f14f890ddb1a87522877a2e029b1d78b2b2e78
+  author: sonnet-5.6
+  solver: luna
+  given: '-5'
+  agrees: true
+  note: 'level: hard; with h=1 the two updates give y(3)=6k-48, so k=-5; no ambiguity.'
+  ruling: null
+- item: bc-u7-euler-t1h-025
+  rev: 1
+  hash: 1068f388863a78298075d912a8fd122c9572e0d97798dcbf7a08db1358ebed63
+  author: sonnet-5.6
+  solver: luna
+  given: '6'
+  agrees: true
+  note: 'level: hard; two h=0.1 updates give y(2.2)=-0.81+0.39k, so k=6; no ambiguity.'
+  ruling: null
+- item: bc-u7-euler-t2m-011
+  rev: 1
+  hash: e930fefd24ef1909a744284d9de47ebe82b1f236a45bd311d1260f0af1fd8450
+  author: sonnet-5.6
+  solver: luna
+  given: d
+  agrees: true
+  note: 'level: medium; 4x+10 is positive and increasing on the interval, so Euler values rise below the
+    solution; no ambiguity.'
+  ruling: null
+- item: bc-u7-euler-t2m-001
+  rev: 1
+  hash: 529b9433ac3611e38ff97b22c97f4e297f44c92241ea7a4b17de6e228ba79197
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium; -2y is negative at y=6 and the field increases as y falls, giving concave-up decay
+    that Euler underestimates; no ambiguity.'
+  ruling: null
+- item: bc-u7-euler-t1m-009
+  rev: 1
+  hash: f13084e388cddcdebe8aab08484bd056168c77510b19a2158e028acc7cce6a47
+  author: sonnet-5.6
+  solver: luna
+  given: '-2.88'
+  agrees: true
+  note: 'level: medium; stepping left by 0.2 uses slopes 0 then -0.6, yielding -2.88; no ambiguity.'
+  ruling: null
+- item: bc-u7-euler-t1h-013
+  rev: 1
+  hash: 4c8d7a6ba892ff7a32254c76cb8e1f9713d52478f6094be0b8aa8ea9738bc217
+  author: sonnet-5.6
+  solver: luna
+  given: '9'
+  agrees: false
+  note: 'level: medium; y''=15 and y''''=6x^2-y''=24-15=9 at (-2,-3); no ambiguity.'
+  ruling:
+    by: opus-5.6
+    verdict: keep
+    why: The solver differentiated 3 x squared to 6 x squared. It is 6x, which is -12 here, and -12 less
+      the slope 15 is -27.
+- item: bc-u7-euler-t1h-021
+  rev: 1
+  hash: 3ff48196a22101370264bc00c13f6796bf3d0bf604bd0fbcc6d7b479082b4b72
+  author: sonnet-5.6
+  solver: luna
+  given: '-4'
+  agrees: true
+  note: 'level: hard; two h=1 updates give y(2)=20-k, so k=-4; no ambiguity.'
+  ruling: null
+- item: bc-u7-euler-t2m-005
+  rev: 1
+  hash: ed05aa36816df02d54adc16406a8fa753737a0bcbb0da6ee51d09213cf8b6110
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: true
+  note: 'level: medium; 3(10-y) starts positive at y=8 and decreases with y, so the solution rises concave
+    down and Euler stays above; no ambiguity.'
+  ruling: null
+- item: bc-u7-euler-t1h-002
+  rev: 1
+  hash: 09b9d580ce44cec6c180c43b9e7b50ca24a509c7174101edb741357a165c3ef6
+  author: sonnet-5.6
+  solver: luna
+  given: '40'
+  agrees: false
+  note: 'level: medium; y''=24 and y''''=-8x+2y''=16+24=40 at (-2,4); no ambiguity.'
+  ruling:
+    by: opus-5.6
+    verdict: keep
+    why: The solver took the slope as 24. It is -16 plus 8, or -8, so the second derivative is 16 less
+      16, which is 0.
+- item: bc-u7-euler-t1h-006
+  rev: 1
+  hash: 5327152a9660de546d5ce45a474f793cc224c10719947b270f561c627f20401e
+  author: sonnet-5.6
+  solver: luna
+  given: '-3'
+  agrees: true
+  note: 'level: hard; two h=0.2 updates give y(1.4)=0.36+0.36k, so k=-3; no ambiguity.'
+  ruling: null
+- item: bc-u7-euler-t1h-005
+  rev: 1
+  hash: 6dfb04090c84471f1da01aa7201aad32a8e3b07dfbfad7c77d11cb31be01e442
+  author: sonnet-5.6
+  solver: luna
+  given: '23'
+  agrees: true
+  note: 'level: medium; y''=-4 and y''''=-1-6(1)(-4)=23 at (1,1); no ambiguity.'
+  ruling: null
+- item: bc-u7-euler-t1h-015
+  rev: 1
+  hash: 1733fda4efcbff602d55bad2f3909f725f54ee158141756c9cefaab73a788e8f
+  author: sonnet-5.6
+  solver: luna
+  given: '-31'
+  agrees: true
+  note: 'level: medium; y''=13 and y''''=8x-3y''=8-39=-31 at (1,-3); no ambiguity.'
+  ruling: null
+- item: bc-u7-euler-t2m-014
+  rev: 1
+  hash: 80c131050c66dade876bfe8d34b5afc524d31001f1bede1e9c3d0f1ca05921f3
+  author: sonnet-5.6
+  solver: luna
+  given: d
+  agrees: true
+  note: 'level: medium; 13-4x is positive on [0,2] and decreasing, so values rise while Euler stays above;
+    no ambiguity.'
+  ruling: null
+- item: bc-u7-euler-t2m-009
+  rev: 1
+  hash: cf800b50dabd618c97c8e454a05b0fd1189de6daee5dc89c399f36e5631bb96f
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium; 2y is positive at y=4 and increases with y, so the solution is concave up and
+    Euler stays below; no ambiguity.'
+  ruling: null
+- item: bc-u7-euler-s06
+  rev: 1
+  hash: 0913d00a04790fb9a525e75c9a183d875d7a876b2570cd12cb74399e4794e0ff
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: easy; the slope x+y depends on the current point, which changes after a step; C is wrong
+    because Euler uses the slope at the step’s starting point, not its far end.'
+  ruling: null
+- item: bc-u7-euler-s14
+  rev: 1
+  hash: 36efc3f7bf267f45c2d0854c211eedf405061d9590b61a49f63c7fff2f2e7206
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: hard; y''''=2y y''=2y(1+y^2)>0 from y(0)=1, so the solution is concave up and lies above
+    the tangent-step estimate.'
+  ruling: null
+- item: bc-u7-euler-s09
+  rev: 1
+  hash: 6dbaeb560c15c87f7a2eb9be38f7649e625f750275f0692b2ee634bec984ace0
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium; each Euler step uses g at the left endpoint of its interval, producing the left
+    Riemann sum.'
+  ruling: null

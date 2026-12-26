@@ -1,0 +1,10 @@
+schema_version: 1
+id: rising
+kind: function-graph
+title: Graph of a line
+window: {x: [-4, 4], y: [-12, 4]}
+grid: {step: 1}
+label_every: 2
+scale: 28
+curves:
+  - {id: line, expr: '2*x-4', domain: [-4, 4], label: {text: 'y = g(x)', x: 2, y: -6}}

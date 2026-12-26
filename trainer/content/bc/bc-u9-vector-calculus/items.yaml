@@ -1,0 +1,157 @@
+schema_version: 1
+skill: bc-u9-vector-calculus
+items:
+  - id: bc-u9-vector-calculus-s01
+    rev: 1
+    difficulty: easy
+    est_seconds: 45
+    tags: {lo: [], code: null}
+    passage: null
+    stem:
+      - type: math-display
+        tex: 'r(t) = \left\langle \frac{\sin 3t}{t}, \frac{e^{2t} - 1}{t} \right\rangle'
+      - type: paragraph
+        text: 'What is \(\lim_{t \to 0} r(t)\)?'
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - id: a
+          correct: true
+          content: [{type: math-inline, tex: '\left\langle 3, 2 \right\rangle'}]
+          feedback: 'Each component has its own limit, and the inner factor comes out of each.'
+        - id: b
+          correct: false
+          trap: no-inner-derivative
+          content: [{type: math-inline, tex: '\left\langle 1, 1 \right\rangle'}]
+          feedback: 'These are the limits of \(\frac{\sin t}{t}\) and \(\frac{e^{t} - 1}{t}\). The inner factors are missing.'
+        - id: c
+          correct: false
+          trap: no-inner-derivative
+          content: [{type: math-inline, tex: '\left\langle 3, 1 \right\rangle'}]
+          feedback: 'The first component is right. The second is near \(\frac{2t}{t}\).'
+        - id: d
+          correct: false
+          trap: no-inner-derivative
+          content: [{type: math-inline, tex: '\left\langle 1, 2 \right\rangle'}]
+          feedback: 'The second component is right. The first is near \(\frac{3t}{t}\).'
+    explanation:
+      - type: paragraph
+        text: 'The limit of a vector function is taken one component at a time. Near 0, \(\sin 3t\) behaves like \(3t\) and \(e^{2t} - 1\) like \(2t\).'
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: machine, hook: 'bc._u9_vector_calculus:s01'}
+  - id: bc-u9-vector-calculus-s02
+    rev: 1
+    difficulty: easy
+    est_seconds: 45
+    tags: {lo: [], code: null}
+    passage: null
+    stem:
+      - type: math-display
+        tex: 'r(t) = \left\langle t^{2}, \ln\left(3t - 2\right) \right\rangle'
+      - type: paragraph
+        text: 'What is the second component of \(r''(1)\)?'
+    answer:
+      kind: numeric
+      accept: ['3']
+      tolerance: null
+      entry: plain
+      unit: null
+      near:
+        - {value: '1', trap: no-inner-derivative, feedback: 'The inside \(3t - 2\) brings a factor 3.'}
+        - {value: '2', trap: mixed-components, feedback: 'This is the first component.'}
+        - {value: '0', trap: wrong-order, feedback: 'This is the component of \(r\) itself.'}
+    explanation:
+      - type: math-display
+        tex: '\frac{d}{dt}\ln\left(3t - 2\right) = \frac{3}{3t - 2}, \quad \text{which is } 3 \text{ at } t = 1'
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: machine, hook: 'bc._u9_vector_calculus:s02'}
+  - id: bc-u9-vector-calculus-s03
+    rev: 1
+    difficulty: medium
+    est_seconds: 75
+    tags: {lo: [], code: null}
+    passage: null
+    stem:
+      - type: paragraph
+        text: 'A function \(r\) has \(r''(t) = \left\langle 2t, e^{t} \right\rangle\) and \(r(0) = \left\langle 3, 5 \right\rangle\).'
+      - type: paragraph
+        text: 'What is the second component of \(r(\ln 3)\)?'
+    answer:
+      kind: numeric
+      accept: ['7']
+      tolerance: null
+      entry: plain
+      unit: null
+      near:
+        - {value: '8', trap: wrong-constant, feedback: 'This adds 5 to \(e^{t}\). Since \(e^{0} = 1\), the constant is 4.'}
+        - {value: '3', trap: wrong-constant, feedback: 'This is \(e^{\ln 3}\) with no constant.'}
+    explanation:
+      - type: paragraph
+        text: 'The second component is \(e^{t} + C\) with \(1 + C = 5\), so it is \(e^{t} + 4\). At \(\ln 3\) this is \(3 + 4 = 7\).'
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: machine, hook: 'bc._u9_vector_calculus:s03'}
+  - id: bc-u9-vector-calculus-s04
+    rev: 1
+    difficulty: medium
+    est_seconds: 75
+    tags: {lo: [], code: null}
+    passage: null
+    stem:
+      - type: paragraph
+        text: 'Which of these is \(\int_{0}^{1} \left\langle 3t^{2}, 2e^{2t} \right\rangle dt\)?'
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - id: a
+          correct: true
+          content: [{type: math-inline, tex: '\left\langle 1, e^{2} - 1 \right\rangle'}]
+          feedback: 'Each component is integrated on its own, and both ends are used.'
+        - id: b
+          correct: false
+          trap: wrong-constant
+          content: [{type: math-inline, tex: '\left\langle 1, e^{2} \right\rangle'}]
+          feedback: 'At the lower limit \(e^{0}\) is 1, not 0.'
+        - id: c
+          correct: false
+          trap: wrong-order
+          content: [{type: math-inline, tex: '\left\langle 3, e^{2} - 1 \right\rangle'}]
+          feedback: 'The first component is the integrand at 1, not its integral.'
+        - id: d
+          correct: false
+          trap: wrong-order
+          content: [{type: math-inline, tex: '\left\langle 3, e^{2} \right\rangle'}]
+          feedback: 'The first component is not integrated, and the second has no lower limit.'
+    explanation:
+      - type: math-display
+        tex: '\left\langle t^{3}, e^{2t} \right\rangle \text{ from } 0 \text{ to } 1 = \left\langle 1, e^{2} - 1 \right\rangle'
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: machine, hook: 'bc._u9_vector_calculus:s04'}
+  - id: bc-u9-vector-calculus-s05
+    rev: 1
+    difficulty: hard
+    est_seconds: 150
+    tags: {lo: [], code: null}
+    passage: null
+    stem:
+      - type: paragraph
+        text: 'A function \(r\) has \(r''''(t) = \left\langle 6t, 12t^{2} \right\rangle\), \(r(0) = \left\langle 1, 2 \right\rangle\) and \(r(2) = \left\langle 13, 10 \right\rangle\).'
+      - type: paragraph
+        text: 'What is the first component of \(r''(1)\)?'
+    answer:
+      kind: numeric
+      accept: ['5']
+      tolerance: null
+      entry: plain
+      unit: null
+      near:
+        - {value: '3', trap: wrong-constant, feedback: 'This takes \(r''(0)\) to be 0, but it is not given.'}
+        - {value: '6', trap: wrong-order, feedback: 'This is \(r''''(1)\), or the average rate from 0 to 2.'}
+    explanation:
+      - type: paragraph
+        text: 'The first component is \(t^{3} + ct + d\). From \(r(0)\), \(d = 1\); from \(r(2)\), \(8 + 2c + 1 = 13\), so \(c = 2\).'
+      - type: math-display
+        tex: '3t^{2} + 2, \quad \text{which is } 5 \text{ at } t = 1'
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: machine, hook: 'bc._u9_vector_calculus:s05'}

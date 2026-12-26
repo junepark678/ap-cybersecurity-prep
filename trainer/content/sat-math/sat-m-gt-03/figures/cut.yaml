@@ -1,0 +1,42 @@
+schema_version: 1
+id: cut
+kind: geometry
+title: A segment inside a right triangle
+scale: 22
+points:
+- id: C
+  x: 0
+  y: 0
+  label: C
+- id: A
+  x: 0
+  y: 12
+  label: A
+- id: B
+  x: 16
+  y: 0
+  label: B
+- id: D
+  x: 9
+  y: 0
+  label: D
+segments:
+- from: A
+  to: C
+  label: '12'
+  side: right
+- from: C
+  to: D
+- from: D
+  to: B
+  label: '7'
+  side: right
+- from: B
+  to: A
+- from: A
+  to: D
+angles:
+- at: C
+  from: A
+  to: D
+  right: true

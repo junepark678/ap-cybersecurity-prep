@@ -1,0 +1,136 @@
+schema_version: 1
+skill: bc-u7-exponential-model
+reviews:
+- item: bc-u7-exponential-model-t1m-021
+  rev: 1
+  hash: aa98023849ea705f288bda48e9b2e0c9c05fa4222f4688aec9fb7006a1bd0bb2
+  author: sonnet-5.6
+  solver: luna
+  given: d
+  agrees: true
+  note: 'level: easy; 30 days is two 15-day doubling periods, so the mass is 120(2)^2 = 480 mg.'
+  ruling: null
+- item: bc-u7-exponential-model-t1e-006
+  rev: 1
+  hash: d32bc160d16befb1f5a8d0cfd8ae7b9ba96b4e7b8b346591a6577d67bff2a384
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium; the factor from 0 to 5 hours is 2000/400 = 5, so the model is N(t) = 400(5)^(t/5).'
+  ruling: null
+- item: bc-u7-exponential-model-t2h-024
+  rev: 1
+  hash: 7c73b4c966cc671c30c54e8823ea2679d2cf7df6ba4d8a227ccc278289beb787
+  author: sonnet-5.6
+  solver: luna
+  given: '-229.073'
+  agrees: true
+  note: 'level: hard; y = 200e^(k(t-2)) and e^(2k) = 80/200 = 0.4, hence y(0) = 500 and y''(0) = 250 ln(0.4)
+    = -229.073.'
+  ruling: null
+- item: bc-u7-exponential-model-s01
+  rev: 1
+  hash: f2a7b802b8cb89df77190fa6929d898f54f5cbe80dcb0df7601ab73d59d385bc
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: easy; the coefficient -0.05 means the instantaneous rate is -0.05 times the current mass
+    per day, so the loss rate is 5% of current mass per day.'
+  ruling: null
+- item: bc-u7-exponential-model-t1m-039
+  rev: 1
+  hash: 220ed9d8ce93e1209be6ebc02a077fc7adffa09b93059b2847e1a483272ca939
+  author: sonnet-5.6
+  solver: luna
+  given: '41.589'
+  agrees: true
+  note: 'level: medium; 60e^(0.05t) = 480 gives e^(0.05t) = 8, so t = ln(8)/0.05 = 41.589 days.'
+  ruling: null
+- item: bc-u7-exponential-model-t1h-035
+  rev: 1
+  hash: d084428972e3d669fde3896918f60ed208013bc83931a2f243bdc796626625e8
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: true
+  note: 'level: medium; subtract the equilibrium 20 to get y - 20 = 15e^(-0.02t), matching 20 + 15e^(-0.02t).'
+  ruling: null
+- item: bc-u7-exponential-model-t1e-005
+  rev: 1
+  hash: de478f935c21e9d949e537afb37d52a29a79bc9ea81259b779ad66f70c786e26
+  author: sonnet-5.6
+  solver: luna
+  given: d
+  agrees: true
+  note: 'level: medium; over the 3-hour interval, 150/100 = e^(3k), so k = ln(3/2)/3 per hour.'
+  ruling: null
+- item: bc-u7-exponential-model-t1h-017
+  rev: 1
+  hash: ddfa028965af74db98725c7e65409355fefd875046cb601fb81a9e5571c41777
+  author: sonnet-5.6
+  solver: luna
+  given: '9.31'
+  agrees: true
+  note: 'level: hard; excess temperatures satisfy T - 15 = 69e^(-kt), with e^(-5k) = 40/69, so the 25-degree
+    excess occurs at 5ln(69/25)/ln(69/40) = 9.310 minutes.'
+  ruling: null
+- item: bc-u7-exponential-model-t2e-014
+  rev: 1
+  hash: 3957db46f93fedcd579d20d0fedb1db68f4317daf2b843505c6b386fe7e44d80
+  author: sonnet-5.6
+  solver: luna
+  given: '7'
+  agrees: true
+  note: 'level: easy; 9 years is three half-lives, so 56(1/2)^3=7 grams.'
+  ruling: null
+- item: bc-u7-exponential-model-t2m-012
+  rev: 1
+  hash: 9532fc2c980d71e8ec8887e8374d6bac3d2a2386c4e3d4dbea3528d17ac9398e
+  author: sonnet-5.6
+  solver: luna
+  given: '43.2'
+  agrees: true
+  note: 'level: medium; the four-unit factor is 120/200=0.6, hence at t=12 the value is 200(0.6)^3=43.2;
+    no unit is specified.'
+  ruling: null
+- item: bc-u7-exponential-model-t2e-038
+  rev: 1
+  hash: 27b759eea4e3132875930b318465bae51b88a23cf0d0970b4a87a0984c3dca27
+  author: sonnet-5.6
+  solver: luna
+  given: '320'
+  agrees: true
+  note: 'level: easy; nine hours is three doublings, so 40(2^3)=320 bacteria.'
+  ruling: null
+- item: bc-u7-exponential-model-t2h-027
+  rev: 1
+  hash: 601e187b99e6a7738fcd027f866d577fa4a28a8742b3258f15e529b5b616284c
+  author: sonnet-5.6
+  solver: luna
+  given: '105'
+  agrees: true
+  note: 'level: medium; the excess above 60 falls from 80 to 60 in five units, so it is 45 after ten and
+    y(10)=105; no unit is specified.'
+  ruling: null
+- item: bc-u7-exponential-model-s10
+  rev: 1
+  hash: 0d960d106c2f1e7359f33a0f83295980dac48e342f3e64e232ed573c54c84a6a
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium; both solutions have form initial value times e^(0.3t), preserving the initial
+    ratio 3.'
+  ruling: null
+- item: bc-u7-exponential-model-s08
+  rev: 1
+  hash: b75aafb483de30e1addddf0a22b4a612a0ee547e16281cc5f71430b9fa82628b
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: easy; each successive value is 1.5 times the previous one, which is the equal-step test
+    for an exponential model.'
+  ruling: null

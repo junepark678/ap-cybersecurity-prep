@@ -1,0 +1,60 @@
+schema_version: 1
+skill: bc-u3-implicit
+rev: 1
+title: Implicit differentiation
+minutes: 4
+key_idea:
+  - type: paragraph
+    text: 'Look for \(y\) wherever it appears: it is a function of \(x\), so each term with \(y\) takes a factor \(\frac{dy}{dx}\) from the chain rule.'
+  - type: paragraph
+    text: 'Then decide what is asked. For a slope, put in the point and solve. For a horizontal tangent set the top of \(\frac{dy}{dx}\) to 0, for a vertical one set the bottom to 0, and check the point on the curve.'
+  - type: math-display
+    tex: '\frac{d}{dx}\left(y^{n}\right) = ny^{n-1}\frac{dy}{dx}'
+worked:
+  - prompt:
+      - type: paragraph
+        text: 'Find an equation of the tangent line to \(x^{2} + 3y^{2} = 7\) at \((2, 1)\).'
+    steps:
+      - do: [{type: paragraph, text: 'Differentiate both sides: \(2x + 6y\frac{dy}{dx} = 0\).'}]
+        why: 'The term \(3y^{2}\) is a function of \(y\), so it takes the factor \(\frac{dy}{dx}\). The constant 7 gives 0.'
+      - do: [{type: paragraph, text: 'Put in \((2, 1)\): \(4 + 6\frac{dy}{dx} = 0\), so \(\frac{dy}{dx} = -\frac{2}{3}\).'}]
+        why: 'With numbers in place, the algebra is short.'
+      - do: [{type: paragraph, text: 'Use the point and the slope: \(y - 1 = -\frac{2}{3}\left(x - 2\right)\).'}]
+        why: 'A line needs a point on it and its slope.'
+    answer: [{type: math-display, tex: 'y - 1 = -\frac{2}{3}\left(x - 2\right)'}]
+  - prompt:
+      - type: paragraph
+        text: 'Which of these is \(\frac{dy}{dx}\) for \(\sin y = xy\)?'
+      - type: paragraph
+        text: '1. \(\frac{y}{\cos y - x}\)'
+      - type: paragraph
+        text: '2. \(\frac{y}{\cos y}\)'
+      - type: paragraph
+        text: '3. \(\frac{x + y}{\cos y}\)'
+      - type: paragraph
+        text: '4. \(\frac{y}{1 - x}\)'
+    steps:
+      - do: [{type: paragraph, text: 'Differentiate: \(\cos y\frac{dy}{dx} = y + x\frac{dy}{dx}\).'}]
+        why: 'The left side takes the chain factor. The right side is a product.'
+      - do: [{type: paragraph, text: 'Collect the terms with \(\frac{dy}{dx}\): \(\left(\cos y - x\right)\frac{dy}{dx} = y\). That is choice 1.'}]
+        why: 'Every term with \(\frac{dy}{dx}\) goes to one side before dividing.'
+      - do: [{type: paragraph, text: 'Choice 2 has lost the term \(x\frac{dy}{dx}\), and choice 3 also gets the product wrong.'}]
+        why: 'The product \(xy\) gives \(y + x\frac{dy}{dx}\), not \(y\) alone and not \(x + y\).'
+      - do: [{type: paragraph, text: 'Choice 4 comes from writing \(\frac{dy}{dx} = y + x\frac{dy}{dx}\).'}]
+        why: 'The derivative of \(\sin y\) is \(\cos y\frac{dy}{dx}\), not \(\frac{dy}{dx}\).'
+    answer: [{type: paragraph, text: 'Choice 1.'}]
+traps:
+  - id: chain-factor
+    wrong: 'Differentiate a term in \(y\) as if it were a term in \(x\).'
+    right: 'Multiply by \(\frac{dy}{dx}\), and by the derivative of anything inside.'
+  - id: product-rule
+    wrong: 'Differentiate a product of \(x\) and \(y\) one factor at a time, or keep one term.'
+    right: 'Write both terms: each factor is differentiated while the other stays.'
+  - id: solving-slip
+    wrong: 'Lose a sign, keep the constant, or divide the wrong way when solving.'
+    right: 'A constant gives 0. Move the other terms across, then divide by the bracket.'
+  - id: point-slip
+    wrong: 'Set the wrong part to 0, or give the wrong coordinate or point.'
+    right: 'Horizontal: top is 0. Vertical: bottom is 0. Check the point on the curve and read what is asked.'
+checks: [bc-u3-implicit-s04, bc-u3-implicit-s03]
+see_also: []

@@ -38,6 +38,69 @@ worked:
       - do: [{type: paragraph, text: "Test each choice. Waiting for more time holds on to the idea just tested. “Put people off” would mean less practice, not equal. Nothing shows what keen users find annoying."}]
         why: "A surprising result has to change the conclusion, and only so far as it reaches."
     answer: [{type: paragraph, text: "the users who chose reminders were already keener to practice"}]
+more:
+  - level: easy
+    prompt:
+      - {type: paragraph, text: "A ripe banana gives off a gas that makes other fruit soften sooner. Lea puts one hard pear in a paper bag with a ripe banana, and a second pear, picked from the same tree on the same day, in a bag by itself. She leaves both bags on one shelf. It is therefore likely that ______"}
+      - {type: paragraph, text: "Which choice most logically completes the text?"}
+      - {type: paragraph, text: "1. the pear in the bag by itself will never soften at all"}
+      - {type: paragraph, text: "2. the pear beside the banana will soften first"}
+      - {type: paragraph, text: "3. the banana will stay ripe longer beside the pear"}
+      - {type: paragraph, text: "4. both pears will soften on the very same day"}
+    steps:
+      - do: [{type: paragraph, text: "Put the two facts together: the banana gives off the gas, and only one pear shares its bag."}]
+        why: "The pears match in tree, day and shelf, so the banana is what differs."
+      - do: [{type: paragraph, text: "Test each choice. “Never soften” goes far past “sooner.” Nothing is said about what a pear does to a banana. “The same day” ignores the gas."}]
+        why: "One goes too far, one is a guess and one drops a fact."
+    answer: [{type: paragraph, text: "2. the pear beside the banana will soften first"}]
+  - level: medium
+    prompt:
+      - {type: paragraph, text: "A certain vine flowers only in a year that has had both a hard winter and a wet spring. The one on Mr. Abara’s wall flowered last year. It has not flowered this year, although this spring was every bit as wet as the last. Assuming the rule holds for his vine, it follows that ______"}
+      - {type: paragraph, text: "Which choice most logically completes the text?"}
+      - {type: paragraph, text: "1. the winter just past was not a hard one"}
+      - {type: paragraph, text: "2. the winter that came before last year’s flowers was a hard one"}
+      - {type: paragraph, text: "3. a wet spring is enough to bring the vine into flower"}
+      - {type: paragraph, text: "4. the vine will flower next year if the winter is hard"}
+    steps:
+      - do: [{type: paragraph, text: "Read which way the rule runs. “Only in” names what flowering needs. It does not promise flowers whenever both come."}]
+        why: "A need can be met and the thing still not happen."
+      - do: [{type: paragraph, text: "Use the year in which it flowered. Flowers mean that both needs were met, so the winter before them was hard."}]
+        why: "From a result you may reason back to everything it needs."
+      - do: [{type: paragraph, text: "Test the others. A year without flowers proves nothing about its winter: something else may have gone wrong. A wet spring alone left the vine bare this year. Next year needs a wet spring too, and even both would be no promise."}]
+        why: "Each of these treats what the vine needs as if it were all the vine needs."
+    answer: [{type: paragraph, text: "2. the winter that came before last year’s flowers was a hard one"}]
+  - level: hard
+    prompt:
+      - {type: paragraph, text: "A rehearsal room used to ring with echoes. In one week it was given both heavy curtains and a thick carpet, and the echoes stopped. Months later the carpet was taken away for cleaning while the curtains stayed up, and the room remained as quiet as before. Nothing else in the room had been changed. This suggests that ______"}
+      - {type: paragraph, text: "Which choice most logically completes the text?"}
+      - {type: paragraph, text: "1. the carpet had no effect at all on the echoes when it was first laid"}
+      - {type: paragraph, text: "2. the curtains alone would have stopped the echoes in an empty room of any size"}
+      - {type: paragraph, text: "3. heavy curtains absorb more sound than any thick carpet can manage"}
+      - {type: paragraph, text: "4. the carpet is not needed to keep the echoes away while the curtains hang"}
+    steps:
+      - do: [{type: paragraph, text: "Name what the second event changed: the carpet left, the curtains stayed, the quiet remained."}]
+        why: "That is a direct test of whether the carpet is needed."
+      - do: [{type: paragraph, text: "Test the first choice. The carpet might have helped even though the curtains are enough without it."}]
+        why: "Not being needed is weaker than having done nothing."
+      - do: [{type: paragraph, text: "Test the others. One jumps from this room to every room. One ranks two materials, but the carpet was never tried alone."}]
+        why: "A result in one room, with one test, reaches only so far."
+    answer: [{type: paragraph, text: "4. the carpet is not needed to keep the echoes away while the curtains hang"}]
+  - level: hard
+    prompt:
+      - {type: paragraph, text: "A museum counted more visits this year than last. It records separately the visits made with school groups, and these fell. Every visit is counted once, as either a school visit or some other kind, and the way of counting did not change. It follows that ______"}
+      - {type: paragraph, text: "Which choice most logically completes the text?"}
+      - {type: paragraph, text: "1. visits outside school groups rose by more than the total did"}
+      - {type: paragraph, text: "2. every other kind of visit to the museum rose during the year"}
+      - {type: paragraph, text: "3. teachers have come to think less well of the museum than before"}
+      - {type: paragraph, text: "4. the museum now depends less on the money that schools pay it"}
+    steps:
+      - do: [{type: paragraph, text: "Split the total into its two parts: school visits and all the rest."}]
+        why: "The text says that every visit falls into just one of them."
+      - do: [{type: paragraph, text: "The total rose while one part fell, so the other part must have made up the fall and then added the rise."}]
+        why: "That is the step which combines both facts."
+      - do: [{type: paragraph, text: "Test the others. “Every other kind” could hide one kind that fell. Nothing tells what teachers think. Nothing mentions what anyone pays."}]
+        why: "“The rest” rose as a whole, which says nothing about each piece of it."
+    answer: [{type: paragraph, text: "1. visits outside school groups rose by more than the total did"}]
 traps:
   - id: one-step-further
     wrong: "Stretching a finding to a cause, amount or general rule that the facts do not reach."

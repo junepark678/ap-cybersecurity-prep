@@ -1,0 +1,204 @@
+schema_version: 1
+skill: bc-u3-inverse
+items:
+  - id: bc-u3-inverse-s01
+    rev: 1
+    difficulty: easy
+    est_seconds: 40
+    tags: {lo: [], code: null}
+    passage: null
+    stem:
+      - type: paragraph
+        text: 'The function \(f\) is differentiable, with \(f''(x) > 0\) for every \(x\), and \(g\) is its inverse.'
+      - type: paragraph
+        text: 'Which of these is \(g''(x)\)?'
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - id: a
+          correct: true
+          content: [{type: math-inline, tex: '\frac{1}{f''\left(g(x)\right)}'}]
+          feedback: 'Differentiate \(f\left(g(x)\right) = x\) by the chain rule and solve for \(g''(x)\).'
+        - id: b
+          correct: false
+          trap: wrong-point
+          content: [{type: math-inline, tex: '\frac{1}{f''\left(x\right)}'}]
+          feedback: 'The slope of \(f\) is needed at \(g(x)\), the input of \(f\) that gives \(x\), not at \(x\).'
+        - id: c
+          correct: false
+          trap: no-reciprocal
+          content: [{type: math-inline, tex: 'f''\left(g(x)\right)'}]
+          feedback: 'The graphs are mirror images, so the two slopes are reciprocals, not equal.'
+        - id: d
+          correct: false
+          content: [{type: math-inline, tex: '-\frac{f''\left(x\right)}{\left(f(x)\right)^{2}}'}]
+          feedback: 'This is the derivative of \(\frac{1}{f(x)}\). The inverse function is not the reciprocal.'
+    explanation:
+      - type: math-display
+        tex: 'f\left(g(x)\right) = x, \quad f''\left(g(x)\right) g''(x) = 1'
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: machine, hook: 'bc._u3_inverse:s01'}
+  - id: bc-u3-inverse-s02
+    rev: 1
+    difficulty: easy
+    est_seconds: 60
+    tags: {lo: [], code: null}
+    passage: null
+    stem:
+      - type: paragraph
+        text: 'Let \(g\) be the inverse of the function below.'
+      - type: math-display
+        tex: 'f(x) = x^{3} + 2x + 1'
+      - type: paragraph
+        text: 'What is \(g''(4)\)?'
+    answer:
+      kind: numeric
+      accept: ['1/5']
+      tolerance: null
+      entry: plain
+      unit: null
+      near:
+        - {value: '1/50', trap: wrong-point, feedback: 'This reads \(f''\) at 4. It is read at \(g(4)\), the number that \(f\) takes to 4.'}
+        - {value: '5', trap: no-reciprocal, feedback: 'This is \(f''(1)\). The slope of the inverse is 1 over it.'}
+        - {value: '-1/5', trap: no-reciprocal, feedback: 'The derivative of an inverse has no minus sign.'}
+    explanation:
+      - type: paragraph
+        text: 'Trying small numbers, \(f(1) = 4\), so \(g(4) = 1\). Then \(f''(x) = 3x^{2} + 2\) gives \(f''(1) = 5\).'
+      - type: math-display
+        tex: 'g''(4) = \frac{1}{f''(1)} = \frac{1}{5}'
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: machine, hook: 'bc._u3_inverse:s02'}
+  - id: bc-u3-inverse-s03
+    rev: 1
+    difficulty: medium
+    est_seconds: 70
+    tags: {lo: [], code: null}
+    passage: null
+    stem:
+      - type: paragraph
+        text: 'The function \(f\) is increasing and differentiable, and \(g\) is its inverse. The line tangent to the graph of \(g\) at the point \((7, 2)\) is shown below.'
+      - type: math-display
+        tex: 'y = 2 + \frac{x - 7}{4}'
+      - type: paragraph
+        text: 'What is \(f''(2)\)?'
+    answer:
+      kind: numeric
+      accept: ['4']
+      tolerance: null
+      entry: plain
+      unit: null
+      near:
+        - {value: '1/4', trap: no-reciprocal, feedback: 'This is the slope of \(g\). The slope of \(f\) at the matching point is its reciprocal.'}
+        - {value: '1/7', trap: wrong-point, feedback: 'The slope comes from the line, not from the coordinates of the point.'}
+        - {value: '-4', trap: no-reciprocal, feedback: 'The slopes of a function and its inverse have the same sign.'}
+    explanation:
+      - type: paragraph
+        text: 'The graph of \(g\) passes through \((7, 2)\) with slope \(\frac{1}{4}\), so the graph of \(f\) passes through \((2, 7)\) with slope 4.'
+      - type: math-display
+        tex: 'f''(2) = \frac{1}{g''(7)} = 4'
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: machine, hook: 'bc._u3_inverse:s03'}
+  - id: bc-u3-inverse-s04
+    rev: 1
+    difficulty: hard
+    est_seconds: 110
+    tags: {lo: [], code: null}
+    passage: null
+    stem:
+      - type: paragraph
+        text: 'Let \(g\) be the inverse of the function below, and let \(h(x) = \left(g(x)\right)^{3}\).'
+      - type: math-display
+        tex: 'f(x) = x^{3} + 3x - 2'
+      - type: paragraph
+        text: 'What is \(h''(2)\)?'
+    answer:
+      kind: numeric
+      accept: ['1/2']
+      tolerance: null
+      entry: plain
+      unit: null
+      near:
+        - {value: '1/5', trap: wrong-point, feedback: 'This reads \(f''\) at 2. It is read at \(g(2) = 1\).'}
+        - {value: '18', trap: no-reciprocal, feedback: 'The derivative of \(g\) is 1 over \(f''(1) = 6\).'}
+        - {value: '3', trap: missing-rule, feedback: 'The chain rule also needs \(g''(2)\), the derivative of what is inside the cube.'}
+    explanation:
+      - type: paragraph
+        text: '\(f(1) = 2\), so \(g(2) = 1\), and \(f''(1) = 6\) gives \(g''(2) = \frac{1}{6}\).'
+      - type: math-display
+        tex: 'h''(2) = 3\left(g(2)\right)^{2} g''(2) = \frac{1}{2}'
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: machine, hook: 'bc._u3_inverse:s04'}
+  - id: bc-u3-inverse-s05
+    rev: 1
+    difficulty: medium
+    est_seconds: 75
+    tags: {lo: [], code: null}
+    passage: null
+    stem:
+      - type: paragraph
+        text: 'The function below is increasing, and \(g\) is its inverse.'
+      - type: math-display
+        tex: 'f(x) = x^{3} - 3x^{2} + 3x + 4'
+      - type: paragraph
+        text: 'Which of these is true of the graph of \(g\)?'
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - id: a
+          correct: true
+          content: [{type: paragraph, text: 'It has a vertical tangent line at \((5, 1)\).'}]
+          feedback: 'The graph of \(f\) is level at \((1, 5)\). Reflected in the line \(y = x\), a level line becomes an upright one.'
+        - id: b
+          correct: false
+          trap: no-reciprocal
+          content: [{type: paragraph, text: 'It has a horizontal tangent line at \((5, 1)\).'}]
+          feedback: 'The slope of \(g\) is 1 over the slope of \(f\). Where \(f\) is level, \(g\) is upright, not level.'
+        - id: c
+          correct: false
+          trap: wrong-point
+          content: [{type: paragraph, text: 'It has a vertical tangent line at \((1, 5)\).'}]
+          feedback: '\((1, 5)\) is on the graph of \(f\). On the graph of \(g\) the coordinates are exchanged.'
+        - id: d
+          correct: false
+          trap: wrong-point
+          content: [{type: paragraph, text: 'It has a horizontal tangent line at \((1, 5)\).'}]
+          feedback: 'This is true of the graph of \(f\). The question asks about its inverse.'
+    explanation:
+      - type: paragraph
+        text: '\(f''(x) = 3\left(x - 1\right)^{2}\) is 0 at \(x = 1\), where \(f(1) = 5\). So \(f\) has a level tangent line at \((1, 5)\), and \(g\) has an upright one at \((5, 1)\): \(g''(5)\) does not exist.'
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: machine, hook: 'bc._u3_inverse:s05'}
+  - id: bc-u3-inverse-s06
+    rev: 1
+    difficulty: medium
+    est_seconds: 80
+    tags: {lo: [], code: null}
+    passage: null
+    stem:
+      - type: figure
+        src: figures/two-segment-function.svg
+        sha256: 07352988ca9c32bf3abcf70aad56f926fca803cf18b9c016acfe279727b3e8fd
+        alt: 'Graph of an increasing function f made of two straight segments, from (0, 1) to (2, 7) and from (2, 7) to (8, 10).'
+        long_description: 'On a grid with x from -1 to 9 and y from -1 to 11, the graph of f starts at (0, 1), rises in a straight segment to (2, 7), and then rises less steeply in a straight segment to (8, 10).'
+        caption: 'The graph of f.'
+      - type: paragraph
+        text: 'The graph of \(f\) is shown, and \(g\) is the inverse of \(f\). What is \(g''(4)\)?'
+    answer:
+      kind: numeric
+      accept: ['1/3']
+      tolerance: '0.001'
+      entry: plain
+      unit: null
+      near:
+        - {value: '2', trap: wrong-point, feedback: 'This takes the slope of \(f\) at \(x = 4\). The 4 is a value of \(f\): find the point of the graph at height 4.'}
+        - {value: '3', trap: no-reciprocal, feedback: 'This is the slope of \(f\) there. The slope of \(g\) is 1 over it.'}
+        - {value: '1/2', trap: wrong-point, feedback: 'This is the slope of \(f\) at \(x = 4\), where the height 4 is wanted.'}
+    explanation:
+      - type: paragraph
+        text: 'The graph is at height 4 when \(x = 1\), so \(g(4) = 1\). The segment there rises 6 over 2, so \(f''(1) = 3\).'
+      - type: math-display
+        tex: 'g''(4) = \frac{1}{f''(1)} = \frac{1}{3}'
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: machine, hook: 'bc._u3_inverse:s06'}

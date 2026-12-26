@@ -1,0 +1,28 @@
+schema_version: 1
+id: courier
+kind: line-graph
+title: A courier's trip
+x_label: Time (minutes)
+y_label: Distance traveled (km)
+y:
+  min: 0
+  max: 13
+  step: 1
+categories:
+- '0'
+- '10'
+- '20'
+- '30'
+- '40'
+- '50'
+series:
+- id: s0
+  label: Distance
+  values:
+  - 0
+  - 3
+  - 6
+  - 6
+  - 6
+  - 12
+scale: 26

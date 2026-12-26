@@ -43,6 +43,144 @@ worked:
   answer:
   - type: paragraph
     text: Move rule 2 above rule 1.
+more:
+- level: easy
+  prompt:
+  - type: paragraph
+    text: A rule reads “Allow inbound TCP port 443 from ALL;”. Whose requests does its source cover?
+  - type: paragraph
+    text: 1. The requests of computers inside the office alone
+  - type: paragraph
+    text: 2. The requests of the computer named in the rule above
+  - type: paragraph
+    text: 3. The requests from any source address
+  - type: paragraph
+    text: 4. The requests from each port on one computer
+  steps:
+  - do:
+    - type: paragraph
+      text: 'Read the last field: it is the source.'
+    why: ALL means that no address is ruled out.
+  - do:
+    - type: paragraph
+      text: The port is named separately, as 443.
+    why: Other rules do not lend this one a source.
+  answer:
+  - type: paragraph
+    text: 3. The requests from any source address
+- level: medium
+  prompt:
+  - type: paragraph
+    text: 'An outbound list reads: rule 1, deny any traffic to destination 203.0.113.70; rule 2, allow any traffic.
+      A PC inside opens a web page at 203.0.113.70 on TCP port 443. What happens?'
+  - type: paragraph
+    text: 1. Rule 1 denies it
+  - type: paragraph
+    text: 2. Rule 2 allows it, as it is web traffic
+  - type: paragraph
+    text: 3. Rule 1 is skipped, as it names no port
+  - type: paragraph
+    text: 4. Both rules fit, so the allow wins
+  steps:
+  - do:
+    - type: paragraph
+      text: 'Read rule 1’s criterion: a destination address.'
+    why: A rule can test an address at either end.
+  - do:
+    - type: paragraph
+      text: The page is at that address, so rule 1 fits and the list stops.
+    why: A rule that names no port fits any port.
+  answer:
+  - type: paragraph
+    text: 1. Rule 1 denies it
+- level: hard
+  prompt:
+  - type: paragraph
+    text: A stateless firewall’s inbound list reads “Allow inbound TCP port 443 from ALL; Deny inbound ALL ALL
+      from ALL;”. The office’s own web server works, yet an office PC’s browsing fails. Why?
+  - type: paragraph
+    text: 1. The PC’s request is inbound, so the deny rule takes it
+  - type: paragraph
+    text: 2. Port 443 is kept for the office’s own web server
+  - type: paragraph
+    text: 3. The list holds no rule for the PC’s browser program
+  - type: paragraph
+    text: 4. The reply comes to the PC’s own port, not to 443
+  steps:
+  - do:
+    - type: paragraph
+      text: Follow the two halves. The request goes out, and the reply comes in.
+    why: Only the reply is judged by the inbound list.
+  - do:
+    - type: paragraph
+      text: A reply is addressed to the port the PC sent from, which is not 443.
+    why: Rule 1 does not fit it, so rule 2 denies it.
+  - do:
+    - type: paragraph
+      text: A stateless firewall keeps no note of the request.
+    why: Nothing tells it that this packet was asked for.
+  answer:
+  - type: paragraph
+    text: 4. The reply comes to the PC’s own port, not to 443
+- level: hard
+  prompt:
+  - type: paragraph
+    text: 'An infected PC, 10.63.61.9, calls out on TCP port 443. The outbound list reads: rule 1, allow TCP port
+      443 from 10.63.61.0/24; rule 2, deny ALL from ALL. The others must keep browsing. Which change stops the
+      infected PC?'
+  - type: paragraph
+    text: 1. Add an inbound deny for 10.63.61.9 above rule 1
+  - type: paragraph
+    text: 2. Add an outbound deny for 10.63.61.9 above rule 1
+  - type: paragraph
+    text: 3. Add an outbound deny for 10.63.61.9 below rule 1
+  - type: paragraph
+    text: 4. Delete rule 1, so that rule 2 decides
+  steps:
+  - do:
+    - type: paragraph
+      text: 'Name the direction: the PC opens connections that leave.'
+    why: An inbound rule is passed over for them.
+  - do:
+    - type: paragraph
+      text: Put the narrow deny where it is read before the block’s allow rule.
+    why: Below rule 1 it is never reached for port 443.
+  - do:
+    - type: paragraph
+      text: 'Check the others: they miss the new rule and fit rule 1.'
+    why: Deleting rule 1 would stop them too.
+  answer:
+  - type: paragraph
+    text: 2. Add an outbound deny for 10.63.61.9 above rule 1
+- level: hard
+  prompt:
+  - type: paragraph
+    text: A firewall allows what fits no rule. Its inbound list ends “Deny inbound TCP ALL from ALL;”, and its
+      writer meant that rule to stop everything not allowed above it. Which packet still gets in?
+  - type: paragraph
+    text: 1. A TCP packet to port 22 from outside
+  - type: paragraph
+    text: 2. A TCP packet to port 80 from outside
+  - type: paragraph
+    text: 3. A UDP packet to port 53 from outside
+  - type: paragraph
+    text: 4. A TCP packet to port 3389 from inside
+  steps:
+  - do:
+    - type: paragraph
+      text: 'Read the last rule’s protocol: it names TCP.'
+    why: A rule fits only when each field fits.
+  - do:
+    - type: paragraph
+      text: A UDP packet fits no TCP rule.
+    why: So the default decides, and this default allows.
+  - do:
+    - type: paragraph
+      text: Name ALL as the protocol, or set the default to deny.
+    why: Either one does what the writer meant.
+  answer:
+  - type: paragraph
+    text: 3. A UDP packet to port 53 from outside
 traps:
 - id: order-ignored
   wrong: Judge a rule without asking what stands above it.

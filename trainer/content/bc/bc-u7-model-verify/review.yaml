@@ -1,0 +1,221 @@
+schema_version: 1
+skill: bc-u7-model-verify
+reviews:
+- item: bc-u7-model-verify-t2h-001
+  rev: 1
+  hash: 91bf9e05fc4ec1c58c53f56ad9de9321531e29c835d5c25e4b29e7fc74afee1b
+  author: sonnet-5.6
+  solver: luna
+  given: '-1.25'
+  agrees: true
+  note: 'level: hard; substitution gives -4Ax + A - 4B = 20x; A = -5 and A - 4B = 0, hence B = -1.25.'
+  ruling: null
+- item: bc-u7-model-verify-s02
+  rev: 1
+  hash: 762c3c5f4e8bbbf546046a522cd368ccd32da4d6fdbab7bda4037c4d8fda50f8
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: easy; inverse proportionality to r^2 gives magnitude k/r^2 and melting makes dr/dt negative,
+    matching -k/r^2.'
+  ruling: null
+- item: bc-u7-model-verify-s04
+  rev: 1
+  hash: 6e754dfdd4a6d8441f5f27e6dd71287d43760c9c6597148a984770f774b3fdde
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium; births minus natural deaths contribute cF, and equilibrium at F = 5000 gives 5000c
+    = 200, so dF/dt = 0.04F - 200.'
+  ruling: null
+- item: bc-u7-model-verify-t2h-021
+  rev: 1
+  hash: 88025f94795f9541bf2953c8997a6f8b834b61a3b1433fe04204e65c0008c2fd
+  author: sonnet-5.6
+  solver: luna
+  given: '-0.6'
+  agrees: true
+  note: 'level: hard; substitution gives -5Ax + A - 5B = 15x; A = -3 and A - 5B = 0, so B = -0.6.'
+  ruling: null
+- item: bc-u7-model-verify-t1e-015
+  rev: 1
+  hash: e6e89cf6ba2faafa09730e256b154890619a9704dcc1828e75024eed7e80d9a6
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: true
+  note: 'level: easy; differentiating y = 7 + Ce^(2x) gives y'' = 2Ce^(2x) = 2(y - 7).'
+  ruling: null
+- item: bc-u7-model-verify-s01
+  rev: 1
+  hash: 3d41e4469ba07cd49394324870d396ba4e7e67e29bd0e4b1a38492cc834f2523
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: easy; temperature above 20 falls at a rate proportional to its positive excess, so dT/dt
+    = -k(T - 20).'
+  ruling: null
+- item: bc-u7-model-verify-t2h-024
+  rev: 1
+  hash: 4b731b837ac039f5f7baf3a376a431be4a6f4cfea2e880145987e8106903f540
+  author: sonnet-5.6
+  solver: luna
+  given: '-1.4'
+  agrees: true
+  note: 'level: hard; substitution yields 5Ax + A + 5B = 35x; matching coefficients gives A = 7 and A
+    + 5B = 0, hence B = -1.4.'
+  ruling: null
+- item: bc-u7-model-verify-t2h-011
+  rev: 1
+  hash: 82ecc05386941d1c36f2d2580b8961007d17ad80a012e49ca6db6712d1a8bf82
+  author: sonnet-5.6
+  solver: luna
+  given: '0.5'
+  agrees: true
+  note: 'level: hard; substitution gives 2Ax + A + 2B = -2x; A = -1 and A + 2B = 0, so B = 0.5.'
+  ruling: null
+- item: bc-u7-model-verify-t1e-005
+  rev: 1
+  hash: 70816d14c906224189ff3ad6faba99c1aa556a3c8ffe0fa670f3d440803095b7
+  author: sonnet-5.6
+  solver: luna
+  given: d
+  agrees: true
+  note: 'level: easy; differentiating y = -8 + Ce^(3x) yields y'' = 3Ce^(3x) = 3(y + 8).'
+  ruling: null
+- item: bc-u7-model-verify-s03
+  rev: 1
+  hash: eaafba9f38eb1f142e70987dbf1c9efbde61a95f3b462b961e71bef09b045229
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium; the heard and not-heard counts are N and 900 - N, so a positive proportional rate
+    is kN(900 - N).'
+  ruling: null
+- item: bc-u7-model-verify-t1m-021
+  rev: 1
+  hash: 7c0fe36c2e0625d80bbc28f92005d5ea64e4d007f42ff07b6344b5c3c0ee2ba8
+  author: sonnet-5.6
+  solver: luna
+  given: d
+  agrees: true
+  note: 'level: medium; separate y dy=3x dx to get y^2-3x^2=C; the implicit relation is the requested
+    equation.'
+  ruling: null
+- item: bc-u7-model-verify-t2e-017
+  rev: 1
+  hash: 40a5ae3151945621d664fbf3e6b5d34a6b66aac41728110f5da6dc612aa2f29b
+  author: sonnet-5.6
+  solver: luna
+  given: '-10'
+  agrees: true
+  note: 'level: easy; for y=e^(kx), substitution gives (4k+40)e^(kx)=0, hence k=-10.'
+  ruling: null
+- item: bc-u7-model-verify-t2h-040
+  rev: 1
+  hash: faf3196415ae8203ca5fb1bafff4652424324eb08f0c3bb8522e5c4783811f12
+  author: sonnet-5.6
+  solver: luna
+  given: '-5'
+  agrees: true
+  note: 'level: medium; matching coefficients in A-2(Ax+B)=2x+9 gives A=-1 and then B=-5.'
+  ruling: null
+- item: bc-u7-model-verify-t2m-011
+  rev: 1
+  hash: 2968fd26cb17c79462ee00c0e40c6a9e645a501cd2ab907123734491ecb20d52
+  author: sonnet-5.6
+  solver: luna
+  given: '2.5'
+  agrees: true
+  note: 'level: medium; y double-prime=-k^2 sin(kx), so 100-16k^2=0 and the positive k is 5/2.'
+  ruling: null
+- item: bc-u7-model-verify-t2m-019
+  rev: 1
+  hash: f9d652e0cffaab74c8cdf1e18ad35d3d8788850448222d6540680aeb965a6e9a
+  author: sonnet-5.6
+  solver: luna
+  given: '13'
+  agrees: true
+  note: 'level: medium; substituting y=x^k gives 4k(k-1)=624, so k(k-1)=156 and the positive root is 13.'
+  ruling: null
+- item: bc-u7-model-verify-t1h-018
+  rev: 1
+  hash: b8037a42802e8d3b140a3d567d43af68c9b84f22b6aa10187a8dce44f840ab80
+  author: sonnet-5.6
+  solver: luna
+  given: d
+  agrees: false
+  note: 'level: medium; integrating y dy=-x dx and choosing the negative branch from y(0)=-2 gives y=-sqrt(x^2+4).'
+  ruling:
+    by: opus-5.6
+    verdict: keep
+    why: A sign slip of the solver. From y dy = -x dx it follows that y squared is 4 less x squared, not
+      x squared plus 4.
+- item: bc-u7-model-verify-t2e-026
+  rev: 1
+  hash: fd104af933786f51134fa06d3a0582561841d3397e6ab4a3af44ee2ad485d456
+  author: sonnet-5.6
+  solver: luna
+  given: '-2'
+  agrees: true
+  note: 'level: easy; substituting y=x^k gives (4k+8)x^k=0 for x>0, hence k=-2.'
+  ruling: null
+- item: bc-u7-model-verify-t1m-010
+  rev: 1
+  hash: 24adf807d181ad72cbe37c0fc35a6aef4de93ef7fcd437875fd4bcda174b2288
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: true
+  note: 'level: hard; solving the linear equation gives y=Ce^(-x)-5x+5, which differentiates to -y-5x.'
+  ruling: null
+- item: bc-u7-model-verify-s10
+  rev: 1
+  hash: fcf4333d48fa64599feedc9ae1def4de31c24229720db49a1655c942ba2a52a3
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium; for a fixed shape, surface area scales as V^(2/3), and volume is decreasing.'
+  ruling: null
+- item: bc-u7-model-verify-s13
+  rev: 1
+  hash: fe9b6a2af7d0057c9727d2d23b171612b427b8251c23e7f5d143a723bb6ac29d
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium; differentiation gives y''=-x/y only where y is defined and nonzero, namely -2<x<2.'
+  ruling: null
+- item: bc-u7-model-verify-s16
+  rev: 1
+  hash: 8339ded086b77a820520f696e7e368ffe4be16fb3fa6b56aff97265585ceb980
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium; at the stated minimum x=-1 the slope is 0, but the graph gives y about -0.37,
+    contradicting y''=y.'
+  ruling: null
+- item: bc-u7-model-verify-s09
+  rev: 1
+  hash: a3f4f471e4e92ea342665befdf9f3efec2e739d86ce30d983b787f0fe53da25b
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: easy; at x = 2 the proposed function has y = 3 and y-prime = 4, while 2xy = 12.'
+  ruling: null
+- item: bc-u7-model-verify-s12
+  rev: 1
+  hash: f014bf3ea03c7ae227475b8281fda15c2ed7b276b89c043d575bf6e6760dbcfb
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: easy; differentiating gives -1/(x + c)^2, exactly -y^2 for every c on its domain.'
+  ruling: null

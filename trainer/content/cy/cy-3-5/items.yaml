@@ -633,3 +633,1966 @@ items:
     author: sonnet-5.6
   check:
     kind: blind
+- id: cy-3-5-s11
+  rev: 1
+  difficulty: easy
+  est_seconds: 40
+  tags:
+    lo:
+    - 3.5.A
+    code: 3.A
+  passage:
+  - type: paragraph
+    text: A bus depot has two network sensors. One morning both record the same flood of requests.
+  - type: log
+    rows:
+    - n: 1
+      text: '09:41 sensor-1: flood, 10.63.6.44'
+    - n: 2
+      text: '09:41 sensor-1: alert sent'
+    - n: 3
+      text: '09:41 sensor-2: flood, 10.63.6.44'
+    - n: 4
+      text: '09:41 sensor-2: alert sent'
+    - n: 5
+      text: '09:41 sensor-2: 10.63.6.44 blocked'
+  stem:
+  - type: paragraph
+    text: Which sensor is acting as a NIPS here?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: false
+      content:
+      - type: paragraph
+        text: sensor-1
+      feedback: sensor-1 reports the flood and does nothing to it, which is a NIDS’s job.
+    - id: b
+      correct: true
+      content:
+      - type: paragraph
+        text: sensor-2
+      feedback: It reports the flood and then acts against it by blocking the source.
+    - id: c
+      correct: false
+      content:
+      - type: paragraph
+        text: Both sensors
+      feedback: Sending an alert is not enough. A NIPS does something about the attack.
+    - id: d
+      correct: false
+      content:
+      - type: paragraph
+        text: Neither sensor
+      feedback: Row 5 shows sensor-2 blocking an address, which is a NIPS’s action.
+  explanation:
+  - type: paragraph
+    text: 'Both tools can report. The difference is row 5: one of them also acts against the source.'
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: blind
+- id: cy-3-5-s12
+  rev: 1
+  difficulty: easy
+  est_seconds: 40
+  tags:
+    lo:
+    - 3.5.A
+    code: 3.A
+  passage:
+  - type: paragraph
+    text: 'A museum’s director sends a ticket: “A laptop we do not own, hardware address ending 4e, was on our
+      network yesterday. Which wall jack was it plugged into?”'
+  stem:
+  - type: paragraph
+    text: Which log can answer that question?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - type: paragraph
+        text: The office switch’s log
+      feedback: A switch sees on which of its ports each hardware address arrives.
+    - id: b
+      correct: false
+      content:
+      - type: paragraph
+        text: The firewall’s log
+      feedback: A firewall records traffic crossing it, not the port a device is plugged into on the office switch.
+    - id: c
+      correct: false
+      content:
+      - type: paragraph
+        text: The web server’s log
+      feedback: A web server records requests made to it. It does not know about wall jacks.
+    - id: d
+      correct: false
+      content:
+      - type: paragraph
+        text: The ticket desk PC’s log
+      feedback: A PC records its own activity, not where another device is plugged in.
+  explanation:
+  - type: paragraph
+    text: Pick the record kept by the device that saw the fact. Wall jacks lead to switch ports.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: blind
+- id: cy-3-5-s13
+  rev: 1
+  difficulty: medium
+  est_seconds: 65
+  tags:
+    lo:
+    - 3.5.A
+    code: 3.A
+  passage:
+  - type: paragraph
+    text: A youth hostel’s guests reach its network tool through one router, so the tool sees one source address,
+      10.63.7.18, for them all.
+  - type: code
+    variant: code
+    text: "NIPS rule 4\nif one source > 100 requests/min:\n  block that source address"
+  - type: paragraph
+    text: At 20:00 one guest’s laptop starts sending 900 requests a minute.
+  stem:
+  - type: paragraph
+    text: What will this rule cost the hostel when it fires?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - type: paragraph
+        text: Each guest loses the connection while it is blocked
+      feedback: The address the rule blocks is shared, so blocking it blocks everyone behind it.
+    - id: b
+      correct: false
+      content:
+      - type: paragraph
+        text: That laptop is cut off, and the other guests carry on
+      feedback: That would need each guest to have an address of their own. The tool sees one for all.
+    - id: c
+      correct: false
+      content:
+      - type: paragraph
+        text: Staff get an alert, and the laptop’s requests still pass
+      feedback: That is how a tool that only reports behaves. This rule says to block.
+    - id: d
+      correct: false
+      content:
+      - type: paragraph
+        text: Nothing is blocked until an analyst approves it
+      feedback: The rule blocks by itself once the count is passed. No approval step is written in it.
+  explanation:
+  - type: paragraph
+    text: Find what the rule blocks, then ask who shares it. A blocked shared address takes the whole group with
+      it.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: blind
+- id: cy-3-5-s14
+  rev: 1
+  difficulty: medium
+  est_seconds: 65
+  tags:
+    lo:
+    - 3.5.A
+    code: 3.A
+  passage:
+  - type: paragraph
+    text: 'A dental practice wants an analyst to hear within an hour, at any time, if one office PC starts probing
+      another. The plan:'
+  - type: list
+    style: ordered
+    items:
+    - Copy the office switch’s traffic to a NIDS
+    - Load the NIDS alerts into the SIEM each night
+    - Have the SIEM text the analyst at once
+    - Have the analyst answer within 30 minutes
+  stem:
+  - type: paragraph
+    text: Which step keeps the plan from meeting its aim?
+  answer:
+    kind: choice
+    order: fixed
+    options:
+    - id: a
+      correct: false
+      content:
+      - type: paragraph
+        text: Step 1
+      feedback: A copy of the office switch’s traffic includes what one PC sends another.
+    - id: b
+      correct: true
+      content:
+      - type: paragraph
+        text: Step 2
+      feedback: An alert raised in the morning waits until night before the SIEM has it, far past an hour.
+    - id: c
+      correct: false
+      content:
+      - type: paragraph
+        text: Step 3
+      feedback: The text goes out as soon as the SIEM has the alert.
+    - id: d
+      correct: false
+      content:
+      - type: paragraph
+        text: Step 4
+      feedback: Thirty minutes leaves time inside the hour.
+  explanation:
+  - type: paragraph
+    text: Add up the delays along the path. One step holds each alert for up to a day, so the quick steps after
+      it cannot help.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: blind
+- id: cy-3-5-s15
+  rev: 1
+  difficulty: hard
+  est_seconds: 90
+  tags:
+    lo:
+    - 3.5.A
+    code: 3.A
+  passage:
+  - type: paragraph
+    text: 'A school’s SIEM links three events at 18:00: an account named audit is created, it signs in, and it
+      copies the grade files to a USB drive. Change record, 17:30: “Technician to create account audit, sign in
+      with it and copy the grade files to the office file server.” A colleague says, “That explains it. Close
+      the alert.”'
+  stem:
+  - type: paragraph
+    text: What is wrong with that?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - type: paragraph
+        text: The record sends the files to the server, not to a USB drive
+      feedback: The account and the sign-in were planned. A copy to a removable drive was not.
+    - id: b
+      correct: false
+      content:
+      - type: paragraph
+        text: The record is timed 17:30, after the events it should explain
+      feedback: 17:30 is half an hour before the events at 18:00.
+    - id: c
+      correct: false
+      content:
+      - type: paragraph
+        text: The record names another account than the one that signed in
+      feedback: Both the record and the events name the account audit.
+    - id: d
+      correct: false
+      content:
+      - type: paragraph
+        text: 'Nothing: the record names the account, the sign-in and the files'
+      feedback: It names all three, but it sends the files to the office file server. They went to a USB drive.
+      trap: half-record
+  explanation:
+  - type: paragraph
+    text: Match each event to the record in full, the destination included. Two events agree and the third goes
+      somewhere else.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: blind
+- id: cy-3-5-s16
+  rev: 1
+  difficulty: hard
+  est_seconds: 90
+  tags:
+    lo:
+    - 3.5.A
+    code: 3.A
+  passage:
+  - type: paragraph
+    text: 'A physical therapy practice’s rule: “Take first what is still going on. If two things are, client files
+      come first.” The morning’s alerts:'
+  - type: list
+    style: unordered
+    items:
+    - '09:05 NIPS: client files leaving; connection closed'
+    - '09:08 NIDS: flood on the booking page'
+    - '09:12 NIDS: scan from the lobby kiosk'
+    - '09:15 NIDS: the kiosk’s scan has ended'
+    - '09:20 NIDS: flood still arriving'
+  stem:
+  - type: paragraph
+    text: Which should the analyst take first?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - type: paragraph
+        text: The flood on the booking page
+      feedback: A NIDS only reports, and the 09:20 alert shows the flood still arriving.
+    - id: b
+      correct: false
+      content:
+      - type: paragraph
+        text: The client files that were leaving
+      feedback: They matter most, but the NIPS closed that connection, so it is not still going on.
+    - id: c
+      correct: false
+      content:
+      - type: paragraph
+        text: The scan from the lobby kiosk
+      feedback: The 09:15 alert says it ended.
+    - id: d
+      correct: false
+      content:
+      - type: paragraph
+        text: Not one of them, as each has ended
+      feedback: The booking page flood is still arriving at 09:20.
+  explanation:
+  - type: paragraph
+    text: Strike out what has stopped before weighing what matters most. The file transfer was closed, so the
+      flood is left.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: blind
+- id: cy-3-5-s17
+  rev: 1
+  difficulty: medium
+  est_seconds: 65
+  tags:
+    lo:
+    - 3.5.A
+    code: 3.A
+  passage:
+  - type: paragraph
+    text: 'A theater’s written steps for an alert on its ticket server, which will be cut off:'
+  - type: list
+    style: unordered
+    items:
+    - Do not cut the server off until its owner agrees.
+    - Write the ticket before calling the owner, who reads it during the call.
+    - Look at the change record before anything else.
+  stem:
+  - type: paragraph
+    text: Which order follows the written steps?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - type: paragraph
+        text: Check record, write ticket, call owner, cut off
+      feedback: The record comes first, the ticket before the call, and the cut after the owner agrees.
+    - id: b
+      correct: false
+      content:
+      - type: paragraph
+        text: Check record, call owner, write ticket, cut off
+      feedback: The ticket has to be written before the call, so that the owner can read it.
+    - id: c
+      correct: false
+      content:
+      - type: paragraph
+        text: Cut off, check record, write ticket, call owner
+      feedback: The server is not cut off until its owner agrees, and the record comes first.
+    - id: d
+      correct: false
+      content:
+      - type: paragraph
+        text: Write ticket, check record, call owner, cut off
+      feedback: The change record is looked at before anything else, the ticket included.
+  explanation:
+  - type: paragraph
+    text: Each sentence orders two or more actions. Take “before anything else” first, then fit the other two
+      around it.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: blind
+- id: cy-3-5-s18
+  rev: 1
+  difficulty: easy
+  est_seconds: 40
+  tags:
+    lo:
+    - 3.5.B
+    code: 3.C
+  passage:
+  - type: paragraph
+    text: A rowing club’s router and one office PC write about 300 log lines a day. The treasurer reads them over
+      coffee and has kept up for a year. A member says the club needs an AI model, “because logs are too much
+      for people”.
+  stem:
+  - type: paragraph
+    text: What do these facts support?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - type: paragraph
+        text: 'Add no tool: 300 lines a day are being read'
+      feedback: A person is already reading each line. The case for AI is volume that people cannot handle.
+    - id: b
+      correct: false
+      content:
+      - type: paragraph
+        text: 'Trial AI on the PC’s lines: they are too many to read'
+      feedback: The treasurer has read them, with the router’s, for a year.
+    - id: c
+      correct: false
+      content:
+      - type: paragraph
+        text: 'Add a second reader: one person has fallen behind'
+      feedback: The treasurer has kept up for a year.
+    - id: d
+      correct: false
+      content:
+      - type: paragraph
+        text: 'Cut the router’s logging: its lines bury the PC’s'
+      feedback: The two together come to 300 lines, and both are being read. Fewer records would take evidence
+        away.
+  explanation:
+  - type: paragraph
+    text: Ask what the volume is and whether someone keeps up with it. AI earns its place when the records are
+      far beyond what people can read.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: blind
+- id: cy-3-5-s19
+  rev: 1
+  difficulty: easy
+  est_seconds: 40
+  tags:
+    lo:
+    - 3.5.B
+    code: 3.C
+  passage:
+  - type: paragraph
+    text: A town’s library and its pool use the same AI model. The library alerts at a score of 80% or higher,
+      the pool at 50% or higher. Tonight the model gives the same kind of event a score of 45% at both sites.
+  stem:
+  - type: paragraph
+    text: Whose staff get an alert?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: false
+      content:
+      - type: paragraph
+        text: The library’s, not the pool’s
+      feedback: 45% is below the library’s 80% and below the pool’s 50%.
+    - id: b
+      correct: false
+      content:
+      - type: paragraph
+        text: The pool’s, not the library’s
+      feedback: 45% falls short of the pool’s 50%.
+    - id: c
+      correct: false
+      content:
+      - type: paragraph
+        text: Both sites’ staff
+      feedback: The score reaches neither site’s threshold.
+    - id: d
+      correct: true
+      content:
+      - type: paragraph
+        text: Neither site’s staff
+      feedback: 45% is under 50%, the lower of the two thresholds.
+  explanation:
+  - type: paragraph
+    text: Compare the score with each organization’s own threshold. The same score can alert at one site and not
+      the other.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: machine
+    hook: cy.topic_3_5:s19
+- id: cy-3-5-s20
+  rev: 1
+  difficulty: medium
+  est_seconds: 65
+  tags:
+    lo:
+    - 3.5.B
+    code: 3.C
+  passage:
+  - type: paragraph
+    text: A detection team trains its AI model on last year’s sign-ins. To save time, they label each failed sign-in
+      as malicious. At this office, staff often mistype their passwords and try again.
+  stem:
+  - type: paragraph
+    text: What will the model most likely do once it is running?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - type: paragraph
+        text: Score ordinary mistyped passwords as likely attacks
+      feedback: It was taught that a failure means harm, and staff produce harmless failures often.
+    - id: b
+      correct: false
+      content:
+      - type: paragraph
+        text: Score real password guessing as ordinary activity
+      feedback: That would follow from labeling failures as normal. They were labeled malicious.
+    - id: c
+      correct: false
+      content:
+      - type: paragraph
+        text: Leave failed sign-ins out of what it scores
+      feedback: A label teaches the model what a pattern means. It does not remove the pattern.
+    - id: d
+      correct: false
+      content:
+      - type: paragraph
+        text: Wait for a signature before it flags a failed sign-in
+      feedback: A trained model judges patterns by what it learned, not by a list of signatures.
+      trap: wrong-method
+  explanation:
+  - type: paragraph
+    text: A model learns the meaning its labels give. Ordinary mistakes labeled as attacks come back as false
+      alarms.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: blind
+- id: cy-3-5-s21
+  rev: 1
+  difficulty: medium
+  est_seconds: 65
+  tags:
+    lo:
+    - 3.5.B
+    code: 3.C
+  passage:
+  - type: paragraph
+    text: 'A clinic rates each score from its AI detector by this list:'
+  - type: list
+    style: unordered
+    items:
+    - 'Critical: 90% or more, on a system with patient notes'
+    - 'High: 90% or more elsewhere, or 60 to 89% with patient notes'
+    - 'Moderate: 60 to 89% elsewhere, or under 60% with patient notes'
+    - 'Low: under 60% elsewhere'
+  - type: paragraph
+    text: The model gives 55% to odd traffic from the reception PC, which stores patient notes.
+  stem:
+  - type: paragraph
+    text: How is this event rated?
+  answer:
+    kind: choice
+    order: fixed
+    options:
+    - id: a
+      correct: false
+      content:
+      - type: paragraph
+        text: Critical
+      feedback: That needs 90% or more, and the score is 55%.
+    - id: b
+      correct: false
+      content:
+      - type: paragraph
+        text: High
+      feedback: That needs 90% elsewhere or at least 60% with patient notes. 55% is below both.
+    - id: c
+      correct: true
+      content:
+      - type: paragraph
+        text: Moderate
+      feedback: The score is under 60% and the PC holds patient notes.
+    - id: d
+      correct: false
+      content:
+      - type: paragraph
+        text: Low
+      feedback: 55% sounds small, but Low is for systems without patient notes.
+  explanation:
+  - type: paragraph
+    text: 'The rating uses two facts: the score and what the system holds. Read both before picking a line.'
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: machine
+    hook: cy.topic_3_5:s21
+- id: cy-3-5-s22
+  rev: 1
+  difficulty: hard
+  est_seconds: 90
+  tags:
+    lo:
+    - 3.5.B
+    code: 3.C
+  passage:
+  - type: paragraph
+    text: A delivery firm opened a second office and, in the same week, lowered its AI detector’s threshold from
+      80% to 70%.
+  - type: table
+    columns:
+    - Week
+    - Records a day
+    - Alerts a day
+    rows:
+    - - '1'
+      - 10 million
+      - '40'
+    - - '2'
+      - 20 million
+      - '160'
+  - type: paragraph
+    text: Analysts confirmed two attacks in each week. A colleague says, “These alerts cannot tell us that attacks
+      went up.”
+  stem:
+  - type: paragraph
+    text: What bears the colleague out?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - type: paragraph
+        text: More records and a lower threshold add alerts; found attacks held
+      feedback: Twice the records and a lower threshold account for more alerts, and the confirmed attacks stayed
+        at two.
+    - id: b
+      correct: false
+      content:
+      - type: paragraph
+        text: Alerts rose with the records; the share flagged stayed at 4 per million
+      feedback: 'The share doubled: 4 alerts per million records became 8.'
+    - id: c
+      correct: false
+      content:
+      - type: paragraph
+        text: The threshold rose to 80%, which adds alerts; found attacks held
+      feedback: The threshold fell from 80% to 70%. A rise would have cut the alerts.
+    - id: d
+      correct: false
+      content:
+      - type: paragraph
+        text: Alerts rose fourfold; confirmed attacks likely doubled with the records
+      feedback: Analysts confirmed two attacks in each week, so that count did not move.
+  explanation:
+  - type: paragraph
+    text: An alert count moves with the volume and with the threshold, so it is not a count of attacks. Check
+      what analysts confirmed.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: blind
+- id: cy-3-5-s23
+  rev: 1
+  difficulty: hard
+  est_seconds: 90
+  tags:
+    lo:
+    - 3.5.B
+    code: 3.C
+  passage:
+  - type: paragraph
+    text: A model scored last week’s theft 35%, under a bicycle maker’s 70% threshold, so nobody was told. The
+      files had names like the staff’s own, such as report.xlsx, which crosses the network hundreds of times a
+      day. They went to 203.0.113.70, an address on a public list of bad ones.
+  - type: table
+    columns:
+    - Threshold
+    - Alerts a day
+    rows:
+    - - 70%
+      - '60'
+    - - 50%
+      - '300'
+    - - 30%
+      - '900'
+  - type: paragraph
+    text: Each of the two analysts can check 100 alerts a day.
+  stem:
+  - type: paragraph
+    text: Which change would have flagged it without swamping the analysts?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - type: paragraph
+        text: Add a signature for that listed address and keep 70%
+      feedback: A listed address is a known sign, so a signature catches it without adding alerts for other work.
+    - id: b
+      correct: false
+      content:
+      - type: paragraph
+        text: Add a signature for report.xlsx and keep 70%
+      feedback: Staff send that name hundreds of times a day, so each of those would raise an alert.
+      trap: half-record
+    - id: c
+      correct: false
+      content:
+      - type: paragraph
+        text: Set 40% for files named like staff files, 70% for the rest
+      feedback: The theft scored 35%, which is still under 40%.
+    - id: d
+      correct: false
+      content:
+      - type: paragraph
+        text: Set 50% and hire a third analyst for the 300 alerts
+      feedback: Three analysts could check 300, but the theft scored 35% and stays under 50%.
+  explanation:
+  - type: paragraph
+    text: Test each change against both the theft and the workload. A threshold low enough to catch it buries
+      the team, while the known address can be matched exactly.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: blind
+- id: cy-3-5-s24
+  rev: 1
+  difficulty: easy
+  est_seconds: 40
+  tags:
+    lo:
+    - 3.5.C
+    code: 3.B
+  passage:
+  - type: paragraph
+    text: A farm cooperative’s pump controller holds no personal data. If it stops, the herds have no water. Its
+      network is small, and its traffic changes from hour to hour. A planner argues for hybrid detection on it.
+  stem:
+  - type: paragraph
+    text: Which quality of this network supports the planner?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - type: paragraph
+        text: Its criticality
+      feedback: The animals depend on the service, which is what criticality measures.
+    - id: b
+      correct: false
+      content:
+      - type: paragraph
+        text: Its sensitivity
+      feedback: Sensitivity is about harm from exposure, and the controller holds no personal data.
+    - id: c
+      correct: false
+      content:
+      - type: paragraph
+        text: Its traffic volume
+      feedback: The network is small, and heavy traffic would point to signatures.
+    - id: d
+      correct: false
+      content:
+      - type: paragraph
+        text: Its traffic consistency
+      feedback: Its traffic changes from hour to hour, so it is not consistent.
+  explanation:
+  - type: paragraph
+    text: 'Ask what would be lost: data exposed, or a service stopped. Here the stake is the water supply.'
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: blind
+- id: cy-3-5-s25
+  rev: 1
+  difficulty: medium
+  est_seconds: 65
+  tags:
+    lo:
+    - 3.5.C
+    code: 3.B
+  passage:
+  - type: paragraph
+    text: 'A hotel writes a signature after an intruder copied out its guest list:'
+  - type: code
+    variant: code
+    text: "flag traffic when both are true:\n  destination is 203.0.113.70\n  file name contains guestlist"
+  stem:
+  - type: paragraph
+    text: The intruder tries again and changes one thing. Which change still leaves the copy flagged?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - type: paragraph
+        text: Using a different tool to send it
+      feedback: The signature checks the address and the file name, so the tool doing the sending does not matter.
+    - id: b
+      correct: false
+      content:
+      - type: paragraph
+        text: Sending it to 203.0.113.71 instead
+      feedback: The destination no longer matches, and both parts are needed.
+    - id: c
+      correct: false
+      content:
+      - type: paragraph
+        text: Renaming the file to bookings.csv
+      feedback: The file name no longer contains guestlist, and both parts are needed.
+      trap: half-record
+    - id: d
+      correct: false
+      content:
+      - type: paragraph
+        text: Carrying it out on a USB stick
+      feedback: No traffic goes to that address, so there is nothing to match.
+  explanation:
+  - type: paragraph
+    text: A signature sees the features written into it and nothing else. Changing either one of them slips past,
+      and changing something it does not mention changes nothing.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: blind
+- id: cy-3-5-s26
+  rev: 1
+  difficulty: medium
+  est_seconds: 65
+  tags:
+    lo:
+    - 3.5.C
+    code: 3.B
+  passage:
+  - type: paragraph
+    text: A garden center plans anomaly-based detection. April brings about ten times January’s traffic, and alerts
+      are wanted from April to June. A sister shop, whose record was taken in season, runs well with a margin
+      of 30%, and the garden center will keep to that figure.
+  - type: list
+    style: ordered
+    items:
+    - Check that the machines are free of compromise
+    - Install the sensor where the shop’s traffic passes
+    - Record two weeks of January traffic as normal
+    - Allow readings 30% above or below that record
+  stem:
+  - type: paragraph
+    text: Which step would fill the spring with false alarms?
+  answer:
+    kind: choice
+    order: fixed
+    options:
+    - id: a
+      correct: false
+      content:
+      - type: paragraph
+        text: Step 1
+      feedback: A clean start keeps harmful behavior out of the baseline.
+    - id: b
+      correct: false
+      content:
+      - type: paragraph
+        text: Step 2
+      feedback: A sensor that sees the shop’s traffic is what the plan needs.
+    - id: c
+      correct: true
+      content:
+      - type: paragraph
+        text: Step 3
+      feedback: A January baseline makes ordinary spring trade look like a huge departure.
+    - id: d
+      correct: false
+      content:
+      - type: paragraph
+        text: Step 4
+      feedback: That margin works at the sister shop. What goes wrong here is the month that was recorded.
+  explanation:
+  - type: paragraph
+    text: A baseline stands for normal only if it was recorded during traffic like what it will judge.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: blind
+- id: cy-3-5-s27
+  rev: 1
+  difficulty: hard
+  est_seconds: 90
+  tags:
+    lo:
+    - 3.5.C
+    code: 3.B
+  passage:
+  - type: paragraph
+    text: A car rental firm’s detector compares each hour’s requests with that hour’s usual figure. It alerts
+      when a reading is more than 50% above or below it.
+  - type: table
+    columns:
+    - Hour
+    - Usual
+    - Today
+    rows:
+    - - 02:00
+      - '20'
+      - '34'
+    - - 09:00
+      - '500'
+      - '720'
+    - - '13:00'
+      - '800'
+      - '390'
+  stem:
+  - type: paragraph
+    text: Which of today’s readings raise an alert?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: false
+      content:
+      - type: paragraph
+        text: 02:00 and 09:00
+      feedback: 09:00 is 220 over, a big number, but it is 44% above 500.
+      trap: loud-not-odd
+    - id: b
+      correct: true
+      content:
+      - type: paragraph
+        text: 02:00 and 13:00
+      feedback: 34 is 70% above 20, and 390 is 51% below 800. Both pass 50%, one in each direction.
+    - id: c
+      correct: false
+      content:
+      - type: paragraph
+        text: 09:00 and 13:00
+      feedback: These are the biggest gaps in requests. The rule compares percentages, and 09:00 is 44%.
+      trap: loud-not-odd
+    - id: d
+      correct: false
+      content:
+      - type: paragraph
+        text: Each of the three
+      feedback: 09:00 stays within 50% of its usual 500.
+  explanation:
+  - type: paragraph
+    text: Judge each hour against its own figure, as a percentage, and count a fall as well as a rise.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: machine
+    hook: cy.topic_3_5:s27
+- id: cy-3-5-s28
+  rev: 1
+  difficulty: medium
+  est_seconds: 65
+  tags:
+    lo:
+    - 3.5.C
+    code: 3.B
+  passage:
+  - type: paragraph
+    text: A signature-based detector watches a radio station’s network. A worm spread there on June 10.
+  - type: log
+    rows:
+    - n: 1
+      text: 'Apr 02 list update: installed'
+    - n: 2
+      text: Apr 20 maker adds worm’s signature
+    - n: 3
+      text: 'May 02 update: failed, disk full'
+    - n: 4
+      text: 'Jun 02 update: failed, disk full'
+    - n: 5
+      text: Jun 10 worm on two PCs, no alert
+    - n: 6
+      text: 'Jun 10 detector status: running'
+  stem:
+  - type: paragraph
+    text: What explains the silence?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - type: paragraph
+        text: Its list dates from before the signature was added
+      feedback: The last update that worked was April 2, and the signature appeared on April 20.
+    - id: b
+      correct: false
+      content:
+      - type: paragraph
+        text: The April 2 update came after the signature and lost it
+      feedback: April 2 is before April 20, so that update could not have touched the signature.
+    - id: c
+      correct: false
+      content:
+      - type: paragraph
+        text: A full disk on May 2 stopped the detector running
+      feedback: The full disk stopped an update. The detector’s status on June 10 is running.
+    - id: d
+      correct: false
+      content:
+      - type: paragraph
+        text: The June 2 update removed the worm’s signature again
+      feedback: That update failed, so it changed nothing on the detector.
+  explanation:
+  - type: paragraph
+    text: Line up the date of the signature with the last update that actually succeeded. Failed updates add nothing.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: blind
+- id: cy-3-5-s29
+  rev: 1
+  difficulty: medium
+  est_seconds: 65
+  tags:
+    lo:
+    - 3.5.C
+    code: 3.B
+  passage:
+  - type: paragraph
+    text: A sailing school’s anomaly detector alerts when an hour’s requests differ from the usual 500 by more
+      than a set percentage. Harmless days, all checked, run from 400 to 600 an hour. Last month’s flood reached
+      800.
+  stem:
+  - type: paragraph
+    text: Which setting stays quiet on those days and would still have flagged the flood?
+  answer:
+    kind: choice
+    order: fixed
+    options:
+    - id: a
+      correct: false
+      content:
+      - type: paragraph
+        text: 10%
+      feedback: 400 and 600 are 20% from the usual figure, so ordinary days would raise alerts.
+    - id: b
+      correct: false
+      content:
+      - type: paragraph
+        text: 15%
+      feedback: Ordinary days reach 20% either way, which is over 15%.
+    - id: c
+      correct: true
+      content:
+      - type: paragraph
+        text: 25%
+      feedback: The ordinary 20% stays inside it, and the flood’s 60% is well outside.
+    - id: d
+      correct: false
+      content:
+      - type: paragraph
+        text: 70%
+      feedback: The flood was 60% over, so it would have passed.
+  explanation:
+  - type: paragraph
+    text: Work out how far the harmless days and the flood each are from 500. The range has to hold the first
+      and leave out the second.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: machine
+    hook: cy.topic_3_5:s29
+- id: cy-3-5-s30
+  rev: 1
+  difficulty: easy
+  est_seconds: 40
+  tags:
+    lo:
+    - 3.5.D
+    code: 3.B
+  passage:
+  - type: paragraph
+    text: A ferry office’s anomaly detector raises about 90 alerts a day. An analyst spends 4 minutes checking
+      each one.
+  stem:
+  - type: paragraph
+    text: How many hours a day go on checking them?
+  answer:
+    kind: numeric
+    accept:
+    - '6'
+    tolerance: null
+    entry: plain
+    unit: null
+    near:
+    - value: '360'
+      feedback: That is the number of minutes. An hour has 60 of them.
+    - value: '22.5'
+      feedback: That divides the alerts by the minutes. Each alert takes 4 minutes, so multiply.
+    - value: '1.5'
+      feedback: That treats each alert as one minute. Each takes 4.
+  explanation:
+  - type: paragraph
+    text: 90 alerts at 4 minutes each is 360 minutes, which is 6 hours. False alarms are paid for in analyst time.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: machine
+    hook: cy.topic_3_5:s30
+- id: cy-3-5-s31
+  rev: 1
+  difficulty: hard
+  est_seconds: 90
+  tags:
+    lo:
+    - 3.5.D
+    code: 3.B
+  passage:
+  - type: paragraph
+    text: A movie theater’s NIDS reads a copy of the office traffic, which the switch sends out of one port. The NIDS
+      updates its signature list weekly and ran all March without an alert.
+  - type: code
+    variant: code
+    text: "switch copy setting:\n  copy from: port 1 (office PCs)\n  send to:   port 8"
+  - type: paragraph
+    text: 'Change record, March 3: NIDS cable moved from port 8 to port 7.'
+  stem:
+  - type: paragraph
+    text: What do the empty records after March 3 say about attacks?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - type: paragraph
+        text: Little, as the NIDS had no copy of the traffic to read
+      feedback: The switch still sends the copy to port 8, and the NIDS is now on port 7.
+    - id: b
+      correct: false
+      content:
+      - type: paragraph
+        text: No known attack crossed port 1, whose copy still goes to port 8
+      feedback: The copy does still go to port 8, where the NIDS no longer is, so nothing compared it.
+    - id: c
+      correct: false
+      content:
+      - type: paragraph
+        text: No known attack got in after March 3, as the list was updated weekly
+      feedback: A current list helps with traffic the NIDS reads. After the move it read no copy.
+    - id: d
+      correct: false
+      content:
+      - type: paragraph
+        text: Little, as the copy now goes to port 7, which has no PCs on it
+      feedback: The setting still sends the copy to port 8. It is the NIDS cable that moved.
+  explanation:
+  - type: paragraph
+    text: Before reading silence as safety, check that the sensor was fed. The copy goes to one port and the NIDS
+      left it.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: blind
+- id: cy-3-5-s32
+  rev: 1
+  difficulty: medium
+  est_seconds: 65
+  tags:
+    lo:
+    - 3.5.D
+    code: 3.B
+  passage:
+  - type: paragraph
+    text: A newspaper’s link carries 900 records a second all through press night. Its detector can check 1,200
+      a second by signature and 500 a second by anomaly. An editor wants it switched to anomaly checking to catch
+      new attacks.
+  stem:
+  - type: paragraph
+    text: What happens on press night after the switch?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - type: paragraph
+        text: Alerts fall further and further behind the traffic
+      feedback: 900 records arrive each second and 500 can be checked, so the backlog keeps growing.
+    - id: b
+      correct: false
+      content:
+      - type: paragraph
+        text: Alerts lag for a few minutes and then catch up
+      feedback: Catching up needs spare capacity, and the traffic stays at 900 all night.
+    - id: c
+      correct: false
+      content:
+      - type: paragraph
+        text: Alerts arrive on time, with more false ones among them
+      feedback: More false alarms are expected with anomaly checking, but this detector cannot check in time.
+    - id: d
+      correct: false
+      content:
+      - type: paragraph
+        text: Alerts arrive on time, and new attacks are now flagged
+      feedback: Anomaly checking can flag new attacks, but not on time at 500 a second.
+  explanation:
+  - type: paragraph
+    text: Compare the rate that arrives with the rate the chosen method can check. A method that is too slow for
+      the link delays the response.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: blind
+- id: cy-3-5-s33
+  rev: 1
+  difficulty: medium
+  est_seconds: 65
+  tags:
+    lo:
+    - 3.5.D
+    code: 3.B
+  passage:
+  - type: paragraph
+    text: 'A credit union tried four detectors on the same week of traffic, which held 35 known attacks. Its rule:
+      choose the one that misses fewest, among those with at most 12 alerts a day and a delay under 2 seconds.'
+  - type: list
+    style: unordered
+    items:
+    - 'P: 4 alerts a day, misses 9, delay 0.5 s'
+    - 'Q: 40 alerts a day, misses 1, delay 1 s'
+    - 'R: 10 alerts a day, misses 2, delay 6 s'
+    - 'S: 11 alerts a day, misses 4, delay 1.5 s'
+  stem:
+  - type: paragraph
+    text: Which detector does the rule choose?
+  answer:
+    kind: choice
+    order: fixed
+    options:
+    - id: a
+      correct: false
+      content:
+      - type: paragraph
+        text: Detector P
+      feedback: P passes both limits but misses 9, and S passes them and misses 4.
+    - id: b
+      correct: false
+      content:
+      - type: paragraph
+        text: Detector Q
+      feedback: Q misses fewest of all, but 40 alerts a day breaks the limit of 12.
+    - id: c
+      correct: false
+      content:
+      - type: paragraph
+        text: Detector R
+      feedback: R is within 12 alerts, but its 6 seconds is over the delay limit.
+    - id: d
+      correct: true
+      content:
+      - type: paragraph
+        text: Detector S
+      feedback: S is within both limits and misses the fewest of those that are.
+  explanation:
+  - type: paragraph
+    text: Apply both limits first, and only then compare misses among what is left.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: machine
+    hook: cy.topic_3_5:s33
+- id: cy-3-5-s34
+  rev: 1
+  difficulty: easy
+  est_seconds: 40
+  tags:
+    lo:
+    - 3.5.D
+    code: 3.B
+  passage:
+  - type: paragraph
+    text: Records at a veterinary practice were copied to an outside address for six hours. One detector raised
+      its alert after 2 seconds, another after 3 hours. The on-call analyst acts within 10 minutes of an alert.
+  stem:
+  - type: paragraph
+    text: Which alerts came in time to cut the copying short?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: false
+      content:
+      - type: paragraph
+        text: The first, not the second
+      feedback: The second was slow, but it arrived at 3 hours and was acted on well before hour 6.
+    - id: b
+      correct: false
+      content:
+      - type: paragraph
+        text: The second, not the first
+      feedback: The first arrived far earlier, so it was in time too.
+    - id: c
+      correct: true
+      content:
+      - type: paragraph
+        text: Both alerts
+      feedback: Each was acted on within 10 minutes, long before the six hours were up.
+    - id: d
+      correct: false
+      content:
+      - type: paragraph
+        text: Neither alert
+      feedback: Both arrived with hours of copying still to go.
+  explanation:
+  - type: paragraph
+    text: Add the analyst’s 10 minutes to each delay and compare with how long the copying ran. Faster detection
+      saves more, but the slower one was still in time here.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: blind
+- id: cy-3-5-s35
+  rev: 1
+  difficulty: medium
+  est_seconds: 65
+  tags:
+    lo:
+    - 3.5.E
+    code: 3.D
+  passage:
+  - type: paragraph
+    text: 'A hotel’s two access points have radio addresses ending a1 and b2. A walk-through finds these networks:'
+  - type: code
+    variant: terminal
+    text: 'row  network name      radio
+
+      1    Sablecroft-Staff  ...a1
+
+      2    Sablecroft-Guest  ...b2
+
+      3    Cafe-Free         ...77
+
+      4    Sablecroft-Staff  ...f9'
+  stem:
+  - type: paragraph
+    text: Which row should be followed up as an evil twin?
+  answer:
+    kind: choice
+    order: fixed
+    options:
+    - id: a
+      correct: false
+      content:
+      - type: paragraph
+        text: Row 1
+      feedback: This is the staff name from one of the hotel’s own radios.
+    - id: b
+      correct: false
+      content:
+      - type: paragraph
+        text: Row 2
+      feedback: This is the guest name from the hotel’s other radio.
+    - id: c
+      correct: false
+      content:
+      - type: paragraph
+        text: Row 3
+      feedback: The radio is not the hotel’s, but the name copies nothing of the hotel’s.
+    - id: d
+      correct: true
+      content:
+      - type: paragraph
+        text: Row 4
+      feedback: It uses the staff network’s name from a radio that is not on the hotel’s list.
+  explanation:
+  - type: paragraph
+    text: An evil twin copies a trusted name. Check the radio behind each of your own names, and leave other people’s
+      networks aside.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: blind
+- id: cy-3-5-s36
+  rev: 1
+  difficulty: medium
+  est_seconds: 65
+  tags:
+    lo:
+    - 3.5.E
+    code: 3.D
+  passage:
+  - type: paragraph
+    text: 'A winery’s technician sees one hardware address twice in the gateway’s ARP table:'
+  - type: code
+    variant: terminal
+    text: 'address        hardware
+
+      10.63.6.1      ...0a
+
+      10.63.6.20     ...31
+
+      10.63.6.21     ...31
+
+      10.63.6.40     ...52'
+  - type: paragraph
+    text: 'Inventory: dmz-web has one network card, ending 31, and answers at both 10.63.6.20 and 10.63.6.21.'
+  stem:
+  - type: paragraph
+    text: What should the technician do about the repeated address?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - type: paragraph
+        text: 'Leave it: the inventory accounts for both lines'
+      feedback: One card holding two addresses on purpose looks just like this, and the record says so.
+    - id: b
+      correct: false
+      content:
+      - type: paragraph
+        text: 'Shut its port: .21 belongs on the card ending 52, not on 31'
+      feedback: The table and the inventory put 52 with .40. Nothing gives it .21.
+    - id: c
+      correct: false
+      content:
+      - type: paragraph
+        text: 'Clear the .21 line: the inventory lists the card ending 31 at .20 alone'
+      feedback: The inventory lists both 10.63.6.20 and 10.63.6.21 for that card.
+    - id: d
+      correct: false
+      content:
+      - type: paragraph
+        text: 'Check the gateway: .1 and .20 now share one hardware address'
+      feedback: The gateway’s .1 is at 0a and .20 is at 31. They are not the same.
+  explanation:
+  - type: paragraph
+    text: 'Two lines with one hardware address are a reason to check. Here the check is already done: the inventory
+      lists both.'
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: blind
+- id: cy-3-5-s37
+  rev: 1
+  difficulty: hard
+  est_seconds: 90
+  tags:
+    lo:
+    - 3.5.E
+    code: 3.D
+  passage:
+  - type: paragraph
+    text: 'Change record, Monday 09:00: vellacott.test moved from 10.63.6.40 to 10.63.6.52. A resolver may keep
+      an old answer for up to 24 hours. Visits are down, so the winery looks the name up on Monday at 15:00:'
+  - type: code
+    variant: terminal
+    text: 'resolver P:  10.63.7.18
+
+      resolver Q:  10.63.6.40
+
+      resolver R:  10.63.6.52'
+  stem:
+  - type: paragraph
+    text: Which answer needs looking into as possible poisoning?
+  answer:
+    kind: choice
+    order: fixed
+    options:
+    - id: a
+      correct: true
+      content:
+      - type: paragraph
+        text: P’s answer
+      feedback: This address is neither the old one nor the new one, so no kept answer explains it.
+    - id: b
+      correct: false
+      content:
+      - type: paragraph
+        text: Q’s answer
+      feedback: This is the old address, six hours after the move. A resolver may still hold it.
+    - id: c
+      correct: false
+      content:
+      - type: paragraph
+        text: R’s answer
+      feedback: This is the new address in the change record.
+    - id: d
+      correct: false
+      content:
+      - type: paragraph
+        text: No answer here
+      feedback: P gives an address that was never the site’s.
+  explanation:
+  - type: paragraph
+    text: Compare each answer with what the record allows today. An old address can be a kept answer; an address
+      the site never had cannot.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: machine
+    hook: cy.topic_3_5:s37
+- id: cy-3-5-s38
+  rev: 1
+  difficulty: medium
+  est_seconds: 65
+  tags:
+    lo:
+    - 3.5.E
+    code: 3.D
+  passage:
+  - type: paragraph
+    text: '203.0.113.70 is on a list of bad addresses. A museum’s firewall log shows it several times overnight:'
+  - type: log
+    rows:
+    - n: 1
+      text: 01:12 203.0.113.70 > 10.63.6.20 deny
+    - n: 2
+      text: 01:12 203.0.113.70 > 10.63.6.21 deny
+    - n: 3
+      text: 01:13 203.0.113.70 > 10.63.6.31 deny
+    - n: 4
+      text: 01:13 10.63.6.20 > int-dns allow
+  stem:
+  - type: paragraph
+    text: What do these lines support?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - type: paragraph
+        text: An outside address is trying to get in and being refused
+      feedback: Each line with the listed address starts outside, and each was denied.
+    - id: b
+      correct: false
+      content:
+      - type: paragraph
+        text: A PC inside has been taken over and is calling out
+      feedback: No line goes from an inside address to the listed one.
+    - id: c
+      correct: false
+      content:
+      - type: paragraph
+        text: An outside address got in and is moving between PCs
+      feedback: Three addresses were tried, and the firewall denied each try.
+    - id: d
+      correct: false
+      content:
+      - type: paragraph
+        text: A PC inside is using name lookups to send data out
+      feedback: One lookup to the internal name server is ordinary and shows nothing of the kind.
+  explanation:
+  - type: paragraph
+    text: Read the direction and the verdict. A refused try from outside is not the same sign as a PC of yours
+      reaching out.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: blind
+- id: cy-3-5-s39
+  rev: 1
+  difficulty: medium
+  est_seconds: 65
+  tags:
+    lo:
+    - 3.5.E
+    code: 3.D
+  passage:
+  - type: paragraph
+    text: A NIPS saw MAC flooding from a laptop on port 5 of a ski lodge’s switch and shut that port. The laptop
+      is still plugged into it.
+  stem:
+  - type: paragraph
+    text: What can the laptop still do through that port?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - type: paragraph
+        text: Nothing on the network while the port stays shut
+      feedback: A shut port passes no frames, whatever addresses they claim.
+    - id: b
+      correct: false
+      content:
+      - type: paragraph
+        text: Go on flooding with frames that claim other addresses
+      feedback: That would be left if one address had been blocked. The whole port is shut.
+    - id: c
+      correct: false
+      content:
+      - type: paragraph
+        text: Send frames that claim a trusted device’s address
+      feedback: The port passes nothing, so a copied address does not get through either.
+    - id: d
+      correct: false
+      content:
+      - type: paragraph
+        text: Read the frames that other ports send to each other
+      feedback: A shut port is not sent frames. Flooding would have been needed, and it has stopped.
+  explanation:
+  - type: paragraph
+    text: 'Ask what exactly was stopped: one address, or the whole port. Here nothing gets through the port.'
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: blind
+- id: cy-3-5-s40
+  rev: 1
+  difficulty: hard
+  est_seconds: 90
+  tags:
+    lo:
+    - 3.5.E
+    code: 3.D
+  passage:
+  - type: paragraph
+    text: The desk PC’s clock is 10 minutes slow and the NIDS clock is 5 minutes fast. The switch and gateway
+      clocks are right.
+  - type: log
+    rows:
+    - n: 1
+      text: desk    09:50 replies stop arriving
+    - n: 2
+      text: switch  09:58 new device on port 9
+    - n: 3
+      text: gateway 10:05 .14 moved to new MAC
+    - n: 4
+      text: nids    10:09 ARP claim for .14
+  - type: paragraph
+    text: A technician later traces the desk’s trouble to a loose cable, not to ARP. Call the four events, as
+      listed, trouble, join, table and claim.
+  stem:
+  - type: paragraph
+    text: In what order did these really happen?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - type: paragraph
+        text: Join, trouble, claim, table
+      feedback: Corrected, the times are 09:58, 10:00, 10:04 and 10:05.
+    - id: b
+      correct: false
+      content:
+      - type: paragraph
+        text: Trouble, join, table, claim
+      feedback: This takes the printed times as they are. Two clocks are wrong.
+    - id: c
+      correct: false
+      content:
+      - type: paragraph
+        text: Join, claim, table, trouble
+      feedback: This is the story one might expect, but the desk’s trouble began at 10:00, before the claim.
+    - id: d
+      correct: false
+      content:
+      - type: paragraph
+        text: Trouble, join, claim, table
+      feedback: This corrects the NIDS clock and leaves the desk’s slow one.
+  explanation:
+  - type: paragraph
+    text: 'Correct each clock first: the desk trouble is at 10:00 and the claim at 10:04. The trouble began before
+      the ARP claim, so the claim did not cause it.'
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: machine
+    hook: cy.topic_3_5:s40
+- id: cy-3-5-s41
+  rev: 1
+  difficulty: medium
+  est_seconds: 65
+  tags:
+    lo:
+    - 3.5.E
+    code: 3.D
+  passage:
+  - type: paragraph
+    text: At 10:00 the wireless devices on a school’s second floor all dropped, and the wired computers kept working.
+      A scan of the frequencies finds no unusual noise. The floor’s one access point shows no lights.
+  stem:
+  - type: paragraph
+    text: What is the next thing to check?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - type: paragraph
+        text: The power and cable of the floor’s access point
+      feedback: A dark access point explains a floor without wireless, and it is quick to test.
+    - id: b
+      correct: false
+      content:
+      - type: paragraph
+        text: The frequencies again, for a hidden noise source
+      feedback: The scan found no unusual noise. A dead access point has not yet been ruled out.
+    - id: c
+      correct: false
+      content:
+      - type: paragraph
+        text: The names on the air, for a copy of the school’s
+      feedback: An evil twin draws devices to it. It would not put the school’s access point out.
+    - id: d
+      correct: false
+      content:
+      - type: paragraph
+        text: The gateway’s table, for a changed address
+      feedback: A changed ARP line would affect wired machines too, and it does not darken an access point.
+  explanation:
+  - type: paragraph
+    text: Follow the clue that points to one thing. No noise argues against jamming, and no lights points to the
+      equipment.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: blind
+- id: cy-3-5-s42
+  rev: 1
+  difficulty: medium
+  est_seconds: 65
+  tags:
+    lo:
+    - 3.5.E
+    code: 3.D
+  passage:
+  - type: paragraph
+    text: 'A bowling alley sorts its ping alerts by the first line that fits:'
+  - type: list
+    style: ordered
+    items:
+    - 'Close: an approved test sent the requests'
+    - 'Urgent: replies are reaching a server'
+    - 'Today: the gateway passed the requests on'
+    - 'Log: anything else'
+  - type: paragraph
+    text: Some 40,000 echo requests arrived for 10.63.6.255, claiming to come from the booking server. The gateway
+      drops requests to broadcast addresses, and the server got no replies. No test was booked.
+  stem:
+  - type: paragraph
+    text: How is this alert sorted?
+  answer:
+    kind: choice
+    order: fixed
+    options:
+    - id: a
+      correct: false
+      content:
+      - type: paragraph
+        text: Close
+      feedback: No test was booked, so the first line does not fit.
+    - id: b
+      correct: false
+      content:
+      - type: paragraph
+        text: Urgent
+      feedback: No reply reached the server, however large the count of requests.
+      trap: loud-not-odd
+    - id: c
+      correct: false
+      content:
+      - type: paragraph
+        text: Today
+      feedback: The requests stopped at the gateway, so it did not pass them on.
+    - id: d
+      correct: true
+      content:
+      - type: paragraph
+        text: Log
+      feedback: None of the first three lines fits, so the last one takes it.
+  explanation:
+  - type: paragraph
+    text: Read from the top and stop at the first line that fits. The size of the burst matters less than where
+      it ended.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: machine
+    hook: cy.topic_3_5:s42
+- id: cy-3-5-s43
+  rev: 1
+  difficulty: easy
+  est_seconds: 40
+  tags:
+    lo:
+    - 3.5.E
+    code: 3.D
+  passage:
+  - type: paragraph
+    text: Behind a brewery’s bar a technician finds a small wireless box cabled into a wall jack. It broadcasts
+      “BarTV”, a name the brewery does not use, and whoever joins it lands on the office network.
+  stem:
+  - type: paragraph
+    text: What has the technician found?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - type: paragraph
+        text: A rogue access point
+      feedback: It is an unapproved radio joined to the brewery’s own wired network.
+    - id: b
+      correct: false
+      content:
+      - type: paragraph
+        text: An evil twin
+      feedback: An evil twin copies a trusted name. This name copies nothing of the brewery’s.
+    - id: c
+      correct: false
+      content:
+      - type: paragraph
+        text: A jamming source
+      feedback: Jamming drowns a signal in noise. This box offers a network to join.
+    - id: d
+      correct: false
+      content:
+      - type: paragraph
+        text: A NIPS sensor
+      feedback: A NIPS watches and blocks traffic. It does not offer people a wireless network.
+  explanation:
+  - type: paragraph
+    text: Ask what the box is connected to and whose name it uses. Here it is wired into the office network under
+      a new name.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: blind
+- id: cy-3-5-s44
+  rev: 1
+  difficulty: hard
+  est_seconds: 90
+  tags:
+    lo:
+    - 3.5.E
+    code: 3.D
+  passage:
+  - type: paragraph
+    text: 'Forged ARP messages say that the gateway, 10.63.6.1, is at the hardware address ending 52. The inventory
+      gives that address to the label printer on port 9. The switch’s table right now:'
+  - type: code
+    variant: terminal
+    text: 'port   address learned
+
+      1      ...0a  (gateway)
+
+      3      ...52
+
+      9      (link down)
+
+      14     ...6b'
+  stem:
+  - type: paragraph
+    text: Which port should be shut to stop the messages?
+  answer:
+    kind: choice
+    order: fixed
+    options:
+    - id: a
+      correct: false
+      content:
+      - type: paragraph
+        text: Port 1
+      feedback: That is the real gateway, whose identity the messages borrow.
+    - id: b
+      correct: true
+      content:
+      - type: paragraph
+        text: Port 3
+      feedback: The forged address is in use there now, whatever the inventory says.
+    - id: c
+      correct: false
+      content:
+      - type: paragraph
+        text: Port 9
+      feedback: That is the printer’s listed port, but its link is down and it sends nothing.
+      trap: half-record
+    - id: d
+      correct: false
+      content:
+      - type: paragraph
+        text: Port 14
+      feedback: A different address, ending 6b, is on that port.
+  explanation:
+  - type: paragraph
+    text: Go by where the address is now. A hardware address can be copied, so the inventory’s port is where the
+      printer belongs and not where the sender is.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: machine
+    hook: cy.topic_3_5:s44

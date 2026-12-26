@@ -1,0 +1,57 @@
+schema_version: 1
+skill: bc-u3-inverse
+rev: 1
+title: Derivatives of inverse functions
+minutes: 4
+key_idea:
+  - type: paragraph
+    text: 'Look first for which number is an output of \(f\). To find \(g''(b)\), where \(g\) is the inverse of \(f\), find the \(a\) with \(f(a) = b\). The point \((a, b)\) on \(f\) is the point \((b, a)\) on \(g\), and the two slopes are reciprocals.'
+  - type: paragraph
+    text: 'From a table, look for \(b\) among the values of \(f\), not among the inputs. From a formula, try small numbers.'
+  - type: math-display
+    tex: 'g''(b) = \frac{1}{f''\left(g(b)\right)}'
+worked:
+  - prompt:
+      - type: paragraph
+        text: 'Let \(g\) be the inverse of \(f(x) = x^{3} + 4x\). Find \(g''(5)\).'
+    steps:
+      - do: [{type: paragraph, text: 'Solve \(f(a) = 5\) by trying: \(f(1) = 5\), so \(g(5) = 1\).'}]
+        why: 'The number 5 is an output of \(f\), so it is an input of \(g\).'
+      - do: [{type: paragraph, text: 'Differentiate: \(f''(x) = 3x^{2} + 4\), so \(f''(1) = 7\).'}]
+        why: 'The slope is read at the input of \(f\), which is 1.'
+      - do: [{type: paragraph, text: 'Take the reciprocal: \(g''(5) = \frac{1}{7}\).'}]
+        why: 'Mirroring a graph in the line \(y = x\) turns a slope upside down.'
+    answer: [{type: math-display, tex: 'g''(5) = \frac{1}{7}'}]
+  - prompt:
+      - type: paragraph
+        text: 'A positive increasing function \(f\) satisfies \(f''(x) = \left(f(x)\right)^{2} + 25\), and \(g\) is its inverse. Which of these is \(g''(x)\)?'
+      - type: paragraph
+        text: '1. \(\frac{1}{x^{2} + 25}\)'
+      - type: paragraph
+        text: '2. \(x^{2} + 25\)'
+      - type: paragraph
+        text: '3. \(\frac{1}{\left(f(x)\right)^{2} + 25}\)'
+      - type: paragraph
+        text: '4. \(\frac{1}{x + 25}\)'
+    steps:
+      - do: [{type: paragraph, text: 'Write \(g''(x) = \frac{1}{f''\left(g(x)\right)}\) and use the rule at \(g(x)\): \(f''\left(g(x)\right) = \left(f\left(g(x)\right)\right)^{2} + 25\).'}]
+        why: 'The rule holds for every input, and \(g(x)\) is an input.'
+      - do: [{type: paragraph, text: 'Since \(f\left(g(x)\right) = x\), this is \(x^{2} + 25\). Choice 1 is 1 over it.'}]
+        why: 'The function and its inverse undo each other.'
+      - do: [{type: paragraph, text: 'Choice 2 is not turned upside down.'}]
+        why: 'It is the slope of \(f\) at the matching point.'
+      - do: [{type: paragraph, text: 'Choice 3 reads the slope at \(x\), and choice 4 lost the square.'}]
+        why: 'The slope of \(f\) is needed at \(g(x)\), where \(f\) equals \(x\).'
+    answer: [{type: paragraph, text: 'Choice 1.'}]
+traps:
+  - id: wrong-point
+    wrong: 'Read \(f''\) at the number given to \(g\).'
+    right: 'Find the input of \(f\) that gives that number, and read \(f''\) there.'
+  - id: no-reciprocal
+    wrong: 'Give \(f''\) itself, or put a minus sign on it.'
+    right: 'The slopes of a function and its inverse are reciprocals, with the same sign.'
+  - id: missing-rule
+    wrong: 'Forget the chain or product rule when \(g\) is part of a bigger expression.'
+    right: 'Apply the rule for the whole expression, then use \(g'' = \frac{1}{f''(g)}\) inside it.'
+checks: [bc-u3-inverse-s02, bc-u3-inverse-s04]
+see_also: []

@@ -1,0 +1,160 @@
+schema_version: 1
+skill: bc-u7-logistic
+rev: 1
+title: Logistic models
+minutes: 4
+key_idea:
+- type: paragraph
+  text: 'First find the sizes where the rate is zero: 0 and the carrying capacity M. They settle most questions.'
+- type: paragraph
+  text: 'From any positive start the population tends to M: it grows below M and falls above it.'
+- type: paragraph
+  text: The rate is greatest at P = M/2. That is also where the graph of P has its point of inflection, if P passes through it.
+- type: paragraph
+  text: 'Read M from the form given: put the whole right side equal to zero.'
+worked:
+- prompt:
+  - type: paragraph
+    text: For \(\frac{dP}{dt} = 3P - 0.01P^{2}\), find the capacity and the greatest rate.
+  steps:
+  - do:
+    - type: paragraph
+      text: \(P(3 - 0.01P) = 0\) gives \(P = 300\).
+    why: The nonzero zero is the capacity.
+  - do:
+    - type: paragraph
+      text: At \(P = 150\) the rate is \(150 \cdot 1.5 = 225\).
+    why: Half the capacity gives the fastest growth.
+  answer:
+  - type: paragraph
+    text: The capacity is 300 and the greatest rate is 225.
+- prompt:
+  - type: paragraph
+    text: A logistic population has \(M = 90\) and \(P(0) = 70\). Describe its graph for \(t > 0\).
+  steps:
+  - do:
+    - type: paragraph
+      text: P rises toward 90.
+    why: It starts between 0 and M.
+  - do:
+    - type: paragraph
+      text: Its rate falls the whole time, so the graph is concave down.
+    why: It is already past 45.
+  - do:
+    - type: paragraph
+      text: There is no point of inflection.
+    why: It never passes through half the capacity.
+  answer:
+  - type: paragraph
+    text: It rises toward 90, concave down.
+traps:
+- id: capacity-form
+  wrong: Read the capacity or a rate off a coefficient.
+  right: Set the right side to zero for the capacity; put a size in for a rate.
+- id: half-capacity
+  wrong: Mix up the capacity, the size where growth is fastest, and the fastest rate.
+  right: M is where growth stops, M/2 is where it is fastest, and the rate there is a third number.
+- id: sign-region
+  wrong: Treat every solution as rising, or concave up then down.
+  right: Check whether the start is below M/2, between M/2 and M, or above M.
+checks:
+- bc-u7-logistic-s04
+- bc-u7-logistic-s05
+see_also: []
+more:
+- level: easy
+  prompt:
+  - type: paragraph
+    text: A population satisfies \(\frac{dP}{dt} = 0.5P\left(1 - \frac{P}{80}\right)\). How fast does it grow when \(P = 20\)?
+  - type: paragraph
+    text: 1. \(10\)
+  - type: paragraph
+    text: 2. \(20\)
+  - type: paragraph
+    text: 3. \(7.5\)
+  - type: paragraph
+    text: 4. \(0.75\)
+  steps:
+  - do:
+    - type: paragraph
+      text: 'Put 20 into both places: \(0.5 \cdot 20 \cdot \left(1 - \frac{20}{80}\right)\).'
+    why: The rate depends on the size now, so no solving is needed.
+  - do:
+    - type: paragraph
+      text: \(10 \cdot 0.75 = 7.5\).
+    why: The bracket is the share of the capacity still free.
+  answer:
+  - type: paragraph
+    text: 3. \(7.5\)
+- level: medium
+  prompt:
+  - type: paragraph
+    text: 'A population satisfies \(\frac{dP}{dt} = 0.4P\left(1 - \frac{P}{250}\right)\) with \(P(3) = 250\). What is \(P(10)\)?'
+  - type: paragraph
+    text: '1. \(250\)'
+  - type: paragraph
+    text: '2. \(125\)'
+  - type: paragraph
+    text: '3. \(950\)'
+  - type: paragraph
+    text: '4. It cannot be found without solving the equation'
+  steps:
+  - do:
+    - type: paragraph
+      text: 'At \(P = 250\) the bracket is 0, so \(\frac{dP}{dt} = 0\).'
+    why: 'Look at the rate at the given value before trying to solve anything.'
+  - do:
+    - type: paragraph
+      text: 'The constant function \(P = 250\) solves the equation and passes through the given value, so it is the solution.'
+    why: 'A population at its capacity stays there, so no later time changes it.'
+  answer:
+  - type: paragraph
+    text: '1. \(250\)'
+- level: hard
+  prompt:
+  - type: paragraph
+    text: Model \(A\) is \(\frac{dP}{dt} = 0.2P\left(1 - \frac{P}{2000}\right)\) and model \(B\) is \(\frac{dP}{dt} = 0.0002P\left(2000 - P\right)\). How do their rates compare for \(0 < P < 2000\)?
+  - type: paragraph
+    text: 1. \(A\) is faster at every size
+  - type: paragraph
+    text: 2. \(B\) is faster at every size
+  - type: paragraph
+    text: 3. They are equal at every size
+  - type: paragraph
+    text: 4. \(A\) is faster below 1000, \(B\) above
+  steps:
+  - do:
+    - type: paragraph
+      text: 'Write both in one form: \(B = 0.4P\left(1 - \frac{P}{2000}\right)\).'
+    why: The two numbers in front do not mean the same thing until the forms match.
+  - do:
+    - type: paragraph
+      text: \(0.4\) is twice \(0.2\).
+    why: Capacity and shape agree, so only the constant differs.
+  answer:
+  - type: paragraph
+    text: 2. \(B\) is faster at every size
+- level: hard
+  prompt:
+  - type: paragraph
+    text: In \(\frac{dP}{dt} = kP(M - P)\) the capacity \(M\) is doubled and \(k\) is kept. What happens to the greatest rate of growth?
+  - type: paragraph
+    text: 1. It stays the same
+  - type: paragraph
+    text: 2. It doubles
+  - type: paragraph
+    text: 3. It becomes eight times as large
+  - type: paragraph
+    text: 4. It becomes four times as large
+  steps:
+  - do:
+    - type: paragraph
+      text: 'The greatest rate is at \(P = \frac{M}{2}\): \(k \cdot \frac{M}{2} \cdot \frac{M}{2} = \frac{kM^{2}}{4}\).'
+    why: Write the rate as a formula in M before changing M.
+  - do:
+    - type: paragraph
+      text: It holds \(M^{2}\), so doubling \(M\) multiplies it by 4.
+    why: Both the size and the room left have doubled.
+  answer:
+  - type: paragraph
+    text: 4. It becomes four times as large

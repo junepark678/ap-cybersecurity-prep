@@ -1,0 +1,115 @@
+schema_version: 1
+skill: bc-u6-parts
+reviews:
+- item: bc-u6-parts-t1m-036
+  rev: 1
+  hash: 70881f5a11f3307fe78dba00455e271d12a456b5f21edb21d45421428be94189
+  author: sonnet-5.6
+  solver: luna
+  given: '3'
+  agrees: true
+  note: easy; integration by parts gives the x^2 coefficient, and differentiating confirms it.
+  ruling: null
+- item: bc-u6-parts-t2m-027
+  rev: 1
+  hash: f9f5c3b811b215087d3f03f8c4b82a80e4edeee5f649ac20a9c34f922e4bcdb2
+  author: sonnet-5.6
+  solver: luna
+  given: '20'
+  agrees: true
+  note: 'level: medium; integration by parts gives [xf]_2^5-∫f=15-4-(-9)=20.'
+  ruling: null
+- item: bc-u6-parts-t2e-006
+  rev: 1
+  hash: 7e9cf7fdc0b5472139c6d2123daec607ab05ba816a9f29325acf62fc02805c37
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium; integration by parts gives 7(e^2+1)/4 after evaluating the two endpoints.'
+  ruling: null
+- item: bc-u6-parts-t1e-007
+  rev: 1
+  hash: ac44be289bd559ac4325d08d08fc05659070ddfed573f39878bc1eaa86ee15d2
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium; integrate by parts and include the factor 27 in both terms.'
+  ruling: null
+- item: bc-u6-parts-s01
+  rev: 1
+  hash: 3034a311fd50c62821af7af58cba1a9bc79799ad6376ead26ed077d037221cfb
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium; choosing ln x as u leaves the directly integrable power x^2 as dv.'
+  ruling: null
+- item: bc-u6-parts-t1e-033
+  rev: 1
+  hash: 2c29022bdc5a1bbdf58e2665df701f9203f9b8fce294040cf407c2dfb60ac13f
+  author: sonnet-5.6
+  solver: luna
+  given: 3/8
+  agrees: true
+  note: 'level: medium; one integration by parts gives -3/2 x cos(4x)+3/8 sin(4x).'
+  ruling: null
+- item: bc-u6-parts-t1h-028
+  rev: 1
+  hash: d166b2e275e63e9d3f6179e7f3974f498f957508ae1dc3d405e466892387eb06
+  author: sonnet-5.6
+  solver: luna
+  given: -3/4
+  agrees: true
+  note: 'level: hard; integrate by parts twice and track the coefficient of the final sine term.'
+  ruling: null
+- item: bc-u6-parts-t1h-015
+  rev: 1
+  hash: f8c72794486f71fa82052d0c60b5a08d54828289122c23b11b43975da7397ad4
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: true
+  note: 'level: hard; repeated integration by parts yields the quadratic factor 12x^2-48x+96.'
+  ruling: null
+- item: bc-u6-parts-t2h-027
+  rev: 1
+  hash: 61702fa4b173328b6bdb608f6081553958a5ab879f35b8e8b412525f77dcd5e5
+  author: sonnet-5.6
+  solver: luna
+  given: '-7'
+  agrees: true
+  note: 'level: hard; integrate x times the second derivative of f by parts, then use endpoint values
+    of f and f\x27.'
+  ruling: null
+- item: bc-u6-parts-s06
+  rev: 1
+  hash: 1d9c6685373a9b67ca97aa20132baeee7023826dbefbf56010e98049838051d5
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium; choosing u=x leaves integral of sin x, while the reverse choice leaves x^2 sin
+    x; A says both are valid but does not explain which is better.'
+  ruling: null
+- item: bc-u6-parts-s14
+  rev: 1
+  hash: b9dc02b41c9df5bbaa190f1fd9e0fc4d96fb23a601a5ffccae0df0bec24e0563
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium; indefinite antiderivatives can differ by constants, so the constants cannot be
+    canceled as the student did.'
+  ruling: null
+- item: bc-u6-parts-s07
+  rev: 1
+  hash: d2c4e127baf9f771f3e4a637477ccd76b2702f2bcfbe95af915109b4c8f5450a
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: hard; u=x^2 and dv=x exp(x^2)dx gives an elementary v and leaves only integral x exp(x^2)dx;
+    no ambiguity.'
+  ruling: null

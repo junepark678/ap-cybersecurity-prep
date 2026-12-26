@@ -1,0 +1,52 @@
+schema_version: 1
+skill: bc-u10-ratio
+rev: 1
+title: The ratio test
+minutes: 5
+key_idea:
+  - type: paragraph
+    text: 'Look first at how the term is built. Factorials, exponentials, or a rule giving \(a_{n+1}\) from \(a_{n}\) call for the ratio test. Find'
+  - type: math-display
+    tex: 'L = \lim_{n \to \infty} \left|\frac{a_{n+1}}{a_{n}}\right|'
+  - type: paragraph
+    text: 'If \(L < 1\), the series converges absolutely. If \(L > 1\) or the ratio grows without bound, it diverges. If \(L = 1\), the test decides nothing, so use another one. Powers of \(n\) alone always give 1.'
+worked:
+  - prompt:
+      - type: paragraph
+        text: 'Does \(\sum_{n=1}^{\infty} \dfrac{n^{3} 2^{n}}{(n+1)!}\) converge?'
+    steps:
+      - do: [{type: paragraph, text: 'Write \(a_{n+1}\) by putting \(n + 1\) wherever \(n\) stands: \(\dfrac{(n+1)^{3} 2^{n+1}}{(n+2)!}\).'}]
+        why: 'Every \(n\) moves, including the one inside the factorial.'
+      - do: [{type: paragraph, text: 'Divide by \(a_{n}\) and group like with like: \(\dfrac{(n+1)^{3}}{n^{3}} \cdot 2 \cdot \dfrac{(n+1)!}{(n+2)!}\).'}]
+        why: 'Powers go with powers and factorials with factorials, so each part cancels on its own.'
+      - do: [{type: paragraph, text: 'The factorials leave \(\dfrac{1}{n+2}\), so the ratio is \(\dfrac{2(n+1)^{3}}{n^{3}(n+2)}\).'}]
+        why: '\((n+2)!\) is \((n+2)\) times \((n+1)!\).'
+      - do: [{type: paragraph, text: 'The first fraction of cubes approaches 1 and \(\dfrac{2}{n+2}\) approaches 0, so \(L = 0\).'}]
+        why: 'A limit of 0 is below 1.'
+    answer: [{type: paragraph, text: 'It converges absolutely.'}]
+  - prompt:
+      - type: paragraph
+        text: 'A series has \(a_{1} = 2\) and \(a_{n+1} = \dfrac{3n+1}{2n+5} a_{n}\). Does \(\sum a_{n}\) converge?'
+    steps:
+      - do: [{type: paragraph, text: 'Read the ratio from the rule: \(\dfrac{a_{n+1}}{a_{n}} = \dfrac{3n+1}{2n+5}\).'}]
+        why: 'No formula for \(a_{n}\) is needed, only the factor from one term to the next.'
+      - do: [{type: paragraph, text: 'Take the limit: \(L = \dfrac{3}{2}\).'}]
+        why: 'The leading terms decide the limit of a fraction of polynomials.'
+      - do: [{type: paragraph, text: 'Compare with 1. Here \(L > 1\).'}]
+        why: 'Far out, each term is larger than the one before, so the terms cannot approach 0.'
+    answer: [{type: paragraph, text: 'It diverges.'}]
+traps:
+  - id: factorial-count
+    wrong: 'Cancel \((2n+2)!\) against \((2n)!\) as if only one factor were left over.'
+    right: 'Count every extra factor: \((2n+2)!\) is \((2n+2)(2n+1)(2n)!\).'
+  - id: upside-down
+    wrong: 'Divide \(a_{n}\) by \(a_{n+1}\).'
+    right: 'The later term goes on top.'
+  - id: not-the-limit
+    wrong: 'Take the limit of one part of the ratio, or of the terms, for the limit of the ratio.'
+    right: 'Simplify the whole ratio first, then let \(n\) grow.'
+  - id: one-decides
+    wrong: 'Draw a conclusion from a limit of exactly 1.'
+    right: 'The test is silent there. Use another test.'
+checks: [bc-u10-ratio-s02, bc-u10-ratio-s03]
+see_also: []

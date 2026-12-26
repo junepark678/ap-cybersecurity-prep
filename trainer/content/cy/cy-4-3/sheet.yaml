@@ -54,6 +54,134 @@ worked:
   answer:
   - type: paragraph
     text: The first is refused and the second is allowed
+more:
+- level: easy
+  prompt:
+  - type: paragraph
+    text: A firm’s password policy asks for at least 12 characters and a change within 365 days. A worker’s
+      password has 16 characters and was set 400 days ago.
+  - type: paragraph
+    text: Which part of the policy is broken?
+  - type: paragraph
+    text: 1. The length rule, since it asks for 12.
+  - type: paragraph
+    text: 2. The age rule, since 400 days is past 365.
+  - type: paragraph
+    text: 3. Both rules, since the password is old.
+  - type: paragraph
+    text: 4. Neither rule, since a long password may be kept.
+  steps:
+  - do:
+    - type: paragraph
+      text: Test the length on its own. 16 is at least 12.
+    why: A minimum is met by anything longer.
+  - do:
+    - type: paragraph
+      text: Test the age on its own. 400 days is more than 365.
+    why: Extra length is not a reason the policy gives for keeping a password longer.
+  - do:
+    - type: paragraph
+      text: Report the line that fails and no other.
+    why: Each condition is judged by its own words.
+  answer:
+  - type: paragraph
+    text: 2. The age rule, since 400 days is past 365.
+- level: medium
+  prompt:
+  - type: paragraph
+    text: A patch closes a flaw in an office’s document program. The maker warns that it can stop some
+      add-ons, and the office depends on one for its invoices.
+  - type: paragraph
+    text: How should the office roll the patch out?
+  - type: paragraph
+    text: 1. Skip the patch, so that the add-on keeps working.
+  - type: paragraph
+    text: 2. Install it on each computer at once, and fix problems later.
+  - type: paragraph
+    text: 3. Try it on one computer with the add-on first, then on the rest soon.
+  - type: paragraph
+    text: 4. Run a scan in place of the patch on each computer.
+  steps:
+  - do:
+    - type: paragraph
+      text: 'Name both things at stake: an open flaw and the invoice work.'
+    why: A plan that drops either one has not met the need.
+  - do:
+    - type: paragraph
+      text: Look for the step that finds a problem while it affects one computer.
+    why: A trial shows whether the add-on survives before the others depend on the result.
+  - do:
+    - type: paragraph
+      text: Set aside skipping and scanning.
+    why: Neither removes the flaw from the program.
+  answer:
+  - type: paragraph
+    text: 3. Try it on one computer with the add-on first, then on the rest soon.
+- level: hard
+  prompt:
+  - type: paragraph
+    text: A server’s one inbound rule allows TCP from any source to destination port 22, and other new
+      connections are denied. Connection A goes from source port 51000 to destination port 22. Connection
+      B goes from source port 22 to destination port 8080.
+  - type: paragraph
+    text: Which connections are allowed?
+  - type: paragraph
+    text: 1. Connection A, and not connection B.
+  - type: paragraph
+    text: 2. Connection B, and not connection A.
+  - type: paragraph
+    text: 3. Both, since each of them uses port 22.
+  - type: paragraph
+    text: 4. Neither, since 51000 is not in the rule.
+  steps:
+  - do:
+    - type: paragraph
+      text: Read which end the rule names. It names the destination port.
+    why: A port at the sending end is a different field.
+  - do:
+    - type: paragraph
+      text: A goes to port 22, so it matches, whatever port it left from.
+    why: The rule sets no condition on the source port.
+  - do:
+    - type: paragraph
+      text: B goes to port 8080. Its 22 is at the source end, so it does not match and is denied.
+    why: The same number at the other end does not satisfy the rule.
+  answer:
+  - type: paragraph
+    text: 1. Connection A, and not connection B.
+- level: hard
+  prompt:
+  - type: paragraph
+    text: A password history refuses the current password and the three before it. The minimum age lets
+      a user change once a day. A worker has had the same password for months and wants to leave it and
+      then get it back.
+  - type: paragraph
+    text: What is the soonest they can have it again, counting a change made today?
+  - type: paragraph
+    text: 1. Today, by changing several times in a row.
+  - type: paragraph
+    text: 2. Three days from today.
+  - type: paragraph
+    text: 3. Never, since it was once their password.
+  - type: paragraph
+    text: 4. Four days from today.
+  steps:
+  - do:
+    - type: paragraph
+      text: Count the changes needed. Four new passwords have to come after the old one before it drops
+        out of reach, and a fifth change brings it back.
+    why: The history holds the current one and three more.
+  - do:
+    - type: paragraph
+      text: 'Space the five changes by the minimum age: today, then days 1, 2, 3 and 4.'
+    why: Without that rule all five could be made within minutes.
+  - do:
+    - type: paragraph
+      text: Set aside at once and never.
+    why: The history forgets in time, and the minimum age sets how long that takes.
+  answer:
+  - type: paragraph
+    text: 4. Four days from today.
 traps:
 - id: wrong-fix
   wrong: Choosing a change that leaves the weakness as it was.

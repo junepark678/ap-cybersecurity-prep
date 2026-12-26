@@ -1,0 +1,38 @@
+schema_version: 1
+id: square
+kind: geometry
+title: A square inside a circle
+scale: 24
+points:
+- id: A
+  x: -4
+  y: -4
+  label: A
+- id: B
+  x: 4
+  y: -4
+  label: B
+- id: C
+  x: 4
+  y: 4
+  label: C
+- id: D
+  x: -4
+  y: 4
+  label: D
+- id: Z
+  x: 0
+  y: 0
+segments:
+- from: A
+  to: B
+  label: '8'
+- from: B
+  to: C
+- from: C
+  to: D
+- from: D
+  to: A
+circles:
+- center: Z
+  radius: '5.6569'

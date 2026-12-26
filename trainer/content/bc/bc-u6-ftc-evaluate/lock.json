@@ -1,0 +1,82 @@
+{
+ "items": {
+  "bc-u6-ftc-evaluate-s01": {
+   "hash": "ead97c4d18ac9433143e73396933a89d83aefa5be40e69562f445259237ea4ea",
+   "rev": 1
+  },
+  "bc-u6-ftc-evaluate-s02": {
+   "hash": "5a62c8576b8bd9ea4069db1ca8068ed45ed366de170adab034dae2861f6d008d",
+   "rev": 1
+  },
+  "bc-u6-ftc-evaluate-s03": {
+   "hash": "6209a756e00d9c2ee79ef8e2088f6a455681b4ea9714b13c76004fbe3c37a3c5",
+   "rev": 1
+  },
+  "bc-u6-ftc-evaluate-s04": {
+   "hash": "4242572a66475a9f462bd447cc1666cef236672d4927c06f7cbb133f59955bb4",
+   "rev": 1
+  },
+  "bc-u6-ftc-evaluate-s05": {
+   "hash": "a8bec02020324370b1691d2ce24a62a5500ce7f7800707132f2a0eed0673179b",
+   "rev": 1
+  },
+  "bc-u6-ftc-evaluate-s06": {
+   "hash": "da91b72bd09106309dcd6259da5b11e467892969b01572d641f657fb40fb9134",
+   "rev": 1
+  },
+  "bc-u6-ftc-evaluate-s07": {
+   "hash": "b53354616ee4efb25eac5ac61c679a29513a8c7ed7af559b79e296e96a035a67",
+   "rev": 1
+  },
+  "bc-u6-ftc-evaluate-s08": {
+   "hash": "be6276c27112e9b840ee0628962b75321dcefb175796a3dc862cc783b4e6242c",
+   "rev": 1
+  },
+  "bc-u6-ftc-evaluate-s09": {
+   "hash": "c388b064cf604d503b678de842c46c43c97989ed5bee5fe298ee76d6880ab968",
+   "rev": 1
+  },
+  "bc-u6-ftc-evaluate-s10": {
+   "hash": "c41d47122287557c4cb43a8947feea6761c74a75aad7569668d22a427419fa77",
+   "rev": 1
+  },
+  "bc-u6-ftc-evaluate-s11": {
+   "hash": "92a4a014d089aff53da8d365e92a3892a4c9627573f5e5d12f9d103c90369477",
+   "rev": 1
+  },
+  "bc-u6-ftc-evaluate-s12": {
+   "hash": "a0475e0b3aa8d43ad9e02ca4e71ba28cc833883b9adfd9ab464e7197197c1524",
+   "rev": 1
+  },
+  "bc-u6-ftc-evaluate-s13": {
+   "hash": "668b5653f961289c71ef29a8a330979ccdb98531befb5e9f831477088d11a761",
+   "rev": 1
+  },
+  "bc-u6-ftc-evaluate-s14": {
+   "hash": "114b880d7af864662f3e01375afdf6b83d9c4ae6bad5d12493713d5acbcb6327",
+   "rev": 1
+  },
+  "bc-u6-ftc-evaluate-s15": {
+   "hash": "cf444616bc16c3cc43d0a6306a58af6f39cf23f1dfc0c46fd1c761407615d65d",
+   "rev": 1
+  },
+  "bc-u6-ftc-evaluate-s16": {
+   "hash": "13f644ede5d8ef7a0fdeab2e8245cf6b9b7b7c94c56cfdd33652db89d4fe5a46",
+   "rev": 1
+  }
+ },
+ "schema_version": 1,
+ "skill": "bc-u6-ftc-evaluate",
+ "templates": {
+  "t1": {
+   "count": 120,
+   "digest": "9b49e38aa8ad6de3cfadaed784c5a7a1d516e5b51368a17a36a89644132e26a8",
+   "version": 1
+  },
+  "t2": {
+   "count": 120,
+   "digest": "645d75a0e8413eaee44febbb2a4029563b5121329e4161ba0b6655c26f6a9ac2",
+   "version": 1
+  }
+ }
+}

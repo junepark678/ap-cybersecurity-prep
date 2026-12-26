@@ -40,9 +40,11 @@ export function checksNow(sheet: TrainerSheet, state: LearnerState, index: Train
     backAt: inMind.length ? Math.min(...inMind.map(({ back }) => back)) : null,
   };
 }
-/** Each sheet with its quick checks. The questions that follow are the picker's. */
-export const sessionSteps = (sheets: readonly TrainerSheet[], state: LearnerState, index: TrainerIndex, asOf: number): Step[] =>
-  sheets.flatMap(sheet => [{ read: sheet.skill }, ...checksNow(sheet, state, index, asOf).steps]);
+/** Each sheet with its quick checks. The questions that follow are the picker's, and the sheets' further examples come last. */
+export const sessionSteps = (sheets: readonly TrainerSheet[], state: LearnerState, index: TrainerIndex, asOf: number): Step[] => [
+  ...sheets.flatMap(sheet => [{ read: sheet.skill }, ...checksNow(sheet, state, index, asOf).steps]),
+  ...sheets.filter(({ more }) => more?.length).map(({ skill }) => ({ more: skill })),
+];
 
 /** Why a skill is worth a sheet now, or null when it can wait. A weak one that is also due counts as weak. */
 export type Need = 'weak' | 'due' | 'new' | null;

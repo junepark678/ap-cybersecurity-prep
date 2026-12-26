@@ -1,0 +1,96 @@
+schema_version: 1
+skill: bc-u6-algebraic-prep
+reviews:
+- item: bc-u6-algebraic-prep-t1m-033
+  rev: 1
+  hash: b7e4e5c3de12ddc3146dc96d919659b7f801aa38d97d172f6c273aacf8434482
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium; division gives x+3+12/(x+4), whose integral matches B.'
+  ruling: null
+- item: bc-u6-algebraic-prep-t2e-008
+  rev: 1
+  hash: 8076cb80cd895ea7458c25040067031e0892d02036e514465fbf9c14974a037c
+  author: sonnet-5.6
+  solver: luna
+  given: 15/2
+  agrees: true
+  note: 'level: easy; multiplying x to the seventh by sqrt x adds exponents 7+1/2=15/2.'
+  ruling: null
+- item: bc-u6-algebraic-prep-t1e-017
+  rev: 1
+  hash: 5ee77c56c601032b19ab01a10a766817335f9f689a144b8e0bd23c48e958baca
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: true
+  note: 'level: medium; divide each term by x, then integrate 9x squared minus 4x minus 5/x.'
+  ruling: null
+- item: bc-u6-algebraic-prep-t2m-028
+  rev: 1
+  hash: af6003d9c89fbd6b13bb5282cc8d7c0f449d3721a8c4f56d73e679dffb6b5399
+  author: sonnet-5.6
+  solver: luna
+  given: d
+  agrees: true
+  note: 'level: medium; division gives x-10-5/(x+2), matching B.'
+  ruling: null
+- item: bc-u6-algebraic-prep-t1h-018
+  rev: 1
+  hash: f8b2eb105aac2da6cb70b609377e0842d704ce6b3cba69ffe879d1429ca10473
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: true
+  note: 'level: medium; complete the square as (x+3) squared+25 before applying the arctangent form.'
+  ruling: null
+- item: bc-u6-algebraic-prep-s02
+  rev: 1
+  hash: 295387ae57886b499db21e63902e6e6812c1a8d4942c17619075c657644f77fa
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: easy; only A has numerator degree at least the denominator degree, so division is the
+    natural first step.'
+  ruling: null
+- item: bc-u6-algebraic-prep-t2m-013
+  rev: 1
+  hash: 035eb692e7722bb1e8254b7ecd8efa5762c040c99d29a2f2e9c38389ee0f637a
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: true
+  note: 'level: easy; the numerator degree exceeds the linear denominator degree, so start with long division.'
+  ruling: null
+- item: bc-u6-algebraic-prep-t2h-002
+  rev: 1
+  hash: 7cfc3e2bd339e043bb60f747f04b146d4c1474c0b9ab418173a7835210abbe6d
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: true
+  note: 'level: medium; complete the square as 9-(x-1) squared, yielding 6 arcsin((x-1)/3)+C.'
+  ruling: null
+- item: bc-u6-algebraic-prep-s12
+  rev: 1
+  hash: 298fb33d39d161870c97b018a1ba24e1857443eaabd39c7fb3d7cad67bf57439
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: easy; rewrite 1 as (e^x + 1 - e^x)/(e^x + 1), exposing the derivative of the denominator
+    in one numerator term.'
+  ruling: null
+- item: bc-u6-algebraic-prep-s14
+  rev: 1
+  hash: 33071605d30c16946bbf2852b1b9cb5a1405edfd4a3ae6a9e6144eae5ac35481
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: easy; division by the single term x distributes over the numerator sum, while division
+    by x^2 + 1 does not distribute over a sum.'
+  ruling: null

@@ -1,0 +1,270 @@
+schema_version: 1
+skill: bc-u10-lagrange
+items:
+  - id: bc-u10-lagrange-s01
+    rev: 1
+    difficulty: medium
+    est_seconds: 60
+    tags: {lo: [], code: null}
+    passage: null
+    stem:
+      - type: paragraph
+        text: 'In the Lagrange error bound for \(P_{n}\) about \(x = a\), used at \(x = b\), why is \(M\) taken as the greatest size of \(f^{(n+1)}\) from \(a\) to \(b\), not just its size at \(a\)?'
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - id: a
+          correct: true
+          content: [{type: paragraph, text: 'The error depends on \(f^{(n+1)}\) at an unknown point between \(a\) and \(b\).'}]
+          feedback: 'The bound must hold wherever that point is, so it takes the largest size there.'
+        - id: b
+          correct: false
+          trap: max-m
+          content: [{type: paragraph, text: 'The derivative is always largest at \(b\).'}]
+          feedback: 'It may be largest at the center, or anywhere between.'
+        - id: c
+          correct: false
+          trap: max-m
+          content: [{type: paragraph, text: 'At \(x = a\) the derivative of order \(n+1\) is 0.'}]
+          feedback: 'It need not be 0 there.'
+        - id: d
+          correct: false
+          trap: degree
+          content: [{type: paragraph, text: 'The value at \(a\) already belongs to the term of degree \(n\).'}]
+          feedback: 'The term of degree \(n\) uses the derivative of order \(n\).'
+    explanation:
+      - type: paragraph
+        text: 'The error equals \(\dfrac{f^{(n+1)}(c)}{(n+1)!}(b-a)^{n+1}\) for some \(c\) between \(a\) and \(b\). Since \(c\) is not known, \(M\) must cover every point of that interval.'
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: machine, hook: 'bc.u10_lagrange:s01'}
+  - id: bc-u10-lagrange-s02
+    rev: 1
+    difficulty: hard
+    est_seconds: 120
+    tags: {lo: [], code: null}
+    passage: null
+    stem:
+      - type: figure
+        src: figures/third-derivative.svg
+        sha256: 8882488266524e75ce21ec4c1fc1ba79203b0d89c191108c22fd04bf9170df40
+        alt: 'Graph of the size of the third derivative of f for x from 0 to 3.'
+        long_description: 'The horizontal axis runs from 0 to 3 and the vertical axis from 0 to 10. The graph is one smooth curve through (0, 2), (0.6, 6), (1, 4), (1.5, 2.5), (2, 5), (2.5, 9) and (3, 7). Its peaks are at (0.6, 6) and (2.5, 9).'
+        caption: 'The graph of the size of the third derivative of f.'
+      - type: paragraph
+        text: 'The graph shows \(\left|f''''''(x)\right|\). The second-degree Maclaurin polynomial for \(f\) is used at \(x = 1\). What is the least bound that the Lagrange error bound gives, using the graph?'
+    answer:
+      kind: numeric
+      accept: ['1']
+      tolerance: null
+      entry: plain
+      unit: null
+      near:
+        - value: '1.5'
+          trap: max-m
+          feedback: 'That takes the highest point of the whole graph. Only the values from 0 to 1 matter.'
+        - value: '3'
+          trap: factorial
+          feedback: 'The factorial is 3!, the order of the derivative.'
+        - value: '2/3'
+          trap: max-m
+          feedback: 'That takes the value at the point. The largest value from 0 to 1 is what counts.'
+    explanation:
+      - type: paragraph
+        text: 'Between \(x = 0\) and \(x = 1\) the graph is highest at 6. So the bound is \(\dfrac{6 \cdot 1^{3}}{3!} = 1\).'
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: machine, hook: 'bc.u10_lagrange:s02'}
+  - id: bc-u10-lagrange-s03
+    rev: 1
+    difficulty: medium
+    est_seconds: 60
+    tags: {lo: [], code: null}
+    passage: null
+    stem:
+      - type: paragraph
+        text: 'Which of these is a value of \(M\) that is valid for the Lagrange bound of the third-degree Maclaurin polynomial of \(f\) at every \(x\)?'
+      - type: math-display
+        tex: 'f(x) = \sin 2x'
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - id: a
+          correct: true
+          content: [{type: paragraph, text: '\(M = 16\)'}]
+          feedback: 'The fourth derivative is \(16 \sin 2x\), whose size reaches 16.'
+        - id: b
+          correct: false
+          trap: max-m
+          content: [{type: paragraph, text: '\(M = 1\)'}]
+          feedback: '1 bounds the sine itself, not its fourth derivative.'
+        - id: c
+          correct: false
+          trap: degree
+          content: [{type: paragraph, text: '\(M = 8\)'}]
+          feedback: 'That is the factor of the third derivative. The bound uses the fourth.'
+        - id: d
+          correct: false
+          trap: max-m
+          content: [{type: paragraph, text: '\(M = 2\)'}]
+          feedback: 'Each derivative brings out another factor of 2.'
+    explanation:
+      - type: paragraph
+        text: '\(f^{(4)}(x) = 16 \sin 2x\), and \(\left|16 \sin 2x\right| \le 16\).'
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: machine, hook: 'bc.u10_lagrange:s03'}
+  - id: bc-u10-lagrange-s04
+    rev: 1
+    difficulty: medium
+    est_seconds: 110
+    tags: {lo: [], code: null}
+    passage: null
+    stem:
+      - type: paragraph
+        text: '\(P_{n}\) is the Maclaurin polynomial of degree \(n\) for \(e^{x}\). On the interval from 0 to 1 every derivative of \(e^{x}\) is less than 3. With \(M = 3\), what is the least \(n\) for which the Lagrange error bound at \(x = 1\) is less than \(0.001\)?'
+    answer:
+      kind: numeric
+      accept: ['6']
+      tolerance: null
+      entry: plain
+      unit: null
+      near:
+        - value: '7'
+          trap: degree
+          feedback: '7 is the order of the derivative in the bound. The degree is one less.'
+        - value: '5'
+          trap: factorial
+          feedback: '\(\dfrac{3}{6!}\) is about \(0.004\), which is not below \(0.001\).'
+    explanation:
+      - type: paragraph
+        text: 'The bound is \(\dfrac{3}{(n+1)!}\). It is below \(0.001\) when \((n+1)! > 3000\). \(6! = 720\) and \(7! = 5040\), so \(n = 6\).'
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: machine, hook: 'bc.u10_lagrange:s04'}
+  - id: bc-u10-lagrange-s05
+    rev: 1
+    difficulty: hard
+    est_seconds: 120
+    tags: {lo: [], code: null}
+    passage: null
+    stem:
+      - type: paragraph
+        text: '\(\left|f''''''(x)\right| \le 4\) for \(0 \le x \le 1\), and \(\left|f''''''(x)\right| \le 9\) for \(0 \le x \le 2\). \(P_{2}\) about \(x = 0\) is used at \(x = 1\). Which is the least bound that the Lagrange error bound gives?'
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - id: a
+          correct: true
+          content: [{type: paragraph, text: '\(\dfrac{4}{3!}\)'}]
+          feedback: 'Only the interval from 0 to 1 matters, and there \(M = 4\).'
+        - id: b
+          correct: false
+          trap: max-m
+          content: [{type: paragraph, text: '\(\dfrac{9}{3!}\)'}]
+          feedback: 'That takes the largest value over a longer interval than the one used.'
+        - id: c
+          correct: false
+          trap: factorial
+          content: [{type: paragraph, text: '\(\dfrac{4}{2!}\)'}]
+          feedback: 'The factorial takes the order of the derivative, which is 3.'
+        - id: d
+          correct: false
+          trap: max-m
+          content: [{type: paragraph, text: '\(\dfrac{9 \cdot 2^{3}}{3!}\)'}]
+          feedback: 'That is the bound at \(x = 2\).'
+    explanation:
+      - type: math-display
+        tex: '\left|f(1) - P_{2}(1)\right| \le \frac{4 \cdot 1^{3}}{3!} = \frac{2}{3}'
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: machine, hook: 'bc.u10_lagrange:s05'}
+  - id: bc-u10-lagrange-s06
+    rev: 1
+    difficulty: hard
+    est_seconds: 150
+    tags: {lo: [], code: null}
+    passage: null
+    stem:
+      - type: paragraph
+        text: 'The first-degree Taylor polynomial for \(f(x) = \sqrt{x}\) about \(x = 4\) is used at \(x = 5\). What is the least bound that the Lagrange error bound gives? Give an exact fraction.'
+    answer:
+      kind: numeric
+      accept: ['1/64']
+      tolerance: null
+      entry: plain
+      unit: null
+      near:
+        - value: '1/32'
+          trap: factorial
+          feedback: 'The bound divides by \(2!\).'
+        - value: '1/512'
+          trap: degree
+          feedback: 'That is the bound for degree 2. Degree 1 takes \(f''''(x)\) and \(2!\), not the third derivative.'
+    explanation:
+      - type: paragraph
+        text: '\(f''''(x) = -\dfrac{1}{4}x^{-3/2}\). Its size is largest at \(x = 4\), where it is \(\dfrac{1}{32}\). The bound is \(\dfrac{1}{32} \cdot \dfrac{1^{2}}{2!} = \dfrac{1}{64}\).'
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: machine, hook: 'bc.u10_lagrange:s06'}
+  - id: bc-u10-lagrange-s07
+    rev: 1
+    difficulty: easy
+    est_seconds: 50
+    tags: {lo: [], code: null}
+    passage: null
+    stem:
+      - type: paragraph
+        text: '\(\left|f''''(x)\right| \le 6\) for every \(x\). The first-degree Maclaurin polynomial for \(f\) is used at \(x = 0.5\). What bound does the Lagrange error bound give for the error?'
+    answer:
+      kind: numeric
+      accept: ['0.75']
+      tolerance: null
+      entry: plain
+      unit: null
+      near:
+        - value: '1.5'
+          trap: factorial
+          feedback: 'The bound takes the distance to the power 2 and divides by \(2!\). One of the two is missing.'
+        - value: '3'
+          trap: degree
+          feedback: 'The distance takes the power 2, one more than the degree.'
+    explanation:
+      - type: paragraph
+        text: 'The bound is \(\dfrac{6 \cdot (0.5)^{2}}{2!} = 0.75\).'
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: machine, hook: 'bc.u10_lagrange:s07'}
+  - id: bc-u10-lagrange-s08
+    rev: 1
+    difficulty: easy
+    est_seconds: 40
+    tags: {lo: [], code: null}
+    passage: null
+    stem:
+      - type: paragraph
+        text: 'The Taylor polynomial of degree 4 for \(f\) is used to estimate \(f(x)\). In the Lagrange error bound, \(M\) is a bound for which derivative of \(f\)?'
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - id: a
+          correct: true
+          content: [{type: paragraph, text: 'The fifth'}]
+          feedback: 'It is one order past the degree of the polynomial.'
+        - id: b
+          correct: false
+          trap: degree
+          content: [{type: paragraph, text: 'The fourth'}]
+          feedback: 'That is the last derivative the polynomial uses. The error takes the next one.'
+        - id: c
+          correct: false
+          trap: degree
+          content: [{type: paragraph, text: 'The sixth'}]
+          feedback: 'That is two orders past the degree.'
+        - id: d
+          correct: false
+          trap: degree
+          content: [{type: paragraph, text: 'The first'}]
+          feedback: 'The first derivative bounds the error of a constant, the polynomial of degree 0.'
+    explanation:
+      - type: paragraph
+        text: 'For degree \(n\), the bound uses \(f^{(n+1)}\). Here that is the fifth derivative.'
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: machine, hook: 'bc.u10_lagrange:s08'}

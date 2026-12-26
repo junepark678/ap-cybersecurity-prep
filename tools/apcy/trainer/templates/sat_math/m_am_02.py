@@ -1202,6 +1202,306 @@ def _solved_for(q) -> str:
     return _one(q, gives)
 
 
+_HALVES = [Fraction(n, 2) for n in range(-200, 201)]
+
+
+def _solutions(tex: str, candidates=_HALVES) -> list[Fraction]:
+    left, right = mathread.read_equation(tex)
+    return [x for x in candidates if c.value(left, x=x) == c.value(right, x=x)]
+
+
+def _words(q) -> str:
+    (figure,) = [block for block in q.stem if block["type"] == "figure"]
+    return figure["long_description"].replace("\u2212", "-")
+
+
+def _coefficients(function) -> tuple[Fraction, Fraction, Fraction]:
+    """a, b and c of a quadratic, from three of its values."""
+    low, mid, high = (function(Fraction(x)) for x in (-1, 0, 1))
+    return (high + low) / 2 - mid, (high - low) / 2, mid
+
+
+def _drawn(q) -> tuple[Fraction, Fraction, Fraction]:
+    """The parabola through the points the description names."""
+    points = c.drawn_points(q)
+    (a, p), (b, r), (d, s) = points[:3]
+
+    def through(x: Fraction) -> Fraction:
+        return (
+            p * (x - b) * (x - d) / ((a - b) * (a - d))
+            + r * (x - a) * (x - d) / ((b - a) * (b - d))
+            + s * (x - a) * (x - b) / ((d - a) * (d - b))
+        )
+
+    if any(through(x) != y for x, y in points):
+        raise ValueError("the points named are not on one parabola")
+    return _coefficients(through)
+
+
+def _positive_of_two(q) -> Fraction:
+    """s12: every half is tried in the printed equation."""
+    (asked,) = c.page(q, r"What is the positive solution to the equation \\\((.+?)\\\)\?")
+    return c.only({x for x in _solutions(asked[1]) if x > 0})
+
+
+def _inverted_root(q) -> str:
+    """s13: each rule for x must give back the squares the printed equation starts from."""
+    (asked,) = c.page(
+        q, r"Which equation gives \\\(x\\\) in terms of \\\(y\\\), if \\\(y = (.+?)\\\)\?"
+    )
+    rise = int(re.fullmatch(r"\\sqrt\{x\} \+ (\d+)", asked[1])[1])
+
+    def gives_back(content) -> bool:
+        expression = mathread.read_expr(formulas(content)[0].removeprefix("x = "))
+        return all(c.value(expression, y=Fraction(root + rise)) == root**2 for root in range(8))
+
+    return _one(q, gives_back)
+
+
+def _side_under_root(q) -> Fraction:
+    """s14: every square number is tried as the x under the root."""
+    (given, _) = c.page(
+        q,
+        r"The perimeter of the square is (\d+) centimeters\.",
+        r"What is the value of \\\(x\\\)\?",
+    )
+    if "labeled √x" not in _words(q):
+        raise ValueError("another figure than the one this check reads")
+    return c.only({Fraction(n * n) for n in range(1, 1000) if 4 * n == int(given[1])})
+
+
+def _level_count(q) -> str:
+    """s15: the discriminant of the drawn parabola less the printed height."""
+    (asked,) = c.page(q, r"How many solutions does the equation \\\(f\(x\) = (-?\d+)\\\) have\?")
+    a, b, k = _drawn(q)
+    under = b * b - 4 * a * (k - int(asked[1]))
+    count = "Zero" if under < 0 else "Two" if under else "One"
+    return _one(q, lambda content: plain_text(content) == count)
+
+
+def _equal_columns(q) -> str:
+    """s16: the rows in which the two columns hold the same number."""
+    c.page(
+        q,
+        r"The table gives values of \\\(x\^\{2\}\\\) and of \\\(x \+ 6\\\)\.",
+        r"Which values of \\\(x\\\) in the table are solutions to \\\(x\^\{2\} = x \+ 6\\\)\?",
+    )
+    rows = [[int(cell) for cell in row] for row in c.cells(q)]
+    if any(square != x * x or other != x + 6 for x, square, other in rows):
+        raise ValueError("the table is wrong")
+    found = [x for x, square, other in rows if square == other]
+
+    def names(content) -> bool:
+        words = plain_text(content)
+        numbers = sorted(int(n) for n in re.findall(r"-?\d+", words))
+        return numbers == sorted(found) and "only" not in words
+
+    return _one(q, names)
+
+
+def _negative_power(q) -> Fraction:
+    """s17: the rule is worked out from the table, then exponents are tried in turn."""
+    (_, asked) = c.page(
+        q,
+        r"The table gives some values of the exponential function \\\(g\\\)\.",
+        r"For what value of \\\(x\\\) is \\\(g\(x\) = \\frac\{(\d+)\}\{(\d+)\}\\\)\?",
+    )
+    rows = sorted((int(x), Fraction(int(y))) for x, y in c.cells(q))
+    if [x for x, _ in rows] != list(range(len(rows))):
+        raise ValueError("the table does not start at 0 and go by 1")
+    start, base = rows[0][1], rows[1][1] / rows[0][1]
+    if any(y != start * base**x for x, y in rows):
+        raise ValueError("the values are not exponential")
+    target = Fraction(int(asked[1]), int(asked[2]))
+    return c.only({Fraction(x) for x in range(-30, 31) if start * base**x == target})
+
+
+def _square_form(q) -> Fraction:
+    """s18: h and k from the parabola through the described points."""
+    c.page(
+        q,
+        r"The equation \\\(f\(x\) = 0\\\) has the same solutions as \\\(\(x - h\)\^\{2\} = k\\\), "
+        r"where \\\(h\\\) and \\\(k\\\) are constants\.",
+        r"What is the value of \\\(h \+ k\\\)\?",
+    )
+    a, b, constant = _drawn(q)
+    h = -b / (2 * a)
+    return h + h * h - constant / a
+
+
+def _surd_root(q) -> str:
+    """s19: each option is put into the printed equation in floating point."""
+    (asked,) = c.page(q, r"Which of these is a solution to \\\((.+?) = 0\\\)\?")
+    expression = mathread.read_expr(asked[1])
+    a, b, k = _coefficients(lambda x: c.value(expression, x=x))
+
+    def solves(content) -> bool:
+        whole, under = re.fullmatch(r"(-?\d+) \+ \\sqrt\{(\d+)\}", formulas(content)[0]).groups()
+        x = int(whole) + int(under) ** 0.5
+        return abs(float(a) * x * x + float(b) * x + float(k)) < 1e-9
+
+    return _one(q, solves)
+
+
+def _both_roots_product(q) -> Fraction:
+    """s20: both roots are found by trial and multiplied."""
+    (asked,) = c.page(q, r"What is the product of the solutions to the equation \\\((.+?)\\\)\?")
+    quarters = [Fraction(n, 4) for n in range(-200, 201)]
+    one, two = _solutions(asked[1], quarters)
+    return one * two
+
+
+def _pendulum_length(q) -> str:
+    """s21: a length and a g are chosen, the time worked out, and each rule must give them
+    back."""
+    c.page(
+        q,
+        r"The time \\\(T\\\) of one swing of a pendulum of length \\\(L\\\) is given by "
+        r"\\\(T = 2\\pi\\sqrt\{\\frac\{L\}\{g\}\}\\\), where \\\(g\\\) is a positive constant\.",
+        r"Which equation gives \\\(L\\\) in terms of \\\(T\\\) and \\\(g\\\)\?",
+    )
+    pi = 3.141592653589793
+    trials = [(length, g, 2 * pi * (length / g) ** 0.5) for length, g in ((2, 5), (7, 3))]
+
+    def gives_back(content) -> bool:
+        above, below = re.fullmatch(r"L = \\frac\{(.+)\}\{(.+)\}", formulas(content)[0]).groups()
+
+        def product(text: str, g: float, time: float) -> float:
+            values = {r"\pi^{2}": pi**2, r"\pi": pi, "T^{2}": time**2, "g": g}
+            total = 1.0
+            for part in re.findall(r"\\pi\^\{2\}|\\pi|T\^\{2\}|g|\d", text):
+                total *= values.get(part) or float(part)
+            return total
+
+        return all(
+            abs(product(above, g, time) / product(below, g, time) - length) < 1e-9
+            for length, g, time in trials
+        )
+
+    return _one(q, gives_back)
+
+
+def _two_roots(q) -> Fraction:
+    """s22: the radicands are compared at every sixth."""
+    (asked,) = c.page(
+        q,
+        r"What value of \\\(x\\\) satisfies the equation \\\(\\sqrt\{(.+?)\} = "
+        r"\\sqrt\{(.+?)\}\\\)\?",
+    )
+    first, second = (mathread.read_expr(asked[i]) for i in (1, 2))
+    sixths = [Fraction(n, 6) for n in range(-600, 601)]
+    return c.only({x for x in sixths if c.value(first, x=x) == c.value(second, x=x) >= 0})
+
+
+def _legs(q) -> Fraction:
+    """s23: every whole leg is squared with the other against the hypotenuse."""
+    c.page(q, r"What is the value of \\\(x\\\)\?")
+    words = _words(q)
+    more = int(re.search(r"bottom leg is labeled x \+ (\d+)", words)[1])
+    long = int(re.search(r"slanted side is labeled (\d+)", words)[1])
+    if (
+        "upright leg is labeled x," not in words
+        or "right angle is between the two legs" not in words
+    ):
+        raise ValueError("another figure than the one this check reads")
+    return c.only({Fraction(x) for x in range(1, long) if x**2 + (x + more) ** 2 == long**2})
+
+
+def _fourth_power(q) -> Fraction:
+    """s24: the positive halves that satisfy the printed equation."""
+    (asked,) = c.page(
+        q, r"What is the sum of the positive solutions to the equation \\\((.+?)\\\)\?"
+    )
+    return Fraction(sum(x for x in _solutions(asked[1]) if x > 0))
+
+
+def _product_given(q) -> Fraction:
+    """s25: every whole k, with its two roots multiplied in floating point."""
+    (given, _) = c.page(
+        q,
+        r"In the equation \\\(\(x - (\d+)\)\^\{2\} = k\\\), \\\(k\\\) is a positive constant\. "
+        r"The product of the two solutions is (-?\d+)\.",
+        r"What is the value of \\\(k\\\)\?",
+    )
+    h, product = int(given[1]), int(given[2])
+    return c.only(
+        {Fraction(k) for k in range(1, 200) if abs((h + k**0.5) * (h - k**0.5) - product) < 1e-9}
+    )
+
+
+def _sum_of_squares(q) -> Fraction:
+    """s26: both roots by the formula, squared and added."""
+    (asked, _) = c.page(
+        q,
+        r"The solutions to the equation \\\((.+?) = 0\\\) are \\\(r\\\) and \\\(s\\\)\.",
+        r"What is the value of \\\(r\^\{2\} \+ s\^\{2\}\\\)\?",
+    )
+    expression = mathread.read_expr(asked[1])
+    a, b, k = (float(n) for n in _coefficients(lambda x: c.value(expression, x=x)))
+    under = (b * b - 4 * a * k) ** 0.5
+    total = sum(((-b + sign * under) / (2 * a)) ** 2 for sign in (1, -1))
+    return Fraction(total).limit_denominator(1000)
+
+
+def _both_cases(q) -> Fraction:
+    """s27: every half is tried in the absolute value equation."""
+    (asked,) = c.page(
+        q,
+        r"What is the sum of all solutions to the equation "
+        r"\\\(\\left\|(.+?)\\right\| = (.+?)\\\)\?",
+    )
+    inside, other = (mathread.read_expr(asked[i]) for i in (1, 2))
+    return Fraction(sum(x for x in _HALVES if abs(c.value(inside, x=x)) == c.value(other, x=x)))
+
+
+def _shared_work(q) -> Fraction:
+    """s28: every time in halves against the part of the field cut in an hour."""
+    c.page(
+        q,
+        r"Two mowers cut a field\. The table shows the time each takes alone and the time the "
+        r"two take together\.",
+        r"What is the value of \\\(x\\\)\?",
+    )
+    (table,) = [block for block in q.stem if block["type"] == "table"]
+    first, second, both = (row[1][2:-2] for row in table["rows"])
+    if first != "x":
+        raise ValueError("another table")
+    more = int(re.fullmatch(r"x \+ (\d+)", second)[1])
+    halves = [x for x in _HALVES if x > 0]
+    return c.only({x for x in halves if 1 / x + 1 / (x + more) == Fraction(1, int(both))})
+
+
+def _two_negative(q) -> Fraction:
+    """s29: every whole c whose two roots are different and below zero."""
+    (given, _) = c.page(
+        q,
+        r"In the equation \\\(x\^\{2\} \+ (\d+)x \+ c = 0\\\), \\\(c\\\) is an integer\. The "
+        r"equation has two different solutions, and both are negative\.",
+        r"How many values can \\\(c\\\) have\?",
+    )
+    b = int(given[1])
+
+    def fits(k: int) -> bool:
+        under = b * b - 4 * k
+        return under > 0 and (-b + under**0.5) / 2 < 0
+
+    return Fraction(sum(fits(k) for k in range(-500, 501)))
+
+
+def _power_exponent(q) -> Fraction:
+    """s30: every whole x whose exponent gives the printed power."""
+    (asked,) = c.page(
+        q,
+        r"What is the product of the solutions to the equation "
+        r"\\\((\d+)\^\{(.+?)\} = (\d+)\\\)\?",
+    )
+    base, target = int(asked[1]), int(asked[3])
+    exponent = mathread.read_expr(asked[2])
+    (power,) = [n for n in range(40) if base**n == target]
+    one, two = (x for x in range(-50, 51) if c.value(exponent, x=Fraction(x)) == power)
+    return Fraction(one * two)
+
+
 CHECKS = {
     "s01": _sets,
     "s02": _none_real,
@@ -1214,4 +1514,23 @@ CHECKS = {
     "s09": _positive_root,
     "s10": _positive_root,
     "s11": _solved_for,
+    "s12": _positive_of_two,
+    "s13": _inverted_root,
+    "s14": _side_under_root,
+    "s15": _level_count,
+    "s16": _equal_columns,
+    "s17": _negative_power,
+    "s18": _square_form,
+    "s19": _surd_root,
+    "s20": _both_roots_product,
+    "s21": _pendulum_length,
+    "s22": _two_roots,
+    "s23": _legs,
+    "s24": _fourth_power,
+    "s25": _product_given,
+    "s26": _sum_of_squares,
+    "s27": _both_cases,
+    "s28": _shared_work,
+    "s29": _two_negative,
+    "s30": _power_exponent,
 }

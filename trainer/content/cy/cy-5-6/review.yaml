@@ -194,3 +194,243 @@ reviews:
   note: 'level: medium; the label tokens contain a quote and SQL keyword OR; the values are presented
     as tokens, sufficient for the intended injection clue.'
   ruling: null
+- item: cy-5-6-s14
+  rev: 1
+  hash: ecf56de3a295d0add904dbf344a623553e8b198e0445beddbe80c186b49ef2f6
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: true
+  note: 'level: medium; the bus schedule is needed for rounds but does not contain sensitive information.'
+  ruling: null
+- item: cy-5-6-s34
+  rev: 1
+  hash: daf5af231baef8a5be7f145a554f2ee5bda651fd8db41e4c49f88abd2bdbb32a
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: true
+  note: 'level: medium; transfer 2 is outgoing, contains a full account number, and is not going to the
+    bank.'
+  ruling: null
+- item: cy-5-6-s35
+  rev: 1
+  hash: 882406d3c875ea2e55e1fcdaee22ff998fe2c4ee72854da0301a999023597c6e
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: easy; a 35-day retention period covers the entire month until the first-of-month review.'
+  ruling: null
+- item: cy-5-6-s40
+  rev: 1
+  hash: 417a147fc57ed8560648d42e5a731c2f2f0051dc5b4023074bc1a1a6ea0f806c
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: true
+  note: 'level: medium; the clerk’s login holder was told which file is the decoy and can avoid it.'
+  ruling: null
+- item: cy-5-6-s44
+  rev: 1
+  hash: 288c2453683cb0f0fcf73d92d15c90a46f60eba527774e857be61d1fc27deb3a
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: true
+  note: 'level: hard; the 16:05 entry puts a script in a display name rendered as markup.'
+  ruling: null
+- item: cy-5-6-s28
+  rev: 1
+  hash: 34a9068133e74569d05cfb08e635e5087d419da635b2b575478b4a6bf2fbc232
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium; the alert test confirms operation, and quiet logs do not imply other files were
+    untouched.'
+  ruling: null
+- item: cy-5-6-t1e-008
+  rev: 2
+  hash: 29cbcb08382ecc5492e642c0f8b5be65a5b68b1989c69cc14efd7d405a8e6147
+  author: sonnet-5.6
+  solver: luna
+  given: d
+  agrees: true
+  note: 'level: easy; request_bytes is 22,585, above the 8,000-byte threshold; response bytes are irrelevant.'
+  ruling: null
+- item: cy-5-6-t1e-035
+  rev: 2
+  hash: f36f1e3352a311605eb6163f28b94cd566ac9be88458fee110cc2b7bdebaf170
+  author: sonnet-5.6
+  solver: luna
+  given: d
+  agrees: true
+  note: 'level: easy; request_bytes is 23,453, above the 8,000-byte threshold.'
+  ruling: null
+- item: cy-5-6-t1e-027
+  rev: 2
+  hash: 4a248986149dd1c36ca33b0f6cea522b1e2322dbaca109061c7102000c5d1b2f
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium; both request sizes, 11,987 and 19,245, exceed 8,000 bytes.'
+  ruling: null
+- item: cy-5-6-t1h-033
+  rev: 2
+  hash: 2fc08e7feb4385fe2cec4f85827fba2fca33425aaef41b3c86d7184583a8aafe
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: easy; the code field contains a script tag, the clue named in option D.'
+  ruling: null
+- item: cy-5-6-t1m-029
+  rev: 2
+  hash: 93c38832f84e6d5f9636343dd72b8581496881df8ba7e751ea2cbcdb2c4c5801
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium; the request is under the oversized threshold and its fields show no traversal,
+    script tag, or SQL clue.'
+  ruling: null
+- item: cy-5-6-s12
+  rev: 1
+  hash: c62d7b62788f7180c51e555c25a887085cbe677ed0bd0fb34a786dd06c88ff8f
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium; deciding fact: the invented address was recorded only in the shop list and an
+    outsider used it; wording: this proves access to the entry, not when or how it left.'
+  ruling: null
+- item: cy-5-6-s15
+  rev: 1
+  hash: ee4f043743ea620eda4f2cf6e854224468c908826c8648cd292a22b404ab36bf
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: true
+  note: 'level: medium; deciding fact: a Monday report delays response, so the intruder may be gone before
+    lockout; wording: clear.'
+  ruling: null
+- item: cy-5-6-s17
+  rev: 1
+  hash: 70d0b3bf6970229fa722ff34ab01040bac65d540fe1489111a7500026b7226c3
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: true
+  note: 'level: easy; deciding fact: `OR 1=1` is an injected condition; wording: clear.'
+  ruling: null
+- item: cy-5-6-s18
+  rev: 1
+  hash: 31b22f472dbd83b2a595b88d5e4a511ef0ef34a1a08e9c3ec0ee0659452552cc
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium; deciding fact: the rule alerts and then allows the message; wording: clear.'
+  ruling: null
+- item: cy-5-6-s19
+  rev: 1
+  hash: cd63ce26a70576bd665cb235f15ca966f0b0b49aa0f4c04159d9cde0f81c7bf5
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium; deciding fact: the exported copy still contains diagnoses and has no access logging;
+    wording: clear.'
+  ruling: null
+- item: cy-5-6-s22
+  rev: 1
+  hash: f1773b71db0b2c2b6520b2ad4979998c8eccb925ce27406262ae0aeef6a091e5
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium; deciding fact: comment syntax with a blank password still resulted in sign-in;
+    wording: clear.'
+  ruling: null
+- item: cy-5-6-s24
+  rev: 1
+  hash: 1b90d3cda674a67843369f03106ec1b0854495c1984957987e0e164891fcd25d
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: hard; deciding fact: per-mark account and time records can identify changes for review;
+    wording: authorization criteria are not specified, so the log alone cannot establish that an account
+    should not have made a change.'
+  ruling: null
+- item: cy-5-6-s25
+  rev: 1
+  hash: aaf7e8f41b3172a82487c402f805f768acd886b51399d164121c3d92da7cccfb
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: easy; deciding fact: Monday had an improper copy and no alert; wording: clear.'
+  ruling: null
+- item: cy-5-6-s26
+  rev: 1
+  hash: f082929b65701fbde90ee3dd87a18e1a7cbf5c07fa24de2eecea20b78bc56939
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium; deciding fact: the 40-character output is SHA-1 from `shasum` default, unlike
+    the 64-character SHA-256 baseline; wording: clear.'
+  ruling: null
+- item: cy-5-6-s27
+  rev: 1
+  hash: d98fe94a0cdf37be9f996349535e13fbf809761ae938a95487c06e36b7680770
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium; deciding fact: the request is within this endpoint’s stated size limit; wording:
+    size and status alone do not prove the endpoint is free of a buffer overflow, but this entry does
+    not support the colleague’s claim.'
+  ruling: null
+- item: cy-5-6-s29
+  rev: 1
+  hash: 6fef308f4921bda47edfc13486f271efaf704c4bc4e692ca621a2a320d2296f3
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium; deciding fact: ignoring the backup account suppresses alerts for any opener using
+    that account; wording: clear.'
+  ruling: null
+- item: cy-5-6-s32
+  rev: 1
+  hash: fa949665dd921fb1a43c4774381c4945640af665b8dadf3f0c70dbd1fff9c411
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium; deciding fact: sign-ins are logged but file reads are disabled; wording: clear.'
+  ruling: null
+- item: cy-5-6-s33
+  rev: 1
+  hash: c05b1b061a40bda92e5811f34c4e98bd19fed53e9f935956702f88b1a009ac3a
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium; deciding fact: the pre-Wednesday backup can be compared with the current page
+    to find a difference; wording: clear.'
+  ruling: null
+- item: cy-5-6-s42
+  rev: 1
+  hash: ffa06ec1b4830acc15f7b53ca1a13756568190ffd222e879cfee2aa5be627b56
+  author: sonnet-5.6
+  solver: luna
+  given: d
+  agrees: true
+  note: 'level: hard; deciding fact: step 4 replaces the protected comparison baseline with the altered
+    page, so later checks match; wording: clear.'
+  ruling: null

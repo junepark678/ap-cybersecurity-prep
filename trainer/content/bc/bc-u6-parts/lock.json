@@ -1,0 +1,78 @@
+{
+ "items": {
+  "bc-u6-parts-s01": {
+   "hash": "18a578a7d840d343487c957f1a9bc36137bd8ef4ce4ae86978bf1b5ea1fa4171",
+   "rev": 1
+  },
+  "bc-u6-parts-s02": {
+   "hash": "56122f8bf1b386385e23889cb8186c7c2d0e58d5ab55f40af441ce56f5d71ee7",
+   "rev": 1
+  },
+  "bc-u6-parts-s03": {
+   "hash": "e8e6977df01fe43018f4416baa8f2618c70e3e568bc0c7ec8e532d114374dd57",
+   "rev": 1
+  },
+  "bc-u6-parts-s05": {
+   "hash": "d78be0177553e590a79c9e278e6a0b8443c798fe18d296fddbca35e043dd03b7",
+   "rev": 1
+  },
+  "bc-u6-parts-s06": {
+   "hash": "0221076835f1a43adabb8b48c9bd1af6db85894c9fc136a695c25b512abe7be1",
+   "rev": 1
+  },
+  "bc-u6-parts-s07": {
+   "hash": "73b24c6e628f7c0c5eeca029b0d4ec8dbaf26bb37fad4f3bf447da42c6785332",
+   "rev": 1
+  },
+  "bc-u6-parts-s09": {
+   "hash": "16c284f309df916e740ff59a7ca71ef4deb2aec31fbfaea2ab5d0d6dc9f8546e",
+   "rev": 1
+  },
+  "bc-u6-parts-s11": {
+   "hash": "7d9c12c2fbfa9f6bbc7c5225a70e8504eeeae9ad1f961435a35c95eff39fa21d",
+   "rev": 1
+  },
+  "bc-u6-parts-s12": {
+   "hash": "b871c991ff65d966647ec59642520e01535f00330fc8fce1bb073c866d474410",
+   "rev": 1
+  },
+  "bc-u6-parts-s13": {
+   "hash": "82dab504f45f7ea56cc545c5fe176b3c99acf877faaeafb4d05aa3c09122d9d6",
+   "rev": 1
+  },
+  "bc-u6-parts-s14": {
+   "hash": "d60b76e27be027730909670369140f1c1c79e6ebe726b9b363dff6d586ad52a7",
+   "rev": 1
+  },
+  "bc-u6-parts-s15": {
+   "hash": "bf3ee417ea859df7adae8682ed324a99f720d4be29f70792822d18bf3a7c01e7",
+   "rev": 1
+  },
+  "bc-u6-parts-s16": {
+   "hash": "ea7b793efc4d411ec562945f4372f4ee10c9e8ca0f3140eca70b6f08e0e0bb26",
+   "rev": 1
+  },
+  "bc-u6-parts-s17": {
+   "hash": "47e7a5e4d0191f48b134a2a601aa28ddc2ba0c8df30593ef4a23f6dd9bdc100c",
+   "rev": 1
+  },
+  "bc-u6-parts-s19": {
+   "hash": "61cf687f340405e85fe99c12cf076a0d96298f1b4b68924d25c7a966ae60152e",
+   "rev": 1
+  }
+ },
+ "schema_version": 1,
+ "skill": "bc-u6-parts",
+ "templates": {
+  "t1": {
+   "count": 120,
+   "digest": "aa7c48da3ab63536675af67a6466eac5e7a20f33145284c0168fafc25c30f9ca",
+   "version": 1
+  },
+  "t2": {
+   "count": 120,
+   "digest": "8622c597ff94d0653dd7c79bc17753023ceb603a9522401d9dbeb7ea0f70d7a6",
+   "version": 1
+  }
+ }
+}

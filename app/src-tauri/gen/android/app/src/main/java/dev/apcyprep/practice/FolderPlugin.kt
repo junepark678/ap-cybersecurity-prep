@@ -4,6 +4,7 @@ import android.app.Activity
 import android.content.Intent
 import android.net.Uri
 import android.os.Build
+import android.os.Environment
 import android.provider.DocumentsContract
 import android.provider.DocumentsContract.Document
 import android.provider.Settings
@@ -21,10 +22,13 @@ import app.tauri.plugin.Invoke
 import app.tauri.plugin.JSArray
 import app.tauri.plugin.JSObject
 import app.tauri.plugin.Plugin
+import java.io.File
 import java.io.FileNotFoundException
 import java.io.IOException
 import java.util.concurrent.Executors
 
+/** Android's own provider. Its document ids are paths, such as `primary:Documents/apcy-sync`. */
+private const val STORAGE = "com.android.externalstorage.documents"
 private const val GRANT = Intent.FLAG_GRANT_READ_URI_PERMISSION or Intent.FLAG_GRANT_WRITE_URI_PERMISSION
 
 @InvokeArg
@@ -43,6 +47,12 @@ class OpenArgs {
   lateinit var tree: String
   lateinit var id: String
   lateinit var mode: String
+}
+
+@InvokeArg
+class OpenAtArgs {
+  lateinit var tree: String
+  lateinit var path: String
 }
 
 @InvokeArg
@@ -109,11 +119,24 @@ class FolderPlugin(private val activity: Activity) : Plugin(activity) {
 
   /** The folder's path on its storage for Android's own provider, such as `Documents/apcy-sync`; its name elsewhere. */
   private fun label(tree: Uri): String {
-    if (tree.authority == "com.android.externalstorage.documents") {
+    if (tree.authority == STORAGE) {
       val path = DocumentsContract.getTreeDocumentId(tree).substringAfter(':')
       if (path.isNotEmpty()) return path
     }
     return nameOf(document(tree, null)) ?: DocumentsContract.getTreeDocumentId(tree)
+  }
+
+  /**
+   * Whether a folder without a grant was deleted, as far as can be told. Android takes the grant back when its own
+   * files app deletes the folder. An app may see that a folder is there without a grant; where it does not see the one
+   * above either, or on another storage, this says nothing.
+   */
+  @Suppress("DEPRECATION")
+  private fun gone(tree: Uri): Boolean {
+    val id = DocumentsContract.getTreeDocumentId(tree)
+    if (tree.authority != STORAGE || !id.startsWith("primary:")) return false
+    val folder = File(Environment.getExternalStorageDirectory(), id.substringAfter(':'))
+    return !folder.exists() && folder.parentFile?.exists() == true
   }
 
   private fun releaseAllBut(keep: Uri?) {
@@ -164,7 +187,7 @@ class FolderPlugin(private val activity: Activity) : Plugin(activity) {
       val tree = Uri.parse(args.tree)
       val held = resolver.persistedUriPermissions.firstOrNull { it.uri == tree }
       val state = if (held == null || !held.isReadPermission) {
-        "no-permission"
+        if (gone(tree)) "missing" else "no-permission"
       } else {
         val flags = try {
           row(document(tree, null), Document.COLUMN_MIME_TYPE, Document.COLUMN_FLAGS) {
@@ -216,13 +239,30 @@ class FolderPlugin(private val activity: Activity) : Plugin(activity) {
   }
 
   /** Detaches a descriptor, which the caller then owns. */
+  private fun descriptor(uri: Uri, mode: String): JSObject {
+    val descriptor = resolver.openFileDescriptor(uri, mode)
+      ?: throw FileNotFoundException("the provider opened nothing")
+    return JSObject().put("fd", descriptor.detachFd())
+  }
+
   @Command
   fun open(invoke: Invoke) {
     val args = invoke.parseArgs(OpenArgs::class.java)
+    answer(invoke) { descriptor(document(Uri.parse(args.tree), args.id), args.mode) }
+  }
+
+  /** The file that is at a path below the tree now, for reading. Without an `fd` the provider's ids are not paths. */
+  @Command
+  fun openAt(invoke: Invoke) {
+    val args = invoke.parseArgs(OpenAtArgs::class.java)
     answer(invoke) {
-      val descriptor = resolver.openFileDescriptor(document(Uri.parse(args.tree), args.id), args.mode)
-        ?: throw FileNotFoundException("the provider opened nothing")
-      JSObject().put("fd", descriptor.detachFd())
+      val tree = Uri.parse(args.tree)
+      val root = DocumentsContract.getTreeDocumentId(tree)
+      if (tree.authority != STORAGE) {
+        JSObject()
+      } else {
+        descriptor(document(tree, if (root.endsWith(':')) root + args.path else "$root/${args.path}"), "r")
+      }
     }
   }
 

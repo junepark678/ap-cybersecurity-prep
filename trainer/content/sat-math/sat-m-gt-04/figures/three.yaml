@@ -1,0 +1,35 @@
+schema_version: 1
+id: three
+kind: geometry
+title: Three circles that touch each other
+scale: 24
+points:
+- id: A
+  x: 0
+  y: 0
+  label: A
+- id: B
+  x: 5
+  y: 0
+  label: B
+- id: C
+  x: '1.2'
+  y: '5.8788'
+  label: C
+segments:
+- from: A
+  to: B
+  label: '5'
+- from: B
+  to: C
+  label: '7'
+- from: A
+  to: C
+  label: '6'
+circles:
+- center: A
+  radius: 2
+- center: B
+  radius: 3
+- center: C
+  radius: 4

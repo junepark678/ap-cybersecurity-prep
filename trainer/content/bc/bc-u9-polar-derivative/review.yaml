@@ -1,0 +1,387 @@
+schema_version: 1
+skill: bc-u9-polar-derivative
+reviews:
+- item: bc-u9-polar-derivative-t2e-030
+  rev: 1
+  hash: eba8351547fa9b5b60a083168ba26362cf6a49330a691c5fe8d02eac8282e0dd
+  author: sonnet-5.6
+  solver: luna
+  given: '25'
+  agrees: true
+  note: 'level: easy; asks dx/dθ; r′=25cos5θ=25 and r sinθ=0 at θ=0, so x′=25.'
+  ruling: null
+- item: bc-u9-polar-derivative-t2e-006
+  rev: 1
+  hash: af169dfb45b200ffd905769bec0d317490128030329a49c52346e29851e14abf
+  author: sonnet-5.6
+  solver: luna
+  given: '1'
+  agrees: true
+  note: 'level: medium; asks dx/dθ; at 3π/2, r=1 and r′=0, so x′=r′cosθ−r sinθ=1.'
+  ruling: null
+- item: bc-u9-polar-derivative-t2e-033
+  rev: 1
+  hash: 67812327baac0184de584ee2b1c3fb22b10786349951bd2bdd2d51affbc3fd8a
+  author: sonnet-5.6
+  solver: luna
+  given: '-4'
+  agrees: true
+  note: 'level: easy; asks dx/dθ; at π/2, r=4 and r′=0, so x′=−r sinθ=−4.'
+  ruling: null
+- item: bc-u9-polar-derivative-t2e-020
+  rev: 1
+  hash: d7082c7d6513d06c95a78718bcf5fda97b65622a6494eb5ad2375fcb71a4d828
+  author: sonnet-5.6
+  solver: luna
+  given: '6'
+  agrees: true
+  note: 'level: easy; asks dx/dθ; at π, r′=−6 and cosπ=−1 while sinπ=0, giving x′=6.'
+  ruling: null
+- item: bc-u9-polar-derivative-t2e-027
+  rev: 1
+  hash: ff1334c076054c7a4334acf8d9d9efa8609ee14ca4e6a2723002411fb63af9ae
+  author: sonnet-5.6
+  solver: luna
+  given: '-5'
+  agrees: true
+  note: 'level: easy; asks dy/dθ; at θ=0, sinθ=0 and r=−5, so y′=r′sinθ+r cosθ=−5.'
+  ruling: null
+- item: bc-u9-polar-derivative-t2e-016
+  rev: 1
+  hash: e5b4fee870e5b488cf3630881971e2c6a8ef0541bacb9a355afc7798e3af6b22
+  author: sonnet-5.6
+  solver: luna
+  given: '-1'
+  agrees: true
+  note: 'level: medium; asks dy/dθ; at 3π/2, r=−4 and r′=1, so y′=−r′=−1.'
+  ruling: null
+- item: bc-u9-polar-derivative-t2e-024
+  rev: 1
+  hash: 3284b10f965ff7f400517a51b55329c6a9f12e145b182a85ca5a6884002819ac
+  author: sonnet-5.6
+  solver: luna
+  given: '-16'
+  agrees: true
+  note: 'level: medium; asks dy/dθ; at π/2, r′=−16 and cosθ=0, so y′=r′sinθ=−16.'
+  ruling: null
+- item: bc-u9-polar-derivative-t2e-021
+  rev: 1
+  hash: 84e854806ff950978c67288c758cea0b467d3ee54837a631f9a903a423ff82aa
+  author: sonnet-5.6
+  solver: luna
+  given: '7'
+  agrees: true
+  note: 'level: medium; asks dy/dθ; at π, r=−7 and r′=0, so y′=r cosπ=7.'
+  ruling: null
+- item: bc-u9-polar-derivative-t2e-015
+  rev: 1
+  hash: 950a899519e06833aea9dc2ec078d6f103209091911f83e31c4d4c9e5959c65a
+  author: sonnet-5.6
+  solver: luna
+  given: '15'
+  agrees: true
+  note: 'level: easy; asks dr/dθ; differentiating gives 15cos3θ, equal to 15 at θ=0.'
+  ruling: null
+- item: bc-u9-polar-derivative-t2e-005
+  rev: 1
+  hash: 59b9ccf9d19180c0f7354fe891bc3fd47fe498c4446958d0a5342ecbb19537c1
+  author: sonnet-5.6
+  solver: luna
+  given: '-25'
+  agrees: true
+  note: 'level: medium; asks dr/dθ; r′=25sin5θ and sin(15π/2)=−1, giving −25.'
+  ruling: null
+- item: bc-u9-polar-derivative-t2e-007
+  rev: 1
+  hash: fb33e0255539aa3ee8c2e31e115e2ced6e0abc083789725215779112dcffc4b4
+  author: sonnet-5.6
+  solver: luna
+  given: '15'
+  agrees: true
+  note: 'level: medium; asks dr/dθ; r′=−15sin3θ and sin(3π/2)=−1, giving 15.'
+  ruling: null
+- item: bc-u9-polar-derivative-t2e-009
+  rev: 1
+  hash: 217c23bc5c81f902f360776c6c648fcdcf3ed567c2a07ef1aa259907513b5927
+  author: sonnet-5.6
+  solver: luna
+  given: '-12'
+  agrees: true
+  note: 'level: easy; asks dr/dθ; r′=−12cos4θ and cos4π=1, giving −12.'
+  ruling: null
+- item: bc-u9-polar-derivative-t2h-029
+  rev: 1
+  hash: 8efa3901e8d83db6232b0da82862b58a3855c407f03a9ebeb429962ed1cb5633
+  author: sonnet-5.6
+  solver: luna
+  given: 49/4
+  agrees: true
+  note: 'level: medium; asks greatest distance |r|; r=θ(7−θ) is nonnegative on [0,6], with its vertex
+    at θ=7/2 and maximum 49/4.'
+  ruling: null
+- item: bc-u9-polar-derivative-t2h-006
+  rev: 1
+  hash: bb37f7ec812e51fa7240f3e631fbb05453af44f79c3f3cbc23e7c5adafbebf24
+  author: sonnet-5.6
+  solver: luna
+  given: -5/4
+  agrees: true
+  note: 'level: medium; asks dy/dx; substituting sin=√2/2 and cos=−√2/2 into the polar slope formula gives
+    −10/8=−5/4.'
+  ruling: null
+- item: bc-u9-polar-derivative-t2h-030
+  rev: 1
+  hash: 49ca97eafb2f13ce6b8b5af14c98ae1a940f52962ce5c9892fdfc754cbf4b2ad
+  author: sonnet-5.6
+  solver: luna
+  given: 9/7
+  agrees: true
+  note: 'level: medium; asks dy/dx; at π/4, sinθ=cosθ, so (8sinθ+cosθ)/(8cosθ−sinθ)=9/7.'
+  ruling: null
+- item: bc-u9-polar-derivative-t2m-013
+  rev: 1
+  hash: 8faf8f0c400bce986e7b6e41cf8c89869a909431c0e958b2bb15d7654d88e07c
+  author: sonnet-5.6
+  solver: luna
+  given: '-20'
+  agrees: true
+  note: 'level: medium; asks dr/dt; r′=10cos2θ=−10 at 3π/2, then dr/dt=r′·2=−20.'
+  ruling: null
+- item: bc-u9-polar-derivative-t2m-027
+  rev: 1
+  hash: 1afb81580e045b2866bb19dc6b0a54567e0234af609fb2bf7bbea07749ebafc7
+  author: sonnet-5.6
+  solver: luna
+  given: '-72'
+  agrees: true
+  note: 'level: medium; asks dx/dt; at θ=0, r=7 and r′=−9, so dx/dθ=−9 and dx/dt=−9·8=−72.'
+  ruling: null
+- item: bc-u9-polar-derivative-t2m-016
+  rev: 1
+  hash: e3505d160fe2e22825d1de1a1b7ed52917e2a5bfb1c8550065e4ea40a761bd23
+  author: sonnet-5.6
+  solver: luna
+  given: '48'
+  agrees: true
+  note: 'level: medium; asks dx/dt; at 3π/2, r=6 and r′=−10, so dx/dθ=6 and dx/dt=6·8=48.'
+  ruling: null
+- item: bc-u9-polar-derivative-t2m-022
+  rev: 1
+  hash: a64325576121c1503ce9eb3b9d8620db65935c5993c801cf96167ac525de6ee1
+  author: sonnet-5.6
+  solver: luna
+  given: '-27'
+  agrees: true
+  note: 'level: medium; asks dx/dt; at π/2, r=3 and r′=−12, so dx/dθ=−3 and dx/dt=−3·9=−27.'
+  ruling: null
+- item: bc-u9-polar-derivative-t2m-021
+  rev: 1
+  hash: 37ae5a0d27e0a854b60369fee43b923ab403259b0151759aba2b91e43d164a6a
+  author: sonnet-5.6
+  solver: luna
+  given: '-24'
+  agrees: true
+  note: 'level: medium; asks dx/dt; at π, r=6 and r′=12, so dx/dθ=−12 and dx/dt=−12·2=−24.'
+  ruling: null
+- item: bc-u9-polar-derivative-t2m-024
+  rev: 1
+  hash: 529ef0146a397d62295fc2360eb2bd9e8b4f3973a32473510d1d699886822d55
+  author: sonnet-5.6
+  solver: luna
+  given: '28'
+  agrees: true
+  note: 'level: easy; asks dy/dt; at θ=0, r=14 and r′=0, so dy/dθ=14 and dy/dt=14·2=28.'
+  ruling: null
+- item: bc-u9-polar-derivative-t2m-001
+  rev: 1
+  hash: 4f2a6b8618b85f1ce384c0b90de0e12946b8f12c093f0ec1c85a0dac34d7ea44
+  author: sonnet-5.6
+  solver: luna
+  given: '16'
+  agrees: true
+  note: 'level: medium; asks dy/dt; at π/2, r=6 and r′=8, so dy/dθ=8 and dy/dt=8·2=16.'
+  ruling: null
+- item: bc-u9-polar-derivative-t2m-011
+  rev: 1
+  hash: 61ff198c37d694af18ac0e6a79d12916282af9ed9582b15582787251a718197b
+  author: sonnet-5.6
+  solver: luna
+  given: '-63'
+  agrees: true
+  note: 'level: medium; asks dy/dt; at π, r=9 and r′=−6, so dy/dθ=−9 and dy/dt=−9·7=−63.'
+  ruling: null
+- item: bc-u9-polar-derivative-t2m-025
+  rev: 1
+  hash: 23e3700d1e3aade04adb22769e7e739713546b0c3a32c405a70de2bcba0f48a2
+  author: sonnet-5.6
+  solver: luna
+  given: 3/2
+  agrees: true
+  note: 'level: medium; asks dy/dx; at θ=0, r=−9 and r′=−6, so dy/dθ=−9 and dx/dθ=−6, giving slope 3/2.'
+  ruling: null
+- item: bc-u9-polar-derivative-t2m-019
+  rev: 1
+  hash: 30657712351bd7fdc8decb46749a4bb284af2c929b50e5525acf8a43af93fa2a
+  author: sonnet-5.6
+  solver: luna
+  given: -15/2
+  agrees: true
+  note: 'level: medium; asks dy/dx; at 3π/2, r=2 and r′=15, so dy/dθ=−15 and dx/dθ=2, giving slope −15/2.'
+  ruling: null
+- item: bc-u9-polar-derivative-t2m-034
+  rev: 1
+  hash: 8ad90b810a2b910af6b6cfe125b82e688bb53a241f4acaf6bf0673d4d693c205
+  author: sonnet-5.6
+  solver: luna
+  given: -25/2
+  agrees: true
+  note: 'level: medium; asks dy/dx; at π/2, r=−2 and r′=−25, so dy/dθ=−25 and dx/dθ=2, giving slope −25/2.'
+  ruling: null
+- item: bc-u9-polar-derivative-t2m-028
+  rev: 1
+  hash: c80fa9cd700ec54f1cec23cfce0c6ec5d427c419f5c223923a79117218851f79
+  author: sonnet-5.6
+  solver: luna
+  given: -5/18
+  agrees: true
+  note: 'level: medium; asks dy/dx; at π, r=5 and r′=−18, so dy/dθ=−5 and dx/dθ=18, giving slope −5/18.'
+  ruling: null
+- item: bc-u9-polar-derivative-t1e-026
+  rev: 1
+  hash: ab1e4d7a7514a2af99005e1a1948d9b4c6442b9abedf2f60257b5ed72123cdb1
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium; product rule gives r′cosθ − r sinθ.'
+  ruling: null
+- item: bc-u9-polar-derivative-t1e-037
+  rev: 1
+  hash: 06028d37d987d11f5666ae9fd6bc4c7a90f148510ff7b0767d1ca3b28502702a
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: true
+  note: 'level: medium; product rule gives r′sinθ + r cosθ.'
+  ruling: null
+- item: bc-u9-polar-derivative-t1e-011
+  rev: 1
+  hash: 8bb91bb22846ef1f8f589f6c8bb77db874908639dc380f04a1deafd98d5d2c50
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: true
+  note: 'level: medium; r=−1+7√2/2>0 and r′=7sinθ>0, so radius grows.'
+  ruling: null
+- item: bc-u9-polar-derivative-t1e-017
+  rev: 1
+  hash: 010395a6fc6105b98c2ec1b678d16cf4ae02d05310c0ff7e81fa6ccb690e204d
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium; r=−7/2<0 while r′=5sin(π/3)>0, so |r| shrinks.'
+  ruling: null
+- item: bc-u9-polar-derivative-t1m-022
+  rev: 1
+  hash: a8c6b43e9ab12c058d2f433b7329958e5c59f79affa5f97d8e360e2e00ed63c7
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium; at 3π/2 the point is (0,−5), slope is −2/5.'
+  ruling: null
+- item: bc-u9-polar-derivative-t1m-008
+  rev: 1
+  hash: ed8b5a2abff417d9f63eb22dc8172c96662cd2ee2562814f0b1503219448677c
+  author: sonnet-5.6
+  solver: luna
+  given: null
+  agrees: false
+  note: 'level: medium; at π/2 the point is (0,2), slope is −1, absent from all four choices.'
+  ruling:
+    by: opus-5.6
+    verdict: keep
+    why: The solver found a slope of -1 and no option for it. At pi/2, r is 2 and its rate is -8, so dy
+      is -8 and dx is -2, and the slope is 4.
+- item: bc-u9-polar-derivative-t1m-007
+  rev: 1
+  hash: 9f1e479dbd316dbc0bfc7833e15acb4c76d5fb804925c2a3b35a483ac95f5149
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium; at θ=0 the point is (2,0), slope is 2/7.'
+  ruling: null
+- item: bc-u9-polar-derivative-t1m-021
+  rev: 1
+  hash: fb23ddb635cedf8a8304a615e9c1a70f1a28a185838ed70b72b7a2ecb3f99945
+  author: sonnet-5.6
+  solver: luna
+  given: d
+  agrees: true
+  note: 'level: medium; at π the point is (−9,0), slope is −9/5.'
+  ruling: null
+- item: bc-u9-polar-derivative-t1m-016
+  rev: 1
+  hash: 1b6eb05da23543166e2a23b3f2660422191ca1687d8b17e161fd7a8680b5d846
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium; at 3π/2 the point is (0,−3), slope is −1/3.'
+  ruling: null
+- item: bc-u9-polar-derivative-t1m-002
+  rev: 1
+  hash: b7508037671f4fe4b4ed34f3a974fe61fcc11d5de00201caa75b74f77c5497c2
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: true
+  note: 'level: medium; at π the point is (−3,0), slope is −3.'
+  ruling: null
+- item: bc-u9-polar-derivative-t1m-005
+  rev: 1
+  hash: de6bcd67dcb2fcbd433b3deb6152c7de25f1efe5502e49232f53414f6770f342
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium; at 3π/2 the point is (0,−5), slope is 9/5.'
+  ruling: null
+- item: bc-u9-polar-derivative-t1m-018
+  rev: 1
+  hash: 1463d4e6777be964cd233d7886319e895929b0c0a7e233eb2152ccd691f70ac0
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: true
+  note: 'level: medium; at π/2 the point is (0,5), slope is −3/5.'
+  ruling: null
+- item: bc-u9-polar-derivative-t1m-029
+  rev: 1
+  hash: 2d38e203dfa2bf361df8e4105fcea9f6f0790cdd063d4cbc963324a87d75d296
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: true
+  note: 'level: medium; at θ=0 the point is (3,0), slope is −3/5.'
+  ruling: null
+- item: bc-u9-polar-derivative-t1m-026
+  rev: 1
+  hash: 2a7ecf0c1cdd342c9f4cd5084f04c8ad64dbf5d7c9de0ab0d1189704d2a04282
+  author: sonnet-5.6
+  solver: luna
+  given: d
+  agrees: true
+  note: 'level: medium; at π the point is (−9,0), slope is 9/5.'
+  ruling: null
+- item: bc-u9-polar-derivative-t1m-012
+  rev: 1
+  hash: 1b3b1e7ffc6f48b64f28c35c0b8660ee1326b2410ab26e4208b7cdcdb6371974
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: true
+  note: 'level: medium; at θ=0 the point is (3,0), slope is −3.'
+  ruling: null

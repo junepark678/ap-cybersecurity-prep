@@ -16,11 +16,11 @@ import { syncDetails, syncStates, syncText } from './trainer-sync';
  * other sentence of these catalogues needs one, so a new message fails here until it has a row or is named below.
  */
 const EXPLAINS: [text: object, keys: string][] = [
-  [syncText, 'programsNote programsAsk datesNote offHow sharedText notSharedText apps linux android refusedText chosen readyMeans writeAllText stopText lead choosing writingAll'],
+  [syncText, 'programsNote programsAsk datesNote offHow sharedText notSharedText apps linux android refusedText chosen readyMeans unsyncedHow writeAllText stopText lead choosing writingAll'],
   [packsText, 'lead'],
   [trainerText, 'opening homeLead'],
   [setText, 'saving loading formatPlain formatPlaces formatSat chooseFirst typeFirst notANumber tooLong flagged keys keysTyped'],
-  [sheetText, 'loading tryFirst checksAbout checksDone sessionAbout pausedAbout soFar noMatch about yourTrap starting noSkill'],
+  [sheetText, 'loading tryFirst checksAbout checksDone sessionAbout pausedAbout soFar noMatch about yourTrap starting noSkill moreAbout spareAbout'],
   [goalsText, 'lead elsewhereWhy waiting waitingGoOn noneOn placementLead placementCounts placementMeans placementMeansNoMiss '
     + 'starsLead mocksWhy mocksLead mocksSafe mocksFor mocksReading mocksNone mocksUsing mocksDone resetLead resetKeeps '
     + 'resetMocks resetNone resetWill resetWillSkill resetDone resetDoneOne'],
