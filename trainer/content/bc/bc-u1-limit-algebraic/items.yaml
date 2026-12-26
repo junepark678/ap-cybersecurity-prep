@@ -386,7 +386,7 @@ items:
         feedback: After dividing by \(x\) the bottom goes to \(5 - 1\), not to \(-1\).
     explanation:
     - type: paragraph
-      text: 'Divide the top and the bottom by \(x\): \(\frac{x + \frac{f(x)}{x}}{\frac{f(x)}{x} - 1} \to \frac{5}{5 - 1}\).'
+      text: 'Divide the top and the bottom by \(x\): \(\frac{x + \frac{f(x)}{x}}{\frac{f(x)}{x} - 1} \to \frac{5}{5 - 1}\). So the answer is \(\frac{5}{4}\).'
     origin:
       kind: authored
       author: sonnet-5.6

@@ -464,7 +464,7 @@ items:
       trap: wrong-slope
   explanation:
   - type: paragraph
-    text: \(9 + 0.1 f'(2) = 9.6\).
+    text: \(9 + 0.1 f'(2) = 9.6\). So the answer is \(6\).
   origin:
     kind: authored
     author: sonnet-5.6
@@ -618,7 +618,7 @@ items:
       feedback: This reads the height of the drawn graph as \(f(2)\). The graph shows \(f'\), and \(f(2) = -1\).
   explanation:
   - type: paragraph
-    text: \(f'(2) = 2\), so \(-1 + 2(x - 2) = 2\).
+    text: \(f'(2) = 2\), so \(-1 + 2(x - 2) = 2\). So the answer is \(\frac{7}{2}\).
   origin:
     kind: authored
     author: sonnet-5.6

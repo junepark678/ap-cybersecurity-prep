@@ -482,7 +482,7 @@ items:
         feedback: Two more factors \(\frac{1}{f'}\) are needed.
     explanation:
     - type: paragraph
-      text: \(g'' = -\frac{f''(g)}{f'(g)^{3}} = -\frac{6}{64}\).
+      text: \(g'' = -\frac{f''(g)}{f'(g)^{3}} = -\frac{6}{64}\). So the answer is \(-\frac{3}{32}\).
     origin:
       kind: authored
       author: sonnet-5.6
@@ -515,7 +515,7 @@ items:
         trap: missing-rule
     explanation:
     - type: paragraph
-      text: \(h(2) = 7\) and \(h'(2) = 3 \cdot 4 = 12\).
+      text: \(h(2) = 7\) and \(h'(2) = 3 \cdot 4 = 12\). So the answer is \(\frac{1}{12}\).
     origin:
       kind: authored
       author: sonnet-5.6
@@ -560,7 +560,7 @@ items:
         trap: no-reciprocal
     explanation:
     - type: paragraph
-      text: \(g(3) = 2\) and \(g'(3) = -\frac{1}{2}\), so \(2 \cdot 3 \cdot g(3) + 9 g'(3) = 12 - \frac{9}{2}\).
+      text: \(g(3) = 2\) and \(g'(3) = -\frac{1}{2}\), so \(2 \cdot 3 \cdot g(3) + 9 g'(3) = 12 - \frac{9}{2}\). So the answer is \(\frac{15}{2}\).
     origin:
       kind: authored
       author: sonnet-5.6

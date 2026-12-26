@@ -555,7 +555,7 @@ items:
         trap: change-not-divided
     explanation:
     - type: paragraph
-      text: \(g(2) - g(0) = f(4) - f(0) + 2 = 22\), over the length 2.
+      text: \(g(2) - g(0) = f(4) - f(0) + 2 = 22\), over the length 2. So the answer is \(11\).
     origin:
       kind: authored
       author: sonnet-5.6
@@ -589,7 +589,7 @@ items:
         trap: average-for-instant
     explanation:
     - type: paragraph
-      text: \(f(t) - f(0) = t(3t + 2)\), so \(f'(t) = 6t + 2\).
+      text: \(f(t) - f(0) = t(3t + 2)\), so \(f'(t) = 6t + 2\). So the answer is \(14\).
     origin:
       kind: authored
       author: sonnet-5.6

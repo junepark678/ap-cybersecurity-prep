@@ -437,7 +437,7 @@ items:
         trap: wrong-relation
     explanation:
     - type: paragraph
-      text: \(r = 3\) and \(r' = 2\), so \(k = 2 \cdot 3 \cdot 2\).
+      text: \(r = 3\) and \(r' = 2\), so \(k = 2 \cdot 3 \cdot 2\). So the answer is \(12\).
     origin:
       kind: authored
       author: sonnet-5.6
@@ -471,7 +471,7 @@ items:
         trap: numbers-before-rates
     explanation:
     - type: paragraph
-      text: The water radius is 2, so the funnel loses \(\pi \cdot 4 \cdot 2 = 8\pi\), and \(25\pi \frac{dh}{dt} = 8\pi\).
+      text: The water radius is 2, so the funnel loses \(\pi \cdot 4 \cdot 2 = 8\pi\), and \(25\pi \frac{dh}{dt} = 8\pi\). So the answer is \(\frac{8}{25}\).
     origin:
       kind: authored
       author: sonnet-5.6
@@ -589,7 +589,7 @@ items:
         trap: rate-factor-missing
     explanation:
     - type: paragraph
-      text: At depth \(h\) the surface is \(2h\) long, so \(V = 8 h^{2}\) and \(V' = 16 h h' = 24\).
+      text: At depth \(h\) the surface is \(2h\) long, so \(V = 8 h^{2}\) and \(V' = 16 h h' = 24\). So the answer is \(\frac{3}{4}\).
     origin:
       kind: authored
       author: sonnet-5.6

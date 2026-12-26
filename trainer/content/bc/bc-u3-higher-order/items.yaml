@@ -195,7 +195,7 @@ items:
         trap: too-few
     explanation:
     - type: paragraph
-      text: \(f''\) is the slope of the graph of \(f'\).
+      text: \(f''\) is the slope of the graph of \(f'\). So the answer is \(-1\).
     origin:
       kind: authored
       author: sonnet-5.6
@@ -276,7 +276,7 @@ items:
         feedback: This removes only \(x^{2}\).
     explanation:
     - type: paragraph
-      text: One more than the degree.
+      text: One more than the degree. So the answer is \(6\).
     origin:
       kind: authored
       author: sonnet-5.6
@@ -455,7 +455,7 @@ items:
         feedback: 'Each step also brings down a factor: \(4!\).'
     explanation:
     - type: paragraph
-      text: The \(n\)th derivative is \(n! (1 - x)^{-n - 1}\).
+      text: The \(n\)th derivative is \(n! (1 - x)^{-n - 1}\). So the answer is \(24\).
     origin:
       kind: authored
       author: sonnet-5.6
@@ -497,7 +497,7 @@ items:
         trap: rule-twice
     explanation:
     - type: paragraph
-      text: \((x f')' = f' + x f''\), which is \(2 + 3 \cdot (-2)\).
+      text: \((x f')' = f' + x f''\), which is \(2 + 3 \cdot (-2)\). So the answer is \(-4\).
     origin:
       kind: authored
       author: sonnet-5.6
@@ -538,7 +538,7 @@ items:
         trap: too-few
     explanation:
     - type: paragraph
-      text: \(a = 3\), \(b = 2\), and the fifth derivative is \(a b^{5} \cos(bx)\).
+      text: \(a = 3\), \(b = 2\), and the fifth derivative is \(a b^{5} \cos(bx)\). So the answer is \(96\).
     origin:
       kind: authored
       author: sonnet-5.6
@@ -572,7 +572,7 @@ items:
         trap: rule-twice
     explanation:
     - type: paragraph
-      text: 'Only the term with \(x^{2}\) differentiated twice survives: \(3 \cdot 2 \cdot g''(0)\).'
+      text: 'Only the term with \(x^{2}\) differentiated twice survives: \(3 \cdot 2 \cdot g''(0)\). So the answer is \(30\).'
     origin:
       kind: authored
       author: sonnet-5.6

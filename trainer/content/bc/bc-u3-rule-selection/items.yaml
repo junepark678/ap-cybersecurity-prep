@@ -365,7 +365,7 @@ items:
         trap: skipped-second-rule
     explanation:
     - type: paragraph
-      text: \(f(x) = \ln x + x\), so \(f'(x) = \frac{1}{x} + 1\).
+      text: \(f(x) = \ln x + x\), so \(f'(x) = \frac{1}{x} + 1\). So the answer is \(\frac{3}{2}\).
     origin:
       kind: authored
       author: sonnet-5.6
@@ -545,7 +545,7 @@ items:
         trap: rule-shape
     explanation:
     - type: paragraph
-      text: \(h = \frac{1}{f}\), so \(h' = -\frac{f'}{f^{2}} = -\frac{6}{4}\).
+      text: \(h = \frac{1}{f}\), so \(h' = -\frac{f'}{f^{2}} = -\frac{6}{4}\). So the answer is \(-\frac{3}{2}\).
     origin:
       kind: authored
       author: sonnet-5.6
@@ -589,7 +589,7 @@ items:
         trap: rule-shape
     explanation:
     - type: paragraph
-      text: \(h'(2) = f'(6) (g(2) + 2 g'(2)) = 5 \cdot 11\).
+      text: \(h'(2) = f'(6) (g(2) + 2 g'(2)) = 5 \cdot 11\). So the answer is \(55\).
     origin:
       kind: authored
       author: sonnet-5.6

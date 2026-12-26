@@ -450,7 +450,7 @@ items:
         trap: zero-of-bottom
     explanation:
     - type: paragraph
-      text: \(g\) breaks where \(f(x) = 2\), at \(x = 2\) and \(x = 5\), and where \(f\) jumps, at \(x = 4\).
+      text: \(g\) breaks where \(f(x) = 2\), at \(x = 2\) and \(x = 5\), and where \(f\) jumps, at \(x = 4\). So the answer is \(3\).
     origin:
       kind: authored
       author: sonnet-5.6
@@ -537,7 +537,7 @@ items:
         feedback: Negative values of \(k\) count too, and so does 0.
     explanation:
     - type: paragraph
-      text: The bottom has no real zero when \(k^{2} - 100 < 0\), so \(k = -9, \ldots, 9\).
+      text: The bottom has no real zero when \(k^{2} - 100 < 0\), so \(k = -9, \ldots, 9\). So the answer is \(19\).
     origin:
       kind: authored
       author: sonnet-5.6

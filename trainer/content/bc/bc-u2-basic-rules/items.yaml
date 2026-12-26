@@ -545,7 +545,7 @@ items:
         feedback: Follow the line \(y = x\) across all three segments.
     explanation:
     - type: paragraph
-      text: The tangent is horizontal where \(f'(x) = x\). The line \(y = x\) meets the graph of \(f'\) three times.
+      text: The tangent is horizontal where \(f'(x) = x\). The line \(y = x\) meets the graph of \(f'\) three times. So the answer is \(3\).
     origin:
       kind: authored
       author: sonnet-5.6

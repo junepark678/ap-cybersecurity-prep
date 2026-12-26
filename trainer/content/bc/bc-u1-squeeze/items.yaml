@@ -362,7 +362,7 @@ items:
         feedback: This is the arcsine part alone. The \(x\) on top adds \(\frac{1}{3}\).
     explanation:
     - type: paragraph
-      text: \(\frac{x}{3x} = \frac{1}{3}\), and with \(u = \arcsin(4x)\) the other part is \(\frac{4}{3} \cdot \frac{u}{\sin u} \to \frac{4}{3}\).
+      text: \(\frac{x}{3x} = \frac{1}{3}\), and with \(u = \arcsin(4x)\) the other part is \(\frac{4}{3} \cdot \frac{u}{\sin u} \to \frac{4}{3}\). So the answer is \(\frac{5}{3}\).
     origin:
       kind: authored
       author: sonnet-5.6
@@ -603,7 +603,7 @@ items:
         feedback: The bottom grows like \(3x\) and cannot be dropped.
     explanation:
     - type: paragraph
-      text: 'Divide by \(x > 0\): \(\frac{15 + \sin x / x}{\sqrt{9 + \cos x / x^{2}}}\), and both small terms are squeezed to 0.'
+      text: 'Divide by \(x > 0\): \(\frac{15 + \sin x / x}{\sqrt{9 + \cos x / x^{2}}}\), and both small terms are squeezed to 0. So the answer is \(5\).'
     origin:
       kind: authored
       author: sonnet-5.6

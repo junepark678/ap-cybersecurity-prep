@@ -1269,7 +1269,7 @@ items:
         feedback: \(f(-1)\) has the sign of \(f(0)\), which is negative.
     explanation:
     - type: paragraph
-      text: 'Between zeros the sign cannot change: \(f(-1) < 0\), \(f(3) > 0\) and \(f(4.5) > 0\).'
+      text: 'Between zeros the sign cannot change: \(f(-1) < 0\), \(f(3) > 0\) and \(f(4.5) > 0\). So the answer is \(2\).'
     origin:
       kind: authored
       author: sonnet-5.6
@@ -1303,7 +1303,7 @@ items:
         trap: outside-range
     explanation:
     - type: paragraph
-      text: '\(f(x) - kx\) is \(2 - k\) at 1 and \(40 - 4k\) at 4: opposite signs for \(2 < k < 10\).'
+      text: '\(f(x) - kx\) is \(2 - k\) at 1 and \(40 - 4k\) at 4: opposite signs for \(2 < k < 10\). So the answer is \(7\).'
     origin:
       kind: authored
       author: sonnet-5.6
@@ -1335,7 +1335,7 @@ items:
         feedback: 'Values below 0 count too: \(k = -2\), \(-1\) and 0 are reached.'
     explanation:
     - type: paragraph
-      text: \(f\) takes 10 at \(x = 0\) and comes as close to \(-2.5\) as wanted, so it takes every value from 10 down to just above \(-2.5\). The integers among them are \(-2, \ldots, 10\).
+      text: \(f\) takes 10 at \(x = 0\) and comes as close to \(-2.5\) as wanted, so it takes every value from 10 down to just above \(-2.5\). The integers among them are \(-2, \ldots, 10\). So the answer is \(13\).
     origin:
       kind: authored
       author: sonnet-5.6

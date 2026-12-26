@@ -510,7 +510,7 @@ items:
         trap: wrong-rule
     explanation:
     - type: paragraph
-      text: The expression simplifies to \(\frac{1}{1 + x^{2}}\).
+      text: The expression simplifies to \(\frac{1}{1 + x^{2}}\). So the answer is \(\frac{1}{10}\).
     origin:
       kind: authored
       author: sonnet-5.6

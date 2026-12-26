@@ -628,7 +628,7 @@ items:
       trap: wrong-point
   explanation:
   - type: paragraph
-    text: '\(y = 2ax - a^{2}\) touches the second curve when \(a = 2\) or \(a = 3\): slopes 4 and 6.'
+    text: '\(y = 2ax - a^{2}\) touches the second curve when \(a = 2\) or \(a = 3\): slopes 4 and 6. So the answer is \(24\).'
   origin:
     kind: authored
     author: sonnet-5.6
