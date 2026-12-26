@@ -9,8 +9,10 @@ points.
 The easy and medium choice forms print one function P and say what it is: the curve itself, its
 slope, or the square of its slope. The options put P'^2, P^2, P and P' beside the 1, so each of
 the three readings has its own option and the other options are what a student gets who takes the
-function for the slope, leaves a square out or differentiates a slope. In the hard one the two
-limits are the values of x or of y of the two points, and the root holds g or its derivative.
+function for the slope, leaves a square out or differentiates a slope. In the hard one the stem
+gives g or g' and two points; the two limits are the values of x or of y of the points, and the
+root holds the given function or the other of g and g'. Both sets of stems use the same functions,
+so the shape of an option does not say whether it is the derivative.
 
 ``draw`` integrates by formula. ``solve`` reads the printed curve, differentiates it by numbers
 and integrates the root by quadrature.
@@ -44,6 +46,7 @@ OF_F = r"Let \(f(x) = {}\)."
 SLOPE = r"Let \(g\) be a function with \(g'(x) = {}\)."
 SQUARED_SLOPE = r"Let \(g\) be a function with \(\left(g'(x)\right)^{{2}} = {}\)."
 ASKED = r"Which integral gives the length of the graph of \({}\) for \({} \le x \le {}\)?"
+SLOPE_IN_Y = r"Let \(g\) be a function with \(g'(y) = {}\)."
 TURNED = (
     r"Which integral gives the length of the curve \(x = {}\) from the point \(({}, {})\) to "
     r"the point \(({}, {})\)?"
@@ -173,7 +176,8 @@ def _e_one(rng: Random) -> Draft:
         widest = 3 if n < 5 else 1
     high = low + rng.randint(1, widest)
     identity = f"one power {shape}"
-    return _one_function(rng, ("curve", "slope"), printed, slope, str(low), str(high), identity)
+    readings = ("curve", "slope", "square")
+    return _one_function(rng, readings, printed, slope, str(low), str(high), identity)
 
 
 # -- medium -----------------------------------------------------------------
@@ -324,61 +328,95 @@ def _h_perfect(rng: Random) -> Draft:
     )
 
 
-# x = g(y): (g, g', the pairs of y with the x of each as printed)
+# x = g(y), or g' alone: the same functions serve as either, so neither the root nor its
+# derivative is the likelier one. (printed, derivative, value, integral, pairs of y for g,
+# pairs of y whose integral is whole)
 def _turned_shapes() -> tuple:
-    def powers(printed, slope, value, pairs):
-        return printed, slope, tuple((a, b, str(value(a)), str(value(b))) for a, b in pairs)
-
     steps = ((1, 2), (1, 3), (1, 4), (2, 3), (2, 4), (2, 5), (3, 4), (3, 5))
     squares = ((1, 4), (1, 9), (1, 16), (4, 9), (4, 16), (9, 16))
-    ends = {0: "1", 1: "e^{2}", 2: "e^{4}"}
+    cubes = ((1, 8), (1, 27), (1, 64), (8, 27), (8, 64), (27, 64))
     return (
-        powers("y^{2}", "2y", lambda y: y**2, steps),
-        powers("y^{3}", "3y^{2}", lambda y: y**3, ((1, 2), (1, 3), (2, 3))),
-        powers(r"\sqrt{y}", r"\frac{1}{2\sqrt{y}}", math.isqrt, squares),
-        powers(
-            r"y^{\frac{3}{2}}",
-            r"\frac{3}{2}\sqrt{y}",
-            lambda y: math.isqrt(y) ** 3,
-            squares[:2] + squares[3:4],
-        ),
-        powers(
-            r"\frac{1}{y}",
-            r"-\frac{1}{y^{2}}",
-            lambda y: mathwrite.number(Fraction(1, y)),
+        (
+            "y^{2}",
+            "2y",
+            lambda y: y**2,
+            lambda y: Fraction(y**3, 3),
             steps,
+            ((1, 4), (2, 5), (3, 6), (1, 7)),
         ),
-        powers("e^{2y}", "2e^{2y}", ends.get, ((0, 1), (0, 2), (1, 2))),
+        (
+            "y^{3}",
+            "3y^{2}",
+            lambda y: y**3,
+            lambda y: Fraction(y**4, 4),
+            ((1, 2), (1, 3), (2, 3)),
+            ((1, 3), (2, 4), (3, 5), (1, 5)),
+        ),
+        (
+            r"\sqrt{y}",
+            r"\frac{1}{2\sqrt{y}}",
+            math.isqrt,
+            lambda y: Fraction(2 * math.isqrt(y) ** 3, 3),
+            squares,
+            ((1, 16), (4, 25), (9, 36), (16, 49)),
+        ),
+        (
+            r"y^{\frac{1}{3}}",
+            r"\frac{1}{3y^{\frac{2}{3}}}",
+            lambda y: round(y ** (1 / 3)),
+            lambda y: Fraction(3 * round(y ** (1 / 3)) ** 4, 4),
+            cubes,
+            ((1, 27), (8, 64)),
+        ),
     )
 
 
+# The shapes a stem draws from, weighted against two rules of guessing: the shorter limits (a root
+# has x-values below its y-values) and the shorter function.
+CURVE_PICKS, GIVEN_PICKS = (2, 2, 3, 3, 0, 1), (0, 0, 0, 1, 2, 3)
+
+
 def _h_turned(rng: Random) -> Draft:
-    printed, slope, pairs = rng.choice(_turned_shapes())
-    y1, y2, x1, x2 = rng.choice(pairs)
-    # a falling curve has its smaller x at the second point
-    low, high = (x2, x1) if slope.startswith("-") else (x1, x2)
-    inside, taken = _squared(slope), _squared(printed)
-    in_y, in_x = (str(y1), str(y2)), (low, high)
+    given = rng.random() < 0.5  # the stem gives g', not g
+    shape = rng.choice(GIVEN_PICKS if given else CURVE_PICKS)
+    printed, slope, value, total, points, whole = _turned_shapes()[shape]
+    y1, y2 = rng.choice(whole if given else points)
+    if given:
+        x1 = rng.randint(0, 9)
+        x2 = x1 + total(y2) - total(y1)
+        derivative, other = printed, slope
+        stem = [SLOPE_IN_Y.format(printed), TURNED.format("g(y)", x1, y1, x2, y2)]
+    else:
+        x1, x2 = value(y1), value(y2)
+        derivative, other = slope, printed
+        stem = [TURNED.format(printed, x1, y1, x2, y2)]
+    inside, taken = _squared(derivative), _squared(other)
+    in_y, in_x = (str(y1), str(y2)), (str(x1), str(x2))
     expressions = [
         _length_of(*ends, what, "y") for what in (inside, taken) for ends in (in_y, in_x)
     ]
     _apart(expressions)
+    unlike = (
+        ("This differentiates again, but the slope is already given.", CURVE)
+        if given
+        else ("This puts g itself where its derivative belongs.", FUNCTION)
+    )
     told = (
         ("The limits are values of y, and the root holds the derivative.", None),
         ("These limits are values of x. The integral is in y.", CURVE),
-        ("This puts g itself where its derivative belongs.", FUNCTION),
-        ("These limits are values of x, and g itself stands where its derivative belongs.", CURVE),
+        unlike,
+        ("These limits are values of x, and the root does not hold g'.", CURVE),
     )
     rows = [(rf"\({text}\)", *why) for text, why in zip(expressions, told)]
     return four(
-        [TURNED.format(printed, x1, y1, x2, y2)],
+        stem,
         rows,
         work(
             rf"The curve is x as a function of y: integrate in y, from {y1} to {y2}, with the "
             r"derivative of x in the root.",
             expressions[0],
         ),
-        identity=f"turned {printed} {y1} {y2}",
+        identity=f"turned {'slope' if given else 'curve'} {printed} {y1} {y2}",
     )
 
 
@@ -420,7 +458,14 @@ def _slope(line: str) -> tuple:
         line,
     )
     squared = function(found[1])
-    return "g", lambda t: mpmath.sqrt(squared(t))
+
+    def slope(t):
+        value = squared(t)
+        if value < -mpmath.mpf("1e-9"):
+            raise ValueError("a square that is below 0")
+        return mpmath.sqrt(max(value, 0))
+
+    return "g", slope
 
 
 def _chosen(q: Printed, slope, low, high) -> list:
@@ -448,11 +493,20 @@ def solve(q: Printed):
         r"\\\(\(" + _TEX + r", (\d+)\)\\\) to the point \\\(\(" + _TEX + r", (\d+)\)\\\)\?",
         last,
     ):
-        g = function(found[1], "y")
         low, high = int(found[3]), int(found[5])
-        for printed, y in ((found[2], low), (found[4], high)):
-            if not mathread.close(mathread.read_expr(printed)(), g(mpmath.mpf(y))):
-                raise ValueError("a point that is not on the curve")
+        ends = [mathread.read_expr(found[i])() for i in (2, 4)]
+        if found[1] == "g(y)":
+            given = match(
+                r"Let \\\(g\\\) be a function with \\\(g'\(y\) = " + _TEX + r"\\\)\.",
+                plain_text(q.stem[:1]),
+            )
+            slope = function(given[1], "y")
+            if not mathread.close(ends[1] - ends[0], mpmath.quad(slope, [low, high])):
+                raise ValueError("two points that are not on one such curve")
+            return _chosen(q, slope, low, high)
+        g = function(found[1], "y")
+        if not all(mathread.close(x, g(mpmath.mpf(y))) for x, y in zip(ends, (low, high))):
+            raise ValueError("a point that is not on the curve")
         return _chosen(q, lambda y: mpmath.diff(g, y), low, high)
     letter, slope = _slope(plain_text(q.stem[:1]))
     found = match(

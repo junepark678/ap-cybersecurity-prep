@@ -426,6 +426,8 @@ def _h_four(rng: Random) -> Draft:
         (between, "This is the change in the amount alone.", LEFT_OUT),
         (average, "This is the average rate of change, not an amount.", RATE),
     ]
+    if asked == 2:
+        rows[2] = (between, "This is the change. Divide it by the time that it takes.", RATE)
     question = (
         rf"the number of {scene[3][1]} at \(t = {q}\)",
         rf"the number of {scene[3][1]} at \(t = {p}\)",
@@ -443,7 +445,7 @@ def _h_four(rng: Random) -> Draft:
             WHICH.format(question),
         ],
         rows,
-        asked,
+        (0, 1, 3)[asked],  # the third question asks for the average, the fourth row
         step,
         f"later {r} {s} {p} {q} {asked} {time}",
     )
