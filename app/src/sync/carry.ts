@@ -41,10 +41,11 @@ export function ask(missing: Map<string, number>, absent: ReadonlySet<string>): 
   return changed;
 }
 
-/** Puts every held line of each of `devs` into this device's carry file for it. */
+/** Puts every held line of each of `devs` into this device's carry file for it. Returns those whose file now holds them. */
 export async function carry(
   pass: Pass, stored: readonly Line[], devs: readonly string[], missing: ReadonlyMap<string, number>
-): Promise<void> {
+): Promise<string[]> {
+  const written: string[] = [];
   for (const dev of devs) {
     const path = `v1/${pass.log.dev}/carry-${dev}.jsonl`;
     const forced = missing.get(dev) === ASKED;
@@ -57,5 +58,7 @@ export async function carry(
       .sort((a, b) => a.seq - b.seq || (a.raw < b.raw ? -1 : 1))
       .map(line => `${line.raw}\n`).join('');
     await publish(pass, path, text, () => pass.folder.replace(path, text, file?.text.length ?? 0), { forced });
+    if (pass.files.get(path)?.text === text) written.push(dev);
   }
+  return written;
 }

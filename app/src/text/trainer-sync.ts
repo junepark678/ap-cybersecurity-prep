@@ -111,6 +111,8 @@ export const syncStates = {
   off: { words: syncText.offLead, short: 'Off' },
   ready: { words: 'Up to date.', short: 'Folder up to date' },
   readyFrom: { words: 'Up to date. Last answers from {name}: {when}.', short: 'Folder up to date' },
+  lacks: { words: 'The folder does not have everything from {name} yet. That device puts it there itself, or this one does within a day.', short: 'Folder not complete yet' },
+  lacksMany: { words: 'The folder does not have everything from {count} other devices yet. They put it there themselves, or this one does within a day.', short: 'Folder not complete yet' },
   unsynced: { words: 'Syncthing does not seem to sync this folder yet.', short: 'Not in Syncthing yet' },
   waiting: { words: 'Your latest progress goes into the folder in a moment.', short: 'Saving' },
   gap: { words: 'Some progress from {name} has not arrived ({count} records). Syncthing may still be copying.', short: 'Some progress missing' },
