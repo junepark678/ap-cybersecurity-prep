@@ -174,7 +174,7 @@ more:
 - level: medium
   prompt:
   - type: paragraph
-    text: A puppet show platform has two levels. The lower one is a box 6 feet long, 4 feet wide and 1 foot high. The upper one is a box 6 feet long, 2 feet wide and 1 foot high, set on the lower one so that their long back sides make one flat wall. Every surface that can be seen will be carpeted, but not the bottom. How many square feet of carpet are needed?
+    text: A puppet show platform has two levels. The lower one is a box 6 feet long, 4 feet wide and 1 foot high. The upper one is a box 6 feet long, 2 feet wide and 1 foot high, set on the lower one so that their long back sides make one flat wall. Every outside surface, the back included, will be carpeted, except the bottom. How many square feet of carpet are needed?
   - type: paragraph
     text: 1. 72
   - type: paragraph
@@ -195,7 +195,7 @@ more:
   - do:
     - type: paragraph
       text: The total is 24 + 12 + 12 + 12 = 60, choice 2.
-    why: Only faces that can be seen are counted.
+    why: Only outside faces are counted, and the back is one of them.
   - do:
     - type: paragraph
       text: Rule out choice 1. It adds both boxes without their bottoms, 44 and 28.
