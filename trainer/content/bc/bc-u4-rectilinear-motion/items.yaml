@@ -453,7 +453,7 @@ items:
     text: The graph shows the velocity \(v\), in meters per second, of a sled at time \(t\) seconds.
   - type: figure
     src: figures/velocity-drop.svg
-    sha256: ad30eaa363ebd8de775e1d9d6f0bbc48749403a1502faa257a1df32eeca887eb
+    sha256: c334906e9ea58455a1871b475be3b7c72ddaff03f04802203c62cba1d1098bde
     alt: 'Graph of velocity v against time t: rising, then falling steeply, then level.'
     long_description: 'The graph of v is made of straight segments: from (0, 2) to (3, 6), closed at its left end; from (3, 6) to (5, −2); from (5, −2) to (7, −2), closed at its right end.'
     caption: Velocity against time.
