@@ -7,7 +7,6 @@ seeded content) and runs the real command line entry point against it.
 from __future__ import annotations
 
 import shutil
-import subprocess
 import sys
 from pathlib import Path
 from typing import Any
@@ -170,21 +169,8 @@ def passing(result: tuple[int, str, str]) -> None:
 # -- acceptance: the repository itself -------------------------------------------------------
 
 
-@pytest.mark.parametrize("args", [["registry", "check"], ["lint", "safety"], ["lint", "style"]])
-def test_checked_in_fixtures_pass_each_gate(args: list[str]) -> None:
-    result = subprocess.run(
-        [sys.executable, "-m", "apcy.cli", *args],
-        capture_output=True,
-        text=True,
-        check=False,
-        cwd=REPO,
-        env={"PYTHONPATH": str(REPO / "tools"), "PATH": ""},
-    )
-    assert result.returncode == 0, result.stderr
-    assert "content lint passed" in result.stdout
-
-
 def test_all_three_gates_are_registered_for_make_check() -> None:
+    """These gates read the repository itself, so no test reads it a second time."""
     gates = (REPO / "registry/gates.txt").read_text(encoding="utf-8").splitlines()
     for command in ("registry check", "lint safety", "lint style"):
         assert f"uv run apcy {command}" in gates

@@ -447,6 +447,20 @@ test('focus goes on to the next button when "I don’t know" has been used', asy
   await expect(heading(page, 2)).toBeFocused();
 });
 
+test('a slow save of the end of the set is named', async ({ page, appUrl }) => {
+  await open(page, appUrl, [CHOICE]);
+  await option(page, 'b').click();
+  await check(page).click();
+  await expect(next(page)).toHaveText(setText.finish);
+  await settle(page);
+  await page.evaluate(() => { window.trainerSet!.delay = 2500; });
+  await next(page).click();
+  await expect(next(page)).toHaveText(setText.saving);
+  await expect(next(page)).toHaveAttribute('aria-disabled', 'true');
+  await expect.poll(async () => (await records(page, 'set_end')).length).toBe(1);
+  await expect(page.getByText(setText.saving, { exact: true })).toHaveCount(0);
+});
+
 test('the answer is stored before the verdict, and a double tap or a held Enter records one answer', async ({ page, appUrl }) => {
   await open(page, appUrl, [CHOICE, LONG, SHORT, FORMULA]);
   await page.evaluate(() => { window.trainerSet!.delay = 2500; });

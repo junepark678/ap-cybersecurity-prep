@@ -935,6 +935,17 @@ def _iroot(value: int, order: int) -> int | None:
     return found if found**order == value else None
 
 
+# A formula's value depends only on the precision and the arguments, and a solver asks for the same
+# points again: it runs once more with the options reversed, and it tries every option.
+_values: dict[tuple, mpmath.mpf] = {}
+_MOST_VALUES = 500_000
+
+
+def forget() -> None:
+    """Drop the values kept, so that one question's do not stay for the next."""
+    _values.clear()
+
+
 class Expr:
     """A read formula. Call it with its variables, by name or in alphabetical order."""
 
@@ -956,7 +967,13 @@ class Expr:
         given = self._bind(args, kwargs)
         with _precise():
             env = {name: _mpf(value) for name, value in given.items()}
-            return _real(_value(self.node, env))
+            key = (self, mpmath.mp.prec, *(env[name]._mpf_ for name in self.variables))
+            found = _values.get(key)
+            if found is None:
+                if len(_values) >= _MOST_VALUES:
+                    _values.clear()
+                found = _values[key] = _real(_value(self.node, env))
+            return found
 
     def exact(self, *args, **kwargs) -> Fraction:
         given = self._bind(args, kwargs)

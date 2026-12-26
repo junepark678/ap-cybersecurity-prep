@@ -147,9 +147,26 @@ describe('release build', () => {
     expect(result.stderr).toContain('role code: --font-code must name the vendored family Renamed Mono');
   });
 
+  // What `build.mjs --release` does, without the Trainer: its bank takes minutes to compile and adds no font. The
+  // gates compile that bank and hold each skill to what a release needs.
+  const buildWithoutTrainer = (out: string, plans: string) => spawnSync(process.execPath, ['--input-type=module', '-e', `
+    import { execFileSync } from 'node:child_process';
+    import { resolve } from 'node:path';
+    import { buildApp } from './scripts/build-app.mjs';
+    import { installedExams } from './scripts/read-package.ts';
+    const plans = ${JSON.stringify(plans)};
+    await buildApp({ release: true, releasePrograms: [], output: ${JSON.stringify(out)},
+      loadExams: () => installedExams(true, resolve('..')),
+      releasePlansRoot: () => {
+        execFileSync(process.env.UV_BIN || 'uv', ['run', '--locked', '--offline', 'python', '-m', 'apcy.stage_plans', '--output', plans],
+          { cwd: resolve('..'), stdio: 'inherit' });
+        return plans;
+      } });`], { cwd: appRoot, encoding: 'utf8' });
+
   it('ships the fonts with their licences and leaves the gallery out', () => {
-    const out = join(scratch(), 'out');
-    const result = build({ APCY_BUILD_OUT: out });
+    const directory = scratch();
+    const out = join(directory, 'out');
+    const result = buildWithoutTrainer(out, join(directory, 'plans'));
     expect(result.status, result.stderr).toBe(0);
     const files = readdirSync(out, { recursive: true }).map(String);
     expect(files.filter(file => /gallery/i.test(file))).toEqual([]);

@@ -27,3 +27,5 @@ uv run apcy study-bc check --complete
 uv run apcy study-sat check --complete
 uv run apcy trainer skills check
 uv run apcy trainer compile -o build/trainer
+# What a release build refuses, for its programs (RELEASE_PROGRAMS in app/scripts/trainer-packs.mjs).
+uv run apcy trainer coverage --require-release trainer/content/cy trainer/content/bc trainer/content/sat-rw trainer/content/sat-math
