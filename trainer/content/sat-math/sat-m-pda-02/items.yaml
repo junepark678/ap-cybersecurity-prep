@@ -750,9 +750,9 @@ items:
     passage: null
     stem:
     - type: paragraph
-      text: A hiking club grew by 12% in a year, which was 6 more members.
+      text: A beekeeping society grew by 12% in a year, which was 6 more members.
     - type: paragraph
-      text: How many members does the club have now?
+      text: How many members does the society have now?
     answer:
       kind: numeric
       accept:

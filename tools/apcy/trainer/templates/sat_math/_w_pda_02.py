@@ -150,8 +150,8 @@ def _s19(q):
 def _s20(q):
     n = says(
         q,
-        "A hiking club grew by #% in a year, which was # more members.",
-        "How many members does the club have now?",
+        "A beekeeping society grew by #% in a year, which was # more members.",
+        "How many members does the society have now?",
     )
     return walk(lambda old: old * float(n[0]) / 100 - float(n[1]), 0, 10_000) + float(n[1])
 

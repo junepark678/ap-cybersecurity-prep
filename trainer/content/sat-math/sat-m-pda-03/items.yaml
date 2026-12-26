@@ -196,12 +196,12 @@ items:
     passage: null
     stem:
     - type: figure
-      src: figures/seedlings.svg
-      sha256: e02a53c92aab58ea78c4b5ef8bef640c345a3082bb8f97776583a70f3613b1e4
-      alt: Bar graph of the number of seedlings with 3, 4, 5 and 6 leaves.
-      long_description: 'Horizontal axis: Number of leaves. Vertical axis: Number of seedlings. Seedlings by number of leaves: 3: 4; 4: 9; 5: 8; 6: 3.'
+      src: figures/pods.svg
+      sha256: f5d27c1fce37e49966804c162ab6643327b1db8c1cc247f269e8a071b0cb5d6a
+      alt: Bar graph of the number of pods with 3, 4, 5 and 6 peas.
+      long_description: 'Horizontal axis: Number of peas. Vertical axis: Number of pods. Pods by number of peas: 3: 4; 4: 9; 5: 8; 6: 3.'
     - type: paragraph
-      text: What fraction of the seedlings have more than 4 leaves?
+      text: What fraction of the pods have more than 4 peas?
     answer:
       kind: numeric
       accept:
@@ -211,15 +211,15 @@ items:
       unit: null
       near:
       - value: 5/6
-        feedback: This counts the seedlings with exactly 4 leaves as well. More than 4 means 5 or 6.
+        feedback: This counts the pods with exactly 4 peas as well. More than 4 means 5 or 6.
       - value: '11'
-        feedback: This is the number of seedlings. The question asks for the fraction of all 24.
+        feedback: This is the number of pods. The question asks for the fraction of all 24.
       - value: 11/18
         trap: count-or-value
-        feedback: This divides by 3 + 4 + 5 + 6, the sum of the labels. There are 24 seedlings.
+        feedback: This divides by 3 + 4 + 5 + 6, the sum of the labels. There are 24 pods.
     explanation:
     - type: paragraph
-      text: There are \(4 + 9 + 8 + 3 = 24\) seedlings, and \(8 + 3 = 11\) have more than 4 leaves.
+      text: There are \(4 + 9 + 8 + 3 = 24\) pods, and \(8 + 3 = 11\) have more than 4 peas.
     origin:
       kind: authored
       author: sonnet-5.6
@@ -323,12 +323,12 @@ items:
     passage: null
     stem:
     - type: figure
-      src: figures/commute.svg
-      sha256: f1f71c2a91aefb1f71031a9d06857c8816eae4e9e12abb683f919beec84398c5
-      alt: Line graph of the time a commute took on six days.
-      long_description: 'Horizontal axis: Day. Vertical axis: Commute time (minutes). Time by day: Mon: 25; Tue: 35; Wed: 20; Thu: 40; Fri: 30; Sat: 60.'
+      src: figures/assembly.svg
+      sha256: ea37fcde642de05b81bbc14487b7a029a6d0455a19e6db8576346ea2c6b65f70
+      alt: Line graph of the time it took to assemble a cabinet on six days.
+      long_description: 'Horizontal axis: Day. Vertical axis: Assembly time (minutes). Time by day: Mon: 25; Tue: 35; Wed: 20; Thu: 40; Fri: 30; Sat: 60.'
     - type: paragraph
-      text: What is the median of the six commute times, in minutes?
+      text: What is the median of the six assembly times, in minutes?
     answer:
       kind: numeric
       accept:
@@ -479,36 +479,35 @@ items:
   - id: sat-m-pda-03-s14
     rev: 1
     difficulty: easy
-    est_seconds: 50
+    est_seconds: 45
     tags:
       lo: []
       code: null
     passage: null
     stem:
     - type: paragraph
-      text: The mean of two numbers is 10. When a third number is included, the mean of the three numbers is 12.
+      text: The 31 pumpkins at a show all have different masses.
     - type: paragraph
-      text: What is the third number?
+      text: How many of the pumpkins are heavier than the pumpkin with the median mass?
     answer:
       kind: numeric
       accept:
-      - '16'
+      - '15'
       tolerance: null
       entry: sat
       unit: null
       near:
-      - value: '14'
-        feedback: This adds 2 to 12. All three numbers must average 12, so the new one brings 2 for each of them, 6 above 10.
-      - value: '2'
-        feedback: This is the rise in the mean.
-      - value: '26'
-        trap: wrong-count
-        feedback: This takes 10 from 36. The first two numbers together are 20, not 10.
+      - value: '16'
+        feedback: This counts the median pumpkin as well. It is not heavier than itself.
+      - value: '15.5'
+        feedback: 'This halves 31. A count is a whole number: one pumpkin is the median, and the other 30 split evenly.'
+      - value: '30'
+        feedback: This is every pumpkin but the median one. Half of them are lighter.
     explanation:
     - type: paragraph
-      text: The two numbers total 20 and the three total 36.
+      text: The median is the 16th mass in order. The other 30 pumpkins are split evenly, 15 lighter and 15 heavier.
     - type: math-display
-      tex: 36 - 20 = 16
+      tex: \frac{31 - 1}{2} = 15
     origin:
       kind: authored
       author: sonnet-5.6
@@ -1004,8 +1003,8 @@ items:
     stem:
     - type: table
       columns:
-      - Number of pets
-      - Number of families
+      - Number of suitcases
+      - Number of passengers
       rows:
       - - '1'
         - a
@@ -1016,7 +1015,7 @@ items:
       - - '4'
         - '5'
     - type: paragraph
-      text: The table summarizes the pets of 30 families. The mean number of pets per family is 2.5. What is the value of \(b\)?
+      text: The table summarizes the suitcases of 30 passengers. The mean number of suitcases per passenger is 2.5. What is the value of \(b\)?
     answer:
       kind: numeric
       accept:
@@ -1030,10 +1029,10 @@ items:
       - value: '6'
         feedback: This is the value of a.
       - value: '75'
-        feedback: This is the total number of pets.
+        feedback: This is the total number of suitcases.
     explanation:
     - type: paragraph
-      text: 'There are 30 families: \(a + b = 17\). There are \(30 \cdot 2.5 = 75\) pets: \(a + 16 + 3b + 20 = 75\), so \(a + 3b = 39\).'
+      text: 'There are 30 passengers: \(a + b = 17\). There are \(30 \cdot 2.5 = 75\) suitcases: \(a + 16 + 3b + 20 = 75\), so \(a + 3b = 39\).'
     - type: math-display
       tex: 2b = 22, \quad b = 11
     origin:

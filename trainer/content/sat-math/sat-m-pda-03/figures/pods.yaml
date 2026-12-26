@@ -1,9 +1,9 @@
 schema_version: 1
-id: seedlings
+id: pods
 kind: bar-graph
-title: Leaves on seedlings
-x_label: Number of leaves
-y_label: Number of seedlings
+title: Peas in each pod
+x_label: Number of peas
+y_label: Number of pods
 y:
   min: 0
   max: 10
@@ -15,7 +15,7 @@ categories:
 - '6'
 series:
 - id: s0
-  label: Seedlings
+  label: Pods
   values:
   - 4
   - 9

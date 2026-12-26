@@ -300,18 +300,19 @@ def _s29(q):
 def _s30(q):
     n = says(
         q,
-        "A batch of # rolls takes # cups of flour, and # cup of this flour weighs # "
-        "ounces. A baker has a #-pound bag of the flour. (# pound = # ounces)",
-        "What is the greatest number of trays of # rolls each that the baker can make from "
-        "the bag?",
+        "A batch of # crayons takes # cups of wax pellets, and # cup of these pellets "
+        "weighs # ounces. A crayon maker has a #-pound bag of the pellets. (# pound = # "
+        "ounces)",
+        "What is the greatest number of boxes of # crayons each that the maker can fill "
+        "from the bag?",
     )
-    batch, cups, one_cup, weight, bag, one, per_pound, tray = n
+    batch, cups, one_cup, weight, bag, one, per_pound, box = n
     flour = bag * per_pound / one
-    need = cups * weight * tray / batch / one_cup
-    trays = 0
-    while (trays + 1) * need <= flour:
-        trays += 1
-    return equals(q, trays)
+    need = cups * weight * box / batch / one_cup
+    boxes = 0
+    while (boxes + 1) * need <= flour:
+        boxes += 1
+    return equals(q, boxes)
 
 
 def _s31(q):

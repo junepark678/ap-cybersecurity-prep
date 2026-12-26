@@ -15,9 +15,9 @@ from apcy.trainer.templates.sat_math._written import choose, statements, text, v
 def _s08(q):
     n = says(
         q,
-        "Horizontal axis: Number of leaves. Vertical axis: Number of seedlings. Seedlings "
-        "by number of leaves: #: #; #: #; #: #; #: #.",
-        "What fraction of the seedlings have more than # leaves?",
+        "Horizontal axis: Number of peas. Vertical axis: Number of pods. Pods by number of "
+        "peas: #: #; #: #; #: #; #: #.",
+        "What fraction of the pods have more than # peas?",
     )
     pairs = [(n[i], n[i + 1]) for i in range(0, 8, 2)]
     assert n[-1] == 4
@@ -51,9 +51,9 @@ def _s10(q):
 def _s11(q):
     n = says(
         q,
-        "Horizontal axis: Day. Vertical axis: Commute time (minutes). Time by day: Mon: #; "
-        "Tue: #; Wed: #; Thu: #; Fri: #; Sat: #.",
-        "What is the median of the six commute times, in minutes?",
+        "Horizontal axis: Day. Vertical axis: Assembly time (minutes). Time by day: Mon: "
+        "#; Tue: #; Wed: #; Thu: #; Fri: #; Sat: #.",
+        "What is the median of the six assembly times, in minutes?",
     )
     ordered = sorted(n)
     return (ordered[2] + ordered[3]) / 2
@@ -88,11 +88,12 @@ def _s13(q):
 def _s14(q):
     n = says(
         q,
-        "The mean of two numbers is #. When a third number is included, the mean of the "
-        "three numbers is #.",
-        "What is the third number?",
+        "The # pumpkins at a show all have different masses.",
+        "How many of the pumpkins are heavier than the pumpkin with the median mass?",
     )
-    return walk(lambda x: (2 * float(n[0]) + x) / 3 - float(n[1]), 0, 1000)
+    [count] = n
+    ordered = list(range(int(count)))
+    return sum(mass > ordered[len(ordered) // 2] for mass in ordered)
 
 
 def _s15(q):
@@ -264,9 +265,9 @@ def _s25(q):
 def _s26(q):
     n = says(
         q,
-        "Number of pets | Number of families / # | a / # | # / # | b / # | #",
-        "The table summarizes the pets of # families. The mean number of pets per family "
-        "is #. What is the value of \\(b\\)?",
+        "Number of suitcases | Number of passengers / # | a / # | # / # | b / # | #",
+        "The table summarizes the suitcases of # passengers. The mean number of suitcases "
+        "per passenger is #. What is the value of \\(b\\)?",
     )
     one, two, eight, three, four, five, total, mean = n
     for b in range(int(total)):

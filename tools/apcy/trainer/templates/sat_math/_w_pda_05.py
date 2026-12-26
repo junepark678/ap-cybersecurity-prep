@@ -179,14 +179,16 @@ def _s20(q):
 
 
 def _s21(q):
-    n = says(
+    says(
         q,
-        "In a class of # students, the probability that a student chosen at random wears a "
-        "watch is #. Of the students who wear a watch, # are girls.",
-        "One of the students who wear a watch is chosen at random. What is the probability "
-        "that the student is a boy?",
+        "A box holds only red, green and blue buttons. There are twice as many red buttons "
+        "as green buttons, and three times as many blue buttons as red buttons.",
+        "One button is chosen at random from the box. What is the probability that it is red?",
     )
-    return (n[0] * n[1] - n[2]) / (n[0] * n[1])
+    green = 1
+    red = 2 * green
+    blue = 3 * red
+    return Fraction(red, green + red + blue)
 
 
 def _s22(q):
@@ -228,10 +230,10 @@ def _s24(q):
 def _s25(q):
     n = says(
         q,
-        "The probability of choosing a red marble from a jar at random is "
-        "\\(\\frac{#}{#}\\). After # more red marbles are put into the jar, the "
+        "The probability that a song chosen at random from a playlist is a jazz song is "
+        "\\(\\frac{#}{#}\\). After # more jazz songs are added to the playlist, the "
         "probability is \\(\\frac{#}{#}\\).",
-        "How many marbles were in the jar at first?",
+        "How many songs were on the playlist at first?",
     )
     two, seven, nine, one, half = n
     (total,) = [t for t in range(1, 1000) if (t * two / seven + nine) / (t + nine) == one / half]

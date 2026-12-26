@@ -1296,9 +1296,9 @@ items:
     passage: null
     stem:
     - type: paragraph
-      text: A batch of 24 rolls takes 1.5 cups of flour, and 1 cup of this flour weighs 4.5 ounces. A baker has a 5-pound bag of the flour. (1 pound = 16 ounces)
+      text: A batch of 24 crayons takes 1.5 cups of wax pellets, and 1 cup of these pellets weighs 4.5 ounces. A crayon maker has a 5-pound bag of the pellets. (1 pound = 16 ounces)
     - type: paragraph
-      text: What is the greatest number of trays of 60 rolls each that the baker can make from the bag?
+      text: What is the greatest number of boxes of 60 crayons each that the maker can fill from the bag?
     answer:
       kind: choice
       order: shuffle
@@ -1306,35 +1306,35 @@ items:
       - id: a
         correct: true
         content:
-        - type: math-inline
-          tex: '4'
-        feedback: 'The bag holds about 17.8 cups and a tray takes 3.75 cups: about 4.7 trays, so 4 full ones.'
+        - type: paragraph
+          text: $4
+        feedback: 'The bag holds about 17.8 cups and a box takes 3.75 cups: about 4.7 boxes, so 4 full ones.'
       - id: b
         correct: false
         content:
-        - type: math-inline
-          tex: '5'
-        feedback: This rounds 4.7 up. The flour for a fifth full tray is not there.
+        - type: paragraph
+          text: $5
+        feedback: This rounds 4.7 up. The wax for a fifth full box is not there.
       - id: c
         correct: false
         content:
-        - type: math-inline
-          tex: '11'
-        feedback: This is the number of batches of 24 rolls. A tray holds 60.
+        - type: paragraph
+          text: $11
+        feedback: This is the number of batches of 24 crayons. A box holds 60.
       - id: d
         correct: false
         content:
-        - type: math-inline
-          tex: '21'
+        - type: paragraph
+          text: $21
         trap: one-unit
-        feedback: This reads the 80 ounces in the bag as 80 cups. A tray takes 3.75 cups, and each cup weighs 4.5 ounces.
+        feedback: This reads the 80 ounces in the bag as 80 cups. A box takes 3.75 cups, and each cup weighs 4.5 ounces.
     explanation:
     - type: paragraph
-      text: The bag holds \(5 \cdot 16 \div 4.5\), about 17.8 cups. A tray of 60 rolls takes \(1.5 \cdot 2.5 = 3.75\) cups.
+      text: The bag holds \(5 \cdot 16 \div 4.5\), about 17.8 cups. A box of 60 crayons takes \(1.5 \cdot 2.5 = 3.75\) cups.
     - type: math-display
       tex: 17.8 \div 3.75 \approx 4.7
     - type: paragraph
-      text: Only 4 trays can be filled.
+      text: Only 4 boxes can be filled.
     origin:
       kind: authored
       author: sonnet-5.6

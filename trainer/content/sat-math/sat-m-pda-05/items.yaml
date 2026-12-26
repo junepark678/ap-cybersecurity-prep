@@ -764,29 +764,29 @@ items:
     passage: null
     stem:
     - type: paragraph
-      text: In a class of 40 students, the probability that a student chosen at random wears a watch is 0.35. Of the students who wear a watch, 6 are girls.
+      text: A box holds only red, green and blue buttons. There are twice as many red buttons as green buttons, and three times as many blue buttons as red buttons.
     - type: paragraph
-      text: One of the students who wear a watch is chosen at random. What is the probability that the student is a boy?
+      text: One button is chosen at random from the box. What is the probability that it is red?
     answer:
       kind: numeric
       accept:
-      - 4/7
+      - 2/9
       tolerance: null
       entry: sat
       unit: null
       near:
-      - value: 1/5
+      - value: 1/3
+        feedback: This takes the blue buttons to be three times the green ones. They are three times the red ones.
+      - value: 2/3
         trap: wrong-base
-        feedback: This divides the 8 boys with a watch by all 40. Only the 14 who wear a watch can be chosen.
-      - value: 3/7
-        trap: wrong-part
-        feedback: This is the probability of a girl.
-      - value: 17/20
-        trap: wrong-part
-        feedback: This takes the 6 girls from 40. The boys asked about wear a watch.
+        feedback: This compares the red buttons with the red and green ones only. The blue ones can be chosen too.
+      - value: 1/4
+        feedback: This leaves the green buttons out and takes 2 of 2 + 6. The green ones can be chosen too.
     explanation:
     - type: paragraph
-      text: '\(0.35 \cdot 40 = 14\) students wear a watch, and \(14 - 6 = 8\) of them are boys: \(\frac{8}{14} = \frac{4}{7}\).'
+      text: For each green button there are 2 red ones and \(3 \cdot 2 = 6\) blue ones.
+    - type: math-display
+      tex: \frac{2}{1 + 2 + 6} = \frac{2}{9}
     origin:
       kind: authored
       author: sonnet-5.6
@@ -954,9 +954,9 @@ items:
     passage: null
     stem:
     - type: paragraph
-      text: The probability of choosing a red marble from a jar at random is \(\frac{2}{7}\). After 9 more red marbles are put into the jar, the probability is \(\frac{1}{2}\).
+      text: The probability that a song chosen at random from a playlist is a jazz song is \(\frac{2}{7}\). After 9 more jazz songs are added to the playlist, the probability is \(\frac{1}{2}\).
     - type: paragraph
-      text: How many marbles were in the jar at first?
+      text: How many songs were on the playlist at first?
     answer:
       kind: numeric
       accept:
@@ -967,15 +967,15 @@ items:
       near:
       - value: '42'
         trap: wrong-base
-        feedback: This takes the 9 marbles to be the whole rise from 2/7 to 1/2. The jar grows too.
+        feedback: This takes the 9 songs to be the whole rise from 2/7 to 1/2. The playlist grows too.
       - value: '30'
-        feedback: This is the number of marbles after the 9 are put in.
+        feedback: This is the number of songs after the 9 are added.
       - value: '6'
         trap: wrong-part
-        feedback: This is the number of red marbles at first.
+        feedback: This is the number of jazz songs at first.
     explanation:
     - type: paragraph
-      text: 'With \(n\) marbles at first:'
+      text: 'With \(n\) songs at first:'
     - type: math-display
       tex: \frac{\frac{2}{7}n + 9}{n + 9} = \frac{1}{2}
     - type: paragraph
