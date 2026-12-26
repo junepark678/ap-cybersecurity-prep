@@ -1,0 +1,87 @@
+schema_version: 1
+skill: bc-u3-inverse
+reviews:
+- item: bc-u3-inverse-t1h-019
+  rev: 1
+  hash: 14ee8415a5a36867f17980c4c0447cb65c68738150fcd0fbeb5c201ec649e0e1
+  author: sonnet-5.6
+  solver: luna
+  given: d
+  agrees: true
+  note: 'level: medium; inverse derivative gives g''(x^2) = x^2/(x^2+5), then multiply by 2x; no wording
+    issue.'
+  ruling: null
+- item: bc-u3-inverse-t1m-017
+  rev: 1
+  hash: 63fa5bc70de52f46b09dd89b22b812c39fc5b01d42da580f401841a6e338516c
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: true
+  note: 'level: easy; g''(f(x)) = 1/f''(x) = 11f(x); no wording or domain issue.'
+  ruling: null
+- item: bc-u3-inverse-t1m-020
+  rev: 1
+  hash: 194c219085a32fcd6aa186022ecebda4bf8cd96fbe17fe5b2b8e417ca2a14bb6
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: true
+  note: 'level: medium; invert to g(x)=e^(9(x+8)) and differentiate; no unclear wording.'
+  ruling: null
+- item: bc-u3-inverse-t2e-017
+  rev: 1
+  hash: 36c3119a5a4208a5693b6e623562f0996f51465cfe0196fb7f8a8991b55f6ff9
+  author: sonnet-5.6
+  solver: luna
+  given: 1/5
+  agrees: true
+  note: 'level: easy; g''(4)=1/f''(6)=1/5; no unclear wording.'
+  ruling: null
+- item: bc-u3-inverse-t2h-007
+  rev: 1
+  hash: 2798032890d8680a2658d755b57f5d54ef699b27945c77cdbc6d988a6f5d887d
+  author: sonnet-5.6
+  solver: luna
+  given: 3/5
+  agrees: true
+  note: 'level: hard; chain rule gives 6/f''(4)=6/10; no unclear wording.'
+  ruling: null
+- item: bc-u3-inverse-t2m-006
+  rev: 1
+  hash: 3fd54499e0cf9e36c9e2fa55dec6f0945fa3e01a2fe0dfbb330bed664c63778c
+  author: sonnet-5.6
+  solver: luna
+  given: 1/2
+  agrees: true
+  note: 'level: medium; inverse tangent passes through (15,3) with slope 1/6, so intercept is 1/2; no
+    unclear wording.'
+  ruling: null
+- item: bc-u3-inverse-t2m-025
+  rev: 1
+  hash: c269c70b8e84f0d0ac83844034776e7c3cb7d2ec2ea9e2b121dc504cafc0e725
+  author: sonnet-5.6
+  solver: luna
+  given: 8/5
+  agrees: true
+  note: 'level: medium; inverse tangent passes through (-13,-1) with slope 1/5, so intercept is 8/5; no
+    unclear wording.'
+  ruling: null
+- item: bc-u3-inverse-t2m-033
+  rev: 1
+  hash: 662f8768ea686a4546c975e9578daea35553a2abfe51756829c9329563d2fef5
+  author: sonnet-5.6
+  solver: luna
+  given: 1/9
+  agrees: true
+  note: 'level: medium; f(0)=8 and f''(0)=9, so g''(8)=1/9; no unclear wording.'
+  ruling: null
+- item: bc-u3-inverse-t2m-010
+  rev: 1
+  hash: 9167dfc0764a518c33100949851c24490b95bddbe28df0d1653d20bdc921de34
+  author: sonnet-5.6
+  solver: luna
+  given: 1/17
+  agrees: true
+  note: 'level: medium; f(-2)=-10 and f''(-2)=17, so g''(-10)=1/17; no unclear wording.'
+  ruling: null

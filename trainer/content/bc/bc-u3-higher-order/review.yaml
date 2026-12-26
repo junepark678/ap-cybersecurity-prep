@@ -1,0 +1,130 @@
+schema_version: 1
+skill: bc-u3-higher-order
+reviews:
+- item: bc-u3-higher-order-t1h-011
+  rev: 1
+  hash: 9fb0162753958119bcce0f37f9a3042e4c13b7d7670417beec078ca14cc2bff5
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: true
+  note: 'level: medium; product and chain rules give 4 sin(y) + 16x^2 sin(y) cos(y); no wording or domain
+    issue.'
+  ruling: null
+- item: bc-u3-higher-order-t1m-011
+  rev: 1
+  hash: 1ad04b327dea34ba8e2522f7cefa46c276975de4bfa184fd4e442cde5f5ea3d4
+  author: sonnet-5.6
+  solver: luna
+  given: d
+  agrees: true
+  note: 'level: medium; differentiate -4x - 6y and substitute y''; no unclear wording.'
+  ruling: null
+- item: bc-u3-higher-order-t2e-021
+  rev: 1
+  hash: 89eca942ad9d2aff7633a62ae93a5a2ae6a5a52660183771e37055892cb5a4ea
+  author: sonnet-5.6
+  solver: luna
+  given: '156'
+  agrees: true
+  note: 'level: easy; third derivative is 120x^2 + 36, then x=1; no unclear wording.'
+  ruling: null
+- item: bc-u3-higher-order-t2e-012
+  rev: 1
+  hash: dd6bd8c69e63aee487c27c343dbc521291c81fac2b70c73d3b49d7022c3cb03a
+  author: sonnet-5.6
+  solver: luna
+  given: '222'
+  agrees: true
+  note: 'level: easy; third derivative is 60x^2 - 18, then x=-2; no unclear wording.'
+  ruling: null
+- item: bc-u3-higher-order-t2e-023
+  rev: 1
+  hash: cdc499efac3d7660c9725851bd912f25c84d2d44a81800abf9f210fd976340f5
+  author: sonnet-5.6
+  solver: luna
+  given: '24'
+  agrees: true
+  note: 'level: easy; second derivative is 24x^2 - 36x, then x=2; no unclear wording.'
+  ruling: null
+- item: bc-u3-higher-order-t2e-031
+  rev: 1
+  hash: fed662167308fa2cbe5538d445a983d7db3ab9b4be2f2dacbe172188d6a2a707
+  author: sonnet-5.6
+  solver: luna
+  given: '44'
+  agrees: true
+  note: 'level: easy; second derivative is -20x^3 - 24x, then x=-1; no unclear wording.'
+  ruling: null
+- item: bc-u3-higher-order-t2e-033
+  rev: 1
+  hash: 667c62564cb50c88f86b4f6553592a06167c91cb96da7126a6a1a04b822c70f3
+  author: sonnet-5.6
+  solver: luna
+  given: '3645'
+  agrees: true
+  note: 'level: medium; sixth derivative is 5(3^6)e^(3x), then x=0; no unclear wording.'
+  ruling: null
+- item: bc-u3-higher-order-t2h-002
+  rev: 1
+  hash: 536c5b0b9ca7aae9c6aba58740cf2a7ad89db4f8ef23c215135cd92cef64ab03
+  author: sonnet-5.6
+  solver: luna
+  given: '42'
+  agrees: true
+  note: 'level: hard; implicit differentiation gives y''=4 and then y''''=42; no unclear wording.'
+  ruling: null
+- item: bc-u3-higher-order-t2h-018
+  rev: 1
+  hash: b2d16afa3abbd46ada37966d3fd708bd7292f0e82e896dd67b051cb241c536e7
+  author: sonnet-5.6
+  solver: luna
+  given: '38'
+  agrees: true
+  note: 'level: medium; h''''=4x^2f''''(x^2)+2f''(x^2), using values at 9; no unclear wording.'
+  ruling: null
+- item: bc-u3-higher-order-t2m-026
+  rev: 1
+  hash: 352f42d765ba082d50b38647f5c738a8e7612af9e1497bf1e7fc4149ea006b06
+  author: sonnet-5.6
+  solver: luna
+  given: '-19'
+  agrees: true
+  note: 'level: medium; y''=-4 at (2,1), so y''''=-3+4yy''=-19; no unclear wording.'
+  ruling: null
+- item: bc-u3-higher-order-t2m-002
+  rev: 1
+  hash: f4716901d06517f46496eb0a9335628819d9f7df33c6d1eb1dc47e8ab4f9c647
+  author: sonnet-5.6
+  solver: luna
+  given: '-19'
+  agrees: true
+  note: 'level: medium; y''=2 at (2,-2), so y''''=-3+4yy''=-19; no unclear wording.'
+  ruling: null
+- item: bc-u3-higher-order-t2m-004
+  rev: 1
+  hash: f4ac6297148562876dba133ab96b7212f59570b2c59c028879f2f861726685ce
+  author: sonnet-5.6
+  solver: luna
+  given: '-22'
+  agrees: true
+  note: 'level: medium; y''=-5 at (-2,1), so y''''=-4x+6yy''=-22; no unclear wording.'
+  ruling: null
+- item: bc-u3-higher-order-t2m-039
+  rev: 1
+  hash: c2fa3117461dbac3d51a6cc3763cfcad27f43f38a9e01986796447bd72d2181f
+  author: sonnet-5.6
+  solver: luna
+  given: '-78'
+  agrees: true
+  note: 'level: medium; y''=-10 at (-1,-2), so y''''=2-4yy''=-78; no unclear wording.'
+  ruling: null
+- item: bc-u3-higher-order-t2m-020
+  rev: 1
+  hash: 95cc6057f5f0ba7d467000b3d0abcb4937264aab682ef64bd1e9520abd7298c7
+  author: sonnet-5.6
+  solver: luna
+  given: '90'
+  agrees: true
+  note: 'level: medium; product rule gives h''''=2f+4xf''+x^2f'''' at x=4; no unclear wording.'
+  ruling: null

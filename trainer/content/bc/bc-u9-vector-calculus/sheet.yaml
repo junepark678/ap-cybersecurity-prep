@@ -1,0 +1,56 @@
+schema_version: 1
+skill: bc-u9-vector-calculus
+rev: 1
+title: Vector-valued functions
+minutes: 4
+key_idea:
+  - type: paragraph
+    text: 'Look first at what is given and what is asked: \(r\), \(r''\) or \(r''''\). Going down a level is differentiating, going up is integrating, and both are done one component at a time.'
+  - type: paragraph
+    text: 'Every integration gives each component its own constant. Fit it at the time where the value is known, which need not be 0, and do not take \(e^{0}\) or \(\cos 0\) to be 0.'
+worked:
+  - prompt:
+      - type: paragraph
+        text: 'If \(r''(t) = \left\langle 4t^{3}, \cos t \right\rangle\) and \(r(0) = \left\langle 2, -1 \right\rangle\), find \(r(t)\).'
+    steps:
+      - do: [{type: paragraph, text: 'Integrate each component: \(r(t) = \left\langle t^{4} + C, \sin t + D \right\rangle\).'}]
+        why: 'The two constants are separate.'
+      - do: [{type: paragraph, text: 'At \(t = 0\): \(C = 2\) and \(D = -1\).'}]
+        why: 'The starting vector fixes one constant in each component.'
+    answer: [{type: math-display, tex: 'r(t) = \left\langle t^{4} + 2, \sin t - 1 \right\rangle'}]
+  - prompt:
+      - type: paragraph
+        text: 'Which of these is \(\int_{0}^{2} \left\langle t, 3t^{2} - 1 \right\rangle dt\)?'
+      - type: paragraph
+        text: '1. \(\left\langle 2, 6 \right\rangle\)'
+      - type: paragraph
+        text: '2. \(\left\langle 2, 11 \right\rangle\)'
+      - type: paragraph
+        text: '3. \(\left\langle 1, 12 \right\rangle\)'
+      - type: paragraph
+        text: '4. \(\left\langle 2, 8 \right\rangle\)'
+    steps:
+      - do: [{type: paragraph, text: 'The antiderivative is \(\left\langle \frac{t^{2}}{2}, t^{3} - t \right\rangle\), which from 0 to 2 gives \(\left\langle 2, 6 \right\rangle\): choice 1.'}]
+        why: 'Each component is integrated on its own.'
+      - do: [{type: paragraph, text: 'Choice 2 has the integrand \(3t^{2} - 1\) at 2 in the second place.'}]
+        why: 'That is a value of the function, not an integral of it.'
+      - do: [{type: paragraph, text: 'Choice 3 is the derivative \(\left\langle 1, 6t \right\rangle\) at 2.'}]
+        why: 'The question asks to go up a level, not down.'
+      - do: [{type: paragraph, text: 'Choice 4 leaves out the integral of \(-1\).'}]
+        why: 'A constant term integrates to that constant times \(t\).'
+    answer: [{type: paragraph, text: 'Choice 1.'}]
+traps:
+  - id: wrong-order
+    wrong: 'Differentiate where the question asks to integrate, or stop one step early.'
+    right: 'Write which of \(r\), \(r''\) and \(r''''\) is given and which is asked.'
+  - id: mixed-components
+    wrong: 'Carry a number or a term into the other component.'
+    right: 'Work each component on its own line.'
+  - id: wrong-constant
+    wrong: 'Take the constant to be the starting value, or leave it out.'
+    right: 'Put the known time into the antiderivative and solve for the constant.'
+  - id: no-inner-derivative
+    wrong: 'Differentiate the outside and drop the derivative of the inside.'
+    right: 'A component such as \(f(t^{2})\) has derivative \(2t\,f''(t^{2})\).'
+checks: [bc-u9-vector-calculus-s04, bc-u9-vector-calculus-s05]
+see_also: []

@@ -1,0 +1,38 @@
+{
+ "items": {
+  "bc-u9-parametric-second-s01": {
+   "hash": "a10a23e8b22150b0267bb17e8e5344c093e1313f8a401eb582e9e6b90de28526",
+   "rev": 1
+  },
+  "bc-u9-parametric-second-s02": {
+   "hash": "556a194f623d6aae323de8752d9904e0b5464b382028c966756f0092c99def13",
+   "rev": 1
+  },
+  "bc-u9-parametric-second-s03": {
+   "hash": "5d0e758fae19643b44006d8ab6ff377e678e56be3c2679d80d4ec5a2962b7c7d",
+   "rev": 1
+  },
+  "bc-u9-parametric-second-s04": {
+   "hash": "1ea96793735d25ca7b3d9cdfab44ffa4be7b2cd89fb30b4717d3ee1c95a13502",
+   "rev": 1
+  },
+  "bc-u9-parametric-second-s05": {
+   "hash": "3226f6638871a32f2b14e6e8747879a5868ecc801b0218ef20f6a3753b9d1e1c",
+   "rev": 1
+  }
+ },
+ "schema_version": 1,
+ "skill": "bc-u9-parametric-second",
+ "templates": {
+  "t1": {
+   "count": 80,
+   "digest": "df19a5667c4e8bb9bed39466b9a37f03d3f301d920fd64ea17016e8fba39847a",
+   "version": 1
+  },
+  "t2": {
+   "count": 120,
+   "digest": "c4310410f7450bb78c0eb0ac7122fa88a89fba350b0d7d52e4923cad0450efbe",
+   "version": 1
+  }
+ }
+}

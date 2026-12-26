@@ -1,0 +1,38 @@
+{
+ "items": {
+  "bc-u3-implicit-s01": {
+   "hash": "0057d5a2c033ecb7dae4700f8212b9ac8e1b012eca67841de9784b9965dfaf48",
+   "rev": 1
+  },
+  "bc-u3-implicit-s02": {
+   "hash": "5d9a7e8ecf99ef4fb7804df5541e8c487b6ab92473b3d9bf7fece55722ec45ce",
+   "rev": 1
+  },
+  "bc-u3-implicit-s03": {
+   "hash": "5ed888681b6b4b02dccf2dfaf167ab32d7588395c1f693b91bb8c8a76e5f19a0",
+   "rev": 1
+  },
+  "bc-u3-implicit-s04": {
+   "hash": "092333143789b7b190e7287695a0d505830a3047ecc47d597f194cb3f567ec4d",
+   "rev": 1
+  },
+  "bc-u3-implicit-s05": {
+   "hash": "3d810db9a5580723a3d1a96b2809e9f4aa9b04e501417e6a97e1311df3b9cb63",
+   "rev": 1
+  }
+ },
+ "schema_version": 1,
+ "skill": "bc-u3-implicit",
+ "templates": {
+  "t1": {
+   "count": 120,
+   "digest": "9d8db14ac36b964d9124e770ee9e8f68c98ababee1aeebee541441ce9ab60f81",
+   "version": 1
+  },
+  "t2": {
+   "count": 120,
+   "digest": "907466df2481c76924b4d3e409538978397d3a1987ca7e4bdf9b51e8a059b916",
+   "version": 1
+  }
+ }
+}

@@ -1,0 +1,42 @@
+{
+ "items": {
+  "bc-u3-inverse-s01": {
+   "hash": "06af247f0b86ecc4d9fa5777b845f48f8a7e480b2f08ce75f0c0681b8581679f",
+   "rev": 1
+  },
+  "bc-u3-inverse-s02": {
+   "hash": "9630f7a45dd5599a8d15dc536f6db7630bac98844e117ba65d6c503e06ac1246",
+   "rev": 1
+  },
+  "bc-u3-inverse-s03": {
+   "hash": "703f364aaf2bbf3592c6a19d61b6fb725f8b48e738ae45d2b13e338efec5aa81",
+   "rev": 1
+  },
+  "bc-u3-inverse-s04": {
+   "hash": "28daccc434b4f8fd258cb428a973f28a4d317785d24547b5a467a0113f3b3ada",
+   "rev": 1
+  },
+  "bc-u3-inverse-s05": {
+   "hash": "3b4832d1ef427a25bf6c1c483fbcc52d7b41a8b6e2bc1bfec94d22b916f35469",
+   "rev": 1
+  },
+  "bc-u3-inverse-s06": {
+   "hash": "bb57662f1122f47c9b183eb2beace8f718dc16494a3fcd4596bc58f5dec72f92",
+   "rev": 1
+  }
+ },
+ "schema_version": 1,
+ "skill": "bc-u3-inverse",
+ "templates": {
+  "t1": {
+   "count": 80,
+   "digest": "f047a407d80724cb9a0800cc5103c90731ae78330b613e906b34a4f571795166",
+   "version": 1
+  },
+  "t2": {
+   "count": 120,
+   "digest": "4b604121ae92a4d8b4d108cb25038cee437bcb640f1e6b7f6126a2b44aec0b30",
+   "version": 1
+  }
+ }
+}

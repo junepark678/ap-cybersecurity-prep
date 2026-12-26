@@ -1,0 +1,596 @@
+schema_version: 1
+skill: bc-u9-polar-area-between
+reviews:
+- item: bc-u9-polar-area-between-t1h-012
+  rev: 1
+  hash: 613b6a03d47544964d95ba754ed3ade070acc3d831c97a8df6f23adee5433ec7
+  author: sonnet-5.6
+  solver: luna
+  given: d
+  agrees: true
+  note: 'level: hard; the signed circle meets the limacon at sin(theta)=-1/2, and y-axis symmetry reduces
+    the limacon-minus-circle region to the stated right half.'
+  ruling: null
+- item: bc-u9-polar-area-between-t1h-005
+  rev: 1
+  hash: e4adcf5edfdeafc587753e8a3616b543376e295ad1814025d4f4b726a83c4fd5
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: hard; the smaller radius is the cardioid between 2pi/3 and 4pi/3 and the signed circle
+    in the adjacent leftward intervals, with symmetry across the x-axis.'
+  ruling: null
+- item: bc-u9-polar-area-between-t1e-013
+  rev: 1
+  hash: 68c022eb61b4faf58dea9c0ab6ae375f11d7d05af4f0b14ad5ef5c3aa1459c15
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: true
+  note: 'level: medium; for cosθ>0 the limacon is the outer radius, giving the right-side annular strip.'
+  ruling: null
+- item: bc-u9-polar-area-between-t1e-035
+  rev: 1
+  hash: ada08f052fa0dd6f1feefe1d958424f1220dcfeaba757f14f1cd0360406f04d3
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: true
+  note: 'level: medium; 2+cosθ exceeds 2 exactly on the right half-plane.'
+  ruling: null
+- item: bc-u9-polar-area-between-t1e-011
+  rev: 1
+  hash: cb9c7dd067820f0c405d40c49056d305498d783b555503c1708cb6e49b6bd2fd
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: true
+  note: 'level: medium; 8−7cosθ exceeds 8 on the left half-plane.'
+  ruling: null
+- item: bc-u9-polar-area-between-t1e-038
+  rev: 1
+  hash: 8a96c2a6efed27b06f1994c05805371c7176fe4f595d2a3a0f31e7011848ac16
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: true
+  note: 'level: medium; 7−sinθ exceeds 7 for −π<θ<0, with the limacon outer.'
+  ruling: null
+- item: bc-u9-polar-area-between-t1e-002
+  rev: 1
+  hash: 44a2e43bf2937b85ea6fe3254ef3c30c1e9e0675073f7d9ccbb4dfbca511e2cf
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium; on π<θ<2π the circle is outer and the limacon is inner.'
+  ruling: null
+- item: bc-u9-polar-area-between-t1e-031
+  rev: 1
+  hash: 242338ae3f4062d60a4a4f8e7f47648efa3fedbc01242bb6c72aaa8677a53bea
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: true
+  note: 'level: medium; 2−2cosθ is below 2 on the right half-plane.'
+  ruling: null
+- item: bc-u9-polar-area-between-t1e-021
+  rev: 1
+  hash: a46bfd2406524b88884a94ba18feb3d842487155e871cf2f198b0d336bc36063
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium; 9−cosθ is below 9 on the right half-plane.'
+  ruling: null
+- item: bc-u9-polar-area-between-t1h-032
+  rev: 1
+  hash: 38236e681e813119db261acc809969046390c40ef407933e0616082f03417bef
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: true
+  note: 'level: hard; the circle is outer for |θ|<π/3 and the cardioid supplies the remaining union; symmetry
+    accounts for its single tail integral.'
+  ruling: null
+- item: bc-u9-polar-area-between-t1h-001
+  rev: 1
+  hash: c4888e0b316b5e05622b69dd46da76651b3a121a3ef2e317cf9f8a23edf45fb6
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: hard; the left circle dominates between intersections, and the cardioid tails contribute
+    symmetrically.'
+  ruling: null
+- item: bc-u9-polar-area-between-t1h-039
+  rev: 1
+  hash: 94c112029cf4132136b5f48025b00c248f0328834557eeda2dea4cb238b21c4f
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: hard; the lower circle arc is outer between intersections, with symmetric cardioid tails
+    in the union.'
+  ruling: null
+- item: bc-u9-polar-area-between-t1h-010
+  rev: 1
+  hash: ed771f54c43eb98aa451afe29ef9d82df40c281185c357118945395596d0874f
+  author: sonnet-5.6
+  solver: luna
+  given: d
+  agrees: true
+  note: 'level: hard; on the left upper cap subtract the circle, then use the cardioid alone to 3π/2;
+    symmetry removes the half factor.'
+  ruling: null
+- item: bc-u9-polar-area-between-t1h-016
+  rev: 1
+  hash: 0825b245fcf0b32a6ffebfa60c476ef7926f538f509c28db360bee9e40d141fb
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium; between 2π/3 and 4π/3 the circle radius exceeds the cardioid radius.'
+  ruling: null
+- item: bc-u9-polar-area-between-t1h-025
+  rev: 1
+  hash: fd823581f9cd538e3214ee90b3dd229553c3f42026199b5232243f139f2e7cd2
+  author: sonnet-5.6
+  solver: luna
+  given: d
+  agrees: true
+  note: 'level: hard; the cardioid is smaller centrally and the circle is smaller on the two side intervals.'
+  ruling: null
+- item: bc-u9-polar-area-between-t1m-007
+  rev: 1
+  hash: a9c1d39eb9cace480e5897b06895dd009a888b1d1ca656a4237b94aa0af41d18
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium; the cardioid is outer where cosθ<0 and the unit circle where cosθ>0.'
+  ruling: null
+- item: bc-u9-polar-area-between-t1m-006
+  rev: 1
+  hash: e8725848cd8591aec11bed07c6cdca7fe2475028e5ad036c67e2fb332908b952
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: true
+  note: 'level: medium; 7(1+sinθ) is outer above the axis and the circle below.'
+  ruling: null
+- item: bc-u9-polar-area-between-t1m-022
+  rev: 1
+  hash: 5e82b17a9375c73240ef19343315214b738be4d026d48bbc88b76dd15e943c72
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: true
+  note: 'level: medium; 5(1−sinθ) is outer below the axis and the circle above.'
+  ruling: null
+- item: bc-u9-polar-area-between-t1m-008
+  rev: 1
+  hash: 04d0fcf55042a10f0abc3d9c3325185dd86d404bfaf476c53fc0d75c763437ec
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: true
+  note: 'level: medium; on the left half-plane the circle is outer and the limacon is inner.'
+  ruling: null
+- item: bc-u9-polar-area-between-t1m-032
+  rev: 1
+  hash: 760cf481105ffd363f523aaf933c039dfc5376a89b74f1fc4a8803864b35d887
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: true
+  note: 'level: medium; on the right half-plane the limacon exceeds 12, so subtract the circle there.'
+  ruling: null
+- item: bc-u9-polar-area-between-t1m-002
+  rev: 1
+  hash: 2013f9d39c8de7c30e5d1948e648847045b90baed7db91f15d939ed94bdfc914
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium; on the left half-plane 3(1−cosθ) exceeds 3, making it the outer radius.'
+  ruling: null
+- item: bc-u9-polar-area-between-t1m-018
+  rev: 1
+  hash: bf17d025dfbad529f910c8fa73a7412a8ee7d4867f626bbcb7c2432f4ed468e3
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: true
+  note: 'level: medium; the smaller radius is the circle above the axis and the cardioid below.'
+  ruling: null
+- item: bc-u9-polar-area-between-t1m-038
+  rev: 1
+  hash: fc797188cf7efa9db1e7a838bbc0a0554cd465235a1ea6da6a5d241eb2cf137f
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: true
+  note: 'level: medium; the smaller radius is the limacon on the right and the circle on the left.'
+  ruling: null
+- item: bc-u9-polar-area-between-t1m-030
+  rev: 1
+  hash: a20f6a14fc4f1b97f91adc494eeb508453b3448f1e4fc7d959c8800f9d504178
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium; the common region uses 9(1−cosθ) on the right and radius 9 on the left.'
+  ruling: null
+- item: bc-u9-polar-area-between-t2h-005
+  rev: 1
+  hash: 87153875c54bfe7f9b2d4f4caceba837345996c5afbe8c2c8baefb8bb408ef4e
+  author: sonnet-5.6
+  solver: luna
+  given: 49/2
+  agrees: false
+  note: 'level: hard; equal-radius circles have separation 7√2, so the lens is 49(π/2−1)=(49/2)(π−2).'
+  ruling:
+    by: opus-5.6
+    verdict: keep
+    why: The solver took 7 for the radius of the two circles. It is their diameter, so the area is 49/8
+      times (pi - 2).
+- item: bc-u9-polar-area-between-t1e-037
+  rev: 1
+  hash: 8e3b7dd1a03fa115465f261e221979d3dc156ee4b26d4403b2ea60c8ff2494dd
+  author: sonnet-5.6
+  solver: luna
+  given: d
+  agrees: true
+  note: 'level: medium; the limacon exceeds 5 on 0<θ<π, giving its squared radius minus 25.'
+  ruling: null
+- item: bc-u9-polar-area-between-t1e-008
+  rev: 1
+  hash: f75718526ada4cc2b2b0656ae2092341bafcb1cbcd27ff0d695ec924acd339c4
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: true
+  note: 'level: medium; 4+sinθ exceeds 4 on the upper half-plane.'
+  ruling: null
+- item: bc-u9-polar-area-between-t1e-027
+  rev: 1
+  hash: 8656af554b980e419610bdd67b06a0a15e6467cad8b53cc96d6708a61ef3ac54
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: true
+  note: 'level: medium; 7−6sinθ exceeds 7 on −π<θ<0.'
+  ruling: null
+- item: bc-u9-polar-area-between-t1e-029
+  rev: 1
+  hash: 63f7f236b9322547ed873655e9a9bfd094e8e7e78b5c8a20e16091fd4f1978c5
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: true
+  note: 'level: medium; on the left half-plane 6+4cosθ is smaller than 6.'
+  ruling: null
+- item: bc-u9-polar-area-between-t1e-039
+  rev: 1
+  hash: 8abe4763babb6ebf7ff1a3db7d068557a2666d33d4a64ea6096fd30681471cc4
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium; on the left half-plane 4+cosθ is below 4.'
+  ruling: null
+- item: bc-u9-polar-area-between-t1e-005
+  rev: 1
+  hash: 17b795add65585433f9ddc8b997a6c63bc188b33cf447d5add8ac18e213552de
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium; 9−2sinθ is below 9 on the upper half-plane.'
+  ruling: null
+- item: bc-u9-polar-area-between-t1e-014
+  rev: 1
+  hash: 805e78ce573c44bda1354d2e7186bf2c285f8e7a0f8881958cc71eeee340d9e3
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium; 3−sinθ is below 3 on the upper half-plane.'
+  ruling: null
+- item: bc-u9-polar-area-between-t1h-021
+  rev: 1
+  hash: bf5e22f19e86674f4ffd999fdd4bd31cf988b8e7b04ee25df104ddd5eeefd816
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: hard; the circle is outer between π/6 and 5π/6; a cardioid tail and symmetry complete
+    the union.'
+  ruling: null
+- item: bc-u9-polar-area-between-t1h-040
+  rev: 1
+  hash: 2e543f93b5fac1bbb3edfe6aa639c7d1391aba464e455c6da42bcd15939fcd9d
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: true
+  note: 'level: hard; the left circle arc is outer between intersections and the cardioid tails finish
+    the union.'
+  ruling: null
+- item: bc-u9-polar-area-between-t1h-030
+  rev: 1
+  hash: f1541fa746a3a9eea1a94fc9e2d643af4debac0e470051baadcfa384dab41e25
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: hard; the lower circle dominates between crossings, while a cardioid tail represents the
+    symmetric outer parts.'
+  ruling: null
+- item: bc-u9-polar-area-between-t1h-004
+  rev: 1
+  hash: 22297645cbae3a92911a5f8096855e24fbcf291c6da742afc714289bd99831ee
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: hard; subtract the circle on the overlapping lower-left sector, then use the cardioid
+    alone on the symmetric outer sector.'
+  ruling: null
+- item: bc-u9-polar-area-between-t1h-011
+  rev: 1
+  hash: f09fd49268291793c843dfb68bd7142e56213c42c4d175a59851156315442ec3
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: true
+  note: 'level: medium; within the circle’s angular span, the circle radius exceeds the cardioid between
+    the two crossings.'
+  ruling: null
+- item: bc-u9-polar-area-between-t1h-026
+  rev: 1
+  hash: 40f40821005064d30487c1579f55ef812c32e0dde660c49d7e42226c53b5c61f
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: true
+  note: 'level: hard; the common radius is cardioid centrally and circle on the two short end intervals,
+    with symmetry.'
+  ruling: null
+- item: bc-u9-polar-area-between-t1m-037
+  rev: 1
+  hash: 02ebbd8cc3b737e0dba67b5e83a26068cdce4a7c42cc0cc4b0e6c32c217bd5b9
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: true
+  note: 'level: medium; the cardioid is outer on the right and the circle on the left.'
+  ruling: null
+- item: bc-u9-polar-area-between-t1m-009
+  rev: 1
+  hash: a4f7f7b4739902fb2cb31310fa7e0ca8ddc515f76b07c90ff901fa20057932e0
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: true
+  note: 'level: medium; the cardioid is outer on the left and the circle on the right.'
+  ruling: null
+- item: bc-u9-polar-area-between-t1m-011
+  rev: 1
+  hash: a594c27ba163d9d16bc24ff9e81288948f11c4793641b4887e3e170f25b03262
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: true
+  note: 'level: medium; the circle contains points beyond the smaller cardioid on the left half-plane.'
+  ruling: null
+- item: bc-u9-polar-area-between-t1m-029
+  rev: 1
+  hash: 2de0354944ab38c8af4bfd0e28ca2e1f866b0add84d9200dc97d301313d89910
+  author: sonnet-5.6
+  solver: luna
+  given: d
+  agrees: true
+  note: 'level: medium; on the lower half-plane the circle is outer and the cardioid is inner.'
+  ruling: null
+- item: bc-u9-polar-area-between-t1m-040
+  rev: 1
+  hash: 5bcdee8a0e83d5f8ce4e3af32e5e76fdbef52bbf4bcb2264abf829d0840d87fe
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: true
+  note: 'level: medium; on the upper half-plane the circle is outer and the cardioid is inner.'
+  ruling: null
+- item: bc-u9-polar-area-between-t1m-021
+  rev: 1
+  hash: 859774dd4def86246aa8cd068d2f28f1e1988b7a240f5e9a96799c0ac125d028
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: true
+  note: 'level: medium; the cardioid exceeds 6 above the axis, and the circle supplies the other half
+    of the union.'
+  ruling: null
+- item: bc-u9-polar-area-between-t1m-004
+  rev: 1
+  hash: 4f5de85aa6ee1350827a67fe86010c31338e615491e86449d2c37d1b6ad79514
+  author: sonnet-5.6
+  solver: luna
+  given: d
+  agrees: true
+  note: 'level: medium; the cardioid exceeds 6 below the axis; use the circle for the upper half of the
+    union.'
+  ruling: null
+- item: bc-u9-polar-area-between-t1m-014
+  rev: 1
+  hash: d4748b9779fd23233822a60223001342ccff9b6c2157f316b61cac56732a3096
+  author: sonnet-5.6
+  solver: luna
+  given: d
+  agrees: false
+  note: 'level: medium; the common bound is the cardioid on the right and the circle on the left.'
+  ruling:
+    by: opus-5.6
+    verdict: keep
+    why: The solver put the farther curve on each side. Inside both means the nearer one, which is the
+      circle on the right and the cardioid on the left.
+- item: bc-u9-polar-area-between-t1m-028
+  rev: 1
+  hash: 07a9076a32055c594503d389f7fa79c55a6076d24f15b65ac941ec28fbe22c73
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: true
+  note: 'level: medium; the common bound is the cardioid above and the circle below.'
+  ruling: null
+- item: bc-u9-polar-area-between-t2h-007
+  rev: 1
+  hash: c5b0d0b7e5a5fd9475685c8cf51668f38bdf0d991e918b0db6c9de16f3d31fbf
+  author: sonnet-5.6
+  solver: luna
+  given: '16'
+  agrees: true
+  note: 'level: hard; integrating half the squared-radius difference from −π/3 to π/3 gives 16π.'
+  ruling: null
+- item: bc-u9-polar-area-between-t1h-038
+  rev: 1
+  hash: 84810c56f73cf4fd9cafd21335764fc47c7d36ef743d99f2fac9deed46adcbb0
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium; intersections cos(theta)=1/2 at ±pi/3; outside-circle area is cardioid from pi/3
+    to pi minus the circle from pi/3 to pi/2, doubled by symmetry.'
+  ruling: null
+- item: bc-u9-polar-area-between-t1h-027
+  rev: 1
+  hash: 88db992731ba26cd71e5c8185eec78d3b44081beb378c0cd78833925eae24ee8
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: true
+  note: 'level: easy; intersections sin(theta)=1/2 at pi/6 and 5pi/6; the circle is outside the cardioid
+    between them.'
+  ruling: null
+- item: bc-u9-polar-area-between-t1h-033
+  rev: 1
+  hash: 1270173f7503b97b9a143d099bc7fc8839d16429712faa7035f3ef6b03b0f282
+  author: sonnet-5.6
+  solver: luna
+  given: d
+  agrees: true
+  note: 'level: medium; intersections cos(theta)=1/2 at ±pi/3; the cardioid is inner through ±pi/3 and
+    the circle is inner from pi/3 to pi/2.'
+  ruling: null
+- item: bc-u9-polar-area-between-t1h-009
+  rev: 1
+  hash: 825508eb0ddd5cb68e3b122df2b0bace953c05a4765fe9bafe79c88cbfb0aa52
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: true
+  note: 'level: hard; intersections sin(theta)=-1/2 at -5pi/6 and -pi/6; the cardioid is inner between
+    crossings and the circle bounds the two outer arcs.'
+  ruling: null
+- item: bc-u9-polar-area-between-t2e-028
+  rev: 1
+  hash: cc66f5ca8733dd15c11d9b22d22065f4c546a4bf0f8b7b3fa65cacb5df841f00
+  author: sonnet-5.6
+  solver: luna
+  given: 45/4
+  agrees: true
+  note: 'level: easy; quarter-annulus area is one half times (9 squared minus 6 squared) times pi/2, giving
+    45pi/4.'
+  ruling: null
+- item: bc-u9-polar-area-between-t2m-005
+  rev: 1
+  hash: 85af6d477ebdfcc3f576920233a901ddf1b8eb8a0baf9ace834b29f234589a87
+  author: sonnet-5.6
+  solver: luna
+  given: '12'
+  agrees: true
+  note: 'level: hard; r=4cos(theta) meets r=4 at theta=0 and is the inner disk on the right; subtract
+    its overlap there from the full radius-4 disk.'
+  ruling: null
+- item: bc-u9-polar-area-between-t1h-017
+  rev: 1
+  hash: f9c1eec0638e5a3d7f622554ef6141002bcd3053c038eb702b18f1e8429caa4e
+  author: sonnet-5.6
+  solver: luna
+  given: d
+  agrees: true
+  note: 'level: medium; intersections sin(theta)=1/2 at pi/6 and 5pi/6; cardioid exceeds the circle on
+    the outer arc and alone covers the lower half.'
+  ruling: null
+- item: bc-u9-polar-area-between-t2e-040
+  rev: 1
+  hash: cc301dfe74bfc6ea7fc729b05a5e0faf2b6e10524591ebf4458585563a7d6a78
+  author: sonnet-5.6
+  solver: luna
+  given: 308/3
+  agrees: true
+  note: 'level: medium; on 0≤theta≤2pi, 9theta is outer; one half the integral of (81-4)theta squared
+    gives 308pi cubed/3.'
+  ruling: null
+- item: bc-u9-polar-area-between-t2m-004
+  rev: 1
+  hash: 5e1616fe16ae3c44c19f0024e4063d8b07378b3a5b6e8dfd6f18195a8bfef075
+  author: sonnet-5.6
+  solver: luna
+  given: 1/15
+  agrees: true
+  note: 'level: easy; equality requires cos(5theta)=1/2; the first positive solution is theta=pi/15.'
+  ruling: null
+- item: bc-u9-polar-area-between-t1h-007
+  rev: 1
+  hash: 2999c03de61a395c1a7379d16188fa359e4d2f40a22ed4ea8db15cb09cb82b54
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: true
+  note: 'level: hard; equating the radii gives cos(theta)=1/2, and the circle is outside the cardioid
+    between -pi/3 and pi/3.'
+  ruling: null
+- item: bc-u9-polar-area-between-t1h-018
+  rev: 1
+  hash: 538d9fd885f719eeef09afc808b16a9b32d4ded043921f3b608ab683501ec72d
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: true
+  note: 'level: hard; the circle and limacon meet at cos(theta)=-1/2; x-axis symmetry reduces the lower
+    half of the outside-circle region to the stated limacon-minus-circle integral.'
+  ruling: null
+- item: bc-u9-polar-area-between-t1h-020
+  rev: 1
+  hash: 9f87febe775bb20304543276cd8f211de2b244aeb20e1a12e1a348b82e7e5f04
+  author: sonnet-5.6
+  solver: luna
+  given: d
+  agrees: true
+  note: 'level: medium; the signed circle r=-15cos(theta) is positive on the left half-plane and exceeds
+    the cardioid where cos(theta)<-1/2, from 2pi/3 to 4pi/3.'
+  ruling: null
+- item: bc-u9-polar-area-between-t1h-035
+  rev: 1
+  hash: a8672df045849226343a9dcc8a21ba6135bcde1c092e6e7448a9bb823a4dba86
+  author: sonnet-5.6
+  solver: luna
+  given: d
+  agrees: true
+  note: 'level: medium; the signed circle is positive on the lower half-plane and exceeds the cardioid
+    where sin(theta)<-1/2, on -5pi/6 to -pi/6.'
+  ruling: null
+- item: bc-u9-polar-area-between-t1h-006
+  rev: 1
+  hash: d0d59d9d56ab2b41a93b96f113ea21c62b9daa4c2bc6d4ac9e012b027c00a5d8
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: true
+  note: 'level: hard; the circle is the smaller radius near 0 and pi, while the cardioid is smaller between
+    the intersections sin(theta)=1/2; symmetry doubles the end interval.'
+  ruling: null

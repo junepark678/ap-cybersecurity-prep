@@ -1,0 +1,60 @@
+schema_version: 1
+skill: bc-u3-rule-selection
+rev: 1
+title: Choosing among differentiation rules
+minutes: 4
+key_idea:
+  - type: paragraph
+    text: 'Look for the last step you would take to work out one value: that step is the rule you apply first.'
+  - type: paragraph
+    text: 'A sum or difference goes term by term, a product or quotient has its own rule, and a function applied to an expression takes the chain rule. Then repeat inside each part.'
+  - type: paragraph
+    text: 'Rewriting a quotient, a root or a logarithm first can make the work shorter.'
+worked:
+  - prompt:
+      - type: paragraph
+        text: 'Which rule is applied first to differentiate \(y = \cos\left(xe^{x}\right)\)?'
+      - type: paragraph
+        text: '1. The product rule.'
+      - type: paragraph
+        text: '2. The chain rule.'
+      - type: paragraph
+        text: '3. The quotient rule.'
+      - type: paragraph
+        text: '4. The sum rule.'
+    steps:
+      - do: [{type: paragraph, text: 'Work out a value in order: \(e^{x}\), then multiply by \(x\), then take the cosine.'}]
+        why: 'The last step is the outermost one, and here it is the cosine.'
+      - do: [{type: paragraph, text: 'The cosine is applied to \(xe^{x}\), so choice 2 comes first.'}]
+        why: 'A function of an expression is a composite.'
+      - do: [{type: paragraph, text: 'Choice 1 is used afterwards, to differentiate \(xe^{x}\).'}]
+        why: 'The product is inside the cosine, not around it.'
+      - do: [{type: paragraph, text: 'Choices 3 and 4 do not fit: nothing is divided and nothing is added.'}]
+        why: 'A rule is used only where its operation is.'
+    answer: [{type: paragraph, text: 'Choice 2, the chain rule.'}]
+  - prompt:
+      - type: paragraph
+        text: 'The function \(f\) is differentiable. Find \(h''(x)\) if \(h(x) = x^{2}f(3x)\).'
+    steps:
+      - do: [{type: paragraph, text: 'The last step is a multiplication, so start with the product rule.'}]
+        why: '\(x^{2}\) and \(f(3x)\) both change with \(x\).'
+      - do: [{type: paragraph, text: 'Differentiate \(f(3x)\) by the chain rule: \(3f''(3x)\).'}]
+        why: '\(3x\) is inside \(f\).'
+      - do: [{type: paragraph, text: 'Put both into the product rule.'}]
+        why: 'Each factor is differentiated while the other stays.'
+    answer: [{type: math-display, tex: 'h''(x) = 2x f(3x) + 3x^{2}f''(3x)'}]
+traps:
+  - id: inner-rule-first
+    wrong: 'Start with a rule that belongs inside, not with the outermost step.'
+    right: 'Name the last operation done to a number. Start there and work inward.'
+  - id: composite-or-product
+    wrong: 'Treat a function of an expression as a product, or a product as a composite.'
+    right: 'Ask whether two things are multiplied or one is inside the other.'
+  - id: skipped-second-rule
+    wrong: 'Apply the first rule and forget the rule needed for a part inside it.'
+    right: 'After the first rule, check each part for another composite, product or quotient.'
+  - id: rule-shape
+    wrong: 'Use a rule with a part in the wrong place or a term missing.'
+    right: 'Write the rule in full first: both terms, the order in a quotient, the outer derivative at the inside.'
+checks: [bc-u3-rule-selection-s04, bc-u3-rule-selection-s05]
+see_also: []

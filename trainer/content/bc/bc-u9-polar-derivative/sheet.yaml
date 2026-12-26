@@ -1,0 +1,58 @@
+schema_version: 1
+skill: bc-u9-polar-derivative
+rev: 1
+title: Slopes of polar curves
+minutes: 4
+key_idea:
+  - type: paragraph
+    text: 'Look first at what the question asks about: \(r\), \(x\), \(y\) or the slope. The derivative \(\frac{dr}{d\theta}\) tells how the distance changes, and it is not the slope.'
+  - type: paragraph
+    text: 'Write \(x = r\cos\theta\) and \(y = r\sin\theta\), differentiate each with the product rule, and divide: \(\frac{dy}{dx} = \frac{dy/d\theta}{dx/d\theta}\). The distance from the origin is \(|r|\), so the sign of \(r\) matters.'
+  - type: paragraph
+    text: 'The tangent line is horizontal where \(\frac{dy}{d\theta} = 0\) and vertical where \(\frac{dx}{d\theta} = 0\), if the other is not 0. A highest point has a horizontal one.'
+worked:
+  - prompt:
+      - type: paragraph
+        text: 'Find the slope of \(r = 1 + \sin\theta\) at \(\theta = 0\).'
+    steps:
+      - do: [{type: paragraph, text: 'At 0, \(r = 1\) and \(\frac{dr}{d\theta} = \cos 0 = 1\).'}]
+        why: 'Both are needed in the product rule.'
+      - do: [{type: paragraph, text: '\(\frac{dx}{d\theta} = r''\cos\theta - r\sin\theta = 1\) and \(\frac{dy}{d\theta} = r''\sin\theta + r\cos\theta = 1\).'}]
+        why: 'Each of \(x\) and \(y\) is a product.'
+    answer: [{type: math-display, tex: '\frac{dy}{dx} = 1'}]
+  - prompt:
+      - type: paragraph
+        text: 'For \(r = 4\sin\theta\), which of these is \(\frac{dy}{d\theta}\)?'
+      - type: paragraph
+        text: '1. \(8\sin\theta\cos\theta\)'
+      - type: paragraph
+        text: '2. \(4\cos\theta\)'
+      - type: paragraph
+        text: '3. \(4\cos\theta\sin\theta\)'
+      - type: paragraph
+        text: '4. \(4\cos^{2}\theta - 4\sin^{2}\theta\)'
+    steps:
+      - do: [{type: paragraph, text: '\(y = 4\sin^{2}\theta\), so \(\frac{dy}{d\theta} = 8\sin\theta\cos\theta\): choice 1.'}]
+        why: 'Multiply out \(r\sin\theta\) before differentiating, or use the product rule.'
+      - do: [{type: paragraph, text: 'Choice 2 is \(\frac{dr}{d\theta}\).'}]
+        why: 'It is the change of the distance, not of \(y\).'
+      - do: [{type: paragraph, text: 'Choice 3 keeps only \(r''\sin\theta\).'}]
+        why: 'The product rule has a second term, \(r\cos\theta\).'
+      - do: [{type: paragraph, text: 'Choice 4 is \(\frac{dx}{d\theta}\).'}]
+        why: 'It is the derivative of \(r\cos\theta\).'
+    answer: [{type: paragraph, text: 'Choice 1.'}]
+traps:
+  - id: r-not-y
+    wrong: 'Use \(\frac{dr}{d\theta}\) as the slope, or as the change of \(x\) or \(y\).'
+    right: 'Differentiate \(r\cos\theta\) or \(r\sin\theta\), and for a slope divide the two.'
+  - id: missing-term
+    wrong: 'Differentiate only one factor, or forget a factor from the inside or from \(\frac{d\theta}{dt}\).'
+    right: 'Write both terms of the product rule, and multiply by \(\frac{d\theta}{dt}\) for a rate in time.'
+  - id: upside-down
+    wrong: 'Put \(\frac{dx}{d\theta}\) on top.'
+    right: 'The slope is \(\frac{dy}{d\theta}\) over \(\frac{dx}{d\theta}\).'
+  - id: sign-of-r
+    wrong: 'Read a rising \(r\) as moving away, whatever the sign of \(r\).'
+    right: 'The distance is \(|r|\): check the sign of \(r\) first.'
+checks: [bc-u9-polar-derivative-s03, bc-u9-polar-derivative-s05]
+see_also: []

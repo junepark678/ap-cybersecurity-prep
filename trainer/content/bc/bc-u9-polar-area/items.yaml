@@ -1,0 +1,234 @@
+schema_version: 1
+skill: bc-u9-polar-area
+items:
+  - id: bc-u9-polar-area-s01
+    rev: 1
+    difficulty: hard
+    est_seconds: 90
+    tags: {lo: [], code: null}
+    passage: null
+    stem:
+      - type: figure
+        src: figures/rose-petal.svg
+        sha256: 6f815dcc21a32597a99f93be5e826c67967afaa6cdfab4ee9eefc29fac730748
+        alt: 'Polar graph of r = 3 cos 2θ, a rose with four petals. The petal along the negative y-axis is shaded.'
+        long_description: 'A rose with four petals of length 3, pointing right, up, left and down. The petal pointing down, along the negative y-axis, is shaded.'
+        caption: 'The graph of r = 3 cos 2θ.'
+      - type: paragraph
+        text: 'The area of the shaded petal is found from \(\frac{1}{2}\int r^{2} \, d\theta\). Which values of \(\theta\) trace that petal exactly once?'
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - id: a
+          correct: true
+          content: [{type: paragraph, text: '\(\frac{\pi}{4} \le \theta \le \frac{3\pi}{4}\)'}]
+          feedback: 'Here \(r\) is negative, so the points are plotted on the opposite side of the pole, below the axis.'
+        - id: b
+          correct: false
+          trap: wrong-limits
+          content: [{type: paragraph, text: '\(\frac{5\pi}{4} \le \theta \le \frac{7\pi}{4}\)'}]
+          feedback: 'These angles point downward, but \(r\) is negative there, so they draw the petal at the top.'
+        - id: c
+          correct: false
+          trap: wrong-limits
+          content: [{type: paragraph, text: '\(-\frac{\pi}{4} \le \theta \le \frac{\pi}{4}\)'}]
+          feedback: 'These angles draw the petal on the right, where \(r\) is positive.'
+        - id: d
+          correct: false
+          trap: wrong-limits
+          content: [{type: paragraph, text: '\(\frac{3\pi}{4} \le \theta \le \frac{5\pi}{4}\)'}]
+          feedback: 'These angles draw the petal on the left.'
+    explanation:
+      - type: paragraph
+        text: 'A petal runs from one zero of \(r\) to the next. At \(\theta = \frac{\pi}{2}\) the value is \(r = -3\), which is the point 3 units below the pole. The zeros on each side of it are \(\frac{\pi}{4}\) and \(\frac{3\pi}{4}\).'
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: machine, hook: 'bc._u9_polar_area:s01'}
+  - id: bc-u9-polar-area-s02
+    rev: 1
+    difficulty: hard
+    est_seconds: 120
+    tags: {lo: [], code: null}
+    passage: null
+    stem:
+      - type: figure
+        src: figures/between-loops.svg
+        sha256: c8503a6e203881464e526ff4932af7e9faf8e87e4761d786f918dde4df3dfa61
+        alt: 'Polar graph of r = 1 + 2 cos θ with an inner loop. The part above the x-axis that lies inside the outer loop and outside the inner loop is shaded.'
+        long_description: 'A limaçon with a small inner loop inside a large outer loop. Both start and end at the pole. The outer loop goes round the pole and crosses the positive x-axis at 3 and the y-axis at 1 and -1. The inner loop lies to the right of the pole and crosses the positive x-axis at 1. Above the x-axis, the region between the two loops is shaded.'
+        caption: 'The graph of r = 1 + 2 cos θ.'
+      - type: paragraph
+        text: 'For the curve shown, \(r = 1 + 2\cos\theta\). Which expression gives the area of the shaded region?'
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - id: a
+          correct: true
+          content: [{type: math-display, tex: '\frac{1}{2}\int_{0}^{\frac{2\pi}{3}} r^{2} \, d\theta - \frac{1}{2}\int_{\pi}^{\frac{4\pi}{3}} r^{2} \, d\theta'}]
+          feedback: 'The first integral is the upper half of the outer loop. The second is the upper half of the inner loop, drawn where \(r\) is negative.'
+        - id: b
+          correct: false
+          trap: loop-mix
+          content: [{type: math-display, tex: '\frac{1}{2}\int_{0}^{\frac{2\pi}{3}} r^{2} \, d\theta - \frac{1}{2}\int_{\frac{2\pi}{3}}^{\frac{4\pi}{3}} r^{2} \, d\theta'}]
+          feedback: 'The second integral takes away the whole inner loop, but only its upper half lies under the shading.'
+        - id: c
+          correct: false
+          trap: loop-mix
+          content: [{type: math-display, tex: '\frac{1}{2}\int_{0}^{\frac{2\pi}{3}} r^{2} \, d\theta'}]
+          feedback: 'This is everything under the outer loop above the axis, the upper half of the inner loop included.'
+        - id: d
+          correct: false
+          trap: wrong-limits
+          content: [{type: math-display, tex: '\frac{1}{2}\int_{0}^{\pi} r^{2} \, d\theta'}]
+          feedback: 'From \(\frac{2\pi}{3}\) to \(\pi\) the value of \(r\) is negative, so this adds the lower half of the inner loop.'
+    explanation:
+      - type: paragraph
+        text: 'The outer loop above the axis is drawn for \(0 \le \theta \le \frac{2\pi}{3}\). Since \(r < 0\) for \(\pi < \theta < \frac{4\pi}{3}\) and \(\sin\theta < 0\) there, those angles draw the upper half of the inner loop. Subtract it.'
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: machine, hook: 'bc._u9_polar_area:s02'}
+  - id: bc-u9-polar-area-s03
+    rev: 1
+    difficulty: hard
+    est_seconds: 90
+    tags: {lo: [], code: null}
+    passage: null
+    stem:
+      - type: paragraph
+        text: 'The curve \(r = 1 + 2\cos\theta\) has an outer loop and an inner loop. Let \(A\) be the area inside the outer loop and \(B\) the area inside the inner loop.'
+      - type: math-display
+        tex: '\frac{1}{2}\int_{0}^{2\pi} \left(1 + 2\cos\theta\right)^{2} \, d\theta'
+      - type: paragraph
+        text: 'Which of these is equal to the integral shown?'
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - id: a
+          correct: true
+          content: [{type: math-inline, tex: 'A + B'}]
+          feedback: 'A whole turn goes round the outer loop once and round the inner loop once, and both count as positive.'
+        - id: b
+          correct: false
+          trap: loop-mix
+          content: [{type: math-inline, tex: 'A - B'}]
+          feedback: 'Squaring \(r\) makes the inner loop add, although \(r\) is negative on it.'
+        - id: c
+          correct: false
+          trap: loop-mix
+          content: [{type: math-inline, tex: 'A'}]
+          feedback: 'The outer loop takes only part of the turn. The rest of the turn draws the inner loop, and it is counted too.'
+        - id: d
+          correct: false
+          trap: loop-mix
+          content: [{type: math-inline, tex: 'B'}]
+          feedback: 'The inner loop is only the part of the turn where \(r\) is negative.'
+    explanation:
+      - type: paragraph
+        text: 'As \(\theta\) runs from 0 to \(2\pi\), the curve traces the outer loop where \(r > 0\) and the inner loop where \(r < 0\). The integrand is \(r^{2}\), never negative, so the two areas add.'
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: machine, hook: 'bc._u9_polar_area:s03'}
+  - id: bc-u9-polar-area-s04
+    rev: 1
+    difficulty: easy
+    est_seconds: 45
+    tags: {lo: [], code: null}
+    passage: null
+    stem:
+      - type: paragraph
+        text: 'The function \(f\) is continuous and \(f(\theta) \ge 0\) for \(0 \le \theta \le \frac{\pi}{2}\). Two of its integrals are given below.'
+      - type: math-display
+        tex: '\int_{0}^{\frac{\pi}{2}} f(\theta) \, d\theta = 4, \quad \int_{0}^{\frac{\pi}{2}} \left(f(\theta)\right)^{2} \, d\theta = 14'
+      - type: paragraph
+        text: 'What is the area of the region bounded by \(r = f(\theta)\) and the rays \(\theta = 0\) and \(\theta = \frac{\pi}{2}\)?'
+    answer:
+      kind: numeric
+      accept: ['7']
+      tolerance: null
+      entry: plain
+      unit: null
+      near:
+        - {value: '14', trap: one-half, feedback: 'The \(\frac{1}{2}\) of the area formula is missing.'}
+        - {value: '2', trap: r-not-squared, feedback: 'The area formula has \(r^{2}\), so use the integral of \(f^{2}\).'}
+        - {value: '4', trap: r-not-squared, feedback: 'This is the integral of \(r\). The area formula has \(r^{2}\) and a \(\frac{1}{2}\).'}
+    explanation:
+      - type: math-display
+        tex: '\frac{1}{2}\int_{0}^{\frac{\pi}{2}} \left(f(\theta)\right)^{2} \, d\theta = \frac{1}{2}(14) = 7'
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: machine, hook: 'bc._u9_polar_area:s04'}
+  - id: bc-u9-polar-area-s05
+    rev: 1
+    difficulty: medium
+    est_seconds: 90
+    tags: {lo: [], code: null}
+    passage: null
+    stem:
+      - type: paragraph
+        text: 'A region is bounded by the curve \(r = \theta\) and the rays \(\theta = 0\) and \(\theta = k\), where \(0 < k < 2\pi\).'
+      - type: paragraph
+        text: 'The area of the region is 36. What is \(k\)?'
+    answer:
+      kind: numeric
+      accept: ['6']
+      tolerance: null
+      entry: plain
+      unit: null
+      near:
+        - {value: '4.762', trap: one-half, feedback: 'With the \(\frac{1}{2}\) missing you solve \(\frac{k^{3}}{3} = 36\). Keep the one half.'}
+        - {value: '12', trap: r-not-squared, feedback: 'This used \(r\) itself. The area formula has \(r^{2} = \theta^{2}\).'}
+        - {value: '4.16', feedback: 'The integral of \(\theta^{2}\) is \(\frac{\theta^{3}}{3}\), with a 3 underneath.'}
+    explanation:
+      - type: math-display
+        tex: '\frac{1}{2}\int_{0}^{k} \theta^{2} \, d\theta = \frac{k^{3}}{6} = 36'
+      - type: paragraph
+        text: 'So \(k^{3} = 216\) and \(k = 6\), which is less than \(2\pi\).'
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: machine, hook: 'bc._u9_polar_area:s05'}
+  - id: bc-u9-polar-area-s06
+    rev: 1
+    difficulty: medium
+    est_seconds: 90
+    tags: {lo: [], code: null}
+    passage: null
+    stem:
+      - type: paragraph
+        text: 'The region \(R\) lies in the first quadrant and is bounded by the curve \(r = \sqrt{\cos\theta}\) and the \(x\)-axis. The ray \(\theta = k\), where \(0 < k < \frac{\pi}{2}\), cuts \(R\) into two regions of equal area.'
+      - type: paragraph
+        text: 'What is \(\sin k\)?'
+    answer:
+      kind: numeric
+      accept: ['1/2']
+      tolerance: null
+      entry: plain
+      unit: null
+      near:
+        - {value: '0.707', trap: wrong-limits, feedback: 'This takes half the angle. Equal angles do not cut off equal areas, because \(r\) changes.'}
+        - {value: '1/4', trap: one-half, feedback: 'The area up to the ray is \(\frac{1}{2}\sin k\), with the \(\frac{1}{2}\) on this side too.'}
+    explanation:
+      - type: paragraph
+        text: 'All of \(R\) has area \(\frac{1}{2}\int_{0}^{\frac{\pi}{2}} \cos\theta \, d\theta = \frac{1}{2}\). The part up to the ray has area \(\frac{1}{2}\sin k\), and it must be \(\frac{1}{4}\).'
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: machine, hook: 'bc._u9_polar_area:s06'}
+  - id: bc-u9-polar-area-s07
+    rev: 1
+    difficulty: easy
+    est_seconds: 45
+    tags: {lo: [], code: null}
+    passage: null
+    stem:
+      - type: paragraph
+        text: 'A region is bounded by the rays \(\theta = 0\) and \(\theta = \frac{\pi}{2}\) and by the circle \(r = 6\). Its area is \(k\pi\). What is k?'
+    answer:
+      kind: numeric
+      accept: ['9']
+      tolerance: null
+      entry: plain
+      unit: null
+      near:
+        - {value: '18', trap: one-half, feedback: 'The formula has a factor \(\frac{1}{2}\).'}
+        - {value: '3/2', trap: r-not-squared, feedback: 'The radius is squared in the area formula.'}
+    explanation:
+      - type: math-display
+        tex: '\frac{1}{2}\int_{0}^{\frac{\pi}{2}} 36 \, d\theta = 9\pi'
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: machine, hook: 'bc._u9_polar_area:s07'}

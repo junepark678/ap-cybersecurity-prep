@@ -1,0 +1,38 @@
+{
+ "items": {
+  "bc-u9-vector-calculus-s01": {
+   "hash": "46568479c3270f6190ed355f9b81e29e37a220e56193e29f6d80dfb3012776dc",
+   "rev": 1
+  },
+  "bc-u9-vector-calculus-s02": {
+   "hash": "4b950df9129a852ba8e89db7a12de77c03894ecfd5c628f7307d91191db4769e",
+   "rev": 1
+  },
+  "bc-u9-vector-calculus-s03": {
+   "hash": "1c4cf905e1b630836019fe0fd4050afa86edf3bce428b61707688e06da153b8f",
+   "rev": 1
+  },
+  "bc-u9-vector-calculus-s04": {
+   "hash": "6d782745ab48fde4b60dee934b7fb86b2ae22a562ef9267ce8a8037086b36e75",
+   "rev": 1
+  },
+  "bc-u9-vector-calculus-s05": {
+   "hash": "7d8ab85dc5f291f1389bd6fe0d0e7df20071d6937b55fcef9edbdfba8474ce45",
+   "rev": 1
+  }
+ },
+ "schema_version": 1,
+ "skill": "bc-u9-vector-calculus",
+ "templates": {
+  "t1": {
+   "count": 120,
+   "digest": "4913e01cabfd5af2abb0caf9f3090032519bab8d2fd1c01fb6a7cd44bd430371",
+   "version": 1
+  },
+  "t2": {
+   "count": 120,
+   "digest": "403834834ffc7e94702103995a53ae2edd3ffd775b6758902356e140a988a5cb",
+   "version": 1
+  }
+ }
+}

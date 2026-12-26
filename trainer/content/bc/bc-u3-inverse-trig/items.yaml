@@ -1,0 +1,168 @@
+schema_version: 1
+skill: bc-u3-inverse-trig
+items:
+  - id: bc-u3-inverse-trig-s01
+    rev: 1
+    difficulty: easy
+    est_seconds: 30
+    tags: {lo: [], code: null}
+    passage: null
+    stem:
+      - type: paragraph
+        text: 'Which of these is the derivative of \(\arccos x\)?'
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - id: a
+          correct: true
+          content: [{type: math-inline, tex: '-\frac{1}{\sqrt{1 - x^{2}}}'}]
+          feedback: '\(\arccos x\) falls as \(x\) grows, and its derivative is the negative of that of \(\arcsin x\).'
+        - id: b
+          correct: false
+          trap: wrong-rule
+          content: [{type: math-inline, tex: '\frac{1}{\sqrt{1 - x^{2}}}'}]
+          feedback: 'This is the derivative of \(\arcsin x\).'
+        - id: c
+          correct: false
+          trap: wrong-rule
+          content: [{type: math-inline, tex: '-\frac{1}{1 + x^{2}}'}]
+          feedback: 'The rule without a root belongs to \(\arctan x\).'
+        - id: d
+          correct: false
+          trap: wrong-rule
+          content: [{type: math-inline, tex: '-\sin x'}]
+          feedback: 'This is the derivative of \(\cos x\). The inverse function has its own rule.'
+    explanation:
+      - type: math-display
+        tex: '\frac{d}{dx}\arccos x = -\frac{1}{\sqrt{1 - x^{2}}}'
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: machine, hook: 'bc._u3_inverse_trig:s01'}
+  - id: bc-u3-inverse-trig-s02
+    rev: 1
+    difficulty: medium
+    est_seconds: 70
+    tags: {lo: [], code: null}
+    passage: null
+    stem:
+      - type: paragraph
+        text: 'Let \(g(x) = x\arctan x\).'
+      - type: paragraph
+        text: 'What is \(g''(1)\)?'
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - id: a
+          correct: true
+          content: [{type: math-inline, tex: '\frac{\pi}{4} + \frac{1}{2}'}]
+          feedback: 'The product rule gives \(\arctan x + \frac{x}{1 + x^{2}}\).'
+        - id: b
+          correct: false
+          trap: wrong-rule
+          content: [{type: math-inline, tex: '\frac{1}{2}'}]
+          feedback: 'This is the derivative of \(\arctan x\) alone. A product has two terms.'
+        - id: c
+          correct: false
+          trap: half-squared
+          content: [{type: math-inline, tex: '\frac{\pi}{4} + 1'}]
+          feedback: 'The derivative of \(\arctan x\) is \(\frac{1}{1 + x^{2}}\), which is \(\frac{1}{2}\) at 1.'
+        - id: d
+          correct: false
+          trap: wrong-rule
+          content: [{type: math-inline, tex: '\frac{\pi}{4} - \frac{1}{2}'}]
+          feedback: 'The second term of the product rule is added: the derivative of \(\arctan x\) is positive.'
+    explanation:
+      - type: math-display
+        tex: 'g''(x) = \arctan x + \frac{x}{1 + x^{2}}, \quad g''(1) = \frac{\pi}{4} + \frac{1}{2}'
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: machine, hook: 'bc._u3_inverse_trig:s02'}
+  - id: bc-u3-inverse-trig-s03
+    rev: 1
+    difficulty: medium
+    est_seconds: 60
+    tags: {lo: [], code: null}
+    passage: null
+    stem:
+      - type: paragraph
+        text: 'Which of these functions has derivative \(\frac{2x}{\sqrt{1 - x^{4}}}\)?'
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - id: a
+          correct: true
+          content: [{type: math-inline, tex: '\arcsin\left(x^{2}\right)'}]
+          feedback: 'The inside is \(x^{2}\): its derivative \(2x\) goes on top, and its square \(x^{4}\) under the root.'
+        - id: b
+          correct: false
+          trap: wrong-rule
+          content: [{type: math-inline, tex: '\left(\arcsin x\right)^{2}'}]
+          feedback: 'This has derivative \(\frac{2\arcsin x}{\sqrt{1 - x^{2}}}\): the square is outside.'
+        - id: c
+          correct: false
+          trap: wrong-rule
+          content: [{type: math-inline, tex: '\arctan\left(x^{2}\right)'}]
+          feedback: 'This has derivative \(\frac{2x}{1 + x^{4}}\), with no root.'
+        - id: d
+          correct: false
+          trap: half-squared
+          content: [{type: math-inline, tex: '\arcsin\left(x^{4}\right)'}]
+          feedback: 'The inside is squared by the rule: \(x^{4}\) under the root means the inside is \(x^{2}\).'
+    explanation:
+      - type: math-display
+        tex: '\frac{d}{dx}\arcsin u = \frac{u''}{\sqrt{1 - u^{2}}}, \quad u = x^{2}'
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: machine, hook: 'bc._u3_inverse_trig:s03'}
+  - id: bc-u3-inverse-trig-s04
+    rev: 1
+    difficulty: medium
+    est_seconds: 100
+    tags: {lo: [], code: null}
+    passage: null
+    stem:
+      - type: paragraph
+        text: 'For \(x > 0\), let \(f(x) = \arctan x + \arctan\left(\frac{1}{x}\right)\).'
+      - type: paragraph
+        text: 'What is \(f''(3)\)?'
+    answer:
+      kind: numeric
+      accept: ['0']
+      tolerance: null
+      entry: plain
+      unit: null
+      near:
+        - {value: '1', trap: no-inner-derivative, feedback: 'The derivative of \(\frac{1}{x}\), which is \(-\frac{1}{x^{2}}\), is missing from the second term.'}
+        - {value: '1/5', trap: no-inner-derivative, feedback: 'The derivative of \(\frac{1}{x}\) is negative, so the second term is taken away.'}
+    explanation:
+      - type: math-display
+        tex: 'f''(x) = \frac{1}{1 + x^{2}} + \frac{-\frac{1}{x^{2}}}{1 + \frac{1}{x^{2}}} = \frac{1}{1 + x^{2}} - \frac{1}{x^{2} + 1} = 0'
+      - type: paragraph
+        text: 'The two angles always add to \(\frac{\pi}{2}\) for \(x > 0\), so \(f\) is constant.'
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: machine, hook: 'bc._u3_inverse_trig:s04'}
+  - id: bc-u3-inverse-trig-s05
+    rev: 1
+    difficulty: hard
+    est_seconds: 100
+    tags: {lo: [], code: null}
+    passage: null
+    stem:
+      - type: paragraph
+        text: 'Let \(y = \ln\left(\arctan x\right)\).'
+      - type: paragraph
+        text: 'The value of \(\frac{dy}{dx}\) at \(x = 1\) is \(\frac{k}{\pi}\). What is \(k\)?'
+    answer:
+      kind: numeric
+      accept: ['2']
+      tolerance: null
+      entry: plain
+      unit: null
+      near:
+        - {value: '4', trap: no-inner-derivative, feedback: 'This is 1 over \(\arctan 1\). The derivative of \(\arctan x\) is still needed.'}
+        - {value: '1/2', trap: wrong-rule, feedback: 'This is the derivative of \(\arctan x\) alone, without the logarithm.'}
+    explanation:
+      - type: math-display
+        tex: '\frac{dy}{dx} = \frac{1}{\left(1 + x^{2}\right)\arctan x}, \quad \frac{1}{2 \cdot \frac{\pi}{4}} = \frac{2}{\pi}'
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: machine, hook: 'bc._u3_inverse_trig:s05'}

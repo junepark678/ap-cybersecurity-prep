@@ -1,0 +1,114 @@
+schema_version: 1
+skill: bc-u3-inverse-trig
+reviews:
+- item: bc-u3-inverse-trig-t1h-032
+  rev: 1
+  hash: 8b1fee7948875bdfa550b04c8ef0b6e2f4d2fcd58fa8f4480b8b27709d2ec1d9
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: true
+  note: 'level: medium; chain rule with u = sqrt(30x) gives 15/[sqrt(30x)(1+30x)]; domain is x > 0 for
+    the derivative.'
+  ruling: null
+- item: bc-u3-inverse-trig-t1m-003
+  rev: 1
+  hash: c446dbee6e266237a5980b2a463f41543129bfd833ee6aa9e1f143692c686412
+  author: sonnet-5.6
+  solver: luna
+  given: d
+  agrees: true
+  note: 'level: medium; quotient rule simplifies to 2/[x(1+4x^2)] - arctan(2x)/x^2; x ≠ 0 for the displayed
+    function.'
+  ruling: null
+- item: bc-u3-inverse-trig-t2h-036
+  rev: 1
+  hash: 4731e7dc8165537243f94c20b4234bbcc8e4b2fd7648ec08081ece6494afbf3a
+  author: sonnet-5.6
+  solver: luna
+  given: -3/50
+  agrees: true
+  note: 'level: medium; f''''(x) = -2x/(1+x^2)^2, so substitution of 3 gives -3/50; no domain issue.'
+  ruling: null
+- item: bc-u3-inverse-trig-t2h-027
+  rev: 1
+  hash: 06dc2d0ab13b880e4771b8d6cb329cf4b0438279e4fbd4c521ad1d8039e6c7c3
+  author: sonnet-5.6
+  solver: luna
+  given: 4/25
+  agrees: true
+  note: 'level: medium; f''''(x) = -2x/(1+x^2)^2, so substitution of -2 gives 4/25; no domain issue.'
+  ruling: null
+- item: bc-u3-inverse-trig-t2h-013
+  rev: 1
+  hash: 6fa0ed36774b45776d079197929f6fa9327df1ce72d4247ff5b347094e13a3f9
+  author: sonnet-5.6
+  solver: luna
+  given: 100/27
+  agrees: true
+  note: 'level: medium; (arcsin x)'''' = x/(1-x^2)^(3/2), and at 4/5 this is 100/27; the input is within
+    the domain.'
+  ruling: null
+- item: bc-u3-inverse-trig-t2m-030
+  rev: 1
+  hash: a961b993adc3508c43a6d8e137747adf9bce897605c33e8bdd1d80ced6e67d81
+  author: sonnet-5.6
+  solver: luna
+  given: 20/17
+  agrees: true
+  note: 'level: medium; chain rule gives 10x/(1+x^4), which at 2 is 20/17; no domain issue.'
+  ruling: null
+- item: bc-u3-inverse-trig-t1e-026
+  rev: 1
+  hash: 504bc36460a89896b2c1b2b24821d467f9faba1eaeed6e46ae5364fc3b261c8b
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: true
+  note: 'level: easy; chain rule simplifies the derivative to -8/sqrt(36-x^2); no unclear wording.'
+  ruling: null
+- item: bc-u3-inverse-trig-t2e-038
+  rev: 1
+  hash: 4bbcc83da11f2e4a840001606e920f12722b7b326f5502778b72c9fdfffeb121
+  author: sonnet-5.6
+  solver: luna
+  given: 2/5
+  agrees: true
+  note: 'level: easy; differentiate 2 arctan(x) to 2/(1+x^2), then x=2; no unclear wording.'
+  ruling: null
+- item: bc-u3-inverse-trig-t2e-027
+  rev: 1
+  hash: 9566b2cc07754fbc00dea7a75c347a60d9da9881c0677fec8a7b0a6be37195dd
+  author: sonnet-5.6
+  solver: luna
+  given: 13/2
+  agrees: true
+  note: 'level: medium; derivative is 6/sqrt(1-9x^2), with 1-9(5/39)^2=144/169; no unclear wording.'
+  ruling: null
+- item: bc-u3-inverse-trig-t2h-015
+  rev: 1
+  hash: 698ddaedab58abfd51aec51ad77044d11d4c6218d51a6f1c9a6842ba362f299d
+  author: sonnet-5.6
+  solver: luna
+  given: 6/25
+  agrees: true
+  note: 'level: hard; f''''=-16x/(1+4x^2)^2, evaluated at -3/2; no unclear wording.'
+  ruling: null
+- item: bc-u3-inverse-trig-t2h-017
+  rev: 1
+  hash: 689965f8f155770b591f3ddd2982822795643f0d826961f833ae775023802491
+  author: sonnet-5.6
+  solver: luna
+  given: 5/2
+  agrees: true
+  note: 'level: medium; limit is the derivative of arctan at -1 times 5; no unclear wording.'
+  ruling: null
+- item: bc-u3-inverse-trig-t2m-002
+  rev: 1
+  hash: 7c7bae0e0fcbcdfe58d55c6bd48c21d0d9100b3b95127527f661812c732e4138
+  author: sonnet-5.6
+  solver: luna
+  given: '2'
+  agrees: true
+  note: 'level: medium; h''=f''/(1+f^2), using f(3)=-1 and f''(3)=4; no unclear wording.'
+  ruling: null

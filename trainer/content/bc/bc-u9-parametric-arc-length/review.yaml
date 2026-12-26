@@ -1,0 +1,103 @@
+schema_version: 1
+skill: bc-u9-parametric-arc-length
+reviews:
+- item: bc-u9-parametric-arc-length-t1e-021
+  rev: 1
+  hash: 8488d30607a70a4fffa6b9f8dd48e04e00fadb912b331d07342b6591bf115eb7
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: true
+  note: 'level: medium; speed uses x'' = 3t^2-2 and y'' = 1/(2sqrt(t+6)); the stated interval is valid.'
+  ruling: null
+- item: bc-u9-parametric-arc-length-t1m-036
+  rev: 1
+  hash: d97144e16a8d81f7da689cbb41ce15093992a4a642e4e054f6af7ecb5b4fa114
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: true
+  note: 'level: medium; differentiate both coordinate functions to get speed sqrt((3t^2-6)^2+(2t+3)^2);
+    interval 2 to 3 is stated.'
+  ruling: null
+- item: bc-u9-parametric-arc-length-t1m-018
+  rev: 1
+  hash: 90adce725f546429fbd02c1769e18164f3a346527d5f9872686626da01b05dcc
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: false
+  note: 'level: medium; the given coordinate derivatives are sin(6t) and 2t+4, which form the speed; no
+    wording issue.'
+  ruling:
+    by: opus-5.6
+    verdict: keep
+    why: The solver differentiated g once more. The question gives g as dy/dt, so it goes under the root
+      as it stands.
+- item: bc-u9-parametric-arc-length-t1m-037
+  rev: 1
+  hash: 65d668418cac69d555dd18c16bf01c987d4545821d3543eca4700aa2bc605cfa
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: true
+  note: 'level: medium; x'' is the given f(t) and y'' = 2t+5 from g(t), giving the C integrand; no wording
+    issue.'
+  ruling: null
+- item: bc-u9-parametric-arc-length-t1m-034
+  rev: 1
+  hash: 002772086d77f8317079d1d05f96d3ae2394b45430e6eef161eccef7572f82d2
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: true
+  note: 'level: medium; x'' = 3cos(3t) and the given y'' = ln(t+3) determine the D integrand; interval
+    is valid.'
+  ruling: null
+- item: bc-u9-parametric-arc-length-t2h-038
+  rev: 1
+  hash: 0a4d5c0e3c691e22b363999cb21c24dcc9620e7515f5b726f86eb21a4d2bcd28
+  author: sonnet-5.6
+  solver: luna
+  given: '14'
+  agrees: true
+  note: 'level: medium; the coordinate speeds combine to 7sqrt(2)e^t, whose integral is 14sqrt(2); thus
+    c = 14.'
+  ruling: null
+- item: bc-u9-parametric-arc-length-t2h-019
+  rev: 1
+  hash: a7b9d93f74e9db599b21a1f28da9da9a4eb2285326303353166d2e210b87ae77
+  author: sonnet-5.6
+  solver: luna
+  given: '54'
+  agrees: true
+  note: 'level: hard; astroid speed is 27|sin(t)cos(t)|, and integrating across four quadrants gives 54;
+    no wording issue.'
+  ruling: null
+- item: bc-u9-parametric-arc-length-t2m-023
+  rev: 1
+  hash: 8efc80f1474e2dcf2b6e596bcbc22028ab8a64aab489951e5ab86b56c223b5fb
+  author: sonnet-5.6
+  solver: luna
+  given: 260/3
+  agrees: true
+  note: 'level: hard; speed simplifies to t^2+9, so the integral from 0 to 5 is 260/3; no wording issue.'
+  ruling: null
+- item: bc-u9-parametric-arc-length-t2e-002
+  rev: 1
+  hash: d050bf2531f320e4bb348cbac4669267eb5d93330eb94e5404af4cdae4ef7c25
+  author: sonnet-5.6
+  solver: luna
+  given: '10'
+  agrees: true
+  note: 'level: medium; speed is 10 throughout and the angle runs from 0 to 2pi, one full circle.'
+  ruling: null
+- item: bc-u9-parametric-arc-length-t2e-006
+  rev: 1
+  hash: 488c235dac7f11396c5d6d45815645067714e8842c14956698a9ce35332574a2
+  author: sonnet-5.6
+  solver: luna
+  given: '45'
+  agrees: true
+  note: 'level: easy; constant speed is sqrt(144 + 81) = 15 over an interval of length 3.'
+  ruling: null

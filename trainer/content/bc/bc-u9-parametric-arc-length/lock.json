@@ -1,0 +1,38 @@
+{
+ "items": {
+  "bc-u9-parametric-arc-length-s01": {
+   "hash": "e870c8d34acda0a16dd3f88ab66c773317aa555d1800cf8d81a60f9d70876f83",
+   "rev": 1
+  },
+  "bc-u9-parametric-arc-length-s02": {
+   "hash": "e775bb06b00d56a0e0d8e8270a337921c63217b403d0395c72891ca0c32db58b",
+   "rev": 1
+  },
+  "bc-u9-parametric-arc-length-s03": {
+   "hash": "24637a436c6dbd071d9b7958a0036dbfe901fb26a0d69b528bd847e2a9871ea6",
+   "rev": 1
+  },
+  "bc-u9-parametric-arc-length-s04": {
+   "hash": "926840cdf0e6ec7dcc49c92892301638f190794335f3fb749783c3de7e79e804",
+   "rev": 1
+  },
+  "bc-u9-parametric-arc-length-s05": {
+   "hash": "f3090efbcac7871434ea28d0706b84414ffb79d3cfece2f87bd6d91d42c276e0",
+   "rev": 1
+  }
+ },
+ "schema_version": 1,
+ "skill": "bc-u9-parametric-arc-length",
+ "templates": {
+  "t1": {
+   "count": 80,
+   "digest": "569ee0807a4d97829a52108a30fe69e9f71fec8f8cfe56c74d5f6131b29f5a49",
+   "version": 1
+  },
+  "t2": {
+   "count": 120,
+   "digest": "cd699ad1d6f72b90a0d9b9d005cac119b80b92d9d36269819307251817e12785",
+   "version": 1
+  }
+ }
+}
