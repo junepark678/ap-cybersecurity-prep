@@ -124,6 +124,8 @@ const atQuestion = async () => {
       find(/^(Next|Finish)$/)?.click();
       continue;
     }
+    // The phone has Next up on. What is checked here goes by numbered questions.
+    document.querySelector('.NextSwitch input:checked')?.click();
     const way = find(/^Open the Trainer$/) || find(/^Done$/) || find(/^Continue, /) || find(/^Start \\d+ minutes/) || find(/^Start$/);
     way?.click();
     if (way) await wait(300);

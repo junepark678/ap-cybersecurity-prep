@@ -39,6 +39,10 @@ export interface ProgressProps {
   back(): void;
   /** Begins a set in place of any open one. Rejects when it could not be saved. */
   startSet(choice: Omit<SetPlan, 'set'>): Promise<void>;
+  /** The set that follows `plan`. */
+  next(plan: SetPlan): Omit<SetPlan, 'set'>;
+  /** Next up is on: the end of a set leads there. */
+  onNextUp?: () => void;
   /** Opens the focus sheet of a skill (#533). */
   openSheet?: (skill: string) => void;
   /** Saves the text as a file of that name. Absent where there are no files to save, as on the phone. */
@@ -53,7 +57,7 @@ function anchorOf(page: Element): Element | undefined {
 }
 
 /** Skills, one skill, an old question, the end of a set and Progress, all over the log as it now stands. */
-export function Progress({ place, index, log, clock, sets, list, pack, go, back, startSet, openSheet, saveFile }: ProgressProps) {
+export function Progress({ place, index, log, clock, sets, list, pack, go, back, startSet, next, onNextUp, openSheet, saveFile }: ProgressProps) {
   const root = useRef<HTMLDivElement>(null);
   const [version, setVersion] = useState(0);
   const now = useNow(clock);
@@ -119,7 +123,7 @@ export function Progress({ place, index, log, clock, sets, list, pack, go, back,
       onAnswer={answer => go(`answer/${answer}`)} onSheet={openSheet && (() => openSheet(id))} />;
     if (place.startsWith('summary/')) return <SummaryPage key={id} set={id} lines={lines} index={index} history={history} notice={notice}
       onSkill={skill => go(`skill/${skill}`)} onAnswer={answer => go(`answer/${answer}`)} onDone={back}
-      onAgain={({ mode, minutes, program: of, skills }) => start({ mode, minutes, program: of, skills })} />;
+      next={next} onAgain={start} onNextUp={onNextUp} />;
     const entry = history.answers.find(answer => answer.id === id);
     return entry?.answer ? <AnswerPage key={id} entry={entry} index={index} now={now} openItem={openItem} onBack={back} /> : null;
   }

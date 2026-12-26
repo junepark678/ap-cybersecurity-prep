@@ -1,7 +1,7 @@
 # The Trainer
 
-The Trainer gives short sets of questions on the skills that need work, and
-one-page sheets to read. Every answer is explained.
+The Trainer asks questions on the skills that need work, one after another or in
+short sets, and has one-page sheets to read. Every answer is explained.
 
 You have two files:
 
@@ -16,7 +16,7 @@ The Trainer does not predict a score.
 
 1. [Install on your computer](#install-on-your-computer)
 2. [Install on your phone](#install-on-your-phone)
-3. [Do your first set](#do-your-first-set)
+3. [Answer your first questions](#answer-your-first-questions)
 4. [Share progress between the two](#share-progress-between-the-two)
 5. [Update](#update)
 6. [Add your own questions](#add-your-own-questions)
@@ -34,7 +34,8 @@ You need a 64-bit Intel or AMD computer running Linux with a normal desktop.
 3. Open it. You see a window headed **Practice Exam**.
 4. Press **Open the Trainer**. You see the Trainer's first page.
 
-**Home**, at the left, takes you back to the mock exams.
+**Home**, at the left, takes you back to the mock exams. The app opens where you
+were last: in the Trainer, or at the mock exams.
 
 If nothing happens, start the file from a terminal to see why. If it says
 something about FUSE, install your distribution's `fuse3` package, or start it
@@ -53,7 +54,7 @@ You need Android 8 or newer. You do not need Google services or an app store.
 4. Press **Install**.
 5. Open **Trainer**. You see the first page.
 
-## Do your first set
+## Answer your first questions
 
 The first page asks which programs you are preparing for. Every program is on.
 Turn off the ones you do not need. You may add an exam date: in the three weeks
@@ -62,18 +63,39 @@ up to it, that program counts double when questions are shared out.
 If you already use the Trainer on your other device, do not answer yet. Go to
 [Share progress between the two](#share-progress-between-the-two) first.
 
-1. Press **Start 5 minutes**. You see a question.
+1. Press **Start** on the phone, or **Start 5 minutes** on the computer. You see
+   a question.
 2. Choose or type an answer and press **Check**. You see whether it is right,
    and why. If you have no idea, press **I don’t know**.
-3. Press **Next**. After the last question, press **Finish**. You see how the
-   set went and which questions to look at again.
+3. Go on with the button that now stands where **Check** was.
 
+There are two ways to go on, and the switch **Next up** at the top of **Start**
+chooses between them.
+
+**On**, as it is on the phone: open the app, and the next question is there. The
+button after an answer names the one that comes, such as **Next up: Boundaries**,
+and why it comes. There is no length to choose and nothing to finish. Stop when
+you like, in the middle of a question too: it is there when you come back, with
+what you entered. Looking at a question without touching it counts for nothing.
+
+When you miss the first question on a new skill, or miss a skill twice in a row,
+something short to read comes first: its key idea or an example. It asks nothing
+and is not recorded, and the next question is on that skill. **Skip** goes
+straight to another question. A skill has one such piece in a sitting. Under each
+explanation a line counts today's questions and how many you had right.
+
+**Off**, as it is on the computer: **Start** offers a set of 2 to 20 minutes.
+**Next** brings its next question. After the last one, press **Finish**. You see
+how the set went and which questions to look at again, and can begin another.
 **Leave** stops a set in the middle. Every checked answer is already saved. For
 12 hours, **Continue** on **Start** takes you back.
 
+You can move the switch at any time, also in the middle of a question. It holds
+for the device you are on, not for your other one. A focus session, placement and
+a set that you begin under **Skills** end with their summary either way.
+
 The other pages:
 
-- **Start**: the next set, and its length from 2 to 20 minutes.
 - **Skills**: every skill with its strength and when it is due. **Choose
   skills** opens the grid described below.
 - **Sheets**: the key idea, a worked example and common traps of a skill. Some
@@ -93,8 +115,10 @@ every unit to see where to begin. It has no time limit.
 Without a choice, the Trainer picks from all the skills of your programs. To
 practise only some of them:
 
-1. Open **Skills** and press **Choose skills**. Every skill is a tile with its
-   strength: **Shaky**, **Building**, **Solid** or **New**.
+1. Press the line that says what is asked, such as **All skills**: over the
+   question, or on **Start** above the button. **Choose skills** under **Skills**
+   opens the same page. Every skill is a tile with its strength: **Shaky**,
+   **Building**, **Solid** or **New**.
 2. Tap the tiles you want. **All** beside a unit or a program takes all of it.
    **Find a skill** searches the names of skills and units. The buttons below it
    show one program at a time, and a number on one says how many of its skills
@@ -105,8 +129,10 @@ practise only some of them:
 With several skills, the questions change between them and leave none out. The
 same skill comes three times in a row only when the others have no question left.
 
-Your choice stays when you leave the page or close the app. Your other device
-has it once you have started a set with it. **All skills** ends it.
+Your choice stays when you leave the page or close the app. With **Next up** on,
+the next question follows it at once; one that you have begun to answer stays
+until it is answered. Your other device has the choice once you have answered a
+question of it. **All skills** ends it.
 
 ## Share progress between the two
 
@@ -329,7 +355,11 @@ come first.
 | Your progress could not be opened. Nothing was deleted. | Press **Try again**. If it stays, free some space and restart the device. Do not uninstall the app or delete its files: that deletes your progress. |
 | The set did not start, because it could not be saved.<br>The questions did not start. | Free some space, then press **Try again**. |
 | The set length could not be saved. | Free some space, then choose the length again. |
-| This question could not be loaded. Your progress is safe. | Press **Try again**. If it stays, press **Leave** and start a new set. |
+| This question could not be loaded. Your progress is safe. | Press **Try again**. If it stays, press **Another question**, or **Leave** and start a new set. |
+| This question is not in this version of the app. | Press **Next**: another question comes. The missing one came from a pack that is gone, or from another version. |
+| The pack with your last question has not loaded yet. This is another question. | Nothing. Go on with this one. |
+| Nothing is left of the skills you chose. | You have flagged their last question. Press **Choose skills** and choose others, or **All skills**. |
+| Next up stays on until your answer is saved. | Free some space, then press **Try again**. After that, move the switch. |
 | This question is not in this version of the app. Leave, and start a new set. | Do that. The question came from a pack that is gone, or from another version. |
 | Your sets now include …, more often until it has caught up. | At first up to two questions in three come from this program, also when skills of another are due. Keep it, or press **Turn it off**. **Settings** switches it on again. |
 | No program is switched on. | Turn one on in **Settings**. |

@@ -295,10 +295,6 @@ export function HomeScreen(props: HomeProps) {
           aria-describedby={shown ? 'home-outcome' : undefined}>{text.windowTitle}</h1>
         <p class="Home__lead">{text.homePrivacy}</p>
         <p class="Home__lead">{text.homeStorage}</p>
-        <div class="Home__trainer">
-          <Pill variant="secondary" size="nav" disabled={props.busy} buttonRef={props.trainer.buttonRef} onClick={props.trainer.onOpen}>{trainerText.homeOpen}</Pill>
-          <p>{trainerText.homeLead}</p>
-        </div>
       </div>
       <Separator placement="band" />
     </header>
@@ -318,6 +314,14 @@ export function HomeScreen(props: HomeProps) {
           </div> : null}
         </div>
       </div>
+
+      <section class="Home__section Home__trainer" aria-labelledby="home-trainer">
+        <div>
+          <h2 class="Home__heading" id="home-trainer">{trainerText.area}</h2>
+          <p>{trainerText.homeLead}</p>
+        </div>
+        <Pill variant="primary" size="nav" disabled={props.busy} buttonRef={props.trainer.buttonRef} onClick={props.trainer.onOpen}>{trainerText.homeOpen}</Pill>
+      </section>
 
       {model.unfinished.length ? <section class="Home__section" aria-labelledby="home-unfinished">
         <h2 class="Home__heading" id="home-unfinished">{text.unfinishedHeading}</h2>
