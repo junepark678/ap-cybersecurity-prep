@@ -24,6 +24,8 @@ for (const [dev, { plan: { set, mode, minutes, program, skills } }] of learner.o
 }
 now = NOW;
 // The fake learners have strengths without the answers behind them. This tells the host that they are not new.
+// Some of those strengths are in Calculus BC, so the answers would name it: without one, Start would say that it is new.
+if (params.get('learner') !== 'brand-new') learner.seen.set('bc-u3-chain-s01', { t: NOW - 86_400_000, ok: true });
 if (params.get('learner') !== 'brand-new') void log.append({ type: 'flag', item: 'x-harness-001', rev: 1, reason: 'hide', on: false });
 if (params.has('minutes')) void log.append({ type: 'prefs', minutes: Number(params.get('minutes')) });
 
