@@ -17,13 +17,15 @@ The orchestrator read the findings beside our own texts and decided each one. A 
 
 **Rule used.** A practice question is replaced or withdrawn when it repeats a choice particular to one published question, or when a learner who did it would know one particular mock answer or its decisive step. A question stays when what it shares is what every course teaches: a definition, the standard first example of a rule, or a method on other numbers.
 
+A template variant costs nothing to withdraw, since the learner has its many sisters. So a variant is also withdrawn on a weaker match, when it uses the curve, triangle or line of the mock question itself.
+
 | Finding | Ruling |
 | --- | --- |
 | CY-01, CY-02 | replace |
 | CY-03, CY-04, CY-05, CY-06, CY-07, CY-08, CY-10, CY-12, CY-13 | replace |
 | CY-11 | replace the fifth case of the list |
 | CY-09 | withdraw `cy-5-5-d03` from the Trainer and write another question. The topic drill it comes from stays in the study kit, whose own audit covered it |
-| CY-14 | keep: the course names four detection methods, and any question on them has these options |
+| CY-14 | replace: the scene is the same, not only the options |
 | CY-15 | keep: telling two programs on one port apart is what application filtering is for |
 | CY-16 | keep: the two ask different questions and have different answers |
 | BC-01 | replace the worked example, withdraw `bc-u9-polar-area-t2h-012` |
@@ -35,15 +37,32 @@ The orchestrator read the findings beside our own texts and decided each one. A 
 | BC-10 | withdraw the four variants |
 | BC-11 | withdraw `bc-u8-volume-revolution-t2m-029` |
 | BC-12 | keep: another interval, another question and other values. The areas must be worked out again |
-| BC-13 | keep: another field. Reading where a solution levels off is the skill itself |
-| BC-14, BC-15 | keep: standard curves whose length has a closed form, over other intervals. The learner still has to differentiate, simplify and integrate |
+| BC-13 | change the starting point: the field is another one, but the start and the conclusion are the same |
+| BC-14, BC-15 | withdraw the ten variants. Keep `bc-u9-parametric-arc-length-s14`: a standard curve over another interval, where the learner still has to differentiate, simplify and integrate |
 | BC-16 | withdraw `bc-u10-alt-error-t2h-022`, whose value is the mock's answer |
-| BC-18, BC-19, BC-20 | keep: facts and first examples that the course teaches |
+| BC-18 | withdraw the two variants |
+| BC-19, BC-20 | keep: facts that the course teaches |
 | SAT-RW-01 | replace |
 | SAT-RW, question lines (section 7 of the report) | rewrite in our own words, as #517 did for the mock forms |
 | SAT-MATH-01, -03 to -07, -10 to -13 | withdraw the 21 variants |
 | SAT-MATH-02, SAT-MATH-08, SAT-MATH-09 | replace |
 | SAT-MATH-14, SAT-MATH-15, SAT-MATH-16 | replace the three template forms |
+
+## Second search
+
+A fresh Claude Fable 5.2 session reviewed the four reports, agreed with every finding it opened, found no text of a reference in them, and searched 1,427 mock questions and free-response parts again with other methods: by the decisive step in Cybersecurity, and by comparing formulas as numbers in mathematics. It found two more matches and named some pairs that needed a ruling.
+
+| Our item | Mock question | Ruling |
+| --- | --- | --- |
+| `cy-1-1-s39` | `exam-3-q27` | mock spoiler, replace: one shared password, a code given away for the harmless service only, likelihood and impact rated for each |
+| `bc-u8-arc-length-t1m-035` | `bc-3-frq-b-q03/a` | mock spoiler, withdraw: the mock's curve moved by one, with the same length |
+| `cy-3-4` sheet, `more` example 5 | `exam-2-q54` | keep: that a TCP rule does not stop UDP is course content, and the mock turns on address ranges as well |
+| `cy-5-4-s32` | `exam-4-q47` | keep: half of all keys on average is the definition, and the two go in opposite directions |
+| `cy-5-2-s39` | `exam-3-q19` | keep: one permission mode, asked about in different ways |
+| the `bc-u3-implicit-t2h` family | `bc-1-frq-b-q02` | keep: a general conic with another constant |
+| `bc-u4-related-rates-t1m-012`, `-017`, `-038` | `bc-3-frq-b-q02` | keep: a 3-4-5 ladder with other rates and other answers |
+
+Not covered by either search: Cybersecurity variants one by one, matches of Cybersecurity questions across topics beyond the first audit's, and mock questions that exist only as a graph or a table, which were compared by their answers and numbers.
 
 ## Integrity
 
