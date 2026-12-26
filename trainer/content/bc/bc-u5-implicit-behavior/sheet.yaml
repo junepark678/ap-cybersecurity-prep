@@ -7,7 +7,7 @@ key_idea:
 - type: paragraph
   text: Differentiate both sides, treating \(y\) as a function of \(x\), and solve for \(\frac{dy}{dx}\).
 - type: paragraph
-  text: 'Numerator zero: horizontal tangent. Denominator zero: vertical tangent. Its sign: rising or falling. Always check that the point is on the curve. For concavity differentiate again; where \(\frac{dy}{dx} = 0\) the second derivative is simple.'
+  text: 'Numerator zero: horizontal tangent. Denominator zero: vertical tangent. Its sign: rising or falling. Always check that the point is on the curve. For concavity differentiate again; at a point where \(\frac{dy}{dx} = 0\), the terms with \(\frac{dy}{dx}\) drop out.'
 worked:
 - prompt:
   - type: paragraph

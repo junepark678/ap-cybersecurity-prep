@@ -303,7 +303,7 @@ items:
     hook: bc.u5_implicit_behavior:s07
 - id: bc-u5-implicit-behavior-s08
   rev: 1
-  difficulty: hard
+  difficulty: medium
   est_seconds: 120
   tags:
     lo: []

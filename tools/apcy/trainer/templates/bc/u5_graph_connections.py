@@ -215,8 +215,8 @@ def _interval_draft(
     if shift:
         explanation.insert(
             0,
-            rf"\(g'(x) = f'(x) {'-' if shift > 0 else '+'} {abs(shift)}\): lower the values "
-            rf"of the table by {shift}.",
+            rf"\(g'(x) = f'(x) {'-' if shift > 0 else '+'} {abs(shift)}\): "
+            rf"{'lower' if shift > 0 else 'raise'} the values of the table by {abs(shift)}.",
         )
     stem = table_stem(stem_values, ON.format(name, MOVES[asked[0]], name, BENDS[asked[1]]))
     if shift:
@@ -540,8 +540,8 @@ CHECKS = {
     "s09": asked(
         r"The graph shown is of \(f'\) on \([-3, 6]\), and a second function is "
         r"\(h(x) = f(x) + x\).",
-        r"On which set does \(h\) rise with a graph that bends downward? Choose the list of all "
-        r"its intervals.",
+        r"Which gives all the intervals on which \(h\) is increasing and its graph is concave "
+        r"down?",
         check=_s09,
     ),
     "s10": asked(

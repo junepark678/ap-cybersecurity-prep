@@ -95,8 +95,8 @@ PRICE = (
 )
 REVENUE_OF = r"Which function gives the money taken in, in dollars, in terms of \(x\)?"
 CHEAP = (
-    r"A box with a square base and no top holds {} cubic meters. The base costs {} dollars per "
-    r"square meter and the sides cost {} dollars per square meter."
+    r"A box with a square base and no top holds {} cubic meters. The base costs {} per "
+    r"square meter and the sides cost {} per square meter."
 )
 CHEAP_SIDE = "What side length of the base, in meters, gives the least cost?"
 CHEAP_COST = "What is the least possible cost of the box, in dollars?"
@@ -155,9 +155,9 @@ def _e_numbers(rng: Random) -> Draft:
     total = (a + b) * part
     x, y = a * part, b * part
     greatest = x**a * y**b
-    if greatest > 40000:
-        raise Reject("too large to work by hand")
     ask_value = rng.random() < 0.5
+    if greatest > (4000 if ask_value else 40000):
+        raise Reject("too large to work by hand")
     product = mathwrite.power("x", a) + mathwrite.power("y", b)
     if ask_value:
         key, question = greatest, PRODUCT.format(product)
@@ -186,9 +186,10 @@ def _e_numbers(rng: Random) -> Draft:
         key,
         slips,
         work(
-            rf"Write \(y = {total} - x\). The derivative of the product is 0 inside the interval "
-            "where the two powers balance.",
-            rf"\frac{{{a}}}{{x}} = \frac{{{b}}}{{{total} - x}} \text{{ gives }} x = {x}",
+            rf"Write \(y = {total} - x\) and use the product rule. Take out the common factors, "
+            "which are positive. The rest is 0 at the best \\(x\\).",
+            rf"{mathwrite.term(a, f'{total} - x')} - {mathwrite.term(b, 'x')} = 0 "
+            rf"\text{{ gives }} x = {x}",
         ),
         identity=f"numbers {a} {b} {ask_value}",
     )
@@ -239,42 +240,53 @@ _SHEETS += ((24, 9, 2), (21, 16, 3))
 
 def _m_box(rng: Random) -> Draft:
     width, height, cut = rng.choice(_SHEETS)
-    size = rng.choice((1, 2, 3, 4, 5, 6, 9))
+    # no side over 48 cm, so that the volume can be worked by hand
+    size = rng.choice([n for n in (1, 2, 3, 4, 5, 6) if n * width <= 48])
     width, height, cut = width * size, height * size, cut * size
+    other = Fraction(width + height, 3) - cut  # the other zero of V'
     volume = cut * (width - 2 * cut) * (height - 2 * cut)
     ask_volume = rng.random() < 0.5
     shape = rf"x({width} - 2x)({height} - 2x)"
+    half = Fraction(min(width, height), 2)
+    slope = mathwrite.polynomial({2: 12, 1: -4 * (width + height), 0: width * height})
     if ask_volume:
         key, question = volume, BOX_VOLUME
         slips = [
             (cut, r"This is the cut \(x\). The question asks for the volume.", VALUE),
             (
-                cut * (width - cut) * (height - cut),
-                "Each side loses two squares, one at each end.",
+                2 * volume,
+                r"This uses \(x(w - x)(h - x)\) for a sheet of sides \(w\) and \(h\). Each side "
+                "loses two squares, one at each end.",
                 CONSTRAINT,
             ),
             ((width - 2 * cut) * (height - 2 * cut), "The height of the box is missing.", None),
-            (width * height * cut, "The corners were not taken off the base.", CONSTRAINT),
         ]
     else:
         key, question = cut, BOX_CUT
         slips = [
             (volume, "This is the volume, not the cut.", VALUE),
             (
-                Fraction(min(width, height), 4),
-                "A quarter of the shorter side is a guess. Differentiate the volume.",
+                other,
+                r"This is the other zero of \(V'\). Two cuts of that length do not fit on the "
+                "shorter side and leave a base.",
                 None,
             ),
-            (Fraction(min(width, height), 2), "That cut leaves no base at all.", CONSTRAINT),
-            (Fraction(width + height, 6), "The other zero of V' is too large for the sheet.", None),
+            (
+                2 * cut,
+                r"This uses \(x(w - x)(h - x)\) for a sheet of sides \(w\) and \(h\). Each side "
+                "loses two squares, one at each end.",
+                CONSTRAINT,
+            ),
         ]
     return number(
         [SHEET.format(width, height), question],
         key,
         slips,
         work(
-            rf"The volume is \(V = {shape}\). Its derivative is zero at the best cut, "
-            rf"\(x = {mathwrite.number(cut)}\).",
+            rf"The volume is \(V = {shape}\), for \(0 < x < {mathwrite.number(half)}\). Of the "
+            rf"two zeros of \(V'\), only \(x = {mathwrite.number(cut)}\) is in that interval.",
+            rf"V'(x) = {slope} = 0 \text{{ at }} x = {mathwrite.number(cut)} \text{{ and }} "
+            rf"x = {mathwrite.number(other)}",
             rf"V({mathwrite.number(cut)}) = {mathwrite.number(volume)}",
         ),
         identity=f"box {Fraction(width, height)} {ask_volume}",
@@ -381,10 +393,17 @@ def _m_revenue(rng: Random) -> Draft:
             rf"number of tickets {'lost' if up else 'gained'}",
         )
 
+    def told(up: bool, dollar: bool) -> str:
+        price_step, sold_step = ("x", f"{step}x") if dollar else (f"{step}x", "x")
+        return (
+            rf"Here the price {'rises' if up else 'falls'} by \({price_step}\) dollars and the "
+            rf"number sold {'falls' if up else 'rises'} by \({sold_step}\)."
+        )
+
     said, name = rule(raise_, per_dollar)
     rows = [(revenue(raise_, per_dollar), "The new price times the new number sold.", None)]
     rows += [
-        (revenue(u, d), "This is the money for a different price rule.", CONSTRAINT)
+        (revenue(u, d), told(u, d), CONSTRAINT)
         for u in (True, False)
         for d in (True, False)
         if (u, d) != (raise_, per_dollar)
@@ -403,6 +422,9 @@ def _m_revenue(rng: Random) -> Draft:
 
 
 def _h_cheap(rng: Random) -> Draft:
+    def dollars(n: int) -> str:
+        return "1 dollar" if n == 1 else f"{n} dollars"
+
     side = rng.randint(2, 6)
     base = rng.choice((1, 2, 3, 4, 6, 8))
     wall = rng.choice((1, 2, 3, 4, 5))
@@ -432,7 +454,7 @@ def _h_cheap(rng: Random) -> Draft:
             (side**3, r"This is \(x^{3}\). Take the cube root.", None),
         ]
     return number(
-        [CHEAP.format(volume, base, wall), question],
+        [CHEAP.format(volume, dollars(base), dollars(wall)), question],
         key,
         slips,
         work(
@@ -621,7 +643,8 @@ def solve(q: Printed):
             return _matching(q, lambda x: (price + sign * x) * (sold - sign * tickets * x))
         return _matching(q, lambda x: (price + sign * dollars * x) * (sold - sign * x))
     if asked(CHEAP_SIDE) or asked(CHEAP_COST):
-        volume, base, wall = (int(v) for v in match(_scene(CHEAP, _N, _N, _N), stem).groups())
+        price = r"(1(?= dollar )|[2-9](?= dollars )) dollars?"
+        volume, base, wall = (int(v) for v in match(_scene(CHEAP, _N, price, price), stem).groups())
         x, value = _best(
             lambda x: base * x * x + wall * 4 * x * (volume / (x * x)), "0.1", 60, False
         )
@@ -641,7 +664,7 @@ TEMPLATES = [
         solve,
         est_seconds={"easy": 60, "medium": 90, "hard": 120},
         # scenes that differ only in scale are one question
-        count={"easy": 15, "medium": 32, "hard": 40},
+        count={"easy": 15, "medium": 24, "hard": 20},
         author=AUTHOR,
     ),
 ]
@@ -688,10 +711,10 @@ CHECKS = {
         check=_s08,
     ),
     "s02": asked(
-        r"A farmer makes § equal rectangular pens side by side, sharing the fences between "
-        r"neighbors, with § feet of fence.",
-        r"What length, in feet, of each of the fences that separate the pens or close the two "
-        r"ends gives the greatest total area?",
+        r"A farmer makes a row of § equal rectangular pens with § feet of fence. Neighboring pens "
+        r"share the fence between them.",
+        r"What length, in feet, should each fence across the row, at the two ends and between "
+        r"pens, have for the greatest total area?",
         check=_s02,
     ),
     "s04": asked(

@@ -1,11 +1,11 @@
 r"""Variants for Calculus BC, ``bc-u5-implicit-behavior``.
 
 ``t1`` mixes typed numbers and choices about a curve given by an equation. Easy: at which of four
-points a circle has a horizontal or a vertical tangent; the y-coordinate of the point in a named
-quadrant where the tangent is horizontal. Medium: all the points of a tilted
-ellipse with a horizontal or a vertical tangent; how many such points a curve y^2 = f(x) has.
-Hard: the second derivative where the tangent is horizontal; the point of a tilted ellipse whose
-tangent is parallel to a given line.
+points a circle has a horizontal or a vertical tangent; from a curve and its slope, the
+y-coordinate of the point in a named quadrant where the tangent is horizontal. Medium: all the
+points of a tilted ellipse with a horizontal or a vertical tangent; how many such points a curve
+y^2 = f(x) has. Hard: the second derivative where the tangent is horizontal; the point of a tilted
+ellipse whose tangent is parallel to a given line.
 
 In a choice form two wrong options are one slip from the question: the other kind of tangent, and
 a wrong sign in a coordinate.
@@ -24,7 +24,15 @@ from random import Random
 import mpmath
 
 from apcy.trainer import mathread, mathwrite
-from apcy.trainer.template import Draft, Printed, Reject, Template, formulas, plain_text
+from apcy.trainer.template import (
+    Draft,
+    Printed,
+    Reject,
+    Template,
+    formulas,
+    paragraph,
+    plain_text,
+)
 from apcy.trainer.templates.bc._shared import drawn, match, nonzero, unprinted, work
 from apcy.trainer.templates.bc._u5_u8 import asked
 from apcy.trainer.templates.bc._u5_u8_draw import four, number
@@ -37,6 +45,7 @@ SWAP = "dy-dx-flipped"
 CHECK = "point-on-curve"
 
 CURVE = r"A curve has the equation \({}\)."
+SLOPE = r"Its slope is \(\frac{{dy}}{{dx}} = {}\)."
 CIRCLE_AT = r"At which of these points does the curve have a {} tangent line?"
 LEVEL_Y = (
     r"What is the \(y\)-coordinate of the point in the {} quadrant where the tangent to the curve "
@@ -140,8 +149,13 @@ def _e_level(rng: Random) -> Draft:
         (-y, r"That point is in another quadrant: there \(y\) has the other sign.", None),
         (t * t, r"This is \(y^{2}\). Take the square root for the quadrant.", None),
     ]
+    top = mathwrite.signed_sum([(1, "x"), (-m, "y")])
+    # no denominator that starts with a minus
+    turn = 1 if m > 0 else -1
+    bottom = mathwrite.signed_sum([(turn * m, "x"), (-turn * n, "y")])
+    slope = rf"{'' if m > 0 else '-'}\frac{{{top}}}{{{bottom}}}"
     return number(
-        [CURVE.format(equation), LEVEL_Y.format(quadrant)],
+        [CURVE.format(equation), SLOPE.format(slope), LEVEL_Y.format(quadrant)],
         y,
         slips,
         [
@@ -187,14 +201,24 @@ def _m_all(rng: Random) -> Draft:
     ]
     top = mathwrite.signed_sum([(1, "x"), (-m, "y")])
     bottom = mathwrite.signed_sum([(m, "x"), (-n, "y")])
+    if asked == "horizontal":
+        put = rf"\(x = {mathwrite.term(m, 'y')}\) into the equation: \(y^{{2}} = {t * t}\)."
+    else:
+        put = (
+            rf"\(y = {mathwrite.term(Fraction(m, n), 'x')}\) into the equation: "
+            rf"\(x^{{2}} = {upright[0] ** 2}\)."
+        )
     return four(
         [CURVE.format(equation), ALL.format(asked)],
         rows,
-        work(
-            "Differentiate implicitly. The tangent is horizontal where the numerator is 0 and "
-            "vertical where the denominator is 0; put the relation back into the equation.",
-            rf"\frac{{dy}}{{dx}} = \frac{{{top}}}{{{bottom}}}",
-        ),
+        [
+            *work(
+                "Differentiate implicitly. The tangent is horizontal where the numerator is 0 and "
+                "vertical where the denominator is 0.",
+                rf"\frac{{dy}}{{dx}} = \frac{{{top}}}{{{bottom}}}",
+            ),
+            paragraph("Put " + put),
+        ],
         identity=f"all {m} {n} {asked}",
     )
 
@@ -214,26 +238,44 @@ def _m_count(rng: Random) -> Draft:
     above = (k - edge > 0) + (k + edge > 0)
     key = 2 * above if asked == "horizontal" else (3 if -edge < k < edge else 1)
     right = mathwrite.polynomial({3: 1, 1: -3 * a * a, 0: k})
-    slips = [
-        (
-            2 if asked == "horizontal" else 2 * above,
-            r"This counts the values of \(x\). Check for each whether \(y\) is real, and how many "
-            "values it takes."
-            if asked == "horizontal"
-            else "This counts the points with a horizontal tangent.",
-            CHECK,
-        ),
-        (
-            above if asked == "horizontal" else 2,
-            r"Each \(x\) with \(y^{2} > 0\) gives two points, one above and one below."
-            if asked == "horizontal"
-            else r"Count the zeros of the right side: there \(y = 0\).",
-            CHECK,
-        ),
-        (4, r"Not every \(x\) found gives a real \(y\).", CHECK),
-        (0, r"Some of these values of \(x\) do give points of the curve.", None),
-        (1, r"Look for every point, above and below the \(x\)-axis.", None),
-    ]
+    if asked == "horizontal":
+        slips = [
+            (
+                2,
+                r"This counts the values of \(x\). Check for each whether \(y\) is real, and how "
+                "many values it takes.",
+                CHECK,
+            ),
+            (
+                above,
+                r"Each \(x\) with \(y^{2} > 0\) gives two points, one above and one below.",
+                CHECK,
+            ),
+            (4, r"Not every \(x\) found gives a real \(y\).", CHECK),
+            (0, r"Some of these values of \(x\) do give points of the curve.", None),
+        ]
+    else:
+        slips = [
+            (2 * above, "This counts the points with a horizontal tangent.", SWAP),
+            (
+                2,
+                r"This counts the zeros of \(\frac{dy}{dx}\). The tangent is vertical where the "
+                r"right side is 0.",
+                SWAP,
+            ),
+            (
+                3,
+                rf"A cubic can have one zero only. The right side has the same sign at "
+                rf"\(x = -{a}\) and \(x = {a}\).",
+                None,
+            ),
+            (
+                1,
+                rf"The right side has opposite signs at \(x = -{a}\) and \(x = {a}\), so it has "
+                "more zeros than one.",
+                None,
+            ),
+        ]
     if asked == "horizontal":
         why = [
             rf"The slope is \(\frac{{{mathwrite.polynomial({2: 3, 0: -3 * a * a})}}}{{2y}}\), "
@@ -266,23 +308,24 @@ def _h_second(rng: Random) -> Draft:
     quadrant = QUADRANTS[(1 if x > 0 else -1, 1 if y > 0 else -1)]
     below = (m * m - n) * y
     key = Fraction(1, below)
+    bottom = mathwrite.signed_sum([(m, "x"), (-n, "y")])
+    top = mathwrite.signed_sum([(1, "x"), (-m, "y")])
     slips = [
-        (-key, r"The sign is wrong: the denominator \(mx - ny\) is taken at the point.", None),
+        (-key, rf"The sign is wrong. At the point \({bottom} = {below}\).", None),
         (Fraction(1, m * x), r"The denominator of the slope has two terms.", None),
         (0, r"The slope is 0 there, but the slope is still changing.", None),
         (Fraction(1, -n * y), r"Put both coordinates into the denominator.", None),
         (below, "This is the denominator. The second derivative is 1 divided by it.", None),
     ]
-    bottom = mathwrite.signed_sum([(m, "x"), (-n, "y")])
-    top = mathwrite.signed_sum([(1, "x"), (-m, "y")])
     return number(
         [CURVE.format(equation), SECOND.format(quadrant)],
         key,
         slips,
         [
             rf"\(\frac{{dy}}{{dx}} = \frac{{{top}}}{{{bottom}}}\), which is 0 at \(({x}, {y})\).",
-            rf"Differentiating the quotient there leaves \(\frac{{1}}{{{bottom}}}\), which is "
-            rf"\({mathwrite.number(key)}\).",
+            rf"Use the quotient rule. At this point the numerator \({top}\) is 0, and its "
+            r"derivative is 1, because \(\frac{dy}{dx} = 0\). That leaves "
+            rf"\(\frac{{1}}{{{bottom}}} = {mathwrite.number(key)}\).",
         ],
         identity=f"second {m} {n} {y > 0}",
     )
@@ -317,8 +360,10 @@ def _h_parallel(rng: Random) -> Draft:
         [
             rf"The slope is \(\frac{{{mathwrite.signed_sum([(1, 'x'), (-m, 'y')])}}}"
             rf"{{{mathwrite.signed_sum([(m, 'x'), (-n, 'y')])}}}\). Setting it equal to "
-            rf"\({mathwrite.number(slope)}\) gives a line through the origin.",
-            rf"It meets the curve in the {quadrant} quadrant at \(({x}, {y})\).",
+            rf"\({mathwrite.number(slope)}\) gives "
+            rf"\(x = {mathwrite.term(Fraction(x, y), 'y')}\).",
+            rf"In the equation that means \(y^{{2}} = {y * y}\), and in the {quadrant} quadrant "
+            rf"the point is \(({x}, {y})\).",
         ],
         identity=f"parallel {m} {n} {slope} {y > 0}",
     )
@@ -424,9 +469,19 @@ def solve(q: Printed):
         r"to the curve is horizontal\?",
         last,
     ):
-        (point,) = [
-            p for p in _tangent_points(_curve(q), True) if QUADRANTS[_sides(*p)] == found[1]
-        ]
+        curve = _curve(q)
+        given = mathread.read_expr(
+            match(
+                r"Its slope is \\\(\\frac\{dy\}\{dx\} = " + _TEX + r"\\\)\.",
+                plain_text(q.stem[1:-1]),
+            )[1]
+        )
+        # points where no whole-number denominator m x - n y is 0
+        for x, y in ((mpmath.e, 1), (1, mpmath.pi), (-2, mpmath.sqrt(3))):
+            fx, fy = _partials(curve, x, y)
+            if not _small(given(x=x, y=y) + fx / fy):
+                raise ValueError("the printed slope is not that of the curve")
+        (point,) = [p for p in _tangent_points(curve, True) if QUADRANTS[_sides(*p)] == found[1]]
         return settled(point[1])
     if found := re.fullmatch(
         r"At how many points of the curve is the tangent line (horizontal|vertical)\?", last
@@ -478,6 +533,7 @@ TEMPLATES = [
         draw,
         solve,
         est_seconds={"easy": 60, "medium": 100, "hard": 120},
+        count={"easy": 16, "medium": 20, "hard": 16},
         author=AUTHOR,
     ),
 ]

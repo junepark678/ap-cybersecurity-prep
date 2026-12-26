@@ -217,14 +217,18 @@ def _m_count(rng: Random) -> Draft:
             "keeps its sign.",
             ZERO,
         ),
-        (even, r"These are the zeros where \(f''\) keeps its sign.", ZERO),
         (
             sum(powers),
             r"This is the degree of the factors. Each zero is one point at most.",
             None,
         ),
-        (wanted + 1, r"A factor that is never zero gives no point of inflection.", None),
     ]
+    if even:
+        slips.insert(1, (even, r"These are the zeros where \(f''\) keeps its sign.", ZERO))
+    if extra:
+        slips.append(
+            (wanted + 1, r"A factor that is never zero gives no point of inflection.", None)
+        )
     changes = [z for z, p in zip(zeros, powers) if p % 2]
     listed = ", ".join(str(z) for z in sorted(changes))
     return number(

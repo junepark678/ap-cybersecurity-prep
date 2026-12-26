@@ -301,7 +301,7 @@ def _h_constant(rng: Random) -> Draft:
             target - values[x],
             rf"This makes \(f({x})\) equal to {target}, but \(x = {x}\) does not give the "
             rf"{word}.",
-            ENDS,
+            None if x in (low, high) else ENDS,
         )
         for x in others
     ]

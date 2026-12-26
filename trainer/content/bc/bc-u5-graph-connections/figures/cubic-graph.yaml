@@ -14,7 +14,7 @@ grid:
 label_every: 2
 curves:
 - id: f
-  expr: (x^3-3*x^2)/4+1
+  expr: (x^3-3*x^2)/6+1
   domain:
   - -1
   - 3

@@ -62,9 +62,9 @@ items:
   passage: null
   stem:
   - type: paragraph
-    text: A farmer makes three equal rectangular pens side by side, sharing the fences between neighbors, with 200 feet of fence.
+    text: A farmer makes a row of three equal rectangular pens with 200 feet of fence. Neighboring pens share the fence between them.
   - type: paragraph
-    text: What length, in feet, of each of the fences that separate the pens or close the two ends gives the greatest total area?
+    text: What length, in feet, should each fence across the row, at the two ends and between pens, have for the greatest total area?
   answer:
     kind: numeric
     accept:
@@ -75,16 +75,16 @@ items:
     near:
     - value: '50'
       trap: constraint
-      feedback: This is the length of each long side. The question asks for the short fences.
+      feedback: This is the length of each long side. The question asks for a fence across the row.
     - value: '20'
       trap: constraint
-      feedback: This makes all ten stretches of fence equally long. The short and long ones differ.
+      feedback: This makes every pen a square, so that ten stretches of fence are equally long. A square is not the best shape here.
     - value: '1250'
       trap: critical-not-value
       feedback: This is the area, not the length asked.
   explanation:
   - type: paragraph
-    text: With \(x\) for each of the four short fences and \(y\) for each of the two long ones, \(4x + 2y = 200\). The area \(xy = x(100 - 2x)\) is greatest at \(x = 25\).
+    text: With \(x\) for each of the four fences across the row and \(y\) for each of the two along it, \(4x + 2y = 200\). The area \(xy = x(100 - 2x)\) is greatest at \(x = 25\).
   origin:
     kind: authored
     author: sonnet-5.6
@@ -163,8 +163,9 @@ items:
     entry: plain
     unit: null
     near:
-    - value: '4'
-      feedback: 'This comes from a slip in \(r^{3} = 8\): take the cube root.'
+    - value: '1.587'
+      trap: constraint
+      feedback: This solves \(r^{3} = 4\), which counts a top as well as a bottom. The can has no top.
     - value: '8'
       feedback: This is \(r^{3}\).
     - value: '12'
