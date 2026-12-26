@@ -34,7 +34,7 @@ items:
     tags: {lo: [], code: null}
     passage:
       - {type: paragraph, text: "Hermit crabs live in empty snail shells and move to new ones as they grow. A biologist knows that a crab will turn down a shell whose opening is the wrong size. He proposes that weight also enters into the choice, since a crab must drag its home wherever it goes."}
-    stem: [{type: paragraph, text: "Which finding, if true, would do the most to support the biologist’s proposal?"}]
+    stem: [{type: paragraph, text: "Taken as true, which finding would best support the biologist’s proposal?"}]
     answer:
       kind: choice
       order: shuffle
@@ -74,7 +74,7 @@ items:
     tags: {lo: [], code: null}
     passage:
       - {type: paragraph, text: "One spring, the weekly market in a river town moved from the quay to a square up the hill. A local historian blames the water. The quay, she argues, had begun to flood so often that traders would no longer risk their goods there. Stallholders, in her account, had grown tired of spoiled stock. As evidence she points to the town’s account books, which record payment after payment for repairing flood damage at the quay. She adds that the hill square, far above the river, has never been flooded."}
-    stem: [{type: paragraph, text: "Which finding, if true, would do the most to weaken the historian’s explanation?"}]
+    stem: [{type: paragraph, text: "Taken as true, which finding would best weaken the historian’s explanation?"}]
     answer:
       kind: choice
       order: shuffle
@@ -120,7 +120,7 @@ items:
     tags: {lo: [], code: null}
     passage:
       - {type: paragraph, text: "At an ancient hillside settlement, archaeologists have uncovered a row of deep, stone-lined pits beside the houses. They think the pits were used to store grain through the winter."}
-    stem: [{type: paragraph, text: "Which finding, if true, would do the most to support the archaeologists’ idea?"}]
+    stem: [{type: paragraph, text: "Taken as true, which finding would best support the archaeologists’ idea?"}]
     answer:
       kind: choice
       order: shuffle
@@ -212,7 +212,7 @@ items:
     tags: {lo: [], code: null}
     passage:
       - {type: paragraph, text: "Late each summer, dead fish wash up on the shore of a shallow lake, showing no sign of injury or disease. Visitors blame boat fuel or a new drain, but tests of the water have found no trace of either. The lake’s manager points instead to the thick mats of algae that spread over parts of the surface. By day, algae give off more oxygen than they use, but after dark they only use it. The manager proposes that on warm, still nights the mats drain so much oxygen from the water that the fish beneath them suffocate."}
-    stem: [{type: paragraph, text: "Which finding, if true, would do the most to support the manager’s proposal?"}]
+    stem: [{type: paragraph, text: "Taken as true, which finding would best support the manager’s proposal?"}]
     answer:
       kind: choice
       order: shuffle
@@ -239,7 +239,7 @@ items:
           - ["Ladders", "80", "104"]
           - ["Saws", "95", "118"]
           - ["Sewing machines", "60", "52"]
-    stem: [{type: paragraph, text: "Which ending do the data in the table support best?"}]
+    stem: [{type: paragraph, text: "Which ending uses the table to back up the claim that leads into the blank?"}]
     answer:
       kind: choice
       order: shuffle
@@ -259,7 +259,7 @@ items:
     tags: {lo: [], code: null}
     passage:
       - {type: paragraph, text: "Many caterpillars are covered in long, stiff hairs. An entomologist proposes that in one species the hairs matter mainly as a defense against ants, which cannot easily get a grip through them, and do little to protect against birds."}
-    stem: [{type: paragraph, text: "Which finding, if true, would do the most to support the entomologist’s proposal?"}]
+    stem: [{type: paragraph, text: "Taken as true, which finding would best support the entomologist’s proposal?"}]
     answer:
       kind: choice
       order: shuffle
@@ -279,7 +279,7 @@ items:
     tags: {lo: [], code: null}
     passage:
       - {type: paragraph, text: "An old stone bridge and a village church tower stand twelve miles apart. Both went up at some time in the same century, but the parish papers of those years are lost, and no record says who built either one. Masons often cut a personal mark into the stones they had shaped, so that their work could be counted for pay. Some chose a plain cross or arrow; others devised shapes of their own. A local historian argues that the same team of masons worked on both."}
-    stem: [{type: paragraph, text: "Which finding, if true, would do the most to support the historian’s argument?"}]
+    stem: [{type: paragraph, text: "Taken as true, which finding would best support the historian’s argument?"}]
     answer:
       kind: choice
       order: shuffle
@@ -346,7 +346,7 @@ items:
     tags: {lo: [], code: null}
     passage:
       - {type: paragraph, text: "A music director compared the choirs in her region, all of which meet once a week. Those that rehearse for two hours at a time score higher at the spring festival than those that rehearse for one. She concludes that longer rehearsals make choirs sing better, and she advises weaker choirs to lengthen theirs."}
-    stem: [{type: paragraph, text: "Which finding, if true, would do the most to weaken the director’s conclusion?"}]
+    stem: [{type: paragraph, text: "Taken as true, which finding would best weaken the director’s conclusion?"}]
     answer:
       kind: choice
       order: shuffle
@@ -393,7 +393,7 @@ items:
     tags: {lo: [], code: null}
     passage:
       - {type: paragraph, text: "The coordinator of a food pantry believes that giving new helpers a name tag on their first day makes them more likely to come back."}
-    stem: [{type: paragraph, text: "Which finding, if true, would do the most to support the coordinator’s belief?"}]
+    stem: [{type: paragraph, text: "Taken as true, which finding would best support the coordinator’s belief?"}]
     answer:
       kind: choice
       order: shuffle
@@ -413,7 +413,7 @@ items:
     tags: {lo: [], code: null}
     passage:
       - {type: paragraph, text: "A writer on the history of crafts states that, until traders arrived with new recipes, scribes in one mountain kingdom could make black ink only from oak galls, the small growths found on oak leaves and twigs."}
-    stem: [{type: paragraph, text: "Which finding, if true, would do the most to weaken the writer’s statement?"}]
+    stem: [{type: paragraph, text: "Taken as true, which finding would best weaken the writer’s statement?"}]
     answer:
       kind: choice
       order: shuffle
@@ -439,7 +439,7 @@ items:
           - ["6 a.m.", "16", "19", "22"]
           - ["Noon", "30", "31", "27"]
           - ["3 p.m.", "35", "36", "29"]
-    stem: [{type: paragraph, text: "Which ending do the data in the table support best?"}]
+    stem: [{type: paragraph, text: "Which ending uses the table to back up the claim that leads into the blank?"}]
     answer:
       kind: choice
       order: shuffle
@@ -459,7 +459,7 @@ items:
     tags: {lo: [], code: null}
     passage:
       - {type: paragraph, text: "Most people who walk dogs on a certain town path clean up after them. A park warden believes that they do so chiefly because someone might be watching, rather than out of concern for how the path is left."}
-    stem: [{type: paragraph, text: "Which finding, if true, would do the most to support the warden’s belief?"}]
+    stem: [{type: paragraph, text: "Taken as true, which finding would best support the warden’s belief?"}]
     answer:
       kind: choice
       order: shuffle
@@ -553,7 +553,7 @@ items:
     tags: {lo: [], code: null}
     passage:
       - {type: paragraph, text: "Farmers long ago cut stone-walled terraces into the hillsides of one mountain region. A geographer argues that the main purpose of the terraces was to carry off heavy rain before it could strip away the soil."}
-    stem: [{type: paragraph, text: "Which finding, if true, would do the most to weaken the geographer’s argument?"}]
+    stem: [{type: paragraph, text: "Taken as true, which finding would best weaken the geographer’s argument?"}]
     answer:
       kind: choice
       order: shuffle
@@ -599,7 +599,7 @@ items:
     tags: {lo: [], code: null}
     passage:
       - {type: paragraph, text: "On some spring evenings, all the frogs of one pond start calling within a few minutes of one another, after hours in which hardly a sound has come from the reeds. Light rain is often falling when this happens, and people who live nearby say that the rain wakes the frogs. A zoologist doubts that the rain is what sets them off. In her view each frog is prompted by the calls of others, so that once a handful begin, the rest join in."}
-    stem: [{type: paragraph, text: "Which finding, if true, would do the most to support the zoologist’s view?"}]
+    stem: [{type: paragraph, text: "Taken as true, which finding would best support the zoologist’s view?"}]
     answer:
       kind: choice
       order: shuffle
@@ -639,7 +639,7 @@ items:
     tags: {lo: [], code: null}
     passage:
       - {type: paragraph, text: "Before a town set benches along its main street, each with a small shelf of free books, people who liked to read outdoors had two places to go, the library steps and the park. Now reading on the street is a common sight, especially in the late afternoon. A council officer argues that the benches have created outdoor readers and not simply moved them from one spot to another."}
-    stem: [{type: paragraph, text: "Which finding, if true, would do the most to support the officer’s argument?"}]
+    stem: [{type: paragraph, text: "Taken as true, which finding would best support the officer’s argument?"}]
     answer:
       kind: choice
       order: shuffle
@@ -712,7 +712,7 @@ items:
     tags: {lo: [], code: null}
     passage:
       - {type: paragraph, text: "The young of one kind of caddisfly live in streams and build protective tubes around themselves from whatever lies nearby. A biologist says that, given a choice, they prefer light materials to heavy ones."}
-    stem: [{type: paragraph, text: "Which finding, if true, would do the most to support the biologist’s statement?"}]
+    stem: [{type: paragraph, text: "Taken as true, which finding would best support the biologist’s statement?"}]
     answer:
       kind: choice
       order: shuffle
@@ -732,7 +732,7 @@ items:
     tags: {lo: [], code: null}
     passage:
       - {type: paragraph, text: "A great horse cut into a chalk hillside stays white only if people clear away the creeping grass every few years. A guide tells visitors that the villagers below have cleared it without a long break ever since it was first cut."}
-    stem: [{type: paragraph, text: "Which finding, if true, would do the most to weaken the guide’s statement?"}]
+    stem: [{type: paragraph, text: "Taken as true, which finding would best weaken the guide’s statement?"}]
     answer:
       kind: choice
       order: shuffle
@@ -797,7 +797,7 @@ items:
     tags: {lo: [], code: null}
     passage:
       - {type: paragraph, text: "On some days many of the foraging bees in a hive stay indoors. A beekeeper suspects that a narrow, crowded entrance is what holds them back, and not any shortage of flowers outside."}
-    stem: [{type: paragraph, text: "Which finding, if true, would do the most to support the beekeeper’s suspicion?"}]
+    stem: [{type: paragraph, text: "Taken as true, which finding would best support the beekeeper’s suspicion?"}]
     answer:
       kind: choice
       order: shuffle
@@ -837,7 +837,7 @@ items:
     tags: {lo: [], code: null}
     passage:
       - {type: paragraph, text: "When wet mud dries in the sun, it shrinks and splits into many-sided pieces, and, other things being equal, a thicker layer of mud splits into larger pieces. Such patterns are sometimes preserved when a later flood buries them and the whole slowly turns to stone. A geologist finds unusually large pieces preserved in one layer of rock and infers that the mud there must have been unusually thick."}
-    stem: [{type: paragraph, text: "Which finding, if true, would do the most to weaken the geologist’s inference?"}]
+    stem: [{type: paragraph, text: "Taken as true, which finding would best weaken the geologist’s inference?"}]
     answer:
       kind: choice
       order: shuffle
@@ -884,7 +884,7 @@ items:
     tags: {lo: [], code: null}
     passage:
       - {type: paragraph, text: "A café keeps a stand of umbrellas that anyone may borrow without giving a name. The owner believes that most borrowers bring them back even when nobody would ever know if they did not."}
-    stem: [{type: paragraph, text: "Which finding, if true, would do the most to support the owner’s belief?"}]
+    stem: [{type: paragraph, text: "Taken as true, which finding would best support the owner’s belief?"}]
     answer:
       kind: choice
       order: shuffle
@@ -931,7 +931,7 @@ items:
     tags: {lo: [], code: null}
     passage:
       - {type: paragraph, text: "Some of the students in a language class follow fast speech far better than others. Their teacher believes that listening to radio plays at home is what helps them learn to do it."}
-    stem: [{type: paragraph, text: "Which finding, if true, would do the most to support the teacher’s belief?"}]
+    stem: [{type: paragraph, text: "Taken as true, which finding would best support the teacher’s belief?"}]
     answer:
       kind: choice
       order: shuffle
@@ -951,7 +951,7 @@ items:
     tags: {lo: [], code: null}
     passage:
       - {type: paragraph, text: "Weavers in two valleys, divided by high mountains, weave a heavy wool cloth with the same pattern of stepped diamonds, in which each row is offset from the one below by a few threads. No one knows when weavers in either valley first produced it. An anthropologist argues that the pattern must have passed from one to the other, probably with the salt traders who crossed between them for centuries, because a design so intricate is unlikely to have been devised twice."}
-    stem: [{type: paragraph, text: "Which finding, if true, would do the most to weaken the anthropologist’s argument?"}]
+    stem: [{type: paragraph, text: "Taken as true, which finding would best weaken the anthropologist’s argument?"}]
     answer:
       kind: choice
       order: shuffle
@@ -1045,7 +1045,7 @@ items:
     tags: {lo: [], code: null}
     passage:
       - {type: paragraph, text: "A gardener grows lettuces in several beds and waters some far more than others. Slugs feed on the leaves at night. She suspects that the damper a bed is, the more its lettuces will suffer."}
-    stem: [{type: paragraph, text: "Which finding, if true, would do the most to support the gardener’s suspicion?"}]
+    stem: [{type: paragraph, text: "Taken as true, which finding would best support the gardener’s suspicion?"}]
     answer:
       kind: choice
       order: shuffle
@@ -1092,7 +1092,7 @@ items:
     tags: {lo: [], code: null}
     passage:
       - {type: paragraph, text: "A lecture hall that holds talks every week installed a loop that sends a speaker’s voice straight into hearing aids, though only into aids with a certain setting. That summer it also put in new loudspeakers. On the short forms handed out after each talk since then, people who wear hearing aids have more often reported that they can follow the talks. The manager believes that the loop, not the new loudspeakers, is responsible."}
-    stem: [{type: paragraph, text: "Which finding, if true, would do the most to support the manager’s belief?"}]
+    stem: [{type: paragraph, text: "Taken as true, which finding would best support the manager’s belief?"}]
     answer:
       kind: choice
       order: shuffle
@@ -1112,7 +1112,7 @@ items:
     tags: {lo: [], code: null}
     passage:
       - {type: paragraph, text: "A sign in a hill village says that its oldest footpath was worn by shepherds, who drove their flocks up it to summer pasture long before the church was built."}
-    stem: [{type: paragraph, text: "Which finding, if true, would do the most to weaken the sign’s statement?"}]
+    stem: [{type: paragraph, text: "Taken as true, which finding would best weaken the sign’s statement?"}]
     answer:
       kind: choice
       order: shuffle
@@ -1204,7 +1204,7 @@ items:
     tags: {lo: [], code: null}
     passage:
       - {type: paragraph, text: "A geologist wants to date the boulders dropped by an old rockfall that no written record mentions. One kind of lichen spreads outward in a rough circle from wherever it settles, so a wider patch should mean a surface that has been exposed for longer. The rate of spread is known to differ from place to place. Before relying on the method to put an age on the fall, she needs to know that in this valley the patches widen steadily with time."}
-    stem: [{type: paragraph, text: "Which finding, if true, would do the most to give the geologist grounds to rely on the method here?"}]
+    stem: [{type: paragraph, text: "Taken as true, which finding would best give the geologist grounds to rely on the method here?"}]
     answer:
       kind: choice
       order: shuffle
@@ -1224,7 +1224,7 @@ items:
     tags: {lo: [], code: null}
     passage:
       - {type: paragraph, text: "A worker at a café believes that customers put more in the tip jar when it already holds coins, because the coins show them that other people tip."}
-    stem: [{type: paragraph, text: "Which finding, if true, would do the most to weaken the worker’s belief?"}]
+    stem: [{type: paragraph, text: "Taken as true, which finding would best weaken the worker’s belief?"}]
     answer:
       kind: choice
       order: shuffle
@@ -1244,7 +1244,7 @@ items:
     tags: {lo: [], code: null}
     passage:
       - {type: paragraph, text: "On many afternoons a family of river otters slides down one muddy bank, climbs back to the top and slides again, sometimes a dozen times in a row. A zoologist who has followed the family through a whole year proposes that the sliding is play and not some form of practice for getting food. As she uses the word, play is what an animal does only when nothing more pressing claims its time."}
-    stem: [{type: paragraph, text: "Which finding, if true, would do the most to support the zoologist’s proposal?"}]
+    stem: [{type: paragraph, text: "Taken as true, which finding would best support the zoologist’s proposal?"}]
     answer:
       kind: choice
       order: shuffle
@@ -1264,7 +1264,7 @@ items:
     tags: {lo: [], code: null}
     passage:
       - {type: paragraph, text: "Before machines set type, a printer’s compositor placed every letter and space by hand, and many fell into small habits that readers hardly notice. Two posters printed in one town carry no printer’s name. The town then had several print shops, which competed for notices from the public hall, the market and the churches. A historian suspects that one compositor set both posters."}
-    stem: [{type: paragraph, text: "Which finding, if true, would do the most to support the historian’s suspicion?"}]
+    stem: [{type: paragraph, text: "Taken as true, which finding would best support the historian’s suspicion?"}]
     answer:
       kind: choice
       order: shuffle
@@ -1331,7 +1331,7 @@ items:
     tags: {lo: [], code: null}
     passage:
       - {type: paragraph, text: "A volunteer fire brigade that covers a scattered farming district began holding weekly drills in the spring of one year, practicing how to load the trucks and who should drive them. Over the next three years its crews, all of them people with other jobs, reached fires noticeably faster than they had in the year before the drills, and the chief gives the drills the credit. She has told the town that they were the best change made to the brigade in her time, and she wants money to run them twice a week."}
-    stem: [{type: paragraph, text: "Which finding, if true, would do the most to weaken the chief’s view?"}]
+    stem: [{type: paragraph, text: "Taken as true, which finding would best weaken the chief’s view?"}]
     answer:
       kind: choice
       order: shuffle
@@ -1352,7 +1352,7 @@ items:
     passage:
       - {type: paragraph, text: "A community radio station surveys its listeners twice a year and ranks its four evening programs by how many people hear each one. Its manager notes that between spring and autumn only one program climbed in the ranking: ______"}
       - {type: table, columns: ["Program", "Spring listeners", "Autumn listeners"], rows: [["Night Desk", "900", "860"], ["Garden Hour", "700", "620"], ["Old Records", "500", "660"], ["Open Mic", "400", "380"]]}
-    stem: [{type: paragraph, text: "Which ending do the data in the table support best?"}]
+    stem: [{type: paragraph, text: "Which ending uses the table to back up the claim that leads into the blank?"}]
     answer:
       kind: choice
       order: shuffle
@@ -1413,7 +1413,7 @@ items:
     tags: {lo: [], code: null}
     passage:
       - {type: paragraph, text: "For forty years a village recorded its harvests in a single ledger. A historian believes that a second person took over the writing of it partway through."}
-    stem: [{type: paragraph, text: "Which finding, if true, would do the most to support the historian’s belief?"}]
+    stem: [{type: paragraph, text: "Taken as true, which finding would best support the historian’s belief?"}]
     answer:
       kind: choice
       order: shuffle
@@ -1453,7 +1453,7 @@ items:
     tags: {lo: [], code: null}
     passage:
       - {type: paragraph, text: "A distant star grows slightly fainter every few weeks, so something must be passing in front of it. The dimmings are shallow, about one part in a hundred, and each lasts a few days. Nothing that small can be seen directly at such a distance, so the object has to be judged by the light that gets past it. A solid planet blocks light of all colors equally, whereas a thin cloud of fine dust blocks more blue light than red. An astronomer argues that what crosses this star is a cloud of dust and not a planet."}
-    stem: [{type: paragraph, text: "Which finding, if true, would do the most to support the astronomer’s argument?"}]
+    stem: [{type: paragraph, text: "Taken as true, which finding would best support the astronomer’s argument?"}]
     answer:
       kind: choice
       order: shuffle
@@ -1494,7 +1494,7 @@ items:
     tags: {lo: [], code: null}
     passage:
       - {type: paragraph, text: "A set of old prints that hung for some forty years in a room lit by gas lamps has turned yellow, most of all in the blank margins around each picture. Paper of that period can also yellow with age on its own, as substances left in the wood pulp slowly break down. Gas flames, for their part, give off sulfur fumes that can make paper turn acid and brittle. A conservator argues that fumes from the lamps are the cause of the yellowing."}
-    stem: [{type: paragraph, text: "Which finding, if true, would do the most to weaken the conservator’s argument?"}]
+    stem: [{type: paragraph, text: "Taken as true, which finding would best weaken the conservator’s argument?"}]
     answer:
       kind: choice
       order: shuffle
@@ -1535,7 +1535,7 @@ items:
     tags: {lo: [], code: null}
     passage:
       - {type: paragraph, text: "Pigeons crowd the main square of a town, where several food carts trade. The town council says that the carts are what draw the birds."}
-    stem: [{type: paragraph, text: "Which finding, if true, would do the most to weaken the council’s explanation?"}]
+    stem: [{type: paragraph, text: "Taken as true, which finding would best weaken the council’s explanation?"}]
     answer:
       kind: choice
       order: shuffle
@@ -1576,7 +1576,7 @@ items:
     tags: {lo: [], code: null}
     passage:
       - {type: paragraph, text: "A low earth bank rings the top of a certain hill, enclosing a space about the size of two football fields. Hills ringed in this way are common in the region, and their purpose is disputed: some were plainly villages, others may have served as cattle pens or meeting places, and a few were never finished. This one has been surveyed from the air but only partly dug. An archaeologist thinks that people gathered inside it for only a few weeks each year and did not live there."}
-    stem: [{type: paragraph, text: "Which finding, if true, would do the most to support the archaeologist’s idea?"}]
+    stem: [{type: paragraph, text: "Taken as true, which finding would best support the archaeologist’s idea?"}]
     answer:
       kind: choice
       order: shuffle
@@ -1597,7 +1597,7 @@ items:
     passage:
       - {type: paragraph, text: "A charity mailed two versions of an appeal to 1,000 households each, drawn at random from the same list of past donors and sent on the same day. One letter was built on figures about hunger in the district; the other told the story of a single family, with their permission, and left the figures out. Each asked for whatever the reader could spare and suggested no sum. The story letter raised far more money. The charity’s director notes that this was chiefly because ______"}
       - {type: table, columns: ["Letter", "Households that gave", "Average gift ($)"], rows: [["Figures", "80", "30"], ["Story", "130", "31"]]}
-    stem: [{type: paragraph, text: "Which ending do the data in the table support best?"}]
+    stem: [{type: paragraph, text: "Which ending uses the table to back up the claim that leads into the blank?"}]
     answer:
       kind: choice
       order: shuffle
@@ -1637,7 +1637,7 @@ items:
     tags: {lo: [], code: null}
     passage:
       - {type: paragraph, text: "A pottery town sold its jugs, crocks and drain pipes up and down its region for a century, carrying them to market in carts packed with straw. The clay came from pits just outside the town, and whole families worked at the wheels and kilns. Its workshops began to close in the years after a new railway was laid, passing twelve miles away. A historian argues that the town declined because it was left off the line: its goods crawled to market by cart while those of rivals sped there by rail."}
-    stem: [{type: paragraph, text: "Which finding, if true, would do the most to weaken the historian’s argument?"}]
+    stem: [{type: paragraph, text: "Taken as true, which finding would best weaken the historian’s argument?"}]
     answer:
       kind: choice
       order: shuffle
@@ -1678,7 +1678,7 @@ items:
     tags: {lo: [], code: null}
     passage:
       - {type: paragraph, text: "Each spring the toads of one wood walk back to the pond where they hatched, passing other ponds on the way. A biologist suggests that they find it by its smell."}
-    stem: [{type: paragraph, text: "Which finding, if true, would do the most to support the biologist’s suggestion?"}]
+    stem: [{type: paragraph, text: "Taken as true, which finding would best support the biologist’s suggestion?"}]
     answer:
       kind: choice
       order: shuffle
@@ -1760,7 +1760,7 @@ items:
     passage:
       - {type: paragraph, text: "A historian compared household lists from three parts of one county. She writes that between 1850 and 1900 the share of households keeping a pig fell sharply everywhere except ______"}
       - {type: table, columns: ["District", "1850 (% with a pig)", "1900 (% with a pig)"], rows: [["Market town", "38", "9"], ["Mill village", "52", "21"], ["Upland parish", "71", "68"]]}
-    stem: [{type: paragraph, text: "Which ending do the data in the table support best?"}]
+    stem: [{type: paragraph, text: "Which ending uses the table to back up the claim that leads into the blank?"}]
     answer:
       kind: choice
       order: shuffle
@@ -1780,7 +1780,7 @@ items:
     tags: {lo: [], code: null}
     passage:
       - {type: paragraph, text: "The seeds of one desert flower lie in the soil for years and sprout only after a heavy downpour, never after a light shower. The habit is useful: a seedling that came up after a brief sprinkle would find the ground dry again within days and die before it could flower. How a seed can tell one kind of rain from another is less obvious, since even a light shower wets it thoroughly. A botanist proposes that a substance in the seed coat blocks sprouting until plenty of water has washed it out."}
-    stem: [{type: paragraph, text: "Which finding, if true, would do the most to support the botanist’s proposal?"}]
+    stem: [{type: paragraph, text: "Taken as true, which finding would best support the botanist’s proposal?"}]
     answer:
       kind: choice
       order: shuffle
@@ -1821,7 +1821,7 @@ items:
     tags: {lo: [], code: null}
     passage:
       - {type: paragraph, text: "Aphids trouble nearly everyone who grows roses, and remedies for them pass from one neighbor to the next. A gardening column says that planting lavender beside roses keeps aphids off them."}
-    stem: [{type: paragraph, text: "Which finding, if true, would do the most to weaken the column’s claim?"}]
+    stem: [{type: paragraph, text: "Taken as true, which finding would best weaken the column’s claim?"}]
     answer:
       kind: choice
       order: shuffle
@@ -1861,7 +1861,7 @@ items:
     tags: {lo: [], code: null}
     passage:
       - {type: paragraph, text: "Two lines of ancient footprints run side by side for some thirty meters across a slab of rock that was once soft mud beside open water. Such mud can hold a print for days before it hardens or is covered over, so two trails that lie together on the rock need not have been made in the same hour. Each line runs unbroken from one edge of the slab to the other. A researcher argues that the two animals were walking together, and did not merely cross the same ground at different times."}
-    stem: [{type: paragraph, text: "Which finding, if true, would do the most to support the researcher’s argument?"}]
+    stem: [{type: paragraph, text: "Taken as true, which finding would best support the researcher’s argument?"}]
     answer:
       kind: choice
       order: shuffle
@@ -1922,7 +1922,7 @@ items:
     tags: {lo: [], code: null}
     passage:
       - {type: paragraph, text: "Cut tulips can droop within days in a warm room, and sellers look for ways to keep them upright. A florist says that they last longer if they spend their nights in a cold room."}
-    stem: [{type: paragraph, text: "Which finding, if true, would do the most to support the florist’s statement?"}]
+    stem: [{type: paragraph, text: "Taken as true, which finding would best support the florist’s statement?"}]
     answer:
       kind: choice
       order: shuffle
@@ -1942,7 +1942,7 @@ items:
     tags: {lo: [], code: null}
     passage:
       - {type: paragraph, text: "A school began serving free breakfast to every student, and teachers’ ratings of attention in the first lesson rose. The principal argues that the food itself is the reason: hungry children cannot concentrate."}
-    stem: [{type: paragraph, text: "Which finding, if true, would do the most to weaken the principal’s explanation?"}]
+    stem: [{type: paragraph, text: "Taken as true, which finding would best weaken the principal’s explanation?"}]
     answer:
       kind: choice
       order: shuffle
@@ -1983,7 +1983,7 @@ items:
     tags: {lo: [], code: null}
     passage:
       - {type: paragraph, text: "An old census of one northern town lists 412 adults on the streets around its ironworks. The furnaces there burned day and night, and men came from far off to tend them, many for a season or two only. The census clerk called at each house on a single evening and wrote down whoever the householder chose to name. A historian suspects that the count missed many lodgers, who often slept in shifts and paid no rates of their own."}
-    stem: [{type: paragraph, text: "Which finding, if true, would do the most to support the historian’s suspicion?"}]
+    stem: [{type: paragraph, text: "Taken as true, which finding would best support the historian’s suspicion?"}]
     answer:
       kind: choice
       order: shuffle
@@ -2004,7 +2004,7 @@ items:
     passage:
       - {type: paragraph, text: "A historian of books counted the pamphlets printed in one city over two decades. She points out that although religious pamphlets became a smaller part of the trade, this was not because fewer of them were printed: ______"}
       - {type: table, columns: ["Decade", "All pamphlets", "Religious pamphlets"], rows: [["1640s", "400", "240"], ["1650s", "900", "360"]]}
-    stem: [{type: paragraph, text: "Which ending do the data in the table support best?"}]
+    stem: [{type: paragraph, text: "Which ending uses the table to back up the claim that leads into the blank?"}]
     answer:
       kind: choice
       order: shuffle
@@ -2085,7 +2085,7 @@ items:
     tags: {lo: [], code: null}
     passage:
       - {type: paragraph, text: "A hardware shop on a busy street took down its faded board this spring and put up a large, bright sign, at some expense. Sales there had been flat for two years. The owner claims that the new sign over the door has brought in more customers."}
-    stem: [{type: paragraph, text: "Which finding, if true, would do the most to weaken the owner’s claim?"}]
+    stem: [{type: paragraph, text: "Taken as true, which finding would best weaken the owner’s claim?"}]
     answer:
       kind: choice
       order: shuffle
@@ -2105,7 +2105,7 @@ items:
     tags: {lo: [], code: null}
     passage:
       - {type: paragraph, text: "A portrait shows a merchant and his wife with a small child standing between them, the child’s hand resting on a fold of the wife’s skirt. The family has long said that the three sat for it together. Painters of that time varnished a picture only once the paint had dried right through, often a year or more after it was finished. An art historian argues that the child was added to this portrait long after the couple had been painted."}
-    stem: [{type: paragraph, text: "Which finding, if true, would do the most to support the historian’s argument?"}]
+    stem: [{type: paragraph, text: "Taken as true, which finding would best support the historian’s argument?"}]
     answer:
       kind: choice
       order: shuffle
@@ -2125,7 +2125,7 @@ items:
     tags: {lo: [], code: null}
     passage:
       - {type: paragraph, text: "Foxes in one city now let people come within a few paces of them. An ecologist argues that this boldness comes from being fed by residents."}
-    stem: [{type: paragraph, text: "Which finding, if true, would do the most to weaken the ecologist’s argument?"}]
+    stem: [{type: paragraph, text: "Taken as true, which finding would best weaken the ecologist’s argument?"}]
     answer:
       kind: choice
       order: shuffle
@@ -2166,7 +2166,7 @@ items:
     passage:
       - {type: paragraph, text: "A reviewer charged four e-book readers fully, left them overnight in a freezing shed and checked them in the morning. She reports that the one keeping the largest share of its charge was not the one with the most hours of reading left: ______"}
       - {type: table, columns: ["Reader", "Charge left (%)", "Hours of reading left"], rows: [["Finch", "92", "18"], ["Heron", "70", "25"], ["Lark", "81", "16"], ["Wren", "60", "12"]]}
-    stem: [{type: paragraph, text: "Which ending do the data in the table support best?"}]
+    stem: [{type: paragraph, text: "Which ending uses the table to back up the claim that leads into the blank?"}]
     answer:
       kind: choice
       order: shuffle
@@ -2207,7 +2207,7 @@ items:
     tags: {lo: [], code: null}
     passage:
       - {type: paragraph, text: "Members of one gym pay for a whole year at once, and they join, and so pay, in every month of the year. Gym owners have long noticed that people who pay in advance often come eagerly at first and then drift away, and the usual explanation is simply that good intentions weaken. An economist suspects something more particular: that what gets members through the door is the sting of a recent payment, which fades as the months pass."}
-    stem: [{type: paragraph, text: "Which finding, if true, would do the most to support the economist’s suspicion?"}]
+    stem: [{type: paragraph, text: "Taken as true, which finding would best support the economist’s suspicion?"}]
     answer:
       kind: choice
       order: shuffle
@@ -2227,7 +2227,7 @@ items:
     tags: {lo: [], code: null}
     passage:
       - {type: paragraph, text: "A row of ancient post holes crosses a hillside, pointing roughly to the place on the horizon where the sun rises at midsummer. There are eleven holes, spaced evenly over some sixty meters, and charcoal from two of them shows that the posts stood about four thousand years ago. No houses or graves have been found nearby to suggest what else the posts might have been for. An archaeologist argues that the line of posts was laid out to mark that sunrise."}
-    stem: [{type: paragraph, text: "Which finding, if true, would do the most to weaken the archaeologist’s argument?"}]
+    stem: [{type: paragraph, text: "Taken as true, which finding would best weaken the archaeologist’s argument?"}]
     answer:
       kind: choice
       order: shuffle
@@ -2247,7 +2247,7 @@ items:
     tags: {lo: [], code: null}
     passage:
       - {type: paragraph, text: "Some beetles roll balls of dung away from the pile in nearly straight lines, even on moonless nights. A zoologist proposes that they steer by the stars."}
-    stem: [{type: paragraph, text: "Which finding, if true, would do the most to support the zoologist’s proposal?"}]
+    stem: [{type: paragraph, text: "Taken as true, which finding would best support the zoologist’s proposal?"}]
     answer:
       kind: choice
       order: shuffle
@@ -2329,7 +2329,7 @@ items:
     tags: {lo: [], code: null}
     passage:
       - {type: paragraph, text: "People often ask their baker how to keep bread from going stale. One baker tells customers that a loaf stays soft longer wrapped in cloth than sealed in a plastic bag."}
-    stem: [{type: paragraph, text: "Which finding, if true, would do the most to weaken the baker’s statement?"}]
+    stem: [{type: paragraph, text: "Taken as true, which finding would best weaken the baker’s statement?"}]
     answer:
       kind: choice
       order: shuffle
@@ -2390,7 +2390,7 @@ items:
     tags: {lo: [], code: null}
     passage:
       - {type: paragraph, text: "The slow movement of one composer’s string quartet differs in style from the other three movements. A music historian believes that it was written some years after them, to replace an earlier slow movement."}
-    stem: [{type: paragraph, text: "Which finding, if true, would do the most to support the historian’s belief?"}]
+    stem: [{type: paragraph, text: "Taken as true, which finding would best support the historian’s belief?"}]
     answer:
       kind: choice
       order: shuffle
@@ -2411,7 +2411,7 @@ items:
     passage:
       - {type: paragraph, text: "Two neighboring towns recorded how much water households used. One fitted water meters at the start of 2019; the other fitted none. A planner says that the meters cut water use but that the effect had largely worn off by 2022: ______"}
       - {type: table, columns: ["Year", "Town with meters (liters per person per day)", "Town without (liters per person per day)"], rows: [["2018", "150", "152"], ["2019", "128", "151"], ["2020", "134", "150"], ["2022", "148", "151"]]}
-    stem: [{type: paragraph, text: "Which ending do the data in the table support best?"}]
+    stem: [{type: paragraph, text: "Which ending uses the table to back up the claim that leads into the blank?"}]
     answer:
       kind: choice
       order: shuffle
@@ -2451,7 +2451,7 @@ items:
     tags: {lo: [], code: null}
     passage:
       - {type: paragraph, text: "The males of one kind of lizard have bright blue throats, which they show off by raising their chins and bobbing their heads. A hawk can easily pick out the blue against gray rock. A zoologist argues that the color serves to attract mates."}
-    stem: [{type: paragraph, text: "Which finding, if true, would do the most to weaken the zoologist’s argument?"}]
+    stem: [{type: paragraph, text: "Taken as true, which finding would best weaken the zoologist’s argument?"}]
     answer:
       kind: choice
       order: shuffle
@@ -2512,7 +2512,7 @@ items:
     tags: {lo: [], code: null}
     passage:
       - {type: paragraph, text: "The tax lists of one upland village, where oats and sheep were nearly the whole living, name forty households in 1690 and only twenty-two in 1700. Harvests failed badly between those years, and the parish spent more on bread for the poor than it ever had before. It has generally been assumed that hunger and fever killed the missing families. The burial register for the decade is lost, so their deaths cannot be counted. A historian argues instead that most of them moved away."}
-    stem: [{type: paragraph, text: "Which finding, if true, would do the most to support the historian’s argument?"}]
+    stem: [{type: paragraph, text: "Taken as true, which finding would best support the historian’s argument?"}]
     answer:
       kind: choice
       order: shuffle

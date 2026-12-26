@@ -62,7 +62,7 @@ The key must follow from the text and must not be stated in it. If you can under
 
 ## `i-03` Command of evidence
 
-**Stems:** "Which finding, if true, would do the most to support the claim?" (or "weaken"); "Which quotation from the story best supports the claim?"; "Which use of the data in the table best supports the claim?"; "Which ending do the data in the table support best?" A table is a `table` block after the paragraph.
+**Stems:** "Taken as true, which finding would best support the claim?" (or "weaken"); "Which quotation from the story best supports the claim?"; "Which use of the data in the table best supports the claim?"; "Which ending uses the table to back up the claim that leads into the blank?" A table is a `table` block after the paragraph.
 
 > A student proposes that robins in her town start singing earlier on busy streets to get ahead of traffic noise, not because brighter streetlights wake them.
 

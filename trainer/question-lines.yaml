@@ -35,9 +35,9 @@ stem: # the whole stem, one paragraph
     new: "Which use of the data in the {shown} best weakens {claim}?"
     words: {shown: ["table", "graph", "chart"]}
   - old: "Which choice most effectively uses data from the table to complete the statement?"
-    new: "Which ending do the data in the table support best?"
+    new: "Which ending uses the table to back up the claim that leads into the blank?"
   - old: "Which finding, if true, would most directly {effect}?"
-    new: "Which finding, if true, would do the most to {effect}?"
+    new: "Taken as true, which finding would best {effect}?"
   - old: "Which quotation from {source} most effectively illustrates {view}?"
     new: "Which quotation from {source} best supports {view}?"
     words:
