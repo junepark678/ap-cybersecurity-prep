@@ -10,11 +10,9 @@ export function focusables(root: HTMLElement): HTMLElement[] {
  * Typing fields whose native editing wins over app shortcuts (DEC-64: "Native editing wins in typing fields") and
  * over the shell's context-menu suppression (ADR 0002 section 3): the response boxes, which carry
  * `data-native-context-menu="true"` (B3.5), and ordinary form fields. Shortcut dispatchers that would otherwise
- * consume a key (annotate, the line reader's arrows, #85 and #88) test the event target with `inNativeEditing`.
+ * consume a key (annotate, the line reader's arrows, #85 and #88) test the event target against it.
  */
 export const NATIVE_EDITING = '[data-native-context-menu="true"], input, textarea, select, [contenteditable="true"]';
-export const inNativeEditing = (target: EventTarget | null): boolean =>
-  !!target && typeof (target as Element).closest === 'function' && !!(target as Element).closest(NATIVE_EDITING);
 /** Only a response box keeps the webview's own context menu; the shell suppresses it everywhere else in a sitting. */
 export const allowsNativeContextMenu = (target: EventTarget | null): boolean =>
   !!target && typeof (target as Element).closest === 'function' && !!(target as Element).closest('[data-native-context-menu="true"]');

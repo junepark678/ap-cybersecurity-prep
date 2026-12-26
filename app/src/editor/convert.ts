@@ -1,6 +1,6 @@
 import type { Mark as PMMark, Node as PMNode } from 'prosemirror-model';
 import type { Mark, ResponseDoc } from '../contracts/session';
-import { clampIndent, MARKS, MAX_LENGTH, schema } from './schema';
+import { clampIndent, MARKS, schema } from './schema';
 
 type Run = ResponseDoc['paragraphs'][number]['runs'][number];
 
@@ -60,9 +60,6 @@ export function fromResponseDoc(value: ResponseDoc | null | undefined): PMNode {
 /** Plain text of a response, one line per paragraph (used for counting answered parts and in tests). */
 export const responseText = (doc: ResponseDoc): string =>
   doc.paragraphs.map(p => p.runs.map(run => run.text).join('')).join('\n');
-
-/** True when the response holds no more than the caps allow. */
-export const withinLimit = (doc: ResponseDoc): boolean => responseLength(doc) <= MAX_LENGTH;
 
 /**
  * Text the editor keeps: tab and printable characters. Line breaks become paragraph breaks before this point;

@@ -11,7 +11,6 @@ import path from 'node:path';
 
 /** The only public names the shell creates: `practice-attempt-YYYYMMDD-HHMMSS[-N].json`. */
 export const PUBLIC_NAME = /^practice-attempt-\d{8}-\d{6}(?:-\d+)?\.json$/;
-export const STAGING_NAME = /^\.practice-export-[0-9a-f]{16}$/;
 
 const gone = (error) => error?.code === 'ENOENT' || error?.code === 'ENOTDIR';
 
