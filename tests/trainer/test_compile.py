@@ -10,6 +10,7 @@ import pytest
 from apcy.trainer import cli, templates
 from apcy.trainer.compile import build, compile_packs, payload, pool
 from apcy.trainer.load import load
+from apcy.yamlio import load_yaml
 from conftest import ROOT, Tree, make_item
 
 SKILL = "sat-m-a-01"
@@ -37,12 +38,13 @@ def test_the_drills_compile_with_stable_ids_and_identical_bytes(tmp_path: Path) 
         if item["origin"]["kind"] == "drill" and item["origin"]["from"].startswith("drill-")
     }
     drills = sorted((ROOT / "study/drills").glob("unit-*/topic-*/items/q*.yaml"))
-    assert len(items) == len(drills) == 85
+    assert len(drills) == 85
     expected = {
         f"cy-{path.parts[-3].removeprefix('topic-').replace('.', '-')}-d{int(path.stem[1:]):02d}"
         for path in drills
     }
-    assert set(items) == expected
+    withdrawn = load_yaml(ROOT / "trainer/withdrawn.yaml")["withdrawn"]
+    assert set(items) == expected - {row["id"] for row in withdrawn}
     first = items["cy-1-1-d01"]
     assert first["skill"] == "cy-1-1" and first["origin"]["from"] == "drill-1-1-q01"
     assert [option["id"] for option in first["answer"]["options"]] == list("abcd")
