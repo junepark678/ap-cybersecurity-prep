@@ -136,16 +136,30 @@ items:
     passage: null
     stem:
       - type: paragraph
-        text: 'What is the area of the region inside both \(r = 1 + \cos\theta\) and \(r = 1 - \cos\theta\)? Give a decimal to three places.'
+        text: 'What is the area of the region inside both \(r = 1 + \cos\theta\) and \(r = 1 - \cos\theta\)?'
     answer:
-      kind: numeric
-      accept: ['0.712389']
-      tolerance: '0.001'
-      entry: plain
-      unit: null
-      near:
-        - {value: '0.356194', trap: wrong-region, feedback: 'This is one of two equal halves.'}
-        - {value: '0.178097', trap: wrong-region, feedback: 'This is one of four equal pieces.'}
+      kind: choice
+      order: shuffle
+      options:
+        - id: a
+          correct: true
+          content: [{type: math-inline, tex: '\frac{3\pi}{2} - 4'}]
+          feedback: 'On every ray the region ends at the curve nearer the pole, and there are four equal pieces.'
+        - id: b
+          correct: false
+          trap: wrong-region
+          content: [{type: math-inline, tex: '\frac{3\pi}{2} + 4'}]
+          feedback: 'This uses the curve farther from the pole on every ray. It is the area inside at least one of the curves.'
+        - id: c
+          correct: false
+          trap: wrong-region
+          content: [{type: math-inline, tex: '\frac{3\pi}{4} - 2'}]
+          feedback: 'This is one of two equal halves.'
+        - id: d
+          correct: false
+          trap: wrong-region
+          content: [{type: math-inline, tex: '\frac{3\pi}{4} + 2'}]
+          feedback: 'This is half of the area inside at least one of the curves. Inside both means inside the nearer curve on every ray.'
     explanation:
       - type: paragraph
         text: 'For \(0 \le \theta \le \frac{\pi}{2}\) the curve \(1 - \cos\theta\) is nearer the pole, and there are four equal pieces.'

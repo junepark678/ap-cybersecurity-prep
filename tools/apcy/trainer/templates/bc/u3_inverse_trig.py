@@ -14,6 +14,7 @@ the printed quotient close to its limit.
 
 from __future__ import annotations
 
+import itertools
 from fractions import Fraction
 from random import Random
 
@@ -29,7 +30,15 @@ from apcy.trainer.template import (
     plain_text,
     table,
 )
-from apcy.trainer.templates.bc._b549_draw import Asked, asked, over, shown
+from apcy.trainer.templates.bc._b549_draw import (
+    Asked,
+    asked,
+    offered,
+    over,
+    placed,
+    plain_squares,
+    shown,
+)
 from apcy.trainer.templates.bc._b549_read import fit, near
 from apcy.trainer.templates.bc._shared import drawn, nonzero, tidy, typed, unprinted, work
 
@@ -101,77 +110,325 @@ def _e_scaled(rng: Random) -> Draft:
     return _from_rows(rng, rows, BASIC)
 
 
+# The other forms offer slips on the printed function: a slip in the derivative of the inside, one
+# in its square and one in the rule, each alone and together.
+
+LOST = "no-inner-derivative"
+ROOT_SAID = {
+    "arctan": r"This is the rule for \(\arctan\), but the function is \(\arcsin\).",
+    "arcsin": r"This is the rule for \(\arcsin\), but the function is \(\arctan\).",
+}
+
+
+def _other_rule(rule: str) -> list:
+    other = "arcsin" if rule == "arctan" else "arctan"
+    return [(other, ROOT_SAID[other], "wrong-rule")]
+
+
+def _under(rule: str, squared: str) -> str:
+    return f"1 + {squared}" if rule == "arctan" else rf"\sqrt{{1 - {squared}}}"
+
+
+def _ratio(number: int, above: str, below: str) -> str:
+    """``number above / below``, the sign in front."""
+    sign = "-" if number < 0 else ""
+    return sign + over(mathwrite.term(abs(number), above), below)
+
+
+SIGNED = "This has a minus sign that the rule does not give."
+
+
+def _slipped(rng: Random, function: str, correct: dict, slips: dict, render, note: str) -> Draft:
+    """The key and three of the options that hold one slip or two, placed so that neither the
+    look of an option nor its likeness to the others says which is the key."""
+    tidy(function)
+    key = render(correct)
+    tidy(key)
+    signed_key = key.startswith("-")
+    listed = [(name, *row) for name, rows in slips.items() for row in rows]
+    if not signed_key:
+        listed.append(("sign", True, SIGNED, "wrong-rule"))
+    pool = []
+    for count in (1, 2):
+        for held in itertools.combinations(listed, count):
+            if len({name for name, *_ in held}) != count:
+                continue
+            values = dict(correct) | {name: value for name, value, *_ in held}
+            tex = render(values)
+            if values.get("sign"):
+                tex = tex[1:] if tex.startswith("-") else f"-{tex}"
+            if not mathwrite.faults(tex):
+                pool.append((tex, " ".join(row[2] for row in held), held[0][3]))
+    stem = [DEFINED, shown(f"f(x) = {function}"), WHICH]
+    return offered(
+        stem,
+        key,
+        "The rule for this inverse function, times the derivative of the inside.",
+        placed(rng, key, pool),
+        [note, shown(f"f'(x) = {key}")],
+    )
+
+
 def _m_inside(rng: Random) -> Draft:
-    """arctan and arcsin of x^n and of e^{kx}."""
+    """arctan or arcsin of x^n or of e^{kx}."""
+    rule = rng.choice(("arctan", "arcsin"))
     n, k, c = rng.randint(2, 7), rng.randint(2, 7), rng.randint(1, 5)
-    if (n, c) == (3, 1):
-        raise Reject("the sheet's worked example")
     front = "" if c == 1 else str(c)
-    rows = []
-    for inside, slope, squared in (
-        (power("x", n), mathwrite.term(c * n, power("x", n - 1)), power("x", 2 * n)),
-        (f"e^{{{k}x}}", mathwrite.term(c * k, f"e^{{{k}x}}"), f"e^{{{2 * k}x}}"),
-    ):
-        rows.append((front + call("arctan", inside), over(slope, f"1 + {squared}")))
-        rows.append((front + call("arcsin", inside), over(slope, rf"\sqrt{{1 - {squared}}}")))
-    return _from_rows(rng, rows, BASIC)
+    if rng.random() < 0.5:
+        if (n, c) == (3, 1):
+            raise Reject("the sheet's worked example")
+        inside = power("x", n)
+        correct = {"inner": (c * n, power("x", n - 1)), "square": power("x", 2 * n)}
+        said = rf"The derivative of \({inside}\) is \({mathwrite.term(n, power('x', n - 1))}\)."
+        inner = [
+            ((c, ""), NO_CHAIN, LOST),
+            ((c * n, power("x", n)), f"{said} The power goes down by 1.", LOST),
+            ((c, power("x", n - 1)), f"{said} The {n} is missing.", LOST),
+            (
+                (c * n, power("x", 2 * n - 1)),
+                "This multiplies by the inside as well as by its derivative.",
+                "wrong-rule",
+            ),
+        ]
+        square = [
+            (power("x", n), "The whole of the inside is squared under the line.", "half-squared"),
+            (
+                f"2{power('x', n)}",
+                "Squaring the inside is not the same as doubling it.",
+                "half-squared",
+            ),
+            (
+                power("x", n + 2),
+                "The square of a power doubles the exponent. It does not add 2 to it.",
+                "half-squared",
+            ),
+        ]
+        if n == 2:
+            square = square[:2]
+        else:
+            square.append((power("x", n * n), "The square doubles the exponent.", "half-squared"))
+    else:
+        inside = f"e^{{{k}x}}"
+        correct = {"inner": (c * k, inside), "square": f"e^{{{2 * k}x}}"}
+        said = rf"The derivative of \({inside}\) is \({k}{inside}\)."
+        inner = [
+            ((c, ""), NO_CHAIN, LOST),
+            ((c, inside), f"{said} The {k} is missing.", LOST),
+            ((c * k, ""), f"{said} The exponential stays.", LOST),
+            (
+                (c * k, f"e^{{{2 * k}x}}"),
+                "This multiplies by the inside as well as by its derivative.",
+                "wrong-rule",
+            ),
+        ]
+        square = [
+            (inside, "The whole of the inside is squared under the line.", "half-squared"),
+            (f"2{inside}", "Squaring the inside is not the same as doubling it.", "half-squared"),
+        ]
+    correct["rule"] = rule
+
+    def render(v: dict) -> str:
+        number, factor = v["inner"]
+        return over(mathwrite.term(number, factor), _under(v["rule"], v["square"]))
+
+    slips = {"inner": inner, "square": square, "rule": _other_rule(rule)}
+    return _slipped(rng, front + call(rule, inside), correct, slips, render, BASIC)
 
 
 def _m_product(rng: Random) -> Draft:
     """arctan(kx) or arcsin(kx), times a power of x or over it."""
+    rule = rng.choice(("arctan", "arcsin"))
     n, k = rng.randint(1, 5), rng.randint(2, 9)
     kx, xn = mathwrite.term(k, "x"), power("x", n)
-    rows = []
-    for name, under in (
-        ("arctan", f"1 + {k * k}x^{{2}}"),
-        ("arcsin", rf"\sqrt{{1 - {k * k}x^{{2}}}}"),
-    ):
-        f = call(name, kx)
-        wrapped = rf"\left({under}\right)" if name == "arctan" else under
-        first = mathwrite.term(n, (power("x", n - 1) if n > 1 else "") + f)
-        rows.append((xn + f, f"{first} + {over(mathwrite.term(k, xn), under)}"))
-        rows.append(
+    f = call(rule, kx)
+    quotient = rng.random() < 0.5
+    correct = {
+        "inner": k,
+        "square": mathwrite.term(k * k, "x^{2}"),
+        "rule": rule,
+        "joined": "right",
+    }
+    lower = power("x", n - 1) if n > 1 else ""
+
+    def render(v: dict) -> str:
+        under = _under(v["rule"], v["square"])
+        wrapped = rf"\left({under}\right)" if v["rule"] == "arctan" else under
+        number = v["inner"]
+        if quotient:
+            second = over(mathwrite.term(n, f), power("x", n + 1))
+            if v["joined"] == "multiplied":
+                return "-" + over(mathwrite.term(n * number, ""), power("x", n + 1) + wrapped)
+            first = over(str(number), xn + wrapped)
+            return f"{first} + {second}" if v["joined"] == "sign" else f"{first} - {second}"
+        first = mathwrite.term(n, lower + f)
+        second = over(mathwrite.term(number, xn), under)
+        if v["joined"] == "multiplied":
+            return over(mathwrite.term(n * number, lower), under)
+        return f"{first} - {second}" if v["joined"] == "sign" else f"{first} + {second}"
+
+    rulename = "quotient" if quotient else "product"
+    slips = {
+        "inner": [
+            (1, rf"The derivative of the inside, {k}, is missing.", LOST),
+            (k * k, rf"The derivative of the inside is {k}. It is not squared.", LOST),
+        ],
+        "square": [
             (
-                over(f, xn),
-                f"{over(str(k), xn + wrapped)} - {over(mathwrite.term(n, f), power('x', n + 1))}",
-            )
-        )
-    return _from_rows(rng, rows, BASIC + " A product or a quotient needs its rule first.")
+                mathwrite.term(k, "x^{2}"),
+                rf"The {k} is inside, so it is squared too.",
+                "half-squared",
+            ),
+            (mathwrite.term(k, "x"), "The inside is squared under the line.", "half-squared"),
+            ("x^{2}", rf"The inside is \({kx}\), and its {k} was left out.", "half-squared"),
+        ],
+        "rule": _other_rule(rule),
+        "joined": [
+            (
+                "multiplied",
+                f"This multiplies the two derivatives. The {rulename} rule adds two terms.",
+                "wrong-rule",
+            ),
+            ("sign", f"The sign between the terms of the {rulename} rule is wrong.", "wrong-rule"),
+        ],
+    }
+    function = over(f, xn) if quotient else xn + f
+    return _slipped(
+        rng,
+        function,
+        correct,
+        slips,
+        render,
+        BASIC + " A product or a quotient needs its rule first.",
+    )
 
 
 def _h_outer(rng: Random) -> Draft:
-    """arctan(kx) and arcsin(kx), raised to a power or inside a logarithm."""
+    """arctan(kx) or arcsin(kx), raised to a power or inside a logarithm."""
+    rule = rng.choice(("arctan", "arcsin"))
     k, n = rng.randint(2, 9), rng.randint(2, 5)
     kx = mathwrite.term(k, "x")
-    rows = []
-    for name, under in (
-        ("arctan", f"1 + {k * k}x^{{2}}"),
-        ("arcsin", rf"\sqrt{{1 - {k * k}x^{{2}}}}"),
-    ):
-        f = call(name, kx)
-        inside = rf"\left({f}\right)"
-        raised = f"{inside}^{{{n}}}"
-        lowered = inside[len(r"\left(") : -len(r"\right)")] if n == 2 else f"{inside}^{{{n - 1}}}"
-        rows.append((raised, over(mathwrite.term(n * k, lowered), under)))
-        wrapped = rf"\left({under}\right)" if name == "arctan" else under
-        rows.append((rf"\ln{inside}", over(str(k), wrapped + f)))
-    return _from_rows(rng, rows, BASIC + " The outer function comes first.")
+    raised = rng.random() < 0.5
+    f = call(rule, kx)
+    inside = rf"\left({f}\right)"
+    correct = {"inner": k, "square": mathwrite.term(k * k, "x^{2}"), "rule": rule, "outer": "right"}
+
+    def bare(exponent: int) -> str:
+        if exponent == 0:
+            return ""
+        return f if exponent == 1 else f"{inside}^{{{exponent}}}"
+
+    def render(v: dict) -> str:
+        under = _under(v["rule"], v["square"])
+        wrapped = rf"\left({under}\right)" if v["rule"] == "arctan" else under
+        number = v["inner"]
+        if v["outer"] == "none":
+            return over(str(number), under)
+        if raised:
+            exponent = n if v["outer"] == "kept" else n - 1
+            factor = number if v["outer"] == "dropped" else n * number
+            return over(mathwrite.term(factor, bare(exponent)), under)
+        if v["outer"] == "kept":
+            return over(mathwrite.term(number, f), under)
+        return over(str(number), wrapped + f)
+
+    if raised:
+        outer = [
+            ("none", "The power rule for the outer function is missing.", "wrong-rule"),
+            ("kept", "The power goes down by 1.", "wrong-rule"),
+            ("dropped", f"The {n} from the power rule is missing.", "wrong-rule"),
+        ]
+        function = f"{inside}^{{{n}}}"
+    else:
+        outer = [
+            ("none", r"The derivative of \(\ln\) is missing: divide by the inside.", "wrong-rule"),
+            (
+                "kept",
+                r"The derivative of \(\ln u\) is \(\frac{u'}{u}\): divide by u.",
+                "wrong-rule",
+            ),
+        ]
+        function = rf"\ln{inside}"
+    slips = {
+        "inner": [
+            (1, rf"The derivative of \({kx}\), which is {k}, is missing.", LOST),
+            (k * k, rf"The derivative of \({kx}\) is {k}, not its square.", LOST),
+        ],
+        "square": [
+            (
+                mathwrite.term(k, "x^{2}"),
+                rf"The {k} is inside, so it is squared too.",
+                "half-squared",
+            ),
+            (mathwrite.term(k, "x"), "The inside is squared under the line.", "half-squared"),
+            (mathwrite.term(2 * k, "x"), "Squaring is not doubling.", "half-squared"),
+        ],
+        "rule": _other_rule(rule),
+        "outer": outer,
+    }
+    return _slipped(
+        rng, function, correct, slips, render, BASIC + " The outer function comes first."
+    )
 
 
 def _h_inner(rng: Random) -> Draft:
-    """arctan and arcsin of the root of kx and of e^{-kx}."""
+    """arctan or arcsin of the root of kx or of e^{-kx}."""
+    rule = rng.choice(("arctan", "arcsin"))
     k = rng.randint(2, 30)
     kx = mathwrite.term(k, "x")
     root = rf"\sqrt{{{kx}}}"
-    fall, twice = f"e^{{-{k}x}}", f"e^{{-{2 * k}x}}"
-    top = mathwrite.term(k, fall)
-    rows = [
-        (call("arctan", root), over(str(k), rf"2{root}\left(1 + {kx}\right)")),
-        (call("arcsin", root), over(str(k), rf"2{root}\sqrt{{1 - {kx}}}")),
-        (call("arctan", fall), "-" + over(top, f"1 + {twice}")),
-        (call("arcsin", fall), "-" + over(top, rf"\sqrt{{1 - {twice}}}")),
-    ]
-    return _from_rows(rng, rows, BASIC)
+    if rng.random() < 0.5:
+        inside = root
+        # An even factor takes the 2 of the root's derivative with it.
+        halved = (k // 2, "", root) if k % 2 == 0 else (k, "", rf"2{root}")
+        correct = {"inner": halved, "square": kx}
+        said = rf"The derivative of \({root}\) is \(\frac{{{k}}}{{2{root}}}\)."
+        inner = [
+            ((1, "", rf"2{root}"), f"{said} The {k} is missing.", LOST),
+            ((k, "", root), f"{said} The one half is missing.", LOST),
+            ((1, "", ""), NO_CHAIN, LOST),
+        ]
+        square = [
+            (
+                root,
+                r"The inside is squared under the line, which gives \(" + kx + r"\).",
+                "half-squared",
+            ),
+            (
+                mathwrite.term(k * k, "x^{2}"),
+                "The square of a root is what stands under the root.",
+                "half-squared",
+            ),
+            (f"2{root}", "Squaring is not doubling.", "half-squared"),
+        ]
+        function = call(rule, root)
+    else:
+        if k > 9:
+            raise Reject("a heavy exponent")
+        inside = f"e^{{-{k}x}}"
+        correct = {"inner": (-k, inside, ""), "square": f"e^{{-{2 * k}x}}"}
+        said = rf"The derivative of \({inside}\) is \(-{k}{inside}\)."
+        inner = [
+            ((-1, inside, ""), f"{said} The {k} is missing.", LOST),
+            ((k, inside, ""), f"{said} The minus sign is missing.", LOST),
+            ((-k, "", ""), f"{said} The exponential stays.", LOST),
+        ]
+        square = [
+            (inside, "The whole of the inside is squared under the line.", "half-squared"),
+            (f"2{inside}", "Squaring the inside is not the same as doubling it.", "half-squared"),
+        ]
+        function = call(rule, inside)
+    correct["rule"] = rule
+
+    def render(v: dict) -> str:
+        number, above, below = v["inner"]
+        under = _under(v["rule"], v["square"])
+        if below:
+            wrapped = rf"\left({under}\right)" if v["rule"] == "arctan" else under
+            under = below + wrapped
+        return _ratio(number, above, under)
+
+    slips = {"inner": inner, "square": square, "rule": _other_rule(rule)}
+    return _slipped(rng, function, correct, slips, render, BASIC)
 
 
 CHOICE_FORMS = {
@@ -280,7 +537,7 @@ def _e_tangent(rng: Random) -> Draft:
 
 def _m_root(rng: Random) -> Draft:
     """c arctan of a root or of a square, at a point."""
-    n, c = rng.randint(2, 6), rng.randint(1, 6)
+    n, c = rng.randint(2, 3), rng.randint(1, 6)
     front = "" if c == 1 else str(c)
     if rng.random() < 0.5:
         at, function = n * n, front + call("arctan", r"\sqrt{x}")
@@ -329,7 +586,7 @@ def _m_table(rng: Random) -> Draft:
         if name == "arctan":
             values[x] = (nonzero(rng, -5, 5), nonzero(rng, -9, 9))
         else:
-            p, _, q = rng.choice(TRIPLES)
+            p, _, q = rng.choice(TRIPLES[:4])
             values[x] = (Fraction(rng.choice((-1, 1)) * p, q), nonzero(rng, -9, 9))
     a = rng.choice((1, 2, 3))
     value, slope = values[a]
@@ -370,7 +627,7 @@ def _m_table(rng: Random) -> Draft:
             r"By the chain rule the rule for the inverse function takes \(f(x)\) and is "
             r"multiplied by \(f'(x)\).",
             rf"h'({a}) = "
-            + (
+            + plain_squares(
                 over(str(slope), rf"1 + \left({_fraction(value)}\right)^{{2}}")
                 if name == "arctan"
                 else over(str(slope), rf"\sqrt{{1 - \left({_fraction(value)}\right)^{{2}}}}")
@@ -446,10 +703,10 @@ def _h_limit(rng: Random) -> Draft:
 
 def _h_second(rng: Random) -> Draft:
     """The second derivative of arctan(kx) or arcsin(kx)."""
-    k = rng.randint(1, 6)
+    k = rng.randint(1, 5)
     kx = mathwrite.term(k, "x")
     if rng.random() < 0.6:
-        p = rng.choice((-4, -3, -2, -1, 1, 2, 3, 4))
+        p = rng.choice((-3, -2, -1, 1, 2, 3))
         at = Fraction(p, k)
         function = call("arctan", kx)
         key = Fraction(-2 * p * k * k, (1 + p * p) ** 2)
@@ -469,7 +726,7 @@ def _h_second(rng: Random) -> Draft:
             ),
         ]
     else:
-        p, r, q = rng.choice(TRIPLES)
+        p, r, q = rng.choice(TRIPLES[:2])
         at = Fraction(p, q * k)
         function = call("arcsin", kx)
         key = Fraction(k * k * p * q * q, r**3)

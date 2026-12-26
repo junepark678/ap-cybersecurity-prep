@@ -7,7 +7,7 @@ key_idea:
   - type: paragraph
     text: 'Find the angles that trace the region exactly once. Zeros of \(r\) mark the ends of a petal or a loop, and a negative \(r\) plots on the opposite side of the pole.'
   - type: paragraph
-    text: 'Then integrate half of \(r^{2}\) over those angles. With symmetry you may take one of two matching halves and drop the \(\frac{1}{2}\).'
+    text: 'Then integrate half of \(r^{2}\) over those angles. With symmetry you may take one of two matching halves and drop the \(\frac{1}{2}\). If no option has your limits, look for a symmetric half.'
   - type: math-display
     tex: 'A = \frac{1}{2}\int_{\alpha}^{\beta} r^{2} \, d\theta'
 worked:

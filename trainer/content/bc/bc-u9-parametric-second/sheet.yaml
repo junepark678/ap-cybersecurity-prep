@@ -52,5 +52,5 @@ traps:
   - id: wrong-point
     wrong: 'Put a coordinate where the time belongs.'
     right: 'Find \(t\) from the point, then use that \(t\).'
-checks: [bc-u9-parametric-second-s03, bc-u9-parametric-second-s04]
+checks: [bc-u9-parametric-second-s03, bc-u9-parametric-second-s05]
 see_also: []

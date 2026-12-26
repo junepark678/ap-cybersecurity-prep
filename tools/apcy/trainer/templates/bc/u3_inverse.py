@@ -1,10 +1,13 @@
 r"""Variants for Calculus BC, ``bc-u3-inverse``: the derivative of an inverse function.
 
-``t1`` asks for g'(x), g the inverse of f, as a formula: from a formula for f or from a rule that
-f' follows (medium), and from harder rules (hard). Each question has four related functions, and
-their four inverses' derivatives are the options. ``t2`` asks for a number: g' at a point from a
-table or from single values (easy), where the point must be found or through tangent lines
-(medium), and a product or a composite that holds g (hard). ``draw`` uses g'(f(a)) = 1/f'(a).
+``t1`` asks for a formula, g the inverse of f. At medium: g'(x) from a formula for f, with the
+answers of four related formulas as options; and g'(x) or g'(f(x)) from a rule that f' follows,
+where the options are 1 over the rule and the rule itself, each with x and with f(x). Every rule
+has its reciprocal in the list, so neither way up, and neither of the two questions, is the
+likelier one from the options. At hard: h(x) = g(x^n) or (g(x))^n, crossed with the way up of g'.
+``t2`` asks for a number: g' at a point from a table or from single values (easy), where the
+point must be found or through tangent lines (medium), and a product or a composite that holds g
+(hard). ``draw`` uses g'(f(a)) = 1/f'(a).
 
 The solvers read only the print and do not use that rule. They invert f, or a local model of it,
 numerically and differentiate the inverse; for a rule that f' follows they step f itself a little
@@ -14,6 +17,7 @@ way to both sides of a point and divide the step in x by the step in f.
 from __future__ import annotations
 
 import re
+from dataclasses import dataclass, replace
 from fractions import Fraction
 from random import Random
 
@@ -29,7 +33,15 @@ from apcy.trainer.template import (
     plain_text,
     table,
 )
-from apcy.trainer.templates.bc._b549_draw import Asked, asked, shown
+from apcy.trainer.templates.bc._b549_draw import (
+    Asked,
+    along,
+    apart,
+    asked,
+    group,
+    offered,
+    shown,
+)
 from apcy.trainer.templates.bc._b549_read import fit, near
 from apcy.trainer.templates.bc._shared import drawn, nonzero, tidy, typed, unprinted, work
 
@@ -42,6 +54,8 @@ RATE = (
     r"the equation below holds for every \(x\)."
 )
 WHICH = r"Which of these is \(g'(x)\)?"
+WHICH_H = r"Which of these is \(h'(x)\)?"
+COMPOSED = r"Let \(h(x) = g\left({}\right)\)."
 TABLE = (
     r"The function \(f\) is increasing and differentiable, and \(g\) is its inverse. The table "
     r"gives values of \(f\) and \(f'\)."
@@ -53,7 +67,7 @@ def frac(top: str, bottom: str) -> str:
     return rf"\frac{{{top}}}{{{bottom}}}"
 
 
-# -- t1: which is g'(x) --------------------------------------------------------
+# -- t1: which is g'(x), or h'(x) for an h that holds g ------------------------
 
 
 def _from_rows(rng: Random, lead: str, rows: list, note: str) -> Draft:
@@ -102,52 +116,295 @@ def _m_formula(rng: Random) -> Draft:
     return _from_rows(rng, DEFINED, rows, note)
 
 
+@dataclass(frozen=True)
+class Form:
+    """``coefficient x^power above / below``, with ``above`` and ``below`` printed factors that
+    are sums where ``sums`` says so."""
+
+    coefficient: Fraction = Fraction(1)
+    power: int = 0
+    above: str = ""
+    below: str = ""
+    sums: tuple = (False, False)
+    held: str = ""
+
+    def times(self, coefficient: int, power: int) -> Form:
+        return replace(self, coefficient=self.coefficient * coefficient, power=self.power + power)
+
+    def turned(self) -> Form:
+        """1 over this."""
+        return Form(1 / self.coefficient, -self.power, self.below, self.above, self.sums[::-1])
+
+    def tex(self) -> str:
+        sides = []
+        for number, power, held, body, is_sum in (
+            (
+                abs(self.coefficient.numerator),
+                max(self.power, 0),
+                self.held,
+                self.above,
+                self.sums[0],
+            ),
+            (self.coefficient.denominator, max(-self.power, 0), "", self.below, self.sums[1]),
+        ):
+            head = ("" if number == 1 else str(number)) + (
+                mathwrite.power("x", power) if power else ""
+            )
+            if held:
+                head += (r" \cdot " if head.endswith("x") else "") + held
+            if body and head and is_sum:
+                body = group(body)
+            sides.append(head + body or "1")
+        top, bottom = sides
+        sign = "-" if self.coefficient < 0 else ""
+        return sign + (top if bottom == "1" else frac(top, bottom))
+
+
+def _shapes(k: int) -> dict:
+    """The rules f' = r(f) that are asked. Each name leads to ``(rule, over)``: r printed with
+    ``u(p)`` for f to the power p, and 1 / r(x^n) as a ``Form``. Every rule comes with its
+    reciprocal, so that neither way up is the likelier key."""
+
+    def x(p: int) -> str:
+        return mathwrite.power("x", p)
+
+    def plus(n: int, p: int = 1) -> str:
+        return f"{x(n * p)} + {k}"
+
+    def both(n: int) -> str:
+        return f"{x(2 * n)} + {k}{x(n)}"
+
+    def root(tex: str) -> str:
+        return rf"\sqrt{{{tex}}}"
+
+    def under(tex: str) -> str:
+        return frac("1", tex)
+
+    one = Fraction(1)
+    pairs = {}
+
+    def pair(name: str, rule, flipped, over) -> None:
+        pairs[name] = (rule, over)
+        pairs[f"under {name}"] = (flipped, lambda n: over(n).turned())
+
+    for name, rule, form in (
+        ("and", lambda u: f"{u(1)} + {k}", lambda n: (plus(n), True)),
+        ("square and", lambda u: f"{u(2)} + {k}", lambda n: (plus(n, 2), True)),
+        ("cube and", lambda u: f"{u(3)} + {k}", lambda n: (plus(n, 3), True)),
+        ("both", lambda u: f"{u(2)} + {k}{u(1)}", lambda n: (both(n), True)),
+        (
+            "root and",
+            lambda u: rf"\sqrt{{{u(1)}}} + {k}",
+            lambda n: (rf"\sqrt{{{x(n)}}} + {k}", True),
+        ),
+        ("root of and", lambda u: root(f"{u(1)} + {k}"), lambda n: (root(plus(n)), False)),
+        (
+            "root of square and",
+            lambda u: root(f"{u(2)} + {k}"),
+            lambda n: (root(plus(n, 2)), False),
+        ),
+        (
+            "root of both",
+            lambda u: root(f"{u(2)} + {k}{u(1)}"),
+            lambda n: (root(both(n)), False),
+        ),
+        ("root of times", lambda u: root(f"{k}{u(1)}"), lambda n: (root(f"{k}{x(n)}"), False)),
+    ):
+        pair(
+            name,
+            rule,
+            lambda u, rule=rule: under(rule(u)),
+            lambda n, form=form: Form(below=form(n)[0], sums=(False, form(n)[1])),
+        )
+    for name, rule, flipped, over in (
+        (
+            "times",
+            lambda u: f"{k}{u(1)}",
+            lambda u: under(f"{k}{u(1)}"),
+            lambda n: Form(Fraction(1, k), -n),
+        ),
+        (
+            "times square",
+            lambda u: f"{k}{u(2)}",
+            lambda u: under(f"{k}{u(2)}"),
+            lambda n: Form(Fraction(1, k), -2 * n),
+        ),
+        (
+            "over",
+            lambda u: frac(str(k), u(1)),
+            lambda u: frac(u(1), str(k)),
+            lambda n: Form(Fraction(1, k), n),
+        ),
+        (
+            "over square",
+            lambda u: frac(str(k), u(2)),
+            lambda u: frac(u(2), str(k)),
+            lambda n: Form(Fraction(1, k), 2 * n),
+        ),
+        (
+            "share",
+            lambda u: frac(u(1), f"{u(1)} + {k}"),
+            lambda u: frac(f"{u(1)} + {k}", u(1)),
+            lambda n: Form(one, -n, plus(n), "", (True, False)),
+        ),
+        (
+            "square share",
+            lambda u: frac(u(1), f"{u(2)} + {k}"),
+            lambda u: frac(f"{u(2)} + {k}", u(1)),
+            lambda n: Form(one, -n, plus(n, 2), "", (True, False)),
+        ),
+        (
+            "power",
+            lambda u: f"e^{{{k}{u(1)}}}",
+            lambda u: f"e^{{-{k}{u(1)}}}",
+            lambda n: Form(above=f"e^{{-{k}{x(n)}}}"),
+        ),
+    ):
+        pairs[name] = (rule, over)
+        turned = (
+            (lambda n, over=over, name=name: Form(above=f"e^{{{k}{x(n)}}}"))
+            if name == "power"
+            else (lambda n, over=over: over(n).turned())
+        )
+        pairs[f"under {name}"] = (flipped, turned)
+    return pairs
+
+
+def _of(u: str):
+    """f to the power p, for the argument ``u`` of f."""
+
+    def shown_power(p: int) -> str:
+        return f"f({u})" if p == 1 else mathwrite.power(rf"\left(f({u})\right)", p)
+
+    return shown_power
+
+
+def _rate_shape(rng: Random) -> tuple:
+    """A rule and its reciprocal: ``(name, rule, over, turned rule, turned over)``."""
+    k = rng.randint(2, 6) if rng.random() < 0.5 else rng.randint(7, 24)
+    shapes = _shapes(k)
+    name = rng.choice(tuple(shapes))
+    if "power" in name and k > 9:
+        raise Reject("a heavy exponent")
+    partner = name[len("under ") :] if name.startswith("under ") else f"under {name}"
+    rule, over = shapes[name]
+    turned_rule, turned = shapes[partner]
+    return name, rule, over, turned_rule, turned
+
+
 RATE_NOTE = (
     r"\(g'(x) = \frac{1}{f'(g(x))}\), and \(f(g(x)) = x\): write the right side with \(x\) in "
     r"place of \(f(x)\), then take 1 over it."
 )
+UNTURNED = r"This is \(f'\) there. The derivative of \(g\) is 1 over it."
+AT_X = r"This reads \(f'\) at \(x\). It is read at \(g(x)\), where \(f\) equals \(x\)."
+AT_G = (
+    r"This is the slope of \(g\) at \(x\). The question asks for it at \(f(x)\), where the slope "
+    r"of \(f\) is \(f'(x)\)."
+)
+WHICH_AT_F = r"Which of these is \(g'(f(x))\)?"
 
 
 def _m_rate(rng: Random) -> Draft:
-    """f' = f^2 + k, f + k, k f^2 or k f."""
-    k = rng.randint(2, 24)
-    rows = [
-        (rf"f'(x) = \left(f(x)\right)^{{2}} + {k}", frac("1", f"x^{{2}} + {k}")),
-        (rf"f'(x) = f(x) + {k}", frac("1", f"x + {k}")),
-        (rf"f'(x) = {k}\left(f(x)\right)^{{2}}", frac("1", f"{k}x^{{2}}")),
-        (rf"f'(x) = {k}f(x)", frac("1", f"{k}x")),
+    """f' = r(f): g'(x), or g'(f(x)). The options are 1 over r and r itself, each with x and with
+    f(x), so that the question line and the printed rule together pick one."""
+    name, rule, over, turned_rule, turned = _rate_shape(rng)
+    at_f = rng.random() < 0.5
+    printed = rule(_of("x"))
+    in_x = (over(1).tex(), turned(1).tex())  # 1 / r(x), r(x)
+    in_f = (turned_rule(_of("x")), printed)  # 1 / r(f(x)), r(f(x))
+    options = {(0, 0): in_x[0], (1, 0): in_x[1], (0, 1): in_f[0], (1, 1): in_f[1]}
+    right = (0, int(at_f))
+    wrong = []
+    for (turned, point), tex in options.items():
+        if (turned, point) == right:
+            continue
+        said, trap = [], None
+        if point != right[1]:
+            said.append(AT_G if at_f else AT_X)
+            trap = "wrong-point"
+        if turned:
+            said.append(UNTURNED)
+            trap = trap or "no-reciprocal"
+        wrong.append((tex, " ".join(said), trap))
+    for tex in in_x:
+        tidy(tex)
+    apart(in_x, along())
+    return offered(
+        [RATE, shown(f"f'(x) = {printed}"), WHICH_AT_F if at_f else WHICH],
+        options[right],
+        "This is 1 over the derivative of f, taken at the input that the question needs.",
+        wrong,
+        [
+            r"\(f(g(x)) = x\) and \(g(f(x)) = x\), so \(g'(f(x)) = \frac{1}{f'(x)}\)."
+            if at_f
+            else RATE_NOTE,
+            shown(rf"g'({'f(x)' if at_f else 'x'}) = {options[right]}"),
+        ],
+        identity=f"rate {name} {at_f}",
+    )
+
+
+def _h_composed(rng: Random) -> Draft:
+    """h(x) = g(x^n) or (g(x))^n. The options cross the two with the way up of g', so the two
+    questions share their options; now and then one derivative is left out instead."""
+    name, rule, over, _, turned = _rate_shape(rng)
+    printed = rule(_of("x"))
+    n = rng.choice((2, 3))
+    outside = rng.random() < 0.5
+    inside = mathwrite.power("x", n)
+    of_g = "g(x)" if n == 2 else mathwrite.power(r"\left(g(x)\right)", n - 1)
+
+    def option(out: bool, turn: bool) -> str:
+        form = turned if turn else over
+        if out:
+            return replace(form(1).times(n, 0), held=of_g).tex()
+        return form(n).times(n, n - 1).tex()
+
+    said_place = {
+        True: rf"This is for \(\left(g(x)\right)^{{{n}}}\), where the power is outside \(g\).",
+        False: rf"This is for \(g\left({inside}\right)\), where the power is inside \(g\).",
+    }
+    said_turned = r"\(g'\) is 1 over \(f'\), and here it is not turned upside down."
+    wrong = [
+        (option(outside, True), said_turned, "no-reciprocal"),
+        (option(not outside, False), said_place[not outside], "missing-rule"),
+        (option(not outside, True), f"{said_place[not outside]} {said_turned}", "no-reciprocal"),
     ]
-    return _from_rows(rng, RATE, rows, RATE_NOTE)
+    if rng.random() < 0.3:
+        lost = Form(Fraction(n), held=of_g).tex() if outside else over(n).tex()
+        wrong[rng.randrange(3)] = (
+            lost,
+            "The chain rule has two factors, and one is missing.",
+            "missing-rule",
+        )
+    key = option(outside, False)
+    plain = [t.replace("g(x)", "w") for t in (key, *(w[0] for w in wrong))]
+    for tex in plain:
+        tidy(tex)
+    function = rf"Let \(h(x) = \left(g(x)\right)^{{{n}}}\)." if outside else COMPOSED.format(inside)
+    if outside:
+        first = (
+            rf"\(h'(x) = {n}{of_g} \cdot g'(x)\), and \(g'(x) = \frac{{1}}{{f'(g(x))}}\), with "
+            r"\(f(g(x)) = x\)."
+        )
+    else:
+        first = (
+            rf"\(h'(x) = g'\left({inside}\right) \cdot "
+            rf"{mathwrite.term(n, mathwrite.power('x', n - 1))}\), and "
+            rf"\(f\left(g\left({inside}\right)\right) = {inside}\)."
+        )
+    return offered(
+        [RATE, shown(f"f'(x) = {printed}"), function, WHICH_H],
+        key,
+        "The outer derivative is taken at the inside, times the derivative of the inside.",
+        wrong,
+        [first, shown(rf"h'(x) = {key}")],
+        identity=f"composed {name} {n} {outside}",
+    )
 
 
-def _h_rate(rng: Random) -> Draft:
-    """f' = e^{kf}, k/f, 1/(f^2 + k) or f/(f + k)."""
-    k = rng.randint(2, 24)
-    rows = [
-        (rf"f'(x) = e^{{{k}f(x)}}", rf"e^{{-{k}x}}"),
-        (rf"f'(x) = \frac{{{k}}}{{f(x)}}", frac("x", str(k))),
-        (rf"f'(x) = \frac{{1}}{{\left(f(x)\right)^{{2}} + {k}}}", f"x^{{2}} + {k}"),
-        (rf"f'(x) = \frac{{f(x)}}{{f(x) + {k}}}", frac(f"x + {k}", "x")),
-    ]
-    return _from_rows(rng, RATE, rows, RATE_NOTE)
-
-
-def _h_root(rng: Random) -> Draft:
-    """f' = the root of f^2 + k, f + k, k f or f^2 + k f."""
-    k = rng.randint(2, 24)
-    rows = [
-        (rf"f'(x) = \sqrt{{\left(f(x)\right)^{{2}} + {k}}}", frac("1", rf"\sqrt{{x^{{2}} + {k}}}")),
-        (rf"f'(x) = \sqrt{{f(x) + {k}}}", frac("1", rf"\sqrt{{x + {k}}}")),
-        (rf"f'(x) = \sqrt{{{k}f(x)}}", frac("1", rf"\sqrt{{{k}x}}")),
-        (
-            rf"f'(x) = \sqrt{{\left(f(x)\right)^{{2}} + {k}f(x)}}",
-            frac("1", rf"\sqrt{{x^{{2}} + {k}x}}"),
-        ),
-    ]
-    return _from_rows(rng, RATE, rows, RATE_NOTE)
-
-
-CHOICE_FORMS = {"medium": (_m_formula, _m_rate), "hard": (_h_rate, _h_root)}
+CHOICE_FORMS = {"medium": (_m_formula, _m_rate), "hard": (_h_composed,)}
 
 
 def _which(rng: Random, level: str) -> Draft:
@@ -427,27 +684,90 @@ def _stepped_slope(rule, value) -> mpmath.mpf:
         return 2 * h / (step(h) - step(-h))
 
 
+def _held(tex: str, g: str = "0.37", f: str = "7.3") -> mathread.Expr:
+    """An option with numbers for g(x) and f(x): nothing fixes the first, and the second is a
+    value that the question does not give."""
+    return mathread.read_expr(
+        tex.replace("g(x)", rf"\left({g}\right)").replace("f(x)", rf"\left({f}\right)")
+    )
+
+
+def _time(rule, low, high) -> mpmath.mpf:
+    """How far x moves while f, which follows f' = rule(f), goes from ``low`` to a near ``high``:
+    a Runge-Kutta step of the size that lands there."""
+    guess = (high - low) / rule(low)
+
+    def miss(share):
+        size = share * guess
+        k1 = rule(low)
+        k2 = rule(low + size * k1 / 2)
+        k3 = rule(low + size * k2 / 2)
+        k4 = rule(low + size * k3)
+        return (low + size * (k1 + 2 * k2 + 2 * k3 + k4) / 6 - low) / (high - low) - 1
+
+    return guess * mpmath.findroot(miss, mpmath.mpf(1))
+
+
+def _slope_of_h(rule, given: str, x) -> mpmath.mpf:
+    """h'(x) from two near values of h, with g(x) = 0.37."""
+    g = mpmath.mpf("0.37")
+    with mpmath.workdps(60):
+        step = mpmath.mpf("1e-15")
+        sides = (x + step, x - step)
+        if found := re.fullmatch(r"Let \\\(h\(x\) = g\\left\(x\^\{([23])\}\\right\)\\\)\.", given):
+            n = int(found[1])
+            ends = [_time(rule, x**n, side**n) for side in sides]
+        else:
+            n = int(fit(r"Let \\\(h\(x\) = \\left\(g\(x\)\\right\)\^\{([23])\}\\\)\.", given)[1])
+            ends = [(g + _time(rule, x, side)) ** n for side in sides]
+        return (ends[0] - ends[1]) / (2 * step)
+
+
+def _solve_at_f(q: Printed, rule) -> list[str]:
+    """g'(f(x)): how far x moves for a step of f, where f has the value 7.3 as in ``_held``. An
+    option in x is judged at a point of its own."""
+    with mpmath.workdps(50):
+        here, x, step = mpmath.mpf("7.3"), mpmath.mpf("1.3"), mpmath.mpf("1e-15")
+        ends = [_time(lambda t: rule(y=t), here, here + side * step) for side in (1, -1)]
+        slope = (ends[0] - ends[1]) / (2 * step)
+    found = []
+    for identifier, content in q.options:
+        option = _held(content[0]["tex"])
+        given = {name: x for name in option.variables}
+        if abs(option(**given) - slope) <= mpmath.mpf("1e-8") * abs(slope):
+            found.append(identifier)
+    return found
+
+
 def _solve_which(q: Printed) -> list[str]:
-    lead, shown_block, question = q.stem
-    if plain_text([question]) != WHICH:
-        raise ValueError("a question this does not know")
+    lead, shown_block, *given, question = q.stem
     left, _, right = shown_block["tex"].partition(" = ")
+    asked_of = plain_text([question])
     truths = []
-    if plain_text([lead]) == DEFINED and left == "f(x)":
+    if not given and asked_of == WHICH and plain_text([lead]) == DEFINED and left == "f(x)":
         f = mathread.read_expr(right)
         for start in ("0.4", "0.9", "1.7"):
             y = f(x=mpmath.mpf(start))
             truths.append((y, _inverse_slope(lambda t: f(x=t), y, mpmath.mpf(start))))
+    elif plain_text([lead]) == RATE and left == "f'(x)" and not given and asked_of == WHICH_AT_F:
+        return _solve_at_f(q, mathread.read_expr(right.replace("f(x)", "y")))
     elif plain_text([lead]) == RATE and left == "f'(x)":
         rule = mathread.read_expr(right.replace("f(x)", "y"))
         for value in ("0.6", "1.3", "2.1"):
-            truths.append((mpmath.mpf(value), _stepped_slope(lambda t: rule(y=t), value)))
+            if not given and asked_of == WHICH:
+                slope = _stepped_slope(lambda t: rule(y=t), value)
+            elif len(given) == 1 and asked_of == WHICH_H:
+                slope = _slope_of_h(lambda t: rule(y=t), plain_text(given), mpmath.mpf(value))
+            else:
+                raise ValueError("a question this does not know")
+            truths.append((mpmath.mpf(value), slope))
     else:
         raise ValueError("an introduction this does not know")
     found = []
     for identifier, content in q.options:
-        option = mathread.read_expr(content[0]["tex"])
-        if all(near(option(x=x), slope, "1e-10") for x, slope in truths):
+        option = _held(content[0]["tex"])
+        # Relative, since some rules make every value tiny.
+        if all(abs(option(x=x) - slope) <= mpmath.mpf("1e-8") * abs(slope) for x, slope in truths):
             found.append(identifier)
     return found
 

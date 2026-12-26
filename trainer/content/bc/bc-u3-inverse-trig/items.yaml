@@ -70,8 +70,8 @@ items:
         - id: d
           correct: false
           trap: wrong-rule
-          content: [{type: math-inline, tex: '\frac{\pi}{4}'}]
-          feedback: 'The second term of the product rule, \(x\) times the derivative, is missing.'
+          content: [{type: math-inline, tex: '\frac{\pi}{4} - \frac{1}{2}'}]
+          feedback: 'The second term of the product rule is added: the derivative of \(\arctan x\) is positive.'
     explanation:
       - type: math-display
         tex: 'g''(x) = \arctan x + \frac{x}{1 + x^{2}}, \quad g''(1) = \frac{\pi}{4} + \frac{1}{2}'
@@ -116,7 +116,7 @@ items:
     check: {kind: machine, hook: 'bc._u3_inverse_trig:s03'}
   - id: bc-u3-inverse-trig-s04
     rev: 1
-    difficulty: hard
+    difficulty: medium
     est_seconds: 100
     tags: {lo: [], code: null}
     passage: null

@@ -12,13 +12,14 @@ and search a curve's distance from the origin on a fine grid.
 
 from __future__ import annotations
 
+import itertools
 import re
 from fractions import Fraction
 from random import Random
 
 import mpmath
 
-from apcy.trainer import mathread, mathwrite
+from apcy.trainer import distract, mathread, mathwrite
 from apcy.trainer.template import (
     Draft,
     Printed,
@@ -27,7 +28,15 @@ from apcy.trainer.template import (
     math,
     plain_text,
 )
-from apcy.trainer.templates.bc._b549_draw import Asked, asked, pi_times, shown
+from apcy.trainer.templates.bc._b549_draw import (
+    ORDERS,
+    along,
+    apart,
+    offered,
+    pi_times,
+    placed,
+    shown,
+)
 from apcy.trainer.templates.bc._b549_read import fit, near
 from apcy.trainer.templates.bc._shared import drawn, nonzero, tidy, typed, unprinted, work
 
@@ -75,46 +84,93 @@ def _derivative(axis: str, a: int, b: int, kind: str, k: int) -> str:
 # -- t1 --------------------------------------------------------------------------
 
 
+def _product(
+    axis: str, a: int, b: int, kind: str, k: int, *, inner: bool, terms: str, turned: bool
+) -> str:
+    """dx/dθ or dy/dθ with the slips asked for: the factor of the inside missing, one term of the
+    product rule alone, or the sign of the second term turned."""
+    coefficient, factor = _slope_of_r(b, kind, k)
+    if not inner:
+        coefficient //= k
+    outer, sign, other = ("cos", -1, "sin") if axis == "x" else ("sin", 1, "cos")
+    first = (coefficient, _with(factor, outer))
+    second = (-sign if turned else sign, rf"\left({_curve(a, b, kind, k)}\right)\{other}\theta")
+    kept = {"both": [first, second], "first": [first], "second": [second]}[terms]
+    return tidy(mathwrite.signed_sum(kept))
+
+
 def _e_rate(rng: Random) -> Draft:
     """dx/dθ or dy/dθ, for a curve with a cosine or with a sine."""
     a, b, k = nonzero(rng, -5, 5), nonzero(rng, -5, 5), rng.choice((2, 3, 4))
-    rows = []
-    for axis in ("x", "y"):
-        for kind in ("cos", "sin"):
-            r = _curve(a, b, kind, k)
-            answer = _derivative(axis, a, b, kind, k)
-            rows.append(
-                Asked(
-                    [
-                        "For the polar curve below, " + PARTS,
-                        shown(rf"r = {r}"),
-                        rf"Which of these is \(\frac{{d{axis}}}{{d\theta}}\)?",
-                    ],
-                    answer,
-                    rf"This is \(\frac{{d{axis}}}{{d\theta}}\) for \(r = {r}\).",
-                    "r-not-y",
-                    work(
-                        "Use the product rule on r times the cosine or the sine.",
-                        rf"\frac{{d{axis}}}{{d\theta}} = {answer}",
-                    ),
-                )
-            )
-    return asked(rng, rows, "The product rule: each factor is differentiated once.")
+    axis, kind = rng.choice(("x", "y")), rng.choice(("cos", "sin"))
+    other = "y" if axis == "x" else "x"
+    r = _curve(a, b, kind, k)
+    key = _derivative(axis, a, b, kind, k)
+    lost = (
+        rf"The derivative of \({mathwrite.term(k, chr(92) + 'theta')}\), which is {k}, is missing."
+    )
+    swapped = rf"This is \(\frac{{d{other}}}{{d\theta}}\)."
+    one = {
+        "first": "The product rule has a second term.",
+        "second": "The term with the derivative of r is missing.",
+    }
+    turned = "The sign of one derivative is wrong."
+    pool = []
+    for on, terms, inner, flip in itertools.product(
+        (axis, other), ("both", "first", "second"), (True, False), (False, True)
+    ):
+        said = []
+        if on != axis:
+            said.append(swapped)
+        if terms != "both":
+            said.append(one[terms])
+        if not inner:
+            said.append(lost)
+        if flip:
+            said.append(turned)
+        # One slip or two; the inside and the sign need the term that holds them.
+        if not 1 <= len(said) <= 2 or (terms == "second" and not inner):
+            continue
+        if terms == "first" and flip:
+            continue
+        trap = "r-not-y" if on != axis else "missing-term"
+        option = _product(on, a, b, kind, k, inner=inner, terms=terms, turned=flip)
+        pool.append((option, " ".join(said), trap))
+    wrong = placed(rng, key, pool)
+    # With |a| = |b| the curve's r is a square, and two of the forms can be one function.
+    apart([key, *(row[0] for row in wrong)], along("theta"))
+    return offered(
+        [
+            "For the polar curve below, " + PARTS,
+            shown(rf"r = {r}"),
+            rf"Which of these is \(\frac{{d{axis}}}{{d\theta}}\)?",
+        ],
+        key,
+        "The product rule: each factor is differentiated once.",
+        wrong,
+        work(
+            "Use the product rule on r times the cosine or the sine.",
+            rf"\frac{{d{axis}}}{{d\theta}} = {key}",
+        ),
+    )
 
 
-MOTION = (
-    (1, 1, r"\(r > 0\) and \(r\) is increasing, so the point is moving away from the origin."),
-    (1, -1, r"\(r > 0\) and \(r\) is decreasing, so the point is moving toward the origin."),
-    (-1, 1, r"\(r < 0\) and \(r\) is increasing, so the point is moving toward the origin."),
-    (-1, -1, r"\(r < 0\) and \(r\) is decreasing, so the point is moving away from the origin."),
-)
 ANGLES = tuple(
     Fraction(n, d) for d in (6, 4, 3) for n in range(1, 2 * d) if Fraction(n, d).denominator == d
 )
 
 
+def _statement(sign_r: int, slope: int, away: bool) -> str:
+    return (
+        rf"\(r {'>' if sign_r > 0 else '<'} 0\) and \(r\) is "
+        rf"{'increasing' if slope > 0 else 'decreasing'}, so the point is moving "
+        rf"{'away from' if away else 'toward'} the origin."
+    )
+
+
 def _e_motion(rng: Random) -> Draft:
-    """Four angles of one curve, one for each pair of signs of r and dr/dθ."""
+    """One angle: every statement has the true sign of r, and they cross what r does with where
+    the point goes."""
     a, b = nonzero(rng, -4, 4), nonzero(rng, -7, 7)
     kind = rng.choice(("sin", "cos"))
     if abs(b) <= abs(a):
@@ -130,70 +186,103 @@ def _e_motion(rng: Random) -> Draft:
         by_sign.setdefault((int(mpmath.sign(r)), int(mpmath.sign(slope))), []).append(angle)
     if len(by_sign) != 4:
         raise Reject("a pair of signs does not occur")
-    curve = _curve(a, b, kind, 1)
-    rows = []
-    for sign_r, sign_slope, sentence in MOTION:
-        angle = rng.choice(by_sign[sign_r, sign_slope])
-        printed = pi_times(angle)
-        rows.append(
-            Asked(
-                [
-                    "A point moves along the polar curve below as the angle increases.",
-                    shown(rf"r = {curve}"),
-                    rf"Which statement is true at \(\theta = {printed}\)?",
-                ],
-                {"type": "paragraph", "text": sentence},
-                "The sign of r or of dr/dθ at this angle is not the one this needs.",
-                "sign-of-r",
-                [
-                    {
-                        "type": "paragraph",
-                        "text": rf"Find the signs of \(r\) and \(\frac{{dr}}{{d\theta}}\) at "
-                        rf"\(\theta = {printed}\). The distance from the origin is \(|r|\).",
-                    },
-                    {"type": "paragraph", "text": sentence},
-                ],
+    sign_r, sign_slope = rng.choice(sorted(by_sign))
+    printed = pi_times(rng.choice(by_sign[sign_r, sign_slope]))
+    away = sign_r == sign_slope
+    key = _statement(sign_r, sign_slope, away)
+    wrong = []
+    for slope, goes in ((sign_slope, not away), (-sign_slope, away), (-sign_slope, not away)):
+        said, trap = [], None
+        if slope != sign_slope:
+            said.append(
+                rf"\(\frac{{dr}}{{d\theta}}\) is {'positive' if sign_slope > 0 else 'negative'} "
+                rf"at this angle, so \(r\) is {'increasing' if sign_slope > 0 else 'decreasing'}."
             )
-        )
-    return asked(rng, rows, "The distance from the origin is |r|.")
+        if goes != (sign_r == slope):
+            moves = "grows" if sign_r == slope else "shrinks"
+            said.append(
+                rf"With \(r {'>' if sign_r > 0 else '<'} 0\) and \(r\) "
+                rf"{'increasing' if slope > 0 else 'decreasing'}, the distance \(|r|\) {moves}."
+            )
+            trap = "sign-of-r" if sign_r < 0 else None
+        option = {"type": "paragraph", "text": _statement(sign_r, slope, goes)}
+        wrong.append((option, " ".join(said), trap))
+    return offered(
+        [
+            "A point moves along the polar curve below as the angle increases.",
+            shown(rf"r = {_curve(a, b, kind, 1)}"),
+            rf"Which statement is true at \(\theta = {printed}\)?",
+        ],
+        {"type": "paragraph", "text": key},
+        "The distance from the origin is |r|.",
+        wrong,
+        [
+            {
+                "type": "paragraph",
+                "text": rf"Find the signs of \(r\) and \(\frac{{dr}}{{d\theta}}\) at "
+                rf"\(\theta = {printed}\). The distance from the origin is \(|r|\).",
+            },
+            {"type": "paragraph", "text": key},
+        ],
+    )
 
 
 def _line(slope: Fraction, intercept: Fraction) -> str:
-    return "y = " + tidy(mathwrite.signed_sum([(slope, "x"), (intercept, "")]))
+    """The positive term first, so that a falling line is not the longer one for its sign."""
+    parts = sorted([(slope, "x"), (intercept, "")], key=lambda part: part[0] < 0)
+    return "y = " + tidy(mathwrite.signed_sum(parts))
 
 
 def _m_tangent(rng: Random) -> Draft:
-    """Curves with a cosine at π/2 or 3π/2, with a sine at 0 or π."""
+    """Curves with a cosine at π/2 or 3π/2, with a sine at 0 or π: four lines through the point
+    of the curve."""
     a, b = rng.randint(1, 9), nonzero(rng, -9, 9)
     if a == abs(b):
         raise Reject("the curve passes the origin here")
     ratio, inverse = Fraction(b, a), Fraction(a, b)
-    cases = (
-        ("cos", r"\frac{\pi}{2}", _line(ratio, Fraction(a)), (0, a)),
-        ("cos", r"\frac{3\pi}{2}", _line(-ratio, Fraction(-a)), (0, -a)),
-        ("sin", "0", _line(inverse, -inverse * a), (a, 0)),
-        ("sin", r"\pi", _line(-inverse, -inverse * a), (-a, 0)),
-    )
-    rows = []
-    for kind, angle, line, (x0, y0) in cases:
-        r = _curve(a, b, kind, 1)
-        rows.append(
-            Asked(
-                [
-                    rf"Which is the line tangent to the polar curve \(r = {r}\) at "
-                    rf"\(\theta = {angle}\)?"
-                ],
-                line,
-                rf"This is the line for \(r = {r}\) at \(\theta = {angle}\).",
-                "r-not-y",
-                work(
-                    rf"The point is \(\left({x0}, {y0}\right)\), and the slope is "
-                    r"\(\frac{dy/d\theta}{dx/d\theta}\) there.",
-                    line,
-                ),
-            )
+    # kind, angle, the point, the slope there, dr/dθ there
+    kind, angle, (x0, y0), slope, rise = rng.choice(
+        (
+            ("cos", r"\frac{\pi}{2}", (0, a), ratio, -b),
+            ("cos", r"\frac{3\pi}{2}", (0, -a), -ratio, b),
+            ("sin", "0", (a, 0), inverse, b),
+            ("sin", r"\pi", (-a, 0), -inverse, -b),
         )
-    return asked(rng, rows, "The point from r, and the slope from the two derivatives.")
+    )
+
+    def through(m: Fraction) -> str:
+        return _line(m, y0 - m * x0)
+
+    others = (
+        (
+            Fraction(rise),
+            r"This takes \(\frac{dr}{d\theta}\) for the slope. The slope is \(\frac{dy}{dx}\).",
+            "r-not-y",
+        ),
+        (1 / slope, r"This is \(\frac{dx}{dy}\): upside down.", "upside-down"),
+        (-slope, "A sign is lost in one of the two derivatives.", "missing-term"),
+        (-1 / slope, "This line is at a right angle to the curve.", None),
+        (
+            Fraction(-rise),
+            r"This is \(\frac{dr}{d\theta}\) with the wrong sign, and it is not the slope.",
+            "r-not-y",
+        ),
+    )
+    pool = [(through(m), said, trap) for m, said, trap in others if m != slope]
+    key = through(slope)
+    r = _curve(a, b, kind, 1)
+    return offered(
+        [rf"Which is the line tangent to the polar curve \(r = {r}\) at \(\theta = {angle}\)?"],
+        key,
+        "The point from r, and the slope from the two derivatives.",
+        # The length order twice: a fraction for a slope makes the printed line long.
+        placed(rng, key, pool, (*ORDERS, distract.lengths)),
+        work(
+            rf"The point is \(\left({x0}, {y0}\right)\), and the slope is "
+            r"\(\frac{dy/d\theta}{dx/d\theta}\) there.",
+            key,
+        ),
+    )
 
 
 CHOICE_FORMS = {"easy": (_e_rate, _e_motion), "medium": (_m_tangent,)}

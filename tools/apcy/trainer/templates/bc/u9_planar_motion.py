@@ -27,7 +27,13 @@ from apcy.trainer.template import (
     math,
     plain_text,
 )
-from apcy.trainer.templates.bc._b549_draw import Asked, asked, shown, vector
+from apcy.trainer.templates.bc._b549_draw import (
+    Asked,
+    asked,
+    plain_squares,
+    shown,
+    vector,
+)
 from apcy.trainer.templates.bc._b549_read import fit, near
 from apcy.trainer.templates.bc._b549_read import vector as components
 from apcy.trainer.templates.bc._shared import drawn, nonzero, tidy, typed, unprinted, work
@@ -92,7 +98,11 @@ def _e_heading(rng: Random) -> Draft:
                 ],
             )
         )
-    return asked(rng, rows, "The signs of the two velocity components give the direction.")
+    return asked(
+        rng,
+        rng.sample(rows, len(rows)),
+        "The signs of the two velocity components give the direction.",
+    )
 
 
 def _path_part(rng: Random) -> tuple:
@@ -179,15 +189,21 @@ def _squares(first: str, second: str) -> str:
     return rf"\sqrt{{\left({first}\right)^{{2}} + \left({second}\right)^{{2}}}}"
 
 
+def _change(end: str, start: str) -> str:
+    """``end - start``, with brackets only where the start is more than one term."""
+    several = start.startswith("-") or " + " in start or " - " in start
+    return rf"{end} - \left({start}\right)" if several else f"{end} - {start}"
+
+
 def _m_distance(rng: Random) -> Draft:
     """A distance from a velocity or a position: which was given, and which distance."""
     f, g = _path_part(rng), _path_part(rng)
     if f[0] == g[0]:
         raise Reject("one function twice")
     a = rng.choice((0, 1, 2))
-    b = a + rng.randint(1, 3)
+    b = a + rng.randint(1, 2)
     _apart(f, g, a, b)
-    moved = [rf"{part[2](b)} - \left({part[2](a)}\right)" for part in (f, g)]
+    moved = [_change(part[2](b), part[2](a)) for part in (f, g)]
     options = {
         ("velocity", 0): _integral(a, b, _squares(f[0], g[0])),
         ("velocity", 1): _squares(_integral(a, b, f[0]), _integral(a, b, g[0])),
@@ -200,6 +216,12 @@ def _m_distance(rng: Random) -> Draft:
         ("position", 0): "This is the total distance when the pair is the position.",
         ("position", 1): "This is the distance from start to end when the pair is the position.",
     }
+    # An option is now a formula alone, so the engine compares the four by value.
+    for answer in options.values():
+        try:
+            mathread.read_expr(tidy(answer))()
+        except mathread.ReadError as error:
+            raise Reject("an integral cannot be evaluated closely") from error
     rows = []
     for (given, which), answer in options.items():
         rows.append(
@@ -209,7 +231,7 @@ def _m_distance(rng: Random) -> Draft:
                     shown(vector(f[0], g[0])),
                     f"Which expression is {QUANTITIES[which]}?",
                 ],
-                {"type": "paragraph", "text": rf"\({tidy(answer)}\) units"},
+                {"type": "math-inline", "tex": tidy(answer)},
                 said[given, which],
                 "wrong-level" if given == "position" else "displacement",
                 work(
@@ -274,7 +296,7 @@ def _e_speed_velocity(rng: Random) -> Draft:
         p,
         q,
         h,
-        rf"\sqrt{{\left({p}\right)^{{2}} + \left({q}\right)^{{2}}}} = {h}",
+        plain_squares(rf"\sqrt{{\left({p}\right)^{{2}} + \left({q}\right)^{{2}}}} = {h}"),
         f"speed velocity {first} {second} {a}",
     )
 
@@ -294,7 +316,7 @@ def _e_speed_position(rng: Random) -> Draft:
         p,
         q,
         h,
-        rf"\sqrt{{\left({p}\right)^{{2}} + \left({q}\right)^{{2}}}} = {h}",
+        plain_squares(rf"\sqrt{{\left({p}\right)^{{2}} + \left({q}\right)^{{2}}}} = {h}"),
         f"speed position {first} {second} {a}",
     )
 
@@ -365,8 +387,10 @@ def _m_accelerated(rng: Random) -> Draft:
         [row for row in mistakes if row[0] != h],
         work(
             "Integrate the acceleration, add the initial velocity and take the length.",
-            rf"v({a}) = {vector(str(p), str(q))}, \quad \sqrt{{\left({p}\right)^{{2}} + "
-            rf"\left({q}\right)^{{2}}}} = {h}",
+            plain_squares(
+                rf"v({a}) = {vector(str(p), str(q))}, \quad \sqrt{{\left({p}\right)^{{2}} + "
+                rf"\left({q}\right)^{{2}}}} = {h}"
+            ),
         ),
         identity=f"accelerated {m} {n} {u0} {w0} {a}",
     )
@@ -405,19 +429,30 @@ def _m_rest(rng: Random) -> Draft:
 
 
 def _h_slowest(rng: Random) -> Draft:
-    """v = <3t + p, 4t + q> up to order and sign: the least speed is rational."""
+    """v = <3t + p, 4t + q> up to order and sign: the least speed is rational, and it is taken
+    at a whole number or a half."""
     lead = rng.choice(((3, 4), (4, 3), (6, 8), (8, 6), (5, 12), (12, 5)))
     m, n = lead[0] * rng.choice((1, -1)), lead[1] * rng.choice((1, -1))
-    p, q = nonzero(rng, -25, 25), nonzero(rng, -25, 25)
-    time = Fraction(-(m * p + n * q), m * m + n * n)
-    if time <= 0:
-        raise Reject("least at the start")
-    length = int(mpmath.sqrt(m * m + n * n))
+    size = m * m + n * n
+    starts = [
+        (p, q)
+        for p in range(-25, 26)
+        for q in range(-25, 26)
+        if p and q and m * p + n * q < 0 and (2 * (m * p + n * q)) % size == 0
+    ]
+    if not starts:
+        raise Reject("no plain time")
+    p, q = rng.choice(starts)
+    time = Fraction(-(m * p + n * q), size)
+    length = int(mpmath.sqrt(size))
     key = Fraction(abs(m * q - n * p), length)
-    if not key:
-        raise Reject("at rest")
+    if not key or time > 6:
+        raise Reject("at rest, or far off")
     first = mathwrite.polynomial({1: m, 0: p}, "t")
     second = mathwrite.polynomial({1: n, 0: q}, "t")
+    u, v = m * time + p, n * time + q
+    square = mathwrite.polynomial({2: size, 1: 2 * (m * p + n * q), 0: p * p + q * q}, "t")
+    slope = mathwrite.polynomial({1: 2 * size, 0: 2 * (m * p + n * q)}, "t")
     mistakes = [
         (time, "This is the time of the least speed, not the speed.", None),
         (key * key, "The square root is still to be taken.", "components"),
@@ -431,29 +466,42 @@ def _h_slowest(rng: Random) -> Draft:
         ],
         key,
         [row for row in mistakes if row[0] != key],
-        work(
-            "Minimize the square of the speed, then take the root.",
-            rf"t = {mathwrite.number(time)}, \quad \text{{speed}} = {mathwrite.number(key)}",
-        ),
+        [
+            *work(
+                "The speed is least where its square is least.",
+                rf"|v(t)|^{{2}} = \left({first}\right)^{{2}} + \left({second}\right)^{{2}} "
+                rf"= {square}",
+            ),
+            *work(
+                "Set the derivative to 0.",
+                rf"{slope} = 0, \quad t = {mathwrite.number(time)}",
+            ),
+            *work(
+                "Put this time into the velocity and take its size.",
+                rf"v = {vector(mathwrite.number(u), mathwrite.number(v))}, \quad "
+                rf"\text{{speed}} = {mathwrite.number(key)}",
+            ),
+        ],
         identity=f"slowest {first} {second}",
     )
 
 
 def _h_turning(rng: Random) -> Draft:
-    """Both components hold one quadratic factor, so the path runs back along a line."""
-    unit_x, unit_y, length = rng.choice(
-        ((3, 4, 5), (4, 3, 5), (5, 12, 13), (12, 5, 13), (8, 15, 17))
-    )
-    p = rng.randint(1, 4)
-    q = p + rng.randint(1, 4)
-    end = q + rng.choice((0, 1, 2))
-    scale = rng.choice((1, 3))
+    """Both components hold one quadratic factor, so the path runs back along a line. The factor
+    6 in front makes every part of the integral a whole number."""
+    unit_x, unit_y, length = rng.choice(((3, 4, 5), (4, 3, 5)))
+    signs = rng.choice((1, -1)), rng.choice((1, -1))
+    p = rng.randint(1, 2)
+    q = p + rng.randint(1, 3)
+    end = q + rng.choice((0, 1))
+    scale = 6
 
     def area(t: int) -> Fraction:
         return Fraction(t**3, 3) - Fraction((p + q) * t * t, 2) + p * q * t
 
-    pieces = [area(p), area(q) - area(p), area(end) - area(q)]
-    key = scale * length * sum(abs(v) for v in pieces)
+    stops = sorted({0, p, q, end})
+    parts = [scale * length * abs(area(high) - area(low)) for low, high in zip(stops, stops[1:])]
+    key = sum(parts)
     net = scale * length * abs(area(end))
     if key == net:
         raise Reject("no turning back")
@@ -461,8 +509,15 @@ def _h_turning(rng: Random) -> Draft:
         tidy(
             mathwrite.polynomial({2: u * scale, 1: -u * scale * (p + q), 0: u * scale * p * q}, "t")
         )
-        for u in (unit_x, unit_y)
+        for u in (unit_x * signs[0], unit_y * signs[1])
     ]
+    quadratic = mathwrite.polynomial({2: 1, 1: -(p + q), 0: p * q}, "t")
+    speed = rf"{scale * length}\left|{quadratic}\right|"
+    pieces = [
+        rf"\int_{{{low}}}^{{{high}}} {speed} \, dt = {mathwrite.number(part)}"
+        for low, high, part in zip(stops, stops[1:], parts)
+    ]
+    total = " + ".join(mathwrite.number(part) for part in parts)
     mistakes = [
         (net, "This is the distance from start to end. The particle turns back.", "displacement"),
         (
@@ -480,13 +535,19 @@ def _h_turning(rng: Random) -> Draft:
         ],
         key,
         [row for row in mistakes if row[0] != key],
-        work(
-            "The speed is a multiple of the size of one quadratic, so split the integral at its "
-            "zeros.",
-            rf"\text{{speed}} = {scale * length}\left|t^{{2}} - {p + q}t + {p * q}\right|, "
-            rf"\quad \text{{distance}} = {mathwrite.number(key)}",
-        ),
-        identity=f"turning {unit_x} {unit_y} {p} {q} {end} {scale}",
+        [
+            *work(
+                "The speed is a multiple of the size of one quadratic.",
+                rf"|v(t)| = {speed}",
+            ),
+            *work(
+                rf"The quadratic changes sign at \(t = {p}\) and at \(t = {q}\), so integrate "
+                "each part by itself and count each as positive.",
+                *pieces,
+            ),
+            *work("Add the parts.", rf"{total} = {mathwrite.number(key)}"),
+        ],
+        identity=f"turning {unit_x * signs[0]} {unit_y * signs[1]} {p} {q} {end}",
     )
 
 
@@ -586,7 +647,7 @@ def _solve_which(q: Printed) -> list[str]:
             first, last = point(mpmath.mpf(a)), point(mpmath.mpf(b))
             truth = mpmath.hypot(last[0] - first[0], last[1] - first[1])
         for identifier, content in q.options:
-            tex = fit(r"\\\((.*)\\\) units", content[0]["text"])[1]
+            tex = content[0]["tex"]
             if near(_evaluate(tex), truth, "1e-3"):
                 found.append(identifier)
     return found

@@ -38,7 +38,14 @@ from apcy.trainer.template import (
     plain_text,
     table,
 )
-from apcy.trainer.templates.bc._b549_draw import Asked, asked, group, over, shown
+from apcy.trainer.templates.bc._b549_draw import (
+    Asked,
+    asked,
+    group,
+    over,
+    plain_squares,
+    shown,
+)
 from apcy.trainer.templates.bc._b549_read import when_asked
 from apcy.trainer.templates.bc._shared import bracket, tidy, typed
 
@@ -1087,7 +1094,8 @@ def _with_numbers(tex: str, a: int, values: dict) -> str:
         return bracket(str(values[name][int(mpmath.nint(mathread.read_expr(put(inner))()))]))
 
     tex = put(_replaced(tex, read))
-    return re.sub(r"\\left\(\\left\((-?\d+)\\right\)\\right\)", r"\\left(\1\\right)", tex)
+    tex = re.sub(r"\\left\(\\left\((-?\d+)\\right\)\\right\)", r"\\left(\1\\right)", tex)
+    return plain_squares(tex)
 
 
 def _group_end(tex: str, start: int) -> int:
@@ -1330,7 +1338,7 @@ def _named_sets(rng: Random, level: str) -> list:
             rows.append(
                 (
                     over(x(n), a),
-                    over(_plus(fall, less), rf"\left({a}\right)^{{2}}"),
+                    over(_plus(fall, less), plain_squares(rf"\left({a}\right)^{{2}}")),
                 )
             )
         return rows

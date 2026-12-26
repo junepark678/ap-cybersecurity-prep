@@ -41,10 +41,11 @@ def _s02(q) -> Fraction:
 
 def _s03(q) -> str:
     """The upper half of the circle is differentiated twice, and each option evaluated on it."""
-    radius2 = int(fit(r"x\^\{2\} \+ y\^\{2\} = (\d+)", texts(q)[1])[1])
+    found = fit(r"(\d+)x\^\{2\} \+ y\^\{2\} = (\d+)", texts(q)[1])
+    across, constant = int(found[1]), int(found[2])
 
     def height(t):
-        return mpmath.sqrt(radius2 - t * t)
+        return mpmath.sqrt(constant - across * t * t)
 
     right = []
     with mpmath.workdps(40):
@@ -94,8 +95,9 @@ def _s04(q) -> int:
 
 def _s05(q) -> int:
     order = int(fit(r"What is \\\(f\^\{\((\d+)\)\}\(0\)\\\)\?", texts(q)[-1])[1])
+    function = mathread.read_expr(fit(r"Let \\\(f\(x\) = (.*)\\\)\.", texts(q)[0])[1])
     with mpmath.workdps(60):
-        value = mpmath.diff(lambda t: t * mpmath.exp(t), 0, order)
+        value = mpmath.diff(lambda t: function(x=t), 0, order)
     return int(mpmath.nint(value))
 
 
@@ -108,7 +110,7 @@ CHECKS = {
         [
             r"The function \\\(y\\\) is differentiable and satisfies the equation below, with "
             r"\\\(y \\ne 0\\\)\.",
-            r"x\^\{2\} \+ y\^\{2\} = \d+",
+            r"\d+x\^\{2\} \+ y\^\{2\} = \d+",
             r"Which of these is \\\(\\frac\{d\^\{2\}y\}\{dx\^\{2\}\}\\\)\?",
         ],
         _s03,
@@ -123,6 +125,6 @@ CHECKS = {
         _s04,
     ),
     "s05": when_asked(
-        [r"Let \\\(f\(x\) = xe\^\{x\}\\\)\.", r"What is \\\(f\^\{\(\d+\)\}\(0\)\\\)\?"], _s05
+        [r"Let \\\(f\(x\) = .*\\\)\.", r"What is \\\(f\^\{\(\d+\)\}\(0\)\\\)\?"], _s05
     ),
 }

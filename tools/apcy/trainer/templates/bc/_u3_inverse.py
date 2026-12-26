@@ -11,6 +11,7 @@ from fractions import Fraction
 import mpmath
 
 from apcy.trainer import mathread
+from apcy.trainer.template import plain_text
 from apcy.trainer.templates.bc._b549_read import fit, near, one, texts, when_asked
 
 
@@ -77,6 +78,54 @@ def _s03(q) -> Fraction:
         return _exact(mpmath.diff(lambda y: _inverse(g, y, x0), mpmath.mpf(at)))
 
 
+def _s05(q) -> str:
+    """The point where the printed f is level is found, and the graph of its inverse is read
+    there."""
+    f = _formula(q)
+    with mpmath.workdps(30):
+        # f increases, so its derivative is least, and 0, where the second derivative is 0.
+        x = mpmath.findroot(lambda t: mpmath.diff(f, t, 2), mpmath.mpf("0.3"))
+        if abs(mpmath.diff(f, x)) > mpmath.mpf("1e-10"):
+            raise ValueError("f is level nowhere")
+        point = (_exact(f(x)), _exact(x))
+    right = []
+    for identifier, content in q.options.items():
+        found = fit(
+            r"It has a (vertical|horizontal) tangent line at \\\(\((-?\d+), (-?\d+)\)\\\)\.",
+            plain_text(content),
+        )
+        if found[1] == "vertical" and (int(found[2]), int(found[3])) == point:
+            right.append(identifier)
+    return one(right)
+
+
+def _s06(q) -> Fraction:
+    """The graph is read from its description, inverted by bisection and differentiated."""
+    ends = fit(
+        r".* starts at \((\d+), (\d+)\), rises in a straight segment to \((\d+), (\d+)\), and "
+        r"then rises less steeply in a straight segment to \((\d+), (\d+)\)\.",
+        q.stem[0]["long_description"],
+    )
+    x0, y0, x1, y1, x2, y2 = (int(ends[i]) for i in range(1, 7))
+
+    def f(t):
+        if t <= x1:
+            return y0 + (t - x0) * (y1 - y0) / mpmath.mpf(x1 - x0)
+        return y1 + (t - x1) * (y2 - y1) / mpmath.mpf(x2 - x1)
+
+    def g(value):
+        low, high = mpmath.mpf(x0), mpmath.mpf(x2)
+        for _ in range(120):
+            middle = (low + high) / 2
+            low, high = (middle, high) if f(middle) < value else (low, middle)
+        return low
+
+    b = int(fit(r".*What is \\\(g'\((-?\d+)\)\\\)\?", texts(q)[-1])[1])
+    with mpmath.workdps(30):
+        step = mpmath.mpf("1e-8")
+        return _exact((g(b + step) - g(b - step)) / (2 * step))
+
+
 def _s04(q) -> Fraction:
     f = _formula(q)
     b = int(fit(r"What is \\\(h'\((-?\d+)\)\\\)\?", texts(q)[-1])[1])
@@ -87,8 +136,8 @@ def _s04(q) -> Fraction:
 CHECKS = {
     "s01": when_asked(
         [
-            r"The function \\\(f\\\) is increasing and differentiable, and \\\(g\\\) is its "
-            r"inverse\.",
+            r"The function \\\(f\\\) is differentiable, with \\\(f'\(x\) > 0\\\) for every "
+            r"\\\(x\\\), and \\\(g\\\) is its inverse\.",
             r"Which of these is \\\(g'\(x\)\\\)\?",
         ],
         _s01,
@@ -119,5 +168,21 @@ CHECKS = {
             r"What is \\\(h'\(-?\d+\)\\\)\?",
         ],
         _s04,
+    ),
+    "s05": when_asked(
+        [
+            r"The function below is increasing, and \\\(g\\\) is its inverse\.",
+            r"f\(x\) = .*",
+            r"Which of these is true of the graph of \\\(g\\\)\?",
+        ],
+        _s05,
+    ),
+    "s06": when_asked(
+        [
+            r"Graph of an increasing function f made of two straight segments, .*",
+            r"The graph of \\\(f\\\) is shown, and \\\(g\\\) is the inverse of "
+            r"\\\(f\\\)\. What is \\\(g'\(-?\d+\)\\\)\?",
+        ],
+        _s06,
     ),
 }

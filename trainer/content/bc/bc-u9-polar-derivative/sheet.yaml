@@ -8,6 +8,8 @@ key_idea:
     text: 'Look first at what the question asks about: \(r\), \(x\), \(y\) or the slope. The derivative \(\frac{dr}{d\theta}\) tells how the distance changes, and it is not the slope.'
   - type: paragraph
     text: 'Write \(x = r\cos\theta\) and \(y = r\sin\theta\), differentiate each with the product rule, and divide: \(\frac{dy}{dx} = \frac{dy/d\theta}{dx/d\theta}\). The distance from the origin is \(|r|\), so the sign of \(r\) matters.'
+  - type: paragraph
+    text: 'The tangent line is horizontal where \(\frac{dy}{d\theta} = 0\) and vertical where \(\frac{dx}{d\theta} = 0\), if the other is not 0. A highest point has a horizontal one.'
 worked:
   - prompt:
       - type: paragraph

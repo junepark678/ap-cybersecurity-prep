@@ -14,6 +14,7 @@ numerically.
 
 from __future__ import annotations
 
+import itertools
 from fractions import Fraction
 from random import Random
 
@@ -29,7 +30,14 @@ from apcy.trainer.template import (
     plain_text,
     table,
 )
-from apcy.trainer.templates.bc._b549_draw import Asked, asked, over, shown
+from apcy.trainer.templates.bc._b549_draw import (
+    Asked,
+    asked,
+    offered,
+    over,
+    placed,
+    shown,
+)
 from apcy.trainer.templates.bc._b549_read import fit, near
 from apcy.trainer.templates.bc._shared import drawn, nonzero, tidy, typed, unprinted, work
 
@@ -60,10 +68,11 @@ def plus(*parts: str) -> str:
 # -- t1: which is y'' -----------------------------------------------------------
 
 
-def _from_rows(rng: Random, rows: list) -> Draft:
-    """``rows``: ``(dy/dx, d^2y/dx^2)``."""
+def _from_rows(rng: Random, rows: list, lines: list) -> Draft:
+    """``rows``: ``(dy/dx, d^2y/dx^2)``; ``lines`` has for each the second derivative before the
+    given expression is put in for dy/dx."""
     made = []
-    for first, second in rows:
+    for (first, second), before in zip(rows, lines):
         tidy(first)
         tidy(second)
         rule = rf"\frac{{dy}}{{dx}} = {first}"
@@ -73,27 +82,86 @@ def _from_rows(rng: Random, rows: list) -> Draft:
                 second,
                 rf"This is \(\frac{{d^{{2}}y}}{{dx^{{2}}}}\) when \({rule}\).",
                 None,
-                [NOTE, shown(rf"\frac{{d^{{2}}y}}{{dx^{{2}}}} = {second}")],
+                [
+                    NOTE,
+                    shown(rf"\frac{{d^{{2}}y}}{{dx^{{2}}}} = {before}"),
+                    shown(rf"\frac{{d^{{2}}y}}{{dx^{{2}}}} = {second}"),
+                ],
             )
         )
     return asked(rng, made, "The right side was differentiated, with the chain rule for y.")
 
 
+SECOND = r"\frac{d^{2}y}{dx^{2}}"
+HELD = r"This holds \(y\) constant. Each \(y\) brings a factor \(\frac{dy}{dx}\)."
+AS_ONE = r"This writes 1 for \(\frac{dy}{dx}\), which the given expression says it is not."
+TWICE = r"This puts the given expression in twice where \(\frac{dy}{dx}\) stands once."
+
+
+def _slipped(rng: Random, first: str, key: str, pool: list, before: str) -> Draft:
+    """The key and three of ``pool``, rows of ``(second derivative, feedback, trap)``; ``before``
+    is the line that still holds dy/dx."""
+    tidy(first)
+    tidy(key)
+    pool = [row for row in pool if not mathwrite.faults(row[0])]
+    rule = rf"\frac{{dy}}{{dx}} = {first}"
+    return offered(
+        [RULE, shown(rule), WHICH],
+        key,
+        "The right side was differentiated, with the chain rule for y.",
+        placed(rng, key, pool),
+        [NOTE, shown(f"{SECOND} = {before}"), shown(f"{SECOND} = {key}")],
+    )
+
+
 def _m_quotient(rng: Random) -> Draft:
-    """y' = a x/y, -a x/y, a y/x and -a y/x."""
+    """y' = a x/y, -a x/y, a y/x or -a y/x, with slips in the quotient rule and in the chain."""
     a = rng.randint(2, 15)
     if a == 3:
         raise Reject("the sheet's worked example")
+    s = rng.choice((1, -1))
+    sign = "" if s > 0 else "-"
+    other = "-" if s > 0 else ""
     ax, ay = mathwrite.term(a, "x"), mathwrite.term(a, "y")
-    top = plus(mathwrite.term(a, "y^{2}"), mathwrite.term(-a * a, "x^{2}"))
-    both = plus(mathwrite.term(a, "y^{2}"), mathwrite.term(a * a, "x^{2}"))
-    rows = [
-        (over(ax, "y"), over(top, "y^{3}")),
-        ("-" + over(ax, "y"), "-" + over(both, "y^{3}")),
-        (over(ay, "x"), over(mathwrite.term(a * (a - 1), "y"), "x^{2}")),
-        ("-" + over(ay, "x"), over(mathwrite.term(a * (a + 1), "y"), "x^{2}")),
-    ]
-    return _from_rows(rng, rows)
+    signed = "The sign between the two terms of the quotient rule is wrong."
+    both = "It also puts in the wrong sign."
+    if rng.random() < 0.5:
+        first = sign + over(ax, "y")
+        squared, cubed = "y^{2}", "y^{3}"
+        key = (
+            over(plus(mathwrite.term(a, "y^{2}"), mathwrite.term(-a * a, "x^{2}")), cubed)
+            if s > 0
+            else "-" + over(plus(mathwrite.term(a, "y^{2}"), mathwrite.term(a * a, "x^{2}")), cubed)
+        )
+        flipped = (
+            over(plus(mathwrite.term(a, "y^{2}"), mathwrite.term(a * a, "x^{2}")), cubed)
+            if s > 0
+            else over(plus(mathwrite.term(a * a, "x^{2}"), mathwrite.term(-a, "y^{2}")), cubed)
+        )
+        twice = plus(mathwrite.term(s * a, "y^{3}"), mathwrite.term(-s * a**3, "x^{3}"))
+        pool = [
+            (sign + over(str(a), "y"), HELD, "chain-factor"),
+            (other + over(str(a), "y"), f"{HELD} {both}", "chain-factor"),
+            (sign + over(plus(ay, f"-{ax}"), squared), AS_ONE, "chain-factor"),
+            (sign + over(plus(ay, ax), squared), f"{AS_ONE} {signed}", "chain-factor"),
+            (flipped, signed, "rule-twice"),
+            (over(twice, "y^{4}"), TWICE, "rule-twice"),
+        ]
+        before = sign + over(plus(ay, "-" + ax + r"\frac{dy}{dx}"), squared)
+    else:
+        first = sign + over(ay, "x")
+        key = over(mathwrite.term(a * (a - s), "y"), "x^{2}")
+        twice = plus(mathwrite.term(s * a**3, "y^{2}"), mathwrite.term(-s * a, "xy"))
+        pool = [
+            (other + over(ay, "x^{2}"), HELD, "chain-factor"),
+            (sign + over(ay, "x^{2}"), f"{HELD} {both}", "chain-factor"),
+            (sign + over(plus(ax, f"-{ay}"), "x^{2}"), AS_ONE, "chain-factor"),
+            (sign + over(plus(ax, ay), "x^{2}"), f"{AS_ONE} {signed}", "chain-factor"),
+            (over(mathwrite.term(a * (a + s), "y"), "x^{2}"), signed, "rule-twice"),
+            (over(twice, "x^{3}"), TWICE, "rule-twice"),
+        ]
+        before = sign + over(plus(mathwrite.term(a, r"x\frac{dy}{dx}"), f"-{ay}"), "x^{2}")
+    return _slipped(rng, first, key, pool, before)
 
 
 def _m_linear(rng: Random) -> Draft:
@@ -107,51 +175,143 @@ def _m_linear(rng: Random) -> Draft:
                 str(s * a), mathwrite.term(s * t * a * b, "x"), mathwrite.term(b * b, "y")
             )
             rows.append((first, second))
-    return _from_rows(rng, rows)
+    return _from_rows(
+        rng,
+        rows,
+        [
+            plus(str(s * a), mathwrite.term(t * b, r"\frac{dy}{dx}"))
+            for s in (1, -1)
+            for t in (1, -1)
+        ],
+    )
+
+
+def _sum_of(*parts: tuple) -> str:
+    """Terms ``(coefficient, above, below)`` added up, the positive ones first."""
+    printed = []
+    for c, above, below in sorted((p for p in parts if p), key=lambda part: part[0] < 0):
+        if below:
+            body = over(mathwrite.term(abs(c), above), below)
+            printed.append(body if c > 0 else f"-{body}")
+        else:
+            printed.append(mathwrite.term(c, above))
+    return plus(*printed)
+
+
+def _two_parts(rng: Random, first: str, own: tuple, wrong_own: tuple, chains: dict) -> Draft:
+    """y'' as the part with y held constant, ``own``, plus the part through y. A slip is in one of
+    the two or in both."""
+    owns = {
+        "right": (own, "", None),
+        "none": (None, *wrong_own[1]),
+        "wrong": (wrong_own[0], *wrong_own[2]),
+    }
+    pool = []
+    key = None
+    for (x_name, (x_term, x_said, x_trap)), (y_name, (y_term, y_said, y_trap)) in itertools.product(
+        owns.items(), chains.items()
+    ):
+        if not x_term and not y_term:
+            continue
+        tex = _sum_of(x_term, y_term)
+        if x_name == y_name == "right":
+            key = tex
+            continue
+        said = " ".join(part for part in (x_said, y_said) if part)
+        pool.append((tex, said, x_trap or y_trap))
+    before = plus(_sum_of(own), chains["one"][0] and _with_slope(chains["one"][0]))
+    return _slipped(rng, first, key, pool, before)
+
+
+def _with_slope(part: tuple) -> str:
+    """The part through y before the given expression is put in for dy/dx."""
+    c, above, below = part
+    slope = r"\frac{dy}{dx}"
+    if below:
+        body = over(mathwrite.term(abs(c), above), below) + slope
+        return body if c > 0 else f"-{body}"
+    return mathwrite.term(c, above + slope)
 
 
 def _h_powers(rng: Random) -> Draft:
-    """y' = k x y^2, k x^2 y, k x y and k x / y^2."""
+    """y' = k x y^2, k x^2 y, k x y or k x / y^2."""
     k = rng.randint(2, 15)
-    rows = [
-        (
-            f"{k}xy^{{2}}",
-            plus(mathwrite.term(k, "y^{2}"), mathwrite.term(2 * k * k, "x^{2}y^{3}")),
-        ),
-        (f"{k}x^{{2}}y", plus(mathwrite.term(2 * k, "xy"), mathwrite.term(k * k, "x^{4}y"))),
-        (f"{k}xy", plus(mathwrite.term(k, "y"), mathwrite.term(k * k, "x^{2}y"))),
-        (
-            over(mathwrite.term(k, "x"), "y^{2}"),
-            over(str(k), "y^{2}") + " - " + over(mathwrite.term(2 * k * k, "x^{2}"), "y^{5}"),
-        ),
-    ]
-    return _from_rows(rng, rows)
+    lost = (r"The term from differentiating the power of \(x\) is missing.", "rule-twice")
+    kind = rng.choice(("xy2", "x2y", "xy", "over"))
+    if kind == "xy2":
+        first, own = f"{k}xy^{{2}}", (k, "y^{2}", "")
+        right, one = (2 * k * k, "x^{2}y^{3}", ""), (2 * k, "xy", "")
+        twice, bad = (k * k, "x^{2}y^{4}", ""), (k, "xy^{2}", "")
+    elif kind == "x2y":
+        first, own = f"{k}x^{{2}}y", (2 * k, "xy", "")
+        right, one = (k * k, "x^{4}y", ""), (k, "x^{2}", "")
+        twice, bad = (k * k, "x^{4}y^{2}", ""), (k, "xy", "")
+    elif kind == "xy":
+        first, own = f"{k}xy", (k, "y", "")
+        right, one = (k * k, "x^{2}y", ""), (k, "x", "")
+        twice, bad = (k * k, "x^{2}y^{2}", ""), (k, "xy", "")
+    else:
+        first, own = over(mathwrite.term(k, "x"), "y^{2}"), (k, "", "y^{2}")
+        right = (-2 * k * k, "x^{2}", "y^{5}")
+        one = (-2 * k, "x", "y^{3}")
+        twice, bad = (k * k, "x^{2}", "y^{4}"), (k, "x", "y^{2}")
+    wrong_own = (
+        bad,
+        lost,
+        (r"The power of \(x\) was not differentiated by the power rule.", "rule-twice"),
+    )
+    chains = {
+        "right": (right, "", None),
+        "held": (None, HELD, "chain-factor"),
+        "one": (one, AS_ONE, "chain-factor"),
+        "twice": (twice, TWICE, "rule-twice"),
+    }
+    return _two_parts(rng, first, own, wrong_own, chains)
 
 
 def _h_trig(rng: Random) -> Draft:
-    """y' = k y cos x, k y sin x, k x cos y and k x sin y."""
+    """y' = k y cos x, k y sin x, k x cos y or k x sin y."""
     k = rng.randint(2, 15)
+    lost_x = (r"The term from differentiating the function of \(x\) is missing.", "rule-twice")
+    turned = (r"The sign of the derivative of the cosine is wrong.", "wrong-cycle")
+    other = (r"The sign of the derivative is wrong.", "wrong-cycle")
     cos_x, sin_x = r"\cos x", r"\sin x"
-    both = r"\sin y\cos y"
-    rows = [
-        (
-            f"{k}y{cos_x}",
-            plus(mathwrite.term(k * k, r"y\cos^{2} x"), mathwrite.term(-k, r"y\sin x")),
-        ),
-        (
-            f"{k}y{sin_x}",
-            plus(mathwrite.term(k * k, r"y\sin^{2} x"), mathwrite.term(k, r"y\cos x")),
-        ),
-        (
-            rf"{k}x\cos y",
-            plus(mathwrite.term(k, r"\cos y"), mathwrite.term(-k * k, "x^{2}" + both)),
-        ),
-        (
-            rf"{k}x\sin y",
-            plus(mathwrite.term(k, r"\sin y"), mathwrite.term(k * k, "x^{2}" + both)),
-        ),
-    ]
-    return _from_rows(rng, rows)
+    both = r"x^{2}\sin y\cos y"
+    kind = rng.choice(("ycos", "ysin", "xcos", "xsin"))
+    if kind == "ycos":
+        first, own = f"{k}y{cos_x}", (-k, r"y\sin x", "")
+        bad = (k, r"y\sin x", "")
+        right, one = (k * k, r"y\cos^{2} x", ""), (k, cos_x, "")
+        twice, flipped = (k * k, r"y^{2}\cos^{2} x", ""), (-k * k, r"y\cos^{2} x", "")
+        bad_said, flip_said = turned, other
+    elif kind == "ysin":
+        first, own = f"{k}y{sin_x}", (k, r"y\cos x", "")
+        bad = (-k, r"y\cos x", "")
+        right, one = (k * k, r"y\sin^{2} x", ""), (k, sin_x, "")
+        twice, flipped = (k * k, r"y^{2}\sin^{2} x", ""), (-k * k, r"y\sin^{2} x", "")
+        bad_said, flip_said = other, other
+    elif kind == "xcos":
+        first, own = rf"{k}x\cos y", (k, r"\cos y", "")
+        bad = (k, r"x\cos y", "")
+        right, one = (-k * k, both, ""), (-k, r"x\sin y", "")
+        twice, flipped = (k * k, r"x^{2}\cos^{2} y", ""), (k * k, both, "")
+        bad_said = (r"The derivative of \(x\) is 1.", "rule-twice")
+        flip_said = turned
+    else:
+        first, own = rf"{k}x\sin y", (k, r"\sin y", "")
+        bad = (k, r"x\sin y", "")
+        right, one = (k * k, both, ""), (k, r"x\cos y", "")
+        twice, flipped = (k * k, r"x^{2}\sin^{2} y", ""), (-k * k, both, "")
+        bad_said = (r"The derivative of \(x\) is 1.", "rule-twice")
+        flip_said = other
+    chains = {
+        "right": (right, "", None),
+        "held": (None, HELD, "chain-factor"),
+        "one": (one, AS_ONE, "chain-factor"),
+        "twice": (twice, TWICE, "rule-twice"),
+        "turned": (flipped, *flip_said),
+    }
+    return _two_parts(rng, first, own, (bad, lost_x, bad_said), chains)
 
 
 CHOICE_FORMS = {"medium": (_m_quotient, _m_linear), "hard": (_h_powers, _h_trig)}

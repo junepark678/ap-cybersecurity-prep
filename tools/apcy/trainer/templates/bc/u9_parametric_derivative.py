@@ -28,7 +28,7 @@ from apcy.trainer.template import (
     plain_text,
     table,
 )
-from apcy.trainer.templates.bc._b549_draw import Row, over, shown, square
+from apcy.trainer.templates.bc._b549_draw import offered, over, placed, shown
 from apcy.trainer.templates.bc._b549_read import fit, near
 from apcy.trainer.templates.bc._shared import drawn, nonzero, tidy, typed, unprinted, work
 
@@ -51,117 +51,156 @@ def plus(head: str, c: int, tail: str = "t") -> str:
 
 # -- t1 --------------------------------------------------------------------------
 
-# Functions of t with their derivatives, both as they print: f(kt) or a power.
+# Functions of t with their first and second derivatives. A derivative is
+# ``(sign, top, bottom)``, the bottom empty where it is no fraction.
 
 
 def _other_part(rng: Random) -> tuple:
+    """``(f, f', f'', slips)``: a printed function, and the slips in its derivative."""
     kind = rng.choice(("exp", "sin", "cos", "ln", "cube"))
     k = rng.randint(2, 7)
+    lost = rf"The derivative of \({k}t\), which is {k}, is missing."
+    turned = "The sign of this derivative is wrong."
     if kind == "exp":
-        return f"e^{{{k}t}}", f"{k}e^{{{k}t}}"
+        f = f"e^{{{k}t}}"
+        return f, (1, f"{k}{f}", ""), (1, f"{k * k}{f}", ""), [((1, f, ""), lost)]
     if kind == "sin":
-        return rf"\sin {k}t", rf"{k}\cos {k}t"
+        cos, sin = rf"\cos {k}t", rf"\sin {k}t"
+        slips = [((1, cos, ""), lost), ((-1, f"{k}{cos}", ""), turned)]
+        return sin, (1, f"{k}{cos}", ""), (-1, f"{k * k}{sin}", ""), slips
     if kind == "cos":
-        return rf"\cos {k}t", rf"-{k}\sin {k}t"
+        cos, sin = rf"\cos {k}t", rf"\sin {k}t"
+        slips = [((-1, sin, ""), lost), ((1, f"{k}{sin}", ""), turned)]
+        return cos, (-1, f"{k}{sin}", ""), (-1, f"{k * k}{cos}", ""), slips
     if kind == "ln":
-        return rf"\ln\left({k}t + 1\right)", over(str(k), f"{k}t + 1")
-    return f"t^{{3}} + {k}t", f"3t^{{2}} + {k}"
+        inside = f"{k}t + 1"
+        slips = [((1, "1", inside), lost)]
+        second = (-1, str(k * k), rf"\left({inside}\right)^{{2}}")
+        return rf"\ln\left({inside}\right)", (1, str(k), inside), second, slips
+    f = f"t^{{3}} + {k}t"
+    slips = [((1, "3t^{2}", ""), rf"The derivative of \({k}t\) is missing.")]
+    return f, (1, f"3t^{{2}} + {k}", ""), (1, "6t", ""), slips
+
+
+def _times(first: str, second: str) -> str:
+    """Two printed factors: a number goes in front, and a sum is bracketed."""
+    factors = [f for f in (first, second) if f not in ("", "1")]
+    if len(factors) < 2:
+        return factors[0] if factors else "1"
+    factors.sort(key=lambda f: not f.isdigit())
+    wrapped = [rf"\left({f}\right)" if " + " in f or " - " in f else f for f in factors]
+    if factors[0].isdigit():
+        wrapped[0] = factors[0]
+    return "".join(wrapped)
+
+
+def _quotient(top: tuple, bottom: tuple) -> str:
+    """One derivative over another, with no fraction inside a fraction."""
+    sign = "-" if top[0] * bottom[0] < 0 else ""
+    above, below = _times(top[1], bottom[2]), _times(top[2], bottom[1])
+    return sign + (above if below == "1" else over(above, below))
 
 
 def _e_expression(rng: Random) -> Draft:
-    """A quadratic and another function of t: which is x, and the sign of the quadratic's linear
-    term."""
-    a = rng.randint(1, 9)
-    other, slope = _other_part(rng)
-    made = []
-    for swapped in (0, 1):
-        for negative in (0, 1):
-            c = -a if negative else a
-            quad, quad_slope = plus("t^{2}", c), plus("2t", c, "")
-            x, y = (other, quad) if swapped else (quad, other)
-            answer = over(quad_slope, slope) if swapped else over(slope, quad_slope)
-            tidy(answer)
-            made.append(
-                Row(
-                    (swapped, negative),
-                    [CURVE, shown(pair(x, y)), ASKED],
-                    answer,
-                    [DIVIDE, shown(rf"\frac{{dy}}{{dx}} = {answer}")],
-                )
-            )
-    words = [
-        (
-            r"This is \(\frac{dx}{dy}\): the derivative of \(y\) goes on top.",
-            r"This is \(\frac{dx}{dy}\): the derivative of \(y\) goes on top.",
-            "upside-down",
-        ),
-        (
-            rf"This is for \(t^{{2}} - {mathwrite.term(a, 't')}\), but the equations have a plus.",
-            rf"This is for \(t^{{2}} + {mathwrite.term(a, 't')}\), but the equations have a minus.",
-            None,
-        ),
+    """A quadratic and another function of t, either of them x: dy/dx against it upside down, the
+    coordinates and the second derivatives divided, and slips in one derivative."""
+    c = nonzero(rng, -9, 9)
+    other, first, second, slips = _other_part(rng)
+    quad = (plus("t^{2}", c), (1, plus("2t", c, ""), ""), (1, "2", ""))
+    parts = [quad, (other, first, second)]
+    swapped = rng.random() < 0.5
+    (x, dx, ddx), (y, dy, ddy) = parts[::-1] if swapped else parts
+    key = _quotient(dy, dx)
+    pool = [
+        (_quotient(dx, dy), UPSIDE_SAID, "upside-down"),
+        (_quotient((1, y, ""), (1, x, "")), COORDINATES, "not-divided"),
+        (_quotient((1, x, ""), (1, y, "")), f"{COORDINATES} {UPSIDE_SAID}", "not-divided"),
+        (_quotient(ddy, ddx), SECONDS, "not-divided"),
     ]
-    return square(rng, made, words, "The derivative of y over the derivative of x.")
+    for wrong, said in slips:
+        mine = (dy, wrong) if swapped else (wrong, dx)  # the other part is x when swapped
+        pool.append((_quotient(*mine), said, None))
+        pool.append((_quotient(*mine[::-1]), f"{said} {UPSIDE_SAID}", "upside-down"))
+    for tex in (key, *(row[0] for row in pool)):
+        tidy(tex)
+    return offered(
+        [CURVE, shown(pair(x, y)), ASKED],
+        key,
+        "The derivative of y over the derivative of x.",
+        placed(rng, key, pool),
+        [DIVIDE, shown(rf"\frac{{dy}}{{dx}} = {key}")],
+    )
+
+
+UPSIDE_SAID = r"The derivative of \(y\) goes on top."
+COORDINATES = r"This divides the coordinates. Their derivatives are divided."
+SECONDS = r"This divides the second derivatives, not the first."
 
 
 def _line(x0: int, y0: int, slope: Fraction) -> str:
-    rise = mathwrite.term(slope, rf"\left({mathwrite.shift('x', x0)}\right)")
-    return f"{mathwrite.shift('y', y0)} = {rise}"
+    run = mathwrite.shift("x", x0)
+    if x0 and slope != 1:
+        run = rf"\left({run}\right)"
+    return f"{mathwrite.shift('y', y0)} = {mathwrite.term(slope, run)}"
 
 
 def _m_tangent(rng: Random) -> Draft:
-    """The tangent at t = a: which formula is x, and t = a or t = -a."""
-    a = rng.randint(1, 3)
+    """The tangent at t = a: four lines through the point of the curve, with slips in the
+    slope."""
+    a = rng.choice((-3, -2, -1, 1, 2, 3))
     b, c = nonzero(rng, -5, 5), nonzero(rng, -5, 5)
     first = plus("t^{2}", b)
     second = plus("t^{3}", c)
-    made, lines = [], set()
-    for swapped in (0, 1):
-        for negative in (0, 1):
-            t = -a if negative else a
-            u, v = t * t + b * t, t**3 + c * t
-            du, dv = 2 * t + b, 3 * t * t + c
-            if not du or not dv:
-                raise Reject("level or upright")
-            x0, y0 = (v, u) if swapped else (u, v)
-            slope = Fraction(du, dv) if swapped else Fraction(dv, du)
-            if slope.denominator > 20 or abs(slope) > 30:
-                raise Reject("an awkward slope")
-            x, y = (second, first) if swapped else (first, second)
-            lines.add((slope, y0 - slope * x0))
-            line = _line(x0, y0, slope)
-            tidy(line)
-            made.append(
-                Row(
-                    (swapped, negative),
-                    [
-                        CURVE,
-                        shown(pair(x, y)),
-                        rf"Which is the line tangent to the curve at \(t = {t}\)?",
-                    ],
-                    line,
-                    [
-                        rf"At \(t = {t}\) the point is \(\left({x0}, {y0}\right)\). " + DIVIDE,
-                        shown(rf"\frac{{dy}}{{dx}} = {mathwrite.number(slope)}"),
-                        shown(line),
-                    ],
-                )
-            )
-    if len(lines) != 4:
-        raise Reject("two of the four lines are one line")
-    words = [
+    u, v = a * a + b * a, a**3 + c * a
+    du, dv = 2 * a + b, 3 * a * a + c
+    if not du or not dv:
+        raise Reject("level or upright")
+    swapped = rng.random() < 0.5
+    x, y = (second, first) if swapped else (first, second)
+    x0, y0 = (v, u) if swapped else (u, v)
+    dx, dy = (dv, du) if swapped else (du, dv)
+    if dx == 1:
+        raise Reject("dy/dt alone is the slope")
+    slope = Fraction(dy, dx)
+    if slope.denominator > 20 or abs(slope) > 30:
+        raise Reject("an awkward slope")
+    normal = r"This is the slope of the line at a right angle to the curve."
+    slopes = [
+        (1 / slope, UPSIDE_SAID, "upside-down"),
         (
-            "This line is for the curve with x and y exchanged.",
-            "This line is for the curve with x and y exchanged.",
-            "upside-down",
+            Fraction(dy),
+            r"This is \(\frac{dy}{dt}\) alone. Divide it by \(\frac{dx}{dt}\).",
+            "not-divided",
         ),
-        (
-            rf"This is the line at \(t = {-a}\).",
-            rf"This is the line at \(t = {a}\).",
-            "wrong-time",
-        ),
+        (Fraction(dx), r"This is \(\frac{dx}{dt}\) alone, not \(\frac{dy}{dx}\).", "not-divided"),
+        (-1 / slope, normal, None),
+        (-slope, "The sign of the slope is wrong.", None),
     ]
-    return square(rng, made, words, "The point at that t, and the slope dy/dt over dx/dt there.")
+    mu, mv = 2 * -a + b, 3 * a * a + c
+    other = (mv, mu) if swapped else (mu, mv)
+    if other[0]:
+        slopes.append(
+            (Fraction(other[1], other[0]), rf"This is the slope at \(t = {-a}\).", "wrong-time")
+        )
+    pool = [
+        (_line(x0, y0, wrong), said, trap)
+        for wrong, said, trap in slopes
+        if wrong and wrong != slope and wrong.denominator <= 40
+    ]
+    key = _line(x0, y0, slope)
+    tidy(key)
+    pool = [row for row in pool if not mathwrite.faults(row[0])]
+    return offered(
+        [CURVE, shown(pair(x, y)), rf"Which is the line tangent to the curve at \(t = {a}\)?"],
+        key,
+        "The line passes through the point at that t with the slope dy/dt over dx/dt there.",
+        placed(rng, key, pool),
+        [
+            rf"At \(t = {a}\) the point is \(\left({x0}, {y0}\right)\). " + DIVIDE,
+            shown(rf"\frac{{dy}}{{dx}} = {mathwrite.number(slope)}"),
+            shown(key),
+        ],
+    )
 
 
 CHOICE_FORMS = {"easy": (_e_expression,), "medium": (_m_tangent,)}
@@ -310,7 +349,12 @@ def _m_intercept(rng: Random) -> Draft:
 
 
 def _product(u: int, v: int) -> str:
-    return rf"6\left({mathwrite.shift('t', u)}\right)\left({mathwrite.shift('t', v)}\right)"
+    """6(t - u)(t - v), a factor that is t alone written first and without brackets."""
+    factors = [
+        mathwrite.shift("t", w) if w == 0 else rf"\left({mathwrite.shift('t', w)}\right)"
+        for w in sorted((u, v), key=lambda w: w != 0)
+    ]
+    return "6" + "".join(factors)
 
 
 def _h_level(rng: Random) -> Draft:

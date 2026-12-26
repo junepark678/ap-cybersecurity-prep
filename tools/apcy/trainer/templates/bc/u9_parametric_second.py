@@ -27,7 +27,12 @@ from apcy.trainer.template import (
     plain_text,
     table,
 )
-from apcy.trainer.templates.bc._b549_draw import Asked, Row, asked, shown, square
+from apcy.trainer.templates.bc._b549_draw import (
+    offered,
+    placed,
+    plain_squares,
+    shown,
+)
 from apcy.trainer.templates.bc._b549_read import fit, near
 from apcy.trainer.templates.bc._shared import drawn, nonzero, tidy, typed, unprinted, work
 
@@ -62,96 +67,145 @@ def _exponential(coefficient: int, rate: int) -> str:
     return mathwrite.term(coefficient, f"e^{{{mathwrite.term(rate, 't')}}}")
 
 
+DIVIDE_AGAIN = (
+    r"This is \(\frac{d}{dt}\left(\frac{dy}{dx}\right)\). Divide it by \(\frac{dx}{dt}\)."
+)
+RATIO = (
+    r"This is \(\frac{y''(t)}{x''(t)}\). Differentiate \(\frac{dy}{dx}\) with respect to t, "
+    r"then divide by \(\frac{dx}{dt}\)."
+)
+OVER_SQUARE = (
+    r"This divides \(y''(t)\) by \(\left(\frac{dx}{dt}\right)^{2}\), which leaves out the term "
+    r"with \(x''(t)\)."
+)
+FIRST = r"This is \(\frac{dy}{dx}\). It has to be differentiated once more."
+ONCE = r"This divides \(\frac{dy}{dx}\) by \(\frac{dx}{dt}\) without differentiating it first."
+
+
+def _from_slips(rng: Random, x: str, y: str, key: str, slips: list) -> Draft:
+    """The key and three slips in the way to it, ``(formula, feedback, trap)``."""
+    tidy(key)
+    pool = [row for row in slips if row[0] != key and not mathwrite.faults(row[0])]
+    return offered(
+        [CURVE, shown(pair(x, y)), ASKED],
+        key,
+        "Differentiate dy/dx with respect to t, then divide by dx/dt.",
+        placed(rng, key, pool),
+        [RULE, shown(rf"\frac{{d^{{2}}y}}{{dx^{{2}}}} = {key}")],
+    )
+
+
 def _m_powers(rng: Random) -> Draft:
-    """x = t^2 or t^3 and y = t^m or t^n."""
-    m, n = rng.sample(range(4, 16), 2)
-    made = []
-    for which_x, k in enumerate((2, 3)):
-        for which_y, p in enumerate((m, n)):
-            coefficient = Fraction(p * (p - k), k * k)
-            if not coefficient:
-                raise Reject("a second derivative of 0")
-            answer = tidy(_power(coefficient, p - 2 * k))
-            made.append(
-                Row(
-                    (which_x, which_y),
-                    [CURVE, shown(pair(f"t^{{{k}}}", f"t^{{{p}}}")), ASKED],
-                    answer,
-                    [RULE, shown(rf"\frac{{d^{{2}}y}}{{dx^{{2}}}} = {answer}")],
-                )
-            )
-    words = [
-        ("This is for the other power of t in x.",) * 2 + ("not-divided",),
+    """x = t^2 or t^3 and y = t^m."""
+    k, m = rng.choice((2, 3)), rng.randint(4, 15)
+    if m in (k, 2 * k):
+        raise Reject("a second derivative of 0, or a number")
+    first = Fraction(m, k)
+    key = _power(first * (m - k) / k, m - 2 * k)
+    slips = [
+        (_power(first * (m - k), m - k - 1), DIVIDE_AGAIN, "not-divided"),
+        (_power(Fraction(m * (m - 1), k * (k - 1)), m - k), RATIO, "second-ratio"),
+        (_power(Fraction(m * (m - 1), k * k), m - 2 * k), OVER_SQUARE, "second-ratio"),
+        (_power(first, m - k), FIRST, "not-divided"),
+        (_power(first / k, m - 2 * k + 1), ONCE, "not-divided"),
         (
-            f"This is for y with the exponent {n}.",
-            f"This is for y with the exponent {m}.",
-            None,
+            _power(first * (m - k) / (k * k), m - 3 * k + 1),
+            r"This divides by \(\frac{dx}{dt}\) once more than the rule does.",
+            "not-divided",
+        ),
+        (
+            _power(Fraction(m * (m - 1), k**3), m - 3 * k + 1),
+            r"This divides \(y''(t)\) by \(\left(\frac{dx}{dt}\right)^{3}\): the quotient rule "
+            r"needs both of its terms.",
+            "second-ratio",
+        ),
+        (
+            _power(first * (m - k) * k, m + k - 2 - k),
+            r"This multiplies by \(\frac{dx}{dt}\) where it should divide.",
+            "not-divided",
         ),
     ]
-    return square(rng, made, words, "Differentiate dy/dx with respect to t, then divide by dx/dt.")
+    return _from_slips(rng, f"t^{{{k}}}", f"t^{{{m}}}", key, slips)
 
 
 def _m_exponentials(rng: Random) -> Draft:
-    """x = e^t or e^-t and y = e^mt or e^nt."""
-    m, n = rng.sample((-8, -7, -6, -5, -4, -3, 3, 4, 5, 6, 7, 8, 9), 2)
-    made = []
-    for which_x, sign in enumerate((1, -1)):
-        for which_y, k in enumerate((m, n)):
-            answer = tidy(_exponential(k * k - sign * k, k - 2 * sign))
-            x = "e^{t}" if sign > 0 else "e^{-t}"
-            made.append(
-                Row(
-                    (which_x, which_y),
-                    [CURVE, shown(pair(x, f"e^{{{mathwrite.term(k, 't')}}}")), ASKED],
-                    answer,
-                    [RULE, shown(rf"\frac{{d^{{2}}y}}{{dx^{{2}}}} = {answer}")],
-                )
-            )
-    words = [
-        (r"This is for \(x = e^{-t}\).", r"This is for \(x = e^{t}\).", "not-divided"),
+    """x = e^t or e^-t and y = e^mt."""
+    s = rng.choice((1, -1))
+    m = rng.choice((-8, -7, -6, -5, -4, -3, -2, 2, 3, 4, 5, 6, 7, 8, 9))
+    value = m * (m - s)
+    if not value or m == 2 * s:
+        raise Reject("a second derivative that is a number")
+    key = _exponential(value, m - 2 * s)
+    signed = r"A sign from \(\frac{dx}{dt}\) is lost."
+    slips = [
+        (_exponential(s * value, m - s), DIVIDE_AGAIN, "not-divided"),
+        (_exponential(-value, m - 2 * s), signed, None),
+        (_exponential(m * m, m - s), RATIO, "second-ratio"),
+        (_exponential(m * m, m - 2 * s), OVER_SQUARE, "second-ratio"),
+        (_exponential(s * m, m - s), FIRST, "not-divided"),
+        (_exponential(m, m - 2 * s), ONCE, "not-divided"),
         (
-            rf"This is for \(y = e^{{{mathwrite.term(n, 't')}}}\).",
-            rf"This is for \(y = e^{{{mathwrite.term(m, 't')}}}\).",
-            None,
+            _exponential(value, m),
+            r"This multiplies by \(\frac{dx}{dt}\) where it should divide.",
+            "not-divided",
         ),
     ]
-    return square(rng, made, words, "Differentiate dy/dx with respect to t, then divide by dx/dt.")
+    x = "e^{t}" if s > 0 else "e^{-t}"
+    return _from_slips(rng, x, f"e^{{{mathwrite.term(m, 't')}}}", key, slips)
 
 
 def _h_concave(rng: Random) -> Draft:
-    """dy/dx has one turning time, and dx/dt is of one sign or changes it once."""
+    """dy/dx is zero at 0 and at 2p, and dx/dt is of one sign or changes it once."""
     p, q = rng.sample(range(1, 13), 2)
-    low, high = min(p, q), max(p, q)
     scale = rng.choice((1, 2, 3))
     slope = mathwrite.polynomial({2: scale, 1: -2 * scale * p}, "t")
-    forms = (
-        (mathwrite.shift("t", q), rf"t < {low} \text{{ or }} t > {high}"),
-        (f"{q} - t", rf"{low} < t < {high}"),
-        (r"e^{t}", rf"t > {p}"),
-        (r"-e^{t}", rf"t < {p}"),
+    low, high = min(p, q), max(p, q)
+    outside = rf"t < {low} \text{{ or }} t > {high}"
+    between = rf"{low} < t < {high}"
+    after, before = rf"t > {p}", rf"t < {p}"
+    rising = rf"t < 0 \text{{ or }} t > {2 * p}"
+    falling = rf"0 < t < {2 * p}"
+    kind = rng.choice(("plus", "minus", "exp", "negative exp"))
+    rate, key, other = {
+        "plus": (mathwrite.shift("t", q), outside, between),
+        "minus": (f"{q} - t", between, outside),
+        "exp": (r"e^{t}", after, before),
+        "negative exp": (r"-e^{t}", before, after),
+    }[kind]
+    level = (
+        r"This is where \(\frac{dy}{dx}\) is positive or negative. Concavity takes "
+        r"\(\frac{d^{2}y}{dx^{2}}\)."
     )
-    rows = []
-    for rate, answer in forms:
-        rows.append(
-            Asked(
-                [
-                    r"A curve \(x = x(t)\), \(y = y(t)\) has the derivatives below.",
-                    shown(rf"\frac{{dy}}{{dx}} = {slope}, \quad \frac{{dx}}{{dt}} = {rate}"),
-                    "For which values of t is the curve concave up?",
-                ],
-                answer,
-                rf"This is where the curve is concave up when \(\frac{{dx}}{{dt}} = {rate}\).",
-                "sign-of-dx",
-                [
-                    RULE + " The curve is concave up where this is positive.",
-                    shown(
-                        rf"\frac{{d^{{2}}y}}{{dx^{{2}}}} = \frac{{{2 * scale}"
-                        rf"\left({mathwrite.shift('t', p)}\right)}}{{{rate}}} > 0: \quad {answer}"
-                    ),
-                ],
-            )
-        )
-    return asked(rng, rows, "The sign of the quotient, including the sign of dx/dt.")
+    slips = [
+        (other, r"This is where the curve is concave down: check the sign of dx/dt.", "sign-of-dx"),
+        (rising, level, None),
+        (falling, level, None),
+    ]
+    zero = (
+        rf"\({2 * p}\) is where \(\frac{{dy}}{{dx}}\) is 0 again. Concavity changes where the "
+        rf"derivative of \(\frac{{dy}}{{dx}}\) is 0, at \(t = {p}\)."
+    )
+    slips += [(rf"t > {2 * p}", zero, None), (rf"t < {2 * p}", zero, None)]
+    if kind in ("plus", "minus"):
+        ignored = r"This looks only at the top and leaves out the sign of \(\frac{dx}{dt}\)."
+        slips += [(after, ignored, "sign-of-dx"), (before, ignored, "sign-of-dx")]
+    return offered(
+        [
+            r"A curve \(x = x(t)\), \(y = y(t)\) has the derivatives below.",
+            shown(rf"\frac{{dy}}{{dx}} = {slope}, \quad \frac{{dx}}{{dt}} = {rate}"),
+            "For which values of t is the curve concave up?",
+        ],
+        key,
+        "The sign of the quotient, including the sign of dx/dt.",
+        placed(rng, key, slips),
+        [
+            RULE + " The curve is concave up where this is positive.",
+            shown(
+                rf"\frac{{d^{{2}}y}}{{dx^{{2}}}} = \frac{{{2 * scale}"
+                rf"\left({mathwrite.shift('t', p)}\right)}}{{{rate}}} > 0: \quad {key}"
+            ),
+        ],
+    )
 
 
 CHOICE_FORMS = {"medium": (_m_powers, _m_exponentials), "hard": (_h_concave,)}
@@ -168,6 +222,7 @@ SECOND_OVER = (
     r"\(\frac{dx}{dt}\)."
 )
 NOT_DIVIDED = r"This is the derivative with respect to t. Divide once more by \(\frac{dx}{dt}\)."
+Y_SECOND = r"This is \(y''(t)\). Divide by \(\frac{dx}{dt}\) twice."
 
 
 def _ask(a) -> str:
@@ -185,7 +240,7 @@ def _e_linear(rng: Random) -> Draft:
         raise Reject("flat")
     key = Fraction(second, m * m)
     mistakes = [
-        (second, NOT_DIVIDED + " Twice.", "not-divided"),
+        (second, Y_SECOND, "not-divided"),
         (Fraction(second, m), NOT_DIVIDED, "not-divided"),
         (Fraction(3 * p * a * a + 2 * q * a, m), r"This is \(\frac{dy}{dx}\).", "not-divided"),
     ]
@@ -277,8 +332,11 @@ def _m_table(rng: Random) -> Draft:
         [row for row in mistakes if row[0] != key],
         work(
             "Apply the quotient rule to y'/x', then divide by x'.",
-            rf"\frac{{\left({ddy}\right)\left({dx}\right) - \left({dy}\right)\left({ddx}\right)}}"
-            rf"{{\left({dx}\right)^{{3}}}} = {mathwrite.number(key)}",
+            plain_squares(
+                rf"\frac{{\left({ddy}\right)\left({dx}\right) "
+                rf"- \left({dy}\right)\left({ddx}\right)}}"
+                rf"{{\left({dx}\right)^{{3}}}} = {mathwrite.number(key)}"
+            ),
         ),
         identity=f"table {rows} {a}",
     )
@@ -291,9 +349,11 @@ def _h_level(rng: Random) -> Draft:
     x = mathwrite.polynomial({3: 1, 1: k}, "t")
     y = mathwrite.polynomial({2: scale, 1: -2 * scale * p}, "t")
     speed = 3 * p * p + k
+    if speed > 10:
+        raise Reject("an answer too small to type")
     key = Fraction(2 * scale, speed * speed)
     mistakes = [
-        (2 * scale, NOT_DIVIDED, "not-divided"),
+        (2 * scale, Y_SECOND, "not-divided"),
         (Fraction(2 * scale, speed), NOT_DIVIDED, "not-divided"),
         (Fraction(2 * scale, 6 * p), SECOND_OVER, "second-ratio"),
     ]
@@ -329,8 +389,8 @@ def _h_place(rng: Random) -> Draft:
     mistakes = [
         (top, NOT_DIVIDED, "not-divided"),
         (Fraction(2 * p * where + q, at_x), "This puts the x-coordinate for t.", "wrong-point"),
+        (Fraction(top, 6 * a), r"This divides by \(\frac{d^{2}x}{dt^{2}}\).", "second-ratio"),
     ]
-    mistakes.append((Fraction(2 * p, 6 * a), SECOND_OVER, "second-ratio"))
     return typed(
         [
             rf"A curve has \(x = {x}\) and \(\frac{{dy}}{{dx}} = {slope}\).",

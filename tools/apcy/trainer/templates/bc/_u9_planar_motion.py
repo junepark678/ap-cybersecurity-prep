@@ -68,18 +68,18 @@ def _s03(q) -> Fraction:
 
 
 def _s04(q) -> Fraction:
-    """A polyline through many positions, found from the velocity by the midpoint rule."""
-    f, g = _parts(fit(LEAD + r"\.", texts(q)[0])[1])
-    end = int(
-        fit(
-            r"What is the total distance it travels for \\\(0 \\le t \\le (\d+)\\\)\?", texts(q)[1]
-        )[1]
+    """A polyline through many of the printed positions."""
+    found = fit(
+        r"A particle is at \\\(\\left\((.*), (.*)\\right\)\\\) in the xy-plane at time "
+        r"\\\(t\\\)\.",
+        texts(q)[0],
     )
+    x, y = (mathread.read_expr(found[i]) for i in (1, 2))
     with mpmath.workdps(20):
-        steps = 30000
-        size = mpmath.mpf(end) / steps
+        steps = 20000
+        places = [(x(t=t), y(t=t)) for t in mpmath.linspace(0, 2 * mpmath.pi, steps + 1)]
         total = mpmath.fsum(
-            mpmath.hypot(f((i + 0.5) * size), g((i + 0.5) * size)) * size for i in range(steps)
+            mpmath.hypot(b[0] - a[0], b[1] - a[1]) for a, b in zip(places, places[1:])
         )
         return _simple(total, "1e-6")
 
@@ -110,7 +110,11 @@ CHECKS = {
         _s03,
     ),
     "s04": when_asked(
-        [LEAD + r"\.", r"What is the total distance it travels for \\\(0 \\le t \\le \d+\\\)\?"],
+        [
+            r"A particle is at \\\(\\left\(.*, .*\\right\)\\\) in the xy-plane at time "
+            r"\\\(t\\\)\.",
+            r"What is the total distance it travels for \\\(0 \\le t \\le 2\\pi\\\)\?",
+        ],
         _s04,
     ),
     "s05": when_asked(

@@ -6,14 +6,16 @@ is reached by the code that wrote the question.
 
 from __future__ import annotations
 
-from collections.abc import Sequence
+import itertools
+import re
+from collections.abc import Callable, Sequence
 from dataclasses import dataclass, field
 from fractions import Fraction
 from random import Random
 
 import mpmath
 
-from apcy.trainer import mathread, mathwrite
+from apcy.trainer import distract, mathread, mathwrite
 from apcy.trainer.template import (
     Choices,
     Draft,
@@ -119,6 +121,12 @@ def group(tex: str) -> str:
     return rf"\left({tex}\right)"
 
 
+def plain_squares(tex: str) -> str:
+    """A positive whole number raised to a power without brackets, unless something multiplies or
+    applies to what the brackets hold."""
+    return re.sub(r"(?<![\w}\)'])\\left\((\d+)\\right\)(?=\^)", r"\1", tex)
+
+
 def pi_times(value: Fraction, power: int = 1) -> str:
     """``value`` times pi to the ``power``, as TeX."""
     value = Fraction(value)
@@ -143,6 +151,7 @@ class Asked:
     said: str  # what a student who gives this answer to another of the questions has found
     trap: str | None = None
     work: list = field(default_factory=list)
+    right: str = ""  # what is said of the answer when it is the one asked, in place of ``why``
 
 
 def asked(rng: Random, rows: Sequence[Asked], why: str, identity: str | None = None) -> Draft:
@@ -154,7 +163,7 @@ def asked(rng: Random, rows: Sequence[Asked], why: str, identity: str | None = N
     for row in rows:
         content = math(row.option) if isinstance(row.option, str) else row.option
         if row is key:
-            options.append(Option(content, why, True))
+            options.append(Option(content, row.right or why, True))
         else:
             options.append(Option(content, row.said, False, row.trap))
     stem = blocks(key.stem)
@@ -164,3 +173,70 @@ def asked(rng: Random, rows: Sequence[Asked], why: str, identity: str | None = N
         explanation=blocks(key.work),
         identity=identity or plain_text(stem),
     )
+
+
+def offered(
+    stem: list,
+    key,
+    why: str,
+    wrong: Sequence[tuple],
+    explanation: list,
+    identity: str | None = None,
+) -> Draft:
+    """The key and three options that are each a slip on the printed question, as
+    ``(option, feedback, trap)``. The form chooses the three, so that the key is not the one
+    option that the other three have most in common."""
+    if len(wrong) != 3 or len({str(option) for option, *_ in wrong} | {str(key)}) != 4:
+        raise Reject("two options alike")
+    options = [Option(math(key) if isinstance(key, str) else key, why, True)]
+    for option, said, trap in wrong:
+        content = math(option) if isinstance(option, str) else option
+        options.append(Option(content, said, False, trap))
+    shown_stem = blocks(stem)
+    return Draft(
+        stem=shown_stem,
+        answer=Choices(tuple(options)),
+        explanation=blocks(explanation),
+        identity=identity or plain_text(shown_stem),
+    )
+
+
+def _digits(options: list) -> list[int]:
+    return [sum(int(d) for d in re.findall(r"\d", plain_text(option))) for option in options]
+
+
+def _powers(options: list) -> list[int]:
+    return [
+        max((int(n) for n in re.findall(r"\^\{(\d+)", plain_text(option))), default=0)
+        for option in options
+    ]
+
+
+ORDERS = (distract.lengths, distract.largest_numbers, distract.sharing, _digits, _powers)
+
+
+def placed(
+    rng: Random, key: str, pool: Sequence[tuple], orders: Sequence[Callable] = ORDERS
+) -> list[tuple]:
+    """Three of ``pool``, rows that start with an option as TeX, chosen so that the key's place
+    among the four is, by each of ``orders``, near one drawn evenly. An order named twice weighs
+    double. ``pool`` is read in a
+    drawn order, so among equally near threes any is taken."""
+    found = {row[0]: row for row in pool if row[0] != key}
+    rows = rng.sample(list(found.values()), min(len(found), 11))
+    if len(rows) < 3:
+        raise Reject("fewer than three slips")
+    drawn_places = {order: rng.randrange(4) for order in orders}
+    best, chosen = None, None
+    for three in itertools.combinations(rows, 3):
+        options = [[math(key)], *([math(row[0])] for row in three)]
+        miss = 0.0
+        for order in orders:
+            target = drawn_places[order]
+            scores = order(options)
+            above = sum(score > scores[0] for score in scores[1:])
+            tied = sum(score == scores[0] for score in scores[1:])
+            miss += max(0, above - target, target - above - tied)
+        if best is None or miss < best:
+            best, chosen = miss, three
+    return list(chosen)

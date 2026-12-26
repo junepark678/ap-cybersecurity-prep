@@ -82,7 +82,7 @@ def _s03(q) -> str:
     return one(right)
 
 
-def _s04(q) -> mpmath.mpf:
+def _s04(q) -> str:
     found = fit(
         r"The polar curve \\\(r = (.*)\\\) passes through the origin when \\\(\\theta = (.*)\\\)\.",
         texts(q)[0],
@@ -91,7 +91,14 @@ def _s04(q) -> mpmath.mpf:
     with mpmath.workdps(40):
         if abs(r(at)) > mpmath.mpf("1e-20"):
             raise ValueError("not at the origin there")
-        return _slope(r, at)
+        slope = _slope(r, at)
+        return one(
+            [
+                i
+                for i, content in options(q)
+                if near(mathread.read_expr(formula(content))(), slope, "1e-9")
+            ]
+        )
 
 
 def _s05(q) -> Fraction:
@@ -111,6 +118,29 @@ def _s05(q) -> Fraction:
             return r(angle) * mpmath.cos(angle)
 
         return _simple(mpmath.diff(x, 0))
+
+
+def _s06(q) -> str:
+    """The height is sampled along the printed part of the curve and the best place refined."""
+    lead = fit(
+        r"Consider the part of the curve \\\(r = (.*)\\\) with \\\(0 \\le \\theta \\le "
+        r"\\pi\\\)\.",
+        texts(q)[0],
+    )
+    r = _radius(lead[1])
+    with mpmath.workdps(40):
+
+        def height(t):
+            return r(t) * mpmath.sin(t)
+
+        start = max(mpmath.linspace(0, mpmath.pi, 721), key=height)
+        top = height(mpmath.findroot(lambda t: mpmath.diff(height, t), start))
+        right = [
+            identifier
+            for identifier, content in q.options.items()
+            if near(mathread.read_expr(content[0]["tex"])(), top, "1e-12")
+        ]
+    return one(right)
 
 
 CHECKS = {
@@ -138,8 +168,7 @@ CHECKS = {
     "s04": when_asked(
         [
             r"The polar curve \\\(r = .*\\\) passes through the origin when \\\(\\theta = .*\\\)\.",
-            r"What is the slope of the line tangent to the curve there\? Give a fraction or a "
-            r"decimal to three places\.",
+            r"What is the slope of the line tangent to the curve there\?",
         ],
         _s04,
     ),
@@ -150,5 +179,13 @@ CHECKS = {
             r"What is \\\(\\frac\{dx\}\{dt\}\\\) when \\\(\\theta = .*\\\)\?",
         ],
         _s05,
+    ),
+    "s06": when_asked(
+        [
+            r"Consider the part of the curve \\\(r = .*\\\) with \\\(0 \\le \\theta \\le "
+            r"\\pi\\\)\.",
+            r"What is the greatest \\\(y\\\)-coordinate of a point on it\?",
+        ],
+        _s06,
     ),
 }

@@ -3,41 +3,43 @@ skill: bc-u9-parametric-arc-length
 items:
   - id: bc-u9-parametric-arc-length-s01
     rev: 1
-    difficulty: easy
-    est_seconds: 40
+    difficulty: medium
+    est_seconds: 70
     tags: {lo: [], code: null}
     passage: null
     stem:
       - type: paragraph
-        text: 'A curve is given by \(x = x(t)\) and \(y = y(t)\) for \(a \le t \le b\), and is traced once.'
+        text: 'A point has \(x = 3\cos 2t\) and \(y = 3\sin 2t\) at time \(t\), for \(0 \le t \le 2\pi\).'
       - type: paragraph
-        text: 'What does \(\int_{a}^{b} \sqrt{x''(t)^{2} + y''(t)^{2}}\,dt\) give?'
+        text: 'What is \(\int_{0}^{2\pi} \sqrt{x''(t)^{2} + y''(t)^{2}}\,dt\)?'
     answer:
       kind: choice
       order: shuffle
       options:
         - id: a
           correct: true
-          content: [{type: paragraph, text: 'The length of the curve.'}]
-          feedback: 'Each small piece has length near \(\sqrt{(dx)^{2} + (dy)^{2}}\), and the integral adds the pieces.'
+          content: [{type: math-inline, tex: '12\pi'}]
+          feedback: 'The speed is 6 all the time, so the integral is \(6 \cdot 2\pi\). It counts both trips round the circle.'
         - id: b
           correct: false
-          trap: lost-size
-          content: [{type: paragraph, text: 'The straight distance between the two ends.'}]
-          feedback: 'That uses only the two end points, with no integral.'
+          trap: chain-factor
+          content: [{type: math-inline, tex: '6\pi'}]
+          feedback: 'This is the length of the circle. The point goes round it twice, and the integral counts each time.'
         - id: c
           correct: false
-          trap: no-derivative
-          content: [{type: paragraph, text: 'The area under the curve.'}]
-          feedback: 'An area is an integral of \(y\) against \(x\), with no square root.'
+          trap: lost-size
+          content: [{type: math-inline, tex: '0'}]
+          feedback: 'This is the distance between the two ends. The integrand is a speed, which is never negative.'
         - id: d
           correct: false
-          trap: no-derivative
-          content: [{type: paragraph, text: 'The average slope of the curve.'}]
-          feedback: 'A slope is a quotient of \(\frac{dy}{dt}\) by \(\frac{dx}{dt}\).'
+          trap: sum-not-root
+          content: [{type: math-inline, tex: '72\pi'}]
+          feedback: 'The square root is missing: 36 is the square of the speed.'
     explanation:
+      - type: math-display
+        tex: '\sqrt{\left(-6\sin 2t\right)^{2} + \left(6\cos 2t\right)^{2}} = 6, \quad \int_{0}^{2\pi} 6 \, dt = 12\pi'
       - type: paragraph
-        text: 'The integrand is the length of a short piece of the curve for each unit of \(t\).'
+        text: 'The circle has length \(6\pi\) and the two ends are the same point. The integral is neither: it is the distance the point travels, and it equals the length of a curve only when nothing is gone over twice.'
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: machine, hook: 'bc._u9_parametric_arc_length:s01'}
   - id: bc-u9-parametric-arc-length-s02
@@ -75,21 +77,35 @@ items:
       - type: paragraph
         text: 'A curve has \(x = e^{t} - t\) and \(y = 4e^{t/2}\) for \(0 \le t \le \ln 3\).'
       - type: paragraph
-        text: 'What is its length? Give a decimal to three places.'
+        text: 'Which of these is its length?'
     answer:
-      kind: numeric
-      accept: ['3.09861']
-      tolerance: '0.001'
-      entry: plain
-      unit: null
-      near:
-        - {value: '2', trap: sum-not-root, feedback: 'The integrand is \(e^{t} + 1\), and the 1 adds \(\ln 3\).'}
-        - {value: '0.901388', trap: no-derivative, feedback: 'This is the change in \(x\), not the length.'}
+      kind: choice
+      order: shuffle
+      options:
+        - id: a
+          correct: true
+          content: [{type: math-inline, tex: '2 + \ln 3'}]
+          feedback: 'The root is \(e^{t} + 1\). Its integral is \(e^{t} + t\), which rises by \(2 + \ln 3\).'
+        - id: b
+          correct: false
+          trap: no-derivative
+          content: [{type: math-inline, tex: '2 - \ln 3'}]
+          feedback: 'This is the change in \(x\), not the length: it integrates \(e^{t} - 1\) alone.'
+        - id: c
+          correct: false
+          trap: chain-factor
+          content: [{type: math-inline, tex: '3 + \ln 3'}]
+          feedback: 'At the lower limit \(e^{0}\) is 1, not 0, so 1 is taken away.'
+        - id: d
+          correct: false
+          trap: no-derivative
+          content: [{type: math-inline, tex: '3 - \ln 3'}]
+          feedback: 'Two things went wrong: this integrates \(e^{t} - 1\), which is only \(\frac{dx}{dt}\), and it takes \(e^{0}\) as 0.'
     explanation:
       - type: paragraph
         text: '\(\left(e^{t} - 1\right)^{2} + \left(2e^{t/2}\right)^{2} = \left(e^{t} + 1\right)^{2}\).'
       - type: math-display
-        tex: '\int_{0}^{\ln 3} \left(e^{t} + 1\right)\,dt = 2 + \ln 3'
+        tex: '\int_{0}^{\ln 3} \left(e^{t} + 1\right)\,dt = \left(3 - 1\right) + \ln 3 = 2 + \ln 3'
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: machine, hook: 'bc._u9_parametric_arc_length:s03'}
   - id: bc-u9-parametric-arc-length-s04
@@ -149,7 +165,7 @@ items:
       entry: plain
       unit: null
       near:
-        - {value: '0', trap: lost-size, feedback: 'The root of \(4\sin^{2}\frac{t}{2}\) is \(2\left|\sin\frac{t}{2}\right|\), never negative.'}
+        - {value: '0', trap: lost-size, feedback: 'A curve that is traced has a length above 0. The integrand is \(2\sin\frac{t}{2}\), with half the angle, and it is positive on the whole interval.'}
         - {value: '4', trap: chain-factor, feedback: 'The integral of \(\sin\frac{t}{2}\) has a factor of 2.'}
     explanation:
       - type: paragraph

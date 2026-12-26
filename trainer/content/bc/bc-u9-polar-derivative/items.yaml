@@ -29,7 +29,7 @@ items:
     check: {kind: machine, hook: 'bc._u9_polar_derivative:s01'}
   - id: bc-u9-polar-derivative-s02
     rev: 1
-    difficulty: easy
+    difficulty: medium
     est_seconds: 50
     tags: {lo: [], code: null}
     passage: null
@@ -98,19 +98,32 @@ items:
     passage: null
     stem:
       - type: paragraph
-        text: 'The polar curve \(r = 1 + 2\cos\theta\) passes through the origin when \(\theta = \frac{2\pi}{3}\).'
+        text: 'The polar curve \(r = 2 + 4\cos\theta\) passes through the origin when \(\theta = \frac{2\pi}{3}\).'
       - type: paragraph
-        text: 'What is the slope of the line tangent to the curve there? Give a fraction or a decimal to three places.'
+        text: 'What is the slope of the line tangent to the curve there?'
     answer:
-      kind: numeric
-      accept: ['-1.73205']
-      tolerance: '0.001'
-      entry: plain
-      unit: null
-      near:
-        - {value: '1.73205', trap: missing-term, feedback: 'A sign is lost. The line through the origin at this angle falls.'}
-        - {value: '-0.57735', trap: upside-down, feedback: 'This is \(\frac{dx}{dy}\).'}
-        - {value: '0', trap: r-not-y, feedback: '\(r\) is 0 there, but the curve still has a direction.'}
+      kind: choice
+      order: shuffle
+      options:
+        - id: a
+          correct: true
+          content: [{type: math-inline, tex: '-\sqrt{3}'}]
+          feedback: 'Where \(r = 0\) the curve leaves the origin along the ray of that angle, so the slope is \(\tan\frac{2\pi}{3}\).'
+        - id: b
+          correct: false
+          trap: missing-term
+          content: [{type: math-inline, tex: '\sqrt{3}'}]
+          feedback: 'A sign is lost. The line through the origin at this angle falls.'
+        - id: c
+          correct: false
+          trap: r-not-y
+          content: [{type: math-inline, tex: '-2\sqrt{3}'}]
+          feedback: 'This is \(\frac{dr}{d\theta}\), the rate at which \(r\) changes. The slope is \(\frac{dy}{dx}\).'
+        - id: d
+          correct: false
+          trap: r-not-y
+          content: [{type: math-inline, tex: '2\sqrt{3}'}]
+          feedback: 'This is \(\frac{dr}{d\theta}\) with its sign lost, and \(\frac{dr}{d\theta}\) is not the slope.'
     explanation:
       - type: paragraph
         text: 'Where \(r = 0\), \(\frac{dy}{dx} = \frac{r''\sin\theta}{r''\cos\theta} = \tan\theta\), and \(\tan\frac{2\pi}{3} = -\sqrt{3}\).'
@@ -143,3 +156,44 @@ items:
         text: 'Then \(\frac{dx}{dt} = -\frac{1}{2} \cdot 4 = -2\).'
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: machine, hook: 'bc._u9_polar_derivative:s05'}
+  - id: bc-u9-polar-derivative-s06
+    rev: 1
+    difficulty: hard
+    est_seconds: 130
+    tags: {lo: [], code: null}
+    passage: null
+    stem:
+      - type: paragraph
+        text: 'Consider the part of the curve \(r = 1 + \cos\theta\) with \(0 \le \theta \le \pi\).'
+      - type: paragraph
+        text: 'What is the greatest \(y\)-coordinate of a point on it?'
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - id: a
+          correct: true
+          content: [{type: math-inline, tex: '\frac{3\sqrt{3}}{4}'}]
+          feedback: 'The tangent line is level where \(\frac{dy}{d\theta} = 0\), at \(\theta = \frac{\pi}{3}\), and \(y = \frac{3}{2}\sin\frac{\pi}{3}\).'
+        - id: b
+          correct: false
+          trap: upside-down
+          content: [{type: math-inline, tex: '\frac{\sqrt{3}}{4}'}]
+          feedback: 'This is \(y\) at \(\theta = \frac{2\pi}{3}\), where \(\frac{dx}{d\theta} = 0\) and the tangent line is upright.'
+        - id: c
+          correct: false
+          trap: missing-term
+          content: [{type: math-inline, tex: '1'}]
+          feedback: 'This is \(y\) at \(\theta = \frac{\pi}{2}\), where only the term \(r\cos\theta\) of \(\frac{dy}{d\theta}\) is 0.'
+        - id: d
+          correct: false
+          trap: r-not-y
+          content: [{type: math-inline, tex: '2'}]
+          feedback: 'This is the greatest \(r\), the distance from the origin. The height is \(y = r\sin\theta\).'
+    explanation:
+      - type: math-display
+        tex: 'y = \left(1 + \cos\theta\right)\sin\theta, \quad \frac{dy}{d\theta} = \cos\theta + \cos 2\theta = 0 \text{ at } \theta = \frac{\pi}{3}'
+      - type: paragraph
+        text: 'At the ends \(y = 0\), so the level point is the highest: \(y = \frac{3}{2} \cdot \frac{\sqrt{3}}{2}\).'
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: machine, hook: 'bc._u9_polar_derivative:s06'}

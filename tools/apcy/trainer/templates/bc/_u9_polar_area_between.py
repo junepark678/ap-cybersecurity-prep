@@ -132,19 +132,25 @@ def _s04(q) -> int:
         return len(places)
 
 
-def _s05(q) -> mpmath.mpf:
+def _s05(q) -> str:
     found = fit(
-        r"What is the area of the region inside both \\\(r = (.*)\\\) and \\\(r = (.*)\\\)\? "
-        r"Give a decimal to three places\.",
+        r"What is the area of the region inside both \\\(r = (.*)\\\) and \\\(r = (.*)\\\)\?",
         texts(q)[0],
     )
     first, second = _curve(found[1]), _curve(found[2])
     with mpmath.workdps(30):
-        return (
+        area = (
             mpmath.quad(
                 lambda t: min(first(t), second(t)) ** 2, mpmath.linspace(0, 2 * mpmath.pi, 13)
             )
             / 2
+        )
+        return one(
+            [
+                i
+                for i, content in options(q)
+                if near(mathread.read_expr(formula(content))(), area, "1e-9")
+            ]
         )
 
 
@@ -179,10 +185,7 @@ CHECKS = {
         _s04,
     ),
     "s05": when_asked(
-        [
-            r"What is the area of the region inside both \\\(r = .*\\\) and \\\(r = .*\\\)\? "
-            r"Give a decimal to three places\."
-        ],
+        [r"What is the area of the region inside both \\\(r = .*\\\) and \\\(r = .*\\\)\?"],
         _s05,
     ),
 }

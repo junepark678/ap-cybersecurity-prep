@@ -13,6 +13,7 @@ solve for the constants from the printed conditions.
 
 from __future__ import annotations
 
+import itertools
 import re
 from fractions import Fraction
 from random import Random
@@ -29,7 +30,7 @@ from apcy.trainer.template import (
     plain_text,
     table,
 )
-from apcy.trainer.templates.bc._b549_draw import Row, shown, square, vector
+from apcy.trainer.templates.bc._b549_draw import offered, placed, shown, vector
 from apcy.trainer.templates.bc._b549_read import fit, near
 from apcy.trainer.templates.bc._b549_read import vector as components
 from apcy.trainer.templates.bc._shared import drawn, nonzero, tidy, typed, unprinted, work
@@ -53,83 +54,162 @@ def pair(first, second) -> str:
 # -- t1 --------------------------------------------------------------------------
 
 
+CHAIN = "no-inner-derivative"
+AGAIN = "wrong-order"
+
+
 def _function(rng: Random) -> tuple:
-    """A component with its first two derivatives."""
+    """A component with its first two derivatives, and the slips in each of the two. A slip is
+    ``(terms, what is said of it, trap)``."""
     kind = rng.choice(("cubic", "quartic", "exp", "sin", "cos", "ln"))
     k = rng.randint(2, 7)
+    down = "the power does not come down"
+    short = ("one derivative short", AGAIN)
     if kind == "cubic":
-        return [(1, "t^{3}"), (k, "t")], [(3, "t^{2}"), (k, "")], [(6, "t")]
-    if kind == "quartic":
-        return (
-            [(1, "t^{4}"), (-k, "t^{2}")],
-            [(4, "t^{3}"), (-2 * k, "t")],
-            [(12, "t^{2}"), (-2 * k, "")],
-        )
-    if kind == "exp":
+        f = [(1, "t^{3}"), (k, "t")]
+        first, second = [(3, "t^{2}"), (k, "")], [(6, "t")]
+        slips = {
+            1: [
+                ([(1, "t^{2}"), (k, "")], down, None),
+                ([(3, "t^{2}"), (k, "t")], "the last term is not differentiated", None),
+                ([(3, "t^{2}")], rf"the derivative of \({k}t\) is {k}, not 0", None),
+            ],
+            2: [
+                ([(3, "t")], down, None),
+                ([(6, "t"), (k, "")], rf"the constant {k} is not differentiated", None),
+                (first, *short),
+            ],
+        }
+    elif kind == "quartic":
+        f = [(1, "t^{4}"), (-k, "t^{2}")]
+        first, second = [(4, "t^{3}"), (-2 * k, "t")], [(12, "t^{2}"), (-2 * k, "")]
+        slips = {
+            1: [
+                ([(1, "t^{3}"), (-2 * k, "t")], down, None),
+                ([(4, "t^{3}"), (-k, "t")], down, None),
+                ([(4, "t^{3}"), (-k, "t^{2}")], "the last term is not differentiated", None),
+            ],
+            2: [
+                ([(4, "t^{2}"), (-2 * k, "")], down, None),
+                ([(12, "t^{2}"), (-k, "")], down, None),
+                (first, *short),
+            ],
+        }
+    elif kind == "exp":
         term = f"e^{{{k}t}}"
-        return [(1, term)], [(k, term)], [(k * k, term)]
-    if kind == "sin":
+        f, first, second = [(1, term)], [(k, term)], [(k * k, term)]
+        lost = rf"the factor {k} from \({k}t\) is missing"
+        slips = {
+            1: [
+                (f, lost, CHAIN),
+                ([(k, f"te^{{{k}t - 1}}")], "an exponential does not follow the power rule", None),
+            ],
+            2: [(first, *short), (f, lost, CHAIN), ([(2 * k, term)], f"{k} is not squared", CHAIN)],
+        }
+    elif kind in ("sin", "cos"):
         sin, cos = rf"\sin {k}t", rf"\cos {k}t"
-        return [(1, sin)], [(k, cos)], [(-k * k, sin)]
-    if kind == "cos":
-        sin, cos = rf"\sin {k}t", rf"\cos {k}t"
-        return [(1, cos)], [(-k, sin)], [(-k * k, cos)]
-    return [(k, r"\ln t")], [(k, r"\frac{1}{t}")], [(-k, r"\frac{1}{t^{2}}")]
+        own, other = (sin, cos) if kind == "sin" else (cos, sin)
+        s = 1 if kind == "sin" else -1
+        f, first, second = [(1, own)], [(s * k, other)], [(-k * k, own)]
+        lost = rf"the factor {k} from \({k}t\) is missing"
+        slips = {
+            1: [
+                ([(s, other)], lost, CHAIN),
+                ([(-s * k, other)], "the sign is wrong", None),
+                ([(s * k, own)], "the function is not differentiated", None),
+            ],
+            2: [
+                (first, *short),
+                ([(-k, own)], rf"the factor {k} comes twice", CHAIN),
+                ([(k * k, own)], "the sign is wrong", None),
+            ],
+        }
+    else:
+        f = [(k, r"\ln t")]
+        first, second = [(k, r"\frac{1}{t}")], [(-k, r"\frac{1}{t^{2}}")]
+        slips = {
+            1: [
+                ([(1, r"\frac{1}{t}")], rf"the factor {k} is missing", None),
+                (f, "the logarithm is not differentiated", None),
+                (second, "one derivative too many", AGAIN),
+            ],
+            2: [
+                (first, *short),
+                ([(k, r"\frac{1}{t^{2}}")], "the sign is wrong", None),
+                ([(-1, r"\frac{1}{t^{2}}")], rf"the factor {k} is missing", None),
+            ],
+        }
+    return f, first, second, slips
+
+
+def _spoiled(key: str, parts: list, slips: list, swapped: str) -> list[tuple]:
+    """The wrong options of a vector: a slip in one component or in both, and the two exchanged.
+    ``parts`` are the right components and ``slips`` the wrong ones of each, as
+    ``(printed, said, trap)``."""
+    pool = [
+        (
+            swapped,
+            "The two components are exchanged.",
+            "mixed-components",
+        )
+    ]
+    for i, name in enumerate(NAMES):
+        for wrong, said_of, trap in slips[i]:
+            held = list(parts)
+            held[i] = wrong
+            pool.append((vector(*held), f"In the {name} component {said_of}.", trap))
+    for one, other in itertools.product(*slips):
+        said_of = f"In the first component {one[1]}. In the second {other[1]}."
+        pool.append((vector(one[0], other[0]), said_of, one[2] or other[2]))
+    return [row for row in pool if row[0] != key]
 
 
 def _e_derivative(rng: Random) -> Draft:
-    """r' or r'', and which component is which."""
+    """r' or r'': slips in the components."""
     f, g = _function(rng), _function(rng)
-    made = []
-    for second in (0, 1):
-        for swapped in (0, 1):
-            first, other = (g, f) if swapped else (f, g)
-            order = 2 if second else 1
-            answer = pair(first[order], other[order])
-            made.append(
-                Row(
-                    (second, swapped),
-                    [shown(rf"r(t) = {pair(first[0], other[0])}"), ASKED[order]],
-                    answer,
-                    work(
-                        "Each component is differentiated on its own.",
-                        rf"r'(t) = {pair(first[1], other[1])}",
-                        *([rf"r''(t) = {pair(first[2], other[2])}"] if second else []),
-                    ),
-                )
-            )
-    words = [
-        (
-            r"This is \(r''(t)\): one derivative more than is asked.",
-            r"This is \(r'(t)\): the derivative has to be taken once more.",
-            "wrong-order",
+    order = rng.choice((1, 2))
+    parts = [said(f[order]), said(g[order])]
+    key = vector(*parts)
+    slips = [[(said(terms), why, trap) for terms, why, trap in h[3][order]] for h in (f, g)]
+    pool = _spoiled(key, parts, slips, vector(parts[1], parts[0]))
+    return offered(
+        [shown(rf"r(t) = {pair(f[0], g[0])}"), ASKED[order]],
+        key,
+        "Each component is differentiated on its own.",
+        placed(rng, key, pool),
+        work(
+            "Each component is differentiated on its own.",
+            rf"r'(t) = {pair(f[1], g[1])}",
+            *([rf"r''(t) = {pair(f[2], g[2])}"] if order == 2 else []),
         ),
-        (
-            "The two components are exchanged.",
-            "The two components are exchanged.",
-            "mixed-components",
-        ),
-    ]
-    return square(rng, made, words, "Each component is differentiated on its own.")
+    )
 
 
 def _velocity(rng: Random) -> tuple:
-    """A velocity component, an antiderivative and its value at 0."""
+    """A velocity component, an antiderivative and its value at 0, and antiderivatives with a
+    wrong factor, each with its value at 0."""
     kind = rng.choice(("power", "exp", "cos", "sin", "cubic", "reciprocal", "shrunk"))
     k = rng.randint(2, 7)
+    exp, sin, cos = f"e^{{{k}t}}", rf"\sin {k}t", rf"\cos {k}t"
     if kind == "power":
-        return [(2 * k, "t")], [(k, "t^{2}")], Fraction(0)
+        return [(2 * k, "t")], [(k, "t^{2}")], Fraction(0), [([(2 * k, "t^{2}")], Fraction(0))]
     if kind == "exp":
-        return [(k, f"e^{{{k}t}}")], [(1, f"e^{{{k}t}}")], Fraction(1)
+        return [(k, exp)], [(1, exp)], Fraction(1), [([(k * k, exp)], Fraction(k * k))]
     if kind == "cos":
-        return [(k, rf"\cos {k}t")], [(1, rf"\sin {k}t")], Fraction(0)
+        wrong = [([(k * k, sin)], Fraction(0)), ([(-1, sin)], Fraction(0))]
+        return [(k, cos)], [(1, sin)], Fraction(0), wrong
     if kind == "sin":
-        return [(k, rf"\sin {k}t")], [(-1, rf"\cos {k}t")], Fraction(-1)
+        wrong = [([(1, cos)], Fraction(1)), ([(-k * k, cos)], Fraction(-k * k))]
+        return [(k, sin)], [(-1, cos)], Fraction(-1), wrong
     if kind == "cubic":
-        return [(3, "t^{2}"), (k, "")], [(1, "t^{3}"), (k, "t")], Fraction(0)
+        wrong = [([(3, "t^{3}"), (k, "t")], Fraction(0))]
+        return [(3, "t^{2}"), (k, "")], [(1, "t^{3}"), (k, "t")], Fraction(0), wrong
     if kind == "reciprocal":
-        return [(k, r"\frac{1}{t + 1}")], [(k, r"\ln\left(t + 1\right)")], Fraction(0)
-    return [(1, f"e^{{{k}t}}")], [(Fraction(1, k), f"e^{{{k}t}}")], Fraction(1, k)
+        under = r"\ln\left(t + 1\right)"
+        wrong = [([(1, under)], Fraction(0))]
+        return [(k, r"\frac{1}{t + 1}")], [(k, under)], Fraction(0), wrong
+    wrong = [([(k, exp)], Fraction(k)), ([(1, exp)], Fraction(1))]
+    return [(1, exp)], [(Fraction(1, k), exp)], Fraction(1, k), wrong
 
 
 def _start(rng: Random) -> tuple[int, int]:
@@ -137,49 +217,79 @@ def _start(rng: Random) -> tuple[int, int]:
     return a, b
 
 
+def _by_slip(key: str, built, kinds: dict, swapped: str) -> list[tuple]:
+    """The wrong options of an integration: one slip made in the first component, in the second or
+    in both, and the two components exchanged. ``built(i, kind)`` prints component ``i`` with that
+    slip, or gives None where the slip cannot be made there."""
+    right = [built(0, None), built(1, None)]
+    pool = [(swapped, "The two components are exchanged.", "mixed-components")]
+    for kind, (said_of, trap) in kinds.items():
+        wrong = [built(0, kind), built(1, kind)]
+        for i, name in enumerate((*NAMES, "both")):
+            held = list(right)
+            for j in (0, 1) if name == "both" else (i,):
+                held[j] = wrong[j]
+            if None in held or held == right:
+                continue
+            where = "In both components" if name == "both" else f"In the {name} component"
+            pool.append((vector(*held), f"{where} {said_of}", trap))
+    return [row for row in pool if row[0] != key]
+
+
 def _m_position(rng: Random) -> Draft:
-    """r from r' and r(0): which component is which, and which number starts which."""
+    """r from r' and r(0): slips in the constant and in the factor."""
     f, g = _velocity(rng), _velocity(rng)
     if not f[2] and not g[2]:
         raise Reject("the constants need no work")
-    a, b = _start(rng)
-    made = []
-    for swapped in (0, 1):
-        for crossed in (0, 1):
-            first, second = (g, f) if swapped else (f, g)
-            p, q = (b, a) if crossed else (a, b)
-            answer = vector(
-                said([*first[1], (p - first[2], "")]), said([*second[1], (q - second[2], "")])
-            )
-            made.append(
-                Row(
-                    (swapped, crossed),
-                    [
-                        rf"A function \(r\) has the derivative below, and "
-                        rf"\(r(0) = {vector(str(p), str(q))}\).",
-                        shown(rf"r'(t) = {pair(first[0], second[0])}"),
-                        WHICH_R,
-                    ],
-                    answer,
-                    work(
-                        "Integrate each component and choose its constant so that r(0) is right.",
-                        rf"r(t) = {answer}",
-                    ),
-                )
-            )
-    words = [
-        (
-            "The two components are exchanged.",
-            "The two components are exchanged.",
-            "mixed-components",
-        ),
-        (
-            r"This has the two numbers of \(r(0)\) exchanged.",
-            r"This has the two numbers of \(r(0)\) exchanged.",
+    start = _start(rng)
+    factor = [rng.choice(h[3]) for h in (f, g)]
+
+    def built(i: int, kind: str | None) -> str | None:
+        _, terms, at_0, _ = (f, g)[i]
+        if kind == "factor":
+            terms, at_0 = factor[i]
+        constant = start[i] - at_0
+        if kind == "as given":
+            constant = start[i]
+        if kind == "dropped":
+            constant = 0
+        if kind == "added":
+            constant = start[i] + at_0
+        return said([*terms, (constant, "")])
+
+    key = vector(built(0, None), built(1, None))
+    kinds = {
+        "as given": (
+            r"the constant is taken to be the number in \(r(0)\), though the antiderivative is "
+            r"not 0 at 0.",
             "wrong-constant",
         ),
-    ]
-    return square(rng, made, words, "Each component is integrated, with its own constant.")
+        "dropped": ("the constant of integration is missing.", "wrong-constant"),
+        "added": (
+            r"the value of the antiderivative at 0 is added to \(r(0)\) instead of taken from it.",
+            "wrong-constant",
+        ),
+        "factor": (
+            "the antiderivative has the wrong factor: differentiate it to check.",
+            CHAIN,
+        ),
+    }
+    pool = _by_slip(key, built, kinds, vector(built(1, None), built(0, None)))
+    return offered(
+        [
+            rf"A function \(r\) has the derivative below, and "
+            rf"\(r(0) = {vector(*map(str, start))}\).",
+            shown(rf"r'(t) = {pair(f[0], g[0])}"),
+            WHICH_R,
+        ],
+        key,
+        "Each component is integrated, with its own constant.",
+        placed(rng, key, pool),
+        work(
+            "Integrate each component and choose its constant so that r(0) is right.",
+            rf"r(t) = {key}",
+        ),
+    )
 
 
 def _acceleration(rng: Random) -> tuple:
@@ -200,50 +310,61 @@ def _acceleration(rng: Random) -> tuple:
 
 
 def _h_twice(rng: Random) -> Draft:
-    """r from r'': which component is which, and which vector is r'(0)."""
+    """r from r'', r'(0) and r(0): slips in the two constants."""
     f, g = _acceleration(rng), _acceleration(rng)
-    if not (f[2] or f[3] or g[2] or g[3]):
-        raise Reject("the constants need no work")
-    u, w = _start(rng), _start(rng)
-    if u == w:
+    if not (f[2] or f[3]) or not (g[2] or g[3]):
+        raise Reject("a component whose constants need no work")
+    slope, place = _start(rng), _start(rng)
+    if slope == place:
         raise Reject("one vector twice")
-    made = []
-    for swapped in (0, 1):
-        for crossed in (0, 1):
-            first, second = (g, f) if swapped else (f, g)
-            slope, place = (w, u) if crossed else (u, w)
-            parts = [
-                said([*part[1], (slope[i] - part[3], "t"), (place[i] - part[2], "")])
-                for i, part in enumerate((first, second))
-            ]
-            answer = vector(*parts)
-            made.append(
-                Row(
-                    (swapped, crossed),
-                    [
-                        rf"A function \(r\) has the second derivative below, with "
-                        rf"\(r'(0) = {vector(*map(str, slope))}\) and "
-                        rf"\(r(0) = {vector(*map(str, place))}\).",
-                        shown(rf"r''(t) = {pair(first[0], second[0])}"),
-                        WHICH_R,
-                    ],
-                    answer,
-                    work("Integrate twice, and fit a new constant each time.", rf"r(t) = {answer}"),
-                )
-            )
-    words = [
-        (
-            "The two components are exchanged.",
-            "The two components are exchanged.",
-            "mixed-components",
-        ),
-        (
-            r"This exchanges \(r'(0)\) and \(r(0)\).",
-            r"This exchanges \(r'(0)\) and \(r(0)\).",
+
+    def built(i: int, kind: str | None) -> str:
+        _, terms, at_0, rise = (f, g)[i]
+        first, second = slope[i] - rise, place[i] - at_0
+        if kind == "place as given":
+            second = place[i]
+        if kind == "slope as given":
+            first = slope[i]
+        if kind == "both as given":
+            first, second = slope[i], place[i]
+        if kind == "exchanged":
+            first, second = place[i] - rise, slope[i] - at_0
+        if kind == "exchanged and as given":
+            first, second = place[i], slope[i]
+        if kind == "no t":
+            first = 0
+        return said([*terms, (first, "t"), (second, "")])
+
+    key = vector(built(0, None), built(1, None))
+    given = "is taken as given, though the antiderivative is not 0 at 0."
+    kinds = {
+        "place as given": (rf"the number from \(r(0)\) {given}", "wrong-constant"),
+        "slope as given": (rf"the number from \(r'(0)\) {given}", "wrong-constant"),
+        "both as given": (
+            "both constants are taken as given, though the antiderivatives are not 0 at 0.",
             "wrong-constant",
         ),
-    ]
-    return square(rng, made, words, "Two integrations, each with its own constant vector.")
+        "exchanged": (r"\(r'(0)\) and \(r(0)\) are exchanged.", "wrong-constant"),
+        "exchanged and as given": (
+            r"\(r'(0)\) and \(r(0)\) are exchanged and taken as the constants.",
+            "wrong-constant",
+        ),
+        "no t": ("the first constant of integration is missing.", "wrong-constant"),
+    }
+    pool = _by_slip(key, built, kinds, vector(built(1, None), built(0, None)))
+    return offered(
+        [
+            rf"A function \(r\) has the second derivative below, with "
+            rf"\(r'(0) = {vector(*map(str, slope))}\) and "
+            rf"\(r(0) = {vector(*map(str, place))}\).",
+            shown(rf"r''(t) = {pair(f[0], g[0])}"),
+            WHICH_R,
+        ],
+        key,
+        "Two integrations, each with its own constant vector.",
+        placed(rng, key, pool),
+        work("Integrate twice, and fit a new constant each time.", rf"r(t) = {key}"),
+    )
 
 
 CHOICE_FORMS = {"easy": (_e_derivative,), "medium": (_m_position,), "hard": (_h_twice,)}

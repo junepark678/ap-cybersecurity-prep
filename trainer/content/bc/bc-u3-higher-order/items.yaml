@@ -74,7 +74,7 @@ items:
       - type: paragraph
         text: 'The function \(y\) is differentiable and satisfies the equation below, with \(y \ne 0\).'
       - type: math-display
-        tex: 'x^{2} + y^{2} = 25'
+        tex: '4x^{2} + y^{2} = 36'
       - type: paragraph
         text: 'Which of these is \(\frac{d^{2}y}{dx^{2}}\)?'
     answer:
@@ -83,26 +83,26 @@ items:
       options:
         - id: a
           correct: true
-          content: [{type: math-inline, tex: '-\frac{25}{y^{3}}'}]
-          feedback: 'The quotient gives \(-\frac{x^{2} + y^{2}}{y^{3}}\), and the equation turns the top into 25.'
+          content: [{type: math-inline, tex: '-\frac{144}{y^{3}}'}]
+          feedback: 'The quotient gives \(-\frac{4\left(y^{2} + 4x^{2}\right)}{y^{3}}\), and the equation turns the bracket into 36.'
         - id: b
           correct: false
           trap: too-few
-          content: [{type: math-inline, tex: '-\frac{x}{y}'}]
+          content: [{type: math-inline, tex: '-\frac{4x}{y}'}]
           feedback: 'This is the first derivative.'
         - id: c
           correct: false
           trap: chain-factor
-          content: [{type: math-inline, tex: '-\frac{1}{y}'}]
-          feedback: 'This differentiates \(-\frac{x}{y}\) as if \(y\) were a constant.'
+          content: [{type: math-inline, tex: '-\frac{36}{y^{3}}'}]
+          feedback: 'The 4 in front of \(\frac{x}{y}\) was lost: it stays through the second derivative.'
         - id: d
           correct: false
           trap: rule-twice
-          content: [{type: math-inline, tex: '\frac{x^{2} - y^{2}}{y^{3}}'}]
+          content: [{type: math-inline, tex: '\frac{4\left(4x^{2} - y^{2}\right)}{y^{3}}'}]
           feedback: 'The sign inside the quotient rule went wrong: both terms on top are negative.'
     explanation:
       - type: math-display
-        tex: '\frac{dy}{dx} = -\frac{x}{y}, \quad \frac{d^{2}y}{dx^{2}} = -\frac{y - x\frac{dy}{dx}}{y^{2}} = -\frac{y^{2} + x^{2}}{y^{3}}'
+        tex: '\frac{dy}{dx} = -\frac{4x}{y}, \quad \frac{d^{2}y}{dx^{2}} = -\frac{4\left(y - x\frac{dy}{dx}\right)}{y^{2}} = -\frac{4\left(y^{2} + 4x^{2}\right)}{y^{3}} = -\frac{144}{y^{3}}'
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: machine, hook: 'bc._u3_higher_order:s03'}
   - id: bc-u3-higher-order-s04
@@ -135,27 +135,29 @@ items:
     check: {kind: machine, hook: 'bc._u3_higher_order:s04'}
   - id: bc-u3-higher-order-s05
     rev: 1
-    difficulty: hard
+    difficulty: medium
     est_seconds: 90
     tags: {lo: [], code: null}
     passage: null
     stem:
       - type: paragraph
-        text: 'Let \(f(x) = xe^{x}\).'
+        text: 'Let \(f(x) = xe^{2x}\).'
       - type: paragraph
-        text: 'What is \(f^{(10)}(0)\)?'
+        text: 'What is \(f^{(5)}(0)\)?'
     answer:
       kind: numeric
-      accept: ['10']
+      accept: ['80']
       tolerance: null
       entry: plain
       unit: null
       near:
-        - {value: '1', trap: rule-twice, feedback: 'Each product rule adds one more \(e^{x}\). They do not stay at one.'}
-        - {value: '0', trap: wrong-cycle, feedback: 'The factor \(x\) does not vanish for good: each product rule leaves an \(e^{x}\) without it.'}
-        - {value: '11', trap: too-few, feedback: 'This is one derivative too many.'}
+        - {value: '5', trap: chain-factor, feedback: 'The exponent \(2x\) brings out a factor of 2 at every derivative.'}
+        - {value: '32', trap: rule-twice, feedback: 'This is the number in front of \(xe^{2x}\), and that term is 0 at \(x = 0\). The other term is wanted.'}
+        - {value: '160', trap: too-few, feedback: 'This has one factor of 2 too many: the term without \(x\) is \(5 \cdot 2^{4}e^{2x}\).'}
     explanation:
       - type: paragraph
-        text: 'By the product rule \(f''(x) = (x + 1)e^{x}\) and \(f''''(x) = (x + 2)e^{x}\). Each step adds 1, so \(f^{(10)}(x) = (x + 10)e^{x}\).'
+        text: 'The first derivatives are \((2x + 1)e^{2x}\), \((4x + 4)e^{2x}\) and \((8x + 12)e^{2x}\). The pattern is \(\left(2^{n}x + n \cdot 2^{n - 1}\right)e^{2x}\).'
+      - type: math-display
+        tex: 'f^{(5)}(0) = 5 \cdot 2^{4} = 80'
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: machine, hook: 'bc._u3_higher_order:s05'}

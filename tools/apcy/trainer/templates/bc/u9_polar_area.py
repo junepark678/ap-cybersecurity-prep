@@ -75,7 +75,7 @@ def limacon(a: int, b: int, name: str, sign: int) -> Curve:
 
 def integral(curve: Curve, low, high, half: bool = True, square: bool = True) -> str:
     """The integral over [low pi, high pi] of r^2, or of a given r^2 as it stands."""
-    body = rf"\left({curve.tex}\right)^{{2}}" if square else curve.tex
+    body = rf"\left({curve.tex}\right)^{{2}}" if square else rf"\left({curve.tex}\right)"
     head = HALF if half else ""
     return rf"{head}\int_{{{angle(low)}}}^{{{angle(high)}}} {body} \, d\theta"
 
@@ -119,11 +119,15 @@ LOOPS = {
 }
 
 
+SYMMETRY = "An integral may use the symmetry of the curve."
+
+
 def _which(rng: Random, curve: Curve, lead: str, rows: list, note: str, square: bool = True):
-    """``rows``: ``(question, low, high, halved, said, trap)``, the limits in turns of pi or a
-    list of ``(sign, low, high)`` for a sum of two integrals."""
+    """``rows``: ``(question, parts, halved, said, trap, half)``: ``parts`` is a list of
+    ``(sign, low, high)`` with the limits in turns of pi, and ``half`` names what limits without
+    the one half draw."""
     made = []
-    for question, parts, halved, said, trap in rows:
+    for question, parts, halved, said, trap, half in rows:
         tex = ""
         for sign, low, high in parts:
             term = integral(curve, low, high, halved, square)
@@ -131,21 +135,24 @@ def _which(rng: Random, curve: Curve, lead: str, rows: list, note: str, square: 
         tidy(tex)
         made.append(
             Asked(
-                [lead, question],
+                [lead, f"{question} {SYMMETRY}"],
                 tex,
                 said,
                 trap,
                 [note, shown(tex)],
+                right=(
+                    r"Half the integral of \(r^{2}\) over exactly the angles that draw what is "
+                    "asked."
+                    if halved
+                    else f"These limits draw only {half}, one of two matching halves of what is "
+                    r"asked. Twice its area cancels the \(\frac{1}{2}\)."
+                ),
             )
         )
     values = [sum_of(row.option) for row in made]
     if any(abs(a - b) < mpmath.mpf("1e-9") for i, a in enumerate(values) for b in values[:i]):
         raise Reject("two integrals are equal")
-    return asked(
-        rng,
-        made,
-        "This integrand, these limits and this factor give the area asked for.",
-    )
+    return asked(rng, made, "This is the integral for the area asked for.")
 
 
 def sum_of(tex: str):
@@ -175,6 +182,15 @@ REGIONS = {
 }
 
 
+# What the limits draw where an integral has no one half in front.
+HALVES = {
+    ("cos", "the whole region inside the curve"): "the half above the x-axis",
+    ("cos", "the part to the right of the y-axis"): "the part in the first quadrant",
+    ("sin", "the whole region inside the curve"): "the half to the right of the y-axis",
+    ("sin", "the part above the x-axis"): "the part in the first quadrant",
+}
+
+
 def _m_part(rng: Random) -> Draft:
     """The whole region, a half or the quarter in the first quadrant, for r = a + b trig and for
     r^2 = a + b trig without loops."""
@@ -194,6 +210,7 @@ def _m_part(rng: Random) -> Draft:
                 halved,
                 f"This is the area of {words}.",
                 "wrong-limits",
+                HALVES.get((name, words), ""),
             )
         )
     note = (
@@ -219,8 +236,12 @@ def _m_rose(rng: Random) -> Draft:
     curve = Curve(mathwrite.term(a, trig(name, n)))
     petal, half = F(1, 2 * n), F(1, 2) if n % 2 else F(1)
     petals = n if n % 2 else 2 * n
+    drawn_half = {
+        "the area of one petal": "half of one petal, from its axis to where r is 0",
+        "the total area of all the petals": "half of the total area of the petals",
+    }
     rows = [
-        (question, one(0, high), halved, f"This is {words}.", trap)
+        (question, one(0, high), halved, f"This is {words}.", trap, drawn_half.get(words, ""))
         for question, high, halved, words, trap in (
             (
                 "Which integral gives half the area of one petal?",
@@ -282,14 +303,26 @@ def _loop_half(row: dict, which: str) -> list:
     return one(centre, high)
 
 
+def _half_loop(row: dict, which: str) -> str:
+    _, high, centre = row[which]
+    return (
+        rf"half of the {which} loop, from \(\theta = {angle(centre)}\) on its axis to "
+        rf"\(\theta = {angle(high)}\)"
+    )
+
+
+# "The inner loop included" was read as the two loops' areas added, so the words name the region.
+OUTER = "the area of the whole region that the outer loop encloses"
+
+
 def _h_loop(rng: Random) -> Draft:
     """A loop or half of a loop."""
     curve, row, lead, note = _loop_curve(rng)
     rows = []
     for which, words in (("inner", "the inner loop"), ("outer", "the outer loop")):
         for halved, share in ((False, ""), (True, "half of ")):
-            tail = ", the inner loop included" if which == "outer" else ""
-            asked_words = f"{share}the area inside {words}{tail}"
+            whole = OUTER if which == "outer" else f"the area inside {words}"
+            asked_words = f"{share}{whole}"
             rows.append(
                 (
                     f"Which integral gives {asked_words}?",
@@ -297,9 +330,15 @@ def _h_loop(rng: Random) -> Draft:
                     halved,
                     f"This is {asked_words}.",
                     "one-half" if halved else "loop-mix",
+                    _half_loop(row, which),
                 )
             )
     return _which(rng, curve, lead, rows, note)
+
+
+# "The sum of the areas inside the two loops" can be read with the outer loop's area taken without
+# the inner one, and that reading gives another option. These words leave one reading.
+BOTH_LOOPS = f"{OUTER}, plus the area inside the inner loop"
 
 
 def _h_parts(rng: Random) -> Draft:
@@ -308,6 +347,7 @@ def _h_parts(rng: Random) -> Draft:
     inner, outer = _loop_half(row, "inner"), _loop_half(row, "outer")
     less = [outer[0], ("-", *inner[0][1:])]
     more = [outer[0], ("+", *inner[0][1:])]
+    halves = f"{_half_loop(row, 'outer')}, and half of the inner loop"
     rows = [
         (
             f"Which integral gives {words}?",
@@ -315,12 +355,13 @@ def _h_parts(rng: Random) -> Draft:
             False,
             f"This is {words}.",
             "loop-mix",
+            half,
         )
-        for words, parts in (
-            ("the area inside the inner loop", inner),
-            ("the area inside the outer loop, the inner loop included", outer),
-            ("the area inside the outer loop and outside the inner loop", less),
-            ("the sum of the areas inside the two loops", more),
+        for words, parts, half in (
+            ("the area inside the inner loop", inner, _half_loop(row, "inner")),
+            (OUTER, outer, _half_loop(row, "outer")),
+            ("the area inside the outer loop and outside the inner loop", less, halves),
+            (BOTH_LOOPS, more, halves),
         )
     ]
     return _which(rng, curve, lead, rows, note)
@@ -677,9 +718,9 @@ def _surd(pi: Fraction, root: Fraction) -> str:
 # (times pi, times the root of 3), for c = 1.
 PARTS = {
     "the area inside the inner loop": (Fraction(1), Fraction(-3, 2)),
-    "the area inside the outer loop, the inner loop included": (Fraction(2), Fraction(3, 2)),
+    OUTER: (Fraction(2), Fraction(3, 2)),
     "the area inside the outer loop and outside the inner loop": (Fraction(1), Fraction(3)),
-    "the sum of the areas inside the two loops": (Fraction(3), Fraction(0)),
+    BOTH_LOOPS: (Fraction(3), Fraction(0)),
 }
 
 
@@ -707,8 +748,7 @@ def _h_area_loops(rng: Random) -> Draft:
                     note,
                     shown(
                         rf"\text{{inner}} = {values['the area inside the inner loop']}, \quad "
-                        r"\text{outer} = "
-                        + values["the area inside the outer loop, the inner loop included"]
+                        r"\text{outer} = " + values[OUTER]
                     ),
                     shown(value),
                 ],
@@ -942,19 +982,23 @@ def _rose_share(r, words: str):
 def _loop_share(r, words: str):
     found = (
         fit(
-            r"(half of )?the area inside the (inner loop|outer loop, the inner loop included)",
+            r"(half of )?the area (inside the inner loop|of the whole region that the outer loop "
+            r"encloses)",
             words,
         )
-        if not words.startswith(("the area inside the outer loop and", "the sum"))
+        if not words.startswith("the area inside the outer loop and") and " plus " not in words
         else None
     )
     areas = _loop_areas(r)
     if found:
-        area = areas["inner" if found[2] == "inner loop" else "outer"]
+        area = areas["inner" if found[2] == "inside the inner loop" else "outer"]
         return area / 2 if found[1] else area
     if words == "the area inside the outer loop and outside the inner loop":
         return areas["between"]
-    if words == "the sum of the areas inside the two loops":
+    if words == (
+        "the area of the whole region that the outer loop encloses, plus the area inside the inner "
+        "loop"
+    ):
         return areas["inner"] + areas["outer"]
     raise ValueError(f"a part this does not know: {words!r}")
 
@@ -987,7 +1031,7 @@ def _solved(lead: str, question: str):
 
 def _solve_integral(q: Printed) -> list[str]:
     lead, question = (plain_text([block]) for block in q.stem)
-    area = _solved(lead, question)
+    area = _solved(lead, question.removesuffix(" An integral may use the symmetry of the curve."))
     right = []
     for identifier, content in q.options:
         tex = content[0]["tex"]

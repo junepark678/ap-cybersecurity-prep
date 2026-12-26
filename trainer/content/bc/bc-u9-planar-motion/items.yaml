@@ -85,7 +85,7 @@ items:
       unit: null
       near:
         - {value: '7', trap: components, feedback: 'The two changes are 3 and 4. The distance is not their sum.'}
-        - {value: '10', trap: displacement, feedback: 'Integrate the velocity first. This is near the speed times the time.'}
+        - {value: '10', trap: displacement, feedback: 'This adds the two parts of the velocity at \(t = 1\). Integrate the velocity to get the changes in \(x\) and \(y\).'}
     explanation:
       - type: paragraph
         text: 'The changes in \(x\) and \(y\) are \(3t^{2} = 3\) and \(4t = 4\), so the distance is \(\sqrt{9 + 16} = 5\).'
@@ -94,28 +94,29 @@ items:
   - id: bc-u9-planar-motion-s04
     rev: 1
     difficulty: hard
-    est_seconds: 150
+    est_seconds: 120
     tags: {lo: [], code: null}
     passage: null
     stem:
       - type: paragraph
-        text: 'A particle moves in the xy-plane with velocity \(v(t) = \left\langle 3t^{2} - 12t + 9, 4t^{2} - 16t + 12 \right\rangle\).'
+        text: 'A particle is at \(\left(3\cos t, 4\cos t\right)\) in the xy-plane at time \(t\).'
       - type: paragraph
-        text: 'What is the total distance it travels for \(0 \le t \le 3\)?'
+        text: 'What is the total distance it travels for \(0 \le t \le 2\pi\)?'
     answer:
       kind: numeric
-      accept: ['40/3']
-      tolerance: '0.001'
+      accept: ['20']
+      tolerance: null
       entry: plain
       unit: null
       near:
         - {value: '0', trap: displacement, feedback: 'This is the distance between the start and the end. The particle comes back.'}
-        - {value: '56/3', trap: components, feedback: 'The speed is not the sum of the sizes of the components.'}
+        - {value: '10', trap: displacement, feedback: 'This is the length of the segment the particle stays on. It goes along it and back.'}
+        - {value: '28', trap: components, feedback: 'The speed is not the sum of the sizes of the components.'}
     explanation:
       - type: paragraph
-        text: 'The speed is \(5\left|t^{2} - 4t + 3\right|\). The quadratic changes sign at 1, so split there. Give a fraction or a decimal to three places.'
+        text: 'The particle stays on the line \(y = \frac{4}{3}x\). It goes from \((3, 4)\) to \((-3, -4)\) and back, 10 each way. In the integral of the speed this is \(5\left|\sin t\right|\).'
       - type: math-display
-        tex: '5\left(\frac{4}{3} + \frac{4}{3}\right) = \frac{40}{3}'
+        tex: '\int_{0}^{2\pi} 5\left|\sin t\right| \, dt = 20'
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: machine, hook: 'bc._u9_planar_motion:s04'}
   - id: bc-u9-planar-motion-s05

@@ -14,7 +14,6 @@ from apcy.trainer.templates.bc._b549_read import (
     near,
     one,
     options,
-    said,
     texts,
     when_asked,
 )
@@ -52,19 +51,27 @@ CURVE = r"A curve has \\\(x = (.*)\\\) and \\\(y = (.*)\\\) for \\\((.*) \\le t 
 
 
 def _s01(q) -> str:
-    """The integral is compared with what each sentence names, on one curve."""
-    fit(r"What does \\\(\\int_\{a\}\^\{b\} (.*)\\,dt\\\) give\?", texts(q)[1])
-    with mpmath.workdps(20):
-        x, y = (lambda t: t * t), (lambda t: t**3)
-        a, b = mpmath.mpf(0), mpmath.mpf(1)
-        integral = mpmath.quad(lambda t: mpmath.hypot(2 * t, 3 * t * t), [a, b])
-        named = {
-            "The length of the curve.": _length(x, y, a, b),
-            "The straight distance between the two ends.": mpmath.hypot(x(b) - x(a), y(b) - y(a)),
-            "The area under the curve.": mpmath.quad(lambda t: y(t) * 2 * t, [a, b]),
-            "The average slope of the curve.": (y(b) - y(a)) / (x(b) - x(a)),
-        }
-        return one([i for i, content in options(q) if near(named[said(content)], integral, "1e-6")])
+    """The speed is taken from the printed coordinates and added up over the printed times."""
+    found = fit(
+        r"A point has \\\(x = (.*)\\\) and \\\(y = (.*)\\\) at time \\\(t\\\), for "
+        r"\\\(0 \\le t \\le 2\\pi\\\)\.",
+        texts(q)[0],
+    )
+    x, y = (mathread.read_expr(found[i]) for i in (1, 2))
+    with mpmath.workdps(30):
+        travelled = mpmath.quad(
+            lambda t: mpmath.hypot(
+                mpmath.diff(lambda u: x(t=u), t), mpmath.diff(lambda u: y(t=u), t)
+            ),
+            mpmath.linspace(0, 2 * mpmath.pi, 9),
+        )
+        return one(
+            [
+                identifier
+                for identifier, content in options(q)
+                if near(mathread.read_expr(formula(content))(), travelled, "1e-12")
+            ]
+        )
 
 
 def _s02(q) -> int:
@@ -75,12 +82,6 @@ def _s02(q) -> int:
             r"a circle traced once\.",
         )
         return _whole(_length(x, y, a, b) / mpmath.pi)
-
-
-def _s03(q):
-    with mpmath.workdps(20):
-        x, y, a, b = _given(texts(q)[0], CURVE)
-        return _length(x, y, a, b)
 
 
 def _s04(q) -> str:
@@ -107,10 +108,10 @@ LENGTH_LEAD = r"A curve has \\\(x = .*\\\) and \\\(y = .*\\\) for \\\(.* \\le t 
 CHECKS = {
     "s01": when_asked(
         [
-            r"A curve is given by \\\(x = x\(t\)\\\) and \\\(y = y\(t\)\\\) for "
-            r"\\\(a \\le t \\le b\\\), and is traced once\.",
-            r"What does \\\(\\int_\{a\}\^\{b\} \\sqrt\{x'\(t\)\^\{2\} \+ y'\(t\)\^\{2\}\}\\,dt\\\) "
-            r"give\?",
+            r"A point has \\\(x = .*\\\) and \\\(y = .*\\\) at time \\\(t\\\), for "
+            r"\\\(0 \\le t \\le 2\\pi\\\)\.",
+            r"What is \\\(\\int_\{0\}\^\{2\\pi\} "
+            r"\\sqrt\{x'\(t\)\^\{2\} \+ y'\(t\)\^\{2\}\}\\,dt\\\)\?",
         ],
         _s01,
     ),
@@ -122,9 +123,7 @@ CHECKS = {
         ],
         _s02,
     ),
-    "s03": when_asked(
-        [LENGTH_LEAD, r"What is its length\? Give a decimal to three places\."], _s03
-    ),
+    "s03": when_asked([LENGTH_LEAD, r"Which of these is its length\?"], _s04),
     "s04": when_asked([LENGTH_LEAD, r"Which of these is its length\?"], _s04),
     "s05": when_asked([LENGTH_LEAD, r"What is its length\?"], _s05),
 }

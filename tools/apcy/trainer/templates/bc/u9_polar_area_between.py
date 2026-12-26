@@ -24,11 +24,13 @@ from apcy.trainer import mathread, mathwrite
 from apcy.trainer.template import (
     Draft,
     Printed,
+    Reject,
     Template,
     math,
+    paragraph,
     plain_text,
 )
-from apcy.trainer.templates.bc._b549_draw import Asked, Row, asked, pi_times, square
+from apcy.trainer.templates.bc._b549_draw import Asked, asked, offered, pi_times
 from apcy.trainer.templates.bc._b549_read import fit, near
 from apcy.trainer.templates.bc._shared import drawn, typed, unprinted, work
 
@@ -55,7 +57,8 @@ def _whole(a: Fraction, b: Fraction, inside: str) -> str:
 
 
 def _square(r: str) -> str:
-    return rf"\left({r}\right)^{{2}}"
+    """``r`` squared; a number alone needs no brackets."""
+    return f"{r}^{{2}}" if r.isdigit() else rf"\left({r}\right)^{{2}}"
 
 
 def _difference(outer: str, inner: str) -> str:
@@ -70,47 +73,55 @@ def _sum(a: int, b: int, term: str, sign: int) -> str:
 
 
 def _e_outside(rng: Random) -> Draft:
-    """Inside the limaçon and outside the circle, or the reverse; two sizes of bulge."""
+    """Inside the circle and outside the limaçon, or the reverse. The options cross the order of
+    the two squares with the half of the turn, so the question line alone says which is meant."""
     a = rng.randint(2, 9)
-    b, c = rng.sample(range(1, a + 1), 2)
+    b = rng.randint(1, a)
     turn = rng.choice(tuple(TURNS))
     sign, term = TURNS[turn]
     half = Fraction(1, 2)
-    rows = []
-    for outside, bulge in ((0, b), (1, b), (0, c), (1, c)):
-        curve = _sum(a, bulge, term, sign)
-        if outside:
-            answer = _half(turn + half, turn + 3 * half, _difference(str(a), curve))
-            words = rf"inside \(r = {a}\) and outside \(r = {curve}\)?"
-        else:
-            answer = _half(turn - half, turn + half, _difference(curve, str(a)))
-            words = rf"inside \(r = {curve}\) and outside \(r = {a}\)?"
-        rows.append(
-            Row(
-                (outside, int(bulge == c)),
-                [f"{WHICH} {words}"],
-                answer,
-                work(
-                    "Find where the two curves meet, then take half the integral of the outer "
-                    "square less the inner square.",
-                    answer,
-                ),
-            )
-        )
-    words = [
-        (
-            "This is the region inside the circle and outside the other curve.",
-            "This is the region inside the other curve and outside the circle.",
-            "wrong-region",
+    curve = _sum(a, b, term, sign)
+    # Where the limaçon reaches beyond the circle, and where it stays inside.
+    beyond, within = (turn - half, turn + half), (turn + half, turn + 3 * half)
+    answers = {
+        (True, True): _half(*within, _difference(str(a), curve)),
+        (True, False): _half(*beyond, _difference(str(a), curve)),
+        (False, True): _half(*within, _difference(curve, str(a))),
+        (False, False): _half(*beyond, _difference(curve, str(a))),
+    }
+    circle_outer = rng.random() < 0.5  # inside the circle: its square comes first
+    right = (True, True) if circle_outer else (False, False)
+    order = (
+        r"This takes the squares in the wrong order: the first is for the curve that the region "
+        r"is inside."
+    )
+    angles = "These are the angles on which the other curve is the outer one."
+    wrong = []
+    for (circle_first, inner_half), tex in answers.items():
+        if (circle_first, inner_half) == right:
+            continue
+        said, trap = [], "wrong-limits"
+        if inner_half != right[1]:
+            said.append(angles)
+        if circle_first != right[0]:
+            said.append(order)
+            trap = "wrong-region"
+        wrong.append((tex, " ".join(said), trap))
+    words = (
+        rf"inside \(r = {a}\) and outside \(r = {curve}\)"
+        if circle_outer
+        else rf"inside \(r = {curve}\) and outside \(r = {a}\)"
+    )
+    return offered(
+        [f"{WHICH} {words}?"],
+        answers[right],
+        "Outer square less inner square, over the angles of the region.",
+        wrong,
+        work(
+            "Find where the two curves meet, then take half the integral of the outer square less "
+            "the inner square.",
+            answers[right],
         ),
-        (
-            rf"This is for \(r = {_sum(a, c, term, sign)}\).",
-            rf"This is for \(r = {_sum(a, b, term, sign)}\).",
-            None,
-        ),
-    ]
-    return square(
-        rng, rows, words, "Outer square less inner square, over the angles of the region."
     )
 
 
@@ -120,7 +131,8 @@ def _regions(first: str, second: str) -> tuple:
         rf"inside both \(r = {first}\) and \(r = {second}\)",
         rf"inside \(r = {first}\) and outside \(r = {second}\)",
         rf"inside \(r = {second}\) and outside \(r = {first}\)",
-        rf"inside \(r = {first}\), inside \(r = {second}\), or inside both",
+        rf"covered by \(r = {first}\) and \(r = {second}\) together: every point inside at "
+        "least one of them",
     )
 
 
@@ -144,12 +156,9 @@ def _four(rng: Random, curves: tuple[str, str], answers: list[str]) -> Draft:
     return asked(rng, rows, "Each piece is bounded by the curve that limits the region there.")
 
 
-def _scaled(a: int, inside: str) -> str:
-    return inside if a == 1 else rf"{a}{inside}"
-
-
 def _cardioid(a: int, sign: int, term: str) -> str:
-    return _scaled(a, rf"\left(1 {'+' if sign > 0 else '-'} {term}\right)")
+    inside = f"1 {'+' if sign > 0 else '-'} {term}"
+    return inside if a == 1 else rf"{a}\left({inside}\right)"
 
 
 def _m_disc(rng: Random) -> Draft:
@@ -349,8 +358,22 @@ def _m_meeting(rng: Random) -> Draft:
     )
 
 
+def math_display(tex: str) -> dict:
+    return math(tex, display=True)
+
+
+def _surd(plain: Fraction, root: Fraction) -> str:
+    """``plain`` pi plus ``root`` times the root of 3."""
+    top, bottom = abs(root.numerator), root.denominator
+    size = rf"{'' if top == 1 else top}\sqrt{{3}}"
+    printed = size if bottom == 1 else rf"\frac{{{size}}}{{{bottom}}}"
+    if not plain:
+        return printed if root > 0 else f"-{printed}"
+    return f"{pi_times(plain)} {'+' if root > 0 else '-'} {printed}"
+
+
 def _h_ending_value(rng: Random) -> Draft:
-    a = rng.randint(2, 12)
+    a = rng.choice((2, 4, 6))
     turn = rng.choice(tuple(TURNS))
     sign, term = TURNS[turn]
     circle, heart = _through_pole(a, sign, term), _cardioid(a, sign, term)
@@ -363,21 +386,54 @@ def _h_ending_value(rng: Random) -> Draft:
         for i in range(4)
         if i != which
     ]
+    third, half = Fraction(1, 3), Fraction(1, 2)
+    eighth = Fraction(a * a, 8)
+    # Each integral: its sign in the area, its limits, its body and its value, as a multiple of
+    # a^2 / 8 in pi and in the root of 3. An integral from -c to c counts both sides of the axis.
+    core = (turn - third, turn + third)
+    heart2, circle2 = _square(heart), _square(circle)
+    over_core_heart = (core, heart2, 4, 9, True)
+    over_core_circle = (core, circle2, 12, 9, True)
+    tail_circle = ((turn + third, turn + half), circle2, 6, -9, False)
+    tail_heart = ((turn + third, turn + 1), heart2, 8, -9, False)
+    pieces = (
+        ((1, over_core_heart), (1, tail_circle)),
+        ((1, over_core_circle), (-1, over_core_heart)),
+        ((1, tail_heart), (-1, tail_circle)),
+        ((1, over_core_circle), (1, tail_heart)),
+    )[which]
+    lines = []
+    total = [Fraction(0), Fraction(0)]
+    for way, ((low, high), body, plain, root, doubled) in pieces:
+        value = (plain * eighth, root * eighth)
+        total = [total[0] + way * value[0], total[1] + way * value[1]]
+        integral = (_half if doubled else _whole)(low, high, body)
+        lines.append(rf"{integral} = {_surd(*value)}")
+    if total != [key, 0]:
+        raise Reject("the pieces do not add up")
+    signs = "-" if pieces[1][0] < 0 else "+"
     return typed(
-        [f"A region lies {name}.", TIMES_PI],
+        [f"A region is {name}.", TIMES_PI],
         key,
         mistakes,
-        work(
-            "The circle ends a quarter turn from its axis and the cardioid goes on, so split the "
-            "integral where the curves meet and where the circle ends.",
-            rf"\text{{area}} = {pi_times(key)}",
-        ),
-        identity=f"ending {a} {turn} {which}",
+        [
+            paragraph(
+                rf"The curves meet at \(\theta = {pi_times(turn - third)}\) and "
+                rf"\(\theta = {pi_times(turn + third)}\), and the circle ends a quarter turn from "
+                rf"its axis while the cardioid goes on. The area is the first integral below "
+                rf"{'less' if signs == '-' else 'plus'} the second; an integral written without "
+                r"the one half stands for the two equal parts on both sides of the axis."
+            ),
+            *(math_display(line) for line in lines),
+            math_display(rf"\text{{area}} = {pi_times(key)}"),
+        ],
+        identity=f"ending {turn} {which}",
     )
 
 
 def _h_lens(rng: Random) -> Draft:
-    a = rng.randint(2, 40)
+    a = rng.randint(2, 12)
+    across, up = rng.choice((1, -1)), rng.choice((1, -1))
     key = Fraction(a * a, 8)
     mistakes = [
         (Fraction(a * a, 4), r"The formula has a factor \(\frac{1}{2}\).", "wrong-limits"),
@@ -388,17 +444,19 @@ def _h_lens(rng: Random) -> Draft:
             "wrong-region",
         ),
     ]
-    first, second = rf"{a}\cos\theta", rf"{a}\sin\theta"
+    first = f"{'' if across > 0 else '-'}{a}\\cos\\theta"
+    second = f"{'' if up > 0 else '-'}{a}\\sin\\theta"
     return typed(
-        [rf"A region lies inside both \(r = {first}\) and \(r = {second}\).", TIMES_REST],
+        [rf"A region is inside both \(r = {first}\) and \(r = {second}\).", TIMES_REST],
         key,
         mistakes,
         work(
-            "Use the sine circle up to a quarter of a half turn, and the cosine circle after it.",
+            "The two circles are mirror images in the line halfway between their diameters, so "
+            "the area is twice the part that the sine circle bounds, from its zero to that line.",
             rf"2 \cdot \frac{{1}}{{2}}\int_{{0}}^{{\frac{{\pi}}{{4}}}} {a * a}\sin^{{2}}\theta "
             rf"\, d\theta = {mathwrite.number(key)}\left(\pi - 2\right)",
         ),
-        identity=f"lens {a}",
+        identity=f"lens {across} {up}",
     )
 
 
@@ -424,7 +482,11 @@ def _curve(tex: str):
 REGIONS = (
     (r"inside both \\\(r = (.*)\\\) and \\\(r = (.*)\\\)", "both"),
     (r"inside \\\(r = (.*)\\\) and outside \\\(r = (.*)\\\)", "less"),
-    (r"inside \\\(r = (.*)\\\), inside \\\(r = (.*)\\\), or inside both", "either"),
+    (
+        r"covered by \\\(r = (.*)\\\) and \\\(r = (.*)\\\) together: every point inside at "
+        r"least one of them",
+        "either",
+    ),
 )
 
 
@@ -507,7 +569,7 @@ def _solve_value(q: Printed):
             end = mathread.read_expr(found[3])()
             total = mpmath.quad(lambda t: (high(t) ** 2 - low(t) ** 2) / 2, [0, end])
             return _rational(total / mpmath.pi**3)
-        area = _rays(*_named(fit(r"A region lies (.*)\.", lead)[1]))
+        area = _rays(*_named(fit(r"A region (?:is|lies) (.*)\.", lead)[1]))
         if question == TIMES_REST:
             return _rational(area / (mpmath.pi - 2))
         if question == TIMES_PI:
@@ -531,7 +593,8 @@ TEMPLATES = [
         ("easy", "medium", "hard"),
         _value,
         _solve_value,
-        est_seconds={"easy": 60, "medium": 90, "hard": 150},
+        est_seconds={"easy": 60, "medium": 90, "hard": 240},
+        count={"easy": 40, "medium": 40, "hard": 20},
         author=AUTHOR,
     ),
 ]

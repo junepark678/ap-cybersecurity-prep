@@ -96,7 +96,7 @@ items:
     check: {kind: machine, hook: 'bc._u9_parametric_second:s03'}
   - id: bc-u9-parametric-second-s04
     rev: 1
-    difficulty: hard
+    difficulty: medium
     est_seconds: 120
     tags: {lo: [], code: null}
     passage: null
