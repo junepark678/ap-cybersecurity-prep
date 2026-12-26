@@ -172,7 +172,7 @@ items:
       trap: product-rule
       content:
       - type: paragraph
-        text: \(x\,dx\) has no antiderivative that can be used as \(v\).
+        text: With \(dv = x\,dx\) there is no antiderivative that could be used as \(v\) in the second step.
       feedback: \(v = \frac{x^{2}}{2}\) is one. It only makes the integral worse.
     - id: d
       correct: false
@@ -264,7 +264,7 @@ items:
     - value: '0.396'
       trap: parts-sign
       feedback: \(\int \frac{x}{\sqrt{1 - x^{2}}}\,dx = -\sqrt{1 - x^{2}}\). This loses that minus sign.
-    - value: '-0.738'
+    - value: '1.128'
       trap: lost-constant
       feedback: At 0 the term \(\sqrt{1 - x^{2}}\) is 1, not 0.
   explanation:

@@ -175,7 +175,7 @@ items:
       trap: old-slope
       content:
       - type: paragraph
-        text: A second step with the same slope would leave the value of \(y\) unchanged.
+        text: A second step that used the same slope again would have to leave the value of \(y\) just where the first step put it.
       feedback: It would change \(y\) by the same amount again.
     - id: c
       correct: false

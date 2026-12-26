@@ -286,7 +286,7 @@ items:
     - value: '4'
       trap: wrong-constant
       feedback: This takes \(A = 3B\). The condition is \(B = 3A\).
-    - value: '-2.5'
+    - value: '-2'
       trap: wrong-root
       feedback: At \(x = -2\) the other factor is \(-3\), not 3.
   explanation:
@@ -328,7 +328,7 @@ items:
     entry: plain
     unit: null
     near:
-    - value: '4.904'
+    - value: '4.616'
       trap: wrong-constant
       feedback: This exchanges \(A\) and \(B\). The \(A\) belongs to \(\ln(x - 1)\).
     - value: '2.773'
@@ -420,7 +420,7 @@ items:
       trap: log-rule
       content:
       - type: paragraph
-        text: The two terms approach 0 at different rates, so their integrals cannot be compared.
+        text: The two terms approach 0 as \(x\) grows, so the two integrals cannot be taken one at a time and then compared.
       feedback: They approach 0 at the same rate, and no comparison is needed.
   explanation:
   - type: paragraph

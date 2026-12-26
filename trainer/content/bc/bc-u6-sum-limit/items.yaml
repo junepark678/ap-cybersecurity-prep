@@ -520,7 +520,7 @@ items:
       trap: inside-shift
       content:
       - type: paragraph
-        text: 'Only Ana: \(x\) has to stand for everything inside the parentheses.'
+        text: 'Only Ana: \(x\) has to stand for everything inside the parentheses, so the integral has to run from 1 to 2.'
       feedback: The choice of \(x\) is free, as long as the limits and the integrand follow it.
     - id: c
       correct: false

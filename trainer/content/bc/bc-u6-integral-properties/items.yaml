@@ -573,7 +573,7 @@ items:
       content:
       - type: math-inline
         tex: '11'
-      feedback: It lies between the areas under the two bounds, 8 and 15.5.
+      feedback: It lies between the areas under the two bounds, 8 and 16.
     - id: b
       correct: false
       trap: false-rule
@@ -587,17 +587,17 @@ items:
       content:
       - type: math-inline
         tex: '17'
-      feedback: This is more than the area under the upper bound, 15.5.
+      feedback: This is more than the area under the upper bound, 16.
     - id: d
       correct: false
       trap: false-rule
       content:
       - type: math-inline
         tex: '20'
-      feedback: This is \(5 \cdot 4\), from the greatest height of the upper bound. The area under that bound is 15.5.
+      feedback: This is \(5 \cdot 4\), from the greatest height of the upper bound. The area under that bound is 16.
   explanation:
   - type: paragraph
-    text: 'The integral of \(f\) is between those of its bounds: \(8 \le \int f \le 15.5\).'
+    text: 'The integral of \(f\) is between those of its bounds: \(8 \le \int f \le 16\).'
   origin:
     kind: authored
     author: sonnet-5.6

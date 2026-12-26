@@ -233,7 +233,7 @@ items:
       trap: bad-separation
       content:
       - type: paragraph
-        text: The right side has a plus sign, and a separable equation has none.
+        text: The right side is a sum with a plus sign in it, and the right side of a separable equation never has one.
       feedback: \(xy + x = x(y + 1)\) has a plus sign and is separable.
     - id: c
       correct: false
@@ -462,7 +462,7 @@ items:
       trap: branch-sign
       content:
       - type: paragraph
-        text: The absolute value may be dropped, and then \(C = 0\) passes through \((0, 3)\).
+        text: The absolute value may be dropped once both sides are integrated, and then the curve with \(C = 0\) passes through \((0, 3)\).
       feedback: \(C = 0\) gives \(y - 3 = \pm e^{x^{2}}\), which is never 0.
     - id: d
       correct: false

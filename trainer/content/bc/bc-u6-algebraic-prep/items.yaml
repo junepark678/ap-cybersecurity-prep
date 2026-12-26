@@ -464,7 +464,7 @@ items:
       trap: bad-algebra
       content:
       - type: paragraph
-        text: The second fraction has a lower degree on top, so it cannot be split in any way.
+        text: The second fraction has a lower degree on top than below, and such a fraction cannot be split in any way.
       feedback: \(\frac{x}{x^{2} - 1}\) splits into two fractions over \(x - 1\) and \(x + 1\).
     - id: c
       correct: false
@@ -515,7 +515,7 @@ items:
     entry: plain
     unit: null
     near:
-    - value: '27'
+    - value: '19'
       trap: bad-algebra
       feedback: 'This squares term by term: \(\left(\frac{4}{3}x + 1\right)^{2}\) also has the term \(\frac{8}{3}x\).'
     - value: '81'

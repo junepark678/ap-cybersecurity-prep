@@ -410,14 +410,14 @@ items:
       correct: true
       content:
       - type: paragraph
-        text: It diverges, because \(\int_{0}^{\infty} x\,dx\) diverges, and each side must converge on its own.
+        text: It diverges, because \(\int_{0}^{\infty} x\,dx\) diverges, and each side must converge.
       feedback: The two ends go to infinity independently.
     - id: b
       correct: false
       trap: no-limit
       content:
       - type: paragraph
-        text: It is 0, because \(x\) is odd and \(\int_{-b}^{b} x\,dx = 0\) for every \(b\).
+        text: It is 0, because \(x\) is odd and \(\int_{-b}^{b} x\,dx = 0\) for every number \(b > 0\), however large.
       feedback: Equal ends on both sides are a special choice. The definition takes two separate limits.
     - id: c
       correct: false
@@ -577,9 +577,6 @@ items:
     - value: '1.571'
       trap: ignored-point
       feedback: This is the limit of \(\arctan f(x)\). Subtract \(\arctan f(2) = \arctan 1\).
-    - value: '0.5'
-      trap: p-rule
-      feedback: This is \(\frac{1}{f(2)}\) less its limit, halved. The antiderivative is \(\arctan f(x)\).
   explanation:
   - type: paragraph
     text: An antiderivative is \(\arctan f(x)\), which approaches \(\frac{\pi}{2}\). So the value is \(\frac{\pi}{2} - \frac{\pi}{4} \approx 0.785\).

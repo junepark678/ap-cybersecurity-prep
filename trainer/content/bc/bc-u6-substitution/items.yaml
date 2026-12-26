@@ -456,7 +456,7 @@ items:
         trap: x-limits
         content:
         - type: paragraph
-          text: \(u = x^{2}\) has the derivative 0 at \(x = 0\), so it can be used on no interval that holds 0.
+          text: \(u = x^{2}\) has the derivative 0 at \(x = 0\), so no substitution with it can be used on an interval that has 0 inside it.
         feedback: On \([0, 1]\) it holds 0 and works.
       - id: c
         correct: false
