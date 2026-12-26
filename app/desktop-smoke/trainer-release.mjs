@@ -344,7 +344,7 @@ export function releaseSteps(ctx) {
         const { logs } = await agree('end', desktop);
         const shipped = await desktop.index();
         note('content version, the same in both apps', shipped.content_version);
-        note('questions and skills in the built index', { questions: Object.values(shipped.pools).reduce((sum, pool) => sum + pool.length, 0), skills: shipped.skills.length });
+        note('the bank of the builds that the fortnight drives', bankOf(shipped));
         const answers = logs[0].answers;
         assert.equal(answers.length, 2 * PER_DEVICE, 'every answer of the fortnight, and no other');
         const perDay = {}, result = { right: 0, wrong: 0, unknown: 0 };
@@ -513,6 +513,10 @@ export function releaseSteps(ctx) {
     assert.deepEqual(ctx.current()['phone: network during the update'].phone.socketLinesOfTheAppUid, [], 'the app holds no socket on the phone');
   }
 
+  /** What an index holds. A development build takes the fixture's bank, so the two kinds of build differ here. */
+  const bankOf = index => ({ content_version: index.content_version, skills: index.skills.length, packs: index.packs.length,
+    questions: Object.values(index.pools).flat().reduce((sum, entry) => sum + (entry.n ?? 1), 0) });
+
   /** The saved attempts, as the app keeps them. */
   const stored = desktop => desktop.page(() => Object.fromEntries(Object.keys(localStorage).filter(key => key.includes(':attempt')).sort().map(key => [key, localStorage.getItem(key)])));
   /** Sits an exam from Home by its own controls: all of it, or `stopAfter` answered questions and one more page. */
@@ -621,6 +625,7 @@ export function releaseSteps(ctx) {
       note('desktop: lines new right after the first start', kept('desktop', before, trainerFiles(desktop)));
       for (const attempt of attempts) assert.deepEqual(await opened(desktop, attempt.id), attempt.shows, 'an attempt opens as before');
       note('desktop: both attempts open unchanged', true);
+      note('desktop: the bank of the new release', bankOf(await desktop.index()));
       await desktop.shot('update-desktop-attempt');
       await home(desktop);
       await desktop.go('Start');
