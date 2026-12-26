@@ -32,6 +32,7 @@ from apcy.trainer.template import (
     plain_text,
 )
 from apcy.trainer.templates.bc._shared import decimal, nonzero, typed, work
+from apcy.trainer.templates.bc import _deep as deep
 from apcy.trainer.templates.bc._u6 import (
     by_level,
     joined,
@@ -55,6 +56,7 @@ GENERAL = "Which is the general solution?"
 IMPLICIT = "Which equation does the solution satisfy?"
 VALUE = "What is this value?"
 DECIMAL = "What is this value? Give a decimal to three places."
+from apcy.trainer.templates.bc._u6 import graph_area, read_graph
 
 
 def _ode(right: str) -> str:
@@ -688,6 +690,94 @@ def _left_end(q) -> mpmath.mpf:
     return mpmath.sqrt(start**2 - 2 * mpmath.exp(value) / front)
 
 
+
+def _area_of_h(q) -> mpmath.mpf:
+    h, xs = read_graph(SKILL, q.stem[0])
+    top, bottom = deep.shown(q, r"\\frac\{y\((\d+)\)\}\{y\((\d+)\)\}")
+    return graph_area(h, xs, int(bottom), int(top))
+
+
+def _stepped(q, rate: str) -> tuple:
+    """(the rate as a function of x and y, the start) of the printed equation."""
+    f = deep.rate(rate)
+    x0, y0 = deep.shown(q, r"y\((\d+)\) = (\d+)")
+    return f, int(x0), int(y0)
+
+
+def _followed(f, x0, y0, x1) -> mpmath.mpf:
+    """The solution by many Runge-Kutta steps."""
+    x, y, n = mpmath.mpf(x0), mpmath.mpf(y0), 600
+    h = (x1 - x) / n
+    for _ in range(n):
+        a = f(x, y)
+        b = f(x + h / 2, y + h * a / 2)
+        c = f(x + h / 2, y + h * b / 2)
+        d = f(x + h, y + h * c)
+        x, y = x + h, y + h * (a + 2 * b + 2 * c + d) / 6
+    return mpmath.nint(y * 10**6) / 10**6
+
+
+def _value_later(q) -> mpmath.mpf:
+    (rate,) = deep.shown(q, r"\\frac\{dy\}\{dx\} = (.*?)\\\)")
+    f, x0, y0 = _stepped(q, rate)
+    (at,) = deep.shown(q, r"What is \\\(y(?:\\left)?\((.*?)(?:\\right)?\)\\\)")
+    return _followed(f, x0, y0, deep.number(at))
+
+
+def _which_curve(q) -> str:
+    """The option whose slopes the drawn curve has."""
+    (curve,), _ = deep.drawn_points(SKILL, q.stem[0])
+    steps = [
+        ((x0 + x1) / 2, (y0 + y1) / 2, (y1 - y0) / (x1 - x0))
+        for (x0, y0), (x1, y1) in zip(curve[20:140], curve[30:150])
+    ]
+
+    def same(text):
+        f = deep.rate(text.split(" = ", 1)[1])
+        return all(abs(f(mpmath.mpf(x), mpmath.mpf(y)) - m) < 0.08 * (1 + abs(m)) for x, y, m in steps[::20])
+
+    return deep.pick(q, same)
+
+
+def _far_value(q) -> mpmath.mpf:
+    (rate,) = deep.shown(q, r"\\frac\{dy\}\{dx\} = (.*?)\\\)")
+    f, x0, y0 = _stepped(q, rate)
+    # In t = 1/x the far end is t = 0.
+    turned = lambda t, y: -f(1 / t, y) / t**2
+    return mpmath.nint(_followed(turned, 1 / mpmath.mpf(x0), y0, mpmath.mpf("1e-9")) * 1000) / 1000
+
+
+def _from_antiderivative(q) -> mpmath.mpf:
+    values = deep.table(q)["G(x)"]
+    at, start = deep.shown(q, r"y\((\d+)\) = (\d+)")
+    (end,) = deep.shown(q, r"What is \\\(y\((\d+)\)\\\)")
+    change = values[int(end)] - values[int(at)]
+    return mpmath.findroot(lambda y: (y**2 - int(start) ** 2) / 2 - change, int(start) + 1)
+
+
+def _first_reaches_one(q) -> mpmath.mpf:
+    """Near y = 1 the root spoils stepping, so x is integrated against the angle whose sine is y."""
+    (rate,) = deep.shown(q, r"\\frac\{dy\}\{dx\} = (.*?)\\\)")
+    if rate != r"2x\sqrt{1 - y^{2}}":
+        raise ValueError("another equation")
+    x2 = mpmath.quad(lambda y: 1 / mpmath.sqrt(1 - y**2), [0, 1])
+    return mpmath.nint(mpmath.sqrt(x2) * 1000) / 1000
+
+
+def _constant_of_square(q) -> mpmath.mpf:
+    values = deep.table(q)["y"]
+    (x0, y0), (x1, y1) = values.items()
+    k = mpmath.quad(lambda y: 1 / y**2, [y0, y1]) / (x1 - x0)
+    return mpmath.nint(k * 10**8) / 10**8
+
+
+def _time_to_reach(q) -> mpmath.mpf:
+    u, ys = read_graph(SKILL, q.stem[0])
+    (start,) = deep.shown(q, r"y\(0\) = (\d+)")
+    (end,) = deep.shown(q, r"is \\\(y = (\d+)\\\)")
+    return graph_area(u, ys, int(start), int(end))
+
+
 CHECKS = {
     "s01": when_asked("Which of these differential equations is separable?", _separable),
     "s03": when_asked(
@@ -698,4 +788,18 @@ CHECKS = {
         r"What is \(k\)? Give a decimal to three places.",
         _left_end,
     ),
+    "s05": when_asked(r"What is \(\ln\frac{y(4)}{y(0)}\)?", _area_of_h),
+    "s08": when_asked(r"What is \(y\left(\frac{\pi}{6}\right)\)?", _value_later),
+    "s09": when_asked("Which one?", _which_curve, "The curve shown is a solution of one of these equations."),
+    "s10": when_asked(
+        r"What is \(\lim_{x \to \infty} y\)? Give a decimal to three places.", _far_value
+    ),
+    "s11": when_asked(r"What is \(y(4)\)?", _from_antiderivative),
+    "s13": when_asked(
+        r"At what positive \(x\) does \(y\) first equal 1? Give a decimal to three places.",
+        _first_reaches_one,
+    ),
+    "s14": when_asked(r"What is \(k\)? Give a fraction or a decimal.", _constant_of_square),
+    "s15": when_asked(r"What is \(y(1)\)? Give a decimal to three places.", _value_later),
+    "s16": when_asked(r"At what value of \(x\) is \(y = 4\)?", _time_to_reach),
 }

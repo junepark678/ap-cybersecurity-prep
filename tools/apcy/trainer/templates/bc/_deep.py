@@ -61,6 +61,14 @@ def function(text: str) -> Callable:
     return lambda x: expression(**{letter: x})
 
 
+def rate(text: str) -> Callable:
+    """A printed right side as a function of x and y."""
+    expression = mathread.read_expr(text)
+    return lambda x, y: expression(
+        **{name: {"x": x, "y": y}[name] for name in expression.variables}
+    )
+
+
 def _braced(text: str, start: int) -> tuple[str, int]:
     """The group that begins at ``start``, a brace or one character or command."""
     if text[start] != "{":

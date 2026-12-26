@@ -115,3 +115,523 @@ items:
     text: \(y = \ln\left(x^{2} - 3\right)\) needs \(x^{2} > 3\). The piece containing 2 is \(x > \sqrt{3} \approx 1.732\).
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: machine, hook: 'bc.u7_separable:s04'}
+- id: bc-u7-separable-s05
+  rev: 1
+  difficulty: easy
+  est_seconds: 70
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: figure
+    src: figures/h-factor.svg
+    sha256: 32840ca7d4cce7719280ebaec1005727a80761e0ce935a0ea687adceea0fdf5e
+    alt: Graph of h made of straight segments, x from 0 to 4.
+    long_description: 'The graph of h runs straight from each point to the next: (0, 2), (2, 2), (4, −1).'
+    caption: The graph of h.
+  - type: paragraph
+    text: \(y > 0\) satisfies \(\frac{dy}{dx} = y\,h(x)\), where the graph of \(h\) is shown.
+  - type: paragraph
+    text: What is \(\ln\frac{y(4)}{y(0)}\)?
+  answer:
+    kind: numeric
+    accept:
+    - '5'
+    tolerance: null
+    entry: plain
+    unit: null
+    near:
+    - value: '-1'
+      trap: bad-separation
+      feedback: This is \(h(4)\). The change in \(\ln y\) is the integral of \(h\) from 0 to 4.
+    - value: '-3'
+      trap: bad-separation
+      feedback: This is \(h(4) - h(0)\). Since \(\frac{1}{y}\frac{dy}{dx} = h(x)\), \(h\) is integrated.
+  explanation:
+  - type: paragraph
+    text: \(\ln y(4) - \ln y(0) = \int_{0}^{4} h(x)\,dx = 5\), the signed area.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: machine
+    hook: bc.u7_separable:s05
+- id: bc-u7-separable-s06
+  rev: 1
+  difficulty: easy
+  est_seconds: 45
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: paragraph
+    text: Which of these is \(\frac{dy}{dx} = e^{x - y}\) with the variables separated?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - type: math-inline
+        tex: e^{y}\,dy = e^{x}\,dx
+      feedback: \(e^{x - y} = e^{x} \cdot e^{-y}\), and dividing by \(e^{-y}\) multiplies by \(e^{y}\).
+    - id: b
+      correct: false
+      trap: bad-separation
+      content:
+      - type: math-inline
+        tex: e^{-y}\,dy = e^{x}\,dx
+      feedback: Dividing by \(e^{-y}\) gives \(e^{y}\,dy\).
+    - id: c
+      correct: false
+      trap: bad-separation
+      content:
+      - type: math-inline
+        tex: dy + e^{y}\,dx = e^{x}\,dx
+      feedback: \(e^{x - y}\) is a quotient, not a difference.
+    - id: d
+      correct: false
+      trap: bad-separation
+      content:
+      - type: math-inline
+        tex: \ln y\,dy = x\,dx
+      feedback: A logarithm may not be taken of one side's variable alone.
+  explanation:
+  - type: paragraph
+    text: Write the right side as \(\frac{e^{x}}{e^{y}}\).
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: blind
+- id: bc-u7-separable-s07
+  rev: 1
+  difficulty: easy
+  est_seconds: 70
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: paragraph
+    text: Which argument shows that \(\frac{dy}{dx} = x + y\) is not separable?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - type: paragraph
+        text: \(x + y\) is 0 at \((1, -1)\), and a product \(g(x)\,h(y)\) that is 0 there is 0 on a whole line \(x = 1\) or \(y = -1\).
+      feedback: \(x + y\) is not 0 along either line.
+    - id: b
+      correct: false
+      trap: bad-separation
+      content:
+      - type: paragraph
+        text: The right side has a plus sign, and a separable equation has none.
+      feedback: \(xy + x = x(y + 1)\) has a plus sign and is separable.
+    - id: c
+      correct: false
+      trap: bad-separation
+      content:
+      - type: paragraph
+        text: The variables \(x\) and \(y\) both appear on the right side.
+      feedback: Both appear in \(\frac{dy}{dx} = xy\), which is separable.
+    - id: d
+      correct: false
+      trap: bad-separation
+      content:
+      - type: paragraph
+        text: Its solutions are not exponential functions of \(x\).
+      feedback: The form of the solutions does not decide whether the variables can be separated.
+  explanation:
+  - type: paragraph
+    text: Separable means that the right side is a function of \(x\) times a function of \(y\).
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: blind
+- id: bc-u7-separable-s08
+  rev: 1
+  difficulty: medium
+  est_seconds: 110
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: paragraph
+    text: \(\frac{dy}{dx} = y^{2}\cos x\) with \(y(0) = 1\).
+  - type: paragraph
+    text: What is \(y\left(\frac{\pi}{6}\right)\)?
+  answer:
+    kind: numeric
+    accept:
+    - '2'
+    tolerance: null
+    entry: plain
+    unit: null
+    near:
+    - value: '1.5'
+      trap: bad-separation
+      feedback: This is \(1 + \sin\frac{\pi}{6}\). The left side integrates to \(-\frac{1}{y}\), not to \(y\).
+  explanation:
+  - type: paragraph
+    text: \(-\frac{1}{y} = \sin x - 1\), so \(y = \frac{1}{1 - \sin x}\).
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: machine
+    hook: bc.u7_separable:s08
+- id: bc-u7-separable-s09
+  rev: 1
+  difficulty: medium
+  est_seconds: 90
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: figure
+    src: figures/arc.svg
+    sha256: d4faffe0f64a07bd400decea0e37abdbfdf78e746d094e55775764b57b2225d7
+    alt: A curve in the first quadrant from (0, 2) to (4, 0).
+    long_description: The curve starts flat at (0, 2), falls more and more steeply, and reaches (4, 0) vertically. It looks like a quarter of an ellipse twice as wide as it is high.
+    caption: A solution curve.
+  - type: paragraph
+    text: The curve shown is a solution of one of these equations.
+  - type: paragraph
+    text: Which one?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - type: math-inline
+        tex: \frac{dy}{dx} = -\frac{x}{4y}
+      feedback: It gives \(x^{2} + 4y^{2} = C\), an ellipse twice as wide as high.
+    - id: b
+      correct: false
+      trap: bad-separation
+      content:
+      - type: math-inline
+        tex: \frac{dy}{dx} = -\frac{4x}{y}
+      feedback: This gives \(4x^{2} + y^{2} = C\), an ellipse higher than wide.
+    - id: c
+      correct: false
+      trap: constant-place
+      content:
+      - type: math-inline
+        tex: \frac{dy}{dx} = -\frac{x}{y}
+      feedback: This gives circles, and the curve reaches 4 across but 2 up.
+    - id: d
+      correct: false
+      trap: branch-sign
+      content:
+      - type: math-inline
+        tex: \frac{dy}{dx} = \frac{x}{4y}
+      feedback: This rises for positive x and y, and the curve falls.
+  explanation:
+  - type: paragraph
+    text: 'Separate: \(4y\,dy = -x\,dx\).'
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: machine
+    hook: bc.u7_separable:s09
+- id: bc-u7-separable-s10
+  rev: 1
+  difficulty: medium
+  est_seconds: 100
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: paragraph
+    text: \(\frac{dy}{dx} = \frac{y}{x^{2}}\) for \(x > 0\), with \(y(1) = 1\).
+  - type: paragraph
+    text: What is \(\lim_{x \to \infty} y\)? Give a decimal to three places.
+  answer:
+    kind: numeric
+    accept:
+    - '2.718'
+    tolerance: '0.001'
+    entry: plain
+    unit: null
+    near:
+    - value: '1'
+      trap: constant-place
+      feedback: This takes \(y = e^{-1/x}\). The condition \(y(1) = 1\) gives \(\ln y = 1 - \frac{1}{x}\).
+  explanation:
+  - type: paragraph
+    text: \(\ln y = -\frac{1}{x} + 1\), which approaches 1, so \(y \to e \approx 2.718\).
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: machine
+    hook: bc.u7_separable:s10
+- id: bc-u7-separable-s11
+  rev: 1
+  difficulty: medium
+  est_seconds: 110
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: paragraph
+    text: \(y > 0\) satisfies \(y\,\frac{dy}{dx} = g(x)\) with \(y(1) = 5\), where \(g\) is continuous and \(G\) is an antiderivative of \(g\).
+  - type: table
+    columns:
+    - \(x\)
+    - \(1\)
+    - \(4\)
+    rows:
+    - - \(G(x)\)
+      - \(4\)
+      - \(16\)
+  - type: paragraph
+    text: What is \(y(4)\)?
+  answer:
+    kind: numeric
+    accept:
+    - '7'
+    tolerance: null
+    entry: plain
+    unit: null
+    near:
+    - value: '6.083'
+      trap: bad-separation
+      feedback: This takes \(y^{2} = 25 + 12\). The left side integrates to \(\frac{y^{2}}{2}\), so \(y^{2} = 25 + 24\).
+    - value: '4.899'
+      trap: constant-place
+      feedback: 'This drops the constant: \(y(1) = 5\) has to hold.'
+  explanation:
+  - type: paragraph
+    text: \(\frac{y(4)^{2}}{2} - \frac{25}{2} = 16 - 4\), so \(y(4) = \sqrt{49} = 7\).
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: machine
+    hook: bc.u7_separable:s11
+- id: bc-u7-separable-s12
+  rev: 1
+  difficulty: hard
+  est_seconds: 110
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: paragraph
+    text: A student solves \(\frac{dy}{dx} = 2x(y - 3)\) with \(y(0) = 3\), divides by \(y - 3\), finds \(\ln|y - 3| = x^{2} + C\), and says that no solution passes through \((0, 3)\).
+  - type: paragraph
+    text: Which statement explains the error?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - type: paragraph
+        text: Dividing by \(y - 3\) assumed \(y \ne 3\), and the constant function \(y = 3\) satisfies the equation.
+      feedback: It is the solution through \((0, 3)\).
+    - id: b
+      correct: false
+      trap: bad-separation
+      content:
+      - type: paragraph
+        text: \(C\) may be taken as \(-\infty\), which makes \(y - 3 = 0\) at every \(x\).
+      feedback: \(C\) is a real number. The solution \(y = 3\) is found from the equation itself.
+    - id: c
+      correct: false
+      trap: branch-sign
+      content:
+      - type: paragraph
+        text: The absolute value may be dropped, and then \(C = 0\) passes through \((0, 3)\).
+      feedback: \(C = 0\) gives \(y - 3 = \pm e^{x^{2}}\), which is never 0.
+    - id: d
+      correct: false
+      trap: bad-separation
+      content:
+      - type: paragraph
+        text: The logarithm belongs on the right side, and then \(x = 0\) gives \(y = 3\).
+      feedback: The separation and integration are right up to the point where y = 3 is excluded.
+  explanation:
+  - type: paragraph
+    text: Check for constant solutions before dividing.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: blind
+- id: bc-u7-separable-s13
+  rev: 1
+  difficulty: hard
+  est_seconds: 130
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: paragraph
+    text: \(y\) satisfies \(\frac{dy}{dx} = 2x\sqrt{1 - y^{2}}\) with \(y(0) = 0\).
+  - type: paragraph
+    text: At what positive \(x\) does \(y\) first equal 1? Give a decimal to three places.
+  answer:
+    kind: numeric
+    accept:
+    - '1.253'
+    tolerance: '0.001'
+    entry: plain
+    unit: null
+    near:
+    - value: '1.571'
+      trap: bad-separation
+      feedback: This is \(\frac{\pi}{2}\), where \(\sin x\) is 1. Here \(y = \sin(x^{2})\).
+  explanation:
+  - type: paragraph
+    text: \(\arcsin y = x^{2}\), and \(y = 1\) first when \(x^{2} = \frac{\pi}{2}\).
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: machine
+    hook: bc.u7_separable:s13
+- id: bc-u7-separable-s14
+  rev: 1
+  difficulty: hard
+  est_seconds: 130
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: paragraph
+    text: \(y\) satisfies \(\frac{dy}{dx} = k y^{2}\) for a constant \(k\).
+  - type: table
+    columns:
+    - \(x\)
+    - \(0\)
+    - \(3\)
+    rows:
+    - - \(y\)
+      - \(2\)
+      - \(8\)
+  - type: paragraph
+    text: What is \(k\)? Give a fraction or a decimal.
+  answer:
+    kind: numeric
+    accept:
+    - '0.125'
+    tolerance: null
+    entry: plain
+    unit: null
+    near:
+    - value: '0.462'
+      trap: bad-separation
+      feedback: This is \(\frac{\ln 4}{3}\), the constant for \(\frac{dy}{dx} = ky\). Here the rate is \(ky^{2}\).
+    - value: '2'
+      trap: bad-separation
+      feedback: This is \(\frac{8 - 2}{3}\), an average rate.
+  explanation:
+  - type: paragraph
+    text: \(-\frac{1}{y} = kx + C\), so \(3k = \frac{1}{2} - \frac{1}{8} = \frac{3}{8}\).
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: machine
+    hook: bc.u7_separable:s14
+- id: bc-u7-separable-s15
+  rev: 1
+  difficulty: hard
+  est_seconds: 130
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: paragraph
+    text: \(\frac{dy}{dx} = 3x^{2}(y + 1)\) with \(y(0) = 1\).
+  - type: paragraph
+    text: What is \(y(1)\)? Give a decimal to three places.
+  answer:
+    kind: numeric
+    accept:
+    - '4.437'
+    tolerance: '0.001'
+    entry: plain
+    unit: null
+    near:
+    - value: '3.718'
+      trap: constant-place
+      feedback: 'This is \(e + 1\): the constant is added after the exponential. It multiplies it: \(y + 1 = 2e^{x^{3}}\).'
+    - value: '5.437'
+      trap: constant-place
+      feedback: This is \(2e\), the value of \(y + 1\).
+  explanation:
+  - type: paragraph
+    text: \(\ln|y + 1| = x^{3} + \ln 2\), so \(y(1) = 2e - 1 \approx 4.437\).
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: machine
+    hook: bc.u7_separable:s15
+- id: bc-u7-separable-s16
+  rev: 1
+  difficulty: hard
+  est_seconds: 110
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: figure
+    src: figures/time-per-unit.svg
+    sha256: b5ed64e46fe6d34b074d6740c5853e426f128cf60926cfb57eeb496f067e9c3f
+    alt: Graph of u made of straight segments, y from 0 to 4.
+    long_description: 'The graph of u runs straight from each point to the next: (1, 2), (2, 2), (3, 4), (4, 1).'
+    caption: The graph of u.
+  - type: paragraph
+    text: \(y\) satisfies \(\frac{dy}{dx} = \frac{1}{u(y)}\) with \(y(0) = 1\), where the graph of \(u\) is shown.
+  - type: paragraph
+    text: At what value of \(x\) is \(y = 4\)?
+  answer:
+    kind: numeric
+    accept:
+    - '7.5'
+    tolerance: null
+    entry: plain
+    unit: null
+    near:
+    - value: '1'
+      trap: bad-separation
+      feedback: This is \(u(4)\). Separating gives \(x = \int_{1}^{4} u(y)\,dy\).
+    - value: '-1'
+      trap: bad-separation
+      feedback: This is \(u(4) - u(1)\). The equation \(u(y)\,dy = dx\) is integrated.
+  explanation:
+  - type: paragraph
+    text: \(u(y)\,dy = dx\), so \(x = \int_{1}^{4} u(y)\,dy = 2 + 3 + 2.5 = 7.5\).
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: machine
+    hook: bc.u7_separable:s16

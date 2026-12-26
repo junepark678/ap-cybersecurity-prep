@@ -32,6 +32,8 @@ from apcy.trainer.template import (
     plain_text,
 )
 from apcy.trainer.templates.bc._shared import nonzero, typed, work
+from apcy.trainer.templates.bc import _deep as deep
+from apcy.trainer.templates.bc._u6 import _CONTENT, _X_TICK, _Y_TICK, _scale
 from apcy.trainer.templates.bc._u6 import by_level, joined, options, unread, when_asked
 
 SKILL = "bc-u7-euler"
@@ -42,6 +44,7 @@ STEP = "step-size"
 CONCAVE = "concave-side"
 
 SIDES = ((True, True), (True, False), (False, True), (False, False))  # (rising, below)
+from apcy.trainer.templates.bc._u6 import graph_area, read_graph
 
 
 def _ode(right: str) -> str:
@@ -620,6 +623,92 @@ def _tangent(q) -> str:
     return name
 
 
+
+def _euler(f, x0, y0, x1, n: int) -> mpmath.mpf:
+    x, y = mpmath.mpf(x0), mpmath.mpf(y0)
+    h = (mpmath.mpf(x1) - x) / n
+    for _ in range(n):
+        x, y = x + h, y + h * f(x, y)
+    return y
+
+
+def _rule_of_the_polygon(q) -> str:
+    (curve,), _ = deep.drawn_points(SKILL, q.stem[0])
+    points = [(mpmath.nint(mpmath.mpf(x) * 10) / 10, mpmath.nint(mpmath.mpf(y) * 10) / 10) for x, y in curve]
+
+    def same(text):
+        f = deep.rate(text.split(" = ", 1)[1])
+        return all(
+            abs(_euler(f, x0, y0, x1, 1) - y1) < 1e-6 for (x0, y0), (x1, y1) in zip(points, points[1:])
+        )
+
+    return deep.pick(q, same)
+
+
+def _slope_of_the_step(q) -> mpmath.mpf:
+    x0, y0, x1, y1 = map(
+        mpmath.mpf, deep.shown(q, r"point \\\(\(([\d.]+), ([\d.]+)\)\\\) to \\\(\(([\d.]+), ([\d.]+)\)")
+    )
+    return (y1 - y0) / (x1 - x0)
+
+
+def _short_of_the_integral(q) -> mpmath.mpf:
+    g, xs = read_graph(SKILL, q.stem[0])
+    (at,) = deep.shown(q, r"much is \\\(y\((\d+)\)\\\)")
+    (n,) = deep.shown(q, r"with (\d+) equal steps")
+    return graph_area(g, xs, 0, int(at)) - _euler(lambda x, y: g(x), 0, 0, int(at), int(n))
+
+
+def _limit_of_the_estimates(q) -> mpmath.mpf:
+    (rate,) = deep.shown(q, r"\\frac\{dy\}\{dx\} = (.*?)\\\)")
+    f = deep.rate(rate)
+    (start,) = deep.shown(q, r"y\(0\) = (\d+)")
+    row = [_euler(f, 0, int(start), 1, 50 * 2**j) for j in range(5)]
+    for order in range(1, 5):
+        row = [(2**order * b - a) / (2**order - 1) for a, b in zip(row, row[1:])]
+    return mpmath.nint(row[0] * 1000) / 1000
+
+
+def _tangent_less_curve(q) -> mpmath.mpf:
+    (curve,), _ = deep.drawn_points(SKILL, q.stem[0])
+    raw = (_CONTENT / SKILL / q.stem[0]["src"]).read_text()
+    across = _scale(_X_TICK.findall(raw))
+    up = _scale([(float(at) - 4, text) for at, text in _Y_TICK.findall(raw) if text != "0"])
+    line = re.search(r'class="tangent" x1="([\d.]+)" y1="([\d.]+)" x2="([\d.]+)" y2="([\d.]+)"', raw)
+    estimate, true = up(float(line[4])), curve[-1][1]
+    end, = deep.shown(q, r"to \\\(x = (\d+)\\\)")
+    if round(across(float(line[3]))) != int(end) or round(curve[-1][0]) != int(end):
+        raise ValueError("the figure ends elsewhere")
+    return mpmath.nint(mpmath.mpf(estimate - true) * 100) / 100
+
+
+def _largest_step(q) -> mpmath.mpf:
+    (rate,) = deep.shown(q, r"\\frac\{dy\}\{dx\} = (.*?)\\\)")
+    f = deep.rate(rate)
+    low, high = mpmath.mpf(0), mpmath.mpf(2)
+    for _ in range(50):
+        h = (low + high) / 2
+        ok = all(_euler(f, 0, 4, n * h, n) >= 0 for n in range(1, 6))
+        low, high = (h, high) if ok else (low, h)
+    return mpmath.nint(low * 1000) / 1000
+
+
+def _four_less_two(q) -> mpmath.mpf:
+    values = deep.table(q)["g(x)"]
+    f = lambda x, y: values[x]
+    (end,) = deep.shown(q, r"estimates \\\(y\((\d+)\)\\\)")
+    return _euler(f, 0, 0, int(end), 4) - _euler(f, 0, 0, int(end), 2)
+
+
+def _step_from_the_gap(q) -> mpmath.mpf:
+    (rate,) = deep.shown(q, r"\\frac\{dy\}\{dx\} = (.*?)\\\)")
+    f = deep.rate(rate)
+    (start,) = deep.shown(q, r"y\(0\) = (\d+)")
+    (gap,) = deep.shown(q, r"differ by ([\d.]+)\.")
+    apart = lambda h: abs(_euler(f, 0, int(start), h, 2) - _euler(f, 0, int(start), h, 1)) - mpmath.mpf(gap)
+    return mpmath.nint(mpmath.findroot(apart, 1) * 10**6) / 10**6
+
+
 CHECKS = {
     "s01": when_asked(
         r"Use Euler's method with 2 steps of equal size to approximate \(f(2)\).", _from_slopes
@@ -635,4 +724,33 @@ CHECKS = {
         "Which gives the approximation and says how it compares with \\(f(2.2)\\)?",
         _tangent,
     ),
+    "s07": when_asked(
+        "Which equation was used?",
+        _rule_of_the_polygon,
+        r"The figure shows the points that Euler's method gives with step size 1, starting at "
+        r"\((0, 1)\).",
+    ),
+    "s08": when_asked(r"What is the value of \(\frac{dy}{dx}\) at \((0, 2)\)?", _slope_of_the_step),
+    "s10": when_asked(
+        r"By how much is \(y(4)\) greater than the value that Euler's method with 4 equal steps "
+        "gives?",
+        _short_of_the_integral,
+    ),
+    "s11": when_asked(
+        r"What number do the estimates approach as \(n \to \infty\)? Give a decimal to three "
+        "places.",
+        _limit_of_the_estimates,
+    ),
+    "s12": when_asked(r"What is the estimate of \(f(3)\) minus \(f(3)\)?", _tangent_less_curve),
+    "s13": when_asked(
+        r"What is the largest \(h\) for which no value is negative? Give a decimal to three "
+        "places.",
+        _largest_step,
+    ),
+    "s15": when_asked(
+        r"Euler's method estimates \(y(2)\). By how much does the value with 4 steps exceed the "
+        "value with 2 steps? Give a fraction or a decimal.",
+        _four_less_two,
+    ),
+    "s16": when_asked(r"The two estimates differ by 0.125. What is \(h > 0\)?", _step_from_the_gap),
 }
