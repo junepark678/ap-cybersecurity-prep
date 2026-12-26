@@ -1,0 +1,37 @@
+schema_version: 1
+id: radii
+kind: geometry
+title: Circle with center O and chord AB
+scale: 31
+points:
+- id: O
+  x: 0
+  y: 0
+  label: O
+- id: A
+  x: '-2.0337'
+  y: '-4.5677'
+  label: A
+- id: B
+  x: '2.0337'
+  y: '-4.5677'
+  label: B
+segments:
+- from: O
+  to: A
+- from: O
+  to: B
+- from: A
+  to: B
+angles:
+- at: O
+  from: A
+  to: B
+  label: 48°
+- at: A
+  from: O
+  to: B
+  label: x°
+circles:
+- center: O
+  radius: 5

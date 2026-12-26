@@ -1,0 +1,25 @@
+schema_version: 1
+id: touching
+kind: geometry
+title: Two circles that touch
+scale: 16
+points:
+- id: A
+  x: 0
+  y: 0
+  label: A
+- id: B
+  x: 10
+  y: 0
+  label: B
+segments:
+- from: A
+  to: B
+  label: '10'
+circles:
+- center: A
+  radius: 7
+  label: '7'
+  radius_angle: 90
+- center: B
+  radius: 3

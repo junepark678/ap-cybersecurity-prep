@@ -1,0 +1,34 @@
+schema_version: 1
+id: drone
+kind: scatterplot
+title: Battery of a drone in flight
+x_label: Flight time (minutes)
+y_label: Battery left (percent)
+x:
+  min: 0
+  max: 20
+  step: 2
+y:
+  min: 0
+  max: 100
+  step: 10
+points:
+- x: 2
+  y: 90
+- x: 4
+  y: 80
+- x: 6
+  y: 80
+- x: 8
+  y: 70
+- x: 10
+  y: 60
+- x: 12
+  y: 50
+- x: 14
+  y: 50
+scale: 3
+x_scale: 16
+line:
+  slope: -4
+  intercept: 100

@@ -65,3 +65,100 @@ checks:
 - bc-u6-improper-s03
 - bc-u6-improper-s04
 see_also: []
+more:
+- level: easy
+  prompt:
+  - type: paragraph
+    text: What is \(\int_{0}^{9} \frac{dx}{\sqrt{9 - x}}\)?
+  - type: paragraph
+    text: 1. It diverges
+  - type: paragraph
+    text: 2. \(3\)
+  - type: paragraph
+    text: 3. \(6\)
+  - type: paragraph
+    text: 4. \(-6\)
+  steps:
+  - do:
+    - type: paragraph
+      text: 'The integrand is unbounded at 9, so integrate up to \(b < 9\): \(6 - 2\sqrt{9 - b}\).'
+    why: Find the point of trouble before putting in limits.
+  - do:
+    - type: paragraph
+      text: As \(b \to 9^{-}\) this approaches 6.
+    why: An unbounded integrand can still hold a finite area.
+  answer:
+  - type: paragraph
+    text: 3. \(6\)
+- level: medium
+  prompt:
+  - type: paragraph
+    text: What is \(\int_{0}^{\infty} \frac{e^{x}}{\left(1 + e^{x}\right)^{2}}\,dx\)?
+  - type: paragraph
+    text: 1. \(1\)
+  - type: paragraph
+    text: 2. \(\frac{1}{2}\)
+  - type: paragraph
+    text: 3. \(-\frac{1}{2}\)
+  - type: paragraph
+    text: 4. It diverges
+  steps:
+  - do:
+    - type: paragraph
+      text: An antiderivative is \(-\frac{1}{1 + e^{x}}\).
+    why: The top is the derivative of the inside of the bottom.
+  - do:
+    - type: paragraph
+      text: It approaches 0 at the far end, and it is \(-\frac{1}{2}\) at 0.
+    why: The limit and the lower value are both needed.
+  answer:
+  - type: paragraph
+    text: 2. \(\frac{1}{2}\)
+- level: hard
+  prompt:
+  - type: paragraph
+    text: Which describes \(\int_{0}^{\infty} \frac{dx}{x^{2}}\)?
+  - type: paragraph
+    text: 1. It converges to 0
+  - type: paragraph
+    text: 2. It converges, since \(p = 2 > 1\)
+  - type: paragraph
+    text: 3. It converges to \(-1\)
+  - type: paragraph
+    text: 4. It diverges
+  steps:
+  - do:
+    - type: paragraph
+      text: Split at 1. The part from 1 on converges to 1.
+    why: Both ends need a limit, so they are handled apart.
+  - do:
+    - type: paragraph
+      text: The part from \(a\) to 1 is \(\frac{1}{a} - 1\), which grows without bound as \(a \to 0^{+}\).
+    why: 'At 0 the rule for powers runs the other way: \(p > 1\) diverges.'
+  answer:
+  - type: paragraph
+    text: 4. It diverges
+- level: hard
+  prompt:
+  - type: paragraph
+    text: For every \(b > 0\), \(\int_{0}^{b} f(x)\,dx = \arctan 2b\). What is \(\int_{0}^{\infty} f(x)\,dx\)?
+  - type: paragraph
+    text: 1. \(\frac{\pi}{2}\)
+  - type: paragraph
+    text: 2. \(0\)
+  - type: paragraph
+    text: 3. \(\pi\)
+  - type: paragraph
+    text: 4. \(2\)
+  steps:
+  - do:
+    - type: paragraph
+      text: The improper integral is the limit of the given expression as \(b \to \infty\).
+    why: No formula for \(f\) is needed.
+  - do:
+    - type: paragraph
+      text: \(\arctan 2b \to \frac{\pi}{2}\).
+    why: The factor 2 changes how fast the limit is neared, not the limit.
+  answer:
+  - type: paragraph
+    text: 1. \(\frac{\pi}{2}\)

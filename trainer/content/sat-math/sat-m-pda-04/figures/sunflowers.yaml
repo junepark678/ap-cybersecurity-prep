@@ -1,0 +1,35 @@
+schema_version: 1
+id: sunflowers
+kind: scatterplot
+title: Age and height of sunflowers
+x_label: Age (weeks)
+y_label: Height (cm)
+x:
+  min: 0
+  max: 7
+  step: 1
+y:
+  min: 0
+  max: 65
+  step: 5
+points:
+- x: 1
+  y: 10
+- x: 2
+  y: 25
+- x: 3
+  y: 25
+- x: 4
+  y: 35
+- x: 5
+  y: 45
+- x: 6
+  y: 50
+- x: 7
+  y: 60
+scale: 6
+x_scale: 44
+label_every: 2
+line:
+  slope: 8
+  intercept: 4

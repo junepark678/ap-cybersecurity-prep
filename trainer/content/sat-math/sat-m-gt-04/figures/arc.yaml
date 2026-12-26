@@ -1,0 +1,41 @@
+schema_version: 1
+id: arc
+kind: geometry
+title: Circle with center O and points A, B, C
+scale: 17
+points:
+- id: O
+  x: 0
+  y: 0
+  label: O
+- id: A
+  x: '-5.7851'
+  y: '-6.8944'
+  label: A
+- id: B
+  x: '5.7851'
+  y: '-6.8944'
+  label: B
+- id: C
+  x: '0'
+  y: '9'
+  label: C
+segments:
+- from: O
+  to: A
+  label: '9'
+  side: left
+- from: O
+  to: B
+- from: C
+  to: A
+- from: C
+  to: B
+angles:
+- at: C
+  from: A
+  to: B
+  label: 40°
+circles:
+- center: O
+  radius: 9

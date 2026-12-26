@@ -1,0 +1,19 @@
+schema_version: 1
+id: radioactive
+kind: function-graph
+title: Mass of a radioactive sample
+window:
+  x:
+  - 0
+  - 8
+  y:
+  - 0
+  - 10
+grid:
+  step: 1
+curves:
+- id: curve
+  expr: 9*(2/3)^x
+  domain:
+  - 0
+  - 8

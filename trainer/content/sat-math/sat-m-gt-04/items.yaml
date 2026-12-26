@@ -215,3 +215,1189 @@ items:
       - {type: math-display, tex: '\pi \cdot 9^2 = 81\pi'}
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: machine, hook: 'sat_math.m_gt_04:s09'}
+  - id: sat-m-gt-04-s10
+    rev: 1
+    difficulty: easy
+    est_seconds: 45
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: figure
+      src: figures/touching.svg
+      sha256: d9a98c3c623e963255eb967f09afba85378f07e98547bfbf3bc55a0501031c82
+      alt: Two circles of different sizes that touch at one point, with a segment joining their centers.
+      long_description: Two circles touch at one point, each outside the other. A circle with center A has a radius labeled 7. A segment joins the centers A and B and is labeled 10.
+    - type: paragraph
+      text: In the figure, the circles with centers \(A\) and \(B\) touch at exactly one point. What is the radius of the circle with center \(B\)?
+    answer:
+      kind: numeric
+      accept:
+      - '3'
+      tolerance: null
+      entry: sat
+      unit: null
+      near:
+      - value: '17'
+        feedback: This adds 7 to the distance between the centers. That distance is already the two radii together.
+      - value: '5'
+        feedback: This halves the segment, as if the circles were the same size.
+    explanation:
+    - type: paragraph
+      text: 'The segment between the centers passes through the point where the circles touch, so it is one radius plus the other:'
+    - type: math-display
+      tex: 10 - 7 = 3
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: sat_math.m_gt_04:s10
+  - id: sat-m-gt-04-s11
+    rev: 1
+    difficulty: easy
+    est_seconds: 40
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: paragraph
+      text: An arc of length 15 lies on a circle of radius 6.
+    - type: paragraph
+      text: What is the measure, in radians, of the central angle of the arc?
+    answer:
+      kind: numeric
+      accept:
+      - 5/2
+      - '2.5'
+      tolerance: null
+      entry: sat
+      unit: null
+      near:
+      - value: '90'
+        feedback: This multiplies the arc by the radius. The angle in radians is the arc divided by the radius.
+      - value: 2/5
+        feedback: This divides the radius by the arc. Count how many radii fit along the arc.
+    explanation:
+    - type: paragraph
+      text: 'An angle in radians is the number of radii that fit along its arc:'
+    - type: math-display
+      tex: \frac{15}{6} = 2.5
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: sat_math.m_gt_04:s11
+  - id: sat-m-gt-04-s12
+    rev: 1
+    difficulty: easy
+    est_seconds: 50
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: paragraph
+      text: In the \(xy\)-plane, a circle has equation \((x - 3)^2 + (y + 2)^2 = 25\).
+    - type: paragraph
+      text: Which of these lines touches the circle at exactly one point?
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+      - id: a
+        correct: true
+        content:
+        - type: math-inline
+          tex: y = 3
+        feedback: The center is (3, −2) and the radius 5, so the top of the circle is at height 3.
+      - id: b
+        correct: false
+        content:
+        - type: math-inline
+          tex: y = 7
+        trap: sign-flipped
+        feedback: This takes the center to be at height 2. The equation has y + 2, which is 0 at y = −2.
+      - id: c
+        correct: false
+        content:
+        - type: math-inline
+          tex: y = 5
+        feedback: This measures the radius up from the x-axis. It starts at the center, at height −2.
+      - id: d
+        correct: false
+        content:
+        - type: math-inline
+          tex: y = -27
+        trap: radius-mixed
+        feedback: This goes 25 down from the center. 25 is the radius squared; the radius is 5.
+    explanation:
+    - type: paragraph
+      text: A horizontal line touches the circle once at its top or bottom, \(-2 + 5 = 3\) or \(-2 - 5 = -7\).
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: sat_math.m_gt_04:s12
+  - id: sat-m-gt-04-s13
+    rev: 1
+    difficulty: easy
+    est_seconds: 50
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: figure
+      src: figures/radii.svg
+      sha256: 835f6016ed4ba77b48e2ced2441ec16eeb8d1be789a7e6a980aae93048e201de
+      alt: A circle with center O, two radii and a chord that joins their ends.
+      long_description: A circle has center O, and points A and B lie on it. Segments OA, OB and AB are drawn. The angle at O is labeled 48° and the angle at A is labeled x°.
+    - type: paragraph
+      text: In the figure, \(O\) is the center of the circle. What is the value of \(x\)?
+    answer:
+      kind: numeric
+      accept:
+      - '66'
+      tolerance: null
+      entry: sat
+      unit: null
+      near:
+      - value: '48'
+        feedback: The angle at A is not equal to the angle at O. The equal angles are the two at A and B, across from the equal radii.
+      - value: '132'
+        feedback: This is what the angles at A and B make together. They are equal, so halve it.
+      - value: '24'
+        feedback: This halves the angle at O. Halve what is left of 180 after it.
+    explanation:
+    - type: paragraph
+      text: 'OA and OB are radii, so the angles at A and B are equal:'
+    - type: math-display
+      tex: x = \frac{180 - 48}{2} = 66
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: sat_math.m_gt_04:s13
+  - id: sat-m-gt-04-s14
+    rev: 1
+    difficulty: easy
+    est_seconds: 50
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: paragraph
+      text: A wheel with a diameter of 70 centimeters rolls along the ground without slipping and makes 6 full turns.
+    - type: paragraph
+      text: The distance it travels is \(k\pi\) centimeters. What is the value of \(k\)?
+    answer:
+      kind: numeric
+      accept:
+      - '420'
+      tolerance: null
+      entry: sat
+      unit: null
+      near:
+      - value: '210'
+        feedback: This uses the radius, 35, as if it were the diameter. One turn covers π times 70.
+      - value: '840'
+        trap: radius-mixed
+        feedback: This puts 70 in place of the radius in 2πr. 70 is the diameter.
+      - value: '70'
+        feedback: This is the distance in one turn. The wheel makes 6.
+    explanation:
+    - type: paragraph
+      text: 'One turn covers the circumference, \(70\pi\) centimeters:'
+    - type: math-display
+      tex: 6 \cdot 70\pi = 420\pi
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: sat_math.m_gt_04:s14
+  - id: sat-m-gt-04-s15
+    rev: 1
+    difficulty: easy
+    est_seconds: 55
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: paragraph
+      text: In the \(xy\)-plane, a circle has center \((2, -1)\), and one end of a diameter of the circle is the point \((-3, 4)\).
+    - type: paragraph
+      text: What is the other end of that diameter?
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+      - id: a
+        correct: true
+        content:
+        - type: math-inline
+          tex: (7, -6)
+        feedback: From the end to the center is 5 to the right and 5 down. Go the same way again from the center.
+      - id: b
+        correct: false
+        content:
+        - type: math-inline
+          tex: (-8, 9)
+        trap: sign-flipped
+        feedback: This goes from the given end away from the center. The other end lies across the center.
+      - id: c
+        correct: false
+        content:
+        - type: math-inline
+          tex: (-0.5, 1.5)
+        feedback: This is halfway between the end and the center. The center is the halfway point, not an end.
+      - id: d
+        correct: false
+        content:
+        - type: math-inline
+          tex: (5, -5)
+        feedback: This is the step from the end to the center. Add it to the center.
+    explanation:
+    - type: paragraph
+      text: The center is halfway along a diameter. From \((-3, 4)\) to \((2, -1)\) the step is 5 right and 5 down, so the other end is \((2 + 5, -1 - 5) = (7, -6)\).
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: sat_math.m_gt_04:s15
+  - id: sat-m-gt-04-s16
+    rev: 1
+    difficulty: medium
+    est_seconds: 60
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: figure
+      src: figures/diameter.svg
+      sha256: aea0be98ef613b818600216b186c6c470b71009724caf3b5b6294c7147961092
+      alt: A circle with a segment through its center and two more segments to a point on the circle.
+      long_description: A circle has center O. Segment AB passes through O and joins two points of the circle. Point C is on the circle, and segments AC and BC are drawn. The angle at A is labeled 35° and the angle at B is labeled x°.
+    - type: paragraph
+      text: In the figure, \(AB\) is a diameter of the circle with center \(O\), and \(C\) is on the circle. What is the value of \(x\)?
+    answer:
+      kind: numeric
+      accept:
+      - '55'
+      tolerance: null
+      entry: sat
+      unit: null
+      near:
+      - value: '35'
+        feedback: The angles at A and B are equal only if AC and BC are equal, and they are not.
+      - value: '145'
+        feedback: The angles at A and B do not add to 180. The angle at C is a right angle.
+      - value: '70'
+        feedback: This is twice the angle at A, the angle at the center on arc BC. The angle at B is asked.
+    explanation:
+    - type: paragraph
+      text: 'An angle at the circle that spans a diameter is a right angle, so the angle at C is 90 degrees:'
+    - type: math-display
+      tex: x = 180 - 90 - 35 = 55
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: sat_math.m_gt_04:s16
+  - id: sat-m-gt-04-s17
+    rev: 1
+    difficulty: medium
+    est_seconds: 65
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: figure
+      src: figures/kite.svg
+      sha256: 4cd52492e5fb2b17fcbb07e1c7a2f3d20499d4605e65fe2aca4ace23e48d6d6d
+      alt: A circle with center O and two segments from an outside point P that touch it at A and B.
+      long_description: A circle has center O. From point P outside the circle, segments PA and PB touch the circle at A and at B. Segments OA and OB are drawn. The angle at P between PA and PB is labeled 46° and the angle at O between OA and OB is labeled x°.
+    - type: paragraph
+      text: In the figure, \(PA\) and \(PB\) are tangent to the circle with center \(O\) at \(A\) and \(B\). What is the value of \(x\)?
+    answer:
+      kind: numeric
+      accept:
+      - '134'
+      tolerance: null
+      entry: sat
+      unit: null
+      near:
+      - value: '46'
+        feedback: The angles at O and at P are not equal. With two right angles in the shape, they add to 180.
+      - value: '67'
+        feedback: 'This is half of x: the angle of one of the two triangles cut off by the line from O to P.'
+      - value: '314'
+        feedback: This takes only the angle at P from 360. The two right angles at A and B count too.
+    explanation:
+    - type: paragraph
+      text: 'Each tangent meets its radius at 90 degrees, and the four angles of PAOB add to 360:'
+    - type: math-display
+      tex: x = 360 - 90 - 90 - 46 = 134
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: sat_math.m_gt_04:s17
+  - id: sat-m-gt-04-s18
+    rev: 1
+    difficulty: medium
+    est_seconds: 60
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: figure
+      src: figures/length.svg
+      sha256: c1543691643c1749efc03681c6cd0ed281beef550c0ea2454bd22cbebc9ae563
+      alt: A circle with center O, a segment from an outside point P that touches it at T, and segments from O to P and to T.
+      long_description: A circle has center O. Segment PT runs from a point P outside the circle to a point T on it and touches the circle only at T. Segment OT is labeled 5, segment OP is labeled 13 and segment PT is labeled x.
+    - type: paragraph
+      text: In the figure, \(PT\) is tangent to the circle with center \(O\) at \(T\). What is the value of \(x\)?
+    answer:
+      kind: numeric
+      accept:
+      - '12'
+      tolerance: null
+      entry: sat
+      unit: null
+      near:
+      - value: '8'
+        feedback: This takes 5 from 13 as if the three points lay on one line. OT and PT make a right angle.
+      - value: '18'
+        feedback: This adds the two lengths. In a right triangle the squares are added, and OP is the longest side.
+    explanation:
+    - type: paragraph
+      text: 'The tangent makes a right angle with OT, so OP is the hypotenuse:'
+    - type: math-display
+      tex: x = \sqrt{13^2 - 5^2} = 12
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: sat_math.m_gt_04:s18
+  - id: sat-m-gt-04-s19
+    rev: 1
+    difficulty: medium
+    est_seconds: 75
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: figure
+      src: figures/arc.svg
+      sha256: aaa504fdf04ccbba0da2b4f5a1e2474faa687eb2b2f64103148b7b1b48f5ef37
+      alt: A circle with center O, a radius with its length, and an angle at a point C on the circle.
+      long_description: A circle has center O, and points A, B and C lie on it, with C on the longer arc between A and B. Segments OA, OB, CA and CB are drawn. Segment OA is labeled 9 and the angle at C is labeled 40°.
+    - type: paragraph
+      text: In the figure, \(O\) is the center of the circle. The length of the shorter arc \(AB\) is \(k\pi\). What is the value of \(k\)?
+    answer:
+      kind: numeric
+      accept:
+      - '4'
+      tolerance: null
+      entry: sat
+      unit: null
+      near:
+      - value: '2'
+        trap: angle-rule
+        feedback: This takes the arc's central angle to be 40 degrees. The angle at the center is twice the angle at C.
+      - value: '18'
+        trap: circle-measure-mixed
+        feedback: This is the area of the sector, divided by π. The question asks for the length of the arc.
+      - value: '80'
+        feedback: 80 is the central angle in degrees. Turn it into a share of the circumference, 18π.
+    explanation:
+    - type: paragraph
+      text: 'The angle at the center is \(2 \cdot 40 = 80\) degrees, so the arc is that share of the circle:'
+    - type: math-display
+      tex: \frac{80}{360} \cdot 18\pi = 4\pi
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: sat_math.m_gt_04:s19
+  - id: sat-m-gt-04-s20
+    rev: 1
+    difficulty: medium
+    est_seconds: 70
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: paragraph
+      text: In the \(xy\)-plane, a circle has center \((-3, 7)\) and is tangent to the \(x\)-axis.
+    - type: paragraph
+      text: Which equation represents the circle?
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+      - id: a
+        correct: true
+        content:
+        - type: math-inline
+          tex: (x + 3)^2 + (y - 7)^2 = 49
+        feedback: The center is 7 above the x-axis, so the radius is 7.
+      - id: b
+        correct: false
+        content:
+        - type: math-inline
+          tex: (x + 3)^2 + (y - 7)^2 = 9
+        feedback: 3 is the distance to the y-axis. The circle touches the x-axis, 7 below the center.
+      - id: c
+        correct: false
+        content:
+        - type: math-inline
+          tex: (x - 3)^2 + (y + 7)^2 = 49
+        trap: sign-flipped
+        feedback: 'The signs are turned: a center at (−3, 7) gives (x + 3) and (y − 7).'
+      - id: d
+        correct: false
+        content:
+        - type: math-inline
+          tex: (x - 3)^2 + (y + 7)^2 = 9
+        trap: sign-flipped
+        feedback: The signs are turned, and 3 is the distance to the y-axis.
+    explanation:
+    - type: paragraph
+      text: The radius is the distance from the center down to the x-axis, 7, so \(r^2 = 49\).
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: sat_math.m_gt_04:s20
+  - id: sat-m-gt-04-s21
+    rev: 1
+    difficulty: medium
+    est_seconds: 75
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: figure
+      src: figures/square.svg
+      sha256: 7af1916e787451d920dee6313e326495da88ed63efb8976f3665f9c48d53320d
+      alt: A circle with a square inside it whose four corners are on the circle.
+      long_description: Square ABCD has its four corners on a circle. Side AB is labeled 8.
+    - type: paragraph
+      text: In the figure, the corners of square \(ABCD\) lie on a circle. The area of the circle is \(k\pi\). What is the value of \(k\)?
+    answer:
+      kind: numeric
+      accept:
+      - '32'
+      tolerance: null
+      entry: sat
+      unit: null
+      near:
+      - value: '16'
+        feedback: This takes half of a side, 4, as the radius. That circle would lie inside the square.
+      - value: '64'
+        feedback: This takes the side, 8, as the radius.
+      - value: '128'
+        trap: radius-mixed
+        feedback: This takes the square's diagonal as the radius. The diagonal is the diameter.
+    explanation:
+    - type: paragraph
+      text: The diagonal of the square is a diameter, and its square is \(8^2 + 8^2 = 128\). The radius is half the diagonal, so
+    - type: math-display
+      tex: r^2 = \frac{128}{4} = 32
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: sat_math.m_gt_04:s21
+  - id: sat-m-gt-04-s22
+    rev: 1
+    difficulty: medium
+    est_seconds: 75
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: paragraph
+      text: The radius of a sector is multiplied by 3, and its central angle is cut in half.
+    - type: paragraph
+      text: Which statement describes the new sector?
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+      - id: a
+        correct: true
+        content:
+        - type: paragraph
+          text: Its arc is 1.5 times as long, and its area is 4.5 times as large.
+        feedback: The arc takes the factor 3 and the half once each. The area takes 3 twice and the half once.
+      - id: b
+        correct: false
+        content:
+        - type: paragraph
+          text: Its arc is 1.5 times as long, and its area is 1.5 times as large.
+        trap: circle-measure-mixed
+        feedback: The area uses the radius squared, so it takes the factor 3 twice.
+      - id: c
+        correct: false
+        content:
+        - type: paragraph
+          text: Its arc is 3 times as long, and its area is 9 times as large.
+        feedback: This leaves out the angle. Half the angle halves both.
+      - id: d
+        correct: false
+        content:
+        - type: paragraph
+          text: Its arc is 1.5 times as long, and its area is 2.25 times as large.
+        feedback: This squares the half along with the 3. The angle is not a length.
+    explanation:
+    - type: paragraph
+      text: 'The arc is in proportion to the angle and the radius: \(\frac{1}{2} \cdot 3 = 1.5\). The area is in proportion to the angle and the square of the radius: \(\frac{1}{2} \cdot 9 = 4.5\).'
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: sat_math.m_gt_04:s22
+  - id: sat-m-gt-04-s23
+    rev: 1
+    difficulty: hard
+    est_seconds: 100
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: figure
+      src: figures/third.svg
+      sha256: 0ef23238c8b0a2319ec7ab5473c56a093be11990a93104c8f77fdf0625f5549c
+      alt: A circle with two segments from an outside point P that touch it, and a third segment across them that also touches it.
+      long_description: From point P, segments PA and PB touch a circle at A and at B. A third segment CD, with C on PA and D on PB, touches the circle at E, a point between P and the center. Segment PC is labeled 9 and segment CA is labeled 3.
+    - type: paragraph
+      text: In the figure, \(PA\), \(PB\), and \(CD\) are tangent to the circle at \(A\), \(B\), and \(E\). What is the perimeter of triangle \(PCD\)?
+    answer:
+      kind: numeric
+      accept:
+      - '24'
+      tolerance: null
+      entry: sat
+      unit: null
+      near:
+      - value: '36'
+        feedback: This takes triangle PCD to have three sides of 12. Each side is shorter than 12.
+      - value: '18'
+        feedback: This doubles PC alone. The way round the triangle reaches as far as A and B, and PA is 9 + 3.
+      - value: '12'
+        feedback: 12 is the length of one tangent from P. The way round triangle PCD is as long as PA and PB together.
+    explanation:
+    - type: paragraph
+      text: 'PA is 9 + 3 = 12. The two tangents from a point are equal, so \(CE = CA\), \(DE = DB\), and \(PB = PA\). Then the perimeter is \(PC + CA + PD + DB = PA + PB\):'
+    - type: math-display
+      tex: 12 + 12 = 24
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: sat_math.m_gt_04:s23
+  - id: sat-m-gt-04-s24
+    rev: 1
+    difficulty: hard
+    est_seconds: 110
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: figure
+      src: figures/chords.svg
+      sha256: 218d922c2359aab12d84bdc9adf65992a9e889cd1f1359d1111bc1bebd33c979
+      alt: A circle with center O, two parallel chords on it, and a radius to the end of one chord.
+      long_description: A circle has center O. Chords AB and CD are parallel, with AB above O and CD below O. Segment AB is labeled 16, segment CD is labeled 12 and radius OB is labeled 10.
+    - type: paragraph
+      text: In the figure, chords \(AB\) and \(CD\) are parallel, and \(O\) is the center. What is the distance between the two chords?
+    answer:
+      kind: numeric
+      accept:
+      - '14'
+      tolerance: null
+      entry: sat
+      unit: null
+      near:
+      - value: '2'
+        feedback: This subtracts the two distances from the center. The chords are on opposite sides of O, so add them.
+      - value: '6'
+        feedback: This is the distance from the center to AB only. Add the distance on the other side to CD.
+      - value: '8'
+        feedback: This is the distance from the center to CD only. Add the distance on the other side to AB.
+    explanation:
+    - type: paragraph
+      text: 'A perpendicular from O cuts each chord in half. With radius 10, its distances to AB and CD are \(\sqrt{100 - 64} = 6\) and \(\sqrt{100 - 36} = 8\). The chords lie on opposite sides:'
+    - type: math-display
+      tex: 6 + 8 = 14
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: sat_math.m_gt_04:s24
+  - id: sat-m-gt-04-s25
+    rev: 1
+    difficulty: hard
+    est_seconds: 90
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: figure
+      src: figures/short-arc.svg
+      sha256: d2067d4f4dc0fd999c8fc8df0478a278f4ff17fdc18d350d17d351ece11fc153
+      alt: A circle with center O, an angle at O, and an angle at a point C on the arc between the other two points.
+      long_description: A circle has center O, and points A, B and C lie on it, with C on the shorter arc between A and B. Segments OA, OB, CA and CB are drawn. The angle at O is labeled 100° and the angle at C is labeled x°.
+    - type: paragraph
+      text: In the figure, \(O\) is the center of the circle, and \(C\) is on the shorter arc \(AB\). What is the value of \(x\)?
+    answer:
+      kind: numeric
+      accept:
+      - '130'
+      tolerance: null
+      entry: sat
+      unit: null
+      near:
+      - value: '50'
+        feedback: This halves 100. The angle at C stands on the longer arc, the one that does not hold C.
+      - value: '260'
+        trap: angle-rule
+        feedback: This is the angle at the center on the longer arc. The angle at C is half of it.
+      - value: '80'
+        feedback: This takes 100 from 180. The angle at C is half of the angle 360 − 100.
+    explanation:
+    - type: paragraph
+      text: 'The angle at C stands on the arc that does not hold C, which is \(360 - 100 = 260\) degrees:'
+    - type: math-display
+      tex: x = \frac{260}{2} = 130
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: sat_math.m_gt_04:s25
+  - id: sat-m-gt-04-s26
+    rev: 1
+    difficulty: hard
+    est_seconds: 100
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: figure
+      src: figures/three.svg
+      sha256: cf63715365f503b0bf2edbb56d0c40902fd1bebb4662fb7f089ca8d910482c7d
+      alt: Three circles that each touch the other two, with their centers joined by a triangle.
+      long_description: Circles with centers A, B and C each touch the other two from outside. Segments join the centers. Segment AB is labeled 5, segment BC is labeled 7 and segment AC is labeled 6.
+    - type: paragraph
+      text: In the figure, each of the three circles touches the other two. What is the radius of the circle with center \(A\)?
+    answer:
+      kind: numeric
+      accept:
+      - '2'
+      tolerance: null
+      entry: sat
+      unit: null
+      near:
+      - value: 5/2
+        feedback: This halves AB. The circles at A and B are not the same size.
+      - value: '3'
+        feedback: This halves AC. The circles at A and C are not the same size. 3 is the radius of the circle at B.
+      - value: '4'
+        feedback: 4 is the radius of the circle at C, the largest one.
+    explanation:
+    - type: paragraph
+      text: 'Each side is two radii added: \(a + b = 5\), \(b + c = 7\), and \(a + c = 6\). Adding the first and third and taking away the second gives \(2a\):'
+    - type: math-display
+      tex: a = \frac{5 + 6 - 7}{2} = 2
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: sat_math.m_gt_04:s26
+  - id: sat-m-gt-04-s27
+    rev: 1
+    difficulty: hard
+    est_seconds: 110
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: paragraph
+      text: In the \(xy\)-plane, two circles in the first quadrant each touch both the \(x\)-axis and the \(y\)-axis and pass through the point \((2, 1)\).
+    - type: paragraph
+      text: What is the radius of the larger of these circles?
+    answer:
+      kind: numeric
+      accept:
+      - '5'
+      tolerance: null
+      entry: sat
+      unit: null
+      near:
+      - value: '1'
+        feedback: This is the radius of the smaller circle. The question asks for the larger.
+      - value: '2'
+        feedback: 2 is the point's x-coordinate. A circle that touches both axes with radius 2 has center (2, 2), and passes through (2, 0), not (2, 1).
+      - value: '6'
+        feedback: 6 is the two radii together, from r² − 6r + 5 = 0. Factor it and take the larger root.
+    explanation:
+    - type: paragraph
+      text: 'A circle that touches both axes has center \((r, r)\) and radius \(r\):'
+    - type: math-display
+      tex: (2 - r)^2 + (1 - r)^2 = r^2
+    - type: paragraph
+      text: That is \(r^2 - 6r + 5 = 0\), so \(r = 1\) or \(r = 5\).
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: sat_math.m_gt_04:s27
+  - id: sat-m-gt-04-s28
+    rev: 1
+    difficulty: hard
+    est_seconds: 110
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: paragraph
+      text: In the \(xy\)-plane, a circle has equation \((x - 1)^2 + (y - 2)^2 = 16\).
+    - type: paragraph
+      text: Which of these circles touches it at exactly one point?
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+      - id: a
+        correct: true
+        content:
+        - type: math-inline
+          tex: (x - 4)^2 + (y - 6)^2 = 81
+        feedback: The centers are 5 apart and the radii 9 and 4. Since 9 − 4 = 5, the small circle touches the large one from inside.
+      - id: b
+        correct: false
+        content:
+        - type: math-inline
+          tex: (x - 4)^2 + (y - 6)^2 = 25
+        feedback: Its radius, 5, is the distance between the centers, so it passes through the other center and crosses the circle twice.
+      - id: c
+        correct: false
+        content:
+        - type: math-inline
+          tex: (x - 4)^2 + (y - 6)^2 = 9
+        feedback: This takes the centers to be 3 + 4 = 7 apart. They are 5 apart, less than the two radii together, so the circles cross twice.
+      - id: d
+        correct: false
+        content:
+        - type: math-inline
+          tex: (x - 4)^2 + (y - 6)^2 = 16
+        feedback: Two circles of radius 4 with centers 5 apart overlap and cross twice.
+    explanation:
+    - type: paragraph
+      text: The centers are \(\sqrt{3^2 + 4^2} = 5\) apart. Two circles touch once when that distance is the sum or the difference of the radii, and \(9 - 4 = 5\).
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: sat_math.m_gt_04:s28
+  - id: sat-m-gt-04-s29
+    rev: 1
+    difficulty: hard
+    est_seconds: 100
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: figure
+      src: figures/cap.svg
+      sha256: e4f8168f23ab108b032efb60ec674ff2024043749a063891188353b6d2f819c4
+      alt: A circle with center O, two radii at a right angle and the chord that joins their ends.
+      long_description: A circle has center O, and points A and B lie on it. Segments OA, OB and AB are drawn, and the angle at O is marked as a right angle. Segment OA is labeled 6.
+    - type: paragraph
+      text: In the figure, \(O\) is the center of the circle and angle \(AOB\) is a right angle. What is the area of the region between chord \(AB\) and the shorter arc \(AB\)?
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+      - id: a
+        correct: true
+        content:
+        - type: math-inline
+          tex: 9\pi - 18
+        feedback: The quarter circle is 9π, and triangle AOB, half of 6 by 6, is 18.
+      - id: b
+        correct: false
+        content:
+        - type: math-inline
+          tex: 9\pi
+        feedback: This is the whole quarter circle. The triangle between the radii and the chord still has to come off.
+      - id: c
+        correct: false
+        content:
+        - type: math-inline
+          tex: 36\pi - 18
+        trap: circle-measure-mixed
+        feedback: This takes the triangle from the whole circle. The region lies in one quarter of it.
+      - id: d
+        correct: false
+        content:
+        - type: math-inline
+          tex: 36\pi - 36
+        trap: circle-measure-mixed
+        feedback: This starts from the whole circle and takes away a square of side 6.
+    explanation:
+    - type: paragraph
+      text: 'The region is the quarter circle with the triangle taken away:'
+    - type: math-display
+      tex: \frac{1}{4} \cdot 36\pi - \frac{1}{2} \cdot 6 \cdot 6 = 9\pi - 18
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: sat_math.m_gt_04:s29
+  - id: sat-m-gt-04-s30
+    rev: 1
+    difficulty: hard
+    est_seconds: 90
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: paragraph
+      text: In the \(xy\)-plane, the circle with equation \(x^2 + y^2 - 10x + 4y = c\), where \(c\) is a constant, has a radius of 7.
+    - type: paragraph
+      text: What is the value of \(c\)?
+    answer:
+      kind: numeric
+      accept:
+      - '20'
+      tolerance: null
+      entry: sat
+      unit: null
+      near:
+      - value: '49'
+        feedback: 49 is the radius squared. Completing the squares adds 25 and 4 to c before it equals 49.
+      - value: '78'
+        feedback: This adds 29 to 49. The 29 is added to c, so take it from 49.
+      - value: '-22'
+        trap: radius-mixed
+        feedback: This puts 7 in place of the radius squared. The right side equals 49.
+    explanation:
+    - type: paragraph
+      text: 'Completing both squares:'
+    - type: math-display
+      tex: (x - 5)^2 + (y + 2)^2 = c + 29
+    - type: paragraph
+      text: So \(c + 29 = 7^2 = 49\), and \(c = 20\).
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: sat_math.m_gt_04:s30
+  - id: sat-m-gt-04-s31
+    rev: 1
+    difficulty: hard
+    est_seconds: 100
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: paragraph
+      text: In the \(xy\)-plane, a circle has equation \((x - 1)^2 + (y - 2)^2 = 13\).
+    - type: paragraph
+      text: For how many integer values of \(k\) does the point \((3, k)\) lie inside the circle?
+    answer:
+      kind: numeric
+      accept:
+      - '5'
+      tolerance: null
+      entry: sat
+      unit: null
+      near:
+      - value: '7'
+        feedback: This also counts k = −1 and k = 5, which put the point on the circle, not inside it.
+      - value: '4'
+        feedback: This counts only positive values. k = 0 works too.
+      - value: '3'
+        feedback: '3 is the root of 9: k may be up to 3 on either side of 2, not only 3 values.'
+    explanation:
+    - type: paragraph
+      text: 'Inside means \((3 - 1)^2 + (k - 2)^2 < 13\), so \((k - 2)^2 < 9\). That gives \(-1 < k < 5\): the integers 0, 1, 2, 3, and 4.'
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: sat_math.m_gt_04:s31
+  - id: sat-m-gt-04-s32
+    rev: 1
+    difficulty: hard
+    est_seconds: 90
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: paragraph
+      text: In the \(xy\)-plane, the point \((10, 0)\) moves counterclockwise along the circle \(x^2 + y^2 = 100\) through an angle of \(\frac{5\pi}{6}\) radians.
+    - type: paragraph
+      text: What are the coordinates of the point where it ends?
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+      - id: a
+        correct: true
+        content:
+        - type: math-inline
+          tex: (-5\sqrt{3}, 5)
+        feedback: 'The angle is 150 degrees: left of the y-axis, above the x-axis, and much closer to the x-axis.'
+      - id: b
+        correct: false
+        content:
+        - type: math-inline
+          tex: (-5, 5\sqrt{3})
+        feedback: These are the coordinates for 120 degrees. At 150 degrees the point is closer to the x-axis than to the y-axis.
+      - id: c
+        correct: false
+        content:
+        - type: math-inline
+          tex: (5\sqrt{3}, 5)
+        feedback: These are the coordinates for 30 degrees. The angle 150 degrees ends left of the y-axis.
+      - id: d
+        correct: false
+        content:
+        - type: math-inline
+          tex: (5, 5\sqrt{3})
+        feedback: These are the coordinates for 60 degrees. The angle 150 degrees ends left of the y-axis.
+    explanation:
+    - type: paragraph
+      text: \(\frac{5\pi}{6}\) is 150 degrees, 30 degrees short of the negative x-axis. So \(x = -10\cos 30^\circ\) and \(y = 10\sin 30^\circ\).
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: sat_math.m_gt_04:s32
+  - id: sat-m-gt-04-s33
+    rev: 1
+    difficulty: easy
+    est_seconds: 55
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: paragraph
+      text: In the \(xy\)-plane, the point \((9, k)\) lies on the circle with equation \((x - 4)^2 + (y + 1)^2 = 169\), and \(k > 0\).
+    - type: paragraph
+      text: What is the value of \(k\)?
+    answer:
+      kind: numeric
+      accept:
+      - '11'
+      tolerance: null
+      entry: sat
+      unit: null
+      near:
+      - value: '13'
+        trap: sign-flipped
+        feedback: This puts k − 1 in the second square. The equation has y + 1.
+      - value: '143'
+        trap: radius-mixed
+        feedback: This sets k + 1 equal to 144. The square of k + 1 is 144.
+      - value: '12'
+        feedback: 12 is k + 1. Take the 1 off.
+    explanation:
+    - type: paragraph
+      text: 'Put in \(x = 9\):'
+    - type: math-display
+      tex: 25 + (k + 1)^2 = 169
+    - type: paragraph
+      text: So \(k + 1 = 12\) or \(-12\), and the positive \(k\) is 11.
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: sat_math.m_gt_04:s33
+  - id: sat-m-gt-04-s34
+    rev: 1
+    difficulty: medium
+    est_seconds: 75
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: paragraph
+      text: An angle has measure \(\theta = \frac{17\pi}{6}\) radians.
+    - type: paragraph
+      text: What is the value of \(\sin \theta\)?
+    answer:
+      kind: numeric
+      accept:
+      - 1/2
+      - '0.5'
+      tolerance: null
+      entry: sat
+      unit: null
+      near:
+      - value: -1/2
+        feedback: Taking a full turn away leaves 5π/6, which ends above the x-axis, where the sine is positive.
+      - value: '150'
+        feedback: 150 is the angle in degrees once a full turn is taken away. The sine of it is asked.
+    explanation:
+    - type: paragraph
+      text: A full turn is \(\frac{12\pi}{6}\), so \(\theta\) ends where \(\frac{5\pi}{6}\) does, 30 degrees above the negative \(x\)-axis. Its sine is \(\frac{1}{2}\).
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: sat_math.m_gt_04:s34
+  - id: sat-m-gt-04-s35
+    rev: 1
+    difficulty: medium
+    est_seconds: 75
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: paragraph
+      text: Which of the following is equal to \(\sin\left(-\frac{\pi}{3}\right)\)?
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+      - id: a
+        correct: true
+        content:
+        - type: math-inline
+          tex: \sin\frac{4\pi}{3}
+        feedback: A negative angle turns clockwise, below the x-axis. 4π/3 is as far below the axis as −π/3 is.
+      - id: b
+        correct: false
+        content:
+        - type: math-inline
+          tex: \sin\frac{2\pi}{3}
+        feedback: 2π/3 ends above the x-axis, so its sine is positive. The sine of −π/3 is negative.
+      - id: c
+        correct: false
+        content:
+        - type: math-inline
+          tex: \cos\left(-\frac{\pi}{3}\right)
+        feedback: 'The cosine of −π/3 is positive: the angle ends to the right of the y-axis.'
+      - id: d
+        correct: false
+        content:
+        - type: math-inline
+          tex: \sin\frac{7\pi}{6}
+        trap: angle-rule
+        feedback: 7π/6 is only 30 degrees below the x-axis. −π/3 is 60 degrees below it.
+    explanation:
+    - type: paragraph
+      text: \(-\frac{\pi}{3}\) ends 60 degrees below the positive \(x\)-axis, with sine \(-\frac{\sqrt{3}}{2}\). The angle \(\frac{4\pi}{3}\) ends 60 degrees below the negative \(x\)-axis, with the same sine.
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: sat_math.m_gt_04:s35
+  - id: sat-m-gt-04-s36
+    rev: 1
+    difficulty: medium
+    est_seconds: 80
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: figure
+      src: figures/span.svg
+      sha256: 39114207d2242a08f7dbeb3a5f1ff1ab529b13839715943f7b0d41f2f4cfe8a5
+      alt: A circle with center O, two radii, the chord that joins their ends and the angle between the radii.
+      long_description: A circle has center O, and points A and B lie on it. Segments OA, OB and AB are drawn. Segment OA is labeled 8 and the angle at O is labeled 120°.
+    - type: paragraph
+      text: In the figure, \(O\) is the center of the circle. What is the length of chord \(AB\)?
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+      - id: a
+        correct: true
+        content:
+        - type: math-inline
+          tex: 8\sqrt{3}
+        feedback: A perpendicular from O splits the triangle into two with angles 30, 60 and 90, so half the chord is 4√3.
+      - id: b
+        correct: false
+        content:
+        - type: math-inline
+          tex: 4\sqrt{3}
+        feedback: This is half of the chord. The perpendicular from O cuts AB into two equal pieces.
+      - id: c
+        correct: false
+        content:
+        - type: math-inline
+          tex: '8'
+        feedback: A chord equals the radius when the central angle is 60°. Here it is 120°.
+      - id: d
+        correct: false
+        content:
+        - type: math-inline
+          tex: 8\sqrt{2}
+        feedback: This is the chord for a right angle at O.
+    explanation:
+    - type: paragraph
+      text: Drop a perpendicular from \(O\) to \(AB\). It cuts the angle into two of 60 degrees, and each half of the chord is \(8 \sin 60^\circ = 4\sqrt{3}\). The chord is \(8\sqrt{3}\).
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: sat_math.m_gt_04:s36

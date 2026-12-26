@@ -114,3 +114,23 @@ reviews:
   note: 'level: medium; the excess above 60 falls from 80 to 60 in five units, so it is 45 after ten and
     y(10)=105; no unit is specified.'
   ruling: null
+- item: bc-u7-exponential-model-s10
+  rev: 1
+  hash: 0d960d106c2f1e7359f33a0f83295980dac48e342f3e64e232ed573c54c84a6a
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium; both solutions have form initial value times e^(0.3t), preserving the initial
+    ratio 3.'
+  ruling: null
+- item: bc-u7-exponential-model-s08
+  rev: 1
+  hash: b75aafb483de30e1addddf0a22b4a612a0ee547e16281cc5f71430b9fa82628b
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: easy; each successive value is 1.5 times the previous one, which is the equal-step test
+    for an exponential model.'
+  ruling: null

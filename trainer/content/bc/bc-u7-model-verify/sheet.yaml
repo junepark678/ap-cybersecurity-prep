@@ -62,3 +62,100 @@ checks:
 - bc-u7-model-verify-s04
 - bc-u7-model-verify-s06
 see_also: []
+more:
+- level: easy
+  prompt:
+  - type: paragraph
+    text: Which function solves \(\frac{dy}{dx} = 3x^{2}y\)?
+  - type: paragraph
+    text: 1. \(y = e^{3x}\)
+  - type: paragraph
+    text: 2. \(y = x^{3}\)
+  - type: paragraph
+    text: 3. \(y = e^{x^{3}}\)
+  - type: paragraph
+    text: 4. \(y = 3x^{2}e^{x}\)
+  steps:
+  - do:
+    - type: paragraph
+      text: For \(y = e^{x^{3}}\), \(y' = 3x^{2}e^{x^{3}}\).
+    why: Differentiate the candidate and compare with the right side.
+  - do:
+    - type: paragraph
+      text: That is \(3x^{2}y\).
+    why: The right side is rebuilt with the candidate itself.
+  answer:
+  - type: paragraph
+    text: 3. \(y = e^{x^{3}}\)
+- level: medium
+  prompt:
+  - type: paragraph
+    text: Which equation does \(y = \tan x\) satisfy for \(-\frac{\pi}{2} < x < \frac{\pi}{2}\)?
+  - type: paragraph
+    text: 1. \(y' = 1 + y^{2}\)
+  - type: paragraph
+    text: 2. \(y' = y^{2}\)
+  - type: paragraph
+    text: 3. \(y' = 1 - y^{2}\)
+  - type: paragraph
+    text: 4. \(y' = \sec x\)
+  steps:
+  - do:
+    - type: paragraph
+      text: \(y' = \sec^{2} x\).
+    why: Start from the derivative that is known.
+  - do:
+    - type: paragraph
+      text: \(\sec^{2} x = 1 + \tan^{2} x = 1 + y^{2}\).
+    why: An identity turns the derivative into an expression in y.
+  answer:
+  - type: paragraph
+    text: 1. \(y' = 1 + y^{2}\)
+- level: hard
+  prompt:
+  - type: paragraph
+    text: Which equation does \(y = \ln x\) satisfy for \(x > 0\)?
+  - type: paragraph
+    text: 1. \(y' = e^{y}\)
+  - type: paragraph
+    text: 2. \(y' = e^{-y}\)
+  - type: paragraph
+    text: 3. \(y' = \frac{1}{y}\)
+  - type: paragraph
+    text: 4. \(y' = -y^{2}\)
+  steps:
+  - do:
+    - type: paragraph
+      text: \(y' = \frac{1}{x}\), and \(x = e^{y}\).
+    why: The right side must be written in y, so solve for x.
+  - do:
+    - type: paragraph
+      text: So \(y' = \frac{1}{e^{y}} = e^{-y}\).
+    why: \(\frac{1}{y}\) would put the logarithm below instead of \(x\).
+  answer:
+  - type: paragraph
+    text: 2. \(y' = e^{-y}\)
+- level: hard
+  prompt:
+  - type: paragraph
+    text: Water drains from a barrel so that the volume \(V\) falls at a rate proportional to the square root of the depth \(h\). The barrel is a cylinder. With \(k > 0\), which equation does \(h\) satisfy?
+  - type: paragraph
+    text: 1. \(\frac{dh}{dt} = -kh\)
+  - type: paragraph
+    text: 2. \(\frac{dh}{dt} = -\frac{k}{\sqrt{h}}\)
+  - type: paragraph
+    text: 3. \(\frac{dh}{dt} = k\sqrt{h}\)
+  - type: paragraph
+    text: 4. \(\frac{dh}{dt} = -k\sqrt{h}\)
+  steps:
+  - do:
+    - type: paragraph
+      text: For a cylinder \(V\) is a constant times \(h\).
+    why: Change to the variable that the question asks about.
+  - do:
+    - type: paragraph
+      text: So \(\frac{dh}{dt}\) is a negative constant times \(\sqrt{h}\).
+    why: The constant of the base is taken into k, and the depth falls.
+  answer:
+  - type: paragraph
+    text: 4. \(\frac{dh}{dt} = -k\sqrt{h}\)

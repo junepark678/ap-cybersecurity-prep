@@ -30,6 +30,175 @@ worked:
       - do: [{type: paragraph, text: 'Rule out 5/13. It is the cosine of the angle.'}]
         why: 'It is also the sine of the other acute angle.'
     answer: [{type: paragraph, text: '12/5, choice 3.'}]
+more:
+- level: easy
+  prompt:
+  - type: paragraph
+    text: A square window has sides 8 inches long. What is the length, in inches, of one of its diagonals?
+  - type: paragraph
+    text: 1. \(8\sqrt{2}\)
+  - type: paragraph
+    text: 2. \(16\)
+  - type: paragraph
+    text: 3. \(8\sqrt{3}\)
+  - type: paragraph
+    text: 4. \(4\sqrt{2}\)
+  steps:
+  - do:
+    - type: paragraph
+      text: The diagonal and two sides make a right triangle with equal legs.
+    why: A square has a right angle at each corner.
+  - do:
+    - type: paragraph
+      text: The hypotenuse is a leg times root 2, so 8 root 2, choice 1.
+    why: This is the 45-45-90 pattern.
+  - do:
+    - type: paragraph
+      text: Rule out choice 2. It adds two sides, which is the walk around the corner.
+    why: A straight line is shorter.
+  - do:
+    - type: paragraph
+      text: Rule out choices 3 and 4. Root 3 belongs to 30-60-90, and 4 root 2 is half the diagonal.
+    why: Match the pattern to the angles.
+  answer:
+  - type: paragraph
+    text: 8 root 2, choice 1.
+- level: medium
+  prompt:
+  - type: paragraph
+    text: In a right triangle, the sine of angle A is 0.6, and the side across from A is 15 units long. What is the length of the other leg?
+  - type: paragraph
+    text: 1. 9
+  - type: paragraph
+    text: 2. 20
+  - type: paragraph
+    text: 3. 25
+  - type: paragraph
+    text: 4. 12
+  steps:
+  - do:
+    - type: paragraph
+      text: The sine is the opposite side over the hypotenuse, so the hypotenuse is 15 ÷ 0.6 = 25.
+    why: Start from the ratio that uses the known side.
+  - do:
+    - type: paragraph
+      text: The other leg is the root of 625 − 225 = 400, which is 20, choice 2.
+    why: The hypotenuse's square is the sum of the legs' squares.
+  - do:
+    - type: paragraph
+      text: Rule out 9. It takes 0.6 of the side of 15.
+    why: 15 is a leg, not the hypotenuse.
+  - do:
+    - type: paragraph
+      text: Rule out 25. It is the hypotenuse.
+    why: The question asks for a leg.
+  - do:
+    - type: paragraph
+      text: Rule out 12. It is 0.8 of 15.
+    why: The 0.8 is a ratio to the hypotenuse, which is 25.
+  answer:
+  - type: paragraph
+    text: 20, choice 2.
+- level: hard
+  prompt:
+  - type: paragraph
+    text: A rope runs straight from the top of a mast to a point on level ground 6 meters from its foot. The rope is 2 meters longer than the mast is tall. How tall is the mast, in meters?
+  - type: paragraph
+    text: 1. 4
+  - type: paragraph
+    text: 2. 10
+  - type: paragraph
+    text: 3. 8
+  - type: paragraph
+    text: 4. 20
+  steps:
+  - do:
+    - type: paragraph
+      text: Call the height h. The rope is h plus 2.
+    why: Name what is asked.
+  - do:
+    - type: paragraph
+      text: Then h squared plus 36 equals the square of h plus 2. That gives 4h = 32, so h = 8, choice 3.
+    why: The two squared h terms cancel.
+  - do:
+    - type: paragraph
+      text: Rule out choice 1. It takes 2 from 6, but lengths do not subtract that way.
+    why: A rope of 6 would not reach.
+  - do:
+    - type: paragraph
+      text: Rule out choices 2 and 4. One is the rope, and the other adds the squares wrongly.
+    why: Check 8 in both facts.
+  answer:
+  - type: paragraph
+    text: 8 meters, choice 3.
+- level: hard
+  prompt:
+  - type: paragraph
+    text: A right triangle has a 30 degree angle and a hypotenuse of length 8. What is its area?
+  - type: paragraph
+    text: 1. \(16\sqrt{3}\)
+  - type: paragraph
+    text: 2. \(32\)
+  - type: paragraph
+    text: 3. \(8\)
+  - type: paragraph
+    text: 4. \(8\sqrt{3}\)
+  steps:
+  - do:
+    - type: paragraph
+      text: The side across from 30 degrees is half the hypotenuse, 4.
+    why: This is the 30-60-90 pattern.
+  - do:
+    - type: paragraph
+      text: The other leg is 4 root 3, so the area is half of 4 times 4 root 3, which is 8 root 3, choice 4.
+    why: Use the two legs.
+  - do:
+    - type: paragraph
+      text: Rule out choice 1. It leaves out the half.
+    why: A triangle is half of a rectangle.
+  - do:
+    - type: paragraph
+      text: Rule out choices 2 and 3. One uses 8 as a leg, and one drops the root 3.
+    why: Each leg comes from the pattern.
+  answer:
+  - type: paragraph
+    text: 8 root 3, choice 4.
+- level: medium
+  prompt:
+  - type: paragraph
+    text: An isosceles right triangle has an area of 18 square centimeters. What is the length, in centimeters, of its hypotenuse?
+  - type: paragraph
+    text: 1. \(6\)
+  - type: paragraph
+    text: 2. \(6\sqrt{3}\)
+  - type: paragraph
+    text: 3. \(6\sqrt{2}\)
+  - type: paragraph
+    text: 4. \(36\)
+  steps:
+  - do:
+    - type: paragraph
+      text: The two legs are equal and serve as base and height, so half of a squared is 18.
+    why: Name a leg a.
+  - do:
+    - type: paragraph
+      text: Then a squared is 36 and a is 6.
+    why: Double the area before taking the root.
+  - do:
+    - type: paragraph
+      text: The hypotenuse is a leg times root 2, so 6 root 2, choice 3.
+    why: This is the 45-45-90 pattern.
+  - do:
+    - type: paragraph
+      text: Rule out 6. It is a leg.
+    why: The question asks for the longest side.
+  - do:
+    - type: paragraph
+      text: Rule out 6 root 3 and 36. Root 3 belongs to 30-60-90, and 36 is a leg squared.
+    why: Match the pattern to the angles.
+  answer:
+  - type: paragraph
+    text: 6 root 2, choice 3.
 traps:
   - id: pythagoras-slip
     wrong: 'Add or subtract the sides themselves, add where you should subtract, or leave the answer squared.'

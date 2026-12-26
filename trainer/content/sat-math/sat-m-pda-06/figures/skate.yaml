@@ -1,0 +1,26 @@
+schema_version: 1
+id: skate
+kind: bar-graph
+title: Support for a skate park
+x_label: Neighborhood
+y_label: Percent of sample in favor
+y:
+  min: 0
+  max: 80
+  step: 5
+categories:
+- North
+- East
+- South
+- West
+- Center
+series:
+- id: s0
+  label: Percent
+  values:
+  - 60
+  - 50
+  - 55
+  - 45
+  - 70
+scale: 4

@@ -188,3 +188,33 @@ reviews:
   note: 'level: medium; 2y is positive at y=4 and increases with y, so the solution is concave up and
     Euler stays below; no ambiguity.'
   ruling: null
+- item: bc-u7-euler-s06
+  rev: 1
+  hash: 0913d00a04790fb9a525e75c9a183d875d7a876b2570cd12cb74399e4794e0ff
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: easy; the slope x+y depends on the current point, which changes after a step; C is wrong
+    because Euler uses the slope at the step’s starting point, not its far end.'
+  ruling: null
+- item: bc-u7-euler-s14
+  rev: 1
+  hash: 36efc3f7bf267f45c2d0854c211eedf405061d9590b61a49f63c7fff2f2e7206
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: hard; y''''=2y y''=2y(1+y^2)>0 from y(0)=1, so the solution is concave up and lies above
+    the tangent-step estimate.'
+  ruling: null
+- item: bc-u7-euler-s09
+  rev: 1
+  hash: 6dbaeb560c15c87f7a2eb9be38f7649e625f750275f0692b2ee634bec984ace0
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium; each Euler step uses g at the left endpoint of its interval, producing the left
+    Riemann sum.'
+  ruling: null

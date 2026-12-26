@@ -13,6 +13,7 @@ pairs of functions.
 
 from __future__ import annotations
 
+import hashlib
 import re
 from fractions import Fraction
 from random import Random
@@ -30,11 +31,18 @@ from apcy.trainer.template import (
     paragraph,
     plain_text,
 )
+from apcy.trainer.templates.bc import _deep as deep
 from apcy.trainer.templates.bc._shared import nonzero, work
 from apcy.trainer.templates.bc._u6 import (
+    _CONTENT,
+    _X_TICK,
+    _Y_TICK,
+    _scale,
     by_level,
     definite,
+    graph_area,
     options,
+    read_graph,
     two_by_two,
     value_typed,
     when_asked,
@@ -908,9 +916,138 @@ def _stepped(q) -> mpmath.mpf:
     return mpmath.quad(f, [0, period, 2 * period])
 
 
+def _balanced_end(q) -> mpmath.mpf:
+    f, xs = read_graph(SKILL, q.stem[0])
+    found = [
+        mpmath.mpf(n) / 4
+        for n in range(1, int(xs[-1]) * 4 + 1)
+        if abs(graph_area(f, xs, 0, mpmath.mpf(n) / 4)) < 1e-9
+    ]
+    (end,) = found
+    return end
+
+
+def _greatest_integral(q) -> str:
+    f, xs = read_graph(SKILL, q.stem[0])
+    values = {}
+    for name, content in q.options.items():
+        low, high, _, _ = deep.integral(deep.option(content))
+        values[name] = graph_area(f, xs, int(low), int(high))
+    best = max(values.values())
+    return deep.one([name for name, value in values.items() if value > best - 1e-9])
+
+
+def _from_sum_and_difference(q) -> mpmath.mpf:
+    plus, minus = deep.shown(
+        q, r"f\(x\) \+ g\(x\)\\right\)\\,dx = (-?\d+).*f\(x\) - g\(x\)\\right\)\\,dx = (-?\d+)"
+    )
+    matrix = mpmath.matrix([[1, 1], [1, -1]])
+    return mpmath.lu_solve(matrix, mpmath.matrix([int(plus), int(minus)]))[1]
+
+
+def _lost_to_cancelling(q) -> mpmath.mpf:
+    f, xs = read_graph(SKILL, q.stem[0])
+    low, high = deep.shown(q, r"\\int_\{(\d+)\}\^\{(\d+)\} \\left\|f")
+    size = sum(
+        deep.area(lambda x: abs(f(x)), mpmath.mpf(n) / 4, mpmath.mpf(n + 1) / 4)
+        for n in range(int(low) * 4, int(high) * 4)
+    )
+    return mpmath.nint((size - abs(graph_area(f, xs, int(low), int(high)))) * 10**8) / 10**8
+
+
+def _the_positive_one(q) -> str:
+    """With a function that is negative on the whole interval."""
+    if r"f(x) < 0\)" not in deep.said(q):
+        raise ValueError("another sign")
+
+    def value(text):
+        low, high, body, _ = deep.integral(text)
+        inside = {
+            r"f(x)": lambda x: -1 - x**2,
+            r"2 f(x)": lambda x: -2 - 2 * x**2,
+            r"\left|f(x)\right|": lambda x: 1 + x**2,
+        }[body]
+        return mpmath.quad(inside, [deep.number(low), deep.number(high)])
+
+    return deep.one([name for name, c in q.options.items() if value(deep.option(c)) > 0])
+
+
+def _even_and_raised(q) -> mpmath.mpf:
+    f, xs = read_graph(SKILL, q.stem[0])
+    low, high, body, _ = deep.integral(deep.tex(q)[-1])
+    extra = int(re.fullmatch(r"\\left\(f\(x\) \+ (\d+)\\right\)", body)[1])
+    cuts = [*xs, *(-x for x in xs)]
+    return deep.area(lambda x: f(abs(x)) + extra, int(low), int(high), cuts)
+
+
+def _mirrored_sum(q) -> mpmath.mpf:
+    """With the constant f below the middle that has the given integral."""
+    mirror, total = map(int, deep.shown(q, r"f\((\d+) - x\) = (\d+)"))
+    end, value = deep.shown(q, r"\\int_\{0\}\^\{(\d+)\} f\(x\)\\,dx = (\d+)")
+    low, high, _, _ = deep.integral(deep.tex(q)[-1])
+    if (int(low), int(high), 2 * int(end)) != (int(end), mirror, mirror):
+        raise ValueError("another interval")
+    constant = mpmath.mpf(int(value)) / int(end)
+    return deep.area(lambda x: total - constant, int(low), int(high))
+
+
+def _between_bounds(q) -> str:
+    """Both bounds are read from their lines in the figure."""
+    block = q.stem[0]
+    raw = (_CONTENT / SKILL / block["src"]).read_bytes()
+    if hashlib.sha256(raw).hexdigest() != block["sha256"]:
+        raise ValueError("the figure is not the one printed")
+    svg = raw.decode()
+    across = _scale(_X_TICK.findall(svg))
+    up = _scale([(float(at) - 4, text) for at, text in _Y_TICK.findall(svg) if text != "0"])
+    areas = []
+    for kind in ("lower", "curve"):
+        points = [
+            (across(float(x)), up(float(y)))
+            for x, y in (
+                pair.split(",")
+                for pair in re.search(rf'class="{kind}" points="([^"]+)"', svg)[1].split()
+            )
+        ]
+        areas.append(sum((b - a) * (c + d) / 2 for (a, c), (b, d) in zip(points, points[1:])))
+    least, most = areas
+    return deep.pick(q, lambda text: least - 0.01 <= deep.number(text) <= most + 0.01)
+
+
 CHECKS = {
     "s01": when_asked("What is its value?", _half_disc),
     "s02": when_asked("What is its value?", _tent),
     "s03": when_asked(r"Which statement about \(\int_{0}^{3} f(x)\,dx\) is true?", _removed_point),
     "s05": when_asked(r"What is \(\int_{0}^{6} f(x)\,dx\)?", _stepped),
+    "s06": when_asked(r"For which \(k > 0\) is \(\int_{0}^{k} f(x)\,dx = 0\)?", _balanced_end),
+    "s07": when_asked("Which of these integrals is greatest?", _greatest_integral),
+    "s09": when_asked(
+        r"What is \(\int_{1}^{3} g(x)\,dx\)?",
+        _from_sum_and_difference,
+        r"Suppose that \(\int_{1}^{3} \left(f(x) + g(x)\right)\,dx = 20\) and "
+        r"\(\int_{1}^{3} \left(f(x) - g(x)\right)\,dx = 4\).",
+    ),
+    "s10": when_asked(
+        r"By how much is \(\int_{0}^{6} \left|f(x)\right|\,dx\) greater than "
+        r"\(\left|\int_{0}^{6} f(x)\,dx\right|\)?",
+        _lost_to_cancelling,
+    ),
+    "s12": when_asked("Which of these is positive?", _the_positive_one),
+    "s13": when_asked(
+        r"What is \(\int_{-4}^{4} \left(f(x) + 1\right)\,dx\)?",
+        _even_and_raised,
+        r"The function \(f\) is even. Its graph for \(x \ge 0\) is shown.",
+    ),
+    "s14": when_asked(
+        r"What is \(\int_{3}^{6} f(x)\,dx\)?",
+        _mirrored_sum,
+        r"A continuous function \(f\) satisfies \(f(x) + f(6 - x) = 7\) for every "
+        r"\(x\), and \(\int_{0}^{3} f(x)\,dx = 4\).",
+    ),
+    "s15": when_asked(
+        r"Which of these can be the value of \(\int_{0}^{4} f(x)\,dx\)?",
+        _between_bounds,
+        r"The function \(f\) is continuous, and on \([0, 4]\) its graph lies between the two "
+        "graphs shown.",
+    ),
 }

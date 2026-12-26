@@ -1,0 +1,33 @@
+schema_version: 1
+id: snowpack
+kind: scatterplot
+title: Snow depth during a thaw
+x_label: Time (days)
+y_label: Depth (cm)
+x:
+  min: 0
+  max: 12
+  step: 2
+y:
+  min: 0
+  max: 110
+  step: 10
+points:
+- x: 2
+  y: 90
+- x: 4
+  y: 70
+- x: 6
+  y: 60
+- x: 8
+  y: 40
+- x: 10
+  y: 30
+- x: 12
+  y: 20
+scale: 3
+x_scale: 24
+label_every: 2
+line:
+  slope: -7
+  intercept: 100

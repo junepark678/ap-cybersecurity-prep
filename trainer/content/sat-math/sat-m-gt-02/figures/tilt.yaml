@@ -1,0 +1,62 @@
+schema_version: 1
+id: tilt
+kind: geometry
+title: Two lines and a line across them
+scale: 28
+points:
+- id: R1
+  x: 0
+  y: 4
+- id: P
+  x: 4
+  y: 4
+  label: P
+- id: R2
+  x: 8
+  y: 4
+- id: S1
+  x: 0
+  y: 0
+- id: Q
+  x: '5.147'
+  y: 0
+  label: Q
+- id: S2
+  x: 10
+  y: 0
+- id: T1
+  x: '3.035'
+  y: '7.364'
+- id: T2
+  x: '5.781'
+  y: '-2.211'
+segments:
+- from: R1
+  to: P
+- from: P
+  to: R2
+  label: r
+  side: left
+- from: S1
+  to: Q
+- from: Q
+  to: S2
+  label: s
+  side: right
+- from: T1
+  to: P
+  label: t
+  side: right
+- from: P
+  to: Q
+- from: Q
+  to: T2
+angles:
+- at: P
+  from: R2
+  to: Q
+  label: p°
+- at: Q
+  from: S1
+  to: P
+  label: q°

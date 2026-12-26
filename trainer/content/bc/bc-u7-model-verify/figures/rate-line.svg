@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="346" height="344" viewBox="0 0 346 344" role="img" font-family="sans-serif" font-size="13">
+<title>The graph of dy/dt against y</title>
+<rect width="346" height="344" fill="#ffffff"/>
+<g class="grid" stroke="#d0d0d0" stroke-width="0.8">
+<line x1="46" y1="30" x2="46" y2="310"/>
+<line x1="110" y1="30" x2="110" y2="310"/>
+<line x1="174" y1="30" x2="174" y2="310"/>
+<line x1="238" y1="30" x2="238" y2="310"/>
+<line x1="302" y1="30" x2="302" y2="310"/>
+<line x1="46" y1="310" x2="302" y2="310"/>
+<line x1="46" y1="282" x2="302" y2="282"/>
+<line x1="46" y1="254" x2="302" y2="254"/>
+<line x1="46" y1="226" x2="302" y2="226"/>
+<line x1="46" y1="198" x2="302" y2="198"/>
+<line x1="46" y1="170" x2="302" y2="170"/>
+<line x1="46" y1="142" x2="302" y2="142"/>
+<line x1="46" y1="114" x2="302" y2="114"/>
+<line x1="46" y1="86" x2="302" y2="86"/>
+<line x1="46" y1="58" x2="302" y2="58"/>
+<line x1="46" y1="30" x2="302" y2="30"/>
+</g>
+<g class="axes" stroke="#111111" stroke-width="1.4" fill="none">
+<line x1="46" y1="226" x2="312" y2="226"/>
+<line x1="46" y1="310" x2="46" y2="24"/>
+</g>
+<g class="ticks" fill="#111111" text-anchor="middle">
+<text x="46" y="327">0</text>
+<text x="110" y="327">1</text>
+<text x="174" y="327">2</text>
+<text x="238" y="327">3</text>
+<text x="302" y="327">4</text>
+<text x="37" y="314" text-anchor="end">−3</text>
+<text x="37" y="286" text-anchor="end">−2</text>
+<text x="37" y="258" text-anchor="end">−1</text>
+<text x="37" y="230" text-anchor="end">0</text>
+<text x="37" y="202" text-anchor="end">1</text>
+<text x="37" y="174" text-anchor="end">2</text>
+<text x="37" y="146" text-anchor="end">3</text>
+<text x="37" y="118" text-anchor="end">4</text>
+<text x="37" y="90" text-anchor="end">5</text>
+<text x="37" y="62" text-anchor="end">6</text>
+<text x="37" y="34" text-anchor="end">7</text>
+</g>
+<text x="318" y="221" font-style="italic" fill="#111111">y</text>
+<polyline class="curve" points="46,58 238,226 302,282" fill="none" stroke="#111111" stroke-width="2.4"/>
+<circle class="mark" cx="46" cy="58" r="3.6" fill="#111111"/>
+<circle class="mark" cx="238" cy="226" r="3.6" fill="#111111"/>
+<circle class="mark" cx="302" cy="282" r="3.6" fill="#111111"/>
+<text x="54" y="18" fill="#111111" font-style="italic">dy/dt</text>
+</svg>

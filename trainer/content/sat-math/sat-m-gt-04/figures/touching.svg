@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="408" height="312" viewBox="0 0 408 312" role="img" font-family="sans-serif" font-size="14">
+<title>Two circles that touch</title>
+<rect width="408" height="312" fill="#ffffff"/>
+<g id="frame" data-kind="geometry" data-left="44" data-top="48" data-scale="16" data-xmin="-7" data-ymax="7">
+<text class="title" x="12" y="22" font-weight="bold" fill="#111111">Two circles that touch</text>
+<g class="shapes" stroke="#111111" stroke-width="1.8" fill="none">
+<circle class="round" data-center="A" cx="156" cy="160" r="112"/>
+<line class="radius" data-center="A" x1="156" y1="160" x2="156" y2="48"/>
+<circle class="round" data-center="B" cx="316" cy="160" r="48"/>
+<line class="segment" data-from="A" data-to="B" x1="156" y1="160" x2="316" y2="160"/>
+</g>
+<g class="labels" fill="#111111" text-anchor="middle">
+<circle class="vertex" data-id="A" cx="156" cy="160" r="3"/>
+<circle class="vertex" data-id="B" cx="316" cy="160" r="3"/>
+<text class="point-label" data-id="A" x="142" y="165">A</text>
+<text class="point-label" data-id="B" x="330" y="165">B</text>
+<text class="segment-label" data-from="A" data-to="B" x="236" y="150">10</text>
+<text class="circle-label" data-center="A" x="142" y="108">7</text>
+</g>
+</g>
+</svg>

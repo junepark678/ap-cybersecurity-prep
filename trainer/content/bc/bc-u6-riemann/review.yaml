@@ -336,3 +336,13 @@ reviews:
   agrees: true
   note: 'level: medium; midpoint values at 4, 6, 8 are 9, 1, 15, with width 2; no ambiguity.'
   ruling: null
+- item: bc-u6-riemann-s11
+  rev: 1
+  hash: fde7788204337a1470c9cdf3d39e16756d991314b869e4e9e72be9453f8ddcca
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium; concave up means each chord lies above the curve, so the trapezoidal sum overestimates;
+    A and D are true but do not explain the comparison.'
+  ruling: null

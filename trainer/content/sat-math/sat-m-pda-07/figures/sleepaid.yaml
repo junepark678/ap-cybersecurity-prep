@@ -1,0 +1,25 @@
+schema_version: 1
+id: sleepaid
+kind: bar-graph
+title: Results of a trial of a night-time routine
+x_label: Group
+y_label: Number of people
+y:
+  min: 0
+  max: 80
+  step: 8
+categories:
+- Routine
+- Without
+series:
+- id: s0
+  label: Fell asleep sooner
+  values:
+  - 48
+  - 24
+- id: s1
+  label: Did not
+  values:
+  - 32
+  - 32
+scale: 3

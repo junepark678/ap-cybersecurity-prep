@@ -73,3 +73,22 @@ reviews:
   agrees: true
   note: 'level: hard; account for the chain factor 4 when integrating the 1/(4x-1) term after decomposition.'
   ruling: null
+- item: bc-u6-partial-fractions-s11
+  rev: 1
+  hash: b6d988cf717c9bd3349ceeca1c7e3aa79815a5cc389e06c4f12dd29bc1a001fe
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: hard; each separate logarithmic integral diverges, so the terms must be combined before
+    taking the limit; C is wrong because linearity does apply when both separate improper integrals converge.'
+  ruling: null
+- item: bc-u6-partial-fractions-s05
+  rev: 1
+  hash: 01829092493b542569e6a9544689e70a42f1f57c22e6bef1b5b103d8c1261008
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: easy; the right side tends to 0 as x grows while the left side tends to 1.'
+  ruling: null

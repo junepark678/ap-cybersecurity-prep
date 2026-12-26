@@ -65,3 +65,32 @@ reviews:
   note: 'level: easy; the right sum uses interval width 8/n starting at x=3, so the endpoint is 3+8=11;
     no ambiguity.'
   ruling: null
+- item: bc-u6-sum-limit-s09
+  rev: 1
+  hash: eee49e3911bf5c407a5b74f9b4bee062f072a276afa22181396a44531541cb9d
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: hard; with x=2+3k/n, the mesh is 3/n and the limit is integral_2^5 sqrt(x) dx, as Noor
+    wrote; Eli leaves the offset inside the radical.'
+  ruling: null
+- item: bc-u6-sum-limit-s15
+  rev: 1
+  hash: a1d295027806fc99d0c1072dcc1203646b033f86021e1b8d3c6397f7354f48d2
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium; both substitutions represent the same heights and width-1 interval; D overlooks
+    Mina’s valid shifted variable.'
+  ruling: null
+- item: bc-u6-sum-limit-s07
+  rev: 1
+  hash: 549076428af23c7a1b93beaa35b7fb871330c26ab607522e449c0b9f029792f3
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium; telescoping gives R_n-L_n=(f(b)-f(a))(b-a)/n, which tends to zero; no ambiguity.'
+  ruling: null

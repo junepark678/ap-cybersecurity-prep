@@ -260,3 +260,395 @@ items:
         tex: 'f(x) = 1 \text{ at } x = \frac{8}{3}, \quad h\left(\frac{8}{3}\right) = \left(4 + \frac{4}{3}\right) - \frac{8}{3} = \frac{8}{3}'
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: machine, hook: 'bc.u6_accumulation_function:s08'}
+  - id: bc-u6-accumulation-function-s09
+    rev: 1
+    difficulty: easy
+    est_seconds: 60
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: figure
+      src: figures/g-line.svg
+      sha256: 4e6ba185d601a522636943e0a255fe213acd8f89656c6d0eb18e323652d035d5
+      alt: Graph of g, made of 5 straight segments for x from 0 to 8.
+      long_description: The horizontal axis x runs from 0 to 8 and the vertical axis from −3 to 5. The graph of g is made of straight segments through the points (0, −2), (1, 0), (3, 4), (4, 4), (6, −2) and (8, 0).
+      caption: The graph of g.
+    - type: paragraph
+      text: The graph of \(g\) is shown, where \(g(x) = \int_{1}^{x} f(t)\,dt\) and \(f\) is continuous for \(4 < x < 6\).
+    - type: paragraph
+      text: What is \(f(5)\)?
+    answer:
+      kind: numeric
+      accept:
+      - '-3'
+      tolerance: null
+      entry: plain
+      unit: null
+      near:
+      - value: '1'
+        trap: f-for-g
+        feedback: This is \(g(5)\), the height of the graph shown. \(f\) is its slope.
+      - value: '-6'
+        feedback: The graph falls by 6 over a width of 2, so the slope is \(-6\) divided by 2.
+      - value: '3'
+        feedback: The graph falls there, so its slope is negative.
+    explanation:
+    - type: paragraph
+      text: \(f(x) = g'(x)\), so \(f(5)\) is the slope of the graph of \(g\) at 5.
+    - type: math-display
+      tex: f(5) = \frac{-2 - 4}{6 - 4} = -3
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: bc.u6_accumulation_function:s09
+  - id: bc-u6-accumulation-function-s10
+    rev: 1
+    difficulty: easy
+    est_seconds: 55
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - &id001
+      type: figure
+      src: figures/waves.svg
+      sha256: 7dad93ea360f06b623f06cdbce58f2731c0b19315414038438d8308539d6f438
+      alt: Graph of f, made of 5 straight segments for x from 0 to 10.
+      long_description: The horizontal axis x runs from 0 to 10 and the vertical axis from −3 to 3. The graph of f is made of straight segments through the points (0, −2), (2, 2), (4, 2), (6, −2), (8, −2) and (10, 2).
+      caption: The graph of f.
+    - type: paragraph
+      text: Let \(g(x) = \int_{0}^{x} f(t)\,dt\).
+    - type: paragraph
+      text: Which statement, by itself, shows that \(g\) has a relative minimum at \(x = 1\)?
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+      - id: a
+        correct: true
+        content:
+        - type: paragraph
+          text: \(f\) changes from negative to positive at \(x = 1\).
+        feedback: \(g' = f\), so \(g\) falls before 1 and rises after it.
+      - id: b
+        correct: false
+        content:
+        - type: paragraph
+          text: \(f(1) = 0\), so the tangent line to the graph of \(g\) is horizontal there.
+        feedback: A horizontal tangent also occurs at a maximum, as at \(x = 5\).
+      - id: c
+        correct: false
+        content:
+        - type: paragraph
+          text: \(f\) is increasing at \(x = 1\), so the graph of \(g\) is concave up there.
+        feedback: \(g\) is concave up at many points that are no minimum, such as \(x = 1.5\).
+      - id: d
+        correct: false
+        content:
+        - type: paragraph
+          text: \(g(1)\) is negative, and \(g(0)\) and \(g(2)\) are both 0.
+        feedback: Three values cannot show what \(g\) does between them.
+    explanation:
+    - type: paragraph
+      text: A relative minimum of \(g\) is where \(g' = f\) changes from negative to positive.
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: blind
+  - id: bc-u6-accumulation-function-s11
+    rev: 1
+    difficulty: medium
+    est_seconds: 100
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - *id001
+    - type: paragraph
+      text: Let \(g(x) = \int_{0}^{x} f(t)\,dt\).
+    - type: paragraph
+      text: Which of these orders is correct?
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+      - id: a
+        correct: true
+        content:
+        - type: math-inline
+          tex: g(9) < g'(9) < g''(9)
+        feedback: \(g(9) = -1\), \(g'(9) = f(9) = 0\) and \(g''(9) = 2\).
+      - id: b
+        correct: false
+        trap: area-sign
+        content:
+        - type: math-inline
+          tex: g'(9) < g(9) < g''(9)
+        feedback: This takes \(g(9)\) as positive. The area from 0 to 9 is \(-1\).
+      - id: c
+        correct: false
+        trap: f-for-g
+        content:
+        - type: math-inline
+          tex: g''(9) < g'(9) < g(9)
+        feedback: \(g''(9)\) is the slope of \(f\), which is 2 there, and \(g(9)\) is negative.
+      - id: d
+        correct: false
+        trap: f-for-g
+        content:
+        - type: math-inline
+          tex: g(9) < g''(9) < g'(9)
+        feedback: \(g'(9) = f(9) = 0\), and \(g''(9)\) is the slope of \(f\), which is 2.
+    explanation:
+    - type: paragraph
+      text: \(g(9)\) is a signed area, \(g'(9)\) a height of the graph and \(g''(9)\) a slope of it.
+    - type: math-display
+      tex: g(9) = 0 + 4 + 0 - 4 - 1 = -1, \quad g'(9) = 0, \quad g''(9) = 2
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: bc.u6_accumulation_function:s11
+  - id: bc-u6-accumulation-function-s12
+    rev: 1
+    difficulty: medium
+    est_seconds: 85
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - *id001
+    - type: paragraph
+      text: Let \(g(x) = \int_{0}^{x} f(t)\,dt\) and \(h(x) = \int_{6}^{x} f(t)\,dt\).
+    - type: paragraph
+      text: The difference \(g(x) - h(x)\) has the same value for every \(x\). What is that value?
+    answer:
+      kind: numeric
+      accept:
+      - '4'
+      tolerance: null
+      entry: plain
+      unit: null
+      near:
+      - value: '-4'
+        trap: lower-limit
+        feedback: This is \(h(x) - g(x)\). \(g\) starts at 0, so it has the extra piece from 0 to 6.
+      - value: '0'
+        trap: lower-limit
+        feedback: \(g\) and \(h\) have the same derivative, but they start in different places.
+      - value: '-2'
+        trap: f-for-g
+        feedback: This is \(f(6)\). The difference is the area from 0 to 6.
+    explanation:
+    - type: paragraph
+      text: The two differ by the piece of area that \(h\) does not count.
+    - type: math-display
+      tex: g(x) - h(x) = \int_{0}^{6} f(t)\,dt = 4
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: bc.u6_accumulation_function:s12
+  - id: bc-u6-accumulation-function-s13
+    rev: 1
+    difficulty: medium
+    est_seconds: 75
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - *id001
+    - type: paragraph
+      text: Let \(g(x) = \int_{0}^{x} f(t)\,dt\).
+    - type: paragraph
+      text: On \(8 < x < 9\), the graph of \(g\) is decreasing and concave up. Which gives the reason for both?
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+      - id: a
+        correct: true
+        content:
+        - type: paragraph
+          text: \(f\) is negative there, and \(f\) is increasing there.
+        feedback: \(g' = f < 0\) makes \(g\) fall, and a rising \(g'\) makes it bend upward.
+      - id: b
+        correct: false
+        trap: f-for-g
+        content:
+        - type: paragraph
+          text: \(f\) is negative there, and \(g\) is negative there.
+        feedback: The sign of \(g\) says where the graph is, not how it bends.
+      - id: c
+        correct: false
+        trap: f-for-g
+        content:
+        - type: paragraph
+          text: \(f\) is increasing there, and the slope of \(f\) is positive there.
+        feedback: Both halves say the same thing, the bend. Neither says that \(g\) falls.
+      - id: d
+        correct: false
+        trap: f-for-g
+        content:
+        - type: paragraph
+          text: \(g\) is negative there, and \(f\) is increasing there.
+        feedback: The second half gives the bend, but \(g < 0\) does not make \(g\) decrease.
+    explanation:
+    - type: paragraph
+      text: Decreasing is about the sign of \(g' = f\). Concave up is about whether \(f\) increases.
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: blind
+  - id: bc-u6-accumulation-function-s14
+    rev: 1
+    difficulty: hard
+    est_seconds: 130
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - *id001
+    - type: paragraph
+      text: Let \(g(x) = \int_{2}^{x} f(t)\,dt\).
+    - type: paragraph
+      text: For how many values of \(x\) with \(0 \le x \le 10\) is \(g(x) = 0\)?
+    answer:
+      kind: numeric
+      accept:
+      - '4'
+      tolerance: null
+      entry: plain
+      unit: null
+      near:
+      - value: '1'
+        trap: area-sign
+        feedback: \(x = 2\) is one. \(g\) is 0 again wherever the areas gathered since 2 cancel.
+      - value: '3'
+        feedback: This counts the zeros of \(f\), or leaves out \(x = 0\), where the areas from 2 cancel going left.
+    explanation:
+    - type: paragraph
+      text: Follow the signed area from 2 in both directions.
+    - type: paragraph
+      text: Going left, \(-1\) and \(+1\) cancel at \(x = 0\). Going right, \(g\) is 0 at 2, comes back to 0 at 8, and again at 10.
+    - type: paragraph
+      text: The four values are 0, 2, 8 and 10.
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: bc.u6_accumulation_function:s14
+  - id: bc-u6-accumulation-function-s15
+    rev: 1
+    difficulty: hard
+    est_seconds: 120
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - *id001
+    - type: paragraph
+      text: Let \(g(x) = \int_{0}^{x} f(t)\,dt\).
+    - type: math-display
+      tex: k(x) = g(f(x) + 4)
+    - type: paragraph
+      text: What is \(k'(5)\)?
+    answer:
+      kind: numeric
+      accept:
+      - '-4'
+      tolerance: null
+      entry: plain
+      unit: null
+      near:
+      - value: '2'
+        trap: chain-limit
+        feedback: This is \(g'(4)\) alone. The chain rule also needs \(f'(5) = -2\).
+      - value: '-2'
+        trap: chain-limit
+        feedback: This is \(f'(5)\) alone. It multiplies \(g'\) at \(f(5) + 4\), which is \(f(4) = 2\).
+      - value: '0'
+        trap: f-for-g
+        feedback: This is \(f(5)\). Since \(g' = f\), \(k'(5) = f(f(5) + 4)\,f'(5)\).
+    explanation:
+    - type: paragraph
+      text: Differentiate from the outside in, and use \(g' = f\).
+    - type: math-display
+      tex: k'(5) = f(f(5) + 4)\,f'(5) = f(4) \cdot (-2) = -4
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: bc.u6_accumulation_function:s15
+  - id: bc-u6-accumulation-function-s16
+    rev: 1
+    difficulty: hard
+    est_seconds: 130
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - *id001
+    - type: paragraph
+      text: For a constant \(a\) from 0 to 10, let \(g(x) = \int_{a}^{x} f(t)\,dt\).
+    - type: paragraph
+      text: For which of these values of \(a\) is \(g(x) \le 0\) for every \(x\) from 0 to 10?
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+      - id: a
+        correct: true
+        content:
+        - type: math-inline
+          tex: a = 5
+        feedback: The area gathered from 0 is greatest at 5, so from there every other value is lower.
+      - id: b
+        correct: false
+        trap: f-for-g
+        content:
+        - type: math-inline
+          tex: a = 4
+        feedback: \(f\) is still positive just right of 4, so \(g\) would be positive there.
+      - id: c
+        correct: false
+        trap: area-sign
+        content:
+        - type: math-inline
+          tex: a = 9
+        feedback: The area from 0 is least at 9, so this makes \(g(x) \ge 0\) instead.
+      - id: d
+        correct: false
+        trap: f-for-g
+        content:
+        - type: math-inline
+          tex: a = 2
+        feedback: \(f\) is positive just right of 2, so \(g\) would be positive there.
+    explanation:
+    - type: paragraph
+      text: \(g(x)\) is the area from 0 to \(x\) less the area from 0 to \(a\).
+    - type: paragraph
+      text: 'It is never positive when \(a\) is where the area from 0 is greatest: at \(x = 5\), where \(f\) turns from positive to negative.'
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: bc.u6_accumulation_function:s16

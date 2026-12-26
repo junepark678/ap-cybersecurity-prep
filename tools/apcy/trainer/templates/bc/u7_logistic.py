@@ -13,10 +13,12 @@ parabola to the printed right side and samples its sign, its vertex and its valu
 
 from __future__ import annotations
 
+import hashlib
 import re
 from collections.abc import Callable
 from dataclasses import replace
 from fractions import Fraction
+from pathlib import Path
 from random import Random
 
 import mpmath
@@ -36,6 +38,7 @@ from apcy.trainer.templates.bc._u6 import by_level, options, two_by_two, unread,
 
 SKILL = "bc-u7-logistic"
 AUTHOR = "sonnet-5.6"
+_CONTENT = Path(__file__).resolve().parents[5] / "trainer" / "content" / "bc" / SKILL
 
 CAPACITY = "capacity-form"
 HALF = "half-capacity"
@@ -811,6 +814,153 @@ def _constant_from_top(q) -> mpmath.mpf:
     return _round(mpmath.findroot(lambda k: greatest(k) - top, mpmath.mpf("0.3")))
 
 
+def _one(names: list) -> str:
+    (name,) = names
+    return name
+
+
+def _logistic_form(q) -> str:
+    """The one right side that is a*P - b*P^2."""
+    right = []
+    for name, content in q.options.items():
+        try:
+            _, _, b = _parabola(content[0]["tex"])
+        except ValueError:
+            continue
+        if b > mpmath.mpf("1e-9"):
+            right.append(name)
+    return _one(right)
+
+
+def _from_fastest(q) -> mpmath.mpf:
+    said = re.fullmatch(
+        r"A population that grows logistically is growing fastest when it has (\d+) members\.",
+        plain_text(q.stem[:1]),
+    )
+    size = mpmath.mpf(said[1])
+    # The capacity whose rate P(M - P) is greatest at the printed size.
+    return mpmath.findroot(lambda m: mathread.derivative(lambda p: p * (m - p), size), 1)
+
+
+def _drawn(q) -> list:
+    """The drawn curve's points, read back with the tick labels."""
+    block = q.stem[0]
+    raw = (_CONTENT / block["src"]).read_bytes()
+    if hashlib.sha256(raw).hexdigest() != block["sha256"]:
+        raise ValueError("the figure is not the one printed")
+    svg = raw.decode()
+
+    def scale(ticks):
+        (at_a, a), (at_b, b) = ticks[1], ticks[-1]
+        a, b = float(a.replace("−", "-")), float(b.replace("−", "-"))
+        return lambda pixel: a + (b - a) * (pixel - float(at_a)) / (float(at_b) - float(at_a))
+
+    across = scale(re.findall(r'<text x="([\d.]+)" y="[\d.]+">(−?\d+)</text>', svg))
+    up = scale(
+        [
+            (float(at) - 4, text)
+            for at, text in re.findall(
+                r'<text x="[\d.]+" y="([\d.]+)" text-anchor="end">(−?\d+)</text>', svg
+            )
+        ]
+    )
+    points = re.search(r'<polyline class="curve" points="([^"]+)"', svg)[1].split()
+    return [(across(float(x)), up(float(y))) for x, y in (p.split(",") for p in points)]
+
+
+def _decreasing_where(q) -> str:
+    """The sizes at which the drawn rate is below the axis."""
+    points = [(x, y) for x, y in _drawn(q) if x > 1 and abs(y) > 0.3]
+    negative = [y < 0 for _, y in points]
+    means = {
+        "P > 600": lambda p: p > 600,
+        "P > 300": lambda p: p > 300,
+        "0 < P < 600": lambda p: 0 < p < 600,
+        "0 < P < 300": lambda p: 0 < p < 300,
+    }
+    return _one(
+        [
+            name
+            for name, content in q.options.items()
+            if [means[content[0]["tex"]](x) for x, _ in points] == negative
+        ]
+    )
+
+
+def _fits_curve(q) -> str:
+    """Steps each equation from the drawn start and compares it with the drawn curve."""
+    points = _drawn(q)
+    right = []
+    for name, content in q.options.items():
+        rate = mathread.read_ode(content[0]["tex"])
+        (letter,) = rate.variables
+        time, size, off = 0.0, points[0][1], 0.0
+        for x, y in points[1:]:
+            h = x - time
+            a = float(rate(**{letter: size}))
+            b = float(rate(**{letter: size + h * a / 2}))
+            size, time = size + h * b, x
+            off = max(off, abs(size - y))
+        if off < 8:
+            right.append(name)
+    return _one(right)
+
+
+def _same_rate(q) -> mpmath.mpf:
+    rate, a, b = _parabola(_displayed(q))
+    at = mpmath.mpf(re.search(r"At \\\(P = (\d+)\\\)", plain_text(q.stem[1:2]))[1])
+    other = mpmath.findroot(lambda p: (rate(p) - rate(at)) / (p - at), a / b - at + 5)
+    return _round(other)
+
+
+def _times_as_fast(q) -> mpmath.mpf:
+    equation, start = _displayed(q).split(r", \quad P(0) = ")
+    rate, a, b = _parabola(equation)
+    start = mpmath.mpf(start)
+    return _round(max(_path(rate, a, b, start)) / rate(start))
+
+
+def _from_two_rates(q) -> mpmath.mpf:
+    (table,) = [block for block in q.stem if block["type"] == "table"]
+    sizes, rates = (
+        [int(re.search(r"\d+", cell)[0]) for cell in row[1:]]
+        for row in (table["columns"], table["rows"][0])
+    )
+    a, b = mpmath.lu_solve(mpmath.matrix([[u, -u * u] for u in sizes]), mpmath.matrix(rates))
+    return _round(a / b)
+
+
+def _not_using(q) -> str:
+    """Each option against minus the rate of P at P = 1200 - U."""
+    said = re.fullmatch(
+        r"In a town of 1200, the number \\\(P\\\) of people who use a new bus line satisfies "
+        r"\\\((.*)\\\)\.",
+        plain_text(q.stem[:1]),
+    )
+    rate, a, b = _parabola(said[1])
+    right = []
+    for name, content in q.options.items():
+        other = mathread.read_ode(content[0]["tex"])
+        (letter,) = other.variables
+        if all(mathread.close(other(**{letter: u}), -rate(1200 - u)) for u in (100, 450, 900)):
+            right.append(name)
+    return _one(right)
+
+
+def _rate_of_rate(q) -> mpmath.mpf:
+    """Differences dP/dt along a short step of the solution from the printed size."""
+    rate, a, b = _parabola(_displayed(q))
+    size = mpmath.mpf(re.search(r"P = (\d+)", plain_text(q.stem[-1:]))[1])
+    with mpmath.workdps(40):
+        h = mpmath.mpf("1e-9")
+
+        def at(t):
+            middle = size + t / 2 * rate(size)
+            return size + t * rate(middle)
+
+        return _round((rate(at(h)) - rate(at(-h))) / (2 * h))
+
+
 CHECKS = {
     "s02": when_asked("What is the carrying capacity?", _from_table),
     "s03": when_asked(r"What is \(\lim_{t\to\infty} \frac{dP}{dt}\)?", _rate_in_the_end),
@@ -820,4 +970,36 @@ CHECKS = {
         _inflects,
     ),
     "s05": when_asked(r"What is \(k\)?", _constant_from_top),
+    "s06": when_asked(
+        r"Which of these is a logistic differential equation for a population \(P > 0\) that has "
+        "a carrying capacity?",
+        _logistic_form,
+    ),
+    "s07": when_asked("What is its carrying capacity?", _from_fastest),
+    "s08": when_asked(
+        "For which sizes is the population decreasing?",
+        _decreasing_where,
+        r"The graph shows \(\frac{dP}{dt}\) against \(P\) for a population.",
+    ),
+    "s09": when_asked(
+        "Which equation can it be?",
+        _fits_curve,
+        r"The graph shows a solution \(P\) of a differential equation.",
+    ),
+    "s11": when_asked("At what other size does it grow at the same rate?", _same_rate),
+    "s12": when_asked(
+        "Give a fraction or a decimal.",
+        _times_as_fast,
+        r"The greatest rate at which \(P\) grows is how many times its rate at \(t = 0\)?",
+    ),
+    "s13": when_asked(
+        "What is the carrying capacity?",
+        _from_two_rates,
+        r"A population grows logistically. The table gives its rate of growth at two sizes.",
+    ),
+    "s15": when_asked(
+        r"Let \(U\) be the number who do not use it yet. Which equation does \(U\) satisfy?",
+        _not_using,
+    ),
+    "s16": when_asked(r"What is \(\frac{d^{2}P}{dt^{2}}\) when \(P = 20\)?", _rate_of_rate),
 }

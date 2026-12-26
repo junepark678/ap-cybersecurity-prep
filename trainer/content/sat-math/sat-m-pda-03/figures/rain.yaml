@@ -1,0 +1,28 @@
+schema_version: 1
+id: rain
+kind: line-graph
+title: Rainfall in a town
+x_label: Month
+y_label: Rainfall (millimeters)
+y:
+  min: 0
+  max: 100
+  step: 10
+categories:
+- Jan
+- Feb
+- Mar
+- Apr
+- May
+- Jun
+series:
+- id: s0
+  label: Rain
+  values:
+  - 40
+  - 70
+  - 90
+  - 50
+  - 30
+  - 20
+scale: 3
