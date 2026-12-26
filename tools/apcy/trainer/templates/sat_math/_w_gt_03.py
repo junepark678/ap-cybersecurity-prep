@@ -166,10 +166,11 @@ def _s22(q):
 def _s23(q):
     n = says(
         q,
-        "The labelled points are A, C, B, D and E. Segment AE has no label. Segment EC has "
-        "no label. Segment CB has no label. Segment BD has no label. Segment DA is "
-        "labelled #. Segment DE is labelled #. Angle DEA is marked as a right angle. Angle "
-        "BCA is marked as a right angle.",
+        "The labelled points are A, C, B, D and E. D lies on side AB and E lies on "
+        "side AC of triangle ABC. Segment AE has no label. Segment EC has no label. "
+        "Segment CB has no label. Segment BD has no label. Segment DA is labelled #. "
+        "Segment DE is labelled #. Angle DEA is marked as a right angle. Angle BCA is"
+        " marked as a right angle.",
         "In the figure, \\(AB = #\\). What is the length of \\(BC\\)?",
     )
     ad, de, ab = n
@@ -179,10 +180,10 @@ def _s23(q):
 def _s24(q):
     n = says(
         q,
-        "The labelled points are A, B, F and T. Segment AB is labelled #. Segment BF has "
-        "no label. Segment FT has no label. Segment TA has no label. Segment TB has no "
-        "label. Angle FAT is labelled #°. Angle FBT is labelled #°. Angle BFT is marked as "
-        "a right angle.",
+        "The labelled points are A, B, F and T. B lies on segment AF. Segment AB is "
+        "labelled #. Segment BF has no label. Segment FT has no label. Segment TA has"
+        " no label. Segment TB has no label. Angle FAT is labelled #°. Angle FBT is "
+        "labelled #°. Angle BFT is marked as a right angle.",
         "TF is a lighthouse on level ground, and lengths are in meters. What is the height TF?",
     )
     base, low, high = n
@@ -252,10 +253,11 @@ def _s29(q):
 def _s30(q):
     n = says(
         q,
-        "The labelled points are A, D, B and C. Segment AD has no label. Segment DB has no "
-        "label. Segment BC has no label. Segment CA has no label. Segment CD is labelled "
-        "#, drawn dashed. Angle DAC is labelled #°. Angle CBD is labelled #°. Angle BDC is "
-        "marked as a right angle.",
+        "The labelled points are A, D, B and C. D lies on side AB of triangle ABC. "
+        "Segment AD has no label. Segment DB has no label. Segment BC has no label. "
+        "Segment CA has no label. Segment CD is labelled #, drawn dashed. Angle DAC "
+        "is labelled #°. Angle CBD is labelled #°. Angle BDC is marked as a right "
+        "angle.",
         "In triangle ABC, segment CD is a height. What is the length of AB?",
     )
     high, left, right = n[0], n[1], n[2]
@@ -266,9 +268,10 @@ def _s30(q):
 def _s31(q):
     n = says(
         q,
-        "The labelled points are C, A, B and D. Segment AC is labelled #. Segment CD has "
-        "no label. Segment DB is labelled #. Segment BA has no label. Segment AD has no "
-        "label. Angle ACD is marked as a right angle.",
+        "The labelled points are C, A, B and D. D lies on side CB of triangle ACB. "
+        "Segment AC is labelled #. Segment CD has no label. Segment DB is labelled #."
+        " Segment BA has no label. Segment AD has no label. Angle ACD is marked as a "
+        "right angle.",
         "In right triangle ABC, \\(CB = #\\). What is the length of \\(AD\\)?",
     )
     ac, db, cb = n

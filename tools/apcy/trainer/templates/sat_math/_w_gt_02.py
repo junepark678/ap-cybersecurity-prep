@@ -63,10 +63,11 @@ def _s12(q):
 def _s13(q):
     n = says(
         q,
-        "The labelled points are E, A, B, C and D. Segment AE has no label. Segment ED has "
-        "no label. Segment BE has no label. Segment EC has no label. Segment AB has no "
-        "label. Segment CD has no label. Angle BAE is labelled #°. Angle ABE is labelled "
-        "#°. Angle DCE is labelled #°. Angle CDE is labelled x°.",
+        "The labelled points are E, A, B, C and D. E lies on segment AD and on "
+        "segment BC. Segment AE has no label. Segment ED has no label. Segment BE has"
+        " no label. Segment EC has no label. Segment AB has no label. Segment CD has "
+        "no label. Angle BAE is labelled #°. Angle ABE is labelled #°. Angle DCE is "
+        "labelled #°. Angle CDE is labelled x°.",
         "Segments AD and BC cross at point E. What is the value of \\(x\\)?",
     )
     a, b, c = n
@@ -136,10 +137,11 @@ def _s18(q):
 def _s19(q):
     n = says(
         q,
-        "The labelled points are A, B, C, D and E. Segment AD is labelled #. Segment DB is "
-        "labelled #. Segment BC has no label. Segment CE has no label. Segment EA is "
-        "labelled #. Segment DE has no label. Angle ADE is labelled y°. Angle ECB is "
-        "labelled y°.",
+        "The labelled points are A, B, C, D and E. D lies on side AB and E lies on "
+        "side AC of triangle ABC. Segment AD is labelled #. Segment DB is labelled #."
+        " Segment BC has no label. Segment CE has no label. Segment EA is labelled #."
+        " Segment DE has no label. Angle ADE is labelled y°. Angle ECB is labelled "
+        "y°.",
         "In the figure, the two angles marked \\(y^\\circ\\) have the same measure. \\(AB "
         "= #\\). What is the length of \\(AC\\)?",
     )
@@ -170,9 +172,10 @@ def _s20(q):
 def _s21(q):
     n = says(
         q,
-        "The labelled points are E, A, B, C and D. Segment AB is labelled #. Segment AE "
-        "has no label. Segment BE has no label. Segment EC has no label. Segment ED has no "
-        "label. Segment CD has no label.",
+        "The labelled points are E, A, B, C and D. E lies on segment AC and on "
+        "segment BD. Segment AB is labelled #. Segment AE has no label. Segment BE "
+        "has no label. Segment EC has no label. Segment ED has no label. Segment CD "
+        "has no label.",
         "Segments AC and BD bisect each other at E, so each is cut into two equal halves. "
         "\\(AC = #\\) and \\(BD = #\\). What is the perimeter of triangle CDE?",
     )
@@ -248,10 +251,10 @@ def _s26(q):
 def _s27(q):
     n = says(
         q,
-        "The labelled points are A, B, C, D and E. Segment AB is labelled #. Segment BC "
-        "has no label. Segment CD is labelled #. Segment DA has no label. Segment AE has "
-        "no label. Segment EC has no label. Segment BE has no label. Segment ED has no "
-        "label.",
+        "The labelled points are A, B, C, D and E. E lies on segment AC and on "
+        "segment BD. Segment AB is labelled #. Segment BC has no label. Segment CD is"
+        " labelled #. Segment DA has no label. Segment AE has no label. Segment EC "
+        "has no label. Segment BE has no label. Segment ED has no label.",
         "Sides AB and CD are parallel, and the diagonals meet at E. The area of triangle "
         "ABE is #. What is the area of ABCD?",
     )

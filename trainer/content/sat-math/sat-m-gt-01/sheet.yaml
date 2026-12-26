@@ -34,39 +34,39 @@ more:
 - level: easy
   prompt:
   - type: paragraph
-    text: A triangle is drawn inside a rectangle 8 units wide and 9 units high. Its base is 6 units long and lies along a side of width 8, and its third corner is on the opposite side. What is the area inside the rectangle but outside the triangle?
+    text: A round trampoline has a surface of 49π square feet. A strip of padding goes once around its edge. How many feet long is the strip?
   - type: paragraph
-    text: 1. 45
+    text: 1. \(14\pi\)
   - type: paragraph
-    text: 2. 27
+    text: 2. \(7\pi\)
   - type: paragraph
-    text: 3. 72
+    text: 3. \(49\pi\)
   - type: paragraph
-    text: 4. 18
+    text: 4. \(98\pi\)
   steps:
   - do:
     - type: paragraph
-      text: The rectangle's area is 72.
-    why: Start from the whole.
+      text: The area of a circle is pi times the radius squared, so the radius squared is 49 and the radius is 7.
+    why: Go back to the radius first.
   - do:
     - type: paragraph
-      text: The triangle has base 6 and height 9, so its area is 27. What is left is 45, choice 1.
-    why: Whole less part gives the rest.
+      text: The distance around is 2 times pi times 7, which is 14 pi, choice 1.
+    why: Every measure of a circle comes from its radius.
   - do:
     - type: paragraph
-      text: Rule out 27. It is the triangle itself.
-    why: The question asks for the rest.
+      text: Rule out choice 2. It is pi times the radius.
+    why: The distance around uses the diameter, twice the radius.
   - do:
     - type: paragraph
-      text: Rule out 72. It takes nothing away.
-    why: The triangle must come off.
+      text: Rule out choice 3. It repeats the area.
+    why: A strip around the edge is a length.
   - do:
     - type: paragraph
-      text: Rule out 18. It takes away 54, leaving out the one half.
-    why: A triangle is half of base times height.
+      text: Rule out choice 4. It takes 49 as the radius.
+    why: 49 is the radius squared.
   answer:
   - type: paragraph
-    text: 45, choice 1.
+    text: 14π feet, choice 1.
 - level: medium
   prompt:
   - type: paragraph
@@ -174,39 +174,43 @@ more:
 - level: medium
   prompt:
   - type: paragraph
-    text: The total surface area of a cube is 150 square inches. What is the volume of the cube, in cubic inches?
+    text: A choir platform has two levels. The lower one is a box 6 feet long, 4 feet wide and 1 foot high. The upper one is a box 6 feet long, 2 feet wide and 1 foot high, set on the lower one so that their long back sides make one flat wall. Every surface that can be seen will be carpeted, but not the bottom. How many square feet of carpet are needed?
   - type: paragraph
-    text: 1. 5
+    text: 1. 72
   - type: paragraph
-    text: 2. 125
+    text: 2. 60
   - type: paragraph
-    text: 3. 25
+    text: 3. 84
   - type: paragraph
-    text: 4. 15,625
+    text: 4. 48
   steps:
   - do:
     - type: paragraph
-      text: A cube has six equal square faces, so one face has area 150 ÷ 6 = 25.
-    why: Share the surface among the faces.
+      text: Seen from above, the two levels together cover a 6 by 4 floor space once, so the flat parts have 24 square feet.
+    why: What the upper level hides, its own top replaces.
   - do:
     - type: paragraph
-      text: The edge is the square root of 25, which is 5.
-    why: A face is a square.
+      text: The back is 6 by 2, 12. In front are two upright strips of 6 each, 12. Each end is a step shape of 4 + 2, so the ends give 12.
+    why: Look from one side at a time.
   - do:
     - type: paragraph
-      text: The volume is 5 · 5 · 5 = 125, choice 2.
-    why: Volume uses three edges.
+      text: The total is 24 + 12 + 12 + 12 = 60, choice 2.
+    why: Only faces that can be seen are counted.
   - do:
     - type: paragraph
-      text: Rule out 5 and 25. One is the edge and the other the area of a face.
-    why: Both are found on the way.
+      text: Rule out choice 1. It adds both boxes without their bottoms, 44 and 28.
+    why: That counts the strip of the lower top that is hidden.
   - do:
     - type: paragraph
-      text: Rule out 15,625. It cubes the area of a face.
-    why: Cube the edge, not the area.
+      text: Rule out choice 3. It also counts the 24 square feet underneath.
+    why: The bottom is not carpeted.
+  - do:
+    - type: paragraph
+      text: Rule out choice 4. It takes the hidden strip of 12 from 72 twice.
+    why: The upper box's bottom was never counted.
   answer:
   - type: paragraph
-    text: 125, choice 2.
+    text: 60 square feet, choice 2.
 traps:
   - id: wrong-measure
     wrong: 'Give an area for a distance around, a volume for a surface, or the length found on the way.'

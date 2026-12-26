@@ -16,9 +16,9 @@ from apcy.trainer.templates.sat_math._written import choose, equals, same_as, te
 def _s09(q):
     n = says(
         q,
-        "The labelled points are A, B, C and D. Segment AB is labelled #. Segment BC is "
-        "labelled #. Segment CA is labelled #. Segment CD is labelled #, drawn dashed. "
-        "Angle BDC is marked as a right angle.",
+        "The labelled points are A, B, C and D. D lies on segment AB. Segment AB is "
+        "labelled #. Segment BC is labelled #. Segment CA is labelled #. Segment CD "
+        "is labelled #, drawn dashed. Angle BDC is marked as a right angle.",
         "In the figure, all lengths are in centimeters. What is the area of triangle ABC, "
         "in square centimeters?",
     )
@@ -29,9 +29,10 @@ def _s09(q):
 def _s10(q):
     n = says(
         q,
-        "The labelled points are A, B, C, D and E. Segment AB is labelled #. Segment BC is "
-        "labelled #. Segment CD is labelled #. Segment DA has no label. Segment CE is "
-        "labelled #, drawn dashed. Angle BEC is marked as a right angle.",
+        "The labelled points are A, B, C, D and E. E lies on segment AB. Segment AB "
+        "is labelled #. Segment BC is labelled #. Segment CD is labelled #. Segment "
+        "DA has no label. Segment CE is labelled #, drawn dashed. Angle BEC is marked"
+        " as a right angle.",
         "The figure shows a stage floor whose sides AB and CD are parallel. Lengths are in "
         "meters. What is the area of the floor, in square meters?",
     )
@@ -252,13 +253,17 @@ def _s28(q):
 def _s29(q):
     n = says(
         q,
-        "The labelled points are A, B, C, D, P, Q, R and S. Segment AP is labelled #. "
-        "Segment PB is labelled #. Segment BQ is labelled #. Segment QC is labelled #. "
-        "Segment CR has no label. Segment RD has no label. Segment DS has no label. "
-        "Segment SA has no label. Segment PQ has no label. Segment QR has no label. "
-        "Segment RS has no label. Segment SP has no label. Angle PAS is marked as a right "
-        "angle. Angle QBP is marked as a right angle. Angle RCQ is marked as a right "
-        "angle. Angle SDR is marked as a right angle.",
+        "The labelled points are A, B, C, D, P, Q, R and S. P lies on side AB, Q on "
+        "side BC, R on side CD and S on side DA of ABCD. Going round from A, each "
+        "side is split into a longer part and then a shorter part. These are AP and "
+        "PB, BQ and QC, CR and RD, and DS and SA. Segments PQ, QR, RS and SP join the"
+        " four points. Segment AP is labelled #. Segment PB is labelled #. Segment BQ"
+        " is labelled #. Segment QC is labelled #. Segment CR has no label. Segment "
+        "RD has no label. Segment DS has no label. Segment SA has no label. Segment "
+        "PQ has no label. Segment QR has no label. Segment RS has no label. Segment "
+        "SP has no label. Angle PAS is marked as a right angle. Angle QBP is marked "
+        "as a right angle. Angle RCQ is marked as a right angle. Angle SDR is marked "
+        "as a right angle.",
         "ABCD is a square. Each of its sides is split into parts of # and # in the same "
         "turning order, as the figure shows for two sides. What is the area of PQRS?",
     )

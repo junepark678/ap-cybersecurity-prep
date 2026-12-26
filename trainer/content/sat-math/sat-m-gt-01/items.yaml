@@ -205,7 +205,7 @@ items:
       src: figures/tri.svg
       sha256: ac4c636e561360490d6cb53ed48bd4783a8f494a2a2c401ee6c210f214e8f22c
       alt: Triangle ABC with a dashed height from C to the bottom side.
-      long_description: The labelled points are A, B, C and D. Segment AB is labelled 14. Segment BC is labelled 13. Segment CA is labelled 15. Segment CD is labelled 12, drawn dashed. Angle BDC is marked as a right angle.
+      long_description: The labelled points are A, B, C and D. D lies on segment AB. Segment AB is labelled 14. Segment BC is labelled 13. Segment CA is labelled 15. Segment CD is labelled 12, drawn dashed. Angle BDC is marked as a right angle.
     - type: paragraph
       text: In the figure, all lengths are in centimeters. What is the area of triangle ABC, in square centimeters?
     answer:
@@ -249,7 +249,7 @@ items:
       src: figures/stage.svg
       sha256: f60b0b7d2d5202ae1456db519487c879a2641c72920d50b05737744c3363f285
       alt: A four-sided stage with two parallel sides and a dashed height.
-      long_description: The labelled points are A, B, C, D and E. Segment AB is labelled 10. Segment BC is labelled 5. Segment CD is labelled 6. Segment DA has no label. Segment CE is labelled 4, drawn dashed. Angle BEC is marked as a right angle.
+      long_description: The labelled points are A, B, C, D and E. E lies on segment AB. Segment AB is labelled 10. Segment BC is labelled 5. Segment CD is labelled 6. Segment DA has no label. Segment CE is labelled 4, drawn dashed. Angle BEC is marked as a right angle.
     - type: paragraph
       text: The figure shows a stage floor whose sides AB and CD are parallel. Lengths are in meters. What is the area of the floor, in square meters?
     answer:
@@ -975,9 +975,9 @@ items:
         correct: false
         content:
         - type: math-inline
-          tex: 4\pi
-        trap: wrong-measure
-        feedback: This is the area of one quarter circle alone.
+          tex: 64 - 4\pi
+        trap: missing-part
+        feedback: This takes away one quarter circle. There is one at each of the four corners.
       - id: c
         correct: false
         content:
@@ -1152,7 +1152,7 @@ items:
       src: figures/tilted.svg
       sha256: d0ae6cd05455ed1904cb56a941706ccdd8ce06b6e004a5cae087bba4ebd4d4f6
       alt: A square with a tilted four-sided figure joining a point on each side.
-      long_description: The labelled points are A, B, C, D, P, Q, R and S. Segment AP is labelled 7. Segment PB is labelled 3. Segment BQ is labelled 7. Segment QC is labelled 3. Segment CR has no label. Segment RD has no label. Segment DS has no label. Segment SA has no label. Segment PQ has no label. Segment QR has no label. Segment RS has no label. Segment SP has no label. Angle PAS is marked as a right angle. Angle QBP is marked as a right angle. Angle RCQ is marked as a right angle. Angle SDR is marked as a right angle.
+      long_description: The labelled points are A, B, C, D, P, Q, R and S. P lies on side AB, Q on side BC, R on side CD and S on side DA of ABCD. Going round from A, each side is split into a longer part and then a shorter part. These are AP and PB, BQ and QC, CR and RD, and DS and SA. Segments PQ, QR, RS and SP join the four points. Segment AP is labelled 7. Segment PB is labelled 3. Segment BQ is labelled 7. Segment QC is labelled 3. Segment CR has no label. Segment RD has no label. Segment DS has no label. Segment SA has no label. Segment PQ has no label. Segment QR has no label. Segment RS has no label. Segment SP has no label. Angle PAS is marked as a right angle. Angle QBP is marked as a right angle. Angle RCQ is marked as a right angle. Angle SDR is marked as a right angle.
     - type: paragraph
       text: ABCD is a square. Each of its sides is split into parts of 7 and 3 in the same turning order, as the figure shows for two sides. What is the area of PQRS?
     answer:
@@ -1195,33 +1195,33 @@ items:
     passage: null
     stem:
     - type: paragraph
-      text: If a rectangle's length is increased by 6 meters and its width is decreased by 2 meters, its area does not change. If instead its length is decreased by 3 meters and its width is increased by 2 meters, its area also does not change.
+      text: If a rectangle's length is increased by 4 meters and its width is decreased by 2 meters, its area does not change. If instead its length is decreased by 2 meters and its width is increased by 2 meters, its area also does not change.
     - type: paragraph
       text: What is the area of the rectangle, in square meters?
     answer:
       kind: numeric
       accept:
-      - '72'
+      - '48'
       tolerance: null
       entry: sat
       unit: null
       near:
-      - value: '18'
+      - value: '14'
         trap: wrong-measure
         feedback: This is the sum of the length and width.
-      - value: '36'
+      - value: '28'
         trap: wrong-measure
         feedback: This is the perimeter.
-      - value: '12'
+      - value: '8'
         trap: wrong-measure
         feedback: This is the length. The area is length times width.
     explanation:
     - type: paragraph
-      text: \((l + 6)(w - 2) = lw\) gives \(6w - 2l = 12\).
+      text: \((l + 4)(w - 2) = lw\) gives \(4w - 2l = 8\).
     - type: paragraph
-      text: \((l - 3)(w + 2) = lw\) gives \(2l - 3w = 6\).
+      text: \((l - 2)(w + 2) = lw\) gives \(2l - 2w = 4\).
     - type: paragraph
-      text: Adding, \(3w = 18\), so \(w = 6\), \(l = 12\) and the area is 72.
+      text: Adding, \(2w = 12\), so \(w = 6\), \(l = 8\) and the area is 48.
     origin:
       kind: authored
       author: sonnet-5.6

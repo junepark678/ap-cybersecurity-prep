@@ -853,7 +853,7 @@ items:
       src: figures/nest.svg
       sha256: 057f70167d8f6414a23e25961de96eab402d33dc45d258c018e016be48986623
       alt: Right triangle ABC with segment DE drawn at right angles to AC.
-      long_description: The labelled points are A, C, B, D and E. Segment AE has no label. Segment EC has no label. Segment CB has no label. Segment BD has no label. Segment DA is labelled 5. Segment DE is labelled 3. Angle DEA is marked as a right angle. Angle BCA is marked as a right angle.
+      long_description: The labelled points are A, C, B, D and E. D lies on side AB and E lies on side AC of triangle ABC. Segment AE has no label. Segment EC has no label. Segment CB has no label. Segment BD has no label. Segment DA is labelled 5. Segment DE is labelled 3. Angle DEA is marked as a right angle. Angle BCA is marked as a right angle.
     - type: paragraph
       text: In the figure, \(AB = 20\). What is the length of \(BC\)?
     answer:
@@ -897,7 +897,7 @@ items:
       src: figures/light.svg
       sha256: 64045d3a503decef4090dfaf3a3f91f537e7a8da881f16e58c8ba9148866fe62
       alt: A vertical segment TF with two points A and B on level ground looking up at T.
-      long_description: The labelled points are A, B, F and T. Segment AB is labelled 12. Segment BF has no label. Segment FT has no label. Segment TA has no label. Segment TB has no label. Angle FAT is labelled 30°. Angle FBT is labelled 60°. Angle BFT is marked as a right angle.
+      long_description: The labelled points are A, B, F and T. B lies on segment AF. Segment AB is labelled 12. Segment BF has no label. Segment FT has no label. Segment TA has no label. Segment TB has no label. Angle FAT is labelled 30°. Angle FBT is labelled 60°. Angle BFT is marked as a right angle.
     - type: paragraph
       text: TF is a lighthouse on level ground, and lengths are in meters. What is the height TF?
     answer:
@@ -1161,7 +1161,7 @@ items:
       src: figures/two.svg
       sha256: 1464075eaa966095f4243da653af4292fb10bcbe4f41e843d4ef424331f4d4cd
       alt: Triangle ABC with a height from C to the bottom side AB.
-      long_description: The labelled points are A, D, B and C. Segment AD has no label. Segment DB has no label. Segment BC has no label. Segment CA has no label. Segment CD is labelled 6, drawn dashed. Angle DAC is labelled 45°. Angle CBD is labelled 30°. Angle BDC is marked as a right angle.
+      long_description: The labelled points are A, D, B and C. D lies on side AB of triangle ABC. Segment AD has no label. Segment DB has no label. Segment BC has no label. Segment CA has no label. Segment CD is labelled 6, drawn dashed. Angle DAC is labelled 45°. Angle CBD is labelled 30°. Angle BDC is marked as a right angle.
     - type: paragraph
       text: In triangle ABC, segment CD is a height. What is the length of AB?
     answer:
@@ -1217,7 +1217,7 @@ items:
       src: figures/cut.svg
       sha256: 19eb5c7b69ccff1a152f421ecb1d0e39f4439c04cb477ce3b19215f255fb3796
       alt: Right triangle ABC with segment AD from A to side CB.
-      long_description: The labelled points are C, A, B and D. Segment AC is labelled 12. Segment CD has no label. Segment DB is labelled 7. Segment BA has no label. Segment AD has no label. Angle ACD is marked as a right angle.
+      long_description: The labelled points are C, A, B and D. D lies on side CB of triangle ACB. Segment AC is labelled 12. Segment CD has no label. Segment DB is labelled 7. Segment BA has no label. Segment AD has no label. Angle ACD is marked as a right angle.
     - type: paragraph
       text: In right triangle ABC, \(CB = 16\). What is the length of \(AD\)?
     answer:
