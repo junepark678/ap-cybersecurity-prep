@@ -131,3 +131,441 @@ items:
     tex: 12 - 0.04S = 0 \Rightarrow S = 300
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: machine, hook: 'bc.u7_exponential:s05'}
+- id: bc-u7-exponential-model-s06
+  rev: 1
+  difficulty: easy
+  est_seconds: 60
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: figure
+    src: figures/log-line.svg
+    sha256: dc57ef16fa43568270f2020edb20ca1f2876a5532ea562797e25644b021f7683
+    alt: Graph of ln y against t made of straight segments, t from 0 to 6.
+    long_description: 'The graph of ln y against t runs straight from each point to the next: (0, 3), (5, 1).'
+    caption: The graph of ln y against t.
+  - type: paragraph
+    text: A quantity satisfies \(\frac{dy}{dt} = ky\) with \(y > 0\). The graph shows \(\ln y\) against \(t\).
+  - type: paragraph
+    text: What is \(k\)? Give a fraction or a decimal.
+  answer:
+    kind: numeric
+    accept:
+    - '-0.4'
+    tolerance: null
+    entry: plain
+    unit: null
+    near:
+    - value: '0.4'
+      trap: linear-growth
+      feedback: The line falls, so the constant is negative.
+    - value: '-2.5'
+      trap: wrong-ratio
+      feedback: This is the change in \(t\) divided by the change in \(\ln y\). It is the other way round.
+    - value: '-2'
+      trap: time-scale
+      feedback: This is the change in \(\ln y\). Divide it by the 5 units of time.
+  explanation:
+  - type: paragraph
+    text: \(\ln y = \ln y(0) + kt\), so \(k\) is the slope, \(\frac{1 - 3}{5} = -0.4\).
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: machine
+    hook: bc.u7_exponential:s06
+- id: bc-u7-exponential-model-s07
+  rev: 1
+  difficulty: easy
+  est_seconds: 60
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: figure
+    src: figures/doubling.svg
+    sha256: 98c34f40c68673b1fb3a08bfd3f82c4f9b59bd1b9211af5c56693f63c01f7412
+    alt: A rising curve through (0, 2), (3, 4) and (6, 8).
+    long_description: The curve rises more and more steeply through the marked points (0, 2), (3, 4) and (6, 8).
+    caption: The graph of y.
+  - type: paragraph
+    text: The graph shows a quantity \(y\) that changes at a rate proportional to \(y\).
+  - type: paragraph
+    text: Which equation does it satisfy?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - type: math-inline
+        tex: \frac{dy}{dt} = \frac{\ln 2}{3}\,y
+      feedback: \(y\) doubles every 3 units, so \(e^{3k} = 2\).
+    - id: b
+      correct: false
+      trap: linear-growth
+      content:
+      - type: math-inline
+        tex: \frac{dy}{dt} = \frac{2}{3}\,y
+      feedback: A rate of 2/3 of y per unit would do more than double y in 3 units.
+    - id: c
+      correct: false
+      trap: time-scale
+      content:
+      - type: math-inline
+        tex: \frac{dy}{dt} = 3\ln 2 \cdot y
+      feedback: \(e^{3k} = 2\) gives \(k = \frac{\ln 2}{3}\).
+    - id: d
+      correct: false
+      trap: time-scale
+      content:
+      - type: math-inline
+        tex: \frac{dy}{dt} = \ln 2 \cdot y
+      feedback: This doubles \(y\) every unit of time, not every 3.
+  explanation:
+  - type: paragraph
+    text: Read a doubling time from the marked points.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: machine
+    hook: bc.u7_exponential:s07
+- id: bc-u7-exponential-model-s08
+  rev: 1
+  difficulty: easy
+  est_seconds: 60
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: paragraph
+    text: A quantity \(y\) has the values 16, 24, 36 and 54 at \(t = 0, 1, 2, 3\).
+  - type: paragraph
+    text: Which reason shows that these values fit a solution of \(\frac{dy}{dt} = ky\)?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - type: paragraph
+        text: Each equal step in \(t\) multiplies \(y\) by the same factor, 1.5.
+      feedback: A solution \(y = Ce^{kt}\) is multiplied by \(e^{k}\) in each unit of time.
+    - id: b
+      correct: false
+      trap: linear-growth
+      content:
+      - type: paragraph
+        text: The value of \(y\) rises in every step, and it rises faster when it is larger.
+      feedback: Many functions do both, among them a square of t.
+    - id: c
+      correct: false
+      trap: linear-growth
+      content:
+      - type: paragraph
+        text: The differences 8, 12 and 18 increase, so the growth is exponential.
+      feedback: Increasing differences also come from a quadratic. Their ratios are what matter.
+    - id: d
+      correct: false
+      trap: wrong-ratio
+      content:
+      - type: paragraph
+        text: All the values are positive and none is zero, as for an exponential.
+      feedback: This holds for many other functions.
+  explanation:
+  - type: paragraph
+    text: Test the ratios of values at equal steps.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: blind
+- id: bc-u7-exponential-model-s09
+  rev: 1
+  difficulty: medium
+  est_seconds: 110
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: paragraph
+    text: A quantity satisfies \(\frac{dy}{dt} = ky\) with \(y(0) = 40\). At \(t = 0\) it grows at 6 units per hour.
+  - type: paragraph
+    text: After how many hours does it grow at 12 units per hour? Give a decimal to three places.
+  answer:
+    kind: numeric
+    accept:
+    - '4.621'
+    tolerance: '0.001'
+    entry: plain
+    unit: null
+    near:
+    - value: '6.667'
+      trap: linear-growth
+      feedback: This takes the rate to double when \(y\) has grown by 40 at 6 per hour. The rate is not constant.
+  explanation:
+  - type: paragraph
+    text: \(k = \frac{6}{40} = 0.15\). The rate doubles when \(y\) does, after \(\frac{\ln 2}{0.15} \approx 4.621\) hours.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: machine
+    hook: bc.u7_exponential:s09
+- id: bc-u7-exponential-model-s10
+  rev: 1
+  difficulty: medium
+  est_seconds: 70
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: paragraph
+    text: \(A\) and \(B\) are positive, each satisfies \(\frac{dy}{dt} = 0.3y\), and \(A(0) = 3B(0)\).
+  - type: paragraph
+    text: Which argument shows that \(A(t) = 3B(t)\) at every time?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - type: paragraph
+        text: Both are their starting values multiplied by the same factor, \(e^{0.3t}\).
+      feedback: So the ratio at any time is the ratio at the start.
+    - id: b
+      correct: false
+      trap: linear-growth
+      content:
+      - type: paragraph
+        text: Both rates are \(0.3y\), so \(A\) and \(B\) always change by the same amount.
+      feedback: The amounts differ, since the two values differ.
+    - id: c
+      correct: false
+      trap: ignored-level
+      content:
+      - type: paragraph
+        text: \(A\) starts three times as high and so it stays three times as high, as any quantity does.
+      feedback: Under \(\frac{dy}{dt} = -0.3y + 6\) the ratio changes.
+    - id: d
+      correct: false
+      trap: linear-growth
+      content:
+      - type: paragraph
+        text: The difference \(A - B\) stays equal to \(2B(0)\), which gives the ratio.
+      feedback: The difference grows like \(e^{0.3t}\) as well.
+  explanation:
+  - type: paragraph
+    text: \(A = 3B(0)e^{0.3t} = 3B\).
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: blind
+- id: bc-u7-exponential-model-s11
+  rev: 1
+  difficulty: medium
+  est_seconds: 100
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: paragraph
+    text: A substance decays at a rate proportional to its amount and has a half-life of 5 hours.
+  - type: paragraph
+    text: What percent of the amount present is lost in one hour? Give a decimal to three places.
+  answer:
+    kind: numeric
+    accept:
+    - '12.945'
+    tolerance: '0.001'
+    entry: plain
+    unit: null
+    near:
+    - value: '10'
+      trap: linear-growth
+      feedback: This shares the 50 percent equally over 5 hours. Each hour takes the same fraction of what is left.
+    - value: '13.863'
+      trap: wrong-ratio
+      feedback: This is \(100 \cdot \frac{\ln 2}{5}\), the rate at an instant. Over a whole hour the amount falls less.
+  explanation:
+  - type: paragraph
+    text: One hour leaves \(2^{-1/5}\) of the amount, so the loss is \(100\left(1 - 2^{-1/5}\right) \approx 12.945\) percent.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: machine
+    hook: bc.u7_exponential:s11
+- id: bc-u7-exponential-model-s12
+  rev: 1
+  difficulty: medium
+  est_seconds: 90
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: paragraph
+    text: \(y\) satisfies \(\frac{dy}{dt} = ky\) with \(y(0) = 5\) and \(y'(0) = 2\).
+  - type: paragraph
+    text: What is \(y''(0)\)? Give a fraction or a decimal.
+  answer:
+    kind: numeric
+    accept:
+    - '0.8'
+    tolerance: null
+    entry: plain
+    unit: null
+    near:
+    - value: '2'
+      trap: linear-growth
+      feedback: This is \(y'(0)\). Differentiating again gives another factor \(k = 0.4\).
+    - value: '0.16'
+      trap: wrong-ratio
+      feedback: This is \(k^{2}\). Multiply it by \(y(0) = 5\).
+  explanation:
+  - type: paragraph
+    text: \(k = \frac{2}{5}\), and \(y'' = k y' = 0.4 \cdot 2 = 0.8\).
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: machine
+    hook: bc.u7_exponential:s12
+- id: bc-u7-exponential-model-s13
+  rev: 1
+  difficulty: hard
+  est_seconds: 120
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: figure
+    src: figures/proportion.svg
+    sha256: e29881c7a00a4288cc19e7a4e1ed754703dd971d8ce6db765be7b50486795143
+    alt: Graph of dy/dt against y made of straight segments, y from 0 to 8.
+    long_description: 'The graph of dy/dt against y runs straight from each point to the next: (0, 0), (8, 2).'
+    caption: The graph of dy/dt against y.
+  - type: paragraph
+    text: The graph shows \(\frac{dy}{dt}\) against \(y\), with \(t\) in days.
+  - type: paragraph
+    text: After how many days is \(y\) three times its starting value? Give a decimal to three places.
+  answer:
+    kind: numeric
+    accept:
+    - '4.394'
+    tolerance: '0.001'
+    entry: plain
+    unit: null
+    near:
+    - value: '8'
+      trap: linear-growth
+      feedback: This takes the rate to stay at its first value. It grows with \(y\), so tripling takes less time.
+    - value: '0.275'
+      trap: time-scale
+      feedback: This is \(0.25 \ln 3\). The time is \(\ln 3\) divided by \(k\).
+  explanation:
+  - type: paragraph
+    text: The line gives \(k = \frac{2}{8}\), so \(t = \frac{\ln 3}{0.25} \approx 4.394\).
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: machine
+    hook: bc.u7_exponential:s13
+- id: bc-u7-exponential-model-s14
+  rev: 1
+  difficulty: hard
+  est_seconds: 160
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: paragraph
+    text: A cup stands in a room of constant temperature, and its temperature obeys Newton's law of cooling. The table gives three readings.
+  - type: table
+    columns:
+    - minutes
+    - \(0\)
+    - \(10\)
+    - \(20\)
+    rows:
+    - - degrees
+      - \(90\)
+      - \(66\)
+      - \(54\)
+  - type: paragraph
+    text: What is the temperature of the room, in degrees?
+  answer:
+    kind: numeric
+    accept:
+    - '42'
+    tolerance: null
+    entry: plain
+    unit: null
+    near:
+    - value: '48'
+      trap: ignored-level
+      feedback: 'This continues one step: \(54 - 6\). The differences keep halving after that too.'
+    - value: '30'
+      trap: linear-growth
+      feedback: This lets the fall of 12 go on for two more steps. The falls halve each time.
+  explanation:
+  - type: paragraph
+    text: 'The excess over the room temperature \(R\) is multiplied by one factor: \((66 - R)^{2} = (90 - R)(54 - R)\), so \(R = 42\).'
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: machine
+    hook: bc.u7_exponential:s14
+- id: bc-u7-exponential-model-s15
+  rev: 1
+  difficulty: hard
+  est_seconds: 150
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: paragraph
+    text: A drug in the blood has the amount \(Q(t) = 100\left(e^{-0.1t} - e^{-0.2t}\right)\) milligrams, \(t\) hours after it is taken.
+  - type: paragraph
+    text: When is the amount greatest? Give a decimal to three places.
+  answer:
+    kind: numeric
+    accept:
+    - '6.931'
+    tolerance: '0.001'
+    entry: plain
+    unit: null
+    near:
+    - value: '0.693'
+      trap: time-scale
+      feedback: This is \(\ln 2\). The exponents give \(e^{0.1t} = 2\), so \(t = 10\ln 2\).
+    - value: '13.863'
+      trap: wrong-ratio
+      feedback: This solves \(e^{0.1t} = 4\). \(Q'(t) = 0\) gives \(e^{0.1t} = \frac{0.2}{0.1} = 2\).
+  explanation:
+  - type: paragraph
+    text: \(Q'(t) = 0\) when \(0.1e^{-0.1t} = 0.2e^{-0.2t}\), so \(e^{0.1t} = 2\).
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: machine
+    hook: bc.u7_exponential:s15
