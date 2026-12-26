@@ -447,7 +447,7 @@ items:
         'trap': 'second-ratio'
         'feedback': 'This divides y″(t) by x″(t) instead.'
       - 'value': '1/4'
-        'feedback': 'This solves 9t/10 = 5/18. The second derivative is 10/(9t), with t below.'
+        'feedback': 'This solves 10t/9 = 5/18. The second derivative is 10/(9t), with t below.'
     'explanation':
     - 'type': 'paragraph'
       'text': '\(\dfrac{dy}{dx} = \dfrac{5t^{2}}{3}\), so \(\dfrac{d^{2}y}{dx^{2}} = \dfrac{10t/3}{3t^{2}} = \dfrac{10}{9t}\), which is \(\dfrac{5}{18}\) at \(t = 4\).'
