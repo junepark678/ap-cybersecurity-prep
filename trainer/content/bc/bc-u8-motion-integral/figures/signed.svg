@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="426" height="470" viewBox="0 0 426 470" role="img" font-family="sans-serif" font-size="12">
+<title>A velocity graph</title>
+<defs><clipPath id="plot"><rect x="46" y="30" width="360" height="400"/></clipPath><pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="6" stroke="#555555" stroke-width="1.2"/></pattern></defs>
+<rect width="426" height="470" fill="#ffffff"/>
+<g id="frame" data-kind="function-graph" data-xmin="0" data-xmax="9" data-ymin="-3" data-ymax="7" data-left="46" data-top="30" data-scale="40" data-step="1">
+<g class="grid" stroke="#d0d0d0" stroke-width="0.6">
+<line x1="46" y1="30" x2="46" y2="430"/>
+<line x1="86" y1="30" x2="86" y2="430"/>
+<line x1="126" y1="30" x2="126" y2="430"/>
+<line x1="166" y1="30" x2="166" y2="430"/>
+<line x1="206" y1="30" x2="206" y2="430"/>
+<line x1="246" y1="30" x2="246" y2="430"/>
+<line x1="286" y1="30" x2="286" y2="430"/>
+<line x1="326" y1="30" x2="326" y2="430"/>
+<line x1="366" y1="30" x2="366" y2="430"/>
+<line x1="406" y1="30" x2="406" y2="430"/>
+<line x1="46" y1="430" x2="406" y2="430"/>
+<line x1="46" y1="390" x2="406" y2="390"/>
+<line x1="46" y1="350" x2="406" y2="350"/>
+<line x1="46" y1="310" x2="406" y2="310"/>
+<line x1="46" y1="270" x2="406" y2="270"/>
+<line x1="46" y1="230" x2="406" y2="230"/>
+<line x1="46" y1="190" x2="406" y2="190"/>
+<line x1="46" y1="150" x2="406" y2="150"/>
+<line x1="46" y1="110" x2="406" y2="110"/>
+<line x1="46" y1="70" x2="406" y2="70"/>
+<line x1="46" y1="30" x2="406" y2="30"/>
+</g>
+<g class="axes" stroke="#111111" stroke-width="1.4" fill="none">
+<line x1="46" y1="310" x2="406" y2="310"/>
+<line x1="46" y1="30" x2="46" y2="430"/>
+<rect x="46" y="30" width="360" height="400" stroke-width="1"/>
+</g>
+<g class="ticks" fill="#111111" text-anchor="middle">
+<text x="46" y="446">0</text>
+<text x="86" y="446">1</text>
+<text x="126" y="446">2</text>
+<text x="166" y="446">3</text>
+<text x="206" y="446">4</text>
+<text x="246" y="446">5</text>
+<text x="286" y="446">6</text>
+<text x="326" y="446">7</text>
+<text x="366" y="446">8</text>
+<text x="406" y="446">9</text>
+<text x="38" y="434" text-anchor="end">−3</text>
+<text x="38" y="394" text-anchor="end">−2</text>
+<text x="38" y="354" text-anchor="end">−1</text>
+<text x="38" y="314" text-anchor="end">0</text>
+<text x="38" y="274" text-anchor="end">1</text>
+<text x="38" y="234" text-anchor="end">2</text>
+<text x="38" y="194" text-anchor="end">3</text>
+<text x="38" y="154" text-anchor="end">4</text>
+<text x="38" y="114" text-anchor="end">5</text>
+<text x="38" y="74" text-anchor="end">6</text>
+<text x="38" y="34" text-anchor="end">7</text>
+<text x="226" y="463" font-style="italic">t</text>
+<text x="12" y="230" font-style="italic">y</text>
+</g>
+<g clip-path="url(#plot)">
+<polyline class="curve" data-curve="v" data-expr="" fill="none" stroke="#111111" stroke-width="2.2" points="46,70 126,70 206,390 286,390"/>
+</g>
+<text class="curve-label" x="86" y="54" text-anchor="start" fill="#111111" font-style="italic">y = v(t)</text>
+</g>
+</svg>

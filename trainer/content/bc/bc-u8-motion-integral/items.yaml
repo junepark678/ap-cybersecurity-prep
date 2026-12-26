@@ -333,3 +333,363 @@ items:
   check:
     kind: machine
     hook: bc.u8_motion_integral:s08
+- id: bc-u8-motion-integral-s09
+  rev: 1
+  difficulty: easy
+  est_seconds: 90
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: table
+    columns:
+    - \(t\) (seconds)
+    - \(v(t)\) (meters per second)
+    rows:
+    - - '0'
+      - '5'
+    - - '2'
+      - '3'
+    - - '5'
+      - '-5'
+    - - '9'
+      - '-7'
+  - type: paragraph
+    text: A particle moves along the \(x\)-axis with continuous velocity \(v(t)\). Use a trapezoidal sum with the three subintervals in the table to estimate its displacement, in meters, from \(t = 0\) to \(t = 9\).
+  answer:
+    kind: numeric
+    accept:
+    - '-19'
+    tolerance: null
+    entry: plain
+    unit: null
+    near:
+    - value: '44'
+      trap: distance-for-displacement
+      feedback: This is the estimate of the distance, with every part counted as positive. Displacement keeps the signs.
+    - value: '19'
+      feedback: The particle moves mostly to the left, so the displacement is negative.
+  explanation:
+  - type: paragraph
+    text: The trapezoids give \(\frac{2}{2}(5 + 3) + \frac{3}{2}(3 - 5) + \frac{4}{2}(-5 - 7) = 8 - 3 - 24 = -19\).
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: machine
+    hook: bc.u8_motion_integral:s09
+- id: bc-u8-motion-integral-s10
+  rev: 1
+  difficulty: easy
+  est_seconds: 80
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: figure
+    src: figures/halves.svg
+    sha256: 3dd8a17773a3993423d7a3c6c0161aabb25d43e2128052d39b5c8559b76467e6
+    alt: A velocity graph made of line segments, level at first, then below the axis, then rising.
+    long_description: The graph of v is drawn through the points (0, 3), (4, 3), (5, -5), (7, -5) and (8, 5), with straight segments.
+    caption: The velocity v(t). The horizontal axis shows the time t.
+  - type: paragraph
+    text: A particle moves along a line with the velocity \(v(t)\) shown for \(0 \le t \le 8\). In which half of this time does it travel farther?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: false
+      trap: distance-for-displacement
+      content:
+      - type: paragraph
+        text: From \(t = 0\) to \(t = 4\).
+      feedback: From 4 to 8 the position changes by only \(-11\), but the particle goes on, back and on again, about 14.6 in all against 12.
+    - id: b
+      correct: true
+      content:
+      - type: paragraph
+        text: From \(t = 4\) to \(t = 8\).
+      feedback: Counting every area as positive gives about 14.6, against 12 in the first half.
+    - id: c
+      correct: false
+      content:
+      - type: paragraph
+        text: It travels the same distance in each half.
+      feedback: 'The areas between the graph and the axis differ: 12 and about 14.6.'
+    - id: d
+      correct: false
+      trap: initial-position
+      content:
+      - type: paragraph
+        text: This cannot be told without its starting position.
+      feedback: Distance comes from the velocity alone.
+  explanation:
+  - type: paragraph
+    text: The distance is the area between the graph and the \(t\)-axis. It is 12 from 0 to 4 and \(\frac{117}{8}\) from 4 to 8.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: machine
+    hook: bc.u8_motion_integral:s10
+- id: bc-u8-motion-integral-s11
+  rev: 1
+  difficulty: medium
+  est_seconds: 90
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: figure
+    src: figures/signed.svg
+    sha256: 1f734e21ab03ed1ab21d81dd78faa3f6a6031d55af8fb5bc11e6c744179ccffa
+    alt: A velocity graph that is level, falls through zero and is level again below the axis.
+    long_description: The graph of v is drawn through the points (0, 6), (2, 6), (4, -2) and (6, -2), with straight segments.
+    caption: The velocity v(t). The horizontal axis shows the time t.
+  - type: paragraph
+    text: A particle moves along the \(x\)-axis with the velocity \(v(t)\) shown, and \(x(0) = -5\). What is \(x(6)\)?
+  answer:
+    kind: numeric
+    accept:
+    - '7'
+    tolerance: null
+    entry: plain
+    unit: null
+    near:
+    - value: '12'
+      trap: initial-position
+      feedback: This is the change in position. Add it to the position at \(t = 0\).
+    - value: '16'
+      trap: distance-for-displacement
+      feedback: This adds the distance to \(x(0)\). Area below the axis moves the particle back.
+  explanation:
+  - type: paragraph
+    text: The signed area from 0 to 6 is \(12 + 4 - 4 = 12\), so \(x(6) = -5 + 12 = 7\).
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: machine
+    hook: bc.u8_motion_integral:s11
+- id: bc-u8-motion-integral-s12
+  rev: 1
+  difficulty: medium
+  est_seconds: 90
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: paragraph
+    text: Particles A and B move along the \(x\)-axis. A starts at \(x = 0\) with velocity \(2t\). B starts at \(x = 28\) with constant velocity 3. At what time \(t > 0\) does A reach B?
+  answer:
+    kind: numeric
+    accept:
+    - '7'
+    tolerance: null
+    entry: plain
+    unit: null
+    near:
+    - value: 3/2
+      feedback: This is when the two velocities are equal. A reaches B when their positions are equal.
+    - value: '-4'
+      feedback: This solves \(t^{2} = 28 + 3t\), but takes the time before the start.
+  explanation:
+  - type: paragraph
+    text: The positions are \(t^{2}\) and \(28 + 3t\). From \(t^{2} - 3t - 28 = 0\), \(t = 7\).
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: machine
+    hook: bc.u8_motion_integral:s12
+- id: bc-u8-motion-integral-s13
+  rev: 1
+  difficulty: medium
+  est_seconds: 90
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: paragraph
+    text: A particle moves along the \(x\)-axis with continuous velocity \(v(t)\) and starts at \(x = 0\). The table gives two integrals.
+  - type: table
+    columns:
+    - Interval \([a, b]\)
+    - \(\int_{a}^{b} v(t)\,dt\)
+    rows:
+    - - \([0, 2]\)
+      - '6'
+    - - \([2, 5]\)
+      - '-9'
+  - type: paragraph
+    text: Which shows that the particle is at \(x = 0\) again at some time in \((2, 5)\)?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: false
+      trap: turn-missed
+      content:
+      - type: paragraph
+        text: Its velocity is first positive and later negative, so it turns and comes back to where it started.
+      feedback: Turning back does not mean getting back. A short return would stop short of 0.
+    - id: b
+      correct: false
+      trap: distance-for-displacement
+      content:
+      - type: paragraph
+        text: From \(t = 2\) to \(t = 5\) it travels at least 9, more than its 6 from the start, so it reaches 0.
+      feedback: A particle can travel far without coming nearer its start. What matters is where it is.
+    - id: c
+      correct: false
+      trap: average-confused
+      content:
+      - type: paragraph
+        text: Its average velocity from 0 to 5 is negative, so at some time it must have crossed back over 0.
+      feedback: That says it ends to the left of 0, and nothing about having been to the right.
+    - id: d
+      correct: true
+      content:
+      - type: paragraph
+        text: Its position is continuous, is 6 at \(t = 2\) and \(-3\) at \(t = 5\), and so takes 0 between.
+      feedback: A continuous position cannot pass from 6 to \(-3\) without being 0.
+  explanation:
+  - type: paragraph
+    text: \(x(2) = 6\) and \(x(5) = 6 - 9 = -3\). The position is continuous, so by the Intermediate Value Theorem it is 0 somewhere in \((2, 5)\).
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: blind
+- id: bc-u8-motion-integral-s14
+  rev: 1
+  difficulty: hard
+  est_seconds: 150
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: paragraph
+    text: Particle A starts at \(x = 0\) with velocity \(2t\). Particle B starts at \(x = 16\) with constant velocity 6. Until A reaches B, what is the greatest distance between them?
+  answer:
+    kind: numeric
+    accept:
+    - '25'
+    tolerance: null
+    entry: plain
+    unit: null
+    near:
+    - value: '16'
+      feedback: This is the distance at the start. B is faster until \(t = 3\), so the gap still grows.
+    - value: '9'
+      trap: initial-position
+      feedback: This is how much the gap grows by \(t = 3\). Add the 16 units it starts with.
+    - value: '3'
+      feedback: This is the time when the gap is greatest, not the gap.
+  explanation:
+  - type: paragraph
+    text: The gap is \(16 + 6t - t^{2}\). Its rate, \(6 - 2t\), is zero at \(t = 3\), where the gap is 25.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: machine
+    hook: bc.u8_motion_integral:s14
+- id: bc-u8-motion-integral-s15
+  rev: 1
+  difficulty: hard
+  est_seconds: 120
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: figure
+    src: figures/chase.svg
+    sha256: 3870765059c9df56538e5321f72877cae84b12051a063ad2558024cf30bc78cd
+    alt: The velocity graphs of particles A and B, with A above B.
+    long_description: The velocity of A is drawn through the points (0, 2), (2, 4) and (5, 4). The velocity of B, dashed, is level at 1 from t = 0 to t = 5.
+    caption: The velocities of A (solid) and B (dashed). The horizontal axis shows the time t.
+  - type: paragraph
+    text: Particles A and B move in the same direction along a line, with \(t\) in seconds. At \(t = 0\), B is 10 units ahead of A. Which shows that A has passed B by \(t = 5\)?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: false
+      content:
+      - type: paragraph
+        text: The area under the graph of A from \(t = 0\) to \(t = 5\) is 18, which is more than the head start of 10.
+      feedback: B moves as well. That area is how far A goes, not how much it gains on B.
+    - id: b
+      correct: true
+      content:
+      - type: paragraph
+        text: The area between the two graphs from \(t = 0\) to \(t = 5\) is 13, which is more than 10.
+      feedback: That area is what A gains on B, and it exceeds the head start.
+    - id: c
+      correct: false
+      content:
+      - type: paragraph
+        text: The graph of A lies above the graph of B for all of the 5 seconds, so A gains on B.
+      feedback: True, and gaining is not passing. A has to gain more than 10.
+    - id: d
+      correct: false
+      trap: average-confused
+      content:
+      - type: paragraph
+        text: At \(t = 5\) the velocity of A is 4, and \(4 \cdot 5 = 20\), which is more than 10.
+      feedback: A did not move at 4 the whole time, and B moves too.
+  explanation:
+  - type: paragraph
+    text: A gains \(\int_{0}^{5} (v_{A} - v_{B})\,dt = 4 + 9 = 13\) units on B, more than the 10 units it starts behind.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: blind
+- id: bc-u8-motion-integral-s16
+  rev: 1
+  difficulty: hard
+  est_seconds: 160
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: paragraph
+    text: A particle moves along the \(x\)-axis with velocity \(v(t) = t^{2} - 4t + k\), where \(k\) is a constant. At \(t = 3\) it is back where it was at \(t = 0\). What total distance does it travel from \(t = 0\) to \(t = 3\)?
+  answer:
+    kind: numeric
+    accept:
+    - 8/3
+    tolerance: '0.001'
+    entry: plain
+    unit: null
+    near:
+    - value: '0'
+      trap: distance-for-displacement
+      feedback: This is the displacement. The particle goes out and comes back.
+    - value: 4/3
+      trap: turn-missed
+      feedback: This counts only one of the two legs. The particle goes out and comes back.
+    - value: '3'
+      feedback: This is the value of \(k\).
+  explanation:
+  - type: paragraph
+    text: \(\int_{0}^{3} v\,dt = 3k - 9 = 0\) gives \(k = 3\). Then \(v = (t - 1)(t - 3)\), which changes sign at 1. The distance is \(\frac{4}{3} + \frac{4}{3} = \frac{8}{3}\).
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: machine
+    hook: bc.u8_motion_integral:s16

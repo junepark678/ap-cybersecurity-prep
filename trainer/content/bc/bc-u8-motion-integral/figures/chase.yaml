@@ -1,0 +1,38 @@
+schema_version: 1
+id: chase
+kind: function-graph
+title: Two velocity graphs
+x_title: t
+window:
+  x:
+  - 0
+  - 5
+  y:
+  - 0
+  - 6
+grid:
+  step: 1
+curves:
+- id: a
+  data:
+  - - 0
+    - 2
+  - - 2
+    - 4
+  - - 5
+    - 4
+  label:
+    text: A
+    x: '3.5'
+    y: '4.4'
+- id: b
+  style: dashed
+  data:
+  - - 0
+    - 1
+  - - 5
+    - 1
+  label:
+    text: B
+    x: '3.5'
+    y: '1.4'
