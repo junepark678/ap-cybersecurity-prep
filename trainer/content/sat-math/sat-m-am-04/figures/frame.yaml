@@ -1,0 +1,34 @@
+schema_version: 1
+id: frame
+kind: geometry
+title: A painting in a frame
+scale: 26
+to_scale: false
+points:
+  - {id: A, x: 0, y: 0}
+  - {id: B, x: 11, y: 0}
+  - {id: C, x: 11, y: 9}
+  - {id: D, x: 0, y: 9}
+  - {id: E, x: 1.5, y: 1.5}
+  - {id: F, x: 9.5, y: 1.5}
+  - {id: G, x: 9.5, y: 7.5}
+  - {id: H, x: 1.5, y: 7.5}
+  - {id: I, x: 5.5, y: 0}
+  - {id: J, x: 5.5, y: 1.5}
+  - {id: K, x: 0, y: 4.5}
+  - {id: L, x: 1.5, y: 4.5}
+segments:
+  - {from: A, to: I}
+  - {from: I, to: B}
+  - {from: B, to: C}
+  - {from: C, to: D}
+  - {from: D, to: K}
+  - {from: K, to: A}
+  - {from: E, to: J}
+  - {from: J, to: F, label: "10"}
+  - {from: F, to: G, label: "8"}
+  - {from: G, to: H}
+  - {from: H, to: L}
+  - {from: L, to: E}
+  - {from: I, to: J, label: "x", style: dashed}
+  - {from: K, to: L, label: "x", style: dashed}

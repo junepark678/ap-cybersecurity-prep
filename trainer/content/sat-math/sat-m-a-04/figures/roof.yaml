@@ -1,0 +1,10 @@
+schema_version: 1
+id: roof
+kind: function-graph
+title: Graphs of two equations
+window: {x: [-3, 9], y: [-2, 9]}
+grid: {step: 1}
+scale: 32
+curves:
+  - {id: one, expr: '2*x+2', domain: [-2, 3.5]}
+  - {id: two, expr: '8-x', domain: [-1, 9]}

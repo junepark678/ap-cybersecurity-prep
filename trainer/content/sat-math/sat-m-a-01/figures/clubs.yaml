@@ -1,0 +1,11 @@
+schema_version: 1
+id: clubs
+kind: bar-graph
+scale: 6
+title: Two school clubs
+x_label: Club
+y_label: Students
+y: {min: 0, max: 48, step: 6}
+categories: [Chess, Art]
+series:
+  - {id: members, label: Students, values: [42, 18]}

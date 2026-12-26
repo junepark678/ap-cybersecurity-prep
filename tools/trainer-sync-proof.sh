@@ -54,4 +54,13 @@ echo "logs and screenshots: $RUN/out"
 exec 8>"$LOCK"
 flock 8
 node "$ROOT/app/desktop-smoke/trainer-sync.mjs" --apk "$BUILDS/app-x86_64-dev.apk" --appdir "$RUN/scratch/appimage/squashfs-root" \
-  ${RELEASE[0]:+--release-apk "${RELEASE[0]}"} --kit "$KIT" --image "$IMAGE" --syncthing-apk "$SYNCTHING_APK" --scratch "$RUN/scratch" --out "$RUN/out" "$@" 8>&-
+  ${RELEASE[0]:+--release-apk "${RELEASE[0]}"} --kit "$KIT" --image "$IMAGE" --syncthing-apk "$SYNCTHING_APK" --scratch "$RUN/scratch" --out "$RUN/out" "$@" 8>&- &
+NODE=$!
+# A signal to this script is passed on, and the lock and the scratch directory stay until the run has cleaned up.
+trap 'kill -TERM "$NODE" 2>/dev/null || true' HUP INT TERM
+while :; do
+  STATUS=0
+  wait "$NODE" || STATUS=$?
+  kill -0 "$NODE" 2>/dev/null || break
+done
+exit "$STATUS"

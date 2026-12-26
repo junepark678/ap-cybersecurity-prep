@@ -1,0 +1,9 @@
+schema_version: 1
+id: low
+kind: function-graph
+title: Graph of a linear equation
+window: {x: [-8, 4], y: [-6, 3]}
+grid: {step: 1}
+scale: 32
+curves:
+  - {id: line, expr: '-(1/2)*x-3', domain: [-8, 4]}

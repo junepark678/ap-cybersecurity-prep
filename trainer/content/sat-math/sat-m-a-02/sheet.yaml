@@ -42,3 +42,60 @@ traps:
     right: 'Say what the number you have means before you answer with it.'
 checks: [sat-m-a-02-s02, sat-m-a-02-s04]
 see_also: []
+more:
+  - level: easy
+    prompt:
+      - {type: paragraph, text: 'The function \(f\) is defined by \(f(x) = 9 - 4x\). Which point lies on the graph of \(y = f(x)\)?'}
+      - {type: paragraph, text: '1. \((5, 1)\)'}
+      - {type: paragraph, text: '2. \((2, 1)\)'}
+      - {type: paragraph, text: '3. \((9, 0)\)'}
+      - {type: paragraph, text: '4. \((0, -4)\)'}
+    steps:
+      - do: [{type: paragraph, text: 'Read a point as (input, output): put the first number in and see whether the second comes out.'}]
+        why: 'A point is on the graph only when its second number is the value at its first.'
+      - do: [{type: paragraph, text: '\(f(5) = -11\), not 1. \(f(2) = 1\), so \((2, 1)\) fits. \(f(9) = -27\), not 0: 9 is the value at 0, not an input. \(f(0) = 9\), not \(-4\): \(-4\) is the change for each step.'}]
+        why: 'The other three use the right numbers in the wrong places.'
+    answer: [{type: paragraph, text: '\((2, 1)\)'}]
+  - level: medium
+    prompt:
+      - {type: paragraph, text: 'The graph of a linear function passes through quadrants I, II and IV, and not through quadrant III. Which equation could define the function?'}
+      - {type: paragraph, text: '1. \(f(x) = 2x + 5\)'}
+      - {type: paragraph, text: '2. \(f(x) = 2x - 5\)'}
+      - {type: paragraph, text: '3. \(f(x) = -2x - 5\)'}
+      - {type: paragraph, text: '4. \(f(x) = -2x + 5\)'}
+    steps:
+      - do: [{type: paragraph, text: 'Sketch a line through upper left (II), upper right (I) and lower right (IV).'}]
+        why: 'It goes from II to IV, so it falls, and it passes above the origin.'
+      - do: [{type: paragraph, text: 'A falling line needs a negative slope, which rules out 1 and 2. Passing above the origin needs a positive value at 0, which rules out 3.'}]
+        why: 'Two signs decide: the slope and the value at 0.'
+    answer: [{type: paragraph, text: '\(f(x) = -2x + 5\)'}]
+  - level: hard
+    prompt:
+      - {type: paragraph, text: 'The function \(f\) is linear, and \(f(1) = 3\). The graph of \(y = f(x) + x\) passes through \((4, 16)\). What is the value of \(f(10)\)?'}
+      - {type: paragraph, text: '1. 30'}
+      - {type: paragraph, text: '2. 42'}
+      - {type: paragraph, text: '3. 40'}
+      - {type: paragraph, text: '4. 27'}
+    steps:
+      - do: [{type: paragraph, text: 'Read the point on the right graph: \(f(4) + 4 = 16\), so \(f(4) = 12\).'}]
+        why: 'The 16 belongs to the sum, not to f.'
+      - do: [{type: paragraph, text: 'The slope of f is \((12 - 3) \div (4 - 1) = 3\), so \(f(10) = 3 + 9 \cdot 3 = 30\).'}]
+        why: 'From 1 to 10 there are 9 steps.'
+      - do: [{type: paragraph, text: 'The others: 42 takes 16 as \(f(4)\). 40 is \(f(10) + 10\), the value on the other graph. 27 leaves out \(f(1)\).'}]
+        why: 'Keep track of which function each number belongs to.'
+    answer: [{type: paragraph, text: '30'}]
+  - level: hard
+    prompt:
+      - {type: paragraph, text: 'The function \(f\) is linear, and \(f(1) \cdot f(5) < 0\). Which of these must be true?'}
+      - {type: paragraph, text: '1. \(f(3) = 0\)'}
+      - {type: paragraph, text: '2. \(f(3) > 0\)'}
+      - {type: paragraph, text: '3. \(f(x) = 0\) for some \(x\) between 1 and 5.'}
+      - {type: paragraph, text: '4. \(f\) is a decreasing function.'}
+    steps:
+      - do: [{type: paragraph, text: 'A product below 0 means that one value is positive and the other negative.'}]
+        why: 'It does not say which is which.'
+      - do: [{type: paragraph, text: 'The line goes from one side of the x-axis to the other between \(x = 1\) and \(x = 5\), so it is zero somewhere there.'}]
+        why: 'A line has no jumps.'
+      - do: [{type: paragraph, text: 'Try two lines. \(f(x) = x - 2\) rises and has its zero at 2, so 1 and 4 can fail: \(f(3) = 1\) is not 0. \(f(x) = 2 - x\) gives \(f(3) = -1\), so 2 can fail.'}]
+        why: 'One line that breaks a claim shows that the claim is not forced.'
+    answer: [{type: paragraph, text: '\(f(x) = 0\) for some \(x\) between 1 and 5.'}]

@@ -1,0 +1,22 @@
+schema_version: 1
+id: strips
+kind: geometry
+title: A square and a triangle with equal sides
+scale: 30
+to_scale: false
+points:
+  - {id: A, x: 0, y: 0}
+  - {id: B, x: 3, y: 0}
+  - {id: C, x: 3, y: 3}
+  - {id: D, x: 0, y: 3}
+  - {id: E, x: 5, y: 0}
+  - {id: F, x: 9, y: 0}
+  - {id: G, x: 7, y: "3.464"}
+segments:
+  - {from: A, to: B, label: "s"}
+  - {from: B, to: C}
+  - {from: C, to: D}
+  - {from: D, to: A}
+  - {from: E, to: F, label: "s + 3"}
+  - {from: F, to: G}
+  - {from: G, to: E}

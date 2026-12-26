@@ -1,0 +1,13 @@
+schema_version: 1
+id: scarves
+kind: line-graph
+title: Lengths of two scarves
+x_label: Time (days)
+y_label: Length (centimeters)
+y: {min: 0, max: 60, step: 5}
+scale: 6
+label_every: 2
+categories: [0, 1, 2, 3, 4]
+series:
+  - {id: blue, label: Blue scarf, values: [30, 35, 40, 45, 50]}
+  - {id: gray, label: Gray scarf, values: [10, 20, 30, 40, 50]}

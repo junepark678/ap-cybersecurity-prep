@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="322" viewBox="0 0 400 322" role="img" font-family="sans-serif" font-size="14">
+<title>A sandbox with a deck around it</title>
+<rect width="400" height="322" fill="#ffffff"/>
+<g id="frame" data-kind="geometry" data-left="44" data-top="48" data-scale="24" data-xmin="0" data-ymax="9">
+<text class="title" x="12" y="22" font-weight="bold" fill="#111111">A sandbox with a deck around it</text>
+<g class="shapes" stroke="#111111" stroke-width="1.8" fill="none">
+<line class="segment" data-from="A" data-to="B" x1="44" y1="264" x2="356" y2="264"/>
+<line class="segment" data-from="B" data-to="C" x1="356" y1="264" x2="356" y2="48"/>
+<line class="segment" data-from="C" data-to="D" x1="356" y1="48" x2="44" y2="48"/>
+<line class="segment" data-from="D" data-to="A" x1="44" y1="48" x2="44" y2="264"/>
+<line class="segment" data-from="E" data-to="F" x1="92" y1="216" x2="308" y2="216"/>
+<line class="segment" data-from="F" data-to="G" x1="308" y1="216" x2="308" y2="96"/>
+<line class="segment" data-from="G" data-to="H" x1="308" y1="96" x2="92" y2="96"/>
+<line class="segment" data-from="H" data-to="E" x1="92" y1="96" x2="92" y2="216"/>
+<line class="segment" data-from="M" data-to="N" x1="308" y1="156" x2="356" y2="156"/>
+</g>
+<g class="labels" fill="#111111" text-anchor="middle">
+<text class="segment-label" data-from="E" data-to="F" x="200" y="234">9 ft</text>
+<text class="segment-label" data-from="H" data-to="E" x="78" y="160">5 ft</text>
+<text class="segment-label" data-from="M" data-to="N" x="332" y="146">x ft</text>
+</g>
+<text class="note" x="12" y="312" fill="#111111" font-style="italic">Not drawn to scale.</text>
+</g>
+</svg>

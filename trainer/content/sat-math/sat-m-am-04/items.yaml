@@ -582,3 +582,892 @@ items:
   check:
     kind: machine
     hook: sat_math.m_am_04:s12
+- id: sat-m-am-04-s13
+  rev: 1
+  difficulty: easy
+  est_seconds: 60
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: figure
+    src: figures/notch.svg
+    sha256: 5e600cede4884729c32899e87f380d4b6626d2108461d004ad66161133829452
+    alt: A square of side x with a small square cut from one corner.
+    long_description: A square whose bottom side and left side are each labeled x. A square piece is missing from its upper right corner, and the two edges of the cut are each labeled 4. The figure is not drawn to scale.
+    caption: A square with a square corner of side 4 cut away.
+  - type: paragraph
+    text: Which expression gives the area of the shape that is left?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - type: math-inline
+        tex: (x - 4)(x + 4)
+      feedback: The area is x² − 16, which factors this way.
+    - id: b
+      correct: false
+      content:
+      - type: math-inline
+        tex: (x - 4)^{2}
+      feedback: This is a square of side x − 4. Only one corner is cut away, not a strip on two sides.
+      trap: distribute
+    - id: c
+      correct: false
+      content:
+      - type: math-inline
+        tex: x^{2} - 4
+      feedback: The piece cut away has area 4 times 4, or 16.
+      trap: power
+    - id: d
+      correct: false
+      content:
+      - type: math-inline
+        tex: x^{2} + 16
+      feedback: The corner is taken away, so its area is subtracted.
+      trap: sign
+  explanation:
+  - type: math-display
+    tex: x^{2} - 4^{2} = (x - 4)(x + 4)
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: machine
+    hook: sat_math.m_am_04:s13
+- id: sat-m-am-04-s14
+  rev: 1
+  difficulty: easy
+  est_seconds: 45
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: paragraph
+    text: Which expression is equivalent to \(\sqrt{49x^{6}}\), where \(x > 0\)?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - type: math-inline
+        tex: 7x^{3}
+      feedback: The root of 49 is 7, and x³ times x³ is x⁶.
+    - id: b
+      correct: false
+      content:
+      - type: math-inline
+        tex: 7x^{4}
+      feedback: A square root halves the exponent. It does not take 2 from it.
+      trap: power
+    - id: c
+      correct: false
+      content:
+      - type: math-inline
+        tex: 49x^{3}
+      feedback: The 49 is under the root too.
+      trap: distribute
+    - id: d
+      correct: false
+      content:
+      - type: math-inline
+        tex: 49x^{4}
+      feedback: The 49 is under the root too, and a square root halves the exponent. It does not take 2 from it.
+      trap: power
+  explanation:
+  - type: math-display
+    tex: \sqrt{49x^{6}} = 7x^{3}
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: machine
+    hook: sat_math.m_am_04:s14
+- id: sat-m-am-04-s15
+  rev: 1
+  difficulty: easy
+  est_seconds: 45
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: paragraph
+    text: Which expression is equivalent to \(4x(x - 5) + 20x\)?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - type: math-inline
+        tex: 4x^{2}
+      feedback: The product is 4x² − 20x, and adding 20x leaves 4x².
+    - id: b
+      correct: false
+      content:
+      - type: math-inline
+        tex: 4x^{2} - 40x
+      feedback: The 20x is added, so it cancels −20x.
+      trap: sign
+    - id: c
+      correct: false
+      content:
+      - type: math-inline
+        tex: 4x^{2} + 20x - 5
+      feedback: The 4x multiplies the 5 as well as the x.
+      trap: distribute
+    - id: d
+      correct: false
+      content:
+      - type: math-inline
+        tex: 4x^{2} - 20x
+      feedback: This is the product alone. The 20x after it has not been added.
+      trap: distribute
+  explanation:
+  - type: math-display
+    tex: 4x^{2} - 20x + 20x = 4x^{2}
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: machine
+    hook: sat_math.m_am_04:s15
+- id: sat-m-am-04-s16
+  rev: 1
+  difficulty: easy
+  est_seconds: 45
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: paragraph
+    text: Which expression is equivalent to \(\frac{x}{3} + \frac{x}{4}\)?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - type: math-inline
+        tex: \frac{7x}{12}
+      feedback: Over 12 the two parts are 4x and 3x.
+    - id: b
+      correct: false
+      content:
+      - type: math-inline
+        tex: \frac{2x}{7}
+      feedback: Fractions are not added top to top and bottom to bottom.
+    - id: c
+      correct: false
+      content:
+      - type: math-inline
+        tex: \frac{x}{7}
+      feedback: The denominators are not added.
+    - id: d
+      correct: false
+      content:
+      - type: math-inline
+        tex: \frac{2x}{12}
+      feedback: Each numerator changes when its denominator becomes 12.
+      trap: distribute
+  explanation:
+  - type: math-display
+    tex: \frac{4x}{12} + \frac{3x}{12} = \frac{7x}{12}
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: machine
+    hook: sat_math.m_am_04:s16
+- id: sat-m-am-04-s17
+  rev: 1
+  difficulty: easy
+  est_seconds: 60
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: table
+    columns:
+    - \(x\)
+    - Value of the expression
+    rows:
+    - - \(0\)
+      - \(6\)
+    - - \(1\)
+      - \(12\)
+    - - \(2\)
+      - \(20\)
+  - type: paragraph
+    text: Which expression has the values shown in the table?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - type: math-inline
+        tex: (x + 2)(x + 3)
+      feedback: At 0, 1 and 2 this is 6, 12 and 20.
+    - id: b
+      correct: false
+      content:
+      - type: math-inline
+        tex: 6x + 6
+      feedback: This fits x = 0 and x = 1, but at x = 2 it gives 18.
+    - id: c
+      correct: false
+      content:
+      - type: math-inline
+        tex: (x + 1)(x + 6)
+      feedback: This gives 14 at x = 1.
+    - id: d
+      correct: false
+      content:
+      - type: math-inline
+        tex: x^{2} + 6x + 6
+      feedback: This gives 13 at x = 1.
+  explanation:
+  - type: paragraph
+    text: Test each expression at all three values of x.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: machine
+    hook: sat_math.m_am_04:s17
+- id: sat-m-am-04-s18
+  rev: 1
+  difficulty: easy
+  est_seconds: 45
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: paragraph
+    text: Which expression is equivalent to \((-3x^{2})^{3}\)?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - type: math-inline
+        tex: -27x^{6}
+      feedback: −3 three times is −27, and x² three times is x⁶.
+    - id: b
+      correct: false
+      content:
+      - type: math-inline
+        tex: -9x^{6}
+      feedback: The −3 is raised to the third power, not multiplied by 3.
+      trap: power
+    - id: c
+      correct: false
+      content:
+      - type: math-inline
+        tex: -27x^{5}
+      feedback: A power of a power multiplies the exponents.
+      trap: power
+    - id: d
+      correct: false
+      content:
+      - type: math-inline
+        tex: -9x^{5}
+      feedback: The −3 is raised to the third power, which gives −27, and the exponents 2 and 3 are multiplied.
+      trap: power
+  explanation:
+  - type: math-display
+    tex: (-3)^{3}(x^{2})^{3} = -27x^{6}
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: machine
+    hook: sat_math.m_am_04:s18
+- id: sat-m-am-04-s19
+  rev: 1
+  difficulty: medium
+  est_seconds: 75
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: paragraph
+    text: Which of these is a factor of \(x^{3} - 4x^{2} - 5x\)?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - type: math-inline
+        tex: x - 5
+      feedback: After x is taken out, the rest is (x − 5)(x + 1).
+    - id: b
+      correct: false
+      content:
+      - type: math-inline
+        tex: x - 1
+      feedback: The second factor of x² − 4x − 5 is x + 1.
+      trap: sign
+    - id: c
+      correct: false
+      content:
+      - type: math-inline
+        tex: x + 4
+      feedback: The 4 in front of x has its sign turned here. At x = −4 the expression is not 0.
+      trap: sign
+    - id: d
+      correct: false
+      content:
+      - type: math-inline
+        tex: x - 4
+      feedback: 4 is the coefficient of x². It is not a root.
+      trap: asked
+  explanation:
+  - type: math-display
+    tex: x(x^{2} - 4x - 5) = x(x - 5)(x + 1)
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: machine
+    hook: sat_math.m_am_04:s19
+- id: sat-m-am-04-s20
+  rev: 1
+  difficulty: medium
+  est_seconds: 80
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: paragraph
+    text: For all \(x\), \(3x^{2} + 12x + 7 = 3(x + 2)^{2} + k\), where \(k\) is a constant.
+  - type: paragraph
+    text: What is the value of \(k\)?
+  answer:
+    kind: numeric
+    accept:
+    - '-5'
+    tolerance: null
+    entry: sat
+    unit: null
+    near:
+    - value: '3'
+      trap: distribute
+      feedback: The 3 multiplies the 4 as well, so 12 is already there.
+    - value: '5'
+      trap: sign
+      feedback: 12 and k add to 7, so k is negative.
+  explanation:
+  - type: math-display
+    tex: 3(x + 2)^{2} = 3x^{2} + 12x + 12
+  - type: math-display
+    tex: 12 + k = 7, \quad k = -5
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: machine
+    hook: sat_math.m_am_04:s20
+- id: sat-m-am-04-s21
+  rev: 1
+  difficulty: medium
+  est_seconds: 90
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: paragraph
+    text: A rectangle is cut into four smaller rectangles by one upright line and one level line. The table shows the areas of the four parts in the places where they lie.
+  - type: table
+    columns:
+    - Part
+    - Left
+    - Right
+    rows:
+    - - Top
+      - \(6x^{2}\)
+      - \(9x\)
+    - - Bottom
+      - \(8x\)
+      - '?'
+  - type: paragraph
+    text: What is the area of the bottom right part?
+  answer:
+    kind: numeric
+    accept:
+    - '12'
+    tolerance: null
+    entry: sat
+    unit: null
+    near:
+    - value: '17'
+      feedback: Areas in one row share a height. They are not added to get another part.
+    - value: '72'
+      trap: asked
+      feedback: This is 9 times 8. The product 72x² still has to be divided by 6x².
+  explanation:
+  - type: paragraph
+    text: The top parts can be \(3x \times 2x\) and \(3x \times 3\).
+  - type: paragraph
+    text: The bottom left part is \(4 \times 2x\), so the fourth is \(4 \times 3 = 12\).
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: machine
+    hook: sat_math.m_am_04:s21
+- id: sat-m-am-04-s22
+  rev: 1
+  difficulty: medium
+  est_seconds: 80
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: paragraph
+    text: Which expression is equivalent to \(\frac{x^{2} - 9}{x^{2} + 5x + 6}\), where \(x > 0\)?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - type: math-inline
+        tex: \frac{x - 3}{x + 2}
+      feedback: The factor x + 3 is in both, and it cancels.
+    - id: b
+      correct: false
+      content:
+      - type: math-inline
+        tex: \frac{x + 3}{x + 2}
+      feedback: The factor left on top is x − 3.
+      trap: sign
+    - id: c
+      correct: false
+      content:
+      - type: math-inline
+        tex: \frac{x - 3}{x + 3}
+      feedback: The factor that cancels is x + 3, so x + 2 stays below.
+      trap: distribute
+    - id: d
+      correct: false
+      content:
+      - type: math-inline
+        tex: \frac{-9}{5x + 6}
+      feedback: Terms that are added cannot be canceled, only factors.
+      trap: distribute
+  explanation:
+  - type: math-display
+    tex: \frac{(x - 3)(x + 3)}{(x + 2)(x + 3)} = \frac{x - 3}{x + 2}
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: machine
+    hook: sat_math.m_am_04:s22
+- id: sat-m-am-04-s23
+  rev: 1
+  difficulty: medium
+  est_seconds: 75
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: paragraph
+    text: Which expression is equivalent to \(x^{-1} + y^{-1}\), where \(x\) and \(y\) are positive?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - type: math-inline
+        tex: \frac{x + y}{xy}
+      feedback: This is 1/x + 1/y over the common denominator.
+    - id: b
+      correct: false
+      content:
+      - type: math-inline
+        tex: \frac{1}{x + y}
+      feedback: A negative power of a sum is not the sum of the negative powers.
+      trap: power
+    - id: c
+      correct: false
+      content:
+      - type: math-inline
+        tex: \frac{1}{xy}
+      feedback: This is the product of the two terms, not their sum.
+      trap: power
+    - id: d
+      correct: false
+      content:
+      - type: math-inline
+        tex: \frac{2}{x + y}
+      feedback: The numerators and denominators are not added separately.
+  explanation:
+  - type: math-display
+    tex: \frac{1}{x} + \frac{1}{y} = \frac{y + x}{xy}
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: machine
+    hook: sat_math.m_am_04:s23
+- id: sat-m-am-04-s24
+  rev: 1
+  difficulty: medium
+  est_seconds: 75
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: paragraph
+    text: Which expression is equivalent to \((x + 3)^{2} - (x - 3)^{2}\)?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - type: math-inline
+        tex: 12x
+      feedback: The squares and the 9s cancel, and 6x less −6x is 12x.
+    - id: b
+      correct: false
+      content:
+      - type: math-inline
+        tex: '0'
+      feedback: The two squares differ in the sign of their middle terms.
+      trap: sign
+    - id: c
+      correct: false
+      content:
+      - type: math-inline
+        tex: '18'
+      feedback: The 9s cancel, since one 9 is taken from the other.
+      trap: sign
+    - id: d
+      correct: false
+      content:
+      - type: math-inline
+        tex: 2x^{2} + 18
+      feedback: The second square is subtracted, not added.
+      trap: sign
+  explanation:
+  - type: math-display
+    tex: (x^{2} + 6x + 9) - (x^{2} - 6x + 9) = 12x
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: machine
+    hook: sat_math.m_am_04:s24
+- id: sat-m-am-04-s25
+  rev: 1
+  difficulty: hard
+  est_seconds: 110
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: figure
+    src: figures/frame.svg
+    sha256: 24fa134508a58811a321dce2d7de0fe34ae6a509438385d6a38e9984e4408e86
+    alt: A rectangle inside a larger rectangle, with the gap between them labeled x.
+    long_description: A rectangle with sides labeled 10 and 8 lies inside a larger rectangle. The distance between the two, on the left and at the bottom, is labeled x. The figure is not drawn to scale.
+    caption: A painting 10 inches by 8 inches in a frame of the same width all round.
+  - type: paragraph
+    text: Which expression gives the area of the frame alone, in square inches?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - type: math-inline
+        tex: 4x^{2} + 36x
+      feedback: The outer area (10 + 2x)(8 + 2x) less the painting’s 80.
+    - id: b
+      correct: false
+      content:
+      - type: math-inline
+        tex: x^{2} + 18x
+      feedback: The frame is on both sides, so each length grows by 2x.
+      trap: distribute
+    - id: c
+      correct: false
+      content:
+      - type: math-inline
+        tex: 4x^{2} + 36x + 80
+      feedback: This is the whole area, painting included.
+      trap: asked
+    - id: d
+      correct: false
+      content:
+      - type: math-inline
+        tex: x^{2} + 18x + 80
+      feedback: This is (10 + x)(8 + x), the whole area with the frame on one side only. Each length grows by 2x, and the painting’s 80 is taken away.
+  explanation:
+  - type: math-display
+    tex: (10 + 2x)(8 + 2x) - 80 = 4x^{2} + 36x
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: machine
+    hook: sat_math.m_am_04:s25
+- id: sat-m-am-04-s26
+  rev: 1
+  difficulty: hard
+  est_seconds: 90
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: paragraph
+    text: The numbers \(x\) and \(y\) satisfy \((x + y)^{2} = 49\) and \(xy = 12\).
+  - type: paragraph
+    text: What is the value of \(x^{2} + y^{2}\)?
+  answer:
+    kind: numeric
+    accept:
+    - '25'
+    tolerance: null
+    entry: sat
+    unit: null
+    near:
+    - value: '37'
+      trap: distribute
+      feedback: The square of x + y holds 2xy, so 24 is taken away.
+    - value: '73'
+      trap: sign
+      feedback: Twice the product is taken away from 49, not added.
+  explanation:
+  - type: math-display
+    tex: (x + y)^{2} = x^{2} + 2xy + y^{2}
+  - type: math-display
+    tex: x^{2} + y^{2} = 49 - 2(12) = 25
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: machine
+    hook: sat_math.m_am_04:s26
+- id: sat-m-am-04-s27
+  rev: 1
+  difficulty: hard
+  est_seconds: 90
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: paragraph
+    text: Two numbers \(x\) and \(y\) have a difference \(x - y = 4\), and \(x^{2} - y^{2} = 24\).
+  - type: paragraph
+    text: What is the value of \(x\)?
+  answer:
+    kind: numeric
+    accept:
+    - '5'
+    tolerance: null
+    entry: sat
+    unit: null
+    near:
+    - value: '6'
+      trap: asked
+      feedback: This is x + y. Add the two facts about x + y and x − y.
+    - value: '1'
+      trap: asked
+      feedback: This is y. The question asks for x.
+    - value: '14'
+      trap: distribute
+      feedback: 24 is the product (x − y)(x + y), not x + y.
+  explanation:
+  - type: math-display
+    tex: (x - y)(x + y) = 24, \quad x + y = 6
+  - type: math-display
+    tex: 2x = 6 + 4, \quad x = 5
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: machine
+    hook: sat_math.m_am_04:s27
+- id: sat-m-am-04-s28
+  rev: 1
+  difficulty: hard
+  est_seconds: 130
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: figure
+    src: figures/sheet.svg
+    sha256: 6e3dd2a45ef0d2414c9a486abfabe4bba2505b7ed836624dbcb9c3b6498d6f2f
+    alt: A rectangle with a small square marked in each corner.
+    long_description: A rectangle with its top side labeled 20 and its right side labeled 14. A small square is marked with dashed lines in each of the four corners, and the side of a square along the bottom is labeled x. The figure is not drawn to scale.
+    caption: A sheet of cardboard 20 inches by 14 inches with a square marked at each corner.
+  - type: paragraph
+    text: The four squares are cut out and the sides are folded up to make an open box.
+  - type: paragraph
+    text: Which expression gives the volume of the box, in cubic inches?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - type: math-inline
+        tex: 4x^{3} - 68x^{2} + 280x
+      feedback: This is x(20 − 2x)(14 − 2x) multiplied out.
+    - id: b
+      correct: false
+      content:
+      - type: math-inline
+        tex: x^{3} - 34x^{2} + 280x
+      feedback: A square is cut at both ends of each side, so each side loses 2x.
+      trap: distribute
+    - id: c
+      correct: false
+      content:
+      - type: math-inline
+        tex: 4x^{3} + 68x^{2} + 280x
+      feedback: Both factors subtract, so the x² term is negative.
+      trap: sign
+    - id: d
+      correct: false
+      content:
+      - type: math-inline
+        tex: x^{3} + 34x^{2} + 280x
+      feedback: Each side loses 2x, not x, and both factors subtract, so the x² term is negative.
+      trap: distribute
+  explanation:
+  - type: paragraph
+    text: The box is \(20 - 2x\) by \(14 - 2x\) and \(x\) deep.
+  - type: math-display
+    tex: x(20 - 2x)(14 - 2x) = 4x^{3} - 68x^{2} + 280x
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: machine
+    hook: sat_math.m_am_04:s28
+- id: sat-m-am-04-s29
+  rev: 1
+  difficulty: hard
+  est_seconds: 120
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: paragraph
+    text: The table gives two values of \((x + a)(x + b)\), where \(a\) and \(b\) are constants.
+  - type: table
+    columns:
+    - \(x\)
+    - \((x + a)(x + b)\)
+    rows:
+    - - \(0\)
+      - \(10\)
+    - - \(1\)
+      - \(18\)
+  - type: paragraph
+    text: What is the value of \(a + b\)?
+  answer:
+    kind: numeric
+    accept:
+    - '7'
+    tolerance: null
+    entry: sat
+    unit: null
+    near:
+    - value: '8'
+      trap: distribute
+      feedback: At x = 1 the product is 1 + (a + b) + ab, so 1 is taken away too.
+    - value: '28'
+      trap: sign
+      feedback: ab is 10, and it is taken from 18, not added.
+  explanation:
+  - type: math-display
+    tex: ab = 10
+  - type: math-display
+    tex: 1 + (a + b) + 10 = 18, \quad a + b = 7
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: machine
+    hook: sat_math.m_am_04:s29
+- id: sat-m-am-04-s30
+  rev: 1
+  difficulty: medium
+  est_seconds: 75
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: paragraph
+    text: The expression \(2^{x + 3} - 2^{x}\) can be written as \(k \cdot 2^{x}\), where \(k\) is a constant.
+  - type: paragraph
+    text: What is the value of \(k\)?
+  answer:
+    kind: numeric
+    accept:
+    - '7'
+    tolerance: null
+    entry: sat
+    unit: null
+    near:
+    - value: '8'
+      trap: distribute
+      feedback: The 2 to the x that is taken away counts as 1.
+    - value: '3'
+      trap: power
+      feedback: The powers are not subtracted by subtracting exponents. Take 2 to the x out as a factor.
+  explanation:
+  - type: math-display
+    tex: 2^{x} \cdot 2^{3} - 2^{x} = (8 - 1) \cdot 2^{x}
+  - type: math-display
+    tex: k = 7
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: machine
+    hook: sat_math.m_am_04:s30

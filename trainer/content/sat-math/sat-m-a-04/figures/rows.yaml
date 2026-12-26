@@ -1,0 +1,22 @@
+schema_version: 1
+id: rows
+kind: geometry
+title: Two rows of rods
+scale: 30
+to_scale: false
+points:
+  - {id: A, x: 0, y: 2, label: A}
+  - {id: E, x: 4, y: 2, label: E}
+  - {id: F, x: 8, y: 2, label: F}
+  - {id: B, x: 11, y: 2, label: B}
+  - {id: C, x: 0, y: 0, label: C}
+  - {id: G, x: 4, y: 0, label: G}
+  - {id: H, x: 7, y: 0, label: H}
+  - {id: D, x: 10, y: 0, label: D}
+segments:
+  - {from: A, to: E, label: "a"}
+  - {from: E, to: F, label: "a"}
+  - {from: F, to: B, label: "b"}
+  - {from: C, to: G, label: "a"}
+  - {from: G, to: H, label: "b"}
+  - {from: H, to: D, label: "b"}

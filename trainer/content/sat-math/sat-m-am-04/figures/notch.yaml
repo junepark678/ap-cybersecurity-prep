@@ -1,0 +1,20 @@
+schema_version: 1
+id: notch
+kind: geometry
+title: A square with a corner removed
+scale: 28
+to_scale: false
+points:
+  - {id: A, x: 0, y: 0}
+  - {id: B, x: 8, y: 0}
+  - {id: C, x: 8, y: 5}
+  - {id: D, x: 5, y: 5}
+  - {id: E, x: 5, y: 8}
+  - {id: F, x: 0, y: 8}
+segments:
+  - {from: A, to: B, label: "x"}
+  - {from: B, to: C}
+  - {from: C, to: D, label: "4"}
+  - {from: D, to: E, label: "4"}
+  - {from: E, to: F}
+  - {from: F, to: A, label: "x"}

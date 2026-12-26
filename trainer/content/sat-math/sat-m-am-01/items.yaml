@@ -631,3 +631,818 @@ items:
   check:
     kind: machine
     hook: sat_math.m_am_01:s13
+- id: sat-m-am-01-s14
+  rev: 1
+  difficulty: easy
+  est_seconds: 45
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: paragraph
+    text: The function \(f\) is defined by \(f(x) = x^{2} - 9\).
+  - type: paragraph
+    text: For what positive value of \(x\) is \(f(x) = 40\)?
+  answer:
+    kind: numeric
+    accept:
+    - '7'
+    tolerance: null
+    entry: sat
+    unit: null
+    near:
+    - value: '49'
+      trap: asked
+      feedback: This is the square of x. Take its positive square root.
+    - value: '31'
+      feedback: Add 9 to 40, since the 9 is taken from the square.
+  explanation:
+  - type: math-display
+    tex: x^{2} - 9 = 40
+  - type: math-display
+    tex: x^{2} = 49, \quad x = 7
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: machine
+    hook: sat_math.m_am_01:s14
+- id: sat-m-am-01-s15
+  rev: 1
+  difficulty: easy
+  est_seconds: 50
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: paragraph
+    text: The function \(N(t) = 350(1.04)^{t}\) models the number of followers a podcast has \(t\) months after it started.
+  - type: paragraph
+    text: What does 350 mean in this function?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - type: paragraph
+        text: The podcast had 350 followers when it started.
+      feedback: At t = 0 the power is 1, which leaves 350.
+    - id: b
+      correct: false
+      content:
+      - type: paragraph
+        text: The podcast gains 350 followers each month.
+      feedback: The number is multiplied by 1.04 each month. It does not gain a fixed amount.
+      trap: model
+    - id: c
+      correct: false
+      content:
+      - type: paragraph
+        text: The podcast had 350 followers after 1 month.
+      feedback: After 1 month there are 350 times 1.04, or 364.
+      trap: asked
+    - id: d
+      correct: false
+      content:
+      - type: paragraph
+        text: The podcast can never have more than 350 followers.
+      feedback: The factor is above 1, so the number grows past 350.
+  explanation:
+  - type: paragraph
+    text: \(N(0) = 350(1.04)^{0} = 350\).
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: machine
+    hook: sat_math.m_am_01:s15
+- id: sat-m-am-01-s16
+  rev: 1
+  difficulty: easy
+  est_seconds: 50
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: figure
+    src: figures/arch.svg
+    sha256: b71c0c8875e373197525a43ed51b019ce0ce5c49cdf644edf9c839ad8d8f2263
+    alt: A parabola that opens downward.
+    long_description: The horizontal x-axis runs from −3 to 7 and the vertical y-axis from −4 to 6. A parabola that opens downward crosses the x-axis at (−1, 0) and (5, 0), and its highest point is above x = 2.
+    caption: The graph of y = f(x).
+  - type: paragraph
+    text: For which values of \(x\) is \(f(x) > 0\)?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - type: math-inline
+        tex: -1 < x < 5
+      feedback: The graph is above the x-axis between its two zeros.
+    - id: b
+      correct: false
+      content:
+      - type: math-inline
+        tex: x < -1 \text{ or } x > 5
+      feedback: There the graph is below the x-axis.
+    - id: c
+      correct: false
+      content:
+      - type: math-inline
+        tex: 0 < x < 5
+      feedback: The graph is already above the x-axis just to the right of -1.
+      trap: asked
+    - id: d
+      correct: false
+      content:
+      - type: math-inline
+        tex: x > -1
+      feedback: Past x = 5 the graph is below the x-axis again.
+      trap: asked
+  explanation:
+  - type: paragraph
+    text: \(f(x) > 0\) where the graph is above the x-axis.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: machine
+    hook: sat_math.m_am_01:s16
+- id: sat-m-am-01-s17
+  rev: 1
+  difficulty: easy
+  est_seconds: 60
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: paragraph
+    text: The table gives some values of the function \(f\).
+  - type: table
+    columns:
+    - \(x\)
+    - \(f(x)\)
+    rows:
+    - - \(1\)
+      - \(3\)
+    - - \(2\)
+      - \(5\)
+    - - \(3\)
+      - \(1\)
+    - - \(4\)
+      - \(2\)
+    - - \(5\)
+      - \(12\)
+  - type: paragraph
+    text: What is the value of \(f(f(2))\)?
+  answer:
+    kind: numeric
+    accept:
+    - '12'
+    tolerance: null
+    entry: sat
+    unit: null
+    near:
+    - value: '5'
+      trap: asked
+      feedback: This is f(2). Now find f of that number.
+    - value: '25'
+      feedback: f(f(2)) puts f(2) back into f. It does not square f(2).
+  explanation:
+  - type: paragraph
+    text: \(f(2) = 5\), and then \(f(5) = 12\).
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: machine
+    hook: sat_math.m_am_01:s17
+- id: sat-m-am-01-s18
+  rev: 1
+  difficulty: easy
+  est_seconds: 50
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: paragraph
+    text: Which function has a graph that crosses the y-axis at \((0, 4)\)?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - type: math-inline
+        tex: f(x) = 4 \cdot 5^{x}
+      feedback: At x = 0 the power is 1, so the value is 4.
+    - id: b
+      correct: false
+      content:
+      - type: math-inline
+        tex: f(x) = 3 \cdot 4^{x}
+      feedback: Here 4 is the factor of each step. At x = 0 the value is 3.
+      trap: model
+    - id: c
+      correct: false
+      content:
+      - type: math-inline
+        tex: f(x) = (x - 4)^{2}
+      feedback: At x = 0 the value is 16. The 4 is where the graph meets the x-axis.
+      trap: asked
+    - id: d
+      correct: false
+      content:
+      - type: math-inline
+        tex: f(x) = 3^{x} + 4
+      feedback: At x = 0 the power is 1, so the value is 5.
+      trap: model
+  explanation:
+  - type: paragraph
+    text: Put \(x = 0\) into each function.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: machine
+    hook: sat_math.m_am_01:s18
+- id: sat-m-am-01-s19
+  rev: 1
+  difficulty: easy
+  est_seconds: 50
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: paragraph
+    text: The function \(h(t) = -5t^{2} + 20t + 2\) models the height, in meters, of a firework shell \(t\) seconds after it is launched.
+  - type: paragraph
+    text: What does \(h(3) = 17\) mean?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - type: paragraph
+        text: The shell is 17 meters high 3 seconds after launch.
+      feedback: The number in the brackets is the time and the value is the height.
+    - id: b
+      correct: false
+      content:
+      - type: paragraph
+        text: The shell is 3 meters high 17 seconds after launch.
+      feedback: The time and the height are exchanged.
+      trap: asked
+    - id: c
+      correct: false
+      content:
+      - type: paragraph
+        text: The greatest height of the shell is 17 meters.
+      feedback: 'The shell is higher at 2 seconds: h(2) is 22.'
+      trap: asked
+    - id: d
+      correct: false
+      content:
+      - type: paragraph
+        text: The shell rises 17 meters in the first 3 seconds.
+      feedback: It starts at 2 meters, so it has risen 15 meters.
+  explanation:
+  - type: paragraph
+    text: \(h(3)\) is the height at \(t = 3\).
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: machine
+    hook: sat_math.m_am_01:s19
+- id: sat-m-am-01-s20
+  rev: 1
+  difficulty: medium
+  est_seconds: 90
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: figure
+    src: figures/floor.svg
+    sha256: a8fae29db92da7ccec1e9682317d85c5aa408fc5f9a1d55ed4292f821b62a426
+    alt: A curve that falls and levels off.
+    long_description: The horizontal x-axis runs from −1 to 6 and the vertical y-axis from −1 to 11. A decreasing curve passes through (−1, 10), (0, 6), (1, 4) and (2, 3) and levels off above y = 2.
+    caption: The graph of y = g(x).
+  - type: paragraph
+    text: Which equation defines \(g\)?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - type: math-inline
+        tex: g(x) = 4 \cdot \left(\frac{1}{2}\right)^{x} + 2
+      feedback: This gives 6 at x = 0 and 4 at x = 1, and it levels off at 2.
+    - id: b
+      correct: false
+      content:
+      - type: math-inline
+        tex: g(x) = 6 \cdot \left(\frac{1}{2}\right)^{x}
+      feedback: This gives 3 at x = 1, but the graph is at 4.
+      trap: model
+    - id: c
+      correct: false
+      content:
+      - type: math-inline
+        tex: g(x) = 4 \cdot \left(\frac{1}{2}\right)^{x}
+      feedback: This gives 4 at x = 0, but the graph starts at 6.
+    - id: d
+      correct: false
+      content:
+      - type: math-inline
+        tex: g(x) = 2 \cdot \left(\frac{1}{2}\right)^{x} + 4
+      feedback: This gives 5 at x = 1 and levels off at 4, not 2.
+      trap: model
+  explanation:
+  - type: paragraph
+    text: The curve levels off at 2, so 2 is added. At x = 0 the value is 6, which leaves 4 for the power term.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: machine
+    hook: sat_math.m_am_01:s20
+- id: sat-m-am-01-s21
+  rev: 1
+  difficulty: medium
+  est_seconds: 80
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: paragraph
+    text: The table gives values of the exponential function \(f(x) = ab^{x}\), where \(a\) and \(b\) are constants.
+  - type: table
+    columns:
+    - \(x\)
+    - \(f(x)\)
+    rows:
+    - - \(1\)
+      - \(12\)
+    - - \(2\)
+      - \(18\)
+    - - \(3\)
+      - \(27\)
+  - type: paragraph
+    text: What is the value of \(f(0)\)?
+  answer:
+    kind: numeric
+    accept:
+    - '8'
+    tolerance: null
+    entry: sat
+    unit: null
+    near:
+    - value: '6'
+      trap: model
+      feedback: This takes 6 away, as for a linear function. Each step multiplies by 1.5, so divide.
+    - value: '1.5'
+      trap: asked
+      feedback: This is b. The question asks for f(0).
+  explanation:
+  - type: paragraph
+    text: Each step multiplies by \(18 \div 12 = 1.5\).
+  - type: math-display
+    tex: f(0) = 12 \div 1.5 = 8
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: machine
+    hook: sat_math.m_am_01:s21
+- id: sat-m-am-01-s22
+  rev: 1
+  difficulty: medium
+  est_seconds: 80
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: paragraph
+    text: The function \(A(t) = 800(1.06)^{\frac{t}{4}}\) models the value, in dollars, of a stamp collection \(t\) months after it was bought.
+  - type: paragraph
+    text: Which is the best interpretation of this function?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - type: paragraph
+        text: The value rises by 6% every 4 months.
+      feedback: The exponent grows by 1 each time t grows by 4.
+    - id: b
+      correct: false
+      content:
+      - type: paragraph
+        text: The value rises by 6% every month.
+      feedback: After 1 month the exponent is only a quarter.
+      trap: period
+    - id: c
+      correct: false
+      content:
+      - type: paragraph
+        text: The value rises by 4% every 6 months.
+      feedback: The 6 gives the percent and the 4 the number of months.
+      trap: period
+    - id: d
+      correct: false
+      content:
+      - type: paragraph
+        text: The value rises by 4% every month.
+      feedback: The 4 divides the time. One factor of 1.06, a rise of 6%, takes 4 months.
+      trap: period
+  explanation:
+  - type: paragraph
+    text: One factor of 1.06 is applied each time \(\frac{t}{4}\) grows by 1.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: machine
+    hook: sat_math.m_am_01:s22
+- id: sat-m-am-01-s23
+  rev: 1
+  difficulty: medium
+  est_seconds: 90
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: figure
+    src: figures/hump.svg
+    sha256: b5e1d07262aa1971da18a895d8b312f1188bca439be5c4460ca64f70c11896f9
+    alt: A parabola that opens downward.
+    long_description: The horizontal x-axis runs from −1 to 7 and the vertical y-axis from −6 to 6. A parabola that opens downward passes through (1, 0), (2, 3), (3, 4), (4, 3) and (5, 0).
+    caption: The graph of y = f(x).
+  - type: paragraph
+    text: The function \(g\) is defined by \(g(x) = f(x) - 3\). What is the greater of the two values of \(x\) at which the graph of \(y = g(x)\) crosses the x-axis?
+  answer:
+    kind: numeric
+    accept:
+    - '4'
+    tolerance: null
+    entry: sat
+    unit: null
+    near:
+    - value: '5'
+      trap: asked
+      feedback: This is where f is 0. g is 0 where f is 3.
+    - value: '2'
+      trap: asked
+      feedback: g is 0 where f is 3, at x = 2 and at x = 4. The question asks for the greater one.
+  explanation:
+  - type: paragraph
+    text: \(g(x) = 0\) where \(f(x) = 3\), which is at \(x = 2\) and \(x = 4\).
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: machine
+    hook: sat_math.m_am_01:s23
+- id: sat-m-am-01-s24
+  rev: 1
+  difficulty: medium
+  est_seconds: 70
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: paragraph
+    text: The function \(f\) is defined by \(f(x) = (x + 1)^{2} - 4\).
+  - type: paragraph
+    text: What is the range of \(f\), the set of all values that \(f(x)\) takes?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - type: math-inline
+        tex: f(x) \ge -4
+      feedback: The square is at least 0, so the least value is -4.
+    - id: b
+      correct: false
+      content:
+      - type: math-inline
+        tex: f(x) \ge -1
+      feedback: -1 is the x-value of the lowest point, not its height.
+      trap: asked
+    - id: c
+      correct: false
+      content:
+      - type: math-inline
+        tex: f(x) \le -4
+      feedback: A square is added to -4, so the values go up from -4.
+      trap: sign
+    - id: d
+      correct: false
+      content:
+      - type: math-inline
+        tex: f(x) \le -1
+      feedback: -1 is the x-value of the lowest point, and the values go up from the lowest height, -4.
+      trap: asked
+  explanation:
+  - type: paragraph
+    text: \((x + 1)^{2} \ge 0\), so \(f(x) \ge -4\).
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: machine
+    hook: sat_math.m_am_01:s24
+- id: sat-m-am-01-s25
+  rev: 1
+  difficulty: hard
+  est_seconds: 90
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: paragraph
+    text: The function \(f(x) = a(x - 2)^{2} + 5\), where \(a\) is a constant, has a graph that passes through \((5, -13)\).
+  - type: paragraph
+    text: What is the value of \(f(0)\)?
+  answer:
+    kind: numeric
+    accept:
+    - '-3'
+    tolerance: null
+    entry: sat
+    unit: null
+    near:
+    - value: '9'
+      feedback: a is not 1. The point (5, -13) gives 9a + 5 = -13.
+    - value: '13'
+      trap: sign
+      feedback: 9a is -13 minus 5, so a is negative.
+  explanation:
+  - type: math-display
+    tex: 9a + 5 = -13, \quad a = -2
+  - type: math-display
+    tex: f(0) = -2(4) + 5 = -3
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: machine
+    hook: sat_math.m_am_01:s25
+- id: sat-m-am-01-s26
+  rev: 1
+  difficulty: hard
+  est_seconds: 100
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: paragraph
+    text: The function \(f\) is defined by \(f(x) = 3 \cdot 2^{x}\), and \(g(x) = f(x + 3)\).
+  - type: paragraph
+    text: The function \(g\) can be written as \(g(x) = k \cdot 2^{x}\), where \(k\) is a constant. What is the value of \(k\)?
+  answer:
+    kind: numeric
+    accept:
+    - '24'
+    tolerance: null
+    entry: sat
+    unit: null
+    near:
+    - value: '6'
+      trap: model
+      feedback: The 3 in the exponent is not added to the 3 in front. It gives a factor of 2 to the third power.
+    - value: '9'
+      trap: model
+      feedback: Three steps to the left multiply by 2 three times, not by 3.
+    - value: '11'
+      trap: model
+      feedback: The factor from the exponent multiplies the 3.
+  explanation:
+  - type: math-display
+    tex: g(x) = 3 \cdot 2^{x + 3} = 3 \cdot 2^{3} \cdot 2^{x}
+  - type: math-display
+    tex: k = 24
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: machine
+    hook: sat_math.m_am_01:s26
+- id: sat-m-am-01-s27
+  rev: 1
+  difficulty: hard
+  est_seconds: 100
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: paragraph
+    text: The resale price, in dollars, of a laptop \(t\) years after it was bought is modeled by \(R(t) = 640\left(\frac{1}{2}\right)^{\frac{t}{5}}\).
+  - type: paragraph
+    text: After how many years is the resale price $80?
+  answer:
+    kind: numeric
+    accept:
+    - '15'
+    tolerance: null
+    entry: sat
+    unit: null
+    near:
+    - value: '3'
+      trap: period
+      feedback: This is the number of halvings. Each one takes 5 years.
+    - value: '8'
+      trap: model
+      feedback: 640 is 8 times 80, but 8 is three halvings, not eight.
+  explanation:
+  - type: math-display
+    tex: 80 = 640\left(\frac{1}{2}\right)^{3}
+  - type: math-display
+    tex: \frac{t}{5} = 3, \quad t = 15
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: machine
+    hook: sat_math.m_am_01:s27
+- id: sat-m-am-01-s28
+  rev: 1
+  difficulty: hard
+  est_seconds: 130
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: figure
+    src: figures/run.svg
+    sha256: a13a40087411e4978ed386516b288e23554fc01180a3d800d5c2dbec16d60e39
+    alt: A rectangle whose top side is part of a house wall, with two sides labeled x.
+    long_description: A rectangle below a long line labeled House wall. The left and right sides of the rectangle are each labeled x. The bottom side has no label. The figure is not drawn to scale.
+    caption: A dog run against a house wall.
+  - type: paragraph
+    text: Ivo has 40 meters of fencing for a dog run in the shape of a rectangle. One side is the house wall and needs no fence.
+  - type: paragraph
+    text: What is the greatest possible area of the dog run, in square meters?
+  answer:
+    kind: numeric
+    accept:
+    - '200'
+    tolerance: null
+    entry: sat
+    unit: null
+    near:
+    - value: '100'
+      feedback: This is a square with 10 meters on each side. The wall leaves more fence for the other sides.
+    - value: 1600/9
+      feedback: This is a square with three fenced sides. A longer side along the wall gives more.
+    - value: '10'
+      trap: asked
+      feedback: This is the x that gives the greatest area. Find the area.
+  explanation:
+  - type: paragraph
+    text: The long side is \(40 - 2x\).
+  - type: math-display
+    tex: A(x) = x(40 - 2x)
+  - type: paragraph
+    text: 'The zeros are 0 and 20, so the greatest value is at \(x = 10\): \(10 \cdot 20 = 200\).'
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: machine
+    hook: sat_math.m_am_01:s28
+- id: sat-m-am-01-s29
+  rev: 1
+  difficulty: hard
+  est_seconds: 120
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: paragraph
+    text: The table gives three values of the quadratic function \(f\).
+  - type: table
+    columns:
+    - \(x\)
+    - \(f(x)\)
+    rows:
+    - - \(1\)
+      - \(3\)
+    - - \(3\)
+      - \(7\)
+    - - \(5\)
+      - \(3\)
+  - type: paragraph
+    text: What is the value of \(f(7)\)?
+  answer:
+    kind: numeric
+    accept:
+    - '-9'
+    tolerance: null
+    entry: sat
+    unit: null
+    near:
+    - value: '-1'
+      trap: model
+      feedback: This goes on by equal steps of 4. The steps of a quadratic function grow.
+    - value: '11'
+      trap: sign
+      feedback: The values fall again after x = 3.
+  explanation:
+  - type: paragraph
+    text: Equal values at 1 and 5 put the vertex at \((3, 7)\).
+  - type: math-display
+    tex: f(x) = a(x - 3)^{2} + 7, \quad 4a + 7 = 3, \quad a = -1
+  - type: math-display
+    tex: f(7) = -16 + 7 = -9
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: machine
+    hook: sat_math.m_am_01:s29
+- id: sat-m-am-01-s30
+  rev: 1
+  difficulty: hard
+  est_seconds: 120
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: paragraph
+    text: The daily visitors of two websites \(t\) years after they opened are modeled by \(f(t) = 100 + 20t\) and \(g(t) = 100(1.2)^{t}\), where \(t\) is a whole number.
+  - type: paragraph
+    text: Which statement is true?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - type: paragraph
+        text: \(g(t) > f(t)\) for every \(t \ge 2\).
+      feedback: They agree at 0 and 1, and after that the growing steps of g pull ahead.
+    - id: b
+      correct: false
+      content:
+      - type: paragraph
+        text: \(f(t) = g(t)\) for every \(t\).
+      feedback: Both gain 20 in the first year only. In the second year g gains 24.
+      trap: model
+    - id: c
+      correct: false
+      content:
+      - type: paragraph
+        text: \(f(t) = g(t)\) only at \(t = 0\).
+      feedback: 'They are equal at t = 1 as well: both are 120.'
+    - id: d
+      correct: false
+      content:
+      - type: paragraph
+        text: \(g(t) > f(t)\) for every \(t \ge 0\).
+      feedback: At t = 0 both are 100.
+      trap: asked
+  explanation:
+  - type: paragraph
+    text: 'Compare: both are 100 at \(t = 0\) and 120 at \(t = 1\). At \(t = 2\), \(f\) is 140 and \(g\) is 144.'
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: machine
+    hook: sat_math.m_am_01:s30

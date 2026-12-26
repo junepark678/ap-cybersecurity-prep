@@ -1,0 +1,11 @@
+schema_version: 1
+id: raffle
+kind: bar-graph
+scale: 8
+title: Raffle tickets sold by a club
+x_label: Day
+y_label: Tickets sold
+y: {min: 0, max: 36, step: 6}
+categories: [Mon, Tue, Wed]
+series:
+  - {id: sold, label: Tickets sold, values: [18, 30, 24]}

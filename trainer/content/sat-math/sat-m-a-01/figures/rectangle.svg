@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="328" height="226" viewBox="0 0 328 226" role="img" font-family="sans-serif" font-size="14">
+<title>Rectangle ABCD</title>
+<rect width="328" height="226" fill="#ffffff"/>
+<g id="frame" data-kind="geometry" data-left="44" data-top="48" data-scale="30" data-xmin="0" data-ymax="4">
+<text class="title" x="12" y="22" font-weight="bold" fill="#111111">Rectangle ABCD</text>
+<g class="shapes" stroke="#111111" stroke-width="1.8" fill="none">
+<line class="segment" data-from="A" data-to="B" x1="44" y1="168" x2="284" y2="168"/>
+<line class="segment" data-from="B" data-to="C" x1="284" y1="168" x2="284" y2="48"/>
+<line class="segment" data-from="C" data-to="D" x1="284" y1="48" x2="44" y2="48"/>
+<line class="segment" data-from="D" data-to="A" x1="44" y1="48" x2="44" y2="168"/>
+<polyline class="right-angle" data-at="A" data-from="B" data-to="D" points="55,168 55,157 44,157"/>
+<polyline class="right-angle" data-at="B" data-from="C" data-to="A" points="284,157 273,157 273,168"/>
+<polyline class="right-angle" data-at="C" data-from="D" data-to="B" points="273,48 273,59 284,59"/>
+<polyline class="right-angle" data-at="D" data-from="A" data-to="C" points="44,59 55,59 55,48"/>
+</g>
+<g class="labels" fill="#111111" text-anchor="middle">
+<circle class="vertex" data-id="A" cx="44" cy="168" r="3"/>
+<circle class="vertex" data-id="B" cx="284" cy="168" r="3"/>
+<circle class="vertex" data-id="C" cx="284" cy="48" r="3"/>
+<circle class="vertex" data-id="D" cx="44" cy="48" r="3"/>
+<text class="point-label" data-id="A" x="31.48" y="179.26">A</text>
+<text class="point-label" data-id="B" x="296.52" y="179.26">B</text>
+<text class="point-label" data-id="C" x="296.52" y="46.74">C</text>
+<text class="point-label" data-id="D" x="31.48" y="46.74">D</text>
+<text class="segment-label" data-from="A" data-to="B" x="164" y="186">3x − 4</text>
+<text class="segment-label" data-from="C" data-to="D" x="164" y="38">x + 10</text>
+</g>
+<text class="note" x="12" y="216" fill="#111111" font-style="italic">Not drawn to scale.</text>
+</g>
+</svg>

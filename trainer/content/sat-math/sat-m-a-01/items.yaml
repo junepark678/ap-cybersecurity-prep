@@ -132,3 +132,1216 @@ items:
         text: 'So twice the number is 42.'
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: machine, hook: 'sat_math.m_a_01:s05'}
+  - id: sat-m-a-01-s06
+    rev: 1
+    difficulty: easy
+    est_seconds: 60
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: table
+      columns:
+      - Item
+      - Price
+      rows:
+      - - Wrap
+        - $8
+      - - Salad
+        - $7
+      - - Bottle of juice
+        - $3
+    - type: paragraph
+      text: Dana buys 2 wraps and some bottles of juice from a food stall with these prices, and pays $31 in all.
+    - type: paragraph
+      text: How many bottles of juice does Dana buy?
+    answer:
+      kind: numeric
+      accept:
+      - '5'
+      tolerance: null
+      entry: sat
+      unit: null
+      near:
+      - value: 23/3
+        trap: partial-step
+        feedback: This takes only one wrap off the $31. Dana buys 2 wraps.
+      - value: 31/3
+        trap: partial-step
+        feedback: This spends all $31 on juice and leaves the wraps out.
+      - value: '15'
+        trap: other-quantity
+        feedback: This is the money spent on juice. Each bottle is $3.
+    explanation:
+    - type: paragraph
+      text: The two wraps cost $16, so the juice makes up the rest.
+    - type: math-display
+      tex: 16 + 3n = 31, \quad n = 5
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: sat_math.m_a_01:s06
+  - id: sat-m-a-01-s07
+    rev: 1
+    difficulty: easy
+    est_seconds: 45
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: paragraph
+      text: Which equation has \(x = 4\) as its solution?
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+      - id: a
+        correct: true
+        content:
+        - type: math-inline
+          tex: 3(x - 1) = x + 5
+        feedback: At x = 4 both sides are 9.
+      - id: b
+        correct: false
+        content:
+        - type: math-inline
+          tex: 2(x + 3) = 11
+        feedback: At x = 4 the left side is 14. Writing 2x + 3 for 2(x + 3) is what makes 4 seem to work.
+        trap: partial-step
+      - id: c
+        correct: false
+        content:
+        - type: math-inline
+          tex: \frac{x}{2} + 6 = 4
+        feedback: At x = 4 the left side is 8. Here x over 2 must be -2.
+        trap: lost-sign
+      - id: d
+        correct: false
+        content:
+        - type: math-inline
+          tex: 3x + 4 = x - 4
+        feedback: At x = 4 the sides are 16 and 0. The solution is -4.
+        trap: lost-sign
+    explanation:
+    - type: paragraph
+      text: Put 4 in place of \(x\) on both sides. Only \(3(x - 1) = x + 5\) gives two equal sides.
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: sat_math.m_a_01:s07
+  - id: sat-m-a-01-s08
+    rev: 1
+    difficulty: easy
+    est_seconds: 60
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: figure
+      src: figures/rectangle.svg
+      sha256: 3695f8372b18ae0c79aea73d71cb1b1486b965a6f2f3c1ef89d15f84658c8265
+      alt: Rectangle ABCD with two opposite sides labeled.
+      long_description: Rectangle ABCD has four right angles. Side AB is labelled 3x − 4. Side CD is labelled x + 10 and lies opposite side AB. Sides BC and DA have no labels. The figure is not drawn to scale.
+      caption: Rectangle ABCD.
+    - type: paragraph
+      text: Opposite sides of a rectangle have the same length.
+    - type: paragraph
+      text: What is the length of side AB?
+    answer:
+      kind: numeric
+      accept:
+      - '17'
+      tolerance: null
+      entry: sat
+      unit: null
+      near:
+      - value: '7'
+        trap: other-quantity
+        feedback: This is x. The side AB is 3x - 4.
+      - value: '5'
+        trap: lost-sign
+        feedback: The - 4 crosses the equals sign as + 4, so 2x = 14.
+      - value: 13/2
+        trap: lost-sign
+        feedback: x crosses the equals sign as - x, so 3x - x = 2x is left.
+    explanation:
+    - type: math-display
+      tex: 3x - 4 = x + 10, \quad x = 7
+    - type: math-display
+      tex: AB = 3(7) - 4 = 17
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: sat_math.m_a_01:s08
+  - id: sat-m-a-01-s09
+    rev: 1
+    difficulty: easy
+    est_seconds: 45
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: paragraph
+      text: Which equation has the same solution as \(3(x - 4) = 18\)?
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+      - id: a
+        correct: true
+        content:
+        - type: math-inline
+          tex: 3x = 30
+        feedback: Multiply out to 3x - 12 = 18 and add 12 to both sides.
+      - id: b
+        correct: false
+        content:
+        - type: math-inline
+          tex: 3x = 22
+        feedback: The 3 reaches both terms in the bracket, so 12 is taken away, not 4.
+        trap: partial-step
+      - id: c
+        correct: false
+        content:
+        - type: math-inline
+          tex: 3x = 6
+        feedback: The - 12 crosses the equals sign as + 12.
+        trap: lost-sign
+      - id: d
+        correct: false
+        content:
+        - type: math-inline
+          tex: 3x = 66
+        feedback: The 3 multiplies the bracket already, so 18 is not multiplied by it.
+    explanation:
+    - type: paragraph
+      text: Multiply out, then add 12 to both sides.
+    - type: math-display
+      tex: 3x - 12 = 18, \quad 3x = 30
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: sat_math.m_a_01:s09
+  - id: sat-m-a-01-s10
+    rev: 1
+    difficulty: easy
+    est_seconds: 45
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: paragraph
+      text: 5 less than 3 times a number is equal to the number increased by 9.
+    - type: paragraph
+      text: Which equation gives the number, \(n\)?
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+      - id: a
+        correct: true
+        content:
+        - type: math-inline
+          tex: 3n - 5 = n + 9
+        feedback: 3 times the number, then take away 5; on the right, add 9.
+      - id: b
+        correct: false
+        content:
+        - type: math-inline
+          tex: 5 - 3n = n + 9
+        feedback: '"5 less than 3n" starts from 3n and takes 5 away.'
+        trap: lost-sign
+      - id: c
+        correct: false
+        content:
+        - type: math-inline
+          tex: 3n - 5 = 9n
+        feedback: '"Increased by 9" adds 9 to the number. It does not multiply it.'
+      - id: d
+        correct: false
+        content:
+        - type: math-inline
+          tex: 5 - 3n = 9n
+        feedback: 'Both halves are off: take 5 from 3n, and add 9 to the number.'
+    explanation:
+    - type: paragraph
+      text: '"5 less than 3 times a number" is \(3n - 5\), and "the number increased by 9" is \(n + 9\).'
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: sat_math.m_a_01:s10
+  - id: sat-m-a-01-s11
+    rev: 1
+    difficulty: easy
+    est_seconds: 60
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: figure
+      src: figures/pieces.svg
+      sha256: e3dd3a7e2f18eda0e8cffcef6d545de2a1489d7b26c8c00576b21b7251f4d21e
+      alt: Segment AB cut at points P and Q into three labeled pieces.
+      long_description: Points A, P, Q and B lie in this order on one segment. AP is labelled x, PQ is labelled x + 4 and QB is labelled 8. The figure is not drawn to scale.
+      caption: Segment AB.
+    - type: paragraph
+      text: The length of segment AB is 30.
+    - type: paragraph
+      text: What is the length of segment PQ?
+    answer:
+      kind: numeric
+      accept:
+      - '13'
+      tolerance: null
+      entry: sat
+      unit: null
+      near:
+      - value: '9'
+        trap: other-quantity
+        feedback: This is x, the length of AP. PQ is x + 4.
+      - value: '17'
+        trap: partial-step
+        feedback: The piece of length 8 is part of the 30 as well.
+      - value: '15'
+        trap: partial-step
+        feedback: The 4 in x + 4 is part of the 30 as well.
+    explanation:
+    - type: math-display
+      tex: x + (x + 4) + 8 = 30, \quad x = 9
+    - type: math-display
+      tex: PQ = 9 + 4 = 13
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: sat_math.m_a_01:s11
+  - id: sat-m-a-01-s12
+    rev: 1
+    difficulty: easy
+    est_seconds: 60
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: figure
+      src: figures/straight.svg
+      sha256: c095f4968c5dfda858873b35d193debe328dcff86c20cb13d1eb45a6246b3f26
+      alt: Line AC with two rays from point O on it, making three angles.
+      long_description: O is a point on line AC. Rays OD and OE go up from O and cut the straight angle into three angles. Angle AOD is labelled 2x°, angle DOE is labelled (x + 30)° and angle EOC is labelled 45°. The figure is not drawn to scale.
+      caption: Three angles at point O on line AC.
+    - type: paragraph
+      text: Angles that together make a straight line add to 180 degrees.
+    - type: paragraph
+      text: What is the value of \(x\)?
+    answer:
+      kind: numeric
+      accept:
+      - '35'
+      tolerance: null
+      entry: sat
+      unit: null
+      near:
+      - value: '50'
+        trap: partial-step
+        feedback: The angle of 45 degrees is one of the three angles too.
+      - value: '95'
+        feedback: The three angles make a straight line, which is 180 degrees, not a full turn.
+      - value: '65'
+        trap: other-quantity
+        feedback: This is x + 30, the middle angle. The question asks for x.
+    explanation:
+    - type: math-display
+      tex: 2x + (x + 30) + 45 = 180
+    - type: math-display
+      tex: 3x = 105, \quad x = 35
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: sat_math.m_a_01:s12
+  - id: sat-m-a-01-s13
+    rev: 1
+    difficulty: easy
+    est_seconds: 45
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: paragraph
+      text: If \(3x - 8 = 19\), what is the value of \(3x + 8\)?
+    answer:
+      kind: numeric
+      accept:
+      - '35'
+      tolerance: null
+      entry: sat
+      unit: null
+      near:
+      - value: '27'
+        trap: other-quantity
+        feedback: This is 3x. The question asks for 3x + 8.
+      - value: '9'
+        trap: other-quantity
+        feedback: This is x. The question asks for 3x + 8.
+      - value: '19'
+        trap: lost-sign
+        feedback: Undoing the - 8 means adding 8, so 3x is 27.
+    explanation:
+    - type: paragraph
+      text: 'Add 16 to both sides: the left side turns into \(3x + 8\).'
+    - type: math-display
+      tex: 3x + 8 = 19 + 16 = 35
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: sat_math.m_a_01:s13
+  - id: sat-m-a-01-s14
+    rev: 1
+    difficulty: medium
+    est_seconds: 75
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: table
+      columns:
+      - Sitter
+      - Booking fee
+      - Price for each day
+      rows:
+      - - Ivy
+        - $30
+        - $14
+      - - Max
+        - $54
+        - $10
+    - type: paragraph
+      text: Two dog sitters each charge a booking fee and then their price for each day.
+    - type: paragraph
+      text: For how many days of sitting is the total charge the same for the two sitters?
+    answer:
+      kind: numeric
+      accept:
+      - '6'
+      tolerance: null
+      entry: sat
+      unit: null
+      near:
+      - value: '21'
+        trap: lost-sign
+        feedback: 'The fees go to one side by subtracting: 54 - 30, not 54 + 30.'
+      - value: '1'
+        trap: lost-sign
+        feedback: 'The daily prices go to one side by subtracting: 14 - 10, not 14 + 10.'
+      - value: '114'
+        trap: other-quantity
+        feedback: This is the charge in dollars at that time. The question asks for the days.
+    explanation:
+    - type: math-display
+      tex: 30 + 14d = 54 + 10d
+    - type: math-display
+      tex: 4d = 24, \quad d = 6
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: sat_math.m_a_01:s14
+  - id: sat-m-a-01-s15
+    rev: 1
+    difficulty: medium
+    est_seconds: 90
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: figure
+      src: figures/strips.svg
+      sha256: 5bb495ae9555a8771bbfc9e717e95375027fbca4d7580418ce86d8c27c0568a3
+      alt: A square with side s and a triangle with three equal sides of length s + 3.
+      long_description: A square with side labelled s and, beside it, a triangle with three equal sides, its side labelled s + 3. The figure is not drawn to scale.
+      caption: A square and a triangle with three equal sides.
+    - type: paragraph
+      text: One strip of metal is bent into the square and another into the triangle. The two strips are equally long, and lengths are in centimeters.
+    - type: paragraph
+      text: How long, in centimeters, is each strip?
+    answer:
+      kind: numeric
+      accept:
+      - '36'
+      tolerance: null
+      entry: sat
+      unit: null
+      near:
+      - value: '9'
+        trap: other-quantity
+        feedback: This is the side of the square. The strip goes round all 4 sides.
+      - value: '12'
+        trap: partial-step
+        feedback: All 3 sides of the triangle are s + 3, so the triangle takes 3s + 9.
+    explanation:
+    - type: math-display
+      tex: 4s = 3(s + 3), \quad s = 9
+    - type: math-display
+      tex: 4s = 36
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: sat_math.m_a_01:s15
+  - id: sat-m-a-01-s16
+    rev: 1
+    difficulty: medium
+    est_seconds: 75
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: figure
+      src: figures/raffle.svg
+      sha256: 35c25af2dd68494c86d4decbe26da3709f565601ce9f13ae6a6284c07893b50c
+      alt: A bar graph of raffle tickets sold on three days.
+      long_description: 'The horizontal axis shows the day and the vertical axis tickets sold, from 0 to 36. Tickets sold by day: Mon: 18; Tue: 30; Wed: 24.'
+      caption: Raffle tickets that a club sold from Monday to Wednesday.
+    - type: paragraph
+      text: The club sold the same number of tickets on Thursday as on Friday, and 150 tickets in the five days.
+    - type: paragraph
+      text: How many tickets did it sell on Friday?
+    answer:
+      kind: numeric
+      accept:
+      - '39'
+      tolerance: null
+      entry: sat
+      unit: null
+      near:
+      - value: '78'
+        trap: partial-step
+        feedback: This is Thursday and Friday together. Split it over the two days.
+      - value: '30'
+        feedback: This shares 150 equally over five days, but three days are already known.
+      - value: '63'
+        trap: partial-step
+        feedback: All three bars come off the 150 before the rest is split.
+    explanation:
+    - type: math-display
+      tex: 18 + 30 + 24 + 2n = 150
+    - type: math-display
+      tex: 2n = 78, \quad n = 39
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: sat_math.m_a_01:s16
+  - id: sat-m-a-01-s17
+    rev: 1
+    difficulty: medium
+    est_seconds: 75
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: paragraph
+      text: In the equation \(3(x + k) = 2x + 9\), \(k\) is a constant.
+    - type: paragraph
+      text: Which expression gives \(x\) in terms of \(k\)?
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+      - id: a
+        correct: true
+        content:
+        - type: math-inline
+          tex: 9 - 3k
+        feedback: Multiply out to 3x + 3k = 2x + 9, then take 2x and 3k from both sides.
+      - id: b
+        correct: false
+        content:
+        - type: math-inline
+          tex: 9 + 3k
+        feedback: 3k leaves the left side by being subtracted.
+        trap: lost-sign
+      - id: c
+        correct: false
+        content:
+        - type: math-inline
+          tex: 9 - k
+        feedback: The 3 multiplies k as well as x.
+        trap: partial-step
+      - id: d
+        correct: false
+        content:
+        - type: math-inline
+          tex: 9 + k
+        feedback: The 3 multiplies k as well, and that term is then subtracted.
+        trap: partial-step
+    explanation:
+    - type: math-display
+      tex: 3x + 3k = 2x + 9
+    - type: math-display
+      tex: x = 9 - 3k
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: sat_math.m_a_01:s17
+  - id: sat-m-a-01-s18
+    rev: 1
+    difficulty: medium
+    est_seconds: 75
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: paragraph
+      text: A student solves \(5 - 2(x - 3) = 17\) and writes these steps.
+    - type: paragraph
+      text: 'Step 1: \(5 - 2x - 6 = 17\)'
+    - type: paragraph
+      text: 'Step 2: \(-2x - 1 = 17\)'
+    - type: paragraph
+      text: 'Step 3: \(-2x = 18\)'
+    - type: paragraph
+      text: 'Step 4: \(x = -9\)'
+    - type: paragraph
+      text: In which step does the first mistake appear?
+    answer:
+      kind: choice
+      order: fixed
+      options:
+      - id: a
+        correct: true
+        content:
+        - type: paragraph
+          text: Step 1
+        feedback: -2 times -3 is +6, so the left side is 5 - 2x + 6.
+      - id: b
+        correct: false
+        content:
+        - type: paragraph
+          text: Step 2
+        feedback: 5 - 6 is -1, so this step follows from the line above.
+      - id: c
+        correct: false
+        content:
+        - type: paragraph
+          text: Step 3
+        feedback: Adding 1 to both sides of -2x - 1 = 17 gives -2x = 18.
+      - id: d
+        correct: false
+        content:
+        - type: paragraph
+          text: Step 4
+        feedback: 18 divided by -2 is -9, so this step follows from the line above.
+    explanation:
+    - type: paragraph
+      text: Multiplied out correctly, the equation is \(5 - 2x + 6 = 17\), so \(x = -3\).
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: sat_math.m_a_01:s18
+  - id: sat-m-a-01-s19
+    rev: 1
+    difficulty: medium
+    est_seconds: 90
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: paragraph
+      text: Today Omar is 30 years older than his daughter. In 6 years Omar will be 3 times as old as she will be then.
+    - type: paragraph
+      text: How old is the daughter today?
+    answer:
+      kind: numeric
+      accept:
+      - '9'
+      tolerance: null
+      entry: sat
+      unit: null
+      near:
+      - value: '15'
+        trap: other-quantity
+        feedback: This is how old she will be in 6 years. The question asks for her age today.
+      - value: '6'
+        trap: partial-step
+        feedback: Omar is 6 years older by then as well, so he will be d + 36, not d + 30.
+      - value: '39'
+        trap: other-quantity
+        feedback: This is how old Omar is today.
+    explanation:
+    - type: paragraph
+      text: With \(d\) for her age today, both ages are 6 more in 6 years.
+    - type: math-display
+      tex: d + 36 = 3(d + 6), \quad d = 9
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: sat_math.m_a_01:s19
+  - id: sat-m-a-01-s20
+    rev: 1
+    difficulty: medium
+    est_seconds: 90
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: paragraph
+      text: A red marble weighs 5 grams and a blue marble weighs 3 grams. A bag has 8 more blue marbles than red ones, and its marbles weigh 200 grams in all.
+    - type: paragraph
+      text: How many marbles are in the bag?
+    answer:
+      kind: numeric
+      accept:
+      - '52'
+      tolerance: null
+      entry: sat
+      unit: null
+      near:
+      - value: '22'
+        trap: other-quantity
+        feedback: This is the number of red marbles. Count the blue ones too.
+      - value: '30'
+        trap: other-quantity
+        feedback: This is the number of blue marbles. Count the red ones too.
+      - value: '56'
+        trap: partial-step
+        feedback: Each of the 8 extra blue marbles weighs 3 grams, so the equation has 3(r + 8).
+    explanation:
+    - type: math-display
+      tex: 5r + 3(r + 8) = 200, \quad r = 22
+    - type: math-display
+      tex: 22 + 30 = 52
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: sat_math.m_a_01:s20
+  - id: sat-m-a-01-s21
+    rev: 1
+    difficulty: medium
+    est_seconds: 90
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: table
+      columns:
+      - \(x\)
+      - \(P\)
+      - \(Q\)
+      rows:
+      - - \(2\)
+        - \(11\)
+        - \(17\)
+      - - \(4\)
+        - \(19\)
+        - \(21\)
+    - type: paragraph
+      text: \(P\) and \(Q\) are linear expressions in \(x\), and the table gives their values at two values of \(x\).
+    - type: paragraph
+      text: For what value of \(x\) is \(P\) equal to \(Q\)?
+    answer:
+      kind: numeric
+      accept:
+      - '5'
+      tolerance: null
+      entry: sat
+      unit: null
+      near:
+      - value: 9/2
+        trap: partial-step
+        feedback: The gap closes by 4 while x grows by 2, so by 2 for each step of 1.
+      - value: '23'
+        trap: other-quantity
+        feedback: This is the value that P and Q share. The question asks for x.
+    explanation:
+    - type: paragraph
+      text: \(Q - P\) is 6 at \(x = 2\) and 2 at \(x = 4\), so it falls by 2 for each step of 1.
+    - type: math-display
+      tex: x = 4 + \frac{2}{2} = 5
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: sat_math.m_a_01:s21
+  - id: sat-m-a-01-s22
+    rev: 1
+    difficulty: medium
+    est_seconds: 90
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: math-display
+      tex: \frac{x - 3}{4} - \frac{x - 5}{6} = 1
+    - type: paragraph
+      text: What value of \(x\) satisfies this equation?
+    answer:
+      kind: numeric
+      accept:
+      - '11'
+      tolerance: null
+      entry: sat
+      unit: null
+      near:
+      - value: '31'
+        trap: lost-sign
+        feedback: The minus sign reaches both terms of x - 5, giving -2x + 10.
+      - value: '0'
+        trap: partial-step
+        feedback: The right side is multiplied by 12 as well.
+    explanation:
+    - type: paragraph
+      text: Multiply every term by 12.
+    - type: math-display
+      tex: 3(x - 3) - 2(x - 5) = 12
+    - type: math-display
+      tex: x + 1 = 12, \quad x = 11
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: sat_math.m_a_01:s22
+  - id: sat-m-a-01-s23
+    rev: 1
+    difficulty: medium
+    est_seconds: 90
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: paragraph
+      text: At first \(\frac{2}{5}\) of the spaces in a parking garage were filled. After 18 more cars came in, \(\frac{5}{8}\) of the spaces were filled.
+    - type: paragraph
+      text: How many spaces does the garage have?
+    answer:
+      kind: numeric
+      accept:
+      - '80'
+      tolerance: null
+      entry: sat
+      unit: null
+      near:
+      - value: '45'
+        feedback: The 18 cars are not the first two fifths. They are the change from two fifths to five eighths.
+      - value: 144/5
+        feedback: The 18 cars are not all five eighths. They are the change from two fifths to five eighths.
+    explanation:
+    - type: math-display
+      tex: \frac{2}{5}s + 18 = \frac{5}{8}s
+    - type: math-display
+      tex: \frac{9}{40}s = 18, \quad s = 80
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: sat_math.m_a_01:s23
+  - id: sat-m-a-01-s24
+    rev: 1
+    difficulty: hard
+    est_seconds: 100
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: figure
+      src: figures/deck.svg
+      sha256: 7bd4d0ab93ff79a1ae2bf040746c8087db7ab0a44f6a0e438c35de2d8f4c647d
+      alt: A rectangular sandbox inside a deck of equal width on all sides.
+      long_description: A rectangle 9 feet long and 5 feet wide, the sandbox, lies inside a larger rectangle. The distance between them, labelled x ft, is the width of the deck. The figure is not drawn to scale.
+      caption: A sandbox with a deck around it.
+    - type: paragraph
+      text: The deck has the same width, \(x\) feet, on every side of the sandbox, and the outer edge of the deck is 52 feet long in all.
+    - type: paragraph
+      text: What is the value of \(x\)?
+    answer:
+      kind: numeric
+      accept:
+      - '3'
+      tolerance: null
+      entry: sat
+      unit: null
+      near:
+      - value: '6'
+        trap: partial-step
+        feedback: The deck is on both ends of each side, so each outer side is 2x longer, not x.
+      - value: 19/4
+        trap: partial-step
+        feedback: The outer edge has two long sides and two short sides, so 9 and 5 both count twice.
+    explanation:
+    - type: paragraph
+      text: The outer rectangle is \(9 + 2x\) by \(5 + 2x\).
+    - type: math-display
+      tex: 2(9 + 2x) + 2(5 + 2x) = 52
+    - type: math-display
+      tex: 28 + 8x = 52, \quad x = 3
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: sat_math.m_a_01:s24
+  - id: sat-m-a-01-s25
+    rev: 1
+    difficulty: hard
+    est_seconds: 90
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: paragraph
+      text: The solution of \(5x - 3 = p\) is 4 more than the solution of \(5x - 3 = q\), where \(p\) and \(q\) are constants.
+    - type: paragraph
+      text: What is the value of \(p - q\)?
+    answer:
+      kind: numeric
+      accept:
+      - '20'
+      tolerance: null
+      entry: sat
+      unit: null
+      near:
+      - value: '4'
+        trap: partial-step
+        feedback: This is how far apart the solutions are. The right sides are 5 times as far apart.
+      - value: '-20'
+        trap: lost-sign
+        feedback: p belongs to the larger solution, so p is the larger number.
+      - value: 4/5
+        feedback: x is multiplied by 5 to reach p, so multiply the 4 by 5.
+    explanation:
+    - type: paragraph
+      text: The two solutions are \(\frac{p + 3}{5}\) and \(\frac{q + 3}{5}\).
+    - type: math-display
+      tex: \frac{p - q}{5} = 4, \quad p - q = 20
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: sat_math.m_a_01:s25
+  - id: sat-m-a-01-s26
+    rev: 1
+    difficulty: hard
+    est_seconds: 110
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: paragraph
+      text: Nia rides a bicycle from home to a library at 12 miles per hour and walks back along the same road at 3 miles per hour. The two trips take 50 minutes in all.
+    - type: paragraph
+      text: How far, in miles, is the library from Nia's home?
+    answer:
+      kind: numeric
+      accept:
+      - '2'
+      tolerance: null
+      entry: sat
+      unit: null
+      near:
+      - value: 25/8
+        feedback: The speed 7.5 is not the speed of the whole trip, because the slow part takes longer.
+      - value: '120'
+        feedback: The speeds are per hour, so the 50 minutes must be written as five sixths of an hour.
+      - value: '4'
+        trap: other-quantity
+        feedback: This is the distance there and back. The library is half of it away.
+    explanation:
+    - type: paragraph
+      text: A trip of \(d\) miles takes \(\frac{d}{12}\) hour there and \(\frac{d}{3}\) hour back.
+    - type: math-display
+      tex: \frac{d}{12} + \frac{d}{3} = \frac{5}{6}
+    - type: math-display
+      tex: \frac{5d}{12} = \frac{5}{6}, \quad d = 2
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: sat_math.m_a_01:s26
+  - id: sat-m-a-01-s27
+    rev: 1
+    difficulty: hard
+    est_seconds: 100
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: figure
+      src: figures/clubs.svg
+      sha256: db003c20a60e3e27be2cce39384c3758bc1144444e21fa3af8c6beed65ff5dda
+      alt: A bar graph of the members of a chess club and an art club.
+      long_description: 'The horizontal axis shows the club and the vertical axis students, from 0 to 48. Students by club: Chess: 42; Art: 18.'
+      caption: The members of two school clubs now.
+    - type: paragraph
+      text: Some students leave the chess club and join the art club, and then the art club has twice as many students as the chess club.
+    - type: paragraph
+      text: How many students move?
+    answer:
+      kind: numeric
+      accept:
+      - '22'
+      tolerance: null
+      entry: sat
+      unit: null
+      near:
+      - value: '66'
+        trap: partial-step
+        feedback: The students who move also leave the chess club, so chess shrinks to 42 - n.
+      - value: '12'
+        feedback: This makes the two clubs equal. The art club has to end at twice the chess club.
+      - value: '40'
+        trap: other-quantity
+        feedback: This is the size of the art club afterward. The question asks how many move.
+    explanation:
+    - type: paragraph
+      text: If \(n\) students move, chess has \(42 - n\) and art has \(18 + n\).
+    - type: math-display
+      tex: 18 + n = 2(42 - n), \quad n = 22
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: sat_math.m_a_01:s27
+  - id: sat-m-a-01-s28
+    rev: 1
+    difficulty: hard
+    est_seconds: 110
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: table
+      columns:
+      - Messages
+      - Price for each message
+      rows:
+      - - The first 100
+        - $0.12
+      - - Each one after the first 100
+        - $0.08
+    - type: paragraph
+      text: A phone company charges these prices for text messages. One month's charge was $18.
+    - type: paragraph
+      text: How many messages were sent that month?
+    answer:
+      kind: numeric
+      accept:
+      - '175'
+      tolerance: null
+      entry: sat
+      unit: null
+      near:
+      - value: '225'
+        trap: partial-step
+        feedback: The first 100 messages cost $0.12 each, not $0.08.
+      - value: '150'
+        trap: partial-step
+        feedback: Only the first 100 messages cost $0.12. The rest are cheaper.
+      - value: '75'
+        trap: other-quantity
+        feedback: This is the number of messages after the first 100. Add those first 100.
+    explanation:
+    - type: paragraph
+      text: The first 100 messages cost $12, which leaves $6 for messages at $0.08.
+    - type: math-display
+      tex: 12 + 0.08(n - 100) = 18
+    - type: math-display
+      tex: n = 175
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: sat_math.m_a_01:s28
+  - id: sat-m-a-01-s29
+    rev: 1
+    difficulty: hard
+    est_seconds: 90
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: paragraph
+      text: In the equation \(4x - 9 = 2x + c\), \(c\) is a constant.
+    - type: paragraph
+      text: The solution of the equation is 3 times \(c\). What is the value of \(c\)?
+    answer:
+      kind: numeric
+      accept:
+      - 9/5
+      tolerance: null
+      entry: sat
+      unit: null
+      near:
+      - value: 27/5
+        trap: other-quantity
+        feedback: This is the solution of the equation. The question asks for c, a third of it.
+      - value: -9/5
+        trap: lost-sign
+        feedback: The 9 crosses the equals sign as +9, so 2x = c + 9.
+      - value: '-27'
+        feedback: This makes c 3 times the solution. It is the solution that is 3 times c.
+    explanation:
+    - type: paragraph
+      text: The solution is \(3c\), so put \(3c\) in place of \(x\).
+    - type: math-display
+      tex: 12c - 9 = 6c + c
+    - type: math-display
+      tex: 5c = 9, \quad c = \frac{9}{5}
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: sat_math.m_a_01:s29
+  - id: sat-m-a-01-s30
+    rev: 1
+    difficulty: hard
+    est_seconds: 100
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: paragraph
+      text: The equation \(a(x + 3) = 2x + 5a\), where \(a\) is a constant, has exactly one solution.
+    - type: paragraph
+      text: Which expression gives that solution in terms of \(a\)?
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+      - id: a
+        correct: true
+        content:
+        - type: math-inline
+          tex: \frac{2a}{a - 2}
+        feedback: Collect to ax - 2x = 2a, take x out as a factor, and divide by a - 2.
+      - id: b
+        correct: false
+        content:
+        - type: math-inline
+          tex: \frac{8a}{a - 2}
+        feedback: 3a leaves the left side by being subtracted, so 5a - 3a is left.
+        trap: lost-sign
+      - id: c
+        correct: false
+        content:
+        - type: math-inline
+          tex: \frac{2a}{a + 2}
+        feedback: 2x crosses the equals sign as -2x, so x is multiplied by a - 2.
+        trap: lost-sign
+      - id: d
+        correct: false
+        content:
+        - type: math-inline
+          tex: \frac{8a}{a + 2}
+        feedback: Both terms that crossed the equals sign kept their signs.
+        trap: lost-sign
+    explanation:
+    - type: math-display
+      tex: ax + 3a = 2x + 5a
+    - type: math-display
+      tex: x(a - 2) = 2a
+    - type: math-display
+      tex: x = \frac{2a}{a - 2}
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: sat_math.m_a_01:s30
+  - id: sat-m-a-01-s31
+    rev: 1
+    difficulty: hard
+    est_seconds: 120
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: paragraph
+      text: A driver covers 220 miles in 4 hours, and that time includes one stop of 30 minutes. The driver goes 50 miles per hour before the stop and 70 miles per hour after it.
+    - type: paragraph
+      text: For how many hours does the driver go 50 miles per hour?
+    answer:
+      kind: numeric
+      accept:
+      - '1.25'
+      tolerance: null
+      entry: sat
+      unit: null
+      near:
+      - value: '3'
+        trap: partial-step
+        feedback: The stop is part of the 4 hours, so the two driving times add to 4 - 0.5 hours, not 4.
+      - value: '62.5'
+        trap: other-quantity
+        feedback: This is the distance in miles at 50 miles per hour. The question asks for the hours.
+    explanation:
+    - type: paragraph
+      text: The driving takes \(3.5\) hours. With \(t\) hours at 50, the rest is \(3.5 - t\) at 70.
+    - type: math-display
+      tex: 50t + 70(3.5 - t) = 220
+    - type: math-display
+      tex: 245 - 20t = 220, \quad t = 1.25
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: sat_math.m_a_01:s31

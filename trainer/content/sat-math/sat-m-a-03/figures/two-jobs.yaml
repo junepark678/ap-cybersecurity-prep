@@ -1,0 +1,10 @@
+schema_version: 1
+id: two-jobs
+kind: function-graph
+title: Hours at two jobs
+window: {x: [-2, 10], y: [-2, 14]}
+grid: {step: 1}
+label_every: 2
+scale: 30
+curves:
+  - {id: line, expr: '12-(3/2)*x', domain: [0, 8]}

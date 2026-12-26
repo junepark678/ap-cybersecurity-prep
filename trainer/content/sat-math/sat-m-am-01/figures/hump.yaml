@@ -1,0 +1,8 @@
+schema_version: 1
+id: hump
+kind: function-graph
+title: Graph of a function
+window: {x: [-1, 7], y: [-6, 6]}
+grid: {step: 1}
+curves:
+  - {id: f, expr: '4-(x-3)^2', domain: [-0.162, 6.162]}

@@ -1,0 +1,12 @@
+schema_version: 1
+id: wall
+kind: line-graph
+title: Height of a wall being built
+x_label: Time (days)
+y_label: Height (centimeters)
+y: {min: 0, max: 100, step: 10}
+scale: 4
+value_labels: true
+categories: [0, 1, 2, 3, 4, 5]
+series:
+  - {id: wall, label: Height, values: [20, 32, 44, 56, 68, 80]}

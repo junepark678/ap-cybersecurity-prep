@@ -244,3 +244,1158 @@ items:
     check:
       kind: machine
       hook: sat_math.m_a_05:s07
+  - id: sat-m-a-05-s08
+    rev: 1
+    difficulty: easy
+    est_seconds: 70
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: paragraph
+      text: Which table gives three pairs \((x, y)\) that are all solutions of \(y > 2x + 1\)?
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+      - id: a
+        correct: true
+        content:
+        - type: table
+          columns:
+          - \(x\)
+          - \(y\)
+          rows:
+          - - \(0\)
+            - \(2\)
+          - - \(1\)
+            - \(5\)
+          - - \(3\)
+            - \(8\)
+        feedback: In every row y is greater than 2x + 1.
+      - id: b
+        correct: false
+        content:
+        - type: table
+          columns:
+          - \(x\)
+          - \(y\)
+          rows:
+          - - \(0\)
+            - \(1\)
+          - - \(1\)
+            - \(4\)
+          - - \(3\)
+            - \(9\)
+        feedback: At (0, 1) the two sides are both 1, and the sign is strict.
+        trap: boundary
+      - id: c
+        correct: false
+        content:
+        - type: table
+          columns:
+          - \(x\)
+          - \(y\)
+          rows:
+          - - \(0\)
+            - \(0\)
+          - - \(1\)
+            - \(2\)
+          - - \(3\)
+            - \(6\)
+        feedback: In these rows y is less than 2x + 1.
+        trap: direction
+      - id: d
+        correct: false
+        content:
+        - type: table
+          columns:
+          - \(x\)
+          - \(y\)
+          rows:
+          - - \(0\)
+            - \(3\)
+          - - \(1\)
+            - \(4\)
+          - - \(3\)
+            - \(5\)
+        feedback: The first two rows work, but at x = 3 the value 5 is not above 7.
+    explanation:
+    - type: paragraph
+      text: Compare each \(y\) with \(2x + 1\), which is 1, 3 and 7 at \(x = 0\), 1 and 3.
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: sat_math.m_a_05:s08
+  - id: sat-m-a-05-s09
+    rev: 1
+    difficulty: easy
+    est_seconds: 60
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: paragraph
+      text: Which inequality is true for every positive number \(x\)?
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+      - id: a
+        correct: true
+        content:
+        - type: math-inline
+          tex: x + 4 > 1
+        feedback: This says x > -3, and every positive number is greater than -3.
+      - id: b
+        correct: false
+        content:
+        - type: math-inline
+          tex: x - 4 > 1
+        feedback: This says x > 5, so it fails at x = 1.
+      - id: c
+        correct: false
+        content:
+        - type: math-inline
+          tex: 4 - x > 1
+        feedback: This says x < 3, so it fails at x = 10.
+        trap: direction
+      - id: d
+        correct: false
+        content:
+        - type: math-inline
+          tex: 3x > x + 2
+        feedback: This says x > 1, so it fails at x = 0.5.
+    explanation:
+    - type: paragraph
+      text: Solve each one, then ask whether its solutions include all the positive numbers.
+    - type: math-display
+      tex: x + 4 > 1, \quad x > -3
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: sat_math.m_a_05:s09
+  - id: sat-m-a-05-s10
+    rev: 1
+    difficulty: easy
+    est_seconds: 60
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: paragraph
+      text: Painting a small canvas takes Noor 4 hours, and painting a large one takes 6 hours. She has at most 48 hours, so \(4s + 6g \le 48\), where \(s\) and \(g\) are the numbers of small and large canvases.
+    - type: paragraph
+      text: What does the solution \((s, g) = (12, 0)\) mean?
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+      - id: a
+        correct: true
+        content:
+        - type: paragraph
+          text: Noor can paint 12 small canvases and no large ones, using all 48 hours.
+        feedback: 4 times 12 is 48, which the sign allows.
+      - id: b
+        correct: false
+        content:
+        - type: paragraph
+          text: Noor can paint 12 large canvases and no small ones, using all 48 hours.
+        feedback: The first number is s. Twelve large ones would take 72 hours.
+        trap: partial-step
+      - id: c
+        correct: false
+        content:
+        - type: paragraph
+          text: Noor can paint 12 canvases of each size in the 48 hours.
+        feedback: The second number is 0, so there are no large canvases.
+        trap: partial-step
+      - id: d
+        correct: false
+        content:
+        - type: paragraph
+          text: Noor has to paint at least 12 small canvases.
+        feedback: A solution is one possible choice. Fewer canvases also fit.
+        trap: direction
+    explanation:
+    - type: paragraph
+      text: The pair gives \(s = 12\) and \(g = 0\), and \(4(12) + 6(0) = 48\).
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: sat_math.m_a_05:s10
+  - id: sat-m-a-05-s11
+    rev: 1
+    difficulty: easy
+    est_seconds: 60
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: paragraph
+      text: A student solves \(-3x + 4 \le 19\) and writes these steps.
+    - type: paragraph
+      text: 'Step 1: \(-3x \le 15\)'
+    - type: paragraph
+      text: 'Step 2: \(x \le -5\)'
+    - type: paragraph
+      text: 'Step 3: So \(-8\) is a solution.'
+    - type: paragraph
+      text: Which step is the first mistake?
+    answer:
+      kind: choice
+      order: fixed
+      options:
+      - id: a
+        correct: false
+        content:
+        - type: paragraph
+          text: Step 1
+        feedback: Taking 4 from both sides keeps the sign, so this step is right.
+      - id: b
+        correct: true
+        content:
+        - type: paragraph
+          text: Step 2
+        feedback: Dividing by -3 turns the sign, so it should read x ≥ -5.
+      - id: c
+        correct: false
+        content:
+        - type: paragraph
+          text: Step 3
+        feedback: This follows from step 2. The mistake was made before it.
+      - id: d
+        correct: false
+        content:
+        - type: paragraph
+          text: There is no mistake.
+        feedback: 'Put -8 into the inequality: 28 is not at most 19.'
+        trap: no-flip
+    explanation:
+    - type: paragraph
+      text: Dividing by a negative number turns the sign.
+    - type: math-display
+      tex: -3x \le 15, \quad x \ge -5
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: sat_math.m_a_05:s11
+  - id: sat-m-a-05-s12
+    rev: 1
+    difficulty: easy
+    est_seconds: 50
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: paragraph
+      text: For the inequality \(y < 5x - 8\), what is the greatest integer value of \(y\) for which \((4, y)\) is a solution?
+    answer:
+      kind: numeric
+      accept:
+      - '11'
+      tolerance: null
+      entry: sat
+      unit: null
+      near:
+      - value: '12'
+        trap: boundary
+        feedback: With y = 12 the two sides are equal, and the sign is strict.
+      - value: '27'
+        feedback: At x = 4 the right side is 20 - 8, not 20 + 8.
+    explanation:
+    - type: math-display
+      tex: y < 5(4) - 8 = 12
+    - type: paragraph
+      text: The greatest integer below 12 is 11.
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: sat_math.m_a_05:s12
+  - id: sat-m-a-05-s13
+    rev: 1
+    difficulty: easy
+    est_seconds: 60
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: figure
+      src: figures/under.svg
+      sha256: 1dfd36e8d93d402a0d23ef12ba3943e3b6a35934803a9d15d6919ce8847abd95
+      alt: A solid line with the region below it shaded.
+      long_description: The horizontal x-axis runs from −3 to 6 and the vertical y-axis from −4 to 6. A solid line falls through (0, 4), (2, 2) and (4, 0). The region below and to the left of the line is shaded.
+      caption: The shaded region, with its solid boundary line, shows the solutions of an inequality.
+    - type: paragraph
+      text: Which point is not a solution of the inequality?
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+      - id: a
+        correct: true
+        content:
+        - type: math-inline
+          tex: (3, 3)
+        feedback: This point is above the line, where nothing is shaded, so it is not a solution.
+      - id: b
+        correct: false
+        content:
+        - type: math-inline
+          tex: (2, 2)
+        feedback: This point is on a solid line, and such points are solutions.
+        trap: boundary
+      - id: c
+        correct: false
+        content:
+        - type: math-inline
+          tex: (0, 0)
+        feedback: This point is in the shaded region, so it is a solution.
+        trap: direction
+      - id: d
+        correct: false
+        content:
+        - type: math-inline
+          tex: (-2, 5)
+        feedback: 'This point is in the shaded region: at x = -2 the line is at height 6.'
+        trap: direction
+    explanation:
+    - type: paragraph
+      text: The line is at height 1 where \(x = 3\), and \((3, 3)\) lies above it.
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: sat_math.m_a_05:s13
+  - id: sat-m-a-05-s14
+    rev: 1
+    difficulty: easy
+    est_seconds: 60
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: figure
+      src: figures/frame.svg
+      sha256: aee06f1e156f2e05fab857f4d3e0709f32ce11ed1cbd67ee20c68258160cf273
+      alt: A rectangle with one side labeled L and another labeled 6.
+      long_description: A rectangle whose longer side along the bottom is labeled L and whose right side is labeled 6. The figure is not drawn to scale.
+      caption: A rectangle with length L and height 6, in centimeters.
+    - type: paragraph
+      text: The perimeter of the rectangle is at most 40 centimeters.
+    - type: paragraph
+      text: What is the greatest possible value of \(L\)?
+    answer:
+      kind: numeric
+      accept:
+      - '14'
+      tolerance: null
+      entry: sat
+      unit: null
+      near:
+      - value: '28'
+        trap: partial-step
+        feedback: 'This is twice the length: two sides of the rectangle have length L.'
+      - value: '34'
+        trap: partial-step
+        feedback: 'A rectangle has four sides: two of length 6 and two of length L.'
+      - value: '17'
+        trap: partial-step
+        feedback: Both sides of length 6 count, so 12 comes off the 40.
+    explanation:
+    - type: math-display
+      tex: 2L + 12 \le 40
+    - type: math-display
+      tex: L \le 14
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: sat_math.m_a_05:s14
+  - id: sat-m-a-05-s15
+    rev: 1
+    difficulty: medium
+    est_seconds: 80
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: figure
+      src: figures/band.svg
+      sha256: dee97ce86bbaeb9d7385dd861094d80a50646de28a4fe365b4a8fd51da61d6eb
+      alt: A solid horizontal line, a dashed rising line and a shaded region between them.
+      long_description: The horizontal x-axis runs from −4 to 6 and the vertical y-axis from −5 to 6. A solid horizontal line passes through (0, 3) and (4, 3). A dashed line rises through (0, −1), (1, 0) and (4, 3). The region below the solid line and above the dashed line, to the left of where they cross, is shaded.
+      caption: The shaded region shows the solutions of a system of inequalities.
+    - type: paragraph
+      text: Which system of inequalities is graphed?
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+      - id: a
+        correct: true
+        content:
+        - type: paragraph
+          text: \(y \le 3\) and \(y > x - 1\)
+        feedback: The shading is below the solid line and above the dashed one.
+      - id: b
+        correct: false
+        content:
+        - type: paragraph
+          text: \(y \le 3\) and \(y < x - 1\)
+        feedback: At (0, 0), which is shaded, 0 is not less than -1.
+        trap: direction
+      - id: c
+        correct: false
+        content:
+        - type: paragraph
+          text: \(y < 3\) and \(y \ge x - 1\)
+        feedback: 'The solid and dashed lines are exchanged: a solid line counts.'
+        trap: boundary
+      - id: d
+        correct: false
+        content:
+        - type: paragraph
+          text: \(y < 3\) and \(y \le x - 1\)
+        feedback: The shading is above the dashed line, and it is the solid line y = 3 that counts.
+        trap: direction
+    explanation:
+    - type: paragraph
+      text: The lines are \(y = 3\), solid, and \(y = x - 1\), dashed.
+    - type: paragraph
+      text: The point \((0, 0)\) is shaded, and \(0 \le 3\) and \(0 > -1\).
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: sat_math.m_a_05:s15
+  - id: sat-m-a-05-s16
+    rev: 1
+    difficulty: medium
+    est_seconds: 90
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: paragraph
+      text: The point \((a, 2a)\) is a solution of the system \(x + y < 30\) and \(y > 10\).
+    - type: paragraph
+      text: Which could be the value of \(a\)?
+    answer:
+      kind: choice
+      order: fixed
+      options:
+      - id: a
+        correct: false
+        content:
+        - type: math-inline
+          tex: '4'
+        feedback: Then y is 8, which is not greater than 10.
+        trap: partial-step
+      - id: b
+        correct: false
+        content:
+        - type: math-inline
+          tex: '5'
+        feedback: Then y is 10, and the sign is strict.
+        trap: boundary
+      - id: c
+        correct: true
+        content:
+        - type: math-inline
+          tex: '8'
+        feedback: x + y is 24 and y is 16, so both are true.
+      - id: d
+        correct: false
+        content:
+        - type: math-inline
+          tex: '10'
+        feedback: Then x + y is 30, and the sign is strict.
+        trap: boundary
+    explanation:
+    - type: paragraph
+      text: Put \(a\) for \(x\) and \(2a\) for \(y\).
+    - type: math-display
+      tex: 3a < 30, \quad 2a > 10
+    - type: math-display
+      tex: 5 < a < 10
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: sat_math.m_a_05:s16
+  - id: sat-m-a-05-s17
+    rev: 1
+    difficulty: medium
+    est_seconds: 90
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: paragraph
+      text: A club has to seat 230 people at a dinner. Two head tables seat 9 people each, and every other table seats 8.
+    - type: paragraph
+      text: What is the least number of other tables the club needs?
+    answer:
+      kind: numeric
+      accept:
+      - '27'
+      tolerance: null
+      entry: sat
+      unit: null
+      near:
+      - value: '26'
+        trap: boundary
+        feedback: 26 tables would leave 4 people without a seat. Round up.
+      - value: 53/2
+        trap: boundary
+        feedback: A table cannot be taken in part. Round up to a whole number.
+      - value: '29'
+        trap: partial-step
+        feedback: The head tables already seat 18 of the 230.
+    explanation:
+    - type: math-display
+      tex: 18 + 8t \ge 230
+    - type: math-display
+      tex: t \ge 26.5
+    - type: paragraph
+      text: The least whole number of tables is 27.
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: sat_math.m_a_05:s17
+  - id: sat-m-a-05-s18
+    rev: 1
+    difficulty: medium
+    est_seconds: 100
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: paragraph
+      text: Two companies print a yearbook. The table shows what each one charges.
+    - type: table
+      columns:
+      - Company
+      - Set-up fee
+      - Price of each copy
+      rows:
+      - - A
+        - $30
+        - $2.00
+      - - B
+        - $75
+        - $0.50
+    - type: paragraph
+      text: What is the least number of copies for which company B costs less than company A?
+    answer:
+      kind: numeric
+      accept:
+      - '31'
+      tolerance: null
+      entry: sat
+      unit: null
+      near:
+      - value: '30'
+        trap: boundary
+        feedback: At 30 copies both companies charge $90, so B does not cost less yet.
+      - value: '18'
+        feedback: Take the difference of the fees and divide by the difference of the prices.
+    explanation:
+    - type: math-display
+      tex: 75 + 0.5n < 30 + 2n
+    - type: math-display
+      tex: 45 < 1.5n, \quad n > 30
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: sat_math.m_a_05:s18
+  - id: sat-m-a-05-s19
+    rev: 1
+    difficulty: medium
+    est_seconds: 80
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: paragraph
+      text: 'A farmer will plant \(r\) apple trees and \(t\) pear trees: no more than 40 trees in all, and at least twice as many pear trees as apple trees.'
+    - type: paragraph
+      text: Which system of inequalities describes this?
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+      - id: a
+        correct: true
+        content:
+        - type: paragraph
+          text: \(r + t \le 40\) and \(t \ge 2r\)
+        feedback: The total is at most 40, and the pears are at least 2 times the apples.
+      - id: b
+        correct: false
+        content:
+        - type: paragraph
+          text: \(r + t \ge 40\) and \(2t \ge r\)
+        feedback: No more than 40 means 40 or fewer, and 2t at least r would allow 20 apple trees with 10 pear trees.
+        trap: partial-step
+      - id: c
+        correct: false
+        content:
+        - type: paragraph
+          text: \(r + t \ge 40\) and \(t \ge 2r\)
+        feedback: No more than 40 means 40 or fewer.
+        trap: direction
+      - id: d
+        correct: false
+        content:
+        - type: paragraph
+          text: \(r + t \le 40\) and \(2t \ge r\)
+        feedback: This is true with 20 apple and 10 pear trees, which is not allowed.
+        trap: partial-step
+    explanation:
+    - type: paragraph
+      text: The total is \(r + t\). Twice the number of apple trees is \(2r\), and the pears are at least that.
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: sat_math.m_a_05:s19
+  - id: sat-m-a-05-s20
+    rev: 1
+    difficulty: medium
+    est_seconds: 90
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: figure
+      src: figures/saved.svg
+      sha256: 2078c7947a1c570f7631e21fb571d1b837ee886e8347fffe5c22db9407a0645d
+      alt: A bar graph of the money saved in three months.
+      long_description: 'The horizontal axis shows the month and the vertical axis the amount saved in dollars, from 0 to 50. Saved: Jan: 35; Feb: 20; Mar: 45.'
+      caption: The money Ravi saved in each of three months.
+    - type: paragraph
+      text: Ravi wants the mean amount saved over the four months from January through April to be at least $40.
+    - type: paragraph
+      text: What is the least amount, in dollars, that Ravi can save in April?
+    answer:
+      kind: numeric
+      accept:
+      - '60'
+      tolerance: null
+      entry: sat
+      unit: null
+      near:
+      - value: '40'
+        trap: partial-step
+        feedback: April alone need not be the mean. The first three months average less than 40.
+      - value: '20'
+        trap: partial-step
+        feedback: There are four months, so the total has to be at least 160.
+    explanation:
+    - type: math-display
+      tex: 35 + 20 + 45 + a \ge 4 \cdot 40
+    - type: math-display
+      tex: a \ge 60
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: sat_math.m_a_05:s20
+  - id: sat-m-a-05-s21
+    rev: 1
+    difficulty: medium
+    est_seconds: 90
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: paragraph
+      text: The table shows the lowest and highest air temperatures that three plants in a greenhouse can stand.
+    - type: table
+      columns:
+      - Plant
+      - Lowest (°C)
+      - Highest (°C)
+      rows:
+      - - Basil
+        - '16'
+        - '29'
+      - - Lettuce
+        - '7'
+        - '21'
+      - - Tomato
+        - '13'
+        - '27'
+    - type: paragraph
+      text: The thermostat of the greenhouse takes whole degrees only, and the air can be up to 1.5 degrees above or below the setting. What is the greatest setting, in degrees Celsius, at which the air always suits all three plants?
+    answer:
+      kind: numeric
+      accept:
+      - '19'
+      tolerance: null
+      entry: sat
+      unit: null
+      near:
+      - value: '21'
+        trap: partial-step
+        feedback: At a setting of 21 the air can reach 22.5, which is too warm for lettuce.
+      - value: '20'
+        trap: boundary
+        feedback: At a setting of 20 the air can reach 21.5. Round 19.5 down, not up.
+      - value: '22'
+        trap: direction
+        feedback: At this setting the air is too warm even with no swing. The 1.5 is taken from the limit, not added.
+      - value: '27'
+        trap: partial-step
+        feedback: This keeps only the other two plants in range. Lettuce stops at 21, so it decides.
+    explanation:
+    - type: paragraph
+      text: The warmest air is the setting plus 1.5, and it must not pass the lowest of the three highest temperatures.
+    - type: math-display
+      tex: s + 1.5 \le 21, \quad s \le 19.5
+    - type: paragraph
+      text: The greatest whole setting is 19.
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: sat_math.m_a_05:s21
+  - id: sat-m-a-05-s22
+    rev: 1
+    difficulty: medium
+    est_seconds: 80
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: paragraph
+      text: In the inequality \(kx < 3k\), \(k\) is a constant and \(k < 0\).
+    - type: paragraph
+      text: Which describes all solutions of the inequality?
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+      - id: a
+        correct: true
+        content:
+        - type: math-inline
+          tex: x > 3
+        feedback: Both sides are divided by the negative number k, so the sign turns.
+      - id: b
+        correct: false
+        content:
+        - type: math-inline
+          tex: x < 3
+        feedback: k is negative, so dividing by it turns the sign.
+        trap: no-flip
+      - id: c
+        correct: false
+        content:
+        - type: math-inline
+          tex: x > -3
+        feedback: Both sides hold k, so it divides out and leaves 3, not -3.
+      - id: d
+        correct: false
+        content:
+        - type: math-inline
+          tex: x < 3k
+        feedback: Both sides have to be divided by k, and the sign then turns.
+        trap: partial-step
+    explanation:
+    - type: paragraph
+      text: Dividing by \(k\), which is negative, turns the sign.
+    - type: math-display
+      tex: x > 3
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: sat_math.m_a_05:s22
+  - id: sat-m-a-05-s23
+    rev: 1
+    difficulty: medium
+    est_seconds: 90
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: paragraph
+      text: In the inequality \(2(3x + k) + 5 > 6x + 12\), \(k\) is a constant.
+    - type: paragraph
+      text: What is the greatest value of \(k\) for which the inequality has no solution?
+    answer:
+      kind: numeric
+      accept:
+      - 7/2
+      tolerance: null
+      entry: sat
+      unit: null
+      near:
+      - value: '7'
+        feedback: The 2 in front of the bracket multiplies k as well, so it is 2k that is at most 7.
+      - value: '6'
+        trap: partial-step
+        feedback: The 5 on the left side was left out.
+      - value: '3'
+        trap: boundary
+        feedback: k does not have to be whole. At 7/2 the two sides are equal for every x, and the sign is strict.
+      - value: 17/2
+        feedback: 'The 5 moves to the right side by subtracting it: 12 − 5.'
+    explanation:
+    - type: paragraph
+      text: The terms \(6x\) cancel, which leaves \(2k + 5 > 12\). The inequality has no solution when this is false.
+    - type: math-display
+      tex: 2k + 5 \le 12, \quad k \le \frac{7}{2}
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: sat_math.m_a_05:s23
+  - id: sat-m-a-05-s24
+    rev: 1
+    difficulty: hard
+    est_seconds: 120
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: figure
+      src: figures/jobs.svg
+      sha256: 2efce177b5ffa53bccfd4e9997ca748311e652a820178d3fab205061f7cee290
+      alt: Two solid lines that cross, with a shaded region between them.
+      long_description: The horizontal x-axis, hours of babysitting, runs from 0 to 22 and the vertical y-axis, hours of dog walking, from 0 to 26. A solid line passes through (0, 20), (8, 12) and (20, 0). A steeper solid line passes through (0, 24), (8, 12) and (16, 0). The region between the two lines, to the right of where they cross, is shaded.
+      caption: All the hours of babysitting and of dog walking that meet two goals.
+    - type: paragraph
+      text: Dana earns money babysitting, \(x\) hours, and walking dogs, \(y\) hours, and has two goals. The shaded region, with its boundary lines, shows all pairs \((x, y)\) that meet both goals.
+    - type: paragraph
+      text: Dana walks dogs for exactly 3 hours. How many different whole numbers of hours of babysitting meet both goals?
+    answer:
+      kind: numeric
+      accept:
+      - '4'
+      tolerance: null
+      entry: sat
+      unit: null
+      near:
+      - value: '3'
+        trap: boundary
+        feedback: Both lines are solid, so both ends of the stretch count.
+      - value: '17'
+        feedback: This is the greatest number of hours. The question asks how many numbers work.
+      - value: '14'
+        feedback: This is the least number of hours. The question asks how many numbers work.
+    explanation:
+    - type: paragraph
+      text: At height 3 the shaded region runs from \(x = 14\) to \(x = 17\).
+    - type: paragraph
+      text: The whole numbers 14, 15, 16 and 17 make 4.
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: sat_math.m_a_05:s24
+  - id: sat-m-a-05-s25
+    rev: 1
+    difficulty: hard
+    est_seconds: 110
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: paragraph
+      text: The point \((k, k + 4)\) is a solution of the system \(y < 3x - 2\) and \(x + y \le 26\), and \(k\) is an integer.
+    - type: paragraph
+      text: How many values can \(k\) have?
+    answer:
+      kind: numeric
+      accept:
+      - '8'
+      tolerance: null
+      entry: sat
+      unit: null
+      near:
+      - value: '9'
+        trap: boundary
+        feedback: At k = 3 the value of y is 7 and 3x - 2 is 7, which the strict sign leaves out.
+      - value: '7'
+        trap: boundary
+        feedback: At k = 11 the sum x + y is 26, which the sign allows.
+      - value: '11'
+        feedback: This is the greatest value of k. The values start at 4, not at 1.
+    explanation:
+    - type: math-display
+      tex: k + 4 < 3k - 2, \quad k > 3
+    - type: math-display
+      tex: 2k + 4 \le 26, \quad k \le 11
+    - type: paragraph
+      text: From 4 to 11 there are 8 integers.
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: sat_math.m_a_05:s25
+  - id: sat-m-a-05-s26
+    rev: 1
+    difficulty: hard
+    est_seconds: 130
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: paragraph
+      text: A toy maker builds cars, each from 2 blocks, and trains, each from 3 blocks. There are 15 blocks, and at least one car and at least one train will be built. Blocks may be left over.
+    - type: paragraph
+      text: How many different pairs (number of cars, number of trains) can be built?
+    answer:
+      kind: numeric
+      accept:
+      - '14'
+      tolerance: null
+      entry: sat
+      unit: null
+      near:
+      - value: '2'
+        trap: boundary
+        feedback: Blocks may be left over, so the total can be less than 15.
+      - value: '27'
+        trap: partial-step
+        feedback: This counts pairs with no car or no train as well.
+      - value: '4'
+        feedback: This counts only the numbers of trains. Each allows several numbers of cars.
+    explanation:
+    - type: math-display
+      tex: 2c + 3t \le 15, \quad c \ge 1, \quad t \ge 1
+    - type: paragraph
+      text: For 1, 2, 3 and 4 trains there are 6, 4, 3 and 1 choices of cars.
+    - type: math-display
+      tex: 6 + 4 + 3 + 1 = 14
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: sat_math.m_a_05:s26
+  - id: sat-m-a-05-s27
+    rev: 1
+    difficulty: hard
+    est_seconds: 100
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: paragraph
+      text: A caterer charges \(p\) dollars for food, then adds a service charge of 18% of \(p\) and a $6 setup fee. A customer can spend at most $183 in all.
+    - type: paragraph
+      text: What is the greatest possible value of \(p\)?
+    answer:
+      kind: numeric
+      accept:
+      - '150'
+      tolerance: null
+      entry: sat
+      unit: null
+      near:
+      - value: '177'
+        trap: partial-step
+        feedback: The service charge has to be paid too, so p is less than this.
+      - value: '145.14'
+        feedback: Taking 18% off does not undo adding 18%. Divide by 1.18.
+      - value: '159'
+        feedback: The 18 is a percent of p, not 18 dollars. The charge is 0.18 times p.
+    explanation:
+    - type: math-display
+      tex: 1.18p + 6 \le 183
+    - type: math-display
+      tex: p \le \frac{177}{1.18} = 150
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: sat_math.m_a_05:s27
+  - id: sat-m-a-05-s28
+    rev: 1
+    difficulty: hard
+    est_seconds: 110
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: paragraph
+      text: In the system \(x > k\) and \(x < 5\), \(k\) is a constant. The system has exactly three integer solutions.
+    - type: paragraph
+      text: Which describes all possible values of \(k\)?
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+      - id: a
+        correct: true
+        content:
+        - type: math-inline
+          tex: 1 \le k < 2
+        feedback: The integers above k and below 5 are then 2, 3 and 4.
+      - id: b
+        correct: false
+        content:
+        - type: math-inline
+          tex: 1 < k \le 2
+        feedback: With k = 2 only 3 and 4 are left, since x has to be greater than k.
+        trap: boundary
+      - id: c
+        correct: false
+        content:
+        - type: math-inline
+          tex: k = 1
+        feedback: This works, but so does k = 1.5.
+        trap: partial-step
+      - id: d
+        correct: false
+        content:
+        - type: math-inline
+          tex: 1 < k < 2
+        feedback: 'k = 1 works as well: the integers greater than 1 and less than 5 are 2, 3 and 4.'
+        trap: boundary
+    explanation:
+    - type: paragraph
+      text: The three integers have to be 2, 3 and 4.
+    - type: paragraph
+      text: So 2 is above k and 1 is not.
+    - type: math-display
+      tex: 1 \le k < 2
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: sat_math.m_a_05:s28
+  - id: sat-m-a-05-s29
+    rev: 1
+    difficulty: hard
+    est_seconds: 100
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: math-display
+      tex: y > 3x - 7
+    - type: math-display
+      tex: y < 17 - x
+    - type: paragraph
+      text: What is the greatest integer value of \(x\) in any solution \((x, y)\) of this system?
+    answer:
+      kind: numeric
+      accept:
+      - '5'
+      tolerance: null
+      entry: sat
+      unit: null
+      near:
+      - value: '6'
+        trap: boundary
+        feedback: At x = 6 both bounds are 11, and no y is strictly between them.
+      - value: '2'
+        feedback: 'Solve 3x - 7 < 17 - x: the 7 is added to the 17.'
+      - value: '17'
+        feedback: This is a bound on y when x is 0. Ask when some y fits between the two bounds.
+    explanation:
+    - type: paragraph
+      text: Some \(y\) fits only when the lower bound is below the upper one.
+    - type: math-display
+      tex: 3x - 7 < 17 - x
+    - type: math-display
+      tex: x < 6
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: sat_math.m_a_05:s29
+  - id: sat-m-a-05-s30
+    rev: 1
+    difficulty: medium
+    est_seconds: 75
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: paragraph
+      text: The numbers \(x\) and \(y\) satisfy \(-4 \le x \le 2\) and \(-2 \le y \le 5\).
+    - type: paragraph
+      text: What is the greatest possible value of \(x - 3y\)?
+    answer:
+      kind: numeric
+      accept:
+      - '8'
+      tolerance: null
+      entry: sat
+      unit: null
+      near:
+      - value: '-13'
+        trap: direction
+        feedback: This puts in the greatest y. Taking away 3y, the least y gives the most.
+      - value: '2'
+        feedback: y can be negative, and then taking away 3y adds to x.
+    explanation:
+    - type: paragraph
+      text: Take the greatest \(x\) and the least \(y\).
+    - type: math-display
+      tex: 2 - 3(-2) = 8
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: sat_math.m_a_05:s30

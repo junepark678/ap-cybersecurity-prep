@@ -42,3 +42,64 @@ traps:
     right: 'Exponent = time divided by one period, both in the same unit.'
 checks: [sat-m-am-01-s07, sat-m-am-01-s08]
 see_also: []
+more:
+  - level: easy
+    prompt:
+      - {type: paragraph, text: 'The function \(f\) is defined by \(f(x) = \sqrt{x + 9}\). What is \(f(16)\)?'}
+      - {type: paragraph, text: '1. 13'}
+      - {type: paragraph, text: '2. 5'}
+      - {type: paragraph, text: '3. 25'}
+      - {type: paragraph, text: '4. 7'}
+    steps:
+      - do: [{type: paragraph, text: 'Put 16 under the root: \(\sqrt{16 + 9} = \sqrt{25}\).'}]
+        why: 'The root covers the whole sum, so add first.'
+      - do: [{type: paragraph, text: 'The square root of 25 is 5.'}]
+        why: 'The root sign asks for the number that is 0 or more.'
+      - do: [{type: paragraph, text: 'Choice 1 takes the root of 16 alone and then adds 9, choice 3 stops before the root, and choice 4 adds the roots 4 and 3.'}]
+        why: 'The root of a sum is not the sum of the roots.'
+    answer: [{type: paragraph, text: '5'}]
+  - level: medium
+    prompt:
+      - {type: paragraph, text: 'At what value of \(x\) does the graph of \(y = 2^{x} - 8\) cross the x-axis?'}
+      - {type: paragraph, text: '1. 8'}
+      - {type: paragraph, text: '2. \(-7\)'}
+      - {type: paragraph, text: '3. \(-8\)'}
+      - {type: paragraph, text: '4. 3'}
+    steps:
+      - do: [{type: paragraph, text: 'On the x-axis y is 0, so \(2^{x} = 8\).'}]
+        why: 'The 8 moves the whole curve down, and the crossing is where the power makes up for it.'
+      - do: [{type: paragraph, text: 'Since \(2 \cdot 2 \cdot 2 = 8\), \(x = 3\).'}]
+        why: 'The exponent counts the factors of 2.'
+      - do: [{type: paragraph, text: 'Choice 1 is the value the power must reach, choice 2 is where the graph meets the y-axis, and choice 3 is the level the curve comes down toward.'}]
+        why: 'Those three are features of the graph, but not the crossing of the x-axis.'
+    answer: [{type: paragraph, text: '3'}]
+  - level: hard
+    prompt:
+      - {type: paragraph, text: 'The value of a machine falls by 10% each year. By what percent has its value fallen after 3 years?'}
+      - {type: paragraph, text: '1. 30%'}
+      - {type: paragraph, text: '2. 72.9%'}
+      - {type: paragraph, text: '3. 27.1%'}
+      - {type: paragraph, text: '4. 33.1%'}
+    steps:
+      - do: [{type: paragraph, text: 'Each year leaves 90% of the year before, so after 3 years \(0.9^{3} = 0.729\) is left.'}]
+        why: 'The 10% is taken from a smaller value each time.'
+      - do: [{type: paragraph, text: 'The fall is \(1 - 0.729 = 0.271\), or 27.1%.'}]
+        why: 'The question asks what was lost, not what is left.'
+      - do: [{type: paragraph, text: 'Choice 1 adds three falls of 10%, choice 2 is the part left, and choice 4 is the gain from three rises of 10%.'}]
+        why: 'Multiplying factors and adding percents give different numbers.'
+    answer: [{type: paragraph, text: '27.1%'}]
+  - level: hard
+    prompt:
+      - {type: paragraph, text: 'The function \(f\) is defined by \(f(x) = x^{2} - 8x\), and \(g(x) = f(2x)\). What is the x-coordinate of the vertex of the graph of \(y = g(x)\)?'}
+      - {type: paragraph, text: '1. 2'}
+      - {type: paragraph, text: '2. 4'}
+      - {type: paragraph, text: '3. 8'}
+      - {type: paragraph, text: '4. 16'}
+    steps:
+      - do: [{type: paragraph, text: 'The graph of \(f\) has its vertex at \(x = 4\), halfway between its zeros 0 and 8.'}]
+        why: 'First find where the old function turns.'
+      - do: [{type: paragraph, text: '\(g\) turns when its input to \(f\) is 4: \(2x = 4\), so \(x = 2\).'}]
+        why: 'The new function reaches each input twice as early.'
+      - do: [{type: paragraph, text: 'Choice 2 is the vertex of \(f\), choice 3 doubles it instead of halving, and choice 4 doubles the zero 8.'}]
+        why: 'Check: the zeros of g are 0 and 4, and 2 lies halfway between them.'
+    answer: [{type: paragraph, text: '2'}]

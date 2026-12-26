@@ -448,11 +448,12 @@ What the learner sees (one line on Start when attention is needed, all of it und
 | gap in `seq` | Some progress from Pixel has not arrived (3 records). Syncthing may still be copying. | none |
 | `ready`, no marker and no file of another device | Syncthing does not seem to sync this folder yet. | none |
 | `missing` | The sync folder is not there. Your progress is safe on this device. | Choose folder |
-| `no-permission` | Android withdrew access to the folder, or the folder was deleted. Your progress is safe on this device. | Allow again |
+| `no-permission` on Android | Android withdrew access to the folder, or the folder was deleted. Your progress is safe on this device. | Allow again |
+| `no-permission` on the desktop | This app may not open the sync folder. Your progress is safe on this device. | Choose folder |
 | `read-only`, `no-space`, `io` | Could not write to the folder. Will try again. | Details |
 | newer version | Another device uses a newer Trainer. Its new records are kept but not counted here. | none |
-| clock: now is more than 5 minutes before the last record made on this device, or before the app's build date | This device's clock looks wrong. Review dates may be off. | none |
-| private write failed | This answer is not saved yet. Do not close the app. | Try again |
+| clock: now is more than 5 minutes before the last record made on this device, or before the app's build date | This device's clock looks wrong. Review dates may be off. | on Start: Look at it |
+| private write failed | In a set: This answer is not saved yet. Do not close the app. Elsewhere: Your last answer or change is not saved yet. Do not close the app. | Try again |
 
 "Up to date" only ever means the folder. The app cannot see whether Syncthing itself is running, and says so on the setup page.
 
