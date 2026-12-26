@@ -54,14 +54,16 @@ This folder builds a static browser app from the committed fixture packages. Run
 
 Every build can carry the Trainer's compiled bank in `trainer/` ([ADR 0010](../docs/decisions/0010-trainer.md) section 3.5). Development builds take the committed output of the `fxtrainer` fixture, need no Python, and add `gallery-trainer.html`, the Trainer on its own. `APCY_TRAINER_BANK=<dir>` gives a development build another bank that `apcy trainer compile -o <dir>` wrote; a release ignores it. `node scripts/build.mjs --trainer-only` writes `dist-trainer/`, the Trainer without exam code or data. With `--release` it also needs `APCY_APK_LICENCES`, the file that `scripts/android/apk-licences.mjs` writes; `tools/android.sh` sees to that.
 
-A release holds the questions of the programs in `RELEASE_PROGRAMS` in [trainer-packs.mjs](scripts/trainer-packs.mjs), and no others: at present Cybersecurity (`cy`), Reading and Writing (`sat-rw`) and Math (`sat-math`). The change that lands a program's last content adds its name. The app offers a program only when the build has a question for it. A release, on the web and in the AppImage, runs `apcy trainer compile --program` and `apcy trainer coverage --require-release` for the listed programs, and refuses a bank that lacks one of their group packs, or questions or a sheet for one of their skills, holds another program's pack, lists a pack with another hash, holds fixture content or a mock exam id, or is over a limit:
+A release holds the questions of the programs in `RELEASE_PROGRAMS` in [trainer-packs.mjs](scripts/trainer-packs.mjs), and no others: at present Cybersecurity (`cy`), Calculus BC (`bc`), Reading and Writing (`sat-rw`) and Math (`sat-math`). The change that lands a program's last content adds its name. The app offers a program only when the build has a question for it. A release, on the web and in the AppImage, runs `apcy trainer compile --program` and `apcy trainer coverage --require-release` for the listed programs, and refuses a bank that lacks one of their group packs, or questions or a sheet for one of their skills, holds another program's pack, lists a pack with another hash, holds fixture content or a mock exam id, or is over a limit:
 
-| Size | Limit in bytes | Release of `cy`, `sat-rw` and `sat-math` on 2026-12-25 |
+| Size | Limit in bytes | Release of the four programs on 2026-12-26 |
 |---|---|---|
-| All files | 40,000,000 | 10,199,525 |
-| Largest pack | 4,000,000 | 1,568,523 |
-| Index | 1,000,000 | 77,811 |
-| Added to the program (each file Brotli-compressed at quality 9) | 8,000,000 | 894,099 |
+| All files | 40,000,000 | 37,890,983 |
+| Largest pack | 5,000,000 | 4,680,711 |
+| Index | 1,000,000 | 324,665 |
+| Added to the program (each file Brotli-compressed at quality 9) | 8,000,000 | 3,119,387 |
+
+The largest pack is Calculus BC unit 10. Its limit was 4,000,000 until Calculus BC was released. On 2026-12-26 `loader.pack` took that pack a median of 178 ms and at most 182 ms in 7 runs, in Chromium 160 with 4x CPU throttling at a host load average of 3.
 
 Load time, measured on 2026-12-25 in Chromium 160 with 4x CPU throttling, on a synthetic bank of 19,956 items whose largest pack had 3,807,197 bytes, at a host load average of 38 to 58: `loader.pack` (script load, parse and hash) took a median of 200 ms and 208 ms in two sets of 7 runs, 259 ms at most. The target is 300 ms. No test times it.
 

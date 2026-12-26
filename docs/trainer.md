@@ -213,7 +213,7 @@ A *pack* is one file of questions that you write. It needs the sync folder.
    looks like `x-tonight-001`.
 3. Change the words to your own. Keep to plain characters: no curly quotes.
    `skill` says which skill a question is for; the ids are in
-   [skills.json](../trainer/skills.json). <!-- trainer-prefixes:start -->In this release they start with `cy-`, `sat-rw-` or `sat-m-`.<!-- trainer-prefixes:end -->
+   [skills.json](../trainer/skills.json). <!-- trainer-prefixes:start -->In this release they start with `cy-`, `bc-`, `sat-rw-` or `sat-m-`.<!-- trainer-prefixes:end -->
 4. In the sync folder, make a folder named `packs` and put the file there.
 5. Open **Settings** and **Question packs**. Under **Loaded** you see the file
    and how many questions it has. Under **Not loaded** you see why not. It can
