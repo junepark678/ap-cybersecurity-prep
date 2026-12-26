@@ -135,7 +135,7 @@ describe('every number of Progress', () => {
       const whole = numbersOf(readHistory(lines, index), index, inside, NOW), expected = secondWay(lines, skills);
       expect(rounded(byName(whole)), `seed ${seed}`).toEqual(rounded(byName(expected)));
       // Read from eight weeks ago, as Progress does, it is the same.
-      expect(numbersOf(readHistory(lines, index, windowStart(NOW)), index, inside, NOW), `seed ${seed}, eight weeks`).toEqual(whole);
+      expect(numbersOf(readHistory(lines, index, '', windowStart(NOW)), index, inside, NOW), `seed ${seed}, eight weeks`).toEqual(whole);
       if (!whole) { seen.none += 1; continue; }
       seen.verdicts.add(whole.change.verdict);
       seen.kept += whole.kept.now.total + whole.kept.before.total;

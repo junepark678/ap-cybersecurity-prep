@@ -19,44 +19,54 @@ export interface ReportDocument {
   missed: { item: string; rev: number; skill: string; t: number; trap: string | null }[];
 }
 
-/** The latest answer to each question, where it is wrong and still counts, the newest first. */
+/**
+ * The latest answer to each question, where it is wrong and still counts, the newest first. `lines` are in their merged
+ * order, so the latest answer to a question is the one met first from the end, and nothing before the last of the
+ * fifty is newer than it: the reading stops there, and only so many answers are parsed.
+ */
 function missedAnswers(lines: readonly Line[], index: TrainerIndex, flagged: ReadonlySet<string>): { t: number; answer: AnswerEvent }[] {
   const known = new Set(index.skills.map(({ id }) => id));
   const voided = new Set(index.voids.flatMap(({ id, revs }) => revs === 'all' ? [id] : revs.map(rev => `${id}@${rev}`)));
   /** Per scope and device, the highest `seq` a reset covers. */
   const resets = new Map<string, number>();
-  const latest = new Map<string, { line: Line; answer: AnswerEvent }>();
-  // `lines` are in their merged order, so a later answer takes the place of an earlier one.
   for (const line of lines) {
-    if (line.v !== 1 || (line.type !== 'answer' && line.type !== 'reset')) continue;
-    const record = JSON.parse(line.raw) as AnswerEvent | ResetEvent;
-    if (record.type === 'answer') latest.set(record.item, { line, answer: record });
-    else for (const [dev, seq] of Object.entries(record.upto)) {
+    if (line.v !== 1 || line.type !== 'reset') continue;
+    const record = JSON.parse(line.raw) as ResetEvent;
+    for (const [dev, seq] of Object.entries(record.upto)) {
       const bound = `${record.scope} ${dev}`;
       resets.set(bound, Math.max(seq, resets.get(bound) ?? 0));
     }
   }
   const covered = ({ dev, seq }: Line, skill: string) => seq <= Math.max(resets.get(`all ${dev}`) ?? 0, resets.get(`${skill} ${dev}`) ?? 0);
-  return [...latest.values()]
-    .filter(({ line, answer: { item, rev, skill, ok } }) => !ok && known.has(skill) && !covered(line, skill)
-      && !voided.has(item) && !voided.has(`${item}@${rev}`) && !flagged.has(item))
-    .map(({ line, answer }) => ({ t: line.t, answer }))
-    .sort((a, b) => b.t - a.t || (a.answer.item < b.answer.item ? -1 : 1))
-    .slice(0, MOST_MISSED);
+  const met = new Set<string>();
+  const missed: { t: number; answer: AnswerEvent }[] = [];
+  for (let at = lines.length - 1; at >= 0; at--) {
+    const line = lines[at];
+    if (line.v !== 1 || line.type !== 'answer') continue;
+    // Answers of one time are ordered by their question below, so all of them are read.
+    if (missed.length >= MOST_MISSED && line.t < missed[missed.length - 1].t) break;
+    const answer = JSON.parse(line.raw) as AnswerEvent;
+    const { item, rev, skill, ok } = answer;
+    if (met.has(item)) continue;
+    met.add(item);
+    if (!ok && known.has(skill) && !covered(line, skill) && !voided.has(item) && !voided.has(`${item}@${rev}`) && !flagged.has(item))
+      missed.push({ t: line.t, answer });
+  }
+  return missed.sort((a, b) => b.t - a.t || (a.answer.item < b.answer.item ? -1 : 1)).slice(0, MOST_MISSED);
 }
 
 /** `before` is what the report of this device last listed: a trap named there is not looked up again. */
 export async function buildReport(
-  lines: readonly Line[], index: TrainerIndex, pack: (group: string) => Promise<TrainerPack>, before: ReportDocument['missed'] = []
+  lines: readonly Line[], index: TrainerIndex, pack: (skill: string) => Promise<TrainerPack>, before: ReportDocument['missed'] = []
 ): Promise<ReportDocument> {
   const state = foldLearner(lines, index);
   const packs = new Map<string, Promise<TrainerPack | null>>();
   /** The trap the wrong answer fell into. Null when the question is no longer here as it was answered. */
   async function trapOf({ item, rev, skill, given }: AnswerEvent): Promise<string | null> {
-    const group = index.packs.find(({ skills }) => skills.includes(skill))?.id;
-    if (group === undefined || given === null) return null;
-    if (!packs.has(group)) packs.set(group, pack(group).catch(() => null));
-    const found = (await packs.get(group))?.items.find(other => other.id === item && other.rev === rev);
+    const held = index.packs.find(({ skills }) => skills.includes(skill))?.id;
+    if (held === undefined || given === null) return null;
+    if (!packs.has(held)) packs.set(held, pack(held).catch(() => null));
+    const found = (await packs.get(held))?.items.find(other => other.id === item && other.rev === rev);
     if (!found) return null;
     try {
       const grade = gradeAnswer(found.answer, given);
@@ -65,7 +75,7 @@ export async function buildReport(
       return null;
     }
   }
-  // A miss is the same miss by its question, revision and time, and so is its trap. Looking it up loads a whole pack.
+  // A miss is the same miss by its question, revision and time, and so is its trap. Looking it up loads the pack of its skill.
   const key = (item: string, rev: number, t: number): string => `${item} ${rev} ${t}`;
   const named = new Map(before.map(row => [key(row.item, row.rev, row.t), row.trap]));
   const missed: ReportDocument['missed'] = [];
@@ -101,7 +111,7 @@ export interface Report {
 }
 
 export function createReport({ log, index, pack }: {
-  log: EventLog; index: () => TrainerIndex; pack: (group: string) => Promise<TrainerPack>;
+  log: EventLog; index: () => TrainerIndex; pack: (skill: string) => Promise<TrainerPack>;
 }): Report {
   let made: { lines: readonly Line[]; index: TrainerIndex; missed: ReportDocument['missed']; text: string } | null = null;
   /** What the folder's file was last seen to hold. */

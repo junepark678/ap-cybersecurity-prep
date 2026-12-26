@@ -1,19 +1,39 @@
 import { execFileSync } from 'node:child_process';
-import { existsSync, readdirSync, readFileSync, renameSync, rmSync } from 'node:fs';
+import { existsSync, mkdirSync, readdirSync, readFileSync, renameSync, rmdirSync, rmSync } from 'node:fs';
 import { join } from 'node:path';
 import type { Page } from '@playwright/test';
 import { RELEASE_PROGRAMS } from '../../scripts/trainer-packs.mjs';
 import type { TrainerItem, TrainerPack } from '../../src/trainer/types';
 import { outDir, repoRoot, runId } from './paths.ts';
 
-/** The question bank that a release holds, or its part for `programs`, compiled from `trainer/content` once for a run of the tests. */
+/** The longest that a worker waits for another's bank, which is the time a test's preparation may take. */
+const COMPILE_MS = 600_000;
+
+/**
+ * The question bank that a release holds, or its part for `programs`, compiled from `trainer/content` once for a run of
+ * the tests: a compile keeps every core busy for minutes, so one worker does it and the others wait.
+ */
 export function releaseBank(programs: readonly string[] = RELEASE_PROGRAMS): string {
-  const bank = join(outDir(), `trainer-bank-${programs.join('-')}-${runId()}`);
-  if (existsSync(bank)) return bank;
-  const mine = `${bank}-${process.pid}`;
-  execFileSync(process.env.UV_BIN || 'uv', ['run', '--locked', 'apcy', 'trainer', 'compile', ...programs.flatMap(program => ['--program', program]), '-o', mine], { cwd: repoRoot, stdio: 'pipe' });
-  // Another worker may have been first.
-  try { renameSync(mine, bank); } catch { rmSync(mine, { recursive: true, force: true }); }
+  const bank = join(outDir(), `trainer-bank-${programs.join('-')}-${runId()}`), lock = `${bank}.lock`;
+  for (const until = Date.now() + COMPILE_MS; !existsSync(bank); ) {
+    try {
+      mkdirSync(lock);
+    } catch (error) {
+      if ((error as NodeJS.ErrnoException).code !== 'EEXIST' || Date.now() > until) throw error;
+      Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, 500);
+      continue;
+    }
+    try {
+      // Whoever had the lock before may have been done since the look above.
+      if (existsSync(bank)) break;
+      const part = `${bank}.part`;
+      rmSync(part, { recursive: true, force: true });
+      execFileSync(process.env.UV_BIN || 'uv', ['run', '--locked', 'apcy', 'trainer', 'compile', ...programs.flatMap(program => ['--program', program]), '-o', part], { cwd: repoRoot, stdio: 'pipe' });
+      renameSync(part, bank);
+    } finally {
+      rmdirSync(lock);
+    }
+  }
   return bank;
 }
 

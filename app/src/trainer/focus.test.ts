@@ -59,6 +59,25 @@ describe('a focus session', () => {
     for (const record of records()) expect(validateTrainerEventShape(record), record.type).toBe(true);
   });
 
+  it('says ahead what comes: the sheet with no question, a check, and nothing once the time is up', async () => {
+    const { open, wait } = device(), set = open();
+    await start(set);
+    expect((await open().resumable())!.coming, 'the sheet that is open').toMatchObject({ skill: ONE.id, pick: null });
+    await set.next();
+    await answerThrough(set, 1);
+    await set.check(answer);
+    expect(set.ahead()).toMatchObject({ skill: ONE.id, pick: { item: checksOf(ONE.id)[2], why: 'chosen' } });
+    await set.next();
+    await set.check(answer);
+    expect(set.ahead()).toMatchObject({ skill: TWO.id, pick: null });
+    await set.next();
+    await set.next();
+    for (let n = 0; n < 4; n++) { wait(4 * MINUTE); set.time(); }
+    await set.check(answer);
+    expect(at(set, 'checked').last).toBe(false);
+    expect(set.ahead()).toBeNull();
+  });
+
   it('counts reading as its time and nothing while hidden', async () => {
     const { open, of, wait } = device(), set = open();
     await start(set);

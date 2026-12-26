@@ -20,7 +20,7 @@ export interface Answered {
   reset: boolean;
   /** It is one of the `n` of its skill. */
   counts: boolean;
-  /** No earlier answer to the same question is in the log, counted or not. */
+  /** No earlier answer to the same question is in the log, counted or not. Only sure when the whole log or a whole skill was read. */
   first: boolean;
 }
 export interface History {
@@ -46,12 +46,13 @@ function field(raw: string, name: keyof typeof MARKS): string {
 
 /**
  * Reads `lines` in their merged order. Which records count is the rule of ADR 0010 section 3.8, as `foldLearner` applies
- * it: the model gives only how many, and `history.test.ts` holds the two together.
+ * it: the model gives only how many, and `history.test.ts` holds the two together. With `about`, the id of a skill, a
+ * set or a record, only the records that name it are sure to be there: most of a long log need not be parsed for them.
  *
  * With `since`, only what was recorded from then on is given, each record exactly as in the whole history. That takes a
  * small part of the time, since the lines before it are looked at for the few things that reach past it.
  */
-export function readHistory(lines: readonly Line[], index: TrainerIndex, since = 0): History {
+export function readHistory(lines: readonly Line[], index: TrainerIndex, about = '', since = 0): History {
   const known = new Set(index.skills.map(({ id }) => id));
   const history: History = { answers: [], sheets: [], sets: new Map(), before: new Map() };
   const resets = new Map<string, number>();
@@ -59,6 +60,7 @@ export function readHistory(lines: readonly Line[], index: TrainerIndex, since =
   const old: Line[] = [];
   for (const line of lines) {
     if (line.v !== 1 || !READ.has(line.type)) continue;
+    if (line.type !== 'reset' && !line.raw.includes(about)) continue;
     if (line.t < since && line.type !== 'reset') { if (line.type === 'answer') old.push(line); continue; }
     const record = JSON.parse(line.raw) as TrainerEvent;
     records.push([line, record]);

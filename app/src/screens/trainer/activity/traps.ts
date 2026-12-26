@@ -16,7 +16,7 @@ export interface TrapCount {
   last: number;
 }
 
-/** The skills with the most wrong answers that the page looks into. Each may need the questions of one more pack. */
+/** The skills with the most wrong answers that the page looks into. Each needs one more pack, which holds the questions of a skill. */
 const LOOKED_AT = 8;
 const OFTEN = 2;
 
@@ -68,7 +68,7 @@ export function trapsOf(answers: readonly Answered[], { items, sheets }: Pick<Tr
 
 /** The traps over the skills that were missed most, the one furthest above its part first. Loads one pack after the other. */
 export async function findTraps(
-  answers: readonly Answered[], index: TrainerIndex, pack: (group: string) => Promise<TrainerPack>, going: () => boolean = () => true
+  answers: readonly Answered[], index: TrainerIndex, pack: (skill: string) => Promise<TrainerPack>, going: () => boolean = () => true
 ): Promise<{ traps: TrapCount[]; failed: boolean }> {
   const bySkill = new Map<string, Answered[]>();
   for (const answer of answers) {
@@ -81,10 +81,10 @@ export async function findTraps(
   const found: ReturnType<typeof trapsOf> = [];
   let failed = false;
   for (const { skill, given } of missed) {
-    const group = index.packs.find(({ skills }) => skills.includes(skill))?.id;
-    if (group === undefined || !going()) continue;
+    const held = index.packs.find(({ skills }) => skills.includes(skill))?.id;
+    if (held === undefined || !going()) continue;
     try {
-      found.push(...trapsOf(given, await pack(group), skill));
+      found.push(...trapsOf(given, await pack(held), skill));
     } catch {
       failed = true;
     }

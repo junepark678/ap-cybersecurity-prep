@@ -27,7 +27,7 @@ export interface SkillPageProps {
   history: History;
   now: number;
   notice?: ComponentChildren;
-  pack: (group: string) => Promise<TrainerPack>;
+  pack: (skill: string) => Promise<TrainerPack>;
   onBack(): void;
   onStar(on: boolean): void;
   onPractise(): void;

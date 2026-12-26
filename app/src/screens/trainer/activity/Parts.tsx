@@ -70,7 +70,7 @@ interface Found { traps: TrapCount[]; failed: boolean }
 const found = new WeakMap<readonly Answered[], Map<string, Found>>();
 
 /** Looks for the mistakes that come back once the page is open. Null at first; answers that arrive leave the old result until there is a new one. */
-export function useTraps(answers: readonly Answered[], name: string, inside: (answer: Answered) => boolean, index: TrainerIndex, pack: (group: string) => Promise<TrainerPack>): Found | null {
+export function useTraps(answers: readonly Answered[], name: string, inside: (answer: Answered) => boolean, index: TrainerIndex, pack: (skill: string) => Promise<TrainerPack>): Found | null {
   const [shown, setShown] = useState<{ name: string; found: Found } | null>(null);
   const known = found.get(answers)?.get(name);
   useEffect(() => {

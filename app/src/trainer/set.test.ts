@@ -6,21 +6,22 @@ import { fakeEventLog, fakePrivateStore } from './fakes';
 import { foldLearner } from './model';
 import { createSetController, type SetController, type SetView } from './set';
 import { syntheticIndex } from './simulate/content';
-import type { SetPlan, TrainerEvent } from './types';
+import type { SetPlan, TrainerEvent, TrainerIndex } from './types';
 
 const index = syntheticIndex();
 const HOUR = 3_600_000;
 
 function device() {
+  let bank = index;
   let now = Date.UTC(2027, 1, 1), ids = 0;
   const clock = () => now;
   const log = fakeEventLog(clock), store = fakePrivateStore(clock);
   const open = () => createSetController({
-    log, store, index, fold: foldLearner, clock, random: bytes => (++ids).toString(16).padStart(bytes * 2, '0')
+    log, store, get index() { return bank; }, fold: foldLearner, clock, random: bytes => (++ids).toString(16).padStart(bytes * 2, '0')
   });
   const records = () => log.lines().map(line => JSON.parse(line.raw) as TrainerEvent);
   const of = <T extends TrainerEvent['type']>(type: T) => records().filter((r): r is Extract<TrainerEvent, { type: T }> => r.type === type);
-  return { log, store, open, records, of, wait: (ms: number) => { now += ms; } };
+  return { log, store, open, records, of, clock, wait: (ms: number) => { now += ms; }, setBank: (next: TrainerIndex) => { bank = next; } };
 }
 const quick: Omit<SetPlan, 'set'> = { mode: 'quick', minutes: 5, program: null, skills: [] };
 const answer = { kind: 'choice', given: 'a', ok: true } as const;
@@ -199,6 +200,147 @@ describe('a set', () => {
     await set.start(quick);
     const [first, second] = of('set_start');
     expect(of('set_end')).toMatchObject([{ set: first.set, reason: 'left' }, { set: second.set, reason: 'left' }]);
+  });
+});
+
+describe('what comes next, said ahead', () => {
+  const flag = (item: string) => ({ type: 'flag', item, rev: 1, reason: 'wrong', on: true }) as const;
+
+  it('is what is asked, writes nothing, and does not change which questions are asked', async () => {
+    const walk = async (looking: boolean) => {
+      const { log, store, open, of, wait } = device();
+      const set = open(), written = () => [log.lines().length, JSON.stringify([...store.files])];
+      const look = (choice?: typeof quick) => {
+        const before = written(), found = looking ? set.ahead(choice) : null;
+        expect(written()).toEqual(before);
+        return found;
+      };
+      const asked: string[] = [];
+      for (let round = 0; round < 40; round++) {
+        const choice = { ...quick, program: ([null, 'sat-math', 'cy'] as const)[round % 3] };
+        const first = look(choice);
+        await set.start(choice);
+        if (looking) expect(at(set, 'question')).toMatchObject({ pick: first!.pick!, plan: first!.plan });
+        for (let last = false; !last;) {
+          expect(look(), 'an open question').toBeNull();
+          wait(50_000);
+          await set.check({ ...answer, ok: (asked.length * 7) % 10 < 6 });
+          asked.push(of('answer').pop()!.item);
+          last = at(set, 'checked').last;
+          const next = look();
+          await set.next();
+          if (looking) expect(next?.pick ?? null).toEqual(last ? null : at(set, 'question').pick);
+        }
+        wait(20 * HOUR);
+      }
+      return asked;
+    };
+    const asked = await walk(true);
+    expect(asked.length).toBeGreaterThan(200);
+    expect(await walk(false)).toEqual(asked);
+  });
+
+  it('names the question to be put back, and of the next one once that is answered', async () => {
+    const { open } = device();
+    const set = open();
+    await set.start(quick);
+    const { pick } = at(set, 'question');
+    expect((await set.resumable())!.coming, 'on screen').toMatchObject({ pick });
+    expect((await open().resumable())!.coming, 'after a kill').toMatchObject({ pick });
+    await set.check(answer);
+    const again = open(), found = await again.resumable();
+    await again.resume();
+    expect(found!.coming!.pick).toEqual(at(again, 'question').pick);
+  });
+
+  it('holds across the end of the set before it', async () => {
+    const { open } = device(), set = open();
+    await set.start(quick);
+    await set.check(answer);
+    const said = set.ahead(quick)!;
+    await set.end();
+    expect(set.ahead(quick)).toEqual(said);
+    await set.start(quick);
+    expect(at(set, 'question').pick).toEqual(said.pick);
+  });
+
+  it('gives way to a flag, before a set and within one', async () => {
+    const { open, log } = device(), set = open();
+    const first = set.ahead(quick)!.pick!.item;
+    await log.append(flag(first));
+    await set.start(quick);
+    expect(at(set, 'question').pick.item).not.toBe(first);
+    await set.check(answer);
+    const second = set.ahead()!.pick!.item;
+    await log.append(flag(second));
+    await set.next();
+    expect(at(set, 'question').pick.item).not.toBe(second);
+  });
+
+  it('gives way to another choice of skills', async () => {
+    const { open } = device(), set = open();
+    const { skill } = set.ahead(quick)!, other = index.skills.find(({ id }) => id !== skill)!.id;
+    await set.start({ ...quick, skills: [other] });
+    expect(at(set, 'question').pick.skill).toBe(other);
+  });
+
+  it('gives way to the goals', async () => {
+    const { open, log } = device(), set = open();
+    const programOf = (id: string) => index.skills.find(skill => skill.id === id)!.program;
+    const off = programOf(set.ahead(quick)!.skill);
+    await log.append({ type: 'prefs', programs: { [off]: { on: false } } });
+    await set.start(quick);
+    expect(programOf(at(set, 'question').pick.skill)).not.toBe(off);
+  });
+
+  it('gives way to answers from another device, as if nothing had been said', async () => {
+    // The other device has just answered what this one was about to ask.
+    const run = async (looking: boolean) => {
+      const { open, log, clock } = device(), set = open();
+      const other = fakeEventLog(clock, '00000000000000d2');
+      const peer = createSetController({ log: other, store: fakePrivateStore(clock), index, fold: foldLearner, clock, random: bytes => 'e'.repeat(bytes * 2) });
+      const chosen = { ...quick, skills: [index.skills[0].id] };
+      const said = looking ? set.ahead(chosen)!.pick!.item : null;
+      await peer.start(chosen);
+      for (let n = 0; n < 6; n++) { await peer.check(answer); await peer.next(); }
+      await log.importLines(other.lines());
+      await set.start(chosen);
+      return { said, asked: at(set, 'question').pick.item };
+    };
+    const { said, asked } = await run(true);
+    expect(asked).toBe((await run(false)).asked);
+    expect(asked).not.toBe(said);
+  });
+
+  it('gives way to other questions in the bank', async () => {
+    const { open, setBank } = device(), set = open();
+    const { skill } = set.ahead(quick)!;
+    setBank({ ...index, pools: { ...index.pools, [skill]: [] } });
+    await set.start(quick);
+    expect(at(set, 'question').pick.skill).not.toBe(skill);
+  });
+
+  it('stands while time passes until it is asked for again, and then speaks of what is due by then', async () => {
+    const { open, wait } = device(), set = open();
+    const few = { ...quick, skills: index.skills.slice(0, 4).map(({ id }) => id) };
+    for (let n = 0; n < 12; n++) {
+      await set.start(few);
+      for (let last = false; !last;) { await set.check({ ...answer, ok: n % 4 > 0 }); wait(60_000); last = at(set, 'checked').last; await set.next(); }
+    }
+    let changed = 0;
+    for (let n = 0; n < 12; n++) {
+      const said = set.ahead(few)!;
+      wait(50 * 60_000);
+      expect(set.ahead(few)).toEqual(said);
+      wait(200 * HOUR);
+      const later = set.ahead(few)!;
+      if (later.pick!.item !== said.pick!.item) changed++;
+      wait(60 * HOUR);
+      await set.start(few);
+      expect(at(set, 'question').pick, 'what was said is what is asked').toEqual(later.pick);
+      await set.end();
+    }
+    expect(changed).toBeGreaterThan(0);
   });
 });
 

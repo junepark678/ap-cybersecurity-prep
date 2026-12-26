@@ -35,7 +35,7 @@ export interface ProgressPageProps {
   program: Program | null;
   left: PageLeft;
   notice?: ComponentChildren;
-  pack: (group: string) => Promise<TrainerPack>;
+  pack: (skill: string) => Promise<TrainerPack>;
   onProgram(program: Program | null): void;
   /** Comes before each of the ways to another page. */
   onLeave(left: PageLeft): void;

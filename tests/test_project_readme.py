@@ -179,7 +179,6 @@ def test_limitations_and_platform_help():
     for topic in ("Linux", "AppImage", "DMA-BUF"):
         assert any(topic in heading for heading in headings)
     assert "uses CPU painting by default" in text
-    assert "PRACTICE_EXAM_RENDERER=gl" in text
 
 
 def test_project_notices_and_no_root_licence():

@@ -34,7 +34,7 @@ export interface ProgressProps {
   sets: SetController;
   list: ListView;
   /** Loads the questions of a group. */
-  pack: (group: string) => Promise<TrainerPack>;
+  pack: (skill: string) => Promise<TrainerPack>;
   go(place: ProgressPlace | 'settings' | 'start'): void;
   back(): void;
   /** Begins a set in place of any open one. Rejects when it could not be saved. */
@@ -75,17 +75,13 @@ export function Progress({ place, index, log, clock, sets, list, pack, go, back,
   const state = useMemo(() => foldLearner(lines, index), [lines, index]);
   const openItem = useMemo(() => itemFinder(index, pack), [index, pack]);
   const [, id = ''] = place.split('/');
-  // The list alone needs no single answers, and it is what has to open fast. Once read, they are there for the next skill.
-  const answers = useMemo(() => {
-    let read: History | null = null;
-    return () => read ??= readHistory(lines, index);
-  }, [lines, index]);
-  const history = place === 'skills' || place === 'progress' ? null : answers();
+  // The list alone needs no single answers, and it is what has to open fast.
+  const history = useMemo(() => place === 'skills' || place === 'progress' ? null : readHistory(lines, index, id), [lines, index, place]);
   // Progress looks at eight weeks, so it opens as fast over a log of years. Its parts know it again by this one object.
   const today = midnight(now);
   const recent = useMemo(() => {
     let read: History | null = null;
-    return () => read ??= readHistory(lines, index, windowStart(today));
+    return () => read ??= readHistory(lines, index, '', windowStart(today));
   }, [lines, index, today]);
 
   const [program, setProgram] = useState(list.program);

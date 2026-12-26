@@ -8,7 +8,7 @@ import { DAY, foldLearner } from '../../../trainer/model';
 import { explain, type Explanation } from '../../../trainer/explain';
 import type { AnswerEvent, Line, TrainerIndex } from '../../../trainer/types';
 import { summarise } from '../summary/summary';
-import { isVoid, readHistory } from './history';
+import { isVoid, readHistory, type Answered } from './history';
 import { arrange, dueWords, hasQuestions, pullingGroup, whyWords } from './model';
 
 const registry: Record<string, unknown> = {};
@@ -45,6 +45,27 @@ describe('the answers behind a strength', () => {
     expect(answers[4]).toMatchObject({ voided: true });
     expect(foldLearner(lines, index).skills.get('bc-u3-chain')).toMatchObject({ n: 2, misses: 1 });
   });
+});
+
+it('gives a page about one skill, one set or one answer the same as the whole log does', () => {
+  const lines = syntheticLog(index, { answers: 3000, days: 200 });
+  // A reset of everything names no skill, and counts on the page of each.
+  const write = lineWriter(), cut = lines[Math.floor(lines.length / 2)];
+  const all = [...lines, write(PHONE, { type: 'reset', t: cut.t, scope: 'all', upto: { [cut.dev]: cut.seq } })];
+  const whole = readHistory(all, index);
+  expect(whole.answers.some(({ reset }) => reset)).toBe(true);
+  for (const { id } of index.skills) {
+    const of = ({ skill }: { skill: string }) => skill === id;
+    expect(readHistory(all, index, id).answers.filter(of)).toEqual(whole.answers.filter(of));
+  }
+  for (const [set, plan] of [...whole.sets].slice(-40)) {
+    // Whether a question was seen before is not known from one set, and no such page asks it.
+    const part = readHistory(all, index, set);
+    const of = ({ answers }: { answers: Answered[] }) => answers.filter(({ answer }) => answer?.set === set).map(entry => ({ ...entry, first: null }));
+    expect([part.sets.get(set), of(part)]).toEqual([plan, of(whole)]);
+    expect(summarise(all, index, part, set)).toEqual(summarise(all, index, whole, set));
+  }
+  for (const entry of whole.answers.slice(-40)) expect({ ...readHistory(all, index, entry.id).answers.find(({ id }) => id === entry.id), repeated: entry.repeated, counts: entry.counts, first: entry.first }).toEqual(entry);
 });
 
 it('takes a question as withdrawn when any of its rows says so', () => {

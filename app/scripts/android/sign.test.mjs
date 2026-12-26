@@ -188,6 +188,8 @@ test('sign says which certificate it uses, signs with v2 and v3, and takes no ot
   assert.deepEqual(signed(repo), ['latest', 'trainer-1.2-6-arm64.apk', 'trainer-1.2-6-arm64.apk.sha256']);
   const checked = execFileSync(join(TOOLS, 'apksigner'), ['verify', '--verbose', join(repo.cache, 'signed', 'trainer-1.2-6-arm64.apk')], { encoding: 'utf8' });
   assert.match(checked, /v2 scheme .*: true\nVerified using v3 scheme .*: true/);
+  const entries = execFileSync('unzip', ['-Z1', join(repo.cache, 'signed', 'trainer-1.2-6-arm64.apk')], { encoding: 'utf8' });
+  assert.doesNotMatch(entries, /META-INF\/(MANIFEST\.MF|.*\.SF)/, 'no v1 signature');
 });
 
 test('an entry is named by --entry or the learner\'s file, and no message repeats the names', () => {
@@ -295,11 +297,14 @@ exec $REAL "$@"`);
   assert.ok(!run.all.includes(middle), 'the key was printed');
 });
 
+/** A stub's half-written APK, at whatever follows --out. */
+const HALF = 'while [ "$1" != --out ]; do shift; done; echo half > "$2"';
+
 test('when apksigner fails or the command is interrupted, no half file and no list to publish is left', () => {
   const repo = checkout();
   const unsigned = apk('stopped.apk');
   const failing = beside(repo, `$SIGN keygen >/dev/null; $SIGN sign --test ${unsigned}; echo "exit:$?"`,
-    { sdk: sdkWith('[ "$1" = sign ] || exec $REAL "$@"; echo half > "${13}"; exit 3') });
+    { sdk: sdkWith(`[ "$1" = sign ] || exec $REAL "$@"; ${HALF}; exit 3`) });
   assert.match(failing.out, /exit:3/, failing.all);
   assert.deepEqual(signed(repo), ['latest']);
   assert.equal(readFileSync(join(repo.cache, 'signed', 'latest'), 'utf8'), '');
@@ -317,7 +322,7 @@ test('when apksigner fails or the command is interrupted, no half file and no li
   for (const [signal, code] of [['SIGINT', 130], ['SIGTERM', 143], ['SIGHUP', 129]]) {
     const started = join(scratch, `started-${signal}`);
     const run = beside(repo, `$SIGN keygen >/dev/null; node ${interrupt} $SIGN ${unsigned} ${started} ${signal} ${repo.cache}/signed`,
-      { sdk: sdkWith(`[ "$1" = sign ] || exec $REAL "$@"; echo half > "\${13}"; touch ${started}\nsleep 30`) });
+      { sdk: sdkWith(`[ "$1" = sign ] || exec $REAL "$@"; ${HALF}; touch ${started}\nsleep 30`) });
     assert.match(run.out, new RegExp(`exit:${code} left:latest\\n`), run.all);
   }
 });
