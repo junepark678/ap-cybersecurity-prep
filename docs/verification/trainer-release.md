@@ -16,7 +16,7 @@ One candidate, on the AppImage and on the phone app, on 2026-12-27. Synthetic le
 | Signed release APK, x86_64 (tested on the emulator) | `c386f6e0d7bfd679b88b04bc4d2e791a0090a112236dffd2235b46036f7bca26` | 11,787,582 |
 | Signed release APK, arm64 (for the phone) | `711c786e7e00d6b07a3a0c165d9d9a87486e7f36aee5b50c48bee54575547123` | 11,173,185 |
 
-The fortnight needs builds that a script can drive, so it ran on development builds of the same commit, made with the release's bank in place of the sample one (APK `c2aeb1ca…`, AppImage `3dd8e2a8…`). The update and the network checks ran on the release artifacts.
+The fortnight needs builds that a script can drive, so it ran on development builds of the same commit, made with the release's bank in place of the sample one (APK `c2aeb1ca8ac4877b857fc65b55b2202582d9891867331f938c7e81ad65ac6db5`, AppImage `3dd8e2a82c29ba00ac0e7fcd65bf013404eae491a6be6d91bbaf81025a67cc0d`). The update and the network checks ran on the release artifacts.
 
 ## The boxes of #559
 
@@ -24,7 +24,7 @@ The fortnight needs builds that a script can drive, so it ran on development bui
 | --- | --- | --- |
 | Both artifacts from one commit; hashes, sizes, content version recorded | Passed | The tables above. |
 | `coverage --require-targets`; every variant and item machine-checked or blind-solved | Targets passed; 73 questions without either record | The command has no `--require-targets`. `apcy trainer coverage --require-release` and `--require-full` both pass: 128 of 128 skills are at their targets. Of 24,127 questions, 21,469 are machine-checked and 2,585 blind-solved. The other 73 are topic-drill questions, for which the Trainer's content holds neither. |
-| 1,400 answers over 14 days on two devices end equal, none lost or doubled | TBD | TBD-FORTNIGHT |
+| 1,400 answers over 14 days on two devices end equal, none lost or doubled | Passed | On the release's 24,127 questions: 1,510 lines in each log, the same byte for byte, strengths and due dates equal, and the same Skills and Progress pages and counts, in the middle and at the end. |
 | Mock exam suites pass; saved attempts from the previous release open unchanged | Passed | Exam suites: 2,026 tests passed in Chromium and WebKit on `83eca87d9`; of the Trainer only `set.ts` and `next-up.ts` changed after it. The Trainer's 653 tests passed on the candidate commit, and the merge gate ran 10,124 tests. A finished and an unfinished attempt made with the previous AppImage open unchanged in the new one. |
 | The bank against all 15 forms: closest 20 pairs, read | Done before these runs (#626) | Recorded in `audits/trainer/README.md`, which these runs did not open. |
 | Neither artifact opens a network connection | Passed | The release APK has no INTERNET permission, and no socket line of the phone app's user was seen. The desktop container had only loopback; under `strace` the release app made no internet socket, connection or send. |
@@ -39,16 +39,16 @@ Two runs passed. The second one counts for the box. The first one used the devel
 | | On the release's bank (counts) | On the sample bank |
 | --- | --- | --- |
 | Builds | APK `c2aeb1ca…`, AppImage `3dd8e2a8…` | APK `b55555e5…`, AppImage `c5f8b95e…` |
-| Content version | TBD-FC | `baf927eed6893ea6` |
-| Answers, phone and desktop | TBD-FA | 1,400: 700 and 700 |
-| Lines in each log, none lost or doubled | TBD-FL | 1,520 |
-| Right, wrong, "I don't know" | TBD-FR | 881, 311, 208 |
-| Sets begun, ended, of chosen skills | TBD-FS | 59, 57, 9 |
-| Skills with answers; strength and due date equal | TBD-FK | 12 |
-| Skills, Progress and "On this device", middle and end | TBD-FP | equal |
-| Seconds until logs and folders agreed, middle and end | TBD-FG | 62, 63 |
-| Answers a minute, desktop and phone | TBD-FM | 54, 56 |
-| Time, load of the machine | TBD-FT | 1,114 s, 3 |
+| Content version | `65d0057d41a871e7`, as the release | `baf927eed6893ea6` |
+| Answers, phone and desktop | 1,400: 700 and 700 | 1,400: 700 and 700 |
+| Lines in each log, none lost or doubled | 1,510 | 1,520 |
+| Right, wrong, "I don't know" | 886, 313, 201 | 881, 311, 208 |
+| Sets begun, ended, of chosen skills | 54, 52, 8 | 59, 57, 9 |
+| Skills with answers; strength and due date equal | 95 | 12 |
+| Skills, Progress and "On this device", middle and end | equal | equal |
+| Seconds until logs and folders agreed, middle and end | 58, 58 | 62, 63 |
+| Answers a minute, desktop and phone | 55, 53 | 54, 56 |
+| Time, load of the machine | 1,122 s, 3 | 1,114 s, 3 |
 
 ## The update
 
