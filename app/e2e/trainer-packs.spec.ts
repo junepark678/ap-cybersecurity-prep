@@ -54,7 +54,7 @@ async function openHarness(page: Page, appUrl: string, folder: string, faults: R
   await page.goto(pathToFileURL(join(root, 'trainer-packs-harness.html')).href);
 }
 
-test('loads and checks every group pack under the policy', { tag: '@file' }, async ({ page, appUrl }, testInfo) => {
+test('loads and checks every pack under the policy', { tag: '@file' }, async ({ page, appUrl }, testInfo) => {
   const violations = await recordCspViolations(page);
   await openHarness(page, appUrl, `trainer packs ü ${testInfo.workerIndex}`);
   await expect(page.getByRole('listitem')).toHaveCount(1 + lines.length);

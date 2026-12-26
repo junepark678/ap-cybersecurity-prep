@@ -3,7 +3,8 @@ import { fill } from '../../../text/trainer';
 import { skillsText } from '../../../text/trainer-skills';
 
 const DAY = 86_400_000;
-const parts = new Intl.DateTimeFormat('en-US', { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' });
+const WEEKDAYS = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 
 export const midnight = (t: number): number => new Date(t).setHours(0, 0, 0, 0);
 /** The midnight `days` calendar days after the one of `t`. */
@@ -25,9 +26,9 @@ export function dayName(t: number, now: number): string {
   const ago = daysBetween(t, now);
   if (ago === 0) return skillsText.today;
   if (ago === 1) return skillsText.yesterday;
-  // Put together here, since engines differ in the comma they set.
-  const { weekday, day, month, year } = Object.fromEntries(parts.formatToParts(t).map(({ type, value }) => [type, value]));
-  return Math.abs(ago) < 300 ? `${weekday} ${day} ${month}` : `${day} ${month} ${year}`;
+  // Named here: engines differ in the comma they set, and making a formatter is slow (messages.ts).
+  const date = new Date(t), day = `${date.getDate()} ${MONTHS[date.getMonth()]}`;
+  return Math.abs(ago) < 300 ? `${WEEKDAYS[date.getDay()]} ${day}` : `${day} ${date.getFullYear()}`;
 }
 
 export const countDays = (count: number): string => count === 1 ? skillsText.oneDay : fill(skillsText.days, { count });

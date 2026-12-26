@@ -13,7 +13,7 @@ import { useSetView } from '../set/hooks';
 import { itemFinder } from '../set/question';
 import { AnswerPage } from './AnswerPage';
 import { isoDay } from './days';
-import { readHistory, type History } from './history';
+import { readHistory } from './history';
 import type { ProgressPlace } from './places';
 import { SkillList, type ListLeft } from './SkillList';
 import { SkillPage } from './SkillPage';
@@ -32,7 +32,7 @@ export interface ProgressProps {
   sets: SetController;
   list: ListView;
   /** Loads the questions of a group. */
-  pack: (group: string) => Promise<TrainerPack>;
+  pack: (skill: string) => Promise<TrainerPack>;
   go(place: ProgressPlace | 'settings'): void;
   back(): void;
   /** Begins a set in place of any open one. Rejects when it could not be saved. */
@@ -73,12 +73,8 @@ export function Progress({ place, index, log, clock, sets, list, pack, go, back,
   const state = useMemo(() => foldLearner(lines, index), [lines, index]);
   const openItem = useMemo(() => itemFinder(index, pack), [index, pack]);
   const [, id = ''] = place.split('/');
-  // The list alone needs no single answers, and it is what has to open fast. Once read, they are there for the next skill.
-  const answers = useMemo(() => {
-    let read: History | null = null;
-    return () => read ??= readHistory(lines, index);
-  }, [lines, index]);
-  const history = place === 'skills' ? null : answers();
+  // The list alone needs no single answers, and it is what has to open fast. Activity, which has no id, needs them all.
+  const history = useMemo(() => place === 'skills' ? null : readHistory(lines, index, id), [lines, index, place]);
 
   const [program, setProgram] = useState(list.program);
   const [failed, setFailed] = useState<{ words: string; retry: () => void } | null>(null);

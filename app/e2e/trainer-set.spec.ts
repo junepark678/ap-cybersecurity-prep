@@ -617,15 +617,51 @@ test('the next question is there within 100 ms when its pack is loaded, and says
   test.info().annotations.push({ type: 'next question', description: `${took.toFixed(1)} ms` });
   expect(took).toBeLessThan(100);
 
+  // Its pack is asked for with the verdict, and is not there yet when Next is pressed.
   await settle(page);
+  await page.evaluate(() => { window.trainerSet!.packDelay = 2500; });
   await option(page, 'a').click();
   await check(page).click();
   await settle(page);
-  await page.evaluate(() => { window.trainerSet!.packDelay = 1200; });
   await next(page).click();
   await expect(heading(page, 3)).toBeFocused();
   await expect(announcer(page)).toHaveText(setText.loading);
   await expect(page.locator('[data-option]').first()).toBeVisible();
+});
+
+test('the first question is loaded on Start, and the next one with its drawing while the feedback is read', async ({ page, appUrl }) => {
+  const drawings: string[] = [];
+  page.on('request', request => { if (request.url().endsWith('.svg')) drawings.push(request.url()); });
+  await page.route('**/app.js', route => route.fulfill({ contentType: 'application/javascript', body: harness }));
+  await page.goto(`${appUrl}?ask=${FIGURE},${PLAN_FIGURE}`);
+  await expect(page.getByRole('button', { name: /^Start 5 minutes/ })).toBeVisible();
+  await expect.poll(() => new Set(drawings).size).toBe(1);
+  await page.getByRole('button', { name: /^Start 5 minutes/ }).click();
+  await expect(page.locator('[data-option]').first()).toBeVisible();
+  await settle(page);
+  expect(new Set(drawings).size, 'nothing of the next one before the answer').toBe(1);
+  await button(page, setText.dontKnow).click();
+  await expect.poll(() => new Set(drawings).size).toBe(2);
+  await settle(page);
+  // From here nothing more can be loaded.
+  await page.evaluate(() => { window.trainerSet!.packFails = true; });
+  await next(page).click();
+  await expect(heading(page, 2)).toBeFocused();
+  await expect(field(page)).toBeVisible();
+});
+
+test('the last question stays until the end of the set is written, so that the page of the end is worked out once', async ({ page, appUrl }) => {
+  await open(page, appUrl, [CHOICE]);
+  await option(page, 'a').click();
+  await check(page).click();
+  await expect(next(page)).toHaveText(setText.finish);
+  await settle(page);
+  await page.evaluate(() => { window.trainerSet!.delay = 1000; });
+  await next(page).click();
+  await settle(page);
+  await expect(heading(page, 1)).toBeVisible();
+  await expect(page.getByRole('heading', { name: fill(skillsText.result, { right: 1, count: 1 }) })).toBeFocused();
+  expect(await records(page, 'set_end')).toHaveLength(1);
 });
 
 test('a pack that does not load is explained and can be tried again', async ({ page, appUrl }) => {

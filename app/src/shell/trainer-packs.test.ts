@@ -24,10 +24,10 @@ const skill = (id: string) => ({ id, program: 'cy' as const, group: `cy-u${id[3]
 const builtIn = droppedItem('built', 1, 'cy-1-1', { id: 'cy-1-1-s01' });
 const BASE = {
   format: 1, content_version: 'test', skills: [skill('cy-1-1'), skill('cy-1-2'), skill('cy-2-1')],
-  packs: [{ id: 'cy-u1', program: 'cy', file: 'packs/cy-u1.js', hash: '', skills: ['cy-1-1'] }],
+  packs: [{ id: 'cy-1-1', program: 'cy', file: 'packs/cy-1-1.js', hash: '', skills: ['cy-1-1'] }],
   pools: { 'cy-1-1': [{ id: 'cy-1-1-s01', rev: 1, d: 'm', s: 60 }] }, sheets: [], voids: [],
 } as unknown as TrainerIndex;
-const BUILT: TrainerPack = { format: 1, id: 'cy-u1', items: [builtIn], sheets: [] };
+const BUILT: TrainerPack = { format: 1, id: 'cy-1-1', items: [builtIn], sheets: [] };
 
 const typed = droppedItem('mine', 3, 'cy-1-2', {
   answer: { kind: 'short', accept: ['firewall'], normalize: 'case', format: 'One word', keyboard: 'text',
@@ -58,7 +58,7 @@ async function app(kept = device()) {
   const loads: string[] = [];
   const bank = createBank(BASE, async group => {
     loads.push(group);
-    if (group !== 'cy-u1') throw new Error('no such pack');
+    if (group !== 'cy-1-1') throw new Error('no such pack');
     return BUILT;
   });
   const skills = new Set(BASE.skills.map(({ id }) => id));
@@ -98,7 +98,7 @@ async function answerWrong(on: App) {
 }
 
 describe('a pack dropped into the folder', () => {
-  it('adds its questions after a pass, marked as extra, also for a skill and a group without built-in ones', async () => {
+  it('adds its questions after a pass, marked as extra, also for skills without built-in ones', async () => {
     const on = await app();
     await on.pass();
     expect([on.listed(), on.bank.index()]).toEqual([[], BASE]);
@@ -109,9 +109,10 @@ describe('a pack dropped into the folder', () => {
     const index = on.bank.index();
     expect(index.pools['cy-1-1'].map(({ id }) => id)).toEqual(['cy-1-1-s01', 'x-mine-001']);
     expect(index.pools['cy-1-2'].map(({ id }) => id)).toEqual(['x-mine-002', 'x-mine-003']);
-    expect(index.packs.map(({ id, skills }) => [id, skills])).toEqual([['cy-u1', ['cy-1-1', 'cy-1-2']], ['cy-u2', ['cy-2-1']]]);
-    expect((await on.bank.pack('cy-u1')).items.map(({ id }) => id)).toEqual(['cy-1-1-s01', 'x-mine-001', 'x-mine-002', 'x-mine-003']);
-    expect((await on.bank.pack('cy-u2')).items.map(({ id }) => id)).toEqual(['x-other-001']);
+    expect(index.packs.map(({ id, skills }) => [id, skills])).toEqual([['cy-1-1', ['cy-1-1']], ['cy-1-2', ['cy-1-2']], ['cy-2-1', ['cy-2-1']]]);
+    expect((await on.bank.pack('cy-1-1')).items.map(({ id }) => id)).toEqual(['cy-1-1-s01', 'x-mine-001']);
+    expect((await on.bank.pack('cy-1-2')).items.map(({ id }) => id)).toEqual(['x-mine-002', 'x-mine-003']);
+    expect((await on.bank.pack('cy-2-1')).items.map(({ id }) => id)).toEqual(['x-other-001']);
     // The built-in bank is as it was.
     expect(BASE.pools['cy-1-1']).toHaveLength(1);
     expect(BASE.packs[0].skills).toEqual(['cy-1-1']);
@@ -248,7 +249,7 @@ describe('removing or replacing a pack', () => {
     await sets.resume();
     await sets.check({ kind: 'choice', given: 'b', ok: false });
     await first.pass();
-    expect([first.loads, first.report().missed.map(({ trap }) => trap)]).toEqual([['cy-u1'], ['second-for-first']]);
+    expect([first.loads, first.report().missed.map(({ trap }) => trap)]).toEqual([['cy-1-1'], ['second-for-first']]);
     const on = await first.restart();
     await on.log.append({ type: 'prefs', minutes: 10 });
     await on.pass();

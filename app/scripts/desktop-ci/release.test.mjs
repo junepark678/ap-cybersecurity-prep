@@ -67,8 +67,8 @@ test('the Trainer bank is part of the embedded inventory where the tree carries 
   const { dist, check } = fixture(context, []);
   assert.deepEqual(Object.keys((await check()).hashes), ['app.js', 'exams/catalog.js']);
   mkdirSync(join(dist, 'trainer/packs'), { recursive: true });
-  writeFileSync(join(dist, 'trainer/packs/bc-u3.js'), '/* synthetic pack */');
-  assert.ok((await check()).hashes['trainer/packs/bc-u3.js']);
+  writeFileSync(join(dist, 'trainer/packs/bc-u3-chain.js'), '/* synthetic pack */');
+  assert.ok((await check()).hashes['trainer/packs/bc-u3-chain.js']);
 });
 
 test('the scripts of the Licences page are part of the embedded inventory', async context => {

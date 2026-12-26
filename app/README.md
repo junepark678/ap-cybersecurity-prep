@@ -54,18 +54,18 @@ This folder builds a static browser app from the committed fixture packages. Run
 
 Every build can carry the Trainer's compiled bank in `trainer/` ([ADR 0010](../docs/decisions/0010-trainer.md) section 3.5). Development builds take the committed output of the `fxtrainer` fixture, need no Python, and add `gallery-trainer.html`, the Trainer on its own. `APCY_TRAINER_BANK=<dir>` gives a development build another bank that `apcy trainer compile -o <dir>` wrote; a release ignores it. `node scripts/build.mjs --trainer-only` writes `dist-trainer/`, the Trainer without exam code or data. With `--release` it also needs `APCY_APK_LICENCES`, the file that `scripts/android/apk-licences.mjs` writes; `tools/android.sh` sees to that.
 
-A release holds the questions of the programs in `RELEASE_PROGRAMS` in [trainer-packs.mjs](scripts/trainer-packs.mjs), and no others: at present Cybersecurity (`cy`), Calculus BC (`bc`), Reading and Writing (`sat-rw`) and Math (`sat-math`). The change that lands a program's last content adds its name. The app offers a program only when the build has a question for it. A release, on the web and in the AppImage, runs `apcy trainer compile --program` and `apcy trainer coverage --require-release` for the listed programs, and refuses a bank that lacks one of their group packs, or questions or a sheet for one of their skills, holds another program's pack, lists a pack with another hash, holds fixture content or a mock exam id, or is over a limit:
+A release holds the questions of the programs in `RELEASE_PROGRAMS` in [trainer-packs.mjs](scripts/trainer-packs.mjs), and no others: at present Cybersecurity (`cy`), Calculus BC (`bc`), Reading and Writing (`sat-rw`) and Math (`sat-math`). The change that lands a program's last content adds its name. The app offers a program only when the build has a question for it. A release, on the web and in the AppImage, runs `apcy trainer compile --program` and `apcy trainer coverage --require-release` for the listed programs, and refuses a bank that lacks the pack, questions or a sheet of one of their skills, holds another program's pack, lists a pack with another hash, holds fixture content or a mock exam id, or is over a limit:
 
 | Size | Limit in bytes | Release of the four programs on 2026-12-26 |
 |---|---|---|
-| All files | 40,000,000 | 37,889,370 |
-| Largest pack | 5,000,000 | 4,680,711 |
-| Index | 1,000,000 | 324,665 |
-| Added to the program (each file Brotli-compressed at quality 9) | 8,000,000 | 3,118,766 |
+| All files | 80,000,000 | 37,921,716 |
+| Largest pack | 1,500,000 | 770,835 |
+| Index | 1,000,000 | 341,738 |
+| Added to the program (each file Brotli-compressed at quality 9) | 8,000,000 | 3,273,883 |
 
-The largest pack is Calculus BC unit 10. Its limit was 4,000,000 until Calculus BC was released. On 2026-12-26 `loader.pack` took that pack a median of 178 ms and at most 182 ms in 7 runs, in Chromium 160 with 4x CPU throttling at a host load average of 3.
+A pack holds one skill; the largest is `cy-5-2`. The limit on all files only stops a runaway: what a learner feels is the size of one pack and of the program.
 
-Load time, measured on 2026-12-25 in Chromium 160 with 4x CPU throttling, on a synthetic bank of 19,956 items whose largest pack had 3,807,197 bytes, at a host load average of 38 to 58: `loader.pack` (script load, parse and hash) took a median of 200 ms and 208 ms in two sets of 7 runs, 259 ms at most. The target is 300 ms. No test times it.
+Load time, measured on 2026-12-26 in Chromium 160 with 4x CPU throttling at a host load average of 16: from asking `loader.pack` to having the question (script load, parse and hash) took a median of 46 ms and at most 50 ms in 9 runs for `cy-5-2`, and a median of 16 to 21 ms for three packs of 269 to 358 KB. While a pack held a whole group (#669), the same questions took 77 ms and 35 to 227 ms. The target is 300 ms. No test times it.
 
 ## Release exam packaging (#96)
 

@@ -294,8 +294,9 @@ sign() {
     name=${names[$i]}
     PARTIAL=("$signed/.partial.apk")
     # openssl turns the entry's text into what apksigner reads, on two pipes.
+    # No v1 (JAR) signature: it serves Android below 7, which minSdk 26 excludes, and adds 53 KB.
     "$BUILD_TOOLS/apksigner" sign --key /dev/fd/8 --cert /dev/fd/9 \
-      --v2-signing-enabled true --v3-signing-enabled true --v4-signing-enabled false \
+      --v1-signing-enabled false --v2-signing-enabled true --v3-signing-enabled true --v4-signing-enabled false \
       --out "${PARTIAL[0]}" "${apks[$i]}" \
       8< <(key_text | openssl pkcs8 -topk8 -nocrypt -outform DER) 9< <(key_text | openssl x509)
     certificate=$(certificate_of "${PARTIAL[0]}")
