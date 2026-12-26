@@ -59,3 +59,100 @@ checks:
 - bc-u6-parts-s02
 - bc-u6-parts-s03
 see_also: []
+more:
+- level: easy
+  prompt:
+  - type: paragraph
+    text: Which is \(\int (2x + 1)e^{x}\,dx\)?
+  - type: paragraph
+    text: 1. \((2x + 1)e^{x} + C\)
+  - type: paragraph
+    text: 2. \((x^{2} + x)e^{x} + C\)
+  - type: paragraph
+    text: 3. \((2x + 3)e^{x} + C\)
+  - type: paragraph
+    text: 4. \((2x - 1)e^{x} + C\)
+  steps:
+  - do:
+    - type: paragraph
+      text: Take \(u = 2x + 1\) and \(dv = e^{x}\,dx\).
+    why: The linear factor disappears when it is differentiated.
+  - do:
+    - type: paragraph
+      text: \((2x + 1)e^{x} - \int 2e^{x}\,dx = (2x - 1)e^{x} + C\).
+    why: The integral left over is subtracted, with its 2.
+  answer:
+  - type: paragraph
+    text: 4. \((2x - 1)e^{x} + C\)
+- level: medium
+  prompt:
+  - type: paragraph
+    text: What is \(\int_{0}^{1} \ln(x + 1)\,dx\)?
+  - type: paragraph
+    text: 1. \(2\ln 2 - 1\)
+  - type: paragraph
+    text: 2. \(\ln 2 - 1\)
+  - type: paragraph
+    text: 3. \(\ln 2\)
+  - type: paragraph
+    text: 4. \(\frac{1}{2}\)
+  steps:
+  - do:
+    - type: paragraph
+      text: Take \(u = \ln(x + 1)\) and \(v = x + 1\).
+    why: Any antiderivative of 1 will do, and this one cancels the bottom of \(du\).
+  - do:
+    - type: paragraph
+      text: \(\left[(x + 1)\ln(x + 1) - x\right]_{0}^{1} = 2\ln 2 - 1\).
+    why: The lower limit gives 0 here.
+  answer:
+  - type: paragraph
+    text: 1. \(2\ln 2 - 1\)
+- level: hard
+  prompt:
+  - type: paragraph
+    text: Which is \(\int x \arctan x\,dx\)?
+  - type: paragraph
+    text: 1. \(\frac{x^{2}}{2}\arctan x - \frac{x}{2} + C\)
+  - type: paragraph
+    text: 2. \(\frac{x^{2}}{2} \cdot \frac{1}{1 + x^{2}} + C\)
+  - type: paragraph
+    text: 3. \(\frac{x^{2} + 1}{2}\arctan x - \frac{x}{2} + C\)
+  - type: paragraph
+    text: 4. \(\frac{x^{2} + 1}{2}\arctan x + \frac{x}{2} + C\)
+  steps:
+  - do:
+    - type: paragraph
+      text: Take \(u = \arctan x\), and take \(v = \frac{x^{2} + 1}{2}\).
+    why: This \(v\) cancels the bottom \(1 + x^{2}\) of \(du\).
+  - do:
+    - type: paragraph
+      text: \(\int v\,du = \int \frac{1}{2}\,dx = \frac{x}{2}\), and it is subtracted.
+    why: With \(v = \frac{x^{2}}{2}\) a division would be needed.
+  answer:
+  - type: paragraph
+    text: 3. \(\frac{x^{2} + 1}{2}\arctan x - \frac{x}{2} + C\)
+- level: hard
+  prompt:
+  - type: paragraph
+    text: Which is \(\int \sin(\ln x)\,dx\) for \(x > 0\)?
+  - type: paragraph
+    text: 1. \(-\cos(\ln x) + C\)
+  - type: paragraph
+    text: 2. \(\frac{x}{2}\left(\sin(\ln x) - \cos(\ln x)\right) + C\)
+  - type: paragraph
+    text: 3. \(x\left(\sin(\ln x) - \cos(\ln x)\right) + C\)
+  - type: paragraph
+    text: 4. \(\frac{x}{2}\left(\sin(\ln x) + \cos(\ln x)\right) + C\)
+  steps:
+  - do:
+    - type: paragraph
+      text: 'With \(dv = dx\): \(I = x\sin(\ln x) - \int \cos(\ln x)\,dx\).'
+    why: The \(x\) from \(v\) cancels the \(\frac{1}{x}\) from the chain rule.
+  - do:
+    - type: paragraph
+      text: 'Once more: \(I = x\sin(\ln x) - x\cos(\ln x) - I\), so halve.'
+    why: The first integral comes back, so solve for it.
+  answer:
+  - type: paragraph
+    text: 2. \(\frac{x}{2}\left(\sin(\ln x) - \cos(\ln x)\right) + C\)

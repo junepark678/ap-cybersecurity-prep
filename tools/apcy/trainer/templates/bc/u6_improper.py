@@ -29,6 +29,7 @@ from apcy.trainer.template import (
     plain_text,
 )
 from apcy.trainer.templates.bc._shared import work
+from apcy.trainer.templates.bc import _deep as deep
 from apcy.trainer.templates.bc._u6 import (
     by_level,
     definite,
@@ -53,6 +54,7 @@ CONVERGES_ASKED = "Which of these integrals converges?"
 DIVERGES_ASKED = "Which of these integrals diverges?"
 DEFINES = r"Which is the definition of \({}\) as an improper integral?"
 INF = r"\infty"
+from apcy.trainer.templates.bc._u6 import graph_area, read_graph
 
 
 def _typed(tex: str, key, mistakes: list, words: str) -> Draft:
@@ -840,6 +842,80 @@ def _both_converge(q) -> str:
     return name
 
 
+
+def _from_marked_point(q) -> mpmath.mpf:
+    """c from the drawn curve, then the integral by quadrature."""
+    (curve,), _ = deep.drawn_points(SKILL, q.stem[0])
+    c = {round(y * x**2, 1) for x, y in curve}
+    if len(c) > 3 or max(c) - min(c) > 0.4:
+        raise ValueError("the curve is not c over x squared")
+    c = mpmath.nint(sum(c) / len(c))
+    low, _, _, _ = deep.integral(deep.tex(q)[-1])
+    return mpmath.nint(mpmath.quad(lambda x: c / x**2, [int(low), mpmath.inf]) * 10**8) / 10**8
+
+
+def _holds_the_asymptote(q) -> str:
+    _, lines = deep.drawn_points(SKILL, q.stem[0])
+
+    def holds(text):
+        low, high, _, _ = deep.integral(text)
+        return int(low) <= lines["x"] <= int(high)
+
+    return deep.pick(q, holds)
+
+
+def _graph_then_tail(q) -> mpmath.mpf:
+    f, xs = read_graph(SKILL, q.stem[0])
+    (end,) = deep.shown(q, r"For \\\(x > (\d+)\\\)")
+    (tail,) = deep.shown(q, r"f\(x\) = (\\frac\{\d+\}\{x\^\{\d\}\})")
+    rest = mpmath.quad(deep.function(tail), [int(end), mpmath.inf])
+    return mpmath.nint((graph_area(f, xs, 0, int(end)) + rest) * 10**8) / 10**8
+
+
+def _start_of_tail(q) -> mpmath.mpf:
+    (printed,) = [t for t in deep.tex(q) if r"\int" in t]
+    _, _, body, _ = deep.integral(printed)
+    f = deep.function(body)
+    (value,) = deep.shown(q, r"\\,dx = ([\d.]+)\\\)")
+    gap = lambda k: mpmath.quad(f, [k, mpmath.inf]) - mpmath.mpf(value)
+    return mpmath.nint(mpmath.findroot(gap, 1.5) * 10**8) / 10**8
+
+
+def _both_ends(q) -> mpmath.mpf:
+    """After x = t squared, so that the end at 0 is smooth."""
+    found = re.fullmatch(r"\\int_\{0\}\^\{\\infty\} \\frac\{dx\}\{(.*)\}", deep.tex(q)[-1])
+    bottom = deep.function(found[1])
+    f = lambda x: 1 / bottom(x)
+    return mpmath.quad(lambda t: 2 * t * f(t**2), [mpmath.mpf("1e-12"), 1, mpmath.inf])
+
+
+def _change_to_the_line(q) -> mpmath.mpf:
+    (curve,), lines = deep.drawn_points(SKILL, q.stem[0])
+    low, _, body, _ = deep.integral(deep.tex(q)[-1])
+    first, start = curve[0]
+    if round(first) != int(low):
+        raise ValueError("the curve starts elsewhere")
+    if body != "f'(x)" or abs(curve[-1][1] - lines["y"]) > 1:
+        raise ValueError("another integrand, or a curve that does not near its line")
+    return lines["y"] - round(start)
+
+
+def _rate_of_decay(q) -> mpmath.mpf:
+    (shift,) = deep.shown(q, r"e\^\{\(k - (\d+)\)x\}")
+    (value,) = deep.shown(q, r"\\,dx = (\d+)\\\)")
+    gap = lambda k: mpmath.quad(lambda x: mpmath.exp((k - int(shift)) * x), [0, mpmath.inf]) - int(value)
+    return mpmath.nint(mpmath.findroot(gap, int(shift) - 0.3) * 10**8) / 10**8
+
+
+def _arctangent_tail(q) -> mpmath.mpf:
+    """With f(x) = f(a) + x - a, which increases without bound."""
+    at, start = deep.shown(q, r"f\((\d+)\) = (\d+)\\\)")
+    low, high, body, _ = deep.integral(deep.tex(q)[-1])
+    if body != r"\frac{f'(x)}{1 + \left(f(x)\right)^{2}}" or low != at or high != r"\infty":
+        raise ValueError("another integral")
+    return mpmath.quad(lambda x: 1 / (1 + (int(start) + x - int(at)) ** 2), [int(low), mpmath.inf])
+
+
 CHECKS = {
     "s02": when_asked(
         "How many liters leak out if the leak goes on at this rate for all later time?",
@@ -847,4 +923,26 @@ CHECKS = {
     ),
     "s03": when_asked(r"What is \(p\)?", _power_for),
     "s04": _both_converge,
+    "s05": when_asked(r"What is \(\int_{2}^{\infty} f(x)\,dx\)?", _from_marked_point),
+    "s07": when_asked(
+        "Which of these integrals is improper?",
+        _holds_the_asymptote,
+        r"The graph of \(f\) is shown. The dashed line is a vertical asymptote.",
+    ),
+    "s09": when_asked(r"What is \(\int_{0}^{\infty} f(x)\,dx\)?", _graph_then_tail),
+    "s11": when_asked(r"What is \(k\)?", _start_of_tail),
+    "s13": when_asked(
+        r"What is \(\int_{0}^{\infty} \frac{dx}{\sqrt{x}\,(x + 1)}\)? Give a decimal to three "
+        "places.",
+        _both_ends,
+    ),
+    "s14": when_asked(r"What is \(\int_{2}^{\infty} f'(x)\,dx\)?", _change_to_the_line),
+    "s16": when_asked(r"What is \(k\)? Give a fraction or a decimal.", _rate_of_decay),
+    "s17": when_asked(
+        r"What is \(\int_{2}^{\infty} \frac{f'(x)}{1 + \left(f(x)\right)^{2}}\,dx\)? Give a "
+        "decimal to three places.",
+        _arctangent_tail,
+        r"\(f\) has a continuous derivative, \(f(2) = 1\), and \(f(x)\) increases without bound "
+        r"as \(x \to \infty\).",
+    ),
 }

@@ -7,6 +7,7 @@ knows a key.
 
 from __future__ import annotations
 
+import hashlib
 import re
 from collections.abc import Callable
 
@@ -14,6 +15,7 @@ import mpmath
 
 from apcy.trainer import mathread
 from apcy.trainer.template import formulas, plain_text
+from apcy.trainer.templates.bc._u6 import _CONTENT, _CURVE, _X_TICK, _Y_TICK, _scale
 
 
 def one(names: list) -> str:
@@ -123,3 +125,23 @@ def pick(q, test: Callable) -> str:
 def pick_value(q, truth, tolerance: str = "1e-6") -> str:
     """The only option whose formula has the value ``truth``."""
     return pick(q, lambda text: abs(number(text) - truth) < mpmath.mpf(tolerance))
+
+
+# -- figures with smooth curves ----------------------------------------------
+
+_DASHED = re.compile(r'class="dashed-([xy])" data-at="(-?\d+)"')
+
+
+def drawn_points(skill: str, block: dict) -> tuple:
+    """(to values, the curves, the dashed lines) of a figure with smooth curves."""
+    raw = (_CONTENT / skill / block["src"]).read_bytes()
+    if hashlib.sha256(raw).hexdigest() != block["sha256"]:
+        raise ValueError("the figure is not the one printed")
+    svg = raw.decode()
+    across = _scale(_X_TICK.findall(svg))
+    up = _scale([(float(at) - 4, text) for at, text in _Y_TICK.findall(svg) if text != "0"])
+    curves = [
+        [(across(float(x)), up(float(y))) for x, y in (p.split(",") for p in said.split())]
+        for said in _CURVE.findall(svg)
+    ]
+    return curves, {kind: int(at) for kind, at in _DASHED.findall(svg)}

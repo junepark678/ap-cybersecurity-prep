@@ -31,6 +31,7 @@ from apcy.trainer.template import (
     table,
 )
 from apcy.trainer.templates.bc._shared import nonzero, work
+from apcy.trainer.templates.bc import _deep as deep
 from apcy.trainer.templates.bc._u6 import (
     INTEGRAL_IS,
     by_level,
@@ -51,6 +52,7 @@ FACTOR = "lost-constant"
 SPLIT = "product-rule"
 
 VALUE = "What is the value of this integral?"
+from apcy.trainer.templates.bc._u6 import read_graph
 
 
 def _inner(k: Fraction) -> str:
@@ -640,7 +642,114 @@ def _cycle(q) -> mpmath.mpf:
     return mathread.read_integral(said[1])
 
 
+
+def _after_one_step(q) -> str:
+    """Each option's first term, differentiated, less what it still integrates."""
+    _, body = deep.tex(q)[1].split(r"\int ")
+    wanted = deep.function(body.removesuffix(r"\,dx"))
+
+    def same(text):
+        sign = "+" if r" + \int" in text else "-"
+        first, rest = text.split(rf" {sign} \int ")
+        f, g = deep.function(first), deep.function(rest.removesuffix(r"\,dx"))
+        s = 1 if sign == "+" else -1
+        return all(abs(mpmath.diff(f, x) + s * g(x) - wanted(x)) < 1e-6 for x in (0.3, 0.9, 1.2))
+
+    return deep.pick(q, same)
+
+
+def _integral_of_line(q) -> mpmath.mpf:
+    return deep.definite(deep.tex(q)[-1])
+
+
+def _parts_twice(q) -> mpmath.mpf:
+    """A cubic with the two end values and the given integral, then the asked integral."""
+    values = deep.table(q)["f(x)"]
+    (known,) = deep.shown(q, r"f\(x\)\\sin x\\,dx = (-?\d+)\\\)")
+    a, b = values.values()
+    weight = lambda x: x * (mpmath.pi - x)
+    line = lambda x: a + (b - a) * x / mpmath.pi
+    missing = int(known) - deep.area(lambda x: line(x) * mpmath.sin(x), 0, mpmath.pi)
+    scale = missing / deep.area(lambda x: weight(x) * mpmath.sin(x), 0, mpmath.pi)
+    second = lambda x: -2 * scale
+    return mpmath.nint(deep.area(lambda x: second(x) * mpmath.sin(x), 0, mpmath.pi) * 10**8) / 10**8
+
+
+def _of_the_inverse(q) -> mpmath.mpf:
+    f, xs = read_graph(SKILL, q.stem[0])
+    low, high, _, _ = deep.integral(deep.tex(q)[-1])
+
+    def inverse(y):
+        a, b = xs[0], xs[-1]
+        for _ in range(60):
+            m = (a + b) / 2
+            a, b = (m, b) if f(m) < y else (a, m)
+        return a
+
+    cuts = [f(x) for x in xs]
+    return mpmath.nint(deep.area(inverse, int(low), int(high), cuts) * 10**8) / 10**8
+
+
+def _exponential_times_sum(q) -> mpmath.mpf:
+    """A straight f through the two values."""
+    values = deep.table(q)["f(x)"]
+    low, high, body, _ = deep.integral(deep.tex(q)[-1])
+    if body != r"e^{x}\left(f(x) + f'(x)\right)":
+        raise ValueError("another integrand")
+    a, b = deep.number(low), deep.number(high)
+    slope = (values[b] - values[a]) / (b - a)
+    return deep.area(lambda x: mpmath.exp(x) * (values[a] + slope * (x - a) + slope), a, b)
+
+
+def _antiderivatives_in_turn(q) -> mpmath.mpf:
+    """p is read from its rows; F3 is the quintic with the values of F1, F2 and F3 at both ends."""
+    values = deep.table(q)
+    p0, p1, p2 = (values[name][0] for name in ("p(x)", "p'(x)", "p''(x)"))
+    p = lambda x: p0 + p1 * x + p2 * x**2 / 2
+    if p(1) != values["p(x)"][1] or p1 + p2 != values["p'(x)"][1] or p2 != values["p''(x)"][1]:
+        raise ValueError("the rows of p do not belong to one quadratic")
+    rows, known = [], []
+    for name, order in (("F_3(x)", 0), ("F_2(x)", 1), ("F_1(x)", 2)):
+        for x in (0, 1):
+            rows.append(
+                [
+                    mpmath.ff(k, order) * mpmath.mpf(x) ** (k - order) if k >= order else 0
+                    for k in range(6)
+                ]
+            )
+            known.append(values[name][x])
+    quintic = mpmath.lu_solve(mpmath.matrix(rows), mpmath.matrix(known))
+    f = lambda x: sum(mpmath.ff(k, 3) * quintic[k] * x ** (k - 3) for k in range(3, 6))
+    return mpmath.nint(deep.area(lambda x: p(x) * f(x), 0, 1) * 10**8) / 10**8
+
+
 CHECKS = {
     "s02": when_asked(r"What is \(\int_{0}^{2} f(x)\,dx\)?", _from_moment),
     "s03": _cycle,
+    "s05": when_asked("Which of these is the result of that step?", _after_one_step),
+    "s09": when_asked(
+        r"What is \(\int_{0}^{1/2} \arcsin x\,dx\)? Give a decimal to three places.",
+        _integral_of_line,
+    ),
+    "s11": when_asked(
+        r"What is \(\int_{0}^{1} x^{3} e^{x}\,dx\)? Give a decimal to three places.",
+        _integral_of_line,
+    ),
+    "s12": when_asked(r"What is \(\int_{0}^{\pi} f''(x)\sin x\,dx\)?", _parts_twice),
+    "s13": when_asked(r"What is \(\int_{0}^{1} e^{\sqrt{x}}\,dx\)?", _integral_of_line),
+    "s15": when_asked(
+        r"What is \(\int_{1}^{e} \left(\ln x\right)^{2}\,dx\)? Give a decimal to three places.",
+        _integral_of_line,
+    ),
+    "s16": when_asked(
+        r"What is \(\int_{1}^{5} g(y)\,dy\)?",
+        _of_the_inverse,
+        r"The graph of \(f\) is shown, and \(g\) is the inverse of \(f\).",
+    ),
+    "s17": when_asked(
+        r"What is \(\int_{0}^{2} e^{x}\left(f(x) + f'(x)\right)\,dx\)? Give a decimal to three "
+        "places.",
+        _exponential_times_sum,
+    ),
+    "s19": when_asked(r"What is \(\int_{0}^{1} p(x) f(x)\,dx\)?", _antiderivatives_in_turn),
 }
