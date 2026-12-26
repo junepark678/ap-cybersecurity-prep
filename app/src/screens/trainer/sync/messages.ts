@@ -58,6 +58,11 @@ export function messages(view: SyncView, platform: SyncSetup['platform'], now: n
     for (const { name, gap } of pass.devices) if (gap) say(gap === 1 ? 'gapOne' : 'gap', undefined, false, { name: name ?? syncText.another, count: gap });
     if (pass.newer) say('newer');
     if (!found.length && view.waiting) say('waiting');
+    // Lines held here that the folder lacks: it is not whole, though nothing is wrong and nothing is asked of the learner.
+    if (!found.length && pass.lacking.length) {
+      const name = pass.devices.find(({ dev }) => dev === pass.lacking[0])?.name ?? syncText.another;
+      say(pass.lacking.length === 1 ? 'lacks' : 'lacksMany', undefined, false, { name, count: pass.lacking.length });
+    }
     if (!found.length) {
       const last = pass.devices.reduce<{ name: string | null; t: number } | null>((best, { name, lastAnswer }) =>
         lastAnswer !== null && lastAnswer > (best?.t ?? 0) ? { name, t: lastAnswer } : best, null);

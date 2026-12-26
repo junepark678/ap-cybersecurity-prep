@@ -66,11 +66,11 @@ describe('the questions at hand', () => {
     await new Promise(done => { setTimeout(done); });
     expect(items.ready(pick)?.id).toBe(pick.item);
     items.ahead({ plan, skill: pick.skill, pick });
-    expect(asked, 'once').toEqual(['cy-u1']);
+    expect(asked, 'once').toEqual(['cy-1-1']);
     fail = true;
     items.ahead({ plan, skill: 'cy-3-4', pick: null });
     await new Promise(done => { setTimeout(done); });
-    expect(asked).toEqual(['cy-u1', 'cy-u3']);
+    expect(asked).toEqual(['cy-1-1', 'cy-3-4']);
   });
 
   it('are not there before their drawing is, and are there without one that does not load', async () => {
@@ -78,7 +78,7 @@ describe('the questions at hand', () => {
     vi.stubGlobal('Image', class { constructor() { images.push(this as never); } });
     try {
       const stem = [{ type: 'figure', src: 'figures/cy-1-1/a.svg' }];
-      const drawn = { ...packOf('cy-u1'), items: packOf('cy-u1').items.map(found => ({ ...found, stem })) } as unknown as TrainerPack;
+      const drawn = { ...packOf('cy-1-1'), items: packOf('cy-1-1').items.map(found => ({ ...found, stem })) } as unknown as TrainerPack;
       for (const end of ['onload', 'onerror'] as const) {
         const items = createItems(index, async () => drawn), loaded = items.load(pick);
         await Promise.resolve();
@@ -91,6 +91,24 @@ describe('the questions at hand', () => {
         expect(items.ready(pick)?.id).toBe(pick.item);
       }
     } finally { vi.unstubAllGlobals(); }
+  });
+
+  it('are shown without a drawing that has not come in three seconds', async () => {
+    vi.useFakeTimers();
+    vi.stubGlobal('Image', class {});
+    try {
+      const stem = [{ type: 'figure', src: 'figures/cy-1-1/a.svg' }];
+      const items = createItems(index, async () => ({ ...packOf('cy-1-1'), items: packOf('cy-1-1').items.map(found => ({ ...found, stem })) }) as unknown as TrainerPack);
+      const loaded = items.load(pick);
+      await vi.advanceTimersByTimeAsync(2900);
+      expect(items.ready(pick)).toBeUndefined();
+      await vi.advanceTimersByTimeAsync(200);
+      await loaded;
+      expect(items.ready(pick)?.id).toBe(pick.item);
+    } finally {
+      vi.unstubAllGlobals();
+      vi.useRealTimers();
+    }
   });
 });
 

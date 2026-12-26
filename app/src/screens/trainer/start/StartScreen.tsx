@@ -1,10 +1,14 @@
-import type { ComponentChildren } from 'preact';
+import type { ComponentChildren, Ref } from 'preact';
+import { useLayoutEffect, useRef } from 'preact/hooks';
 import { useRadioFocus } from '../../../components/focus';
 import { classes } from '../../../components/state';
 import { fill, trainerText } from '../../../text/trainer';
+import { nextText } from '../../../text/trainer-next';
 import { startText } from '../../../text/trainer-start';
 import type { LearnerState, OpenSet, TrainerIndex } from '../../../trainer/types';
 import { Button, Page } from '../layout';
+import { ChoiceButton, NextSwitch } from '../next/NextBar';
+import { EVERYTHING, type Choice } from './choice';
 import { emptyWords, leadWords, outlook, resumeWords, SET_MINUTES, startWords, type ActionWords } from './plan';
 import './Start.css';
 
@@ -16,6 +20,13 @@ export interface StartScreenProps {
   now: number;
   /** The set length to offer, in minutes: the remembered one. */
   minutes: number;
+  /** What a set is made of, its words, and the way to the page that changes it. Without the last there is nothing to choose. */
+  choice?: Choice;
+  choiceWords?: string;
+  onChoose?: () => void;
+  /** Next up, which is off while this page shows. `switched`: it was switched off just now, so it keeps the focus. Without `onSwitch` there is no switch. */
+  switched?: boolean;
+  onSwitch?: () => void;
   notice?: ComponentChildren;
   /** Continue has been tapped and its set is not on screen yet. */
   resuming?: boolean;
@@ -26,6 +37,12 @@ export interface StartScreenProps {
 }
 
 const LISTED = 5;
+const ABOUT = 'next-up-about';
+/** The switch of Next up in the row of the heading, and under it what it does while it is off. */
+export const switchHead = (on: boolean, onSwitch: (on: boolean) => void, move?: Ref<HTMLInputElement>) => ({
+  trailing: <NextSwitch on={on} switchRef={move} about={on ? undefined : ABOUT} onChange={onSwitch} />,
+  under: on ? null : <p class="TrainerStart__about" id={ABOUT}>{nextText.about}</p>,
+});
 const LENGTH_GROUP = 'trainer-set-length';
 
 export function SetButton({ words, onClick }: { words: ActionWords; onClick: () => void }) {
@@ -48,19 +65,24 @@ export function SetLengths({ values, minutes, onMinutes, label }: { values: read
 }
 
 /** Start: one tap begins a set of the remembered length, or goes on with the interrupted one. */
-export function StartScreen({ state, index, open, now, minutes, notice, resuming, onMinutes, onStart, onContinue, onSettings }: StartScreenProps) {
-  const view = outlook(state, index, now);
+export function StartScreen({ state, index, open, now, minutes, choice = EVERYTHING, choiceWords = '', onChoose, switched, onSwitch, notice, resuming, onMinutes, onStart, onContinue, onSettings }: StartScreenProps) {
+  const view = outlook(state, index, now, choice);
   const start = startWords(view, minutes);
-  const lead = start ? leadWords(view, now) : emptyWords(state, index);
+  const lead = start ? leadWords(view, now, choice) : emptyWords(state, index);
   const rows = [...view.due.map(skill => ({ skill, state: startText.rowDue })), ...view.weak.map(skill => ({ skill, state: startText.rowWeak }))];
 
+  const move = useRef<HTMLInputElement>(null);
+  useLayoutEffect(() => { if (switched) move.current?.focus({ preventScroll: true }); }, []);
+
+  const head = onSwitch ? switchHead(false, onSwitch, move) : {};
   // Nothing to tap yet: Continue would come up where Start had just been.
-  if (open === undefined) return <Page title={trainerText.area} class="TrainerStart" notice={notice} />;
-  return <Page title={trainerText.area} class="TrainerStart" notice={notice} action={<>
+  if (open === undefined) return <Page title={trainerText.area} class="TrainerStart" {...head} notice={notice} />;
+  return <Page title={trainerText.area} class="TrainerStart" {...head} notice={notice} action={<>
     {open ? <div class="SetBlock SetBlock--main" aria-busy={resuming}>
       <SetButton words={resuming ? { ...resumeWords(open, index), action: startText.resuming } : resumeWords(open, index)} onClick={onContinue} />
     </div> : null}
     {start ? <div class={classes('SetBlock', !open && 'SetBlock--main')}>
+      {onChoose ? <ChoiceButton words={choiceWords} onOpen={onChoose} /> : null}
       <SetButton words={start} onClick={onStart} />
       <SetLengths values={SET_MINUTES} minutes={minutes} onMinutes={onMinutes} label={startText.length} />
     </div> : <Button variant={open ? 'quiet' : 'primary'} onClick={onSettings}>{startText.openSettings}</Button>}

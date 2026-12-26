@@ -6,14 +6,6 @@
   .Home__headerInner { padding-top: 40px; padding-bottom: 24px; }
   .Home__title { margin: 0 0 12px; font-size: 32px; font-weight: var(--weight-medium); line-height: 40px; }
   .Home__lead { margin: 4px 0 0; max-width: 72ch; font-size: var(--type-reading); line-height: var(--line-stem); }
-  /* The Trainer's entry (#531): beside the title where there is room, under the lead otherwise. */
-  .Home__trainer { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; margin-top: 20px; }
-  .Home__trainer p { margin: 0; font-size: var(--type-control); line-height: 20px; }
-  @media (min-width: 900px) {
-    .Home__headerInner { position: relative; }
-    .Home__lead { max-width: min(72ch, calc(100% - 270px)); }
-    .Home__trainer { position: absolute; top: 40px; right: 40px; flex-direction: column; align-items: flex-end; margin: 0; }
-  }
   .Home__main { padding-top: 24px; padding-bottom: 64px; }
 
   .Home__notices { display: grid; gap: 12px; }
@@ -27,6 +19,11 @@
   .Notice--warning { border-left-color: var(--colour-timer-warning); }
 
   .Home__section { margin-top: 40px; }
+  /* The Trainer comes first on the page (#674): it is what is used from day to day. One row, so that the exams stay in view. */
+  .Home__trainer { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; margin-top: 0; padding: 20px 24px;
+    border: 2px solid var(--colour-accent); border-radius: var(--radius-popup); }
+  .Home__notices:has(> :not(:empty)) + .Home__trainer { margin-top: 24px; }
+  .Home__trainer p { margin: 4px 0 0; font-size: var(--type-reading); line-height: var(--line-stem); }
   .Home__heading { margin: 0; font-size: 22px; font-weight: var(--weight-medium); line-height: 28px; }
   .Home__sectionLead { margin: 6px 0 16px; color: var(--colour-disabled-ink); font-size: var(--type-control); line-height: 20px; }
 

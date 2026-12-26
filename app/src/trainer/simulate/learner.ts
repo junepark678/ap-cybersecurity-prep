@@ -29,6 +29,8 @@ export interface Learner {
   ability: (skill: string, random: () => number) => number;
   /** Share of the gap to certainty closed by each question, right or wrong. */
   learns: number;
+  /** How likely an answer is right on day `day`, in place of `chance`: a learner who gets better or worse, or finds the levels further apart. */
+  chance?: (ability: number, d: Difficulty, day: number) => number;
   /** Sets on day `day` (0 first), each this many minutes. */
   sets: (day: number, random: () => number) => number[];
   programs?: Partial<Record<Program, { on: boolean; exam: string | null }>>;
@@ -55,13 +57,14 @@ export async function practise(learner: Learner, index: TrainerIndex, days: numb
     random: bytes => Array.from({ length: bytes }, () => Math.floor(ids() * 256).toString(16).padStart(2, '0')).join('')
   });
   const abilities = new Map(index.skills.map(skill => [skill.id, learner.ability(skill.id, random)]));
+  const likely = (ability: number, d: Difficulty) => learner.chance ? learner.chance(ability, d, Math.max(0, (now - START) / DAY)) : chance(ability, d);
   /** Answers the set on screen to its end, telling `record` about each question. */
   async function answer(record: (question: Omit<Asked, 'day' | 'set'>) => void): Promise<void> {
     for (let view = controller.view(); view.phase === 'question'; view = controller.view()) {
       const { pick, n } = view;
       const { d } = findItem(index, pick.skill, pick.item)!;
       const ability = abilities.get(pick.skill)!;
-      const ok = random() < chance(ability, d);
+      const ok = random() < likely(ability, d);
       now += Math.round(between(random, 30_000, 90_000));
       await controller.check({ kind: 'choice', given: ok ? 'a' : 'b', ok });
       record({ position: n - 1, pick, d, ok, t: now });

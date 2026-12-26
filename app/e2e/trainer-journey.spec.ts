@@ -5,6 +5,7 @@ import { expect, recordCspViolations, test } from './fixtures.ts';
 import { expectNoHorizontalOverflow } from './harness.ts';
 import { appRoot } from './support/paths.ts';
 import { bankItems, releaseBank, serveBank } from './support/trainer-bank.ts';
+import { enterTrainer } from './support/trainer-open.ts';
 import { RELEASE_PROGRAMS } from '../scripts/trainer-packs.mjs';
 import type {} from './support/trainer-native.ts';
 import type { AnswerEvent, TrainerItem } from '../src/trainer/types.ts';
@@ -46,7 +47,7 @@ type Host = 'browser' | 'linux' | 'android';
 /** The Trainer as that host opens it: from the exam app's Home, or by itself on the phone. Opening the page again is a restart. */
 async function open(page: Page, appUrl: string, host: Host) {
   await page.goto(new URL(host === 'android' ? 'gallery-trainer.html?platform=android' : 'index.html', appUrl).href);
-  if (host !== 'android') await button(page, trainerText.homeOpen).click();
+  if (host !== 'android') await enterTrainer(page);
   await expect(heading(page, trainerText.area)).toBeVisible();
   await page.evaluate(() => document.fonts.ready);
 }
@@ -252,9 +253,8 @@ for (const [host, width, height] of [['browser', 412, 915], ['browser', 1440, 90
     expect(stored > 0, 'the app never writes progress to the storage of the browser').toBe(!native);
 
     // The file of answers is marked for the desktop shell, which names it. The phone app has no such button.
-    await way(page, trainerText.skills).click();
-    await button(page, skillsText.activity).click();
-    await expect(heading(page, skillsText.activity)).toBeVisible();
+    await way(page, trainerText.progress).click();
+    await expect(heading(page, trainerText.progress)).toBeVisible();
     if (host === 'android') await expect(button(page, skillsText.exportAction)).toHaveCount(0);
     else {
       const [download] = await Promise.all([page.waitForEvent('download'), button(page, skillsText.exportAction).click()]);
@@ -412,9 +412,10 @@ test('a store of the app that does not open says so, can be tried again, and is 
   await button(page, trainerText.tryAgain).click();
   await expect(page.getByText(trainerText.openFailed)).toBeVisible();
   await shot('store-failed-412x915', 'viewport');
-  expect(await page.evaluate(() => localStorage.length)).toBe(0);
+  // The notes of this device are there, such as the switch of Next up, and nothing of the log.
+  expect(await page.evaluate(() => Object.keys(localStorage).filter(key => !key.startsWith('apcy:')))).toEqual([]);
   await page.evaluate(() => window.native!.fail('list', null));
   await button(page, trainerText.tryAgain).click();
   await expect(start(page)).toBeVisible();
-  expect(await page.evaluate(() => localStorage.length)).toBe(0);
+  expect(await page.evaluate(() => Object.keys(localStorage).filter(key => !key.startsWith('apcy:')))).toEqual([]);
 });

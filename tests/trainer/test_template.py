@@ -5,13 +5,16 @@ from __future__ import annotations
 import ast
 import collections
 import copy
+import fcntl
 import inspect
 import json
 import os
 import re
+import signal
 import subprocess
 import sys
 import textwrap
+import threading
 import time
 from pathlib import Path
 from random import Random
@@ -83,8 +86,12 @@ def variants(skill: str, **options) -> list[dict]:
 
 @pytest.fixture(scope="module")
 def ports() -> engine.Build:
-    """The drills' ports alone, out of a build of every template."""
-    built = engine.build(cache=None, processes=4)
+    """The drills' ports alone, built with the other templates of their skills, or read where those
+    are kept: every xdist worker that runs one of their tests asks for them. The rest of the bank
+    stays out: `apcy trainer compile` proves it."""
+    modules = map(engine.load, engine.discover())
+    skills = {m.SKILL for m in modules if any(t.drill for t in m.TEMPLATES)}
+    built = engine.build(skills, processes=4)
     assert built.failures == []
     ported = {
         skill: [item for item in items if item["origin"]["kind"] == "drill"]
@@ -606,6 +613,127 @@ def test_the_cache_returns_the_same_items(tmp_path):
     first = variants("cy-5-4", cache=cache)
     assert list(cache.iterdir())
     assert canonical_json(variants("cy-5-4", cache=cache)) == canonical_json(first)
+
+
+@pytest.mark.parametrize(
+    "damage",
+    [
+        lambda whole: b"",
+        lambda whole: whole[: len(whole) // 2],
+        lambda whole: whole.replace(b"Evaluate.", b"Evaluate!"),
+        lambda whole: b"0" * 64 + whole[64:],  # says it is the result of something else
+    ],
+    ids=["empty", "cut short", "altered", "misnamed"],
+)
+def test_a_damaged_kept_file_is_proved_again(tmp_path, damage):
+    root, cache = module(tmp_path), tmp_path / "cache"
+    first = variants("bc-u2-basic-rules", root=root, cache=cache, processes=1)
+    (stored,) = cache.iterdir()
+    whole = stored.read_bytes()
+    stored.write_bytes(damage(whole))
+    again = variants("bc-u2-basic-rules", root=root, cache=cache, processes=1)
+    assert canonical_json(again) == canonical_json(first) and stored.read_bytes() == whole
+
+
+def test_another_package_version_is_not_answered_from_the_cache(tmp_path, monkeypatch):
+    root, cache = module(tmp_path), tmp_path / "cache"
+    lock = tmp_path / "uv.lock"
+    monkeypatch.setattr(engine, "LOCKFILE", lock)
+    for version in ("1.0", "1.1"):
+        lock.write_text(f'name = "mpmath"\nversion = "{version}"\n')
+        variants("bc-u2-basic-rules", root=root, cache=cache, processes=1)
+    assert len(list(cache.iterdir())) == 2
+
+
+def test_a_template_may_not_read_what_the_name_of_its_proof_leaves_out(tmp_path):
+    peek = """
+    def solve(q, honest=solve):
+        from apcy.trainer import template
+        open(template.ROOT / "pyproject.toml").close()
+        return honest(q)
+
+    TEMPLATES = [Template("t1", 1, ("easy",), draw, solve)]
+    """
+    cache = tmp_path / "cache"
+    built = engine.build(root=module(tmp_path, peek), cache=cache, processes=1)
+    assert "reads pyproject.toml, which the name of its proof leaves out" in str(built.failures[-1])
+    assert not list(cache.glob("*.proof"))
+
+
+def test_a_build_waits_for_one_that_is_filling_the_same_cache(tmp_path):
+    root, cache, done = module(tmp_path), tmp_path / "cache", []
+    second = threading.Thread(
+        target=lambda: done.append(engine.build(root=root, cache=cache, processes=1))
+    )
+    with engine._filling(cache):
+        second.start()
+        second.join(1)
+        assert not done
+    second.join(60)
+    assert done[0].failures == []
+
+
+def test_a_killed_build_lets_the_next_one_in(tmp_path):
+    slow = """
+    def solve(q, honest=solve):
+        import time
+        time.sleep(0.2)
+        return honest(q)
+
+    TEMPLATES = [Template(key, 1, ("easy",), draw, solve) for key in ("t1", "t2")]
+    """
+    root, cache = module(tmp_path, slow), tmp_path / "cache"
+    code = (
+        "import sys; from pathlib import Path; from apcy.trainer import template as engine; "
+        "engine.build(root=Path(sys.argv[1]), cache=Path(sys.argv[2]), processes=2)"
+    )
+    env = {**os.environ, "PYTHONPATH": str(Path(engine.__file__).parents[2])}
+    build = subprocess.Popen(
+        [sys.executable, "-c", code, str(root), str(cache)], env=env, start_new_session=True
+    )
+    lock = tmp_path / "cache.lock"
+    try:
+        until = time.monotonic() + 30
+        while not lock.exists() and time.monotonic() < until:
+            time.sleep(0.05)
+        time.sleep(1)  # its workers are at work
+        build.kill()
+        build.wait()
+        with lock.open("a") as held:
+            fcntl.flock(held, fcntl.LOCK_EX | fcntl.LOCK_NB)
+    finally:
+        os.killpg(build.pid, signal.SIGKILL)  # the workers outlive it
+
+
+@pytest.mark.parametrize("edited", ["the template", "a module it imports"])
+def test_a_proof_is_not_kept_when_its_source_was_edited_meanwhile(tmp_path, monkeypatch, edited):
+    root, cache = module(tmp_path), tmp_path / "cache"
+    (path,) = root.glob("*/*.py")
+    if edited == "the template":
+        run = engine._run_template
+
+        def meanwhile(*args):
+            path.write_text(path.read_text() + "\n# edited\n")
+            return run(*args)
+
+        monkeypatch.setattr(engine, "_run_template", meanwhile)
+    else:
+        monkeypatch.setattr(engine, "_STARTED", 0)
+    assert engine.build(root=root, cache=cache, processes=1).failures == []
+    assert not list(cache.glob("*.proof"))
+
+
+def test_a_changed_drawing_is_not_answered_from_the_cache(tmp_path, monkeypatch):
+    root, cache = module(tmp_path), tmp_path / "cache"
+    monkeypatch.setattr(engine, "ROOT", tmp_path)
+    figures = tmp_path / "trainer/content/bc/bc-u2-basic-rules/figures"
+    figures.mkdir(parents=True)
+    names = []
+    for drawing in ("<svg/>", "<svg></svg>"):
+        (figures / "curve.svg").write_text(drawing)
+        variants("bc-u2-basic-rules", root=root, cache=cache, processes=1)
+        names.append({path.name for path in cache.iterdir()})
+    assert names[0] < names[1]
 
 
 BYTES = """

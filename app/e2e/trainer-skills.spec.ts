@@ -1,50 +1,25 @@
-import { readFileSync, readdirSync } from 'node:fs';
-import { join } from 'node:path';
-import { build } from 'esbuild';
+import { readFileSync } from 'node:fs';
 import type { Page } from '@playwright/test';
 import { expect, test } from './fixtures.ts';
-import { expectNoHorizontalOverflow } from './harness.ts';
-import { appRoot } from './support/paths.ts';
-import './support/trainer-skills-boundary.ts';
+import { button, expectFits, go, heading, openHarness } from './support/trainer-skills-page.ts';
 import { fill, programNames, trainerText } from '../src/text/trainer.ts';
 import { setText } from '../src/text/trainer-set.ts';
 import { startText } from '../src/text/trainer-start.ts';
 import { bandNames, skillsText } from '../src/text/trainer-skills.ts';
+import { numbersText } from '../src/text/trainer-progress.ts';
 
 /**
- * Skills, one skill, an old question, the end of a set and Activity (#535). The harness mounts the real host over the
+ * Skills, one skill, an old question, the end of a set and the days (#535). The harness mounts the real host over the
  * real log and learner model with a made-up learner, and the fixture's questions.
  */
 test.use({ deviceScaleFactor: 1, timezoneId: 'UTC', locale: 'en-US' });
 
-const compiled = join(appRoot, 'e2e/fixtures/trainer/compiled');
-const INDEX = readFileSync(join(compiled, 'index.js'), 'utf8');
-const PACKS = readdirSync(join(compiled, 'packs')).map(name => readFileSync(join(compiled, 'packs', name), 'utf8')).join('\n');
 const SIZES = [[320, 640], [360, 800], [412, 915], [960, 540], [1440, 900]] as const;
 const NOW = Date.UTC(2026, 11, 25, 9), HOUR = 3_600_000, DAY = 24 * HOUR;
 const YEAR = 'answers=5000&days=365';
 
-const heading = (page: Page, name: string) => page.getByRole('heading', { level: 1, name, exact: true });
-const button = (page: Page, name: string) => page.getByRole('button', { name, exact: true });
 const row = (page: Page, title: string) => page.locator('.SkillRow', { has: page.getByText(title, { exact: true }) });
-const go = (page: Page, place: Parameters<NonNullable<Window['progress']>['nav']['go']>[0]) => page.evaluate(to => window.progress!.nav.go(to), place);
 const records = (page: Page, type: string) => page.evaluate(wanted => window.progress!.log.lines().filter(line => line.type === wanted).map(line => JSON.parse(line.raw)), type);
-
-let harness: string;
-test.beforeAll(async () => {
-  const { outputFiles: [script] } = await build({
-    entryPoints: [join(appRoot, 'e2e/support/trainer-skills-harness.tsx')], bundle: true, write: false, jsx: 'automatic', jsxImportSource: 'preact', loader: { '.css': 'empty' },
-  });
-  harness = script.text;
-});
-
-async function openHarness(page: Page, appUrl: string, options = '') {
-  await page.addInitScript(`${INDEX}\n${PACKS}`);
-  await page.route('**/app.js', route => route.fulfill({ contentType: 'application/javascript', body: harness }));
-  await page.goto(`${appUrl}?${options}`);
-  await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
-  await page.evaluate(() => document.fonts.ready);
-}
 
 const SET = 'ab'.repeat(16);
 type Given = [item: string, skill: string, kind: 'choice' | 'numeric' | 'short', given: string | null, ok: boolean, rev?: number];
@@ -62,24 +37,6 @@ const MIXED: Given[] = [
   ['x-fxtrainer-014', 'cy-3-4', 'choice', 'b', true], ['x-fxtrainer-013', 'cy-3-4', 'short', null, false],
   ['x-fxtrainer-046', 'sat-m-a-01', 'numeric', '7', true], ['x-fxtrainer-017', 'cy-3-4', 'choice', 'd', false],
 ];
-
-/** Nothing leaves the window sideways, on the page or inside its scrolling part, and every control is at least 44 px. */
-async function expectFits(page: Page) {
-  await expectNoHorizontalOverflow(page);
-  expect(await page.evaluate(() => {
-    const wide = [...document.querySelectorAll('.Trainer, .Trainer *')].filter(element => {
-      const box = element.getBoundingClientRect(), style = getComputedStyle(element);
-      if (style.clipPath !== 'none' || box.width === 0 || element.closest('.Blocks__scroll, .Math__scroll, .Math__inline, .PlanFigure__scroll, math')) return false;
-      return box.left < -0.5 || box.right > innerWidth + 0.5 || (style.overflowX !== 'visible' && element.scrollWidth > element.clientWidth + 1);
-    });
-    const small = [...document.querySelectorAll('.Trainer button, .Trainer label:has(input)')].filter(element => {
-      const box = element.getBoundingClientRect();
-      return element.checkVisibility() && (box.width < 44 || box.height < 44);
-    });
-    return { wide: wide.map(element => element.className || element.tagName), small: small.map(element => element.className) };
-  })).toEqual({ wide: [], small: [] });
-  expect(await page.evaluate(() => document.querySelector('.Trainer')!.textContent), 'no score, percentage or comparison').not.toMatch(/%|\bpercentile|\bpredict|\bscore|\bstreak/i);
-}
 
 for (const [width, height] of SIZES) {
   test(`every state fits ${width}x${height}`, async ({ page, appUrl, shot }) => {
@@ -104,10 +61,9 @@ for (const [width, height] of SIZES) {
       await expect(page.locator('.SkillPage')).toBeVisible();
       await keep(name);
     }
-    await go(page, 'activity');
-    await keep('activity');
+    await go(page, 'progress');
     await button(page, skillsText.exportAction).scrollIntoViewIfNeeded();
-    await keep('activity-end');
+    await keep('days');
 
     const ids = await receive(page, setEvents([...MIXED, ['x-fxtrainer-092', 'bc-u3-chain', 'numeric', '1/4', false], ['cy-3-4-s09', 'cy-3-4', 'choice', 'a', false]]));
     await go(page, `summary/${SET}`);
@@ -143,8 +99,6 @@ for (const [width, height] of SIZES) {
     await go(page, 'skill/cy-2-1');
     await expect(page.getByText(skillsText.noQuestions)).toBeVisible();
     await keep('skill-no-questions');
-    await go(page, 'activity');
-    await keep('activity-empty');
     await receive(page, setEvents([]));
     await go(page, `summary/${SET}`);
     await expect(page.getByText(skillsText.noneAnswered)).toBeVisible();
@@ -195,13 +149,6 @@ test('128 skills are grouped and filtered, weakest first, and New is never a low
   await page.goBack();
   await expect(page.locator('.SkillRow').nth(20)).toBeFocused();
   await expect(page.locator('.SkillRow')).toHaveCount(74);
-  expect(await scroller.evaluate(element => element.scrollTop)).toBe(at);
-
-  // From Activity the heading has the focus, and the place in the list is still kept.
-  await button(page, skillsText.activity).click();
-  await expect(heading(page, skillsText.activity)).toBeFocused();
-  await page.goBack();
-  await expect(heading(page, trainerText.skills)).toBeFocused();
   expect(await scroller.evaluate(element => element.scrollTop)).toBe(at);
 
   // Answers given meanwhile move the row: it has the focus where it now stands, in view.
@@ -269,7 +216,12 @@ test('an old question opens with the answer given, the feedback and the explanat
   await expect(page.getByText(skillsText.voided)).toBeVisible();
   await page.goBack();
   await missed.nth(5).click();
+  await expect(page.getByText(`${skillsText.gone} ${skillsText.stillCounts}`)).toBeVisible();
+  // Of two answers to one question in a set, as after a crash, only the first counts.
+  const [, , second] = await receive(page, setEvents([['cy-3-4-s09', 'cy-3-4', 'choice', 'a', true], ['cy-3-4-s09', 'cy-3-4', 'choice', 'a', true]], 'cd'.repeat(16)));
+  await go(page, `answer/${second}`);
   await expect(page.getByText(skillsText.gone)).toBeVisible();
+  await expect(page.getByText(skillsText.stillCounts)).toHaveCount(0);
 
   // The option that was chosen is no longer among the question's.
   const [, lost] = await receive(page, setEvents([['x-fxtrainer-020', 'bc-u3-chain', 'choice', 'e', false]], 'ef'.repeat(16)));
@@ -285,10 +237,10 @@ test('an old question opens with the answer given, the feedback and the explanat
   await page.locator('.AnswerRow').last().click();
   await expect(page.locator('.TrainerQuestion')).toBeVisible();
 
-  // Its pack cannot be read: it says so and can be tried again.
+  // Its pack cannot be read: it says so and can be tried again. From the beginning, since Start fetches packs ahead.
+  await page.route('**/trainer/packs/*', route => route.abort());
   await openHarness(page, appUrl);
   const [, first] = await receive(page, setEvents(MIXED));
-  await page.route('**/trainer/packs/*', route => route.abort());
   await go(page, `answer/${first}`);
   await expect(page.getByRole('status')).toContainText(skillsText.openFailed);
   await page.unroute('**/trainer/packs/*');
@@ -402,7 +354,7 @@ for (const [timezoneId, today, yesterday] of [['Asia/Seoul', 2, 1], ['America/Ne
         type: 'answer', t, set: SET, n: k, item: `cy-1-1-s0${k}`, rev: 1, skill: 'cy-1-1', d: 'm', kind: 'choice', given: 'a', ok: true, ms: 90_000, why: 'weak',
       });
       await receive(page, [at(Date.UTC(2026, 11, 24, 14, 59), 1), at(Date.UTC(2026, 11, 24, 15, 1), 2), at(NOW - 60_000, 3)]);
-      await go(page, 'activity');
+      await go(page, 'progress');
       const day = (name: string) => page.getByRole('row').filter({ has: page.getByRole('rowheader', { name, exact: true }) });
       await expect(day(skillsText.today).getByRole('cell').first()).toHaveText(String(today));
       await expect(day(skillsText.yesterday).getByRole('cell').first()).toHaveText(String(yesterday));
@@ -436,8 +388,8 @@ test('records that arrive change the words and leave focus and scroll alone', as
   expect(await stand()).toEqual(before);
   expect(await page.locator('.SkillRow__title').allTextContents()).toEqual(order);
   // The next visit has the new order.
-  await go(page, 'activity');
-  await page.goBack();
+  await go(page, 'start');
+  await go(page, 'skills');
   await expect(target).toBeVisible();
   expect(await page.locator('.SkillRow__title').allTextContents()).not.toEqual(order);
 
@@ -452,16 +404,17 @@ test('records that arrive change the words and leave focus and scroll alone', as
   await expect(page.locator('.AnswerRow')).toHaveCount(listed + 3);
   expect(await stand()).toEqual(old);
 
-  // Activity, scrolled and with focus on the heading: the row in view stays.
+  // The days, scrolled to and with focus on the heading: the row in view stays.
   await page.setViewportSize({ width: 412, height: 600 });
-  await go(page, 'activity');
-  await page.locator('.TrainerPage').evaluate(element => element.scrollTo(0, 300));
+  await go(page, 'progress');
+  await expect(page.getByText(numbersText.mistakesLooking)).toHaveCount(0);
+  await page.getByRole('row').filter({ hasText: skillsText.lastWeek }).evaluate(element => element.scrollIntoView({ block: 'center' }));
   const day = page.getByRole('row').filter({ hasText: skillsText.lastWeek }), top = await day.evaluate(element => element.getBoundingClientRect().top);
   const total = await page.locator('.ActivityBar').allTextContents();
   await receive(page, answers('cy-3-4', true, 5, 'b2'));
   await expect.poll(() => page.locator('.ActivityBar').allTextContents()).not.toEqual(total);
   expect(await day.evaluate(element => element.getBoundingClientRect().top)).toBeCloseTo(top, 0);
-  await expect(heading(page, skillsText.activity)).toBeFocused();
+  await expect(heading(page, trainerText.progress)).toBeFocused();
 });
 
 test.describe('export', () => {
@@ -470,7 +423,7 @@ test.describe('export', () => {
   test('the exported file gives a fresh browser build the same state', async ({ page, appUrl, browser }) => {
     test.setTimeout(90_000);
     await openHarness(page, appUrl, `${YEAR}&home`);
-    await go(page, 'activity');
+    await go(page, 'progress');
     const [download] = await Promise.all([page.waitForEvent('download'), button(page, skillsText.exportAction).click()]);
     expect(download.suggestedFilename()).toBe('trainer-log-2026-12-24.jsonl');
     await expect(page.getByText(skillsText.exportSent)).toBeVisible();
@@ -491,8 +444,8 @@ test.describe('export', () => {
 
     // The phone app has no exam Home around it, and no export.
     await openHarness(page, appUrl, YEAR);
-    await go(page, 'activity');
-    await expect(heading(page, skillsText.activity)).toBeVisible();
+    await go(page, 'progress');
+    await expect(heading(page, trainerText.progress)).toBeVisible();
     await expect(button(page, skillsText.exportAction)).toHaveCount(0);
   });
 });
@@ -521,7 +474,7 @@ test('works at 200% zoom, with forced colours and with reduced motion', async ({
     await page.setViewportSize({ width, height });
     await openHarness(page, appUrl, `${YEAR}&home`);
     await receive(page, setEvents(MIXED));
-    for (const place of ['skills', 'skill/cy-5-2', 'activity', `summary/${SET}`] as const) {
+    for (const place of ['skills', 'skill/cy-5-2', 'progress', `summary/${SET}`] as const) {
       await go(page, place);
       await expectFits(page);
       await shot(`zoom-200-${place.split('/')[0]}-${name}`, 'viewport');
@@ -531,7 +484,7 @@ test('works at 200% zoom, with forced colours and with reduced motion', async ({
   await page.setViewportSize({ width: 412, height: 915 });
   await openHarness(page, appUrl, YEAR);
   const [, first] = await receive(page, setEvents(MIXED));
-  for (const place of ['skills', 'skill/bc-u3-chain', 'activity', `answer/${first}`] as const) {
+  for (const place of ['skills', 'skill/bc-u3-chain', 'progress', `answer/${first}`] as const) {
     await go(page, place);
     await expectFits(page);
     await shot(`forced-colours-${place.split('/')[0]}`, 'viewport');

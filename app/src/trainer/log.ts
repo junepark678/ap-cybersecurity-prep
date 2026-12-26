@@ -163,9 +163,25 @@ export const openEventLog: OpenEventLog = async (store, clock, random, describe)
     }
   }
 
+  const ownPath = (t: number): string => `trainer/own/${new Date(t).toISOString().slice(0, 7)}.jsonl`;
+
   async function put(line: Line): Promise<void> {
-    await write(`trainer/own/${new Date(line.t).toISOString().slice(0, 7)}.jsonl`, `${line.raw}\n`);
+    await write(ownPath(line.t), `${line.raw}\n`);
     hold(line);
+  }
+
+  /**
+   * Another window of this installation writes the same files and counts `seq` on its own. Where this log has written
+   * to a month, the size of the file gives that away before a record is added. Before its first record of a month
+   * nothing does, so the files are looked at, and what the other window wrote, in whichever month, is taken in. True
+   * when this device's `seq` is higher for it.
+   */
+  async function caughtUp(month: string): Promise<boolean> {
+    if (sizes.get(month)) return false;
+    const top = topSeq.get(dev);
+    for (const { path, size } of await store.list())
+      if (path.startsWith('trainer/own/') && size !== (sizes.get(path) ?? 0)) await refresh(path, false);
+    return topSeq.get(dev) !== top;
   }
 
   /** The `t` of the preferences or flag that `event` replaces, however far ahead that is. */
@@ -272,6 +288,8 @@ export const openEventLog: OpenEventLog = async (store, clock, random, describe)
   async function appendNow(event: NewEvent, write: Pending): Promise<Line> {
     // Preferences and flags are stamped after what they replace, which a failed import may have left in its file.
     await settle(event.type === 'prefs' || event.type === 'flag' ? 'trainer/' : 'trainer/own/');
+    const month = ownPath(clock());
+    await caughtUp(month);
     if (write.line && holds(write.line)) return best.get(write.line.id)!;
     // With later choices in every field it names, the latest record held says what counts.
     if (event.type === 'prefs' && !takeUp(write)) return log.lines().filter(({ type, v }) => type === 'prefs' && v === 1).pop()!;
@@ -293,6 +311,8 @@ export const openEventLog: OpenEventLog = async (store, clock, random, describe)
         throw error;
       }
     }
+    // Stamped after a record that is ahead of the clock, the line may belong to a later month than the clock's.
+    if (ownPath(line.t) !== month && await caughtUp(ownPath(line.t))) line = build(body, line.id);
     const { t } = write.line = line;
     date(write, () => t);
     await put(line);

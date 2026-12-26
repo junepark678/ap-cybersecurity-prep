@@ -2,6 +2,7 @@
 
 import argparse
 import sys
+from functools import cache
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
@@ -63,6 +64,12 @@ def collection() -> dict[Path, bytes]:
         else:
             raise ValueError(f"could not find {SETS} disjoint worksheets for {kind}")
     return result
+
+
+@cache
+def collection_paths() -> tuple[Path, ...]:
+    """The paths of the collection's pages. Making them draws every worksheet, so once is enough."""
+    return tuple(collection())
 
 
 def validate_targets(root: Path, expected: dict[Path, bytes]) -> None:

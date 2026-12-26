@@ -19,6 +19,11 @@ export interface SyncState {
   devices: DeviceSummary[];
   /** Records kept but not counted, because a newer app version made them. */
   newer: number;
+  /**
+   * The other devices of which a line is held here that was nowhere in the folder when the last pass with it ended.
+   * Each writes its own again when it next runs, and this device writes them after a day (step 6).
+   */
+  lacking: string[];
 }
 
 export function summarise(lines: readonly Line[], own: string): Pick<SyncState, 'devices' | 'newer'> {

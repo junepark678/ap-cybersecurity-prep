@@ -17,6 +17,8 @@ export interface SkillsHarness {
   explain(skill: string): { n: number; misses: number; band: string; dueAt: number | null };
   /** Every later write fails while this is set. */
   failWrites: boolean;
+  /** Writes wait for this. */
+  slowWrites?: Promise<void>;
 }
 
 declare global {

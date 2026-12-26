@@ -7,6 +7,7 @@ import { appRoot } from './support/paths.ts';
 import { beginPlan, chooseProgram, endSection, questionButton, startSection } from './support/plan-flow.ts';
 import { finishedRecord, questionPackage, recordKey } from './support/sitting.ts';
 import { bankItems, releaseBank, serveBank } from './support/trainer-bank.ts';
+import { enterTrainer } from './support/trainer-open.ts';
 import { RELEASE_PROGRAMS } from '../scripts/trainer-packs.mjs';
 import type {} from './support/trainer-native.ts';
 import type { TrainerItem } from '../src/trainer/types.ts';
@@ -69,7 +70,7 @@ const LAPTOP = [goals(), given(1, false), given(2, false), given(3, false)];
 type Where = 'phone' | 'desk';
 async function open(page: Page, appUrl: string, where: Where) {
   await page.goto(new URL(where === 'phone' ? 'gallery-trainer.html?platform=android' : 'index.html', appUrl).href);
-  if (where === 'desk') await button(page, trainerText.homeOpen).click();
+  if (where === 'desk') await enterTrainer(page);
   await expect(heading(page, trainerText.area)).toBeVisible();
   await page.evaluate(() => document.fonts.ready);
 }

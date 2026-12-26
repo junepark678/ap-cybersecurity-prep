@@ -52,6 +52,7 @@ the UI set: it keeps its own colours, and `tauri icon` renders the platform icon
 | `pause.svg` | Pause: stops the clock of a focus session and covers the page until the learner goes on. |
 | `pencil.svg` | Annotate: highlights the selected text and opens a note for it. |
 | `plus.svg` | Add: adds a new empty entry, such as a calculator expression. |
+| `progress.svg` | Progress: opens the learner's numbers. |
 | `redo.svg` | Redo: reapplies the change that was undone. |
 | `reference.svg` | Reference: opens the reference sheet a section's tool policy allows. |
 | `resize.svg` | Resize panel: changes a panel's size by dragging its corner, or with the arrow keys. |

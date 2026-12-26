@@ -9,6 +9,7 @@ export const trainerText = {
   start: 'Start',
   skills: 'Skills',
   sheets: 'Sheets',
+  progress: 'Progress',
   settings: 'Settings',
   tryAgain: 'Try again',
 

@@ -148,7 +148,8 @@ const shown = (xpath) => until(async () => (await client.findElements('xpath', x
 const click = async (xpath) => client.clickElement(await shown(xpath));
 const heading = (words) => shown(`//h1[normalize-space()="${words}"]`);
 const button = (words) => `//button[normalize-space()="${words}"]`;
-const openTrainer = async () => { await click(button('Open the Trainer')); await heading('Trainer'); };
+// The app opens there by itself when the Trainer was used last.
+const openTrainer = async () => { await click(`${button('Open the Trainer')} | //h1[normalize-space()="Trainer"]`); await heading('Trainer'); };
 
 /** The answers in the learner's own log, read from the disk. */
 function answersOnDisk() {
