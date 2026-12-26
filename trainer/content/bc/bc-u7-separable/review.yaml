@@ -93,3 +93,36 @@ reviews:
   agrees: true
   note: 'level: hard; integrating gives -1/(y-4)=-x^2+3x+5, hence y=4+1/(x^2-3x-5); no ambiguity.'
   ruling: null
+- item: bc-u7-separable-s12
+  rev: 1
+  hash: 24fc4dd8c032db098d655ff5e9c4b3a59fc311b8bf2ab4cfc2d9f5df4dedc356
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium; dividing by y-3 excluded the constant solution y=3, which satisfies both the equation
+    and initial condition.'
+  ruling: null
+- item: bc-u7-separable-s06
+  rev: 1
+  hash: 518a34ce41331ad8446954b731cd2b145d49ad757d4d167143268c85a699c40e
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: false
+  note: 'level: easy; multiplying by e^y gives e^(-y) dy = e^x dx.'
+  ruling:
+    by: opus-5.6
+    verdict: keep
+    why: 'A slip of the solver: it says that it multiplies by e^y and then writes e^(-y) dy. Multiplying
+      dy/dx = e^x e^(-y) by e^y gives e^y dy = e^x dx.'
+- item: bc-u7-separable-s07
+  rev: 1
+  hash: c3a6d8c2f2b4252fe25a563274c1d43aa20cb014db387fd8f89a8e5122809816
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: hard; if a product g(x)h(y) is zero at (1,-1), one factor vanishes and forces a whole
+    vertical or horizontal zero line, unlike x + y; both component lines contradict the equation.'
+  ruling: null

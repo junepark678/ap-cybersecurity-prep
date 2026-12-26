@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="400" viewBox="0 0 400 400" role="img" font-family="sans-serif" font-size="14">
+<title>Two circles with the same center</title>
+<rect width="400" height="400" fill="#ffffff"/>
+<g id="frame" data-kind="geometry" data-left="44" data-top="48" data-scale="26" data-xmin="-6" data-ymax="6">
+<text class="title" x="12" y="22" font-weight="bold" fill="#111111">Two circles with the same center</text>
+<g class="shapes" stroke="#111111" stroke-width="1.8" fill="none">
+<circle class="round" data-center="O" cx="200" cy="204" r="52"/>
+<circle class="round" data-center="O" cx="200" cy="204" r="156"/>
+<line class="segment" data-from="O" data-to="A" x1="200" y1="204" x2="252" y2="204"/>
+<line class="segment" data-from="O" data-to="B" x1="200" y1="204" x2="200" y2="48"/>
+</g>
+<g class="labels" fill="#111111" text-anchor="middle">
+<circle class="vertex" data-id="O" cx="200" cy="204" r="3"/>
+<circle class="vertex" data-id="A" cx="252" cy="204" r="3"/>
+<circle class="vertex" data-id="B" cx="200" cy="48" r="3"/>
+<text class="point-label" data-id="O" x="195.57" y="222.28">O</text>
+<text class="point-label" data-id="A" x="259.77" y="220.65">A</text>
+<text class="point-label" data-id="B" x="197.7" y="39.19">B</text>
+<text class="segment-label" data-from="O" data-to="A" x="226" y="222">2</text>
+<text class="segment-label" data-from="O" data-to="B" x="186" y="130">6</text>
+</g>
+</g>
+</svg>

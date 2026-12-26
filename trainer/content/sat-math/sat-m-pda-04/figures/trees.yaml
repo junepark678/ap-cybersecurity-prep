@@ -1,0 +1,32 @@
+schema_version: 1
+id: trees
+kind: scatterplot
+title: Age and trunk width of trees in a park
+x_label: Age (decades)
+y_label: Trunk width (cm)
+x:
+  min: 0
+  max: 6
+  step: 1
+y:
+  min: 0
+  max: 40
+  step: 5
+points:
+- x: 1
+  y: 15
+- x: 2
+  y: 10
+- x: 3
+  y: 20
+- x: 4
+  y: 20
+- x: 5
+  y: 35
+- x: 6
+  y: 30
+scale: 6
+x_scale: 48
+line:
+  slope: 5
+  intercept: 5

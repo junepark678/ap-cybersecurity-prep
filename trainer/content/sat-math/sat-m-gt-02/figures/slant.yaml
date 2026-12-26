@@ -1,0 +1,54 @@
+schema_version: 1
+id: slant
+kind: geometry
+title: A segment across two sides
+scale: 26
+points:
+- id: A
+  x: 0
+  y: 0
+  label: A
+- id: B
+  x: 12
+  y: 0
+  label: B
+- id: C
+  x: '8.678'
+  y: '10.342'
+  label: C
+- id: D
+  x: 9
+  y: 0
+  label: D
+- id: E
+  x: '5.142'
+  y: '6.128'
+  label: E
+segments:
+- from: A
+  to: D
+  label: '9'
+  side: right
+- from: D
+  to: B
+  label: '3'
+  side: right
+- from: B
+  to: C
+- from: C
+  to: E
+- from: E
+  to: A
+  label: '8'
+  side: right
+- from: D
+  to: E
+angles:
+- at: D
+  from: A
+  to: E
+  label: y°
+- at: C
+  from: E
+  to: B
+  label: y°

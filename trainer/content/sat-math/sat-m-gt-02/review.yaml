@@ -217,3 +217,13 @@ reviews:
   agrees: true
   note: 'level: medium; Perimeter scale is 92/23=4, so shortest side is 3×4.'
   ruling: null
+- item: sat-m-gt-02-s31
+  rev: 1
+  hash: d0047c87e5d5f499e43131d876acee86b15ab650ebab96bc9d0f05df7e10c404
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: hard; AB=DE and BC=EF with angle A=angle D is SSA, which does not guarantee congruence;
+    no unclear wording.'
+  ruling: null

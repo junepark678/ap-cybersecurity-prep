@@ -1,0 +1,45 @@
+schema_version: 1
+id: tri
+kind: geometry
+title: A triangle and its height
+scale: 20
+points:
+- id: A
+  x: 0
+  y: 0
+  label: A
+- id: B
+  x: 14
+  y: 0
+  label: B
+- id: C
+  x: 9
+  y: 12
+  label: C
+- id: D
+  x: 9
+  y: 0
+  label: D
+segments:
+- from: A
+  to: B
+  label: '14'
+  side: right
+- from: B
+  to: C
+  label: '13'
+  side: right
+- from: C
+  to: A
+  label: '15'
+  side: right
+- from: C
+  to: D
+  label: '12'
+  side: left
+  style: dashed
+angles:
+- at: D
+  from: B
+  to: C
+  right: true

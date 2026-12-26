@@ -31,8 +31,19 @@ from apcy.trainer.template import (
     paragraph,
     plain_text,
 )
+from apcy.trainer.templates.bc import _deep as deep
 from apcy.trainer.templates.bc._shared import nonzero, typed, work
-from apcy.trainer.templates.bc._u6 import by_level, joined, options, unread, when_asked
+from apcy.trainer.templates.bc._u6 import (
+    _CONTENT,
+    _X_TICK,
+    _Y_TICK,
+    _scale,
+    by_level,
+    joined,
+    options,
+    unread,
+    when_asked,
+)
 
 SKILL = "bc-u7-euler"
 AUTHOR = "sonnet-5.6"
@@ -146,10 +157,15 @@ def _x_only(rng: Random) -> Draft:
     shape = rng.randrange(2)
     if shape == 0:
         tex = _ode(mathwrite.linear(a, b))
-        rate = lambda u, v: a * u + b  # noqa: E731
+
+        def rate(u, v):
+            return a * u + b
     else:
         tex = _ode(_plus(mathwrite.term(a, "x^{2}"), b))
-        rate = lambda u, v: a * u * u + b  # noqa: E731
+
+        def rate(u, v):
+            return a * u * u + b
+
     return _two_steps(tex, rate, x, y, step)
 
 
@@ -158,10 +174,15 @@ def _y_only(rng: Random) -> Draft:
     a, b = nonzero(rng, -3, 4), rng.randint(-5, 5)
     if rng.random() < 0.5:
         tex = _ode(mathwrite.linear(a, b, "y"))
-        rate = lambda u, v: a * v + b  # noqa: E731
+
+        def rate(u, v):
+            return a * v + b
     else:
         tex = _ode(_plus(mathwrite.term(a, "y^{2}"), b))
-        rate = lambda u, v: a * v * v + b  # noqa: E731
+
+        def rate(u, v):
+            return a * v * v + b
+
     return _two_steps(tex, rate, x, y, step)
 
 
@@ -229,10 +250,15 @@ def _find_k(rng: Random) -> Draft:
     other = rng.choice(("x", "y"))
     if other == "x":
         right = joined("kx", mathwrite.term(b, "y"))
-        rate = lambda u, v, c: c * u + b * v  # noqa: E731
+
+        def rate(u, v, c):
+            return c * u + b * v
     else:
         right = joined(mathwrite.term(b, "y"), "k")
-        rate = lambda u, v, c: b * v + c  # noqa: E731
+
+        def rate(u, v, c):
+            return b * v + c
+
     tex = _ode(right)
 
     def result(c) -> Fraction:
@@ -250,9 +276,14 @@ def _find_k(rng: Random) -> Draft:
             rf"gives \(y({_dec(end)}) \approx {_dec(total)}\). What is \(k\)?"
         ),
     ]
+
     # A student who takes one step, or both slopes at the start, solves a different equation.
-    single = lambda c: y + step * rate(x, y, c)  # noqa: E731
-    flat = lambda c: y + 2 * step * rate(x, y, c)  # noqa: E731
+    def single(c):
+        return y + step * rate(x, y, c)
+
+    def flat(c):
+        return y + 2 * step * rate(x, y, c)
+
     wrong = []
     for wrong_rule, words, trap in (
         (single, "This fits one step. The value given is after two.", STEP),
@@ -620,6 +651,115 @@ def _tangent(q) -> str:
     return name
 
 
+def _euler(f, x0, y0, x1, n: int) -> mpmath.mpf:
+    x, y = mpmath.mpf(x0), mpmath.mpf(y0)
+    h = (mpmath.mpf(x1) - x) / n
+    for _ in range(n):
+        x, y = x + h, y + h * f(x, y)
+    return y
+
+
+def _rule_of_the_polygon(q) -> str:
+    (curve,), _ = deep.drawn_points(SKILL, q.stem[0])
+    points = [
+        (mpmath.nint(mpmath.mpf(x) * 10) / 10, mpmath.nint(mpmath.mpf(y) * 10) / 10)
+        for x, y in curve
+    ]
+
+    def same(text):
+        f = deep.rate(text.split(" = ", 1)[1])
+        return all(
+            abs(_euler(f, x0, y0, x1, 1) - y1) < 1e-6
+            for (x0, y0), (x1, y1) in zip(points, points[1:])
+        )
+
+    return deep.pick(q, same)
+
+
+def _slope_of_the_step(q) -> mpmath.mpf:
+    x0, y0, x1, y1 = map(
+        mpmath.mpf,
+        deep.shown(q, r"point \\\(\(([\d.]+), ([\d.]+)\)\\\) to \\\(\(([\d.]+), ([\d.]+)\)"),
+    )
+    return (y1 - y0) / (x1 - x0)
+
+
+def _from_the_grid(q) -> mpmath.mpf:
+    """The steps, each with its slope from the row and column of the point reached."""
+    head, *body = deep.rows(q)
+    across = [deep.number(cell.split("=")[1]) for cell in head[1:]]
+    slope = {
+        (x, deep.number(row[0].split("=")[1])): deep.number(value)
+        for row in body
+        for x, value in zip(across, row[1:])
+    }
+    x, y = mpmath.mpf(0), deep.number(deep.shown(q, r"y\(0\) = (\d+)")[0])
+    step = mpmath.mpf(1) / int(deep.shown(q, r"with (\d+) steps")[0])
+    while x < 1:
+        x, y = x + step, y + step * slope[x, y]
+    return y
+
+
+def _limit_of_the_estimates(q) -> mpmath.mpf:
+    (rate,) = deep.shown(q, r"\\frac\{dy\}\{dx\} = (.*?)\\\)")
+    f = deep.rate(rate)
+    (start,) = deep.shown(q, r"y\(0\) = (\d+)")
+    row = [_euler(f, 0, int(start), 1, 50 * 2**j) for j in range(5)]
+    for order in range(1, 5):
+        row = [(2**order * b - a) / (2**order - 1) for a, b in zip(row, row[1:])]
+    return mpmath.nint(row[0] * 1000) / 1000
+
+
+def _tangent_less_curve(q) -> mpmath.mpf:
+    (curve,), _ = deep.drawn_points(SKILL, q.stem[0])
+    raw = (_CONTENT / SKILL / q.stem[0]["src"]).read_text()
+    across = _scale(_X_TICK.findall(raw))
+    up = _scale([(float(at) - 4, text) for at, text in _Y_TICK.findall(raw) if text != "0"])
+    line = re.search(
+        r'class="tangent" x1="([\d.]+)" y1="([\d.]+)" x2="([\d.]+)" y2="([\d.]+)"', raw
+    )
+    estimate, true = up(float(line[4])), curve[-1][1]
+    (end,) = deep.shown(q, r"to \\\(x = (\d+)\\\)")
+    if round(across(float(line[3]))) != int(end) or round(curve[-1][0]) != int(end):
+        raise ValueError("the figure ends elsewhere")
+    return mpmath.nint(mpmath.mpf(estimate - true) * 100) / 100
+
+
+def _largest_step(q) -> mpmath.mpf:
+    (rate,) = deep.shown(q, r"\\frac\{dy\}\{dx\} = (.*?)\\\)")
+    f = deep.rate(rate)
+    low, high = mpmath.mpf(0), mpmath.mpf(2)
+    for _ in range(50):
+        h = (low + high) / 2
+        ok = all(_euler(f, 0, 4, n * h, n) >= 0 for n in range(1, 6))
+        low, high = (h, high) if ok else (low, h)
+    return mpmath.nint(low * 1000) / 1000
+
+
+def _four_less_two(q) -> mpmath.mpf:
+    values = deep.table(q)["g(x)"]
+
+    def f(x, y):
+        return values[x]
+
+    (end,) = deep.shown(q, r"estimates \\\(y\((\d+)\)\\\)")
+    return _euler(f, 0, 0, int(end), 4) - _euler(f, 0, 0, int(end), 2)
+
+
+def _step_from_the_gap(q) -> mpmath.mpf:
+    (rate,) = deep.shown(q, r"\\frac\{dy\}\{dx\} = (.*?)\\\)")
+    f = deep.rate(rate)
+    (start,) = deep.shown(q, r"y\(0\) = (\d+)")
+    (gap,) = deep.shown(q, r"differ by ([\d.]+)\.")
+
+    def apart(h):
+        return abs(_euler(f, 0, int(start), h, 2) - _euler(f, 0, int(start), h, 1)) - mpmath.mpf(
+            gap
+        )
+
+    return mpmath.nint(mpmath.findroot(apart, 1) * 10**6) / 10**6
+
+
 CHECKS = {
     "s01": when_asked(
         r"Use Euler's method with 2 steps of equal size to approximate \(f(2)\).", _from_slopes
@@ -635,4 +775,40 @@ CHECKS = {
         "Which gives the approximation and says how it compares with \\(f(2.2)\\)?",
         _tangent,
     ),
+    "s07": when_asked(
+        "Which equation was used?",
+        _rule_of_the_polygon,
+        r"The figure shows the points that Euler's method gives with step size 1, starting at "
+        r"\((0, 1)\).",
+    ),
+    "s08": when_asked(r"What is the value of \(\frac{dy}{dx}\) at \((0, 2)\)?", _slope_of_the_step),
+    "s10": when_asked(
+        r"What does Euler's method with 2 steps of equal size give for \(y(1)\)?", _from_the_grid
+    ),
+    "s11": when_asked(
+        r"What number do the estimates approach as \(n \to \infty\)? Give a decimal to three "
+        "places.",
+        _limit_of_the_estimates,
+        r"Euler's method with \(n\) equal steps estimates \(y(1)\) for "
+        r"\(\frac{dy}{dx} = y\), \(y(0) = 1\).",
+    ),
+    "s12": when_asked(
+        r"What is \(E - f(3)\)?",
+        _tangent_less_curve,
+        r"The graph shows a solution \(f\) and its tangent line at \(x = 1\). One "
+        r"step of Euler's method goes from \(x = 1\) to \(x = 3\) and gives the estimate "
+        r"\(E\) of \(f(3)\).",
+    ),
+    "s13": when_asked(
+        r"What is the largest \(h\) for which no value is negative? Give a decimal to three "
+        "places.",
+        _largest_step,
+    ),
+    "s15": when_asked(
+        r"Euler's method estimates \(y(2)\). By how much does the value with 4 steps exceed the "
+        "value with 2 steps? Give a fraction or a decimal.",
+        _four_less_two,
+        r"\(\frac{dy}{dx} = g(x)\) and \(y(0) = 0\). The table gives values of " r"\(g\).",
+    ),
+    "s16": when_asked(r"The two estimates differ by 0.32. What is \(h > 0\)?", _step_from_the_gap),
 }

@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="368" height="356.1" viewBox="0 0 368 356.1" role="img" font-family="sans-serif" font-size="14">
+<title>Two lines and a line across them</title>
+<rect width="368" height="356.1" fill="#ffffff"/>
+<g id="frame" data-kind="geometry" data-left="44" data-top="48" data-scale="28" data-xmin="0" data-ymax="7.364">
+<text class="title" x="12" y="22" font-weight="bold" fill="#111111">Two lines and a line across them</text>
+<g class="shapes" stroke="#111111" stroke-width="1.8" fill="none">
+<line class="segment" data-from="R1" data-to="P" x1="44" y1="142.19" x2="156" y2="142.19"/>
+<line class="segment" data-from="P" data-to="R2" x1="156" y1="142.19" x2="268" y2="142.19"/>
+<line class="segment" data-from="S1" data-to="Q" x1="44" y1="254.19" x2="188.12" y2="254.19"/>
+<line class="segment" data-from="Q" data-to="S2" x1="188.12" y1="254.19" x2="324" y2="254.19"/>
+<line class="segment" data-from="T1" data-to="P" x1="128.98" y1="48" x2="156" y2="142.19"/>
+<line class="segment" data-from="P" data-to="Q" x1="156" y1="142.19" x2="188.12" y2="254.19"/>
+<line class="segment" data-from="Q" data-to="T2" x1="188.12" y1="254.19" x2="205.87" y2="316.1"/>
+<path class="angle-arc" data-at="P" data-from="R2" data-to="Q" d="M 176 142.19 A 20 20 0 0 1 161.51 161.42"/>
+<path class="angle-arc" data-at="Q" data-from="S1" data-to="P" d="M 168.12 254.19 A 20 20 0 0 1 182.6 234.97"/>
+</g>
+<g class="labels" fill="#111111" text-anchor="middle">
+<circle class="vertex" data-id="P" cx="156" cy="142.19" r="3"/>
+<circle class="vertex" data-id="Q" cx="188.12" cy="254.19" r="3"/>
+<text class="point-label" data-id="P" x="144.88" y="155.7">P</text>
+<text class="point-label" data-id="Q" x="181.52" y="271.54">Q</text>
+<text class="segment-label" data-from="P" data-to="R2" x="212" y="132.19">r</text>
+<text class="segment-label" data-from="Q" data-to="S2" x="256.06" y="272.19">s</text>
+<text class="segment-label" data-from="T1" data-to="P" x="129.03" y="102.96">t</text>
+<text class="angle-label" data-at="P" data-from="R2" data-to="Q" x="184.75" y="168.86">p°</text>
+<text class="angle-label" data-at="Q" data-from="S1" data-to="P" x="159.37" y="237.53">q°</text>
+</g>
+</g>
+</svg>

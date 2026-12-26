@@ -23,6 +23,42 @@
   "bc-u6-substitution-s06": {
    "hash": "9a76a6cd48723d513c33dad613d31a6587c345c8a9ffc5804bc1158580b6a281",
    "rev": 1
+  },
+  "bc-u6-substitution-s07": {
+   "hash": "ebfe7aad956e789cf2a720a8e768bde185569927c556f955bb26b693b4799320",
+   "rev": 1
+  },
+  "bc-u6-substitution-s08": {
+   "hash": "a17688df57453ebd6b1f68e402dc3a31b9aaa63c3954648c805a5ab5c92cfce0",
+   "rev": 1
+  },
+  "bc-u6-substitution-s09": {
+   "hash": "71efc5fe5a9851e9e7d0e145c34d7bde9778e3fb673f63fc13f9413f58dc193e",
+   "rev": 1
+  },
+  "bc-u6-substitution-s10": {
+   "hash": "233c3bbccab88338eab8e25b40625c44f7b4be00a05f26a61684811a20f5472f",
+   "rev": 1
+  },
+  "bc-u6-substitution-s11": {
+   "hash": "1f9d7a113c254e9a1de21857d5cdcedb8c925402a7e326dd12a708a6ac988f9f",
+   "rev": 1
+  },
+  "bc-u6-substitution-s12": {
+   "hash": "a595c1731789a68cd0ff26f8629219c6370694db7687c0a8aa601817047be6be",
+   "rev": 1
+  },
+  "bc-u6-substitution-s13": {
+   "hash": "817daeeaa8e0f31a72cd275194da816656f2ff73f3c3450217c58757b367857c",
+   "rev": 1
+  },
+  "bc-u6-substitution-s14": {
+   "hash": "2add7f0655b214d0ffd2447ddc5df22fcc4f26b9bf4c1c183b40ebcc1997efd1",
+   "rev": 1
+  },
+  "bc-u6-substitution-s15": {
+   "hash": "1d04f628e18cdf02b47d93b4b8d207dee1c64a6960d42b2026ba8fa5d9a3feb7",
+   "rev": 1
   }
  },
  "schema_version": 1,

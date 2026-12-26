@@ -83,3 +83,33 @@ reviews:
   note: 'level: hard; integrate x times the second derivative of f by parts, then use endpoint values
     of f and f\x27.'
   ruling: null
+- item: bc-u6-parts-s06
+  rev: 1
+  hash: 1d9c6685373a9b67ca97aa20132baeee7023826dbefbf56010e98049838051d5
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium; choosing u=x leaves integral of sin x, while the reverse choice leaves x^2 sin
+    x; A says both are valid but does not explain which is better.'
+  ruling: null
+- item: bc-u6-parts-s14
+  rev: 1
+  hash: b9dc02b41c9df5bbaa190f1fd9e0fc4d96fb23a601a5ffccae0df0bec24e0563
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium; indefinite antiderivatives can differ by constants, so the constants cannot be
+    canceled as the student did.'
+  ruling: null
+- item: bc-u6-parts-s07
+  rev: 1
+  hash: d2c4e127baf9f771f3e4a637477ccd76b2702f2bcfbe95af915109b4c8f5450a
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: hard; u=x^2 and dv=x exp(x^2)dx gives an elementary v and leaves only integral x exp(x^2)dx;
+    no ambiguity.'
+  ruling: null

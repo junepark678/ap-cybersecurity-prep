@@ -1,0 +1,35 @@
+schema_version: 1
+id: cider
+kind: scatterplot
+title: Cups of hot cider sold at a farm stand
+x_label: Outdoor temperature (°C)
+y_label: Cups sold
+x:
+  min: 0
+  max: 20
+  step: 2
+y:
+  min: 0
+  max: 80
+  step: 10
+points:
+- x: 2
+  y: 70
+- x: 4
+  y: 60
+- x: 6
+  y: 60
+- x: 8
+  y: 50
+- x: 10
+  y: 40
+- x: 12
+  y: 40
+- x: 14
+  y: 30
+- x: 16
+  y: 20
+- x: 18
+  y: 10
+scale: 4
+x_scale: 16

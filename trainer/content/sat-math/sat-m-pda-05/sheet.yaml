@@ -30,6 +30,183 @@ worked:
       - do: [{type: paragraph, text: 'Rule out 2/5. It is the chance of a child among everyone.'}]
         why: 'It ignores that a swimmer was chosen.'
     answer: [{type: paragraph, text: '5/9, choice 4.'}]
+more:
+- level: easy
+  prompt:
+  - type: paragraph
+    text: Cards numbered 1 to 30 are shuffled, and one is drawn. What is the probability that its number is a multiple of 5?
+  - type: paragraph
+    text: 1. 1/6
+  - type: paragraph
+    text: 2. 1/5
+  - type: paragraph
+    text: 3. 1/30
+  - type: paragraph
+    text: 4. 4/5
+  steps:
+  - do:
+    - type: paragraph
+      text: 'The multiples of 5 up to 30 are 5, 10, 15, 20, 25 and 30: six cards.'
+    why: Count the cards that qualify.
+  - do:
+    - type: paragraph
+      text: 6 of 30 is 1/5, choice 2.
+    why: Divide by all the cards.
+  - do:
+    - type: paragraph
+      text: Rule out 1/6. It counts five multiples and stops at 25.
+    why: 30 is a multiple of 5 too.
+  - do:
+    - type: paragraph
+      text: Rule out 1/30. It is the chance of one given card.
+    why: Six cards fit, not one.
+  - do:
+    - type: paragraph
+      text: Rule out 4/5. It is the chance that the number is not a multiple of 5.
+    why: Read which part is asked.
+  answer:
+  - type: paragraph
+    text: 1/5, choice 2.
+- level: medium
+  prompt:
+  - type: paragraph
+    text: A bin at a thrift shop holds 90 games. Of these, 36 are board games, and 9 of the board games are new. One of the board games is picked at random. What is the probability that it is new?
+  - type: paragraph
+    text: 1. 1/10
+  - type: paragraph
+    text: 2. 2/5
+  - type: paragraph
+    text: 3. 1/4
+  - type: paragraph
+    text: 4. 3/4
+  steps:
+  - do:
+    - type: paragraph
+      text: The pick is from the 36 board games only.
+    why: The words 'one of the board games' set the group.
+  - do:
+    - type: paragraph
+      text: 9 of 36 is 1/4, choice 3.
+    why: New board games over board games.
+  - do:
+    - type: paragraph
+      text: Rule out 1/10. It divides by all 90 games.
+    why: Not every game can be picked.
+  - do:
+    - type: paragraph
+      text: Rule out 2/5. It is the share of games that are board games.
+    why: That answers another question.
+  - do:
+    - type: paragraph
+      text: Rule out 3/4. It is the chance of a board game that is not new.
+    why: Read which part is asked.
+  answer:
+  - type: paragraph
+    text: 1/4, choice 3.
+- level: medium
+  prompt:
+  - type: paragraph
+    text: A whole number from 10 to 99 is chosen at random. What is the probability that its two digits add to 5?
+  - type: paragraph
+    text: 1. 1/20
+  - type: paragraph
+    text: 2. 1/15
+  - type: paragraph
+    text: 3. 5/99
+  - type: paragraph
+    text: 4. 1/18
+  steps:
+  - do:
+    - type: paragraph
+      text: 'The numbers are 14, 23, 32, 41 and 50: five of them.'
+    why: List them by the first digit, which cannot be 0.
+  - do:
+    - type: paragraph
+      text: From 10 to 99 there are 90 numbers, and 5 of 90 is 1/18, choice 4.
+    why: 'Count both ends: 99 − 10 + 1.'
+  - do:
+    - type: paragraph
+      text: Rule out 1/20 and 5/99. They divide by 100 or by 99.
+    why: The numbers from 0 to 9 cannot be chosen.
+  - do:
+    - type: paragraph
+      text: Rule out 1/15. It counts 05 as a sixth number.
+    why: 05 is not a number from 10 to 99.
+  answer:
+  - type: paragraph
+    text: 1/18, choice 4.
+- level: hard
+  prompt:
+  - type: paragraph
+    text: A tin holds 3 mint tea bags and 2 lemon tea bags. Two bags are taken at random, one after the other, and the first is not put back. What is the probability that both are mint?
+  - type: paragraph
+    text: 1. 3/10
+  - type: paragraph
+    text: 2. 9/25
+  - type: paragraph
+    text: 3. 3/5
+  - type: paragraph
+    text: 4. 1/2
+  steps:
+  - do:
+    - type: paragraph
+      text: The first bag is mint with probability 3/5.
+    why: 3 of the 5 bags are mint.
+  - do:
+    - type: paragraph
+      text: Then 2 of the 4 bags left are mint, probability 1/2.
+    why: The first mint bag is gone.
+  - do:
+    - type: paragraph
+      text: Both happen with probability 3/5 · 1/2 = 3/10, choice 1.
+    why: Multiply the two steps.
+  - do:
+    - type: paragraph
+      text: Rule out 9/25. It puts the first bag back.
+    why: The second draw is from 4 bags.
+  - do:
+    - type: paragraph
+      text: Rule out 3/5 and 1/2. Each is the chance of one step alone.
+    why: Both bags must be mint.
+  answer:
+  - type: paragraph
+    text: 3/10, choice 1.
+- level: hard
+  prompt:
+  - type: paragraph
+    text: At one karate club, 30% of the members who took a test earned a new belt, and at a second club, 60% did. The first club had 50 members take the test. When one of all those who earned a belt is chosen at random, the probability that the person is from the first club is 1/5. How many members of the second club took the test?
+  - type: paragraph
+    text: 1. 60
+  - type: paragraph
+    text: 2. 100
+  - type: paragraph
+    text: 3. 75
+  - type: paragraph
+    text: 4. 200
+  steps:
+  - do:
+    - type: paragraph
+      text: At the first club, 30% of 50, which is 15, earned a belt.
+    why: Count the part of the condition you can.
+  - do:
+    - type: paragraph
+      text: 15 is one fifth of all who earned a belt, so 75 did, and 60 of them are from the second club.
+    why: The condition makes the belt earners the whole.
+  - do:
+    - type: paragraph
+      text: '60 is 60% of those who took the test there, so 60 ÷ 0.6 = 100 did: choice 2.'
+    why: Go from the earners back to all who tried.
+  - do:
+    - type: paragraph
+      text: Rule out 60. It is the number who earned a belt at the second club.
+    why: The question asks how many took the test.
+  - do:
+    - type: paragraph
+      text: Rule out 75 and 200. 75 counts the belts of both clubs, and 200 takes 50 to be a fifth of everyone.
+    why: The fifth is among those who earned a belt.
+  answer:
+  - type: paragraph
+    text: 100, choice 2.
 traps:
   - id: wrong-base
     wrong: 'Divide by everyone when the choice is made within a group, or compare counts of groups of unequal size.'

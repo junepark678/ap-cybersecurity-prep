@@ -33,8 +33,9 @@ from apcy.trainer.template import (
     paragraph,
     plain_text,
 )
+from apcy.trainer.templates.bc import _deep as deep
 from apcy.trainer.templates.bc._shared import nonzero, typed, work
-from apcy.trainer.templates.bc._u6 import by_level, joined, options, unread, when_asked
+from apcy.trainer.templates.bc._u6 import by_level, joined, options, read_graph, unread, when_asked
 from apcy.trainer.templates.bc._u7 import function_of, rate_of, solves
 
 SKILL = "bc-u7-model-verify"
@@ -655,7 +656,82 @@ def _sine_part(q) -> mpmath.mpf:
     return _round(b)
 
 
+def _failing_row(q) -> mpmath.mpf:
+    """The only x at which the two sides of the printed equation differ."""
+    values = deep.table(q)
+    heights, slopes = values["y"], values[r"\frac{dy}{dx}"]
+    f = deep.rate(deep.tex(q)[-1].split("=", 1)[1])
+    (x,) = [x for x in heights if f(x, heights[x]) != slopes[x]]
+    return x
+
+
+def _line_of_the_graph(q) -> str:
+    g, xs = read_graph(SKILL, q.stem[0])
+
+    def same(text):
+        f = deep.function(text.split(" = ", 1)[1])
+        return all(abs(f(x) - g(x)) < 1e-6 for x in (xs[0], 1, 2, 3, xs[-1]))
+
+    return deep.pick(q, same)
+
+
+def _from_one_point(q) -> mpmath.mpf:
+    head, row = deep.rows(q)
+    x, y, slope = map(deep.number, row)
+    return mpmath.findroot(lambda n: x * slope - n * y, 1)
+
+
+def _constant_over_time(q) -> mpmath.mpf:
+    (level,) = deep.shown(q, r"proportional to \\\((\d+) - A\\\) and inversely")
+    _, row = deep.rows(q)
+    t, a, rate = map(deep.number, row)
+    return mpmath.findroot(lambda k: k * (int(level) - a) / t - rate, 1)
+
+
+def _family_equation(q) -> str:
+    """Each option on several members of the family at several points."""
+    (body,) = deep.shown(q, r"let \\\(y = (.*?)\\\)\.")
+    member = mathread.read_expr(body)
+
+    def side(text, x, c):
+        y = member(x=x, c=c)
+        first = mpmath.diff(lambda u: member(x=u, c=c), x)
+        second = mpmath.diff(lambda u: member(x=u, c=c), x, 2)
+        text = text.replace(r"\left(\frac{dy}{dx}\right)^{2}", rf"({float(first) ** 2})")
+        text = text.replace(r"\frac{d^{2}y}{dx^{2}}", f"({mpmath.nstr(second, 12)})")
+        text = text.replace(r"\frac{dy}{dx}", f"({mpmath.nstr(first, 12)})")
+        expr = mathread.read_expr(text.replace(r"x\,(", r"x \cdot ("))
+        given = {"x": x, "y": y}
+        return expr(**{name: given[name] for name in expr.variables})
+
+    def same(text):
+        left, right = text.split(" = ", 1)
+        return all(
+            abs(side(left, x, c) - side(right, x, c)) < 1e-5 for x in (0.7, 1.9) for c in (3, -5)
+        )
+
+    return deep.pick(q, same)
+
+
 CHECKS = {
     "s05": _value_of_c,
     "s06": when_asked(r"What is \(B\) for that solution?", _sine_part),
+    "s07": when_asked(
+        r"At one of these values of \(x\) the table shows that \(y\) does not satisfy "
+        r"\(\frac{dy}{dx} = 2y - x\). Which value?",
+        _failing_row,
+    ),
+    "s08": when_asked(
+        "Which equation does it show?",
+        _line_of_the_graph,
+        r"The graph shows \(\frac{dy}{dt}\) against \(y\).",
+    ),
+    "s11": when_asked(r"What is \(n\)?", _from_one_point),
+    "s14": when_asked(
+        "What is the constant of proportionality? Give a fraction or a decimal.",
+        _constant_over_time,
+    ),
+    "s15": when_asked(
+        "Which differential equation do all these functions satisfy?", _family_equation
+    ),
 }

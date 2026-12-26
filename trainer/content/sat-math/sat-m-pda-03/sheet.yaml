@@ -51,6 +51,147 @@ worked:
       - do: [{type: paragraph, text: 'Rule out choice 4.'}]
         why: 'One value changed by 10, which the mean feels.'
     answer: [{type: paragraph, text: 'The mean goes down and the median stays, choice 2.'}]
+more:
+- level: easy
+  prompt:
+  - type: paragraph
+    text: A list is 2, 3, 3, 4, 13. Which of these is greatest for the list?
+  - type: paragraph
+    text: 1. The mean
+  - type: paragraph
+    text: 2. The median
+  - type: paragraph
+    text: 3. The mode
+  - type: paragraph
+    text: 4. The range
+  steps:
+  - do:
+    - type: paragraph
+      text: The mean is 25 ÷ 5 = 5, the median is 3 and the mode is 3.
+    why: Work out each one.
+  - do:
+    - type: paragraph
+      text: 'The range is 13 − 2 = 11, the greatest of the four: choice 4.'
+    why: The range is one far value less the smallest.
+  - do:
+    - type: paragraph
+      text: Rule out the mean, 5. It is raised by the 13 but stays small.
+    why: All five values share it.
+  - do:
+    - type: paragraph
+      text: Rule out the median and the mode. Both are 3.
+    why: They do not feel the 13 at all.
+  answer:
+  - type: paragraph
+    text: The range, choice 4.
+- level: medium
+  prompt:
+  - type: paragraph
+    text: One class of 12 students has a mean score of 70 on a map quiz, and another class of 18 students has a mean score of 80. What is the mean score of all 30 students?
+  - type: paragraph
+    text: 1. 75
+  - type: paragraph
+    text: 2. 76
+  - type: paragraph
+    text: 3. 74
+  - type: paragraph
+    text: 4. 150
+  steps:
+  - do:
+    - type: paragraph
+      text: The first class totals 12 · 70 = 840, and the second totals 18 · 80 = 1,440.
+    why: A mean times a count is a total.
+  - do:
+    - type: paragraph
+      text: All 30 students total 2,280, so their mean is 76, choice 2.
+    why: Divide the whole total by the whole count.
+  - do:
+    - type: paragraph
+      text: Rule out 75. It averages the two means.
+    why: The second class is larger and counts more.
+  - do:
+    - type: paragraph
+      text: Rule out 74. It gives the larger weight to the lower mean.
+    why: The 18 students are the ones with 80.
+  - do:
+    - type: paragraph
+      text: Rule out 150. It adds the two means.
+    why: A mean of all lies between the two.
+  answer:
+  - type: paragraph
+    text: 76, choice 2.
+- level: hard
+  prompt:
+  - type: paragraph
+    text: The mean of 10 numbers is 14. The mean of the 5 greatest is 20. If each of the 5 smallest is increased by 4, what is the new mean of the 5 smallest?
+  - type: paragraph
+    text: 1. 18
+  - type: paragraph
+    text: 2. 8
+  - type: paragraph
+    text: 3. 12
+  - type: paragraph
+    text: 4. 16
+  steps:
+  - do:
+    - type: paragraph
+      text: All ten total 140, and the 5 greatest total 100.
+    why: A mean times a count is a total.
+  - do:
+    - type: paragraph
+      text: 'The 5 smallest total 40, a mean of 8. Adding 4 to each gives 12: choice 3.'
+    why: Adding the same amount to each value adds it to the mean.
+  - do:
+    - type: paragraph
+      text: Rule out 18. It adds 4 to the mean of all ten.
+    why: The question is about the smallest five.
+  - do:
+    - type: paragraph
+      text: Rule out 8. It is the mean before the increase.
+    why: Finish with the change.
+  - do:
+    - type: paragraph
+      text: Rule out 16. It adds 2 to 14, sharing the increase over ten numbers.
+    why: Only the five smallest are asked about.
+  answer:
+  - type: paragraph
+    text: 12, choice 3.
+- level: hard
+  prompt:
+  - type: paragraph
+    text: A data set has values that are not all equal. A new value equal to the mean of the set is added. Which statement is true?
+  - type: paragraph
+    text: 1. The standard deviation gets smaller
+  - type: paragraph
+    text: 2. The mean gets larger
+  - type: paragraph
+    text: 3. The range gets smaller
+  - type: paragraph
+    text: 4. The median cannot change
+  steps:
+  - do:
+    - type: paragraph
+      text: The new value adds nothing to the distances from the mean, but there is one more value to share them.
+    why: Standard deviation is a typical distance from the mean.
+  - do:
+    - type: paragraph
+      text: 'So the standard deviation gets smaller: choice 1.'
+    why: A value at the center pulls the typical distance down.
+  - do:
+    - type: paragraph
+      text: Rule out choice 2. A value equal to the mean leaves the mean where it is.
+    why: The total grows by exactly one mean.
+  - do:
+    - type: paragraph
+      text: Rule out choice 3. The new value lies between the smallest and the greatest.
+    why: The ends do not move.
+  - do:
+    - type: paragraph
+      text: Rule out choice 4. For 1, 2, 9 the median is 2; adding the mean, 4, makes it 3.
+    why: One case is enough to break a claim.
+  answer:
+  - type: paragraph
+    text: The standard deviation gets smaller, choice 1.
 traps:
   - id: center-mixed
     wrong: 'Give the mean for the median, a center for a value, or read spread from the center.'

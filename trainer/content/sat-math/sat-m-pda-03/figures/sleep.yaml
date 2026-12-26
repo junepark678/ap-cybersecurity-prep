@@ -1,0 +1,31 @@
+schema_version: 1
+id: sleep
+kind: bar-graph
+title: Hours of sleep in two groups
+x_label: Hours of sleep
+y_label: Number of people
+y:
+  min: 0
+  max: 9
+  step: 1
+categories:
+- '6'
+- '7'
+- '8'
+- '9'
+series:
+- id: s0
+  label: Group X
+  values:
+  - 8
+  - 3
+  - 3
+  - 1
+- id: s1
+  label: Group Y
+  values:
+  - 1
+  - 3
+  - 4
+  - 7
+scale: 28

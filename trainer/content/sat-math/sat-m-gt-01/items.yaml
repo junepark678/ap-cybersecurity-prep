@@ -192,3 +192,1094 @@ items:
       - {type: math-display, tex: '1.5 \cdot 0.8 = 1.2'}
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: machine, hook: 'sat_math.m_gt_01:s08'}
+  - id: sat-m-gt-01-s09
+    rev: 1
+    difficulty: easy
+    est_seconds: 50
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: figure
+      src: figures/tri.svg
+      sha256: ac4c636e561360490d6cb53ed48bd4783a8f494a2a2c401ee6c210f214e8f22c
+      alt: Triangle ABC with a dashed height from C to the bottom side.
+      long_description: The labelled points are A, B, C and D. D lies on segment AB. Segment AB is labelled 14. Segment BC is labelled 13. Segment CA is labelled 15. Segment CD is labelled 12, drawn dashed. Angle BDC is marked as a right angle.
+    - type: paragraph
+      text: In the figure, all lengths are in centimeters. What is the area of triangle ABC, in square centimeters?
+    answer:
+      kind: numeric
+      accept:
+      - '84'
+      tolerance: null
+      entry: sat
+      unit: null
+      near:
+      - value: '168'
+        trap: missing-part
+        feedback: This leaves out the factor of one half.
+      - value: '105'
+        trap: wrong-measure
+        feedback: This uses the side of 15 as the height. The height meets the base at a right angle.
+      - value: '42'
+        trap: wrong-measure
+        feedback: This is the sum of the three sides, a perimeter.
+    explanation:
+    - type: paragraph
+      text: The base is 14 and the height at right angles to it is 12.
+    - type: math-display
+      tex: \frac{1}{2} \cdot 14 \cdot 12 = 84
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: sat_math._w_gt_01:s09
+  - id: sat-m-gt-01-s10
+    rev: 1
+    difficulty: easy
+    est_seconds: 60
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: figure
+      src: figures/stage.svg
+      sha256: f60b0b7d2d5202ae1456db519487c879a2641c72920d50b05737744c3363f285
+      alt: A four-sided stage with two parallel sides and a dashed height.
+      long_description: The labelled points are A, B, C, D and E. E lies on segment AB. Segment AB is labelled 10. Segment BC is labelled 5. Segment CD is labelled 6. Segment DA has no label. Segment CE is labelled 4, drawn dashed. Angle BEC is marked as a right angle.
+    - type: paragraph
+      text: The figure shows a stage floor whose sides AB and CD are parallel. Lengths are in meters. What is the area of the floor, in square meters?
+    answer:
+      kind: numeric
+      accept:
+      - '32'
+      tolerance: null
+      entry: sat
+      unit: null
+      near:
+      - value: '40'
+        trap: wrong-measure
+        feedback: This uses the slanted side of 5 as the height.
+      - value: '64'
+        trap: missing-part
+        feedback: This leaves out the factor of one half.
+      - value: '25'
+        trap: wrong-measure
+        feedback: This is a distance around part of the figure, not an area.
+    explanation:
+    - type: paragraph
+      text: The area of a trapezoid is half the sum of the parallel sides times the height.
+    - type: math-display
+      tex: \frac{10 + 6}{2} \cdot 4 = 32
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: sat_math._w_gt_01:s10
+  - id: sat-m-gt-01-s11
+    rev: 1
+    difficulty: easy
+    est_seconds: 45
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: paragraph
+      text: A box of chocolate is a prism whose two ends are triangles. Each end has an area of 6 square centimeters, and the box is 20 centimeters long.
+    - type: paragraph
+      text: What is the volume of the box, in cubic centimeters?
+    answer:
+      kind: numeric
+      accept:
+      - '120'
+      tolerance: null
+      entry: sat
+      unit: null
+      near:
+      - value: '40'
+        trap: missing-part
+        feedback: This takes a third of the product, as for a pyramid. A prism has the same end all along.
+      - value: '60'
+        trap: missing-part
+        feedback: This halves the product. The area of the triangle already includes the half.
+      - value: '240'
+        trap: missing-part
+        feedback: This counts both ends. The volume uses the area of one end.
+    explanation:
+    - type: paragraph
+      text: A prism's volume is the area of one end times its length.
+    - type: math-display
+      tex: 6 \cdot 20 = 120
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: sat_math._w_gt_01:s11
+  - id: sat-m-gt-01-s12
+    rev: 1
+    difficulty: easy
+    est_seconds: 55
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: paragraph
+      text: A playground surface is a rectangle 15 feet long and 12 feet wide. It will be covered with rubber that is priced by the square yard. One yard is 3 feet.
+    - type: paragraph
+      text: How many square yards of surface are there?
+    answer:
+      kind: numeric
+      accept:
+      - '20'
+      tolerance: null
+      entry: sat
+      unit: null
+      near:
+      - value: '60'
+        trap: wrong-scaling
+        feedback: This divides the area in square feet by 3. A square yard is 3 feet by 3 feet.
+      - value: '180'
+        trap: wrong-measure
+        feedback: This is the area in square feet.
+      - value: '18'
+        trap: wrong-measure
+        feedback: This is the distance around, in yards.
+    explanation:
+    - type: paragraph
+      text: The sides are 5 yards and 4 yards.
+    - type: math-display
+      tex: 5 \cdot 4 = 20
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: sat_math._w_gt_01:s12
+  - id: sat-m-gt-01-s13
+    rev: 1
+    difficulty: easy
+    est_seconds: 55
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: table
+      columns:
+      - Aquarium
+      - Length (cm)
+      - Width (cm)
+      - Height (cm)
+      rows:
+      - - A
+        - '50'
+        - '20'
+        - '20'
+      - - B
+        - '40'
+        - '30'
+        - '20'
+      - - C
+        - '30'
+        - '30'
+        - '30'
+      - - D
+        - '60'
+        - '20'
+        - '15'
+    - type: paragraph
+      text: Each aquarium is a rectangular box. Which aquarium holds the most water when full?
+    answer:
+      kind: choice
+      order: fixed
+      options:
+      - id: a
+        correct: false
+        content:
+        - type: paragraph
+          text: Aquarium A
+        feedback: It holds 20,000 cubic centimeters.
+      - id: b
+        correct: false
+        content:
+        - type: paragraph
+          text: Aquarium B
+        feedback: It holds 24,000 cubic centimeters.
+      - id: c
+        correct: true
+        content:
+        - type: paragraph
+          text: Aquarium C
+        feedback: 30 by 30 by 30 gives 27,000 cubic centimeters, the most.
+      - id: d
+        correct: false
+        content:
+        - type: paragraph
+          text: Aquarium D
+        trap: wrong-measure
+        feedback: It is the longest but holds 18,000 cubic centimeters.
+    explanation:
+    - type: paragraph
+      text: 'Multiply length, width and height for each: 20,000, 24,000, 27,000 and 18,000.'
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: sat_math._w_gt_01:s13
+  - id: sat-m-gt-01-s14
+    rev: 1
+    difficulty: easy
+    est_seconds: 45
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: paragraph
+      text: A paper cone and a drinking glass shaped like a cylinder have the same radius and the same height. The glass holds 90 cubic centimeters.
+    - type: paragraph
+      text: How many cubic centimeters does the cone hold?
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+      - id: a
+        correct: true
+        content:
+        - type: paragraph
+          text: '30'
+        feedback: A cone holds one third of a cylinder with the same radius and height.
+      - id: b
+        correct: false
+        content:
+        - type: paragraph
+          text: '45'
+        trap: missing-part
+        feedback: This takes one half, the factor for a triangle's area.
+      - id: c
+        correct: false
+        content:
+        - type: paragraph
+          text: '270'
+        trap: wrong-scaling
+        feedback: This multiplies by 3. The cone is the smaller one.
+      - id: d
+        correct: false
+        content:
+        - type: paragraph
+          text: '90'
+        feedback: This takes the two to hold the same. A cone narrows to a point.
+    explanation:
+    - type: paragraph
+      text: \(\frac{1}{3}\pi r^2 h\) is one third of \(\pi r^2 h\), so the cone holds 30.
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: sat_math._w_gt_01:s14
+  - id: sat-m-gt-01-s15
+    rev: 1
+    difficulty: easy
+    est_seconds: 70
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: figure
+      src: figures/ring.svg
+      sha256: 63c9222dd9d7e75712cd649757c12488f18ec3a65e94379fc59e12fdfec4a32a
+      alt: A square with a circle inside it that touches all four sides.
+      long_description: The labelled points are A, B, C, D and O. ABCD is a square. Segment AB is labelled 10. The circle with center O touches all four sides of the square.
+    - type: paragraph
+      text: What is the area of the region inside the square and outside the circle?
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+      - id: a
+        correct: true
+        content:
+        - type: math-inline
+          tex: 100 - 25\pi
+        feedback: The square has area 100, and the circle has radius 5.
+      - id: b
+        correct: false
+        content:
+        - type: math-inline
+          tex: 400 - 100\pi
+        trap: radius-diameter
+        feedback: This takes 10 to be the radius, which would make the square 20 across.
+      - id: c
+        correct: false
+        content:
+        - type: math-inline
+          tex: 100\pi
+        trap: radius-diameter
+        feedback: This is the area of a circle of radius 10, and nothing is left from the square.
+      - id: d
+        correct: false
+        content:
+        - type: math-inline
+          tex: 40 - 10\pi
+        trap: wrong-measure
+        feedback: This compares the two distances around.
+    explanation:
+    - type: paragraph
+      text: 'Subtract the circle from the square:'
+    - type: math-display
+      tex: 10^2 - \pi \cdot 5^2 = 100 - 25\pi
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: sat_math._w_gt_01:s15
+  - id: sat-m-gt-01-s16
+    rev: 1
+    difficulty: medium
+    est_seconds: 90
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: paragraph
+      text: A dance floor is a rectangle 10 meters long and 6 meters wide with a half circle joined to one of its 6-meter sides. The half circle's diameter is that whole side.
+    - type: paragraph
+      text: What is the distance around the floor, in meters?
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+      - id: a
+        correct: true
+        content:
+        - type: math-inline
+          tex: 26 + 3\pi
+        feedback: Three straight sides, 10 + 6 + 10, and half of a circle of diameter 6.
+      - id: b
+        correct: false
+        content:
+        - type: math-inline
+          tex: 32 + 3\pi
+        trap: missing-part
+        feedback: This also counts the side where the half circle joins, which is inside the floor.
+      - id: c
+        correct: false
+        content:
+        - type: math-inline
+          tex: 26 + 6\pi
+        trap: missing-part
+        feedback: This takes a whole circle's distance around, not half.
+      - id: d
+        correct: false
+        content:
+        - type: math-inline
+          tex: 32 + 6\pi
+        trap: missing-part
+        feedback: This counts the joined side and takes a whole circle.
+    explanation:
+    - type: paragraph
+      text: The curved edge is half of \(6\pi\).
+    - type: math-display
+      tex: 10 + 6 + 10 + 3\pi = 26 + 3\pi
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: sat_math._w_gt_01:s16
+  - id: sat-m-gt-01-s17
+    rev: 1
+    difficulty: medium
+    est_seconds: 100
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: figure
+      src: figures/corners.svg
+      sha256: eef9a4ed3899ce4731bbb22814c6d3d0aad319d406137cef2d64f02a68f71756
+      alt: Three points on a grid.
+      long_description: 'Horizontal axis: x. Vertical axis: y. The points are (1, 1), (7, 2) and (3, 6).'
+    - type: paragraph
+      text: The three points in the graph are the corners of a triangle. What is the area of the triangle, in square units?
+    answer:
+      kind: numeric
+      accept:
+      - '14'
+      tolerance: null
+      entry: sat
+      unit: null
+      near:
+      - value: '30'
+        trap: wrong-measure
+        feedback: This is the area of the smallest box around the points.
+      - value: '15'
+        feedback: This takes half the box. No side of the triangle lies along the box.
+      - value: '16'
+        trap: wrong-measure
+        feedback: This is what was cut away from the box, not what is left.
+    explanation:
+    - type: paragraph
+      text: The box from \(x = 1\) to 7 and \(y = 1\) to 6 has area 30.
+    - type: paragraph
+      text: 'Three right triangles lie outside the triangle: areas 3, 8 and 5.'
+    - type: math-display
+      tex: 30 - 3 - 8 - 5 = 14
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: sat_math._w_gt_01:s17
+  - id: sat-m-gt-01-s18
+    rev: 1
+    difficulty: medium
+    est_seconds: 100
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: paragraph
+      text: A room is 12 feet long, 10 feet wide and 8 feet high. Its four walls will be painted, but not the ceiling or floor. A door and a window, 32 square feet in all, are not painted. One can of paint covers 100 square feet.
+    - type: paragraph
+      text: What is the least number of cans that will be enough?
+    answer:
+      kind: numeric
+      accept:
+      - '4'
+      tolerance: null
+      entry: sat
+      unit: null
+      near:
+      - value: '3'
+        feedback: 3 cans cover 300 square feet, short of the 320 to be painted.
+      - value: '5'
+        trap: missing-part
+        feedback: This includes the ceiling.
+      - value: '2'
+        trap: missing-part
+        feedback: This takes two walls only.
+    explanation:
+    - type: paragraph
+      text: The walls are \(2 \cdot (12 + 10) \cdot 8 = 352\) square feet, and \(352 - 32 = 320\).
+    - type: paragraph
+      text: \(320 \div 100 = 3.2\), so 4 cans are needed.
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: sat_math._w_gt_01:s18
+  - id: sat-m-gt-01-s19
+    rev: 1
+    difficulty: medium
+    est_seconds: 100
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: paragraph
+      text: A solid prism has two ends that are right triangles with side lengths 6, 8 and 10 inches. The prism is 5 inches long.
+    - type: paragraph
+      text: What is the total surface area of the prism, in square inches?
+    answer:
+      kind: numeric
+      accept:
+      - '168'
+      tolerance: null
+      entry: sat
+      unit: null
+      near:
+      - value: '144'
+        trap: missing-part
+        feedback: This counts one triangular end. The prism has two.
+      - value: '120'
+        trap: missing-part
+        feedback: This counts the three rectangles only.
+      - value: '216'
+        trap: missing-part
+        feedback: This takes each end to be 6 by 8, without the one half. A right triangle is half of that rectangle.
+    explanation:
+    - type: paragraph
+      text: Each end has area \(\frac{1}{2} \cdot 6 \cdot 8 = 24\).
+    - type: paragraph
+      text: The three rectangles have area \((6 + 8 + 10) \cdot 5 = 120\).
+    - type: math-display
+      tex: 2 \cdot 24 + 120 = 168
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: sat_math._w_gt_01:s19
+  - id: sat-m-gt-01-s20
+    rev: 1
+    difficulty: medium
+    est_seconds: 100
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: paragraph
+      text: A concrete pipe section is a cylinder 10 feet long with a round hole through its whole length. The outer radius is 6 feet, and the radius of the hole is 2 feet. The volume of concrete is \(k\pi\) cubic feet.
+    - type: paragraph
+      text: What is the value of \(k\)?
+    answer:
+      kind: numeric
+      accept:
+      - '320'
+      tolerance: null
+      entry: sat
+      unit: null
+      near:
+      - value: '160'
+        feedback: This squares the difference of the radii. Take one circle's area from the other's.
+      - value: '360'
+        trap: missing-part
+        feedback: This ignores the hole.
+      - value: '400'
+        trap: missing-part
+        feedback: This adds the hole instead of taking it away.
+    explanation:
+    - type: paragraph
+      text: The end is a ring of area \(\pi \cdot 6^2 - \pi \cdot 2^2 = 32\pi\).
+    - type: math-display
+      tex: 32\pi \cdot 10 = 320\pi
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: sat_math._w_gt_01:s20
+  - id: sat-m-gt-01-s21
+    rev: 1
+    difficulty: medium
+    est_seconds: 100
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: paragraph
+      text: A mailbox is a rectangular box 18 inches long, 8 inches wide and 5 inches high, topped by half of a cylinder. The half cylinder is 18 inches long, and its flat face covers the top of the box.
+    - type: paragraph
+      text: Which expression gives the volume of the mailbox, in cubic inches?
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+      - id: a
+        correct: true
+        content:
+        - type: math-inline
+          tex: 18 \cdot 8 \cdot 5 + \frac{1}{2}\pi \cdot 4^2 \cdot 18
+        feedback: The radius is half the width of 8, and only half a cylinder is on top.
+      - id: b
+        correct: false
+        content:
+        - type: math-inline
+          tex: 18 \cdot 8 \cdot 5 + \frac{1}{2}\pi \cdot 8^2 \cdot 18
+        trap: radius-diameter
+        feedback: 8 is the diameter of the half circle, not its radius.
+      - id: c
+        correct: false
+        content:
+        - type: math-inline
+          tex: 18 \cdot 8 \cdot 5 + \pi \cdot 4^2 \cdot 18
+        trap: missing-part
+        feedback: This adds a whole cylinder.
+      - id: d
+        correct: false
+        content:
+        - type: math-inline
+          tex: 18 \cdot 8 \cdot 5 + \pi \cdot 8^2 \cdot 18
+        trap: radius-diameter
+        feedback: This uses the diameter as a radius and adds a whole cylinder.
+    explanation:
+    - type: paragraph
+      text: Box plus half a cylinder of radius 4 and length 18.
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: sat_math._w_gt_01:s21
+  - id: sat-m-gt-01-s22
+    rev: 1
+    difficulty: medium
+    est_seconds: 110
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: paragraph
+      text: A metal ball of radius 3 centimeters is melted and poured into cone molds. Each cone has a radius of 1 centimeter and a height of 2 centimeters. No metal is lost.
+    - type: paragraph
+      text: The volume of a sphere is \(\frac{4}{3}\pi r^3\), and the volume of a cone is \(\frac{1}{3}\pi r^2 h\). How many cones can be filled?
+    answer:
+      kind: numeric
+      accept:
+      - '54'
+      tolerance: null
+      entry: sat
+      unit: null
+      near:
+      - value: '18'
+        trap: missing-part
+        feedback: This leaves the one third out of the cone.
+      - value: '27'
+        trap: wrong-scaling
+        feedback: This is 3 cubed, as if each cone were a ball of radius 1. A cone is not a small copy of the ball, so work out both volumes.
+      - value: '36'
+        feedback: This is the ball's volume divided by pi. Divide by the volume of one cone.
+    explanation:
+    - type: paragraph
+      text: The ball holds \(36\pi\) and each cone \(\frac{2}{3}\pi\).
+    - type: math-display
+      tex: 36 \div \frac{2}{3} = 54
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: sat_math._w_gt_01:s22
+  - id: sat-m-gt-01-s23
+    rev: 1
+    difficulty: medium
+    est_seconds: 110
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: figure
+      src: figures/fill.svg
+      sha256: 83e5f999f66e01c657bc7a780cf3f0d4e74efa835f55ef43e02035a49ea7f903
+      alt: Line graph of the volume of water in a tank at four depths.
+      long_description: 'Horizontal axis: Depth of water (cm). Vertical axis: Volume of water (liters). Volume by depth of water (cm): 0: 0; 5: 3; 10: 6; 15: 9.'
+    - type: paragraph
+      text: The graph is for a tank shaped like a rectangular box that is 30 centimeters long. One liter is 1,000 cubic centimeters. What is the width of the tank, in centimeters?
+    answer:
+      kind: numeric
+      accept:
+      - '20'
+      tolerance: null
+      entry: sat
+      unit: null
+      near:
+      - value: '600'
+        trap: wrong-measure
+        feedback: This is the area of the base, in square centimeters. Divide it by the length.
+      - value: '0.02'
+        feedback: This divides liters by centimeters. Change the liters to cubic centimeters first.
+      - value: '200'
+        trap: wrong-measure
+        feedback: This divides 6,000 by the length alone. Divide by the depth as well.
+    explanation:
+    - type: paragraph
+      text: At a depth of 10 cm the tank holds 6,000 cubic centimeters.
+    - type: math-display
+      tex: \frac{6000}{30 \cdot 10} = 20
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: sat_math._w_gt_01:s23
+  - id: sat-m-gt-01-s24
+    rev: 1
+    difficulty: hard
+    est_seconds: 120
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: paragraph
+      text: A rectangle has a perimeter of 34 inches, and each of its diagonals is 13 inches long.
+    - type: paragraph
+      text: What is the area of the rectangle, in square inches?
+    answer:
+      kind: numeric
+      accept:
+      - '60'
+      tolerance: null
+      entry: sat
+      unit: null
+      near:
+      - value: '120'
+        feedback: This stops at \(2lw\). Halve it for the area.
+      - value: '289'
+        trap: wrong-measure
+        feedback: This squares half the perimeter. That square also holds the two squares of the sides.
+      - value: '169'
+        trap: wrong-measure
+        feedback: This is the square on the diagonal.
+    explanation:
+    - type: paragraph
+      text: \(l + w = 17\) and \(l^2 + w^2 = 169\).
+    - type: math-display
+      tex: 2lw = 17^2 - 169 = 120
+    - type: paragraph
+      text: So the area is 60.
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: sat_math._w_gt_01:s24
+  - id: sat-m-gt-01-s25
+    rev: 1
+    difficulty: hard
+    est_seconds: 100
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: figure
+      src: figures/four.svg
+      sha256: 1068b3f31ecef438413c542481a2b95bce3eba5701382412c12a695253881457
+      alt: A square with a circle centered at each corner.
+      long_description: The labelled points are A, B, C and D. ABCD is a square. A circle is centered at each of A, B, C and D. The radius of the circle centered at A is labelled 4. Circles on neighboring corners touch at the middle of a side.
+    - type: paragraph
+      text: The four circles have equal radii, and neighbors touch at the middle of a side of square ABCD. What is the area of the region inside the square and outside all four circles?
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+      - id: a
+        correct: true
+        content:
+        - type: math-inline
+          tex: 64 - 16\pi
+        feedback: Four quarter circles of radius 4 make one whole circle, area 16 pi.
+      - id: b
+        correct: false
+        content:
+        - type: math-inline
+          tex: 64 - 4\pi
+        trap: missing-part
+        feedback: This takes away one quarter circle. There is one at each of the four corners.
+      - id: c
+        correct: false
+        content:
+        - type: math-inline
+          tex: 16 - 4\pi
+        trap: wrong-measure
+        feedback: This takes the labelled 4 as the side of the square. It is the radius of a circle.
+      - id: d
+        correct: false
+        content:
+        - type: math-inline
+          tex: 64 - 12\pi
+        trap: missing-part
+        feedback: This takes away three quarter circles. There is one at each of the four corners.
+    explanation:
+    - type: paragraph
+      text: The side of the square is two radii, 8.
+    - type: math-display
+      tex: 8^2 - 4 \cdot \frac{1}{4} \cdot \pi \cdot 4^2 = 64 - 16\pi
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: sat_math._w_gt_01:s25
+  - id: sat-m-gt-01-s26
+    rev: 1
+    difficulty: hard
+    est_seconds: 130
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: paragraph
+      text: A tank with a base 25 centimeters by 20 centimeters holds water 6 centimeters deep. A solid metal cube with edges of 10 centimeters is set flat on the bottom. No water spills.
+    - type: paragraph
+      text: How deep is the water now, in centimeters?
+    answer:
+      kind: numeric
+      accept:
+      - 15/2
+      - '7.5'
+      tolerance: null
+      entry: sat
+      unit: null
+      near:
+      - value: '8'
+        trap: missing-part
+        feedback: This adds the whole cube's volume. Part of the cube stays above the water.
+      - value: 3/2
+        trap: wrong-measure
+        feedback: This is how far the water rises. The question asks for the depth.
+      - value: '16'
+        trap: wrong-measure
+        feedback: This adds the cube's edge to the depth.
+    explanation:
+    - type: paragraph
+      text: The water, \(25 \cdot 20 \cdot 6 = 3000\), now lies around the cube, on \(500 - 100 = 400\) square centimeters.
+    - type: paragraph
+      text: \(3000 \div 400 = 7.5\). The depth is below 10, so the cube does stick out.
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: sat_math._w_gt_01:s26
+  - id: sat-m-gt-01-s27
+    rev: 1
+    difficulty: hard
+    est_seconds: 110
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: paragraph
+      text: A rectangular sheet of metal is 20 inches by 14 inches. A square with side \(x\) inches is cut from each corner, and the sides are folded up to make an open box.
+    - type: paragraph
+      text: Which expression gives the volume of the box, in cubic inches?
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+      - id: a
+        correct: true
+        content:
+        - type: math-inline
+          tex: x(20 - 2x)(14 - 2x)
+        feedback: Each side of the base loses a square at both ends, and the height is x.
+      - id: b
+        correct: false
+        content:
+        - type: math-inline
+          tex: x(20 - x)(14 - x)
+        trap: missing-part
+        feedback: Each side loses x at both of its ends, so 2x in all.
+      - id: c
+        correct: false
+        content:
+        - type: math-inline
+          tex: (20 - 2x)(14 - 2x)
+        trap: wrong-measure
+        feedback: This is the area of the base. Multiply by the height.
+      - id: d
+        correct: false
+        content:
+        - type: math-inline
+          tex: (20 - x)(14 - x)
+        trap: wrong-measure
+        feedback: This takes one x from each side and leaves out the height.
+    explanation:
+    - type: paragraph
+      text: The base is \(20 - 2x\) by \(14 - 2x\), and the height is \(x\).
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: sat_math._w_gt_01:s27
+  - id: sat-m-gt-01-s28
+    rev: 1
+    difficulty: hard
+    est_seconds: 120
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: paragraph
+      text: A cone-shaped paper cup is held with its point down. Water fills it to half its height, and that water is 40 milliliters.
+    - type: paragraph
+      text: How many more milliliters of water will fill the cup to the top?
+    answer:
+      kind: numeric
+      accept:
+      - '280'
+      tolerance: null
+      entry: sat
+      unit: null
+      near:
+      - value: '40'
+        trap: wrong-scaling
+        feedback: This treats the upper half of the cup as holding as much as the lower half.
+      - value: '120'
+        trap: wrong-scaling
+        feedback: This scales the volume by 4, as an area. Volume grows as the cube of the length.
+      - value: '320'
+        trap: wrong-measure
+        feedback: This is what the full cup holds. Take away the water already there.
+    explanation:
+    - type: paragraph
+      text: The water is a cone half as high and half as wide, so it is \(\frac{1}{8}\) of the cup.
+    - type: math-display
+      tex: 8 \cdot 40 - 40 = 280
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: sat_math._w_gt_01:s28
+  - id: sat-m-gt-01-s29
+    rev: 1
+    difficulty: medium
+    est_seconds: 90
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: figure
+      src: figures/tilted.svg
+      sha256: d0ae6cd05455ed1904cb56a941706ccdd8ce06b6e004a5cae087bba4ebd4d4f6
+      alt: A square with a tilted four-sided figure joining a point on each side.
+      long_description: The labelled points are A, B, C, D, P, Q, R and S. P lies on side AB, Q on side BC, R on side CD and S on side DA of ABCD. Going round from A, each side is split into a longer part and then a shorter part. These are AP and PB, BQ and QC, CR and RD, and DS and SA. Segments PQ, QR, RS and SP join the four points. Segment AP is labelled 7. Segment PB is labelled 3. Segment BQ is labelled 7. Segment QC is labelled 3. Segment CR has no label. Segment RD has no label. Segment DS has no label. Segment SA has no label. Segment PQ has no label. Segment QR has no label. Segment RS has no label. Segment SP has no label. Angle PAS is marked as a right angle. Angle QBP is marked as a right angle. Angle RCQ is marked as a right angle. Angle SDR is marked as a right angle.
+    - type: paragraph
+      text: ABCD is a square. Each of its sides is split into parts of 7 and 3 in the same turning order, as the figure shows for two sides. What is the area of PQRS?
+    answer:
+      kind: numeric
+      accept:
+      - '58'
+      tolerance: null
+      entry: sat
+      unit: null
+      near:
+      - value: '49'
+        trap: wrong-measure
+        feedback: 7 is the leg of a corner triangle, not a side of PQRS.
+      - value: '79'
+        trap: missing-part
+        feedback: This takes away two corner triangles. There are four.
+      - value: '16'
+        trap: missing-part
+        feedback: This takes away four rectangles of 7 by 3. Each corner is a triangle.
+    explanation:
+    - type: paragraph
+      text: ABCD has side 10 and area 100.
+    - type: paragraph
+      text: Each corner triangle has area \(\frac{1}{2} \cdot 7 \cdot 3 = 10.5\).
+    - type: math-display
+      tex: 100 - 4 \cdot 10.5 = 58
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: sat_math._w_gt_01:s29
+  - id: sat-m-gt-01-s30
+    rev: 1
+    difficulty: hard
+    est_seconds: 130
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: paragraph
+      text: If a rectangle's length is increased by 4 meters and its width is decreased by 2 meters, its area does not change. If instead its length is decreased by 2 meters and its width is increased by 2 meters, its area also does not change.
+    - type: paragraph
+      text: What is the area of the rectangle, in square meters?
+    answer:
+      kind: numeric
+      accept:
+      - '48'
+      tolerance: null
+      entry: sat
+      unit: null
+      near:
+      - value: '14'
+        trap: wrong-measure
+        feedback: This is the sum of the length and width.
+      - value: '28'
+        trap: wrong-measure
+        feedback: This is the perimeter.
+      - value: '8'
+        trap: wrong-measure
+        feedback: This is the length. The area is length times width.
+    explanation:
+    - type: paragraph
+      text: \((l + 4)(w - 2) = lw\) gives \(4w - 2l = 8\).
+    - type: paragraph
+      text: \((l - 2)(w + 2) = lw\) gives \(2l - 2w = 4\).
+    - type: paragraph
+      text: Adding, \(2w = 12\), so \(w = 6\), \(l = 8\) and the area is 48.
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: sat_math._w_gt_01:s30
+  - id: sat-m-gt-01-s31
+    rev: 1
+    difficulty: hard
+    est_seconds: 120
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: paragraph
+      text: A paper label is a rectangle 30 centimeters long and 8 centimeters high. It wraps exactly once around the side of a can, meeting edge to edge, and is as tall as the can.
+    - type: paragraph
+      text: What is the volume of the can, in cubic centimeters?
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+      - id: a
+        correct: true
+        content:
+        - type: math-inline
+          tex: \frac{1800}{\pi}
+        feedback: The distance around is 30, so the radius is 15 over pi.
+      - id: b
+        correct: false
+        content:
+        - type: math-inline
+          tex: 1800\pi
+        trap: radius-diameter
+        feedback: This takes 15 as the radius. Divide the distance around by 2 pi.
+      - id: c
+        correct: false
+        content:
+        - type: math-inline
+          tex: 7200\pi
+        trap: radius-diameter
+        feedback: This takes 30, the whole distance around, as the radius.
+      - id: d
+        correct: false
+        content:
+        - type: math-inline
+          tex: '240'
+        trap: wrong-measure
+        feedback: This is the area of the label, not the volume of the can.
+    explanation:
+    - type: paragraph
+      text: \(2\pi r = 30\), so \(r = \frac{15}{\pi}\).
+    - type: math-display
+      tex: \pi \left(\frac{15}{\pi}\right)^2 \cdot 8 = \frac{1800}{\pi}
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: sat_math._w_gt_01:s31

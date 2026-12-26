@@ -323,3 +323,2290 @@ items:
         text: 'That is 990,000 grams, or 990 kilograms.'
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: machine, hook: 'sat_math._m_pda_06:s12'}
+  - id: sat-m-pda-06-s13
+    rev: 1
+    difficulty: easy
+    est_seconds: 55
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: paragraph
+      text: A credit union with 5,000 members reports four figures.
+    - type: paragraph
+      text: Which of them should be given with a margin of error?
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+      - id: a
+        correct: true
+        content:
+        - type: paragraph
+          text: The share of all 5,000 members who bank by phone, judged from 80 drawn at random
+        feedback: A figure for the whole group, worked out from a part of it, has a margin.
+      - id: b
+        correct: false
+        content:
+        - type: paragraph
+          text: The count of members, among the 80 drawn at random, who say they bank by phone
+        trap: wrong-subject
+        feedback: This counts what the 80 said. Nothing is estimated.
+      - id: c
+        correct: false
+        content:
+        - type: paragraph
+          text: What percent of all 5,000 members have a savings account, from its records
+        feedback: The records cover every member, so nothing is estimated.
+      - id: d
+        correct: false
+        content:
+        - type: paragraph
+          text: Out of the 80 members picked by chance, the share with a savings account, from its records
+        trap: wrong-subject
+        feedback: This is a fact about the 80 alone, read from the records.
+    explanation:
+    - type: paragraph
+      text: A margin of error goes with a figure for a whole group that is estimated from part of it.
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: blind
+  - id: sat-m-pda-06-s14
+    rev: 1
+    difficulty: easy
+    est_seconds: 50
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: table
+      columns:
+      - Color
+      - Number of cars
+      rows:
+      - - White
+        - '74'
+      - - Blue
+        - '46'
+      - - Gray
+        - '50'
+      - - Other
+        - '30'
+    - type: paragraph
+      text: The table shows the colors of a random sample of 200 of the 3,000 cars in a city's parking garages. About how many of all the cars in the garages are blue?
+    answer:
+      kind: numeric
+      accept:
+      - '690'
+      tolerance: null
+      entry: sat
+      unit: null
+      near:
+      - value: '23'
+        feedback: This is the percent of blue cars in the sample. Apply it to 3,000.
+      - value: '750'
+        feedback: This takes the four colors to be equally common. Use the blue row.
+      - value: '46'
+        feedback: This is the number of blue cars in the sample only.
+    explanation:
+    - type: paragraph
+      text: \(\frac{46}{200} = 0.23\) of the sample is blue.
+    - type: math-display
+      tex: 0.23 \cdot 3000 = 690
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: sat_math._w_pda_06:s14
+  - id: sat-m-pda-06-s15
+    rev: 1
+    difficulty: easy
+    est_seconds: 45
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: paragraph
+      text: A warehouse holds 600 parcels of one kind. The mean mass of a random sample of 40 of them is 2.5 kilograms.
+    - type: paragraph
+      text: Based on the sample, what is the best estimate of the total mass, in kilograms, of all 600 parcels?
+    answer:
+      kind: numeric
+      accept:
+      - '1500'
+      tolerance: null
+      entry: sat
+      unit: null
+      near:
+      - value: '100'
+        feedback: This is the total mass of the 40 parcels in the sample.
+      - value: '15'
+        feedback: This is the number of samples of 40 in 600. Multiply by their mass.
+    explanation:
+    - type: paragraph
+      text: 'The sample mean estimates the mean of all parcels:'
+    - type: math-display
+      tex: 600 \cdot 2.5 = 1500
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: sat_math._w_pda_06:s15
+  - id: sat-m-pda-06-s16
+    rev: 1
+    difficulty: easy
+    est_seconds: 45
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: paragraph
+      text: From a random sample of a company's workers, the mean time to get to work is estimated to be 34 minutes, with a margin of error of 3 minutes.
+    - type: paragraph
+      text: Which of these is NOT a plausible value for the mean time of all the company's workers?
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+      - id: a
+        correct: true
+        content:
+        - type: paragraph
+          text: 39 minutes
+        feedback: 39 is 5 minutes above the estimate, more than the margin of 3.
+      - id: b
+        correct: false
+        content:
+        - type: paragraph
+          text: 31 minutes
+        feedback: 31 is 3 below the estimate, just within the margin.
+      - id: c
+        correct: false
+        content:
+        - type: paragraph
+          text: 33 minutes
+        feedback: 33 is within 3 of 34.
+      - id: d
+        correct: false
+        content:
+        - type: paragraph
+          text: 36 minutes
+        feedback: 36 is within 3 of 34.
+    explanation:
+    - type: paragraph
+      text: Plausible values run from 31 to 37 minutes.
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: sat_math._w_pda_06:s16
+  - id: sat-m-pda-06-s17
+    rev: 1
+    difficulty: easy
+    est_seconds: 60
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: paragraph
+      text: A help line says that callers wait 90 seconds on average. For a random sample of calls, the mean wait was 102 seconds, with a margin of error of 8 seconds.
+    - type: paragraph
+      text: Which statement is best supported?
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+      - id: a
+        correct: false
+        content:
+        - type: paragraph
+          text: It is plausible that the claim is true, since 90 seconds is inside the range.
+        trap: margin-misused
+        feedback: 102 − 8 is 94, so 90 seconds is below the whole range.
+      - id: b
+        correct: true
+        content:
+        - type: paragraph
+          text: There is good reason to doubt the claim, as 90 seconds is outside the range.
+        feedback: The range runs from 94 to 110 seconds, and 90 is not in it.
+      - id: c
+        correct: false
+        content:
+        - type: paragraph
+          text: Every caller waits at least 94 seconds, so each wait is longer than claimed.
+        trap: wrong-subject
+        feedback: The range is for the mean. Single callers may wait much less.
+      - id: d
+        correct: false
+        content:
+        - type: paragraph
+          text: Any sample mean above 90 seconds is enough to show that the claim is false.
+        trap: ignore-overlap
+        feedback: A sample mean just above 90 could well come from calls whose mean is 90. The margin decides.
+    explanation:
+    - type: paragraph
+      text: The plausible means run from 94 to 110 seconds. The claimed 90 is not one of them, which is good reason to doubt it, though not a proof.
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: blind
+  - id: sat-m-pda-06-s18
+    rev: 1
+    difficulty: easy
+    est_seconds: 60
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: paragraph
+      text: A news site draws 4,000 of its account holders at random and asks them to vote on whether stores should close on holidays. Nearly all of them vote, and 71% say yes. The site prints a margin of error of 2 percentage points.
+    - type: paragraph
+      text: Which statement about this report is correct?
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+      - id: a
+        correct: false
+        content:
+        - type: paragraph
+          text: The margin cannot make up for the sample, since the voters chose themselves.
+        feedback: The 4,000 were picked by a random draw, and nearly all voted. They did not choose themselves.
+      - id: b
+        correct: true
+        content:
+        - type: paragraph
+          text: It is plausible that 69% to 73% of the site's account holders agree, as the margin says.
+        feedback: The sample was drawn at random from them, and nearly all replied.
+      - id: c
+        correct: false
+        content:
+        - type: paragraph
+          text: Only with twice as many votes would the margin shrink enough to make the estimate sound.
+        feedback: The estimate is sound already, since the draw was random. More votes would only narrow the range.
+      - id: d
+        correct: false
+        content:
+        - type: paragraph
+          text: Among all adults of the country, from 69% to 73% plausibly agree.
+        trap: wrong-subject
+        feedback: Only account holders could be drawn. Other adults may differ.
+    explanation:
+    - type: paragraph
+      text: A random draw from the account holders, with nearly all of them replying, lets the range speak for the account holders.
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: blind
+  - id: sat-m-pda-06-s19
+    rev: 1
+    difficulty: easy
+    est_seconds: 60
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: paragraph
+      text: A random sample of 400 adults of a country gives an estimate that 52% hold a passport, with a margin of error of 5 percentage points. The next day, a second random sample of 400 of its adults gives 61%.
+    - type: paragraph
+      text: What does the second result show?
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+      - id: a
+        correct: false
+        content:
+        - type: paragraph
+          text: This is an ordinary result, lying within the range from the first sample.
+        trap: margin-misused
+        feedback: The range runs from 47% to 57%, so 61% is outside it.
+      - id: b
+        correct: true
+        content:
+        - type: paragraph
+          text: So high a figure is surprising, lying outside the first sample's range.
+        feedback: 61% is above 57%, the upper end of the range.
+      - id: c
+        correct: false
+        content:
+        - type: paragraph
+          text: Chance alone cannot produce a 9-point gap between two random samples of 400.
+        trap: exact-value
+        feedback: Chance can still produce it, though rarely. A margin of error marks plausible values, not hard limits.
+      - id: d
+        correct: false
+        content:
+        - type: paragraph
+          text: The first sample must have been badly drawn, since it did not give 61%.
+        trap: exact-value
+        feedback: Two random samples rarely agree exactly, and a surprise does not show which one is off.
+    explanation:
+    - type: paragraph
+      text: The first sample makes 47% to 57% plausible. 61% lies well above that, which is a surprise for a second sample of the same adults.
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: blind
+  - id: sat-m-pda-06-s20
+    rev: 1
+    difficulty: easy
+    est_seconds: 40
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: paragraph
+      text: A club has 2,000 members. From a random sample of 150 of them, the club estimates that 40% of all members own a tent.
+    - type: paragraph
+      text: How many of the 150 members in the sample said they own a tent?
+    answer:
+      kind: numeric
+      accept:
+      - '60'
+      tolerance: null
+      entry: sat
+      unit: null
+      near:
+      - value: '800'
+        feedback: This is the estimate for all 2,000 members.
+      - value: '40'
+        feedback: 40 is the percent. Take 40% of the 150 sampled.
+    explanation:
+    - type: paragraph
+      text: 'The estimate is the percent found in the sample:'
+    - type: math-display
+      tex: 0.4 \cdot 150 = 60
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: sat_math._w_pda_06:s20
+  - id: sat-m-pda-06-s21
+    rev: 1
+    difficulty: easy
+    est_seconds: 40
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: paragraph
+      text: A report says that the percent of a town's homes with a porch is plausibly from 58% to 66%. These ends are the estimate minus and plus the margin of error.
+    - type: paragraph
+      text: What is the estimate, as a percent?
+    answer:
+      kind: numeric
+      accept:
+      - '62'
+      tolerance: null
+      entry: sat
+      unit: null
+      near:
+      - value: '8'
+        feedback: This is the width of the range. The estimate is its middle.
+      - value: '4'
+        feedback: This is the margin of error.
+      - value: '124'
+        feedback: This is the sum of the two ends. Halve it.
+    explanation:
+    - type: paragraph
+      text: 'The estimate is halfway between the ends:'
+    - type: math-display
+      tex: \frac{58 + 66}{2} = 62
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: sat_math._w_pda_06:s21
+  - id: sat-m-pda-06-s22
+    rev: 1
+    difficulty: easy
+    est_seconds: 45
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: paragraph
+      text: A school has 1,800 students. A random sample of 120 students found a mean of 6.8 books read last month.
+    - type: paragraph
+      text: Which of these is known exactly from this information?
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+      - id: a
+        correct: true
+        content:
+        - type: paragraph
+          text: How many books, on average, the 120 sampled students read
+        feedback: Those 120 were counted, so their mean is known.
+      - id: b
+        correct: false
+        content:
+        - type: paragraph
+          text: The mean number of books that all of the school's 1,800 students read
+        trap: exact-value
+        feedback: It can only be estimated from the sample.
+      - id: c
+        correct: false
+        content:
+        - type: paragraph
+          text: Each student's own number of books
+        trap: wrong-subject
+        feedback: A sample mean says nothing exact about single students.
+      - id: d
+        correct: false
+        content:
+        - type: paragraph
+          text: All the books read by the 1,800 students, added up
+        trap: exact-value
+        feedback: The total for everyone can only be estimated.
+    explanation:
+    - type: paragraph
+      text: A sample gives exact facts about itself and estimates about the whole group.
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: blind
+  - id: sat-m-pda-06-s23
+    rev: 1
+    difficulty: easy
+    est_seconds: 45
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: figure
+      src: figures/sport.svg
+      sha256: 967d36e4c3be1d9f5cfd0278e38c42e5ffddb775ff0372fe114980e244a85184
+      alt: Bar graph of the percent of a random sample at each of three schools who play a school sport.
+      long_description: 'Horizontal axis: School. Vertical axis: Percent of sample. Percent by school: Oak: 32; Pine: 44; Elm: 38.'
+    - type: paragraph
+      text: The margin of error for each school is 3 percentage points. What is the greatest plausible percent of all students at Elm who play a school sport?
+    answer:
+      kind: numeric
+      accept:
+      - '41'
+      tolerance: null
+      entry: sat
+      unit: null
+      near:
+      - value: '38'
+        feedback: This is the estimate. The greatest plausible value is one margin above it.
+      - value: '47'
+        feedback: This adds 3 to Pine's bar. Read the bar for Elm.
+      - value: '35'
+        feedback: This is the smallest plausible percent.
+    explanation:
+    - type: paragraph
+      text: The Elm bar is at 38%.
+    - type: math-display
+      tex: 38 + 3 = 41
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: sat_math._w_pda_06:s23
+  - id: sat-m-pda-06-s24
+    rev: 1
+    difficulty: easy
+    est_seconds: 55
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: figure
+      src: figures/snack.svg
+      sha256: 8301507533433ccc1030bc87c767fbb4e7bcaa038f4d825651201b70dce9fa11
+      alt: Bar graph of the favorite snacks of the students in a sample.
+      long_description: 'Horizontal axis: Snack. Vertical axis: Number of students. Students by snack: Fruit: 27; Nuts: 12; Crackers: 21.'
+    - type: paragraph
+      text: The students in the graph are a random sample from a school of 900. About how many students at the school have fruit as their favorite snack?
+    answer:
+      kind: numeric
+      accept:
+      - '405'
+      tolerance: null
+      entry: sat
+      unit: null
+      near:
+      - value: '27'
+        feedback: This is the number in the sample. Scale it to the 900 students.
+      - value: '243'
+        feedback: This takes 27% of 900. The 27 students are out of 60.
+      - value: '495'
+        feedback: This estimates the students who did not choose fruit.
+    explanation:
+    - type: paragraph
+      text: The sample has \(27 + 12 + 21 = 60\) students, and \(\frac{27}{60} = 0.45\) chose fruit.
+    - type: math-display
+      tex: 0.45 \cdot 900 = 405
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: sat_math._w_pda_06:s24
+  - id: sat-m-pda-06-s25
+    rev: 1
+    difficulty: easy
+    est_seconds: 60
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: paragraph
+      text: Alder County and Birch County lie side by side and have about as many adults. A random sample of 400 adults, drawn from the adults of the two counties taken together, gives an estimate that 30% have flown in the past year, with a margin of error of 4 percentage points.
+    - type: paragraph
+      text: Which statement is best supported?
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+      - id: a
+        correct: false
+        content:
+        - type: paragraph
+          text: The range 26% to 34% is plausible for all adults of Alder County.
+        feedback: The sample was drawn from both counties together. Alder County alone may differ.
+      - id: b
+        correct: false
+        content:
+        - type: paragraph
+          text: Exactly 30% of all the adults in the two counties have flown in the past year.
+        trap: exact-value
+        feedback: 30% is the estimate from 400 adults. The share for everyone may differ.
+      - id: c
+        correct: true
+        content:
+        - type: paragraph
+          text: For the two counties taken together, 26% to 34% is a plausible share.
+        feedback: The sample was drawn from exactly that group.
+      - id: d
+        correct: false
+        content:
+        - type: paragraph
+          text: Of the 400 adults asked, a share from 26% to 34% plausibly have flown.
+        trap: wrong-subject
+        feedback: 'The share among the 400 is known: it is 30%.'
+    explanation:
+    - type: paragraph
+      text: 'The range is for the group the sample was drawn from: the adults of the two counties taken together.'
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: blind
+  - id: sat-m-pda-06-s26
+    rev: 1
+    difficulty: medium
+    est_seconds: 90
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: figure
+      src: figures/swim.svg
+      sha256: ea5f65880b60c786d8705ba6184fc9519dc96f49ce6c0a28495407a1684c4144
+      alt: Bar graph of the weekly hours at the pool for a random sample of campers at each of two camps.
+      long_description: 'Horizontal axis: Hours in a week. Vertical axis: Number of campers. Camp A by hours in a week: 1: 2; 2: 8; 3: 30; 4: 8; 5: 2. Camp B by hours in a week: 1: 10; 2: 10; 3: 10; 4: 10; 5: 10.'
+    - type: paragraph
+      text: Each sample has 50 campers, and both sample means are 3 hours. Which statement about the margins of error of the two camps' estimated means is most likely true?
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+      - id: a
+        correct: true
+        content:
+        - type: paragraph
+          text: Camp B's margin is larger, as its answers are more spread out.
+        feedback: When answers differ more from one another, the sample mean is less steady.
+      - id: b
+        correct: false
+        content:
+        - type: paragraph
+          text: The margin for camp A is larger, since one of its bars is far taller.
+        feedback: A tall bar in the middle means the answers sit close together.
+      - id: c
+        correct: false
+        content:
+        - type: paragraph
+          text: Both margins match, as each sample has 50 campers and a mean of 3.
+        feedback: Size and mean are not all that matters. The spread differs.
+      - id: d
+        correct: false
+        content:
+        - type: paragraph
+          text: No margin is needed for camp B, where each answer came up equally often.
+        trap: exact-value
+        feedback: Any estimate from a sample has a margin of error.
+    explanation:
+    - type: paragraph
+      text: With equal sample sizes, the sample whose values are more spread out usually has the larger margin of error.
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: sat_math._w_pda_06:s26
+  - id: sat-m-pda-06-s27
+    rev: 1
+    difficulty: medium
+    est_seconds: 80
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: table
+      columns:
+      - Grade
+      - Drive to school
+      - Do not drive
+      - Total
+      rows:
+      - - '11'
+        - '18'
+        - '42'
+        - '60'
+      - - '12'
+        - '45'
+        - '35'
+        - '80'
+    - type: paragraph
+      text: The table shows a random sample from each grade of students. The school has 600 students in grade 11 and 500 in grade 12. Based on the samples, about how many grade 11 students drive to school?
+    answer:
+      kind: numeric
+      accept:
+      - '180'
+      tolerance: null
+      entry: sat
+      unit: null
+      near:
+      - value: '77'
+        feedback: This divides 18 by all 140 sampled. Only the 60 from grade 11 tell about grade 11.
+      - value: '495'
+        feedback: This estimates the drivers of both grades.
+      - value: '420'
+        feedback: This estimates the grade 11 students who do not drive.
+    explanation:
+    - type: paragraph
+      text: \(\frac{18}{60} = 0.3\) of the grade 11 sample drives.
+    - type: math-display
+      tex: 0.3 \cdot 600 = 180
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: sat_math._w_pda_06:s27
+  - id: sat-m-pda-06-s28
+    rev: 1
+    difficulty: medium
+    est_seconds: 70
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: paragraph
+      text: In a random sample of the households in a city, 23% have a fire extinguisher. The margin of error is 4 percentage points.
+    - type: paragraph
+      text: Which statement is best supported?
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+      - id: a
+        correct: true
+        content:
+        - type: paragraph
+          text: For all the city's households, a share from 19% to 27% is plausible.
+        feedback: The range is 23% plus or minus 4 points, for all households in the city.
+      - id: b
+        correct: false
+        content:
+        - type: paragraph
+          text: In the sample itself, the share with one is plausibly 19% to 27%.
+        trap: wrong-subject
+        feedback: 'The sample''s percent is known exactly: 23%.'
+      - id: c
+        correct: false
+        content:
+        - type: paragraph
+          text: From 22% to 24% is the plausible range for the city as a whole.
+        trap: margin-misused
+        feedback: This takes 4 percent of 23. The margin is 4 percentage points.
+      - id: d
+        correct: false
+        content:
+        - type: paragraph
+          text: Without doubt, the share for all of the city's households lies from 22% to 24%.
+        trap: exact-value
+        feedback: This takes 4 percent of 23, and a margin gives no certain range in any case.
+    explanation:
+    - type: paragraph
+      text: The margin of error gives a plausible range for the whole group, not a certain one.
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: sat_math._w_pda_06:s28
+  - id: sat-m-pda-06-s29
+    rev: 1
+    difficulty: medium
+    est_seconds: 70
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: paragraph
+      text: A maker tests a random sample of 80 lamps from a large shipment. Their mean life is 9,400 hours, with a margin of error of 400 hours.
+    - type: paragraph
+      text: Which claim about the whole shipment is best supported?
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+      - id: a
+        correct: false
+        content:
+        - type: paragraph
+          text: The mean life of its lamps is surely more than 9,000 hours.
+        trap: exact-value
+        feedback: The plausible means run from 9,000 to 9,800, and a margin gives no certainty.
+      - id: b
+        correct: false
+        content:
+        - type: paragraph
+          text: Each one of the lamps in the shipment will last at least 9,000 hours of use.
+        trap: wrong-subject
+        feedback: The range is for the mean. Single lamps can fail much sooner.
+      - id: c
+        correct: true
+        content:
+        - type: paragraph
+          text: A mean life above 9,700 hours is plausible for its lamps.
+        feedback: The plausible means reach up to 9,800 hours.
+      - id: d
+        correct: false
+        content:
+        - type: paragraph
+          text: Its lamps average exactly 9,400 hours.
+        trap: exact-value
+        feedback: 9,400 is the sample's mean, an estimate for the shipment.
+    explanation:
+    - type: paragraph
+      text: The plausible range for the shipment's mean is 9,000 to 9,800 hours, so some plausible values lie above 9,700.
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: sat_math._w_pda_06:s29
+  - id: sat-m-pda-06-s30
+    rev: 1
+    difficulty: medium
+    est_seconds: 80
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: figure
+      src: figures/skate.svg
+      sha256: 50edc3752d4492757afd383766d2b4208ce07996b8eaf37e1ff36d9c4b896de5
+      alt: Bar graph of the percent in favor of a skate park in a random sample from each of five neighborhoods.
+      long_description: 'Horizontal axis: Neighborhood. Vertical axis: Percent of sample in favor. Percent by neighborhood: North: 60; East: 50; South: 55; West: 45; Center: 70.'
+    - type: paragraph
+      text: The margin of error for each neighborhood is 4 percentage points. In how many of the neighborhoods do the data support that more than half of all residents are in favor?
+    answer:
+      kind: numeric
+      accept:
+      - '3'
+      tolerance: null
+      entry: sat
+      unit: null
+      near:
+      - value: '4'
+        trap: ignore-overlap
+        feedback: This also counts East, at 50%. Its range, 46% to 54%, reaches below half.
+      - value: '2'
+        feedback: This leaves out South. Its range, 51% to 59%, is all above half.
+      - value: '5'
+        feedback: A range that dips below half does not show a majority.
+    explanation:
+    - type: paragraph
+      text: 'A neighborhood counts when its estimate minus 4 is above 50: North, South and Center.'
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: sat_math._w_pda_06:s30
+  - id: sat-m-pda-06-s31
+    rev: 1
+    difficulty: medium
+    est_seconds: 70
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: figure
+      src: figures/yard.svg
+      sha256: d86f2266188ffaaef574734a878c9fbf6ca0d0bc733492fec1519d216bff5cda
+      alt: Bar graph of the yes and no answers of a random sample of adults.
+      long_description: 'Horizontal axis: Answer. Vertical axis: Number of adults. Adults by answer: Yes: 110; No: 90.'
+    - type: paragraph
+      text: A random sample of adults in a region was asked whether they own a sewing machine. The graph shows their answers. The margin of error is 5 percentage points. What is the smallest plausible percent of all adults in the region who own a sewing machine?
+    answer:
+      kind: numeric
+      accept:
+      - '50'
+      tolerance: null
+      entry: sat
+      unit: null
+      near:
+      - value: '55'
+        feedback: This is the estimate itself. Take the margin from it.
+      - value: '105'
+        trap: margin-misused
+        feedback: This takes 5 from the number of people. The margin is in points of percent.
+      - value: '40'
+        feedback: This takes 5 from 45%, the percent who said no.
+    explanation:
+    - type: paragraph
+      text: \(\frac{110}{200} = 55\%\).
+    - type: math-display
+      tex: 55 - 5 = 50
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: sat_math._w_pda_06:s31
+  - id: sat-m-pda-06-s32
+    rev: 1
+    difficulty: medium
+    est_seconds: 65
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: table
+      columns:
+      - Survey
+      - Riders asked
+      - Riders who said yes
+      rows:
+      - - '1'
+        - '150'
+        - '90'
+      - - '2'
+        - '500'
+        - '300'
+    - type: paragraph
+      text: Two surveys asked random samples of the riders of one train line the same question. Which statement is most likely true?
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+      - id: a
+        correct: true
+        content:
+        - type: paragraph
+          text: The margin of error of survey 1 is the larger one.
+        feedback: Both found 60%, and the smaller random sample has the larger margin.
+      - id: b
+        correct: false
+        content:
+        - type: paragraph
+          text: Survey 2 has the larger margin of error, as more people said yes.
+        feedback: The number of yes answers does not set the margin; a larger sample shrinks it.
+      - id: c
+        correct: false
+        content:
+        - type: paragraph
+          text: Its two margins are equal, since both surveys found 60%.
+        feedback: The percent is the same, but the sample sizes are not.
+      - id: d
+        correct: false
+        content:
+        - type: paragraph
+          text: Neither has a margin of error, since both drew at random.
+        trap: exact-value
+        feedback: Random drawing still leaves chance differences from sample to sample.
+    explanation:
+    - type: paragraph
+      text: Both estimates are 60%. The smaller sample is less precise.
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: sat_math._w_pda_06:s32
+  - id: sat-m-pda-06-s33
+    rev: 1
+    difficulty: medium
+    est_seconds: 80
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: figure
+      src: figures/voters.svg
+      sha256: 9f6f588ebf4b7e6a6fb2f3f6e4bb8781d11395873e672a184811dc1a9923783d
+      alt: Line graph of the percent of sampled voters in favor of a levy in four years.
+      long_description: 'Horizontal axis: Year. Vertical axis: Percent in favor. Percent by year: 2022: 40; 2023: 44; 2024: 46; 2025: 54.'
+    - type: paragraph
+      text: Each year a new random sample was drawn, with a margin of error of 3 percentage points. Between which two years in a row do the data best support that the share of all voters in favor went up?
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+      - id: a
+        correct: true
+        content:
+        - type: paragraph
+          text: 2024 and 2025
+        feedback: The ranges, 43 to 49 and 51 to 57, do not meet.
+      - id: b
+        correct: false
+        content:
+        - type: paragraph
+          text: 2022 and 2023
+        trap: ignore-overlap
+        feedback: The ranges, 37 to 43 and 41 to 47, overlap.
+      - id: c
+        correct: false
+        content:
+        - type: paragraph
+          text: 2023 and 2024
+        trap: ignore-overlap
+        feedback: The ranges, 41 to 47 and 43 to 49, overlap heavily.
+      - id: d
+        correct: false
+        content:
+        - type: paragraph
+          text: None of the pairs
+        feedback: 'One pair has ranges that do not meet: 2024 and 2025.'
+    explanation:
+    - type: paragraph
+      text: A change is supported when the two ranges do not overlap.
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: sat_math._w_pda_06:s33
+  - id: sat-m-pda-06-s34
+    rev: 1
+    difficulty: medium
+    est_seconds: 80
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: paragraph
+      text: A researcher marks 50 turtles in a pond and releases them. A week later the researcher catches a random sample of 40 turtles from the pond, and 8 of them are marked.
+    - type: paragraph
+      text: Based on the sample, what is the best estimate of the number of turtles in the pond?
+    answer:
+      kind: numeric
+      accept:
+      - '250'
+      tolerance: null
+      entry: sat
+      unit: null
+      near:
+      - value: '82'
+        feedback: This adds the two catches and takes away the marked ones. Use the share of marked turtles.
+      - value: '200'
+        feedback: This is the number of unmarked turtles that the share suggests. The 50 marked ones are in the pond too.
+      - value: '10'
+        feedback: This takes a fifth of the 50. The 50 are a fifth of the pond.
+    explanation:
+    - type: paragraph
+      text: \(\frac{8}{40} = \frac{1}{5}\) of the sample is marked, so the 50 marked turtles are about a fifth of the pond.
+    - type: math-display
+      tex: 5 \cdot 50 = 250
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: sat_math._w_pda_06:s34
+  - id: sat-m-pda-06-s35
+    rev: 1
+    difficulty: medium
+    est_seconds: 70
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: paragraph
+      text: A city has 18,000 households. A random sample of 240 of them gives an estimate that 2,250 households in the city have a rain barrel.
+    - type: paragraph
+      text: How many of the 240 households in the sample have a rain barrel?
+    answer:
+      kind: numeric
+      accept:
+      - '30'
+      tolerance: null
+      entry: sat
+      unit: null
+      near:
+      - value: '12.5'
+        feedback: This is the percent of households with a barrel. Take that percent of 240.
+      - value: '168750'
+        feedback: This multiplies instead of taking a share of the sample.
+    explanation:
+    - type: paragraph
+      text: \(\frac{2250}{18000} = 0.125\) of households have one.
+    - type: math-display
+      tex: 0.125 \cdot 240 = 30
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: sat_math._w_pda_06:s35
+  - id: sat-m-pda-06-s36
+    rev: 1
+    difficulty: medium
+    est_seconds: 60
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: paragraph
+      text: A random sample of a country's drivers gives an estimate that 45% carry a first aid kit, with a margin of error of 4 percentage points.
+    - type: paragraph
+      text: Which statement is correct?
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+      - id: a
+        correct: true
+        content:
+        - type: paragraph
+          text: Values from 41% to 49% are plausible for all drivers, but none is certain.
+        feedback: A margin of error marks plausible values; the true percent could still fall outside.
+      - id: b
+        correct: false
+        content:
+        - type: paragraph
+          text: The true percent for all drivers must lie from 41% to 49%.
+        trap: exact-value
+        feedback: Another sample could show a value outside the range. It is not a guarantee.
+      - id: c
+        correct: false
+        content:
+        - type: paragraph
+          text: Values from 41% to 49% are plausible for the drivers in the sample, but none is certain.
+        trap: wrong-subject
+        feedback: The percent in the sample is known to be 45%. The range is about all the drivers of the country.
+      - id: d
+        correct: false
+        content:
+        - type: paragraph
+          text: It is plausible that the whole country's figure is within 4 drivers of the 45% found.
+        trap: margin-misused
+        feedback: The margin is 4 percentage points of all the drivers, not 4 drivers.
+    explanation:
+    - type: paragraph
+      text: The range holds the plausible values for the whole population.
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: sat_math._w_pda_06:s36
+  - id: sat-m-pda-06-s37
+    rev: 1
+    difficulty: medium
+    est_seconds: 80
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: paragraph
+      text: A school has 3,000 students. In a random sample of them, the mean number of hours of volunteer work last year was 6.4, with a margin of error of 0.4 hour.
+    - type: paragraph
+      text: The greatest plausible total number of volunteer hours for all the students is how much more than the smallest plausible total?
+    answer:
+      kind: numeric
+      accept:
+      - '2400'
+      tolerance: null
+      entry: sat
+      unit: null
+      near:
+      - value: '1200'
+        trap: margin-misused
+        feedback: This is the margin times the students, half the distance between the two totals.
+      - value: '0.8'
+        feedback: This is the difference of the two means. Multiply it by the number of students.
+      - value: '20400'
+        feedback: This is the greatest plausible total.
+    explanation:
+    - type: paragraph
+      text: The means run from 6.0 to 6.8, a difference of 0.8 hour for each of 3,000 students.
+    - type: math-display
+      tex: 0.8 \cdot 3000 = 2400
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: sat_math._w_pda_06:s37
+  - id: sat-m-pda-06-s38
+    rev: 1
+    difficulty: medium
+    est_seconds: 60
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: paragraph
+      text: 'A report says: "We estimate that 30% of the city''s workers bring lunch from home. The margin of error is 3 percentage points."'
+    - type: paragraph
+      text: What does the margin of error tell the reader?
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+      - id: a
+        correct: true
+        content:
+        - type: paragraph
+          text: Figures within 3 points of 30% are plausible for all the city's workers.
+        feedback: It says how far from the estimate the true percent could plausibly be.
+      - id: b
+        correct: false
+        content:
+        - type: paragraph
+          text: About 3% of the workers who were asked may have given a wrong answer.
+        feedback: A margin of error is not a count of mistakes.
+      - id: c
+        correct: false
+        content:
+        - type: paragraph
+          text: 3% of the city's workers were left out of the sample.
+        feedback: Far more than 3% are usually left out of a sample.
+      - id: d
+        correct: false
+        content:
+        - type: paragraph
+          text: It is plausible that only about 3% of all the city's workers bring lunch from home.
+        trap: margin-misused
+        feedback: 3 is how far the true percent may plausibly be from 30%. It is not the percent itself.
+    explanation:
+    - type: paragraph
+      text: The margin of error measures the uncertainty that comes from using a sample.
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: blind
+  - id: sat-m-pda-06-s39
+    rev: 1
+    difficulty: medium
+    est_seconds: 70
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: table
+      columns:
+      - Random sample
+      - Commuters asked
+      - Standard deviation of commute times (minutes)
+      rows:
+      - - J
+        - '100'
+        - '4'
+      - - K
+        - '400'
+        - '12'
+      - - L
+        - '400'
+        - '4'
+      - - M
+        - '100'
+        - '12'
+    - type: paragraph
+      text: Each sample was drawn from the commuters of one city to estimate their mean commute time. A larger standard deviation means the times are more spread out. Which sample most likely gives the smallest margin of error?
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+      - id: a
+        correct: true
+        content:
+        - type: paragraph
+          text: Sample L
+        feedback: It is one of the large samples, and its times sit close together. Both shrink the margin.
+      - id: b
+        correct: false
+        content:
+        - type: paragraph
+          text: Sample J
+        feedback: Its times sit close together, but sample L asked four times as many.
+      - id: c
+        correct: false
+        content:
+        - type: paragraph
+          text: Sample K
+        feedback: It is large, but its times are far more spread out than sample L's.
+      - id: d
+        correct: false
+        content:
+        - type: paragraph
+          text: Sample M
+        feedback: A small sample with spread-out times gives the largest margin of the four.
+    explanation:
+    - type: paragraph
+      text: A larger sample and a smaller spread both make the margin of error smaller. Sample L has both.
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: sat_math._w_pda_06:s39
+  - id: sat-m-pda-06-s40
+    rev: 1
+    difficulty: medium
+    est_seconds: 90
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: figure
+      src: figures/sizes.svg
+      sha256: 954e3bf3aff21d66f42cb3330bde2bf61fbb9d1c8d6274b914c24a533386494c
+      alt: Line graph of the margin of error a polling group expects for five sample sizes.
+      long_description: 'Horizontal axis: People in the random sample. Vertical axis: Margin of error (percentage points). Margin by people in the random sample: 100: 10; 200: 7; 400: 5; 800: 3.5; 1600: 2.5.'
+    - type: paragraph
+      text: A group wants its plausible range, from one margin of error below the estimate to one above it, to be no more than 10 percentage points wide. What is the smallest sample size in the graph that does this?
+    answer:
+      kind: numeric
+      accept:
+      - '400'
+      tolerance: null
+      entry: sat
+      unit: null
+      near:
+      - value: '100'
+        feedback: Here the margin is 10, so the range is 20 points wide.
+      - value: '200'
+        feedback: A margin of 7 gives a range 14 points wide.
+      - value: '800'
+        feedback: This works, but 400 people already give a width of exactly 10.
+    explanation:
+    - type: paragraph
+      text: The range is two margins wide, so the margin may be at most 5 points.
+    - type: paragraph
+      text: The graph first shows 5 at 400 people.
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: sat_math._w_pda_06:s40
+  - id: sat-m-pda-06-s41
+    rev: 1
+    difficulty: medium
+    est_seconds: 90
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: table
+      columns:
+      - Pets in the household
+      - Households in the sample
+      rows:
+      - - '0'
+        - '12'
+      - - '1'
+        - '16'
+      - - '2'
+        - '8'
+      - - '3'
+        - '4'
+    - type: paragraph
+      text: The table shows a random sample of 40 of the 900 households of a town. Based on the sample, about how many pets do all the households of the town have together?
+    answer:
+      kind: numeric
+      accept:
+      - '990'
+      tolerance: null
+      entry: sat
+      unit: null
+      near:
+      - value: '1350'
+        feedback: This takes 1.5, the middle of the first column, as the mean. Weigh each row by its households.
+      - value: '630'
+        feedback: This estimates the households with at least one pet, not the pets.
+      - value: '44'
+        feedback: This is the number of pets in the 40 sampled households.
+    explanation:
+    - type: paragraph
+      text: The 40 households have \(16 + 2 \cdot 8 + 3 \cdot 4 = 44\) pets, a mean of \(1.1\).
+    - type: math-display
+      tex: 1.1 \cdot 900 = 990
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: sat_math._w_pda_06:s41
+  - id: sat-m-pda-06-s42
+    rev: 1
+    difficulty: medium
+    est_seconds: 90
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: paragraph
+      text: A random sample of the residents of a town of 9,000 gives an estimate that 30% support a new trail, with a margin of error of 5 percentage points. A student finds the greatest plausible number of supporters in three steps.
+    - type: paragraph
+      text: 'Step 1: 30% of 9,000 is 2,700.'
+    - type: paragraph
+      text: 'Step 2: 5% of 2,700 is 135.'
+    - type: paragraph
+      text: 'Step 3: 2,700 plus 135 is 2,835.'
+    - type: paragraph
+      text: Which is the first step that is wrong?
+    answer:
+      kind: choice
+      order: fixed
+      options:
+      - id: a
+        correct: false
+        content:
+        - type: paragraph
+          text: Step 1
+        feedback: 30% of 9,000 is 2,700, the estimated number.
+      - id: b
+        correct: true
+        content:
+        - type: paragraph
+          text: Step 2
+        feedback: The margin is 5 points of the 9,000 residents, which is 450, not 5% of 2,700.
+      - id: c
+        correct: false
+        content:
+        - type: paragraph
+          text: Step 3
+        feedback: Adding is right here. The number being added went wrong earlier.
+      - id: d
+        correct: false
+        content:
+        - type: paragraph
+          text: No step is wrong
+        trap: margin-misused
+        feedback: The greatest plausible percent is 35%, and 35% of 9,000 is 3,150.
+    explanation:
+    - type: paragraph
+      text: 'The margin of 5 points applies to the percent: \(30 + 5 = 35\), and \(0.35 \cdot 9000 = 3150\).'
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: sat_math._w_pda_06:s42
+  - id: sat-m-pda-06-s43
+    rev: 1
+    difficulty: medium
+    est_seconds: 75
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: paragraph
+      text: In a random sample of the subscribers of a magazine, 36 people read it on paper. This led to an estimate that 24% of all subscribers read it on paper.
+    - type: paragraph
+      text: How many subscribers were in the sample?
+    answer:
+      kind: numeric
+      accept:
+      - '150'
+      tolerance: null
+      entry: sat
+      unit: null
+      near:
+      - value: '8.64'
+        feedback: This takes 24% of 36. The 36 readers are 24% of the sample.
+      - value: '47.4'
+        feedback: This divides 36 by 0.76. The 36 are the 24%, not the rest.
+      - value: '60'
+        feedback: This adds 24 to 36.
+    explanation:
+    - type: paragraph
+      text: '36 is 24% of the sample:'
+    - type: math-display
+      tex: 36 \div 0.24 = 150
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: sat_math._w_pda_06:s43
+  - id: sat-m-pda-06-s44
+    rev: 1
+    difficulty: medium
+    est_seconds: 70
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: paragraph
+      text: A random sample of 200 of a county's adults gave an estimate of 36% who fish, with a margin of error of 7 percentage points. A new random sample of 800 of the county's adults is asked the same question.
+    - type: paragraph
+      text: Which result is the most likely for the new sample?
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+      - id: a
+        correct: true
+        content:
+        - type: paragraph
+          text: An estimate near 36% and a margin near 3.5 points
+        feedback: The share stays about the same, and four times the people give a smaller margin.
+      - id: b
+        correct: false
+        content:
+        - type: paragraph
+          text: Nearly 36% once more, but a margin near 14 points
+        feedback: A larger sample makes the margin smaller, not larger.
+      - id: c
+        correct: false
+        content:
+        - type: paragraph
+          text: About 72%, with a margin near 3.5 points
+        feedback: Asking more people does not raise the share who fish.
+      - id: d
+        correct: false
+        content:
+        - type: paragraph
+          text: Roughly 72% together with a margin near 14 points
+        feedback: A larger sample keeps the share about the same and shrinks the margin.
+    explanation:
+    - type: paragraph
+      text: A larger random sample estimates the same percent, more closely.
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: sat_math._w_pda_06:s44
+  - id: sat-m-pda-06-s45
+    rev: 1
+    difficulty: hard
+    est_seconds: 100
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: paragraph
+      text: A city has 20,000 registered voters. A random sample of them gives an estimate that 58% support a new pool, with a margin of error of 3 percentage points. Every voter either supports it or opposes it.
+    - type: paragraph
+      text: By at least how many voters is it plausible that supporters outnumber opponents? Give the smallest plausible difference.
+    answer:
+      kind: numeric
+      accept:
+      - '2000'
+      tolerance: null
+      entry: sat
+      unit: null
+      near:
+      - value: '3200'
+        feedback: This uses the estimates, 58% and 42%, without the margin.
+      - value: '1000'
+        feedback: This compares the 55% with one half. The opponents are 45%, and the two sides differ by twice that many.
+      - value: '2600'
+        trap: margin-misused
+        feedback: This lowers the supporters by 3 points but leaves the opponents at 42%. They add to 100%.
+    explanation:
+    - type: paragraph
+      text: The smallest plausible support is 55%, and then 45% oppose.
+    - type: math-display
+      tex: (0.55 - 0.45) \cdot 20000 = 2000
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: sat_math._w_pda_06:s45
+  - id: sat-m-pda-06-s46
+    rev: 1
+    difficulty: hard
+    est_seconds: 90
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: table
+      columns:
+      - Group
+      - Estimated percent who cook daily
+      - Margin of error (percentage points)
+      rows:
+      - - Under 30
+        - '44'
+        - '3'
+      - - 30 and over
+        - '57'
+        - '4'
+    - type: paragraph
+      text: The groups were sampled at random. What is the greatest plausible difference, in percentage points, between the percents for all people in the two groups?
+    answer:
+      kind: numeric
+      accept:
+      - '20'
+      tolerance: null
+      entry: sat
+      unit: null
+      near:
+      - value: '13'
+        feedback: This is the difference of the estimates. Move each as far apart as its margin allows.
+      - value: '17'
+        feedback: This adds one margin only. Both ends move.
+      - value: '14'
+        trap: margin-misused
+        feedback: This takes the margins' difference, 1, and adds it. The margins widen the gap together.
+    explanation:
+    - type: paragraph
+      text: The farthest apart are 41 and 61.
+    - type: math-display
+      tex: 61 - 41 = 20
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: sat_math._w_pda_06:s46
+  - id: sat-m-pda-06-s47
+    rev: 1
+    difficulty: hard
+    est_seconds: 90
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: paragraph
+      text: A random sample gives an estimate that 53% of a county's adults recycle paper. A report will say that a majority recycle only if every plausible value is above 50%.
+    - type: paragraph
+      text: What is the greatest whole-number margin of error, in percentage points, that still lets the report say so?
+    answer:
+      kind: numeric
+      accept:
+      - '2'
+      tolerance: null
+      entry: sat
+      unit: null
+      near:
+      - value: '3'
+        feedback: With a margin of 3 the range starts at 50%, which is not above 50%.
+      - value: '5'
+        feedback: This takes the margin to be the whole width of the range. The margin is the distance on each side of 53%.
+    explanation:
+    - type: paragraph
+      text: The lower end is \(53 - m\), and \(53 - m > 50\) means \(m < 3\).
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: sat_math._w_pda_06:s47
+  - id: sat-m-pda-06-s48
+    rev: 1
+    difficulty: hard
+    est_seconds: 100
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: paragraph
+      text: A region has 1,200 farms. From a random sample of them, the total number of fruit trees on all farms is plausibly from 45,600 to 50,400. These ends come from the mean number of trees per farm, one margin of error below and above its estimate.
+    - type: paragraph
+      text: What is the margin of error of the mean number of trees per farm?
+    answer:
+      kind: numeric
+      accept:
+      - '2'
+      tolerance: null
+      entry: sat
+      unit: null
+      near:
+      - value: '2400'
+        trap: margin-misused
+        feedback: This is the margin for the total. Divide it by the number of farms.
+      - value: '4'
+        trap: margin-misused
+        feedback: This is the width of the range of means. The margin is half of it.
+      - value: '40'
+        feedback: This is the estimated mean.
+    explanation:
+    - type: paragraph
+      text: The means run from \(45600 \div 1200 = 38\) to \(50400 \div 1200 = 42\).
+    - type: math-display
+      tex: \frac{42 - 38}{2} = 2
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: sat_math._w_pda_06:s48
+  - id: sat-m-pda-06-s49
+    rev: 1
+    difficulty: hard
+    est_seconds: 110
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: table
+      columns:
+      - Kind of worker
+      - Workers in the company
+      - Percent of a random sample who drive to work
+      rows:
+      - - Office
+        - '900'
+        - 25%
+      - - Field
+        - '300'
+        - 65%
+    - type: paragraph
+      text: Based on the samples, what percent of all the company's workers drive to work?
+    answer:
+      kind: numeric
+      accept:
+      - '35'
+      tolerance: null
+      entry: sat
+      unit: null
+      near:
+      - value: '45'
+        feedback: This averages 25 and 65. There are three times as many office workers.
+      - value: '55'
+        feedback: This weighs the groups the wrong way around.
+      - value: '420'
+        feedback: This is the number of workers who drive. Divide it by all 1,200.
+    explanation:
+    - type: paragraph
+      text: \(225\) office workers and \(195\) field workers drive.
+    - type: math-display
+      tex: \frac{420}{1200} = 35\%
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: sat_math._w_pda_06:s49
+  - id: sat-m-pda-06-s50
+    rev: 1
+    difficulty: hard
+    est_seconds: 100
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: paragraph
+      text: A random sample of a union's members gives an estimate that 62% favor a change, with a margin of error of 8 percentage points. A much larger random sample gives the same estimate, with a margin of error of 3 percentage points.
+    - type: paragraph
+      text: How many whole-number percents are plausible by the first sample but not by the second?
+    answer:
+      kind: numeric
+      accept:
+      - '10'
+      tolerance: null
+      entry: sat
+      unit: null
+      near:
+      - value: '5'
+        feedback: This counts one side only. The first range reaches farther both below and above.
+      - value: '17'
+        feedback: This counts every whole percent in the first range.
+      - value: '16'
+        feedback: This is the width of the first range.
+    explanation:
+    - type: paragraph
+      text: The first range is 54% to 70% and the second is 59% to 65%.
+    - type: paragraph
+      text: 'The values 54 to 58 and 66 to 70 are only in the first: \(5 + 5 = 10\).'
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: sat_math._w_pda_06:s50
+  - id: sat-m-pda-06-s51
+    rev: 1
+    difficulty: medium
+    est_seconds: 90
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: paragraph
+      text: A garden will be built if at least 3,000 of a district's 5,500 residents would use it. In a random sample, 60% said they would, with a margin of error of 4 percentage points.
+    - type: paragraph
+      text: Which conclusion is best supported?
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+      - id: a
+        correct: false
+        content:
+        - type: paragraph
+          text: The data do not show whether 3,000 or more would use it.
+        feedback: Plausible numbers run from 3,080 to 3,520, and all of them are above 3,000.
+      - id: b
+        correct: true
+        content:
+        - type: paragraph
+          text: At least 3,000 would use it, since even 56% of 5,500 is 3,080.
+        feedback: The lowest plausible number is still above 3,000.
+      - id: c
+        correct: false
+        content:
+        - type: paragraph
+          text: Exactly 3,300 would use it, since 60% of 5,500 is 3,300.
+        trap: exact-value
+        feedback: 3,300 is only the estimate. Plausible numbers run from 3,080 to 3,520.
+      - id: d
+        correct: false
+        content:
+        - type: paragraph
+          text: The data do not show whether more than half of the residents would use it.
+        feedback: They do show that, since every plausible share, from 56% to 64%, is above one half.
+    explanation:
+    - type: paragraph
+      text: The plausible shares run from 56% to 64%, which is 3,080 to 3,520 residents. All of these reach 3,000.
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: sat_math._w_pda_06:s51
+  - id: sat-m-pda-06-s52
+    rev: 1
+    difficulty: hard
+    est_seconds: 100
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: table
+      columns:
+      - Random sample
+      - Percent who own a bike lock
+      - Margin of error (percentage points)
+      rows:
+      - - First
+        - 57%
+        - '6'
+      - - Second
+        - 52%
+        - '2'
+    - type: paragraph
+      text: Both samples were drawn from the adults of one city. What is the least percent that is plausible for all adults of the city by both samples?
+    answer:
+      kind: numeric
+      accept:
+      - '51'
+      tolerance: null
+      entry: sat
+      unit: null
+      near:
+      - value: '50'
+        feedback: This is the least by the second sample, the one with the smaller margin. The first sample does not allow it.
+      - value: '52'
+        feedback: This is the second estimate. A lower percent is plausible by both samples.
+      - value: '54'
+        feedback: This is the greatest percent plausible by both samples. The question asks for the least.
+    explanation:
+    - type: paragraph
+      text: The ranges are 51% to 63% and 50% to 54%.
+    - type: paragraph
+      text: They share 51% to 54%, so the least is 51%.
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: sat_math._w_pda_06:s52
+  - id: sat-m-pda-06-s53
+    rev: 1
+    difficulty: hard
+    est_seconds: 100
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: paragraph
+      text: A hatchery released 45 tagged fish into a lake that already held some untagged fish of the same kind. Later, a random sample of 60 fish of that kind from the lake included 9 tagged ones.
+    - type: paragraph
+      text: Based on the sample, how many untagged fish of that kind are in the lake?
+    answer:
+      kind: numeric
+      accept:
+      - '255'
+      tolerance: null
+      entry: sat
+      unit: null
+      near:
+      - value: '300'
+        feedback: This estimates all the fish of that kind. Take away the 45 tagged ones.
+      - value: '51'
+        feedback: This is the number of untagged fish in the sample.
+      - value: '345'
+        feedback: This adds the tagged fish to the total. They are already in it.
+    explanation:
+    - type: paragraph
+      text: \(\frac{9}{60} = 0.15\) of the sample is tagged, so there are about \(45 \div 0.15 = 300\) fish.
+    - type: math-display
+      tex: 300 - 45 = 255
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: sat_math._w_pda_06:s53
+  - id: sat-m-pda-06-s54
+    rev: 1
+    difficulty: hard
+    est_seconds: 100
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: paragraph
+      text: A co-op has 1,000 members. A random sample of 200 of them was asked a yes-or-no question, and 130 said yes.
+    - type: paragraph
+      text: If all members answer the question as they would have answered the survey, which number of yes answers is impossible?
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+      - id: a
+        correct: true
+        content:
+        - type: paragraph
+          text: '950'
+        feedback: 70 members have already said no, so at most 930 can say yes.
+      - id: b
+        correct: false
+        content:
+        - type: paragraph
+          text: '130'
+        feedback: This would mean that all 800 others say no. It is unlikely but possible.
+      - id: c
+        correct: false
+        content:
+        - type: paragraph
+          text: '700'
+        feedback: This is possible, and it is near the sample's 65%.
+      - id: d
+        correct: false
+        content:
+        - type: paragraph
+          text: '900'
+        feedback: 'This is possible: 770 of the other 800 would say yes.'
+    explanation:
+    - type: paragraph
+      text: The sample already holds 130 yes and 70 no answers. So the total of yes answers is from 130 to 930.
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: sat_math._w_pda_06:s54
+  - id: sat-m-pda-06-s55
+    rev: 1
+    difficulty: hard
+    est_seconds: 100
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: paragraph
+      text: A tenants' group has 640 members. In a random sample of 80 of them, 60 said they rent by the month. Suppose that every member answers the same question, and the sampled members answer as they did before.
+    - type: paragraph
+      text: The greatest possible number of members who could say they do not rent by the month is how much greater than the best estimate of that number, based on the sample?
+    answer:
+      kind: numeric
+      accept:
+      - '420'
+      tolerance: null
+      entry: sat
+      unit: null
+      near:
+      - value: '580'
+        feedback: This is the greatest possible number. Subtract the estimate from it.
+      - value: '160'
+        feedback: This is the estimate, a quarter of 640. The question asks how far the greatest possible number is above it.
+      - value: '400'
+        feedback: This takes all 80 sampled members out of the greatest number. The 20 who said no still count.
+    explanation:
+    - type: paragraph
+      text: The estimate is \(\frac{1}{4} \cdot 640 = 160\). Only the 60 who said yes are sure not to say no, so as many as 580 could.
+    - type: math-display
+      tex: 580 - 160 = 420
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: sat_math._w_pda_06:s55
+  - id: sat-m-pda-06-s56
+    rev: 1
+    difficulty: hard
+    est_seconds: 90
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: paragraph
+      text: A random sample gives an estimate that 36% of a town's residents use its trails, with a margin of error of 4 percentage points. By this, the smallest plausible number of residents who use the trails is 5,760.
+    - type: paragraph
+      text: What is the number of residents of the town?
+    answer:
+      kind: numeric
+      accept:
+      - '18000'
+      tolerance: null
+      entry: sat
+      unit: null
+      near:
+      - value: '16000'
+        feedback: This takes 5,760 to be 36% of the town. It is the lower end, 32%.
+      - value: '14400'
+        trap: margin-misused
+        feedback: This takes 5,760 to be 40%, the upper end.
+      - value: '144000'
+        trap: margin-misused
+        feedback: This divides by the margin, 4%.
+    explanation:
+    - type: paragraph
+      text: The lower end is \(36 - 4 = 32\) percent.
+    - type: math-display
+      tex: 5760 \div 0.32 = 18000
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: sat_math._w_pda_06:s56
+  - id: sat-m-pda-06-s57
+    rev: 1
+    difficulty: hard
+    est_seconds: 110
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: paragraph
+      text: A center has 12,000 members. From a random sample of 400 of them, the number of all members who swim is plausibly from 4,440 to 5,160, one margin of error below and above the estimate.
+    - type: paragraph
+      text: How many of the 400 members in the sample said that they swim?
+    answer:
+      kind: numeric
+      accept:
+      - '160'
+      tolerance: null
+      entry: sat
+      unit: null
+      near:
+      - value: '4800'
+        feedback: This is the estimate for all members. Scale it to the 400 sampled.
+      - value: '148'
+        feedback: This uses the lower end. The sample's share is the estimate, the middle.
+      - value: '40'
+        feedback: This is the estimated percent.
+    explanation:
+    - type: paragraph
+      text: The estimate is the middle, 4,800 of 12,000, or 40%.
+    - type: math-display
+      tex: 0.4 \cdot 400 = 160
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: sat_math._w_pda_06:s57
+  - id: sat-m-pda-06-s58
+    rev: 1
+    difficulty: hard
+    est_seconds: 120
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: figure
+      src: figures/clubs.svg
+      sha256: 119d86eb5f1033dc3d34d517710c3df8c6aba9386951ffe709f87b166e23d08c
+      alt: Bar graph of the percent who joined a club in a random sample from each of two classes.
+      long_description: 'Horizontal axis: Class. Vertical axis: Percent who joined. Percent by class: First: 70; Second: 40.'
+    - type: table
+      columns:
+      - Class
+      - Students
+      rows:
+      - - First
+        - '200'
+      - - Second
+        - '500'
+    - type: paragraph
+      text: Based on the samples, about how many students in the two classes together have joined a club?
+    answer:
+      kind: numeric
+      accept:
+      - '340'
+      tolerance: null
+      entry: sat
+      unit: null
+      near:
+      - value: '385'
+        feedback: This averages 70% and 40% and takes it of 700. The second class is much larger.
+      - value: '430'
+        feedback: This puts each percent on the other class.
+      - value: '110'
+        feedback: This adds the two percents. Turn each into students.
+    explanation:
+    - type: paragraph
+      text: \(0.7 \cdot 200 = 140\) and \(0.4 \cdot 500 = 200\).
+    - type: math-display
+      tex: 140 + 200 = 340
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: sat_math._w_pda_06:s58
+  - id: sat-m-pda-06-s59
+    rev: 1
+    difficulty: hard
+    est_seconds: 100
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: table
+      columns:
+      - School
+      - Students
+      - Percent of a random sample who bike
+      rows:
+      - - P
+        - 1,200
+        - 35%
+      - - Q
+        - '800'
+        - 50%
+    - type: paragraph
+      text: Each estimate has a margin of error of 5 percentage points. What is the greatest plausible number of students at the two schools together who bike?
+    answer:
+      kind: numeric
+      accept:
+      - '920'
+      tolerance: null
+      entry: sat
+      unit: null
+      near:
+      - value: '820'
+        feedback: This uses the estimates without the margins.
+      - value: '825'
+        trap: margin-misused
+        feedback: This adds 5 to the estimated total. The margin is in percentage points of each school.
+      - value: '720'
+        feedback: This is the smallest plausible number.
+    explanation:
+    - type: paragraph
+      text: The upper ends are 40% and 55%.
+    - type: math-display
+      tex: 0.40 \cdot 1200 + 0.55 \cdot 800 = 920
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: sat_math._w_pda_06:s59
+  - id: sat-m-pda-06-s60
+    rev: 1
+    difficulty: hard
+    est_seconds: 120
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: table
+      columns:
+      - Household
+      - Has a dog
+      - No dog
+      rows:
+      - - With a yard
+        - '60'
+        - '60'
+      - - Without a yard
+        - '10'
+        - '70'
+    - type: paragraph
+      text: The table shows a random sample of 200 of a town's 5,000 households. The margin of error for the percent of all households with a dog is 4 percentage points. What is the smallest plausible number of the town's households with no dog?
+    answer:
+      kind: numeric
+      accept:
+      - '3050'
+      tolerance: null
+      entry: sat
+      unit: null
+      near:
+      - value: '3450'
+        feedback: This takes the smallest number with a dog from 5,000. That leaves the greatest number without one.
+      - value: '3250'
+        feedback: This uses the estimate, 65%, without the margin.
+      - value: '1550'
+        feedback: This is the smallest plausible number with a dog.
+    explanation:
+    - type: paragraph
+      text: \(70\) of \(200\) have a dog, \(35\%\), so at most \(39\%\) of all households do.
+    - type: math-display
+      tex: (1 - 0.39) \cdot 5000 = 3050
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: sat_math._w_pda_06:s60
+  - id: sat-m-pda-06-s61
+    rev: 1
+    difficulty: medium
+    est_seconds: 90
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: table
+      columns:
+      - Week
+      - Containers checked
+      - Percent damaged
+      - Margin of error (percentage points)
+      rows:
+      - - First
+        - 5,000
+        - 8%
+        - '1'
+      - - Second
+        - 5,000
+        - 11%
+        - '1'
+    - type: paragraph
+      text: Each week a random sample of the containers stored in a port was checked. No containers were added or removed. Which conclusion is best supported?
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+      - id: a
+        correct: false
+        content:
+        - type: paragraph
+          text: A difference this small between samples is ordinary, as it is only 3 percentage points.
+        trap: ignore-overlap
+        feedback: 3 points is more than the two margins together, so the ranges do not meet.
+      - id: b
+        correct: false
+        content:
+        - type: paragraph
+          text: The second sample, being newer, shows that the first week's estimate was wrong.
+        feedback: Both estimates can be good ones, since each is about its own week.
+      - id: c
+        correct: true
+        content:
+        - type: paragraph
+          text: Damage rose during the week, since the two ranges do not meet.
+        feedback: The first range is 7% to 9% and the second is 10% to 12%.
+      - id: d
+        correct: false
+        content:
+        - type: paragraph
+          text: The two weeks cannot be compared, since they may not have checked the same containers.
+        feedback: Both are random samples of the same containers, so their estimates can be compared.
+    explanation:
+    - type: paragraph
+      text: The first week's plausible values are 7% to 9%, and the second week's are 10% to 12%. No value is in both, so a real rise is supported.
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: sat_math._w_pda_06:s61

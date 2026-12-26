@@ -1,0 +1,48 @@
+schema_version: 1
+id: light
+kind: geometry
+title: Two sightings of the top of a lighthouse
+scale: 19
+points:
+- id: A
+  x: 0
+  y: 0
+  label: A
+- id: B
+  x: 12
+  y: 0
+  label: B
+- id: F
+  x: 18
+  y: 0
+  label: F
+- id: T
+  x: 18
+  y: '10.3923'
+  label: T
+segments:
+- from: A
+  to: B
+  label: '12'
+  side: right
+- from: B
+  to: F
+- from: F
+  to: T
+- from: T
+  to: A
+- from: T
+  to: B
+angles:
+- at: A
+  from: F
+  to: T
+  label: 30°
+- at: B
+  from: F
+  to: T
+  label: 60°
+- at: F
+  from: B
+  to: T
+  right: true

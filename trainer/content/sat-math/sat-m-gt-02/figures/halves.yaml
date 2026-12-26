@@ -1,0 +1,41 @@
+schema_version: 1
+id: halves
+kind: geometry
+title: Segments that cut each other in half
+scale: 24
+points:
+- id: E
+  x: 0
+  y: 0
+  label: E
+- id: A
+  x: '-5.196'
+  y: '3'
+  label: A
+- id: B
+  x: '3.8'
+  y: '3.249'
+  label: B
+- id: C
+  x: '5.196'
+  y: '-3'
+  label: C
+- id: D
+  x: '-3.8'
+  y: '-3.249'
+  label: D
+segments:
+- from: A
+  to: B
+  label: '9'
+  side: left
+- from: A
+  to: E
+- from: B
+  to: E
+- from: E
+  to: C
+- from: E
+  to: D
+- from: C
+  to: D

@@ -7,7 +7,7 @@ key_idea:
   - type: paragraph
     text: 'First ask what group the estimate is about: the whole group the random sample came from. Write the range, estimate minus margin to estimate plus margin. Its values are plausible for that group’s percent or mean, not certain, and they say nothing about single members.'
   - type: paragraph
-    text: 'For a count, apply the margin to the percent or mean first, then multiply by the size of the group. A range that crosses a line such as one half, or a gap smaller than the margins, settles nothing. A range wholly on one side, or a gap wider than both margins together, does. A larger random sample gives a smaller margin.'
+    text: 'For a count, apply the margin to the percent or mean first, then multiply by the size of the group. A range that crosses a line such as one half, or a gap smaller than the margins, settles nothing. A range wholly on one side, or a gap wider than both margins together, does. A larger random sample gives a smaller margin, and so do values that are less spread out.'
 worked:
   - prompt:
       - type: paragraph
@@ -30,6 +30,179 @@ worked:
       - do: [{type: paragraph, text: 'Rule out choice 4. South’s range stops at 50%.'}]
         why: 'No value above 50% is plausible for South.'
     answer: [{type: paragraph, text: 'Choice 2.'}]
+more:
+- level: easy
+  prompt:
+  - type: paragraph
+    text: In a random sample of 50 members of a zoo, 30 bought food on their last visit. The margin of error for the percent of all members is 6 percentage points. What is the plausible range for that percent?
+  - type: paragraph
+    text: 1. 24% to 36%
+  - type: paragraph
+    text: 2. 54% to 66%
+  - type: paragraph
+    text: 3. 57% to 63%
+  - type: paragraph
+    text: 4. 30% to 36%
+  steps:
+  - do:
+    - type: paragraph
+      text: The estimate is 30 of 50, which is 60%.
+    why: Turn the count into a percent first.
+  - do:
+    - type: paragraph
+      text: One margin each side gives 54% to 66%, choice 2.
+    why: The margin is in percentage points.
+  - do:
+    - type: paragraph
+      text: Rule out 24% to 36% and 30% to 36%. They use the count 30 as the percent.
+    why: 30 people are 60% of the sample.
+  - do:
+    - type: paragraph
+      text: Rule out 57% to 63%. It splits the margin in two.
+    why: The whole margin goes on each side.
+  answer:
+  - type: paragraph
+    text: 54% to 66%, choice 2.
+- level: medium
+  prompt:
+  - type: paragraph
+    text: A club has 800 members. In a random sample of 100 of them, 20 said they hold a first-aid certificate. The margin of error for the percent of all members is 6 percentage points. Which number of holders among all members is possible but not plausible?
+  - type: paragraph
+    text: 1. 15
+  - type: paragraph
+    text: 2. 160
+  - type: paragraph
+    text: 3. 400
+  - type: paragraph
+    text: 4. 750
+  steps:
+  - do:
+    - type: paragraph
+      text: Plausible percents run from 14% to 26%, which is 112 to 208 members.
+    why: Apply the margin to the percent, then take that percent of 800.
+  - do:
+    - type: paragraph
+      text: 'Possible is wider: 20 holders and 80 others are already known, so from 20 to 720.'
+    why: The sampled members are members too.
+  - do:
+    - type: paragraph
+      text: '400 is possible and lies far above 208: choice 3.'
+    why: It could be true, but the sample gives no reason to expect it.
+  - do:
+    - type: paragraph
+      text: Rule out 15 and 750. Each contradicts answers already given.
+    why: At least 20 hold one, and at least 80 do not.
+  - do:
+    - type: paragraph
+      text: Rule out 160. It is 20% of 800, the best estimate.
+    why: The estimate is as plausible as a value gets.
+  answer:
+  - type: paragraph
+    text: 400, choice 3.
+- level: hard
+  prompt:
+  - type: paragraph
+    text: School P has 2,000 students, and school Q has 500. From random samples, the percent who play in an orchestra is estimated as 20% at P and 40% at Q, with margins of error of 3 and 5 percentage points. Which statement about the numbers of students who play is best supported?
+  - type: paragraph
+    text: 1. More students play at Q, as its percent is greater
+  - type: paragraph
+    text: 2. About the same number play at each school
+  - type: paragraph
+    text: 3. The margins differ, so the numbers cannot be compared
+  - type: paragraph
+    text: 4. Plausibly more students play at P than at Q
+  steps:
+  - do:
+    - type: paragraph
+      text: At P the range is 17% to 23% of 2,000, which is 340 to 460 students.
+    why: Turn each range of percents into a range of students.
+  - do:
+    - type: paragraph
+      text: At Q the range is 35% to 45% of 500, which is 175 to 225 students.
+    why: Each percent has its own school.
+  - do:
+    - type: paragraph
+      text: Every number for P is above every number for Q, so choice 4 holds.
+    why: The ranges do not meet.
+  - do:
+    - type: paragraph
+      text: Rule out choices 1 and 2. They compare or blur percents of unlike schools.
+    why: A greater percent of a small school can be fewer students.
+  - do:
+    - type: paragraph
+      text: Rule out choice 3. Ranges can be compared whatever their margins.
+    why: Each margin only sets the width of its own range.
+  answer:
+  - type: paragraph
+    text: Choice 4.
+- level: hard
+  prompt:
+  - type: paragraph
+    text: A full count last year showed that 52% of a college's students used a skateboard to get to class. This year a random sample gives an estimate of 45%, with a margin of error of 4 percentage points. Which statement is best supported?
+  - type: paragraph
+    text: 1. The share of skateboard users is plausibly lower
+  - type: paragraph
+    text: 2. The share has not changed, as 45% is close to 52%
+  - type: paragraph
+    text: 3. Exactly 7 points fewer students use one this year
+  - type: paragraph
+    text: 4. Last year's figure also needs a margin of error of 4 points
+  steps:
+  - do:
+    - type: paragraph
+      text: This year's range is 41% to 49%.
+    why: Only the sample has a margin.
+  - do:
+    - type: paragraph
+      text: 'Last year''s 52% was counted, and it lies above the whole range: choice 1.'
+    why: No plausible value reaches last year's share.
+  - do:
+    - type: paragraph
+      text: Rule out choice 2. A gap of 7 is more than the margin of 4.
+    why: Closeness is judged against the margin.
+  - do:
+    - type: paragraph
+      text: Rule out choice 3. 45% is an estimate.
+    why: The true drop could be a little more or less than 7 points.
+  - do:
+    - type: paragraph
+      text: Rule out choice 4. Last year everyone was counted.
+    why: A margin belongs to a sample.
+  answer:
+  - type: paragraph
+    text: Choice 1.
+- level: medium
+  prompt:
+  - type: paragraph
+    text: Town A has 5,000 adults and town B has 500,000. In each, a random sample of 400 adults is asked the same question, and in each, 30% say yes. Which statement is most likely true?
+  - type: paragraph
+    text: 1. Town A's margin of error is far smaller
+  - type: paragraph
+    text: 2. Town B's margin of error is far smaller
+  - type: paragraph
+    text: 3. Neither estimate has a margin of error
+  - type: paragraph
+    text: 4. The two margins of error are about the same
+  steps:
+  - do:
+    - type: paragraph
+      text: Both samples are random, of the same size, with the same share of yes answers.
+    why: These are what set a margin.
+  - do:
+    - type: paragraph
+      text: So the margins are about the same, choice 4.
+    why: The size of the town barely matters when the sample is a small part of it.
+  - do:
+    - type: paragraph
+      text: Rule out choices 1 and 2. They let the size of the town set the margin.
+    why: What counts is how many were asked.
+  - do:
+    - type: paragraph
+      text: Rule out choice 3. Both results come from samples.
+    why: Any estimate from a sample has a margin.
+  answer:
+  - type: paragraph
+    text: Choice 4.
 traps:
   - id: exact-value
     wrong: 'Treat the estimate or the ends of the range as certain.'

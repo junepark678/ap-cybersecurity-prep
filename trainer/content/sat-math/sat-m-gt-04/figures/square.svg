@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="359.53" height="359.53" viewBox="0 0 359.53 359.53" role="img" font-family="sans-serif" font-size="14">
+<title>A square inside a circle</title>
+<rect width="359.53" height="359.53" fill="#ffffff"/>
+<g id="frame" data-kind="geometry" data-left="44" data-top="48" data-scale="24" data-xmin="-5.6569" data-ymax="5.6569">
+<text class="title" x="12" y="22" font-weight="bold" fill="#111111">A square inside a circle</text>
+<g class="shapes" stroke="#111111" stroke-width="1.8" fill="none">
+<circle class="round" data-center="Z" cx="179.77" cy="183.77" r="135.77"/>
+<line class="segment" data-from="A" data-to="B" x1="83.77" y1="279.77" x2="275.77" y2="279.77"/>
+<line class="segment" data-from="B" data-to="C" x1="275.77" y1="279.77" x2="275.77" y2="87.77"/>
+<line class="segment" data-from="C" data-to="D" x1="275.77" y1="87.77" x2="83.77" y2="87.77"/>
+<line class="segment" data-from="D" data-to="A" x1="83.77" y1="87.77" x2="83.77" y2="279.77"/>
+</g>
+<g class="labels" fill="#111111" text-anchor="middle">
+<circle class="vertex" data-id="A" cx="83.77" cy="279.77" r="3"/>
+<circle class="vertex" data-id="B" cx="275.77" cy="279.77" r="3"/>
+<circle class="vertex" data-id="C" cx="275.77" cy="87.77" r="3"/>
+<circle class="vertex" data-id="D" cx="83.77" cy="87.77" r="3"/>
+<text class="point-label" data-id="A" x="73.87" y="294.67">A</text>
+<text class="point-label" data-id="B" x="285.67" y="294.67">B</text>
+<text class="point-label" data-id="C" x="285.67" y="82.87">C</text>
+<text class="point-label" data-id="D" x="73.87" y="82.87">D</text>
+<text class="segment-label" data-from="A" data-to="B" x="179.77" y="297.77">8</text>
+</g>
+</g>
+</svg>

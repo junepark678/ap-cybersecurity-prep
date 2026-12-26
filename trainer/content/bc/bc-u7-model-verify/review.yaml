@@ -173,3 +173,49 @@ reviews:
   agrees: true
   note: 'level: hard; solving the linear equation gives y=Ce^(-x)-5x+5, which differentiates to -y-5x.'
   ruling: null
+- item: bc-u7-model-verify-s10
+  rev: 1
+  hash: fcf4333d48fa64599feedc9ae1def4de31c24229720db49a1655c942ba2a52a3
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium; for a fixed shape, surface area scales as V^(2/3), and volume is decreasing.'
+  ruling: null
+- item: bc-u7-model-verify-s13
+  rev: 1
+  hash: fe9b6a2af7d0057c9727d2d23b171612b427b8251c23e7f5d143a723bb6ac29d
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium; differentiation gives y''=-x/y only where y is defined and nonzero, namely -2<x<2.'
+  ruling: null
+- item: bc-u7-model-verify-s16
+  rev: 1
+  hash: 8339ded086b77a820520f696e7e368ffe4be16fb3fa6b56aff97265585ceb980
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium; at the stated minimum x=-1 the slope is 0, but the graph gives y about -0.37,
+    contradicting y''=y.'
+  ruling: null
+- item: bc-u7-model-verify-s09
+  rev: 1
+  hash: a3f4f471e4e92ea342665befdf9f3efec2e739d86ce30d983b787f0fe53da25b
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: easy; at x = 2 the proposed function has y = 3 and y-prime = 4, while 2xy = 12.'
+  ruling: null
+- item: bc-u7-model-verify-s12
+  rev: 1
+  hash: f014bf3ea03c7ae227475b8281fda15c2ed7b276b89c043d575bf6e6760dbcfb
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: easy; differentiating gives -1/(x + c)^2, exactly -y^2 for every c on its domain.'
+  ruling: null

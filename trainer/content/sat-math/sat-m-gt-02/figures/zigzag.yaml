@@ -1,0 +1,56 @@
+schema_version: 1
+id: zigzag
+kind: geometry
+title: A bent path between parallel lines
+scale: 36
+points:
+- id: M1
+  x: 0
+  y: 4
+- id: M2
+  x: 8
+  y: 4
+- id: N1
+  x: 0
+  y: 0
+- id: N2
+  x: 8
+  y: 0
+- id: A
+  x: 1
+  y: 4
+  label: A
+- id: B
+  x: 1
+  y: 0
+  label: B
+- id: V
+  x: '3.11'
+  y: '2.52'
+  label: V
+segments:
+- from: M1
+  to: A
+- from: A
+  to: M2
+- from: N1
+  to: B
+- from: B
+  to: N2
+- from: A
+  to: V
+- from: V
+  to: B
+angles:
+- at: A
+  from: M2
+  to: V
+  label: 35°
+- at: B
+  from: N2
+  to: V
+  label: 50°
+- at: V
+  from: A
+  to: B
+  label: x°

@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="244" viewBox="0 0 400 244" role="img" font-family="sans-serif" font-size="14">
+<title>Two circles in a rectangle</title>
+<rect width="400" height="244" fill="#ffffff"/>
+<g id="frame" data-kind="geometry" data-left="44" data-top="48" data-scale="26" data-xmin="0" data-ymax="6">
+<text class="title" x="12" y="22" font-weight="bold" fill="#111111">Two circles in a rectangle</text>
+<g class="shapes" stroke="#111111" stroke-width="1.8" fill="none">
+<circle class="round" data-center="P" cx="122" cy="126" r="78"/>
+<circle class="round" data-center="Q" cx="278" cy="126" r="78"/>
+<line class="segment" data-from="A" data-to="B" x1="44" y1="204" x2="356" y2="204"/>
+<line class="segment" data-from="B" data-to="C" x1="356" y1="204" x2="356" y2="48"/>
+<line class="segment" data-from="C" data-to="D" x1="356" y1="48" x2="44" y2="48"/>
+<line class="segment" data-from="D" data-to="A" x1="44" y1="48" x2="44" y2="204"/>
+</g>
+<g class="labels" fill="#111111" text-anchor="middle">
+<circle class="vertex" data-id="A" cx="44" cy="204" r="3"/>
+<circle class="vertex" data-id="B" cx="356" cy="204" r="3"/>
+<circle class="vertex" data-id="C" cx="356" cy="48" r="3"/>
+<circle class="vertex" data-id="D" cx="44" cy="48" r="3"/>
+<text class="point-label" data-id="A" x="32.13" y="216.42">A</text>
+<text class="point-label" data-id="B" x="367.87" y="216.42">B</text>
+<text class="point-label" data-id="C" x="369.11" y="48.08">C</text>
+<text class="point-label" data-id="D" x="30.89" y="48.08">D</text>
+<text class="segment-label" data-from="A" data-to="B" x="200" y="222">12</text>
+</g>
+</g>
+</svg>

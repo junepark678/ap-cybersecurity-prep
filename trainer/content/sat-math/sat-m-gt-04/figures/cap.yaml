@@ -1,0 +1,34 @@
+schema_version: 1
+id: cap
+kind: geometry
+title: Circle with center O and chord AB
+scale: 25
+points:
+- id: O
+  x: 0
+  y: 0
+  label: O
+- id: A
+  x: 6
+  y: 0
+  label: A
+- id: B
+  x: 0
+  y: 6
+  label: B
+segments:
+- from: O
+  to: A
+  label: '6'
+- from: O
+  to: B
+- from: A
+  to: B
+angles:
+- at: O
+  from: A
+  to: B
+  right: true
+circles:
+- center: O
+  radius: 6

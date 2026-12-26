@@ -19,6 +19,50 @@
   "bc-u7-euler-s05": {
    "hash": "b2c0682e232754720b9295dd19c5d81503411101d0f3635598ef34c1b5ee80ba",
    "rev": 1
+  },
+  "bc-u7-euler-s06": {
+   "hash": "859843f87172cd0d034e9fdfaa03f6cea0b6141e220e7b8dd5d83edd067ea10a",
+   "rev": 1
+  },
+  "bc-u7-euler-s07": {
+   "hash": "b87bc97ad3a929f936c07c4fa4954a20256b880c4a76a6d052d3fcd0c31e0b94",
+   "rev": 1
+  },
+  "bc-u7-euler-s08": {
+   "hash": "e29df0cf0f0ce7eb7d8598bd63f3aaccafdde5ed66b9df8d60aadc60241249fe",
+   "rev": 1
+  },
+  "bc-u7-euler-s09": {
+   "hash": "60914f8646fd8179c0a4c24a28bd0b7ee0ac9bffdb02e14ee93c474c72273bf3",
+   "rev": 1
+  },
+  "bc-u7-euler-s10": {
+   "hash": "3b9e14d2aa53f366d3e24d996cda3017f2d42ff7acf08e0e63192739abba6ae6",
+   "rev": 1
+  },
+  "bc-u7-euler-s11": {
+   "hash": "2eea5672f054f9ccada48db7844e6f9b2e2610217512d1e1b5baa6600abf50a6",
+   "rev": 1
+  },
+  "bc-u7-euler-s12": {
+   "hash": "8f4546d42b024a48dd8da218ce770dc09ee2f44c49c4973e14ffd065f27e9339",
+   "rev": 1
+  },
+  "bc-u7-euler-s13": {
+   "hash": "3be197e3a2b9e3959d1607508e729189985c93040dc74464071b1d362f83bf49",
+   "rev": 1
+  },
+  "bc-u7-euler-s14": {
+   "hash": "0dc9239f06ecf5d8c09120413a71a18ba4da23138e3ca8a0c139ba83c5fca0c6",
+   "rev": 1
+  },
+  "bc-u7-euler-s15": {
+   "hash": "72c58ef79cab2c5f65bb90a689cf24550769fd690d9925f2adef49452d817d92",
+   "rev": 1
+  },
+  "bc-u7-euler-s16": {
+   "hash": "23fc1bbfe9c30d97faee01442165a01dfdff8b17452b43469952af5d0cd3bbe9",
+   "rev": 1
   }
  },
  "schema_version": 1,
