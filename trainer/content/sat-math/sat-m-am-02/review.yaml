@@ -208,3 +208,139 @@ reviews:
   agrees: true
   note: 'level: medium; the quadratic formula radicand is b squared minus 4ac=36-12=24.'
   ruling: null
+- item: sat-m-am-02-t2m-035
+  rev: 2
+  hash: 3c54a4af0773a095030e776e03049bac07dfc813793eac7be7e0ad2fd4641385
+  author: sonnet-5.6
+  solver: luna
+  given: 7/3
+  agrees: false
+  note: 'level: medium; solve (6+2x)(17+2x)=242 and keep the positive root 7/3; no wording or unit issue.'
+  ruling:
+    by: opus-5.6
+    verdict: keep
+    why: The product is 242, which is 11 times 22, so 6 + 2x = 11 and x = 5/2. The solver's 7/3 gives
+      about 231, not 242.
+- item: sat-m-am-02-t2e-004
+  rev: 2
+  hash: ab7cdf310a9abae61855a83bee14798df42088204af098683d83ef6af55c9aae
+  author: sonnet-5.6
+  solver: luna
+  given: '5'
+  agrees: true
+  note: 'level: easy; 12=-3(x-9) gives x=5, which is allowed since x≠9.'
+  ruling: null
+- item: sat-m-am-02-t2e-012
+  rev: 2
+  hash: 2cc4f4df91a0866b60e9a28f01982dc06254aef3a67be74747640108c7ce808b
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: true
+  note: 'level: easy; area is width times length x(3x-7); option C states that equation.'
+  ruling: null
+- item: sat-m-am-02-t2h-019
+  rev: 2
+  hash: f53b6f3f82883858ebd69e2b393f3b44bfa97977565ad8e3e433e3a8862c14d0
+  author: sonnet-5.6
+  solver: luna
+  given: '-25'
+  agrees: true
+  note: 'level: medium; discriminant 400+16k=0 gives k=-25; substitution yields -(5x-2)^2=0, exactly one
+    solution.'
+  ruling: null
+- item: sat-m-am-02-t2h-003
+  rev: 2
+  hash: 8891a8b0d2419a41227d7801156c34fe1d2843d0b64d3140f0478cae25464e50
+  author: sonnet-5.6
+  solver: luna
+  given: '6'
+  agrees: true
+  note: 'level: medium; discriminant k^2-36=0 gives k=±6, and the requested positive value is 6; substitution
+    yields (x+3)^2=0.'
+  ruling: null
+- item: sat-m-am-02-t2h-031
+  rev: 2
+  hash: ff878b58e72529cc1b2ffd4d20e4c5ef43f8f79198d5fc229c5ceb5e4c5f06d2
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: true
+  note: 'level: hard; -x^2+14x-66 has maximum -17, so k>-17 gives no real x; substitution at k=-17 gives
+    x=7, confirming the boundary is excluded. Option B says k>-17.'
+  ruling: null
+- item: sat-m-am-02-t2m-018
+  rev: 2
+  hash: 9ce888ea117a47cd495492a60b675da0a34278124efafb6568cb2c9eaa1519c3
+  author: sonnet-5.6
+  solver: luna
+  given: '6'
+  agrees: true
+  note: 'level: medium; factoring t^2-5t-6=(t-6)(t+1) gives the physical time t=6; the negative root is
+    not a time after launch. The cliff and sea setting is plausible.'
+  ruling: null
+- item: sat-m-am-02-t2m-012
+  rev: 2
+  hash: 4efce5cc96ce1110e5389e3bee77a418383838ee85a543a3c0b35b426f3b6d37
+  author: sonnet-5.6
+  solver: luna
+  given: '3'
+  agrees: true
+  note: 'level: medium; factoring t^2-2t-3=(t-3)(t+1) gives the physical time t=3; the negative root is
+    not after launch. The tower setting is plausible.'
+  ruling: null
+- item: sat-m-am-02-t2m-010
+  rev: 2
+  hash: baa9694c3afa35b15b4ac37e634d51cadd5a328654429ffb87a42bae48aa1fd5
+  author: sonnet-5.6
+  solver: luna
+  given: '8'
+  agrees: true
+  note: 'level: medium; factoring t^2-7t-8=(t-8)(t+1) gives the physical time t=8; the negative root is
+    not after launch. The cliff setting is plausible.'
+  ruling: null
+- item: sat-m-am-02-t2m-011
+  rev: 2
+  hash: 19eceab861a63986a4a65152b14e838d850eea216b4c4d79fc7e291f21d946d5
+  author: sonnet-5.6
+  solver: luna
+  given: '11'
+  agrees: true
+  note: 'level: medium; w(w+7)=44 gives positive width 4 and height 4+7=11 inches.'
+  ruling: null
+- item: sat-m-am-02-t2m-005
+  rev: 2
+  hash: 299441ac8e068340f6dc265b8347eee04ada8fc3ff67c645cbf1819986a3e769
+  author: sonnet-5.6
+  solver: luna
+  given: '10'
+  agrees: true
+  note: 'level: medium; w(w+7)=30 gives width 3, so length is 3+7=10 feet.'
+  ruling: null
+- item: sat-m-am-02-t2m-002
+  rev: 2
+  hash: 529658a7ef0741df45116a89232db0ac79622784925f8df3e13626d4a05f4eb6
+  author: sonnet-5.6
+  solver: luna
+  given: '11'
+  agrees: true
+  note: 'level: medium; w(w+6)=55 gives width 5, so length is 5+6=11 meters.'
+  ruling: null
+- item: sat-m-am-02-t2m-021
+  rev: 2
+  hash: 5cbd4473667aaadfc94a2c9d2252222984b2e50d34fe2d6889e8f6a315da71a4
+  author: sonnet-5.6
+  solver: luna
+  given: '8'
+  agrees: true
+  note: 'level: medium; w(w+10)=144 gives positive width 8 feet.'
+  ruling: null
+- item: sat-m-am-02-t2m-040
+  rev: 2
+  hash: 11d7e7185be080128f96face23b7b2a1959ce22705d1c5a99f983a8ba952dfb1
+  author: sonnet-5.6
+  solver: luna
+  given: '8'
+  agrees: true
+  note: 'level: medium; w(w+2)=80 gives positive width 8 meters.'
+  ruling: null

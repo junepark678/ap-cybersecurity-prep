@@ -5,8 +5,8 @@ step gives, a sale to set up, or a constant found from a fact about the solution
 points of a whole line, or a sum of counts from two totals (hard). ``t2`` is about the number of
 solutions: how many there are or which equation completes the system
 (easy), the one constant that leaves none or infinitely many, or two constants joined by a
-sentence (medium), and the same with the constant in both equations or terms still to collect
-(hard).
+sentence (medium), and the same with the constant in both equations, a constant on both right
+sides, or every value of a constant that gives a number of solutions (hard).
 
 Why the hard forms are hard, each by the first reading that fails or the two ideas it joins:
 
@@ -16,8 +16,10 @@ Why the hard forms are hard, each by the first reading that fails or the two ide
   from both is long; adding the two equations gives the sum at once.
 * ``_two_places``: k stands in both equations, so the slopes give two values of k and only the
   right sides tell them apart.
-* ``_uncollected``: comparing the coefficients as printed fails; the terms are collected first
-  and then the multiple is taken.
+* ``_shared_right``: setting the two right sides equal is the first move and gives a wrong
+  number; the multiple of the left sides applies to the whole right side.
+* ``_all_values``: comparing the x and y terms gives one special value of k, but what happens there
+  is settled by the right sides, and the other values count too.
 
 ``draw`` starts from the solution or from the proportion and works out the constants. The solvers go
 the other way: determinants for a printed system, a walk over every whole count for a sale, several
@@ -30,6 +32,7 @@ from __future__ import annotations
 import re
 from fractions import Fraction
 from functools import partial
+from itertools import permutations
 from math import gcd, isqrt
 from random import Random
 
@@ -729,70 +732,239 @@ def _two_places(asked: str, rng: Random) -> Draft:
     )
 
 
-def _uncollected(asked: str, rng: Random) -> Draft:
-    """Terms in y on both sides. The second equation is p/q times the first once collected."""
-    q = rng.choice((1, 2, 3))
-    for _ in range(500):
-        a0, b0 = rng.randint(1, 7), common.nonzero(rng, -7, 7)
-        c0, p = common.nonzero(rng, -9, 9), rng.choice((2, 3, 4, 5, -2, -3, -4, -5))
-        right = common.nonzero(rng, -9, 9)
-        a, b, c = q * a0, q * b0, q * c0
-        left = b + right
-        if gcd(a0, b0) != 1 or gcd(p, q) != 1 or abs(p) == q or not 2 <= a <= 12 or abs(b) < 2:
-            continue
-        if not 1 <= abs(left) <= 12 or not left + right or abs(c) > 18:
-            continue
-        break
+def _shared_right(rng: Random) -> Draft:
+    """The sign of the key is drawn first: a positive one stands among the coefficients more often
+    than not, and would nearly vanish if the whole draw were made again."""
+    sign = rng.choice((1, -1))
+    return common.drawn((partial(_shared_case, sign),), rng)
+
+
+def _within_one_step(key: int, shown: list[int]) -> bool:
+    """Whether the key, sign aside, is a printed number or one operation on two of them."""
+    reach: set = set(shown)
+    for x, y in permutations(shown, 2):
+        reach |= {x + y, abs(x - y), x * y, Fraction(x, y)}
+    return abs(key) in reach
+
+
+def _shared_numbers(sign: int, rng: Random) -> tuple[int, ...] | None:
+    """One try at the coefficients, the key and the two right sides."""
+    a, b = rng.randint(2, 5), common.nonzero(rng, -5, 5)
+    one, two = rng.sample((1, 2, 3, 4), 2)
+    key = sign * rng.randint(2, 25)
+    p, r = common.nonzero(rng, -5, 5), common.nonzero(rng, -9, 9)
+    q = common.nonzero(rng, -12, 12)
+    s = Fraction(two, one)
+    t = s * (p * key + q) - r * key
+    # plain numbers, one value of k, and a right side that needs the multiple
+    if gcd(a, b) != 1 or abs(b) == 1 or gcd(one, two) != 1:
+        return None
+    if r == s * p or r == p or not p * key + q or t.denominator != 1 or not t or abs(t) > 60:
+        return None
+    # the digits of the two equations, where a coefficient of 1 is not written
+    shown = [one * a, one * abs(b), two * a, two * abs(b), abs(q), abs(int(t))]
+    shown += [abs(value) for value in (p, r) if abs(value) != 1]
+    if _within_one_step(key, shown):
+        return None
+    return a, b, one, two, key, p, q, r, int(t)
+
+
+def _shared_case(sign: int, rng: Random) -> Draft:
+    """Two multiples of one left side, with k in both right sides: k makes the right sides follow
+    the same multiple."""
+    # Few keys are out of reach of one operation, so try here and not by redrawing the family.
+    for _ in range(2000):
+        if numbers := _shared_numbers(sign, rng):
+            break
     else:
-        raise Reject("terms to collect")
-    s = Fraction(p, q)
-    e, key, same = p * b0, p * a0, p * c0
-    f = same if asked == "many" else same + common.nonzero(rng, -9, 9)
-    if not f or abs(e) > 24 or abs(key) > 40 or abs(f) > 60:
-        raise Reject("plain constants")
-    moved = rf"\({mathwrite.term(right, 'y')}\)"
+        raise Reject("a key that cannot be told")
+    a, b, one, two, key, p, q, r, t = numbers
+    s = Fraction(two, one)
     slips = [
-        (Fraction(a * e, left), f"The {moved} on the right was left out. Collect y first."),
         (
-            Fraction(a * e, left + right),
-            f"The {moved} changed sides without changing its sign.",
-            "lost-sign",
+            Fraction(t - q, p - r),
+            "This sets the two right sides equal. The second left side is a multiple of the first, "
+            "so the second right side has to be the same multiple of the first.",
         ),
         (
-            -key,
-            f"The multiple keeps its sign: k is {mathwrite.number(s)} times {a}, which is {key}.",
+            (t - q) / (s * p - r),
+            rf"Only the term in k was multiplied by \({mathwrite.number(s)}\). The number "
+            f"{q} has to be multiplied too.",
             "lost-sign",
         ),
     ]
-    times = rf"{mathwrite.number(s)} \cdot {common.paren(c)} = {same}"
+    if p != s * r:
+        slips.append(
+            (
+                (s * t - q) / (p - s * r),
+                "The multiple is on the wrong side: the second left side is "
+                rf"\({mathwrite.number(s)}\) times the first, so the second right side must be "
+                "that many times the first right side.",
+            )
+        )
+    values = {Fraction(value) for value, *_ in slips} - {key}
+    if len(values) < 3 or any(value.denominator > 12 for value in values):
+        raise Reject("three near values in plain numbers")
+
+    def side(left: int, right: str) -> str:
+        return f"{mathwrite.signed_sum([(left * a, 'x'), (left * b, 'y')])} = {right}"
+
+    first = mathwrite.signed_sum([(p, "k"), (q, "")])
+    second = mathwrite.signed_sum([(r, "k"), (t, "")])
+    spread = mathwrite.signed_sum([(s * p, "k"), (s * q, "")])
+    factor = mathwrite.number(s)
     return Draft(
         stem=[
-            *_system(
-                f"{mathwrite.signed_sum([(a, 'x'), (left, 'y')])} = "
-                f"{mathwrite.signed_sum([(right, 'y'), (c, '')])}",
-                f"kx {'-' if e < 0 else '+'} {mathwrite.term(abs(e), 'y')} = {f}",
-            ),
+            *_system(side(one, first), side(two, second)),
             paragraph(r"In this system, \(k\) is a constant."),
-            paragraph(QUESTIONS[asked]),
+            paragraph(QUESTIONS["many"]),
         ],
         answer=common.typed(key, slips),
         explanation=[
-            paragraph("Collect the terms of the first equation:"),
-            math(_line(a, b, c), display=True),
             paragraph(
-                rf"The terms in y give the multiple, \({e} \div {common.paren(b)} = "
-                rf"{mathwrite.number(s)}\). The terms in x must follow it:"
+                rf"The second left side is \({factor}\) times the first. The two equations are one "
+                "line only if the whole right side follows:"
             ),
-            math(rf"k = {mathwrite.number(s)} \cdot {a} = {key}", display=True),
+            math(rf"{second} = {factor}\left({first}\right)", display=True),
+            math(f"{second} = {spread}", display=True),
+            math(f"k = {key}", display=True),
+        ],
+        identity=f"shared {one * a} {one * b} {two} {p} {q} {r} {t}",
+    )
+
+
+# what is asked for -> the words in the question
+STATUSES = {
+    "atleast": "at least one solution",
+    "none": "no solution",
+    "many": "infinitely many solutions",
+}
+ALL_VALUES = r"Which of these describes all values of \(k\) for which the system has {}?"
+# (what is asked, whether the two equations are one line at the special k) -> the verdict
+VERDICTS = {
+    ("atleast", True): "every",
+    ("none", True): "never",
+    ("many", True): "only",
+    ("atleast", False): "except",
+    ("none", False): "only",
+    ("many", False): "never",
+}
+# The cases in the order they are taken, so that each verdict is the key as often as the others and
+# each question has both its verdicts.
+CASES = (
+    ("atleast", True),
+    ("none", True),
+    ("many", True),
+    ("atleast", False),
+    ("atleast", True),
+    ("none", False),
+    ("many", False),
+    ("atleast", False),
+)
+
+
+def _values_case(asked: str, same: bool, rng: Random) -> Draft:
+    """Every k for which the system has so many solutions. At one special k the two left sides are
+    multiples of each other, and the right sides settle what happens there."""
+    verdict = VERDICTS[asked, same]
+    a, b = rng.randint(2, 7), common.nonzero(rng, -7, 7)
+    c = common.nonzero(rng, -9, 9)
+    one, two = rng.sample((1, 2, 3, 4, 5), 2)
+    on_x = rng.random() < 0.5
+    if gcd(a, b) != 1 or abs(b) == 1 or gcd(one, two) != 1:
+        raise Reject("a line in lowest terms")
+    if max(one, two) * max(a, abs(b)) > 20:
+        raise Reject("a system in plain numbers")
+    special = two * a if on_x else two * b
+    # The second right side follows the multiple, or misses it by a little or by being left alone.
+    right = two * c
+    if not same:
+        right = rng.choice((one * c, two * c + common.nonzero(rng, -6, 6)))
+    if not right or (not same and right == two * c) or abs(right) > 40:
+        raise Reject("a plain right side")
+    first = _line(one * a, one * b, one * c)
+    second = (
+        f"kx {'-' if two * b < 0 else '+'} {mathwrite.term(abs(two * b), 'y')} = {right}"
+        if on_x
+        else f"{mathwrite.term(two * a, 'x')} + ky = {right}"
+    )
+    words = {
+        "every": r"Every value of \(k\)",
+        "except": rf"Every value of \(k\) except \({special}\)",
+        "only": rf"Only \(k = {special}\)",
+        "never": r"No value of \(k\)",
+    }
+    there = "describe one line" if same else "describe parallel lines"
+    count = "infinitely many solutions" if same else "no solution"
+    wanted = STATUSES[asked]
+
+    def counted(name: str) -> tuple[bool, bool]:
+        """Whether a description takes in the special k, and the other values."""
+        return name in ("every", "only"), name in ("every", "except")
+
+    # The verdict of a learner who takes the right sides the other way.
+    swapped = VERDICTS[asked, not same]
+
+    def feedback(name: str) -> str:
+        if name == verdict:
+            return (
+                f"At k = {special} the equations {there}, and for every other k the lines "
+                "cross once."
+            )
+        (at, others), (true_at, true_others) = counted(name), counted(verdict)
+        notes = []
+        if at != true_at:
+            notes.append(
+                f"At k = {special} the equations {there}, with {count}, so this value "
+                f"{'belongs' if true_at else 'does not belong'} in the answer."
+            )
+        if others != true_others:
+            notes.append(
+                f"For every k other than {special} the lines cross once, so these values "
+                f"{'belong' if true_others else 'do not belong'} in the answer."
+            )
+        return " ".join(notes)
+
+    factor = mathwrite.number(Fraction(two, one))
+    scaled = mathwrite.number(two * c)
+    check = f"= {scaled}" if same else rf"= {scaled}, \text{{ not }} {right}"
+    return Draft(
+        stem=[
+            *_system(first, second),
+            paragraph(r"In this system, \(k\) is a constant."),
+            paragraph(ALL_VALUES.format(wanted)),
+        ],
+        answer=Choices(
+            tuple(
+                Option(
+                    words[name],
+                    feedback(name),
+                    name == verdict,
+                    "slope-only" if name == swapped else None,
+                )
+                for name in words
+            ),
+            "fixed",
+        ),
+        explanation=[
             paragraph(
-                rf"The right side follows it too, \({times}\), so this is one line."
-                if asked == "many"
-                else rf"For one line the right side would be \({times}\). It is \({f}\), so "
-                "there is no solution."
+                rf"Only for \(k = {special}\) is the second left side \({factor}\) times the "
+                "first. Take the same multiple of the first right side:"
+            ),
+            math(rf"{factor} \cdot {common.paren(one * c)} {check}", display=True),
+            paragraph(
+                f"So at k = {special} the equations {there}, with {count}. For every other k "
+                "there is exactly one solution."
             ),
         ],
-        identity=f"uncollected {a} {left} {right} {e} {asked}",
+        identity=f"values {one * a} {one * b} {one * c} {two} {right} {on_x} {asked}",
     )
+
+
+def _all_values(rng: Random) -> Draft:
+    """The cases in turn."""
+    case = common.in_turn(TURNS, "values", CASES)
+    return common.drawn((partial(_values_case, *case),), rng)
 
 
 def _how_many(status: str, rng: Random) -> Draft:
@@ -979,9 +1151,8 @@ def _related(asked: str, rng: Random) -> Draft:
 
 SPECIAL = {
     "medium": (_one_place, partial(_related, "none"), partial(_related, "many")),
-    "hard": tuple(
-        partial(family, asked) for family in (_two_places, _uncollected) for asked in VALUES
-    ),
+    # The last two are a slot each in the random choice, so that the other two keep their draws.
+    "hard": (*(partial(_two_places, asked) for asked in VALUES), _shared_right, _all_values),
 }
 
 
@@ -1175,6 +1346,38 @@ def _roots(function) -> set[Fraction]:
     return {(-linear + root) / (2 * square), (-linear - root) / (2 * square)}
 
 
+def _judge_values(q: Printed, wanted: str) -> list[str]:
+    """Every half from -60 to 60 is put in for k and the solutions are counted. An option is right
+    when it takes in exactly the values at which the count is the one asked for."""
+    _expect_constant(q)
+    lines = tuple(formulas(q.stem[:2]))
+    fits = {
+        "at least one solution": ("one", "many"),
+        "no solution": ("none",),
+        "infinitely many solutions": ("many",),
+    }[wanted]
+    grid = [Fraction(n, 2) for n in range(-120, 121)]
+    found = {k for k in grid if _count_solutions(lines, k) in fits}
+
+    def described(content) -> set[Fraction]:
+        words = plain_text(content)
+        if words == r"Every value of \(k\)":
+            return set(grid)
+        if words == r"No value of \(k\)":
+            return set()
+        if only := re.fullmatch(r"Only \\\(k = (-?\d+)\\\)", words):
+            return {Fraction(only[1])}
+        rest = re.fullmatch(r"Every value of \\\(k\\\) except \\\((-?\d+)\\\)", words)
+        return set(grid) - {Fraction(rest[1])}
+
+    return [ident for ident, content in q.options if described(content) == found]
+
+
+def _expect_constant(q: Printed) -> None:
+    if q.stem[2]["text"] != r"In this system, \(k\) is a constant." or len(q.stem) != 4:
+        raise ValueError("an unknown question")
+
+
 def _judge_partners(q: Printed, status: str) -> list[str]:
     (given,) = formulas(q.stem[:1])
     return [
@@ -1211,6 +1414,7 @@ def _solve_related(q: Printed) -> Fraction:
 
 
 SPECIAL_LINES = (
+    *(ALL_VALUES.format(wanted) for wanted in STATUSES.values()),
     r"For which value of \(k\) does the system have infinitely many solutions?",
     r"For which value of \(k\) does the system have no solution?",
     r"How many solutions does this system have?",
@@ -1226,6 +1430,9 @@ SPECIAL_LINES = (
 def solve_special(q: Printed):
     common.whole_question(q, SPECIAL_LINES)
     question = plain_text(q.stem[-1:])
+    for wanted in STATUSES.values():
+        if question == ALL_VALUES.format(wanted):
+            return _judge_values(q, wanted)
     for status, line in PARTNER.items():
         if question == line:
             return _judge_partners(q, status)
@@ -1861,11 +2068,12 @@ TEMPLATES = [
     ),
     Template(
         "t2",
-        1,
+        2,
         ("easy", "medium", "hard"),
         draw_special,
         solve_special,
         est_seconds={"easy": 50, "medium": 75, "hard": 100},
         author=AUTHOR,
+        seed_version=1,
     ),
 ]

@@ -194,3 +194,135 @@ reviews:
   agrees: true
   note: 'level: hard; parallel coefficients require k=15, while constants differ.'
   ruling: null
+- item: sat-m-a-04-t2e-009
+  rev: 2
+  hash: dc618bce961dbebd20aae04f5a2e8185bfc61430d0733ab7ac7fa4581bd9bbc9
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: true
+  note: 'level: easy; the coefficient rows are not multiples, so the lines intersect once; option D says
+    exactly one.'
+  ruling: null
+- item: sat-m-a-04-t2e-024
+  rev: 2
+  hash: 2067e894dab2336f14642b1338f94866732289062674a85575a515b081024049
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: true
+  note: 'level: easy; 4y=4x-16 simplifies to y=x-4; option A states that equivalent equation.'
+  ruling: null
+- item: sat-m-a-04-t2e-037
+  rev: 2
+  hash: 5cf77ddd5c1e6502883d7dbd95fa0c11f0c215cbb4415e14974f3594a1a29c03
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: true
+  note: 'level: easy; option A simplifies to y=3x+5/2, parallel to y=3x+2 with a different intercept.'
+  ruling: null
+- item: sat-m-a-04-t2h-028
+  rev: 2
+  hash: 48d931e2faa3dda455a8be7913b19da24b3a416c2f3764829139612ae27edef9
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: hard; the second row must be -3/5 of the first from the constants, giving k=-15; substitution
+    makes all three coefficients proportional.'
+  ruling: null
+- item: sat-m-a-04-t2h-022
+  rev: 2
+  hash: 498fc7f5c3a54f18bff5e8d00e1e21f2e425cec528e3e906d1f31579ba628674
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: hard; parallel coefficients require k=±8; k=8 gives the same line, while k=-8 gives inconsistent
+    constants, so option A (k=-8) is the only no-solution case.'
+  ruling: null
+- item: sat-m-a-04-t2h-010
+  rev: 2
+  hash: 8b8a5c36fc7a6ee2d7f2ed1091b7a43e24f9f23faefc7ec6bc2c88c6451fcf2c
+  author: sonnet-5.6
+  solver: luna
+  given: '21'
+  agrees: true
+  note: 'level: medium; matching right sides after multiplying the first equation by 3 gives -3k-15=-4k+6,
+    so k=21.'
+  ruling: null
+- item: sat-m-a-04-t2h-018
+  rev: 2
+  hash: d040339bf70df92cbad53fc1c6c8b8d7a4583dc6a7823e603813d1a3a02613d8
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: false
+  note: 'level: medium; the second left side is 4 times the first only at k=16, and then its right side
+    is also 4 times as large; option C says only k=16.'
+  ruling:
+    by: opus-5.6
+    verdict: keep
+    why: The question asks for every value of k that gives at least one solution. The two lines always
+      meet, so every value of k does. The solver answered only the value for which the lines are the same.
+- item: sat-m-a-04-t2h-006
+  rev: 2
+  hash: 0411de065b939e88d2925707b8d77c33224915a310635742831fb4bd5e8f4b0c
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: true
+  note: 'level: medium; the second equation is 3/2 of the first exactly when k=9, so option C (only k=9)
+    describes all cases with infinitely many solutions.'
+  ruling: null
+- item: sat-m-a-04-t2h-005
+  rev: 2
+  hash: 949c34de0859cfe1f5cbe3991988abb3836796f23022d6528f2ee1398b201128
+  author: sonnet-5.6
+  solver: luna
+  given: d
+  agrees: true
+  note: 'level: hard; parallel coefficients force k=20, which also makes the constants proportional and
+    gives infinitely many solutions; every other k gives one solution, so option B (no value) is correct.'
+  ruling: null
+- item: sat-m-a-04-t2m-016
+  rev: 2
+  hash: e80e8b37f25797b3f6ada436a9dd277f5da12bb6f0e888baa4874e5428977a86
+  author: sonnet-5.6
+  solver: luna
+  given: '-6'
+  agrees: true
+  note: 'level: easy; the second equation''s left side is 3 times the first, so its right side must be
+    -6 for the same line.'
+  ruling: null
+- item: sat-m-a-04-t2m-001
+  rev: 2
+  hash: 1496bb70f40f3bc12d10328f8378af054d3014ff3ff4ee3b6ecbade10830f08b
+  author: sonnet-5.6
+  solver: luna
+  given: '12'
+  agrees: true
+  note: 'level: medium; proportional y-coefficients require the second row scale to be 4, hence k=12;
+    its constant 6 differs from the scaled first constant 4, giving parallel distinct lines.'
+  ruling: null
+- item: sat-m-a-04-t2m-022
+  rev: 2
+  hash: b29935f6f928003c9630c327a816b8844d6659ca2d147bd79b8e2c72515ea1f6
+  author: sonnet-5.6
+  solver: luna
+  given: '6'
+  agrees: true
+  note: 'level: hard; parallel coefficients require b/a=-7/2 and b=a-27, giving a=6; the second constant
+    -33 differs from the required scaled value -30.'
+  ruling: null
+- item: sat-m-a-04-t2m-020
+  rev: 2
+  hash: a52e865edea9e89a02f2248c040f34bbb45857f51dd1d9d107badbfbf3f5d7da
+  author: sonnet-5.6
+  solver: luna
+  given: '-24'
+  agrees: true
+  note: 'level: medium; b=a+6 and matching coefficient ratios give a=4, b=10, a scale of 2, so the matching
+    right side is d=2(-12)=-24.'
+  ruling: null

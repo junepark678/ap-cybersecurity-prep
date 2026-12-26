@@ -257,6 +257,23 @@ def test_a_template_with_24_questions_fails_at_the_25th(tmp_path):
     assert found.startswith("bc-u2-basic-rules t1 easy variant 25: cannot fill 40 variants")
 
 
+def test_a_later_version_may_keep_the_draws_of_an_earlier_one(tmp_path):
+    def built(version: str) -> list[dict]:
+        root = module(
+            tmp_path,
+            f"\nfrom dataclasses import replace\nTEMPLATES[0] = replace(TEMPLATES[0], {version})\n",
+        )
+        build = engine.build(root=root, cache=None, processes=1)
+        assert build.failures == []
+        return build.variants["bc-u2-basic-rules"]
+
+    first, second = built("version=1"), built("version=2")
+    kept = built("version=2, seed_version=1")
+    assert [item["stem"] for item in second] != [item["stem"] for item in first]
+    assert [item["stem"] for item in kept] == [item["stem"] for item in first]
+    assert {item["rev"] for item in kept} == {2}
+
+
 def test_incidental_detail_does_not_make_a_new_question(tmp_path):
     root = module(
         tmp_path,
