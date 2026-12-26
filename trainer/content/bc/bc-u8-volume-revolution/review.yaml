@@ -110,3 +110,12 @@ reviews:
   agrees: true
   note: 'level: medium; the radius must be √x to make cross-sectional area πx, matching the stated integral.'
   ruling: null
+- item: bc-u8-volume-revolution-t2m-009
+  rev: 1
+  hash: 61d228c3ac85c897edb3e41138832cc1b9aac60c179b91f1ebb3fb4923cbfa51
+  author: sonnet-5.6
+  solver: luna
+  given: 3/10
+  agrees: true
+  note: 'level: medium; shell method gives k=2∫₀¹x(√x−x²)dx=2(2/5−1/4)=3/10.'
+  ruling: null

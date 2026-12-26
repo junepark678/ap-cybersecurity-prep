@@ -156,3 +156,12 @@ reviews:
   agrees: true
   note: 'level: medium; differentiating 2ff'' gives 2(f'')²+2ff'''', so the missing term is 2(f'')².'
   ruling: null
+- item: bc-u3-higher-order-t2h-008
+  rev: 1
+  hash: cf561ff1c2810ba9d83f661e4944b58204fece3af858339013b89686c980552a
+  author: sonnet-5.6
+  solver: luna
+  given: -1/4
+  agrees: true
+  note: 'level: medium; differentiating yʹ = −x/(2y) and using yʹ(−3,3)=1/2 gives yʺ=−1/4.'
+  ruling: null

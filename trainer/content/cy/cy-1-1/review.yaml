@@ -336,3 +336,13 @@ reviews:
   note: 'level: hard; By line 6 the stranger has the staff number and the birth month and year needed
     for the reset. Wording and facts are clear.'
   ruling: null
+- item: cy-1-1-s39
+  rev: 2
+  hash: 0af233a8138b0df69fb157d27054df6a2763f33b4e365b188069e327a2a168c3
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium; recovery lets the caller replace the password, so access is possible but keeping
+    the old password working is not; option A combines these and is impossible as phrased.'
+  ruling: null

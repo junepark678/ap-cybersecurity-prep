@@ -370,3 +370,13 @@ reviews:
   agrees: true
   note: 'level: medium; the update leaves its fix off, so customers who change nothing remain exposed.'
   ruling: null
+- item: cy-5-5-s45
+  rev: 1
+  hash: e6f85f65262e7d7b662be71a555fd7dc0952fc1ab3dc94d63e42b79d26118d20
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: easy; secure by default concerns the initial setting, which is recording off, even though
+    a teacher can enable it.'
+  ruling: null
