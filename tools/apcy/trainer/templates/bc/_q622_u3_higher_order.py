@@ -5,17 +5,7 @@
 
 from __future__ import annotations
 
-from apcy.trainer.templates.bc._q622 import (
-    answer,
-    d,
-    fn,
-    frac,
-    graph_value,
-    graphs,
-    options_where,
-    page,
-    slope_at,
-)
+from apcy.trainer.templates.bc._q622 import answer, d, frac, graph_value, graphs, page, slope_at
 
 
 def _s06(q) -> str:
@@ -26,22 +16,6 @@ def _s06(q) -> str:
         r"What\ is\ \\\(f''\((.+?)\)\\\)\?",
     )
     return answer(q, frac(slope_at(graphs(g)["d"], int(a))))
-
-
-def _s07(q) -> str:
-    page(
-        q,
-        r"Which\ function\ has\ \\\(f''\ <\ 0\\\)\ everywhere\ on\ its\ domain\?",
-    )
-    return answer(
-        q,
-        options_where(
-            q,
-            lambda t: all(
-                fn(t)(v + 0.001) + fn(t)(v - 0.001) - 2 * fn(t)(v) < 0 for v in (0.5, 2, 7)
-            ),
-        ),
-    )
 
 
 def _s08(q) -> str:
@@ -103,13 +77,4 @@ def _s15(q) -> str:
     return answer(q, str(6 * int(c)))
 
 
-CHECKS = {
-    "s06": _s06,
-    "s07": _s07,
-    "s08": _s08,
-    "s10": _s10,
-    "s12": _s12,
-    "s13": _s13,
-    "s14": _s14,
-    "s15": _s15,
-}
+CHECKS = {"s06": _s06, "s08": _s08, "s10": _s10, "s12": _s12, "s13": _s13, "s14": _s14, "s15": _s15}

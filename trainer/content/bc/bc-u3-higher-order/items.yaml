@@ -212,7 +212,7 @@ items:
     passage: null
     stem:
     - type: paragraph
-      text: Which function has \(f'' < 0\) everywhere on its domain?
+      text: Two functions have the same second derivative everywhere. Why need they not be equal?
     answer:
       kind: choice
       order: shuffle
@@ -221,36 +221,36 @@ items:
         correct: true
         content:
         - type: paragraph
-          text: \(\ln x\)
-        feedback: \(f''(x) = -\frac{1}{x^{2}}\).
+          text: Their difference can be any function \(mx + b\), whose second derivative is 0.
+        feedback: Two antidifferentiation constants stay free.
       - id: b
         correct: false
-        trap: chain-factor
+        trap: too-few
         content:
         - type: paragraph
-          text: \(e^{-x}\)
-        feedback: \(f'' = e^{-x} > 0\).
+          text: Their difference can be any constant, and only a constant.
+        feedback: A term \(mx\) also vanishes after two derivatives.
       - id: c
         correct: false
         content:
         - type: paragraph
-          text: \(x^{3}\)
-        feedback: \(f'' = 6x\) changes sign.
+          text: Their difference can be any function \(ax^{2}\), which the second derivative removes.
+        feedback: \((ax^{2})'' = 2a\).
       - id: d
         correct: false
+        trap: too-few
         content:
         - type: paragraph
-          text: \(\frac{1}{x}\)
-        feedback: \(f'' = \frac{2}{x^{3}}\) is positive for \(x > 0\).
+          text: They must be equal, since each derivative can be undone.
+        feedback: Undoing a derivative leaves a constant free.
     explanation:
     - type: paragraph
-      text: Differentiate twice and read the sign.
+      text: \((f - g)'' = 0\) means \(f - g\) is linear.
     origin:
       kind: authored
       author: sonnet-5.6
     check:
-      kind: machine
-      hook: bc._q622_u3_higher_order:s07
+      kind: blind
   - id: bc-u3-higher-order-s08
     rev: 1
     difficulty: easy
