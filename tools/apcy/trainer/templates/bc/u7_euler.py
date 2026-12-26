@@ -31,10 +31,21 @@ from apcy.trainer.template import (
     paragraph,
     plain_text,
 )
-from apcy.trainer.templates.bc._shared import nonzero, typed, work
 from apcy.trainer.templates.bc import _deep as deep
-from apcy.trainer.templates.bc._u6 import _CONTENT, _X_TICK, _Y_TICK, _scale
-from apcy.trainer.templates.bc._u6 import by_level, joined, options, unread, when_asked
+from apcy.trainer.templates.bc._shared import nonzero, typed, work
+from apcy.trainer.templates.bc._u6 import (
+    _CONTENT,
+    _X_TICK,
+    _Y_TICK,
+    _scale,
+    by_level,
+    graph_area,
+    joined,
+    options,
+    read_graph,
+    unread,
+    when_asked,
+)
 
 SKILL = "bc-u7-euler"
 AUTHOR = "sonnet-5.6"
@@ -44,7 +55,6 @@ STEP = "step-size"
 CONCAVE = "concave-side"
 
 SIDES = ((True, True), (True, False), (False, True), (False, False))  # (rising, below)
-from apcy.trainer.templates.bc._u6 import graph_area, read_graph
 
 
 def _ode(right: str) -> str:
@@ -149,10 +159,15 @@ def _x_only(rng: Random) -> Draft:
     shape = rng.randrange(2)
     if shape == 0:
         tex = _ode(mathwrite.linear(a, b))
-        rate = lambda u, v: a * u + b  # noqa: E731
+
+        def rate(u, v):
+            return a * u + b
     else:
         tex = _ode(_plus(mathwrite.term(a, "x^{2}"), b))
-        rate = lambda u, v: a * u * u + b  # noqa: E731
+
+        def rate(u, v):
+            return a * u * u + b
+
     return _two_steps(tex, rate, x, y, step)
 
 
@@ -161,10 +176,15 @@ def _y_only(rng: Random) -> Draft:
     a, b = nonzero(rng, -3, 4), rng.randint(-5, 5)
     if rng.random() < 0.5:
         tex = _ode(mathwrite.linear(a, b, "y"))
-        rate = lambda u, v: a * v + b  # noqa: E731
+
+        def rate(u, v):
+            return a * v + b
     else:
         tex = _ode(_plus(mathwrite.term(a, "y^{2}"), b))
-        rate = lambda u, v: a * v * v + b  # noqa: E731
+
+        def rate(u, v):
+            return a * v * v + b
+
     return _two_steps(tex, rate, x, y, step)
 
 
@@ -232,10 +252,15 @@ def _find_k(rng: Random) -> Draft:
     other = rng.choice(("x", "y"))
     if other == "x":
         right = joined("kx", mathwrite.term(b, "y"))
-        rate = lambda u, v, c: c * u + b * v  # noqa: E731
+
+        def rate(u, v, c):
+            return c * u + b * v
     else:
         right = joined(mathwrite.term(b, "y"), "k")
-        rate = lambda u, v, c: b * v + c  # noqa: E731
+
+        def rate(u, v, c):
+            return b * v + c
+
     tex = _ode(right)
 
     def result(c) -> Fraction:
@@ -253,9 +278,14 @@ def _find_k(rng: Random) -> Draft:
             rf"gives \(y({_dec(end)}) \approx {_dec(total)}\). What is \(k\)?"
         ),
     ]
+
     # A student who takes one step, or both slopes at the start, solves a different equation.
-    single = lambda c: y + step * rate(x, y, c)  # noqa: E731
-    flat = lambda c: y + 2 * step * rate(x, y, c)  # noqa: E731
+    def single(c):
+        return y + step * rate(x, y, c)
+
+    def flat(c):
+        return y + 2 * step * rate(x, y, c)
+
     wrong = []
     for wrong_rule, words, trap in (
         (single, "This fits one step. The value given is after two.", STEP),
@@ -623,7 +653,6 @@ def _tangent(q) -> str:
     return name
 
 
-
 def _euler(f, x0, y0, x1, n: int) -> mpmath.mpf:
     x, y = mpmath.mpf(x0), mpmath.mpf(y0)
     h = (mpmath.mpf(x1) - x) / n
@@ -634,12 +663,16 @@ def _euler(f, x0, y0, x1, n: int) -> mpmath.mpf:
 
 def _rule_of_the_polygon(q) -> str:
     (curve,), _ = deep.drawn_points(SKILL, q.stem[0])
-    points = [(mpmath.nint(mpmath.mpf(x) * 10) / 10, mpmath.nint(mpmath.mpf(y) * 10) / 10) for x, y in curve]
+    points = [
+        (mpmath.nint(mpmath.mpf(x) * 10) / 10, mpmath.nint(mpmath.mpf(y) * 10) / 10)
+        for x, y in curve
+    ]
 
     def same(text):
         f = deep.rate(text.split(" = ", 1)[1])
         return all(
-            abs(_euler(f, x0, y0, x1, 1) - y1) < 1e-6 for (x0, y0), (x1, y1) in zip(points, points[1:])
+            abs(_euler(f, x0, y0, x1, 1) - y1) < 1e-6
+            for (x0, y0), (x1, y1) in zip(points, points[1:])
         )
 
     return deep.pick(q, same)
@@ -647,7 +680,8 @@ def _rule_of_the_polygon(q) -> str:
 
 def _slope_of_the_step(q) -> mpmath.mpf:
     x0, y0, x1, y1 = map(
-        mpmath.mpf, deep.shown(q, r"point \\\(\(([\d.]+), ([\d.]+)\)\\\) to \\\(\(([\d.]+), ([\d.]+)\)")
+        mpmath.mpf,
+        deep.shown(q, r"point \\\(\(([\d.]+), ([\d.]+)\)\\\) to \\\(\(([\d.]+), ([\d.]+)\)"),
     )
     return (y1 - y0) / (x1 - x0)
 
@@ -674,9 +708,11 @@ def _tangent_less_curve(q) -> mpmath.mpf:
     raw = (_CONTENT / SKILL / q.stem[0]["src"]).read_text()
     across = _scale(_X_TICK.findall(raw))
     up = _scale([(float(at) - 4, text) for at, text in _Y_TICK.findall(raw) if text != "0"])
-    line = re.search(r'class="tangent" x1="([\d.]+)" y1="([\d.]+)" x2="([\d.]+)" y2="([\d.]+)"', raw)
+    line = re.search(
+        r'class="tangent" x1="([\d.]+)" y1="([\d.]+)" x2="([\d.]+)" y2="([\d.]+)"', raw
+    )
     estimate, true = up(float(line[4])), curve[-1][1]
-    end, = deep.shown(q, r"to \\\(x = (\d+)\\\)")
+    (end,) = deep.shown(q, r"to \\\(x = (\d+)\\\)")
     if round(across(float(line[3]))) != int(end) or round(curve[-1][0]) != int(end):
         raise ValueError("the figure ends elsewhere")
     return mpmath.nint(mpmath.mpf(estimate - true) * 100) / 100
@@ -695,7 +731,10 @@ def _largest_step(q) -> mpmath.mpf:
 
 def _four_less_two(q) -> mpmath.mpf:
     values = deep.table(q)["g(x)"]
-    f = lambda x, y: values[x]
+
+    def f(x, y):
+        return values[x]
+
     (end,) = deep.shown(q, r"estimates \\\(y\((\d+)\)\\\)")
     return _euler(f, 0, 0, int(end), 4) - _euler(f, 0, 0, int(end), 2)
 
@@ -705,7 +744,12 @@ def _step_from_the_gap(q) -> mpmath.mpf:
     f = deep.rate(rate)
     (start,) = deep.shown(q, r"y\(0\) = (\d+)")
     (gap,) = deep.shown(q, r"differ by ([\d.]+)\.")
-    apart = lambda h: abs(_euler(f, 0, int(start), h, 2) - _euler(f, 0, int(start), h, 1)) - mpmath.mpf(gap)
+
+    def apart(h):
+        return abs(_euler(f, 0, int(start), h, 2) - _euler(f, 0, int(start), h, 1)) - mpmath.mpf(
+            gap
+        )
+
     return mpmath.nint(mpmath.findroot(apart, 1) * 10**6) / 10**6
 
 

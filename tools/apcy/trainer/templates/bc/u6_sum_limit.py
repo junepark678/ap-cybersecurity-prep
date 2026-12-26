@@ -31,15 +31,17 @@ from apcy.trainer.template import (
     paragraph,
     plain_text,
 )
-from apcy.trainer.templates.bc._shared import work
 from apcy.trainer.templates.bc import _deep as deep
-from apcy.trainer.templates.bc._u6 import _CONTENT
+from apcy.trainer.templates.bc._shared import work
 from apcy.trainer.templates.bc._u6 import (
+    _CONTENT,
     apart,
     by_level,
     definite,
+    graph_area,
     options,
     quadrature,
+    read_graph,
     value_typed,
     when_asked,
 )
@@ -54,7 +56,6 @@ INSIDE = "inside-shift"
 WHICH_INTEGRAL = "Which integral is equal to this limit?"
 WHICH_SUM = "Which limit of sums is equal to this integral?"
 VALUE = "What is the value of this limit?"
-from apcy.trainer.templates.bc._u6 import graph_area, read_graph
 
 
 def _f(kind: str, p: str) -> str:
@@ -608,7 +609,6 @@ def _hidden_width(q) -> mpmath.mpf:
     return _settled(lambda n: sum(mpmath.mpf(n) / (n + k) ** 2 for k in range(1, last * n + 1)))
 
 
-
 def _sum_limit(term) -> mpmath.mpf:
     """The limit of ``term(n)`` by Richardson's method on its values for growing ``n``."""
     row = [term(100 * 2**j) for j in range(6)]
@@ -626,7 +626,9 @@ def _area_of_the_graph(q) -> mpmath.mpf:
     f, xs = read_graph(SKILL, q.stem[0])
     reach, width = map(
         int,
-        re.search(r"f\\left\(\\frac\{(\d+)k\}\{n\}\\right\)\\frac\{(\d+)\}\{n\}", _summand(q)).groups(),
+        re.search(
+            r"f\\left\(\\frac\{(\d+)k\}\{n\}\\right\)\\frac\{(\d+)\}\{n\}", _summand(q)
+        ).groups(),
     )
     whole = graph_area(f, xs, 0, reach) * width / reach
     n = 3000
@@ -684,7 +686,8 @@ def _quarter_disk(q) -> mpmath.mpf:
     radius, reach, width = map(
         int,
         re.search(
-            r"\\sqrt\{(\d+) - \\left\(\\frac\{(\d+)k\}\{n\}\\right\)\^\{2\}\}\\cdot\\frac\{(\d+)\}\{n\}",
+            r"\\sqrt\{(\d+) - \\left\(\\frac\{(\d+)k\}\{n\}\\right\)\^\{2\}\}"
+            r"\\cdot\\frac\{(\d+)\}\{n\}",
             _summand(q),
         ).groups(),
     )
@@ -693,7 +696,9 @@ def _quarter_disk(q) -> mpmath.mpf:
 
 def _over_n_plus(q) -> mpmath.mpf:
     (step,) = re.search(r"\\frac\{1\}\{n \+ (\d+)k\}", _summand(q)).groups()
-    return _sum_limit(lambda n: mpmath.fsum(mpmath.mpf(1) / (n + int(step) * k) for k in range(1, n + 1)))
+    return _sum_limit(
+        lambda n: mpmath.fsum(mpmath.mpf(1) / (n + int(step) * k) for k in range(1, n + 1))
+    )
 
 
 def _third_of_the_graph(q) -> mpmath.mpf:
@@ -703,9 +708,12 @@ def _third_of_the_graph(q) -> mpmath.mpf:
 def _exponential_sum(q) -> mpmath.mpf:
     if _summand(q) != r"\lim_{n\to\infty}\sum_{k=1}^{n}\frac{k}{n^{2}}\,e^{k^{2}/n^{2}}":
         raise ValueError("another sum")
-    term = lambda n: mpmath.fsum(
-        mpmath.mpf(k) / n**2 * mpmath.exp((mpmath.mpf(k) / n) ** 2) for k in range(1, n + 1)
-    )
+
+    def term(n):
+        return mpmath.fsum(
+            mpmath.mpf(k) / n**2 * mpmath.exp((mpmath.mpf(k) / n) ** 2) for k in range(1, n + 1)
+        )
+
     return _sum_limit(term)
 
 

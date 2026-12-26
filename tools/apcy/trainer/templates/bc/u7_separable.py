@@ -31,12 +31,14 @@ from apcy.trainer.template import (
     paragraph,
     plain_text,
 )
-from apcy.trainer.templates.bc._shared import decimal, nonzero, typed, work
 from apcy.trainer.templates.bc import _deep as deep
+from apcy.trainer.templates.bc._shared import decimal, nonzero, typed, work
 from apcy.trainer.templates.bc._u6 import (
     by_level,
+    graph_area,
     joined,
     options,
+    read_graph,
     scaled,
     two_by_two,
     value_typed,
@@ -56,7 +58,6 @@ GENERAL = "Which is the general solution?"
 IMPLICIT = "Which equation does the solution satisfy?"
 VALUE = "What is this value?"
 DECIMAL = "What is this value? Give a decimal to three places."
-from apcy.trainer.templates.bc._u6 import graph_area, read_graph
 
 
 def _ode(right: str) -> str:
@@ -690,7 +691,6 @@ def _left_end(q) -> mpmath.mpf:
     return mpmath.sqrt(start**2 - 2 * mpmath.exp(value) / front)
 
 
-
 def _area_of_h(q) -> mpmath.mpf:
     h, xs = read_graph(SKILL, q.stem[0])
     top, bottom = deep.shown(q, r"\\frac\{y\((\d+)\)\}\{y\((\d+)\)\}")
@@ -734,7 +734,10 @@ def _which_curve(q) -> str:
 
     def same(text):
         f = deep.rate(text.split(" = ", 1)[1])
-        return all(abs(f(mpmath.mpf(x), mpmath.mpf(y)) - m) < 0.08 * (1 + abs(m)) for x, y, m in steps[::20])
+        return all(
+            abs(f(mpmath.mpf(x), mpmath.mpf(y)) - m) < 0.08 * (1 + abs(m))
+            for x, y, m in steps[::20]
+        )
 
     return deep.pick(q, same)
 
@@ -742,8 +745,11 @@ def _which_curve(q) -> str:
 def _far_value(q) -> mpmath.mpf:
     (rate,) = deep.shown(q, r"\\frac\{dy\}\{dx\} = (.*?)\\\)")
     f, x0, y0 = _stepped(q, rate)
+
     # In t = 1/x the far end is t = 0.
-    turned = lambda t, y: -f(1 / t, y) / t**2
+    def turned(t, y):
+        return -f(1 / t, y) / t**2
+
     return mpmath.nint(_followed(turned, 1 / mpmath.mpf(x0), y0, mpmath.mpf("1e-9")) * 1000) / 1000
 
 
@@ -790,7 +796,9 @@ CHECKS = {
     ),
     "s05": when_asked(r"What is \(\ln\frac{y(4)}{y(0)}\)?", _area_of_h),
     "s08": when_asked(r"What is \(y\left(\frac{\pi}{6}\right)\)?", _value_later),
-    "s09": when_asked("Which one?", _which_curve, "The curve shown is a solution of one of these equations."),
+    "s09": when_asked(
+        "Which one?", _which_curve, "The curve shown is a solution of one of these equations."
+    ),
     "s10": when_asked(
         r"What is \(\lim_{x \to \infty} y\)? Give a decimal to three places.", _far_value
     ),

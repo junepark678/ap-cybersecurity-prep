@@ -29,10 +29,10 @@ from apcy.trainer.template import (
     paragraph,
     plain_text,
 )
-from apcy.trainer.templates.bc._shared import nonzero, work
 from apcy.trainer.templates.bc import _deep as deep
-from apcy.trainer.templates.bc._u6 import _CONTENT
+from apcy.trainer.templates.bc._shared import nonzero, work
 from apcy.trainer.templates.bc._u6 import (
+    _CONTENT,
     INTEGRAL_IS,
     by_level,
     definite,
@@ -533,7 +533,6 @@ def _chosen(q) -> str:
     return name
 
 
-
 def _form_of_the_graph(q) -> str:
     """The option whose bottoms are 0 at the dashed lines."""
     _, _ = deep.drawn_points(SKILL, q.stem[0])
@@ -550,7 +549,10 @@ def _form_of_the_graph(q) -> str:
 def _pole_from_residue(q) -> mpmath.mpf:
     (top,) = deep.shown(q, r"\\frac\{(\d+)\}\{x\^\{2\} - a\^\{2\}\}")
     (value,) = deep.shown(q, r"A = ([\d.]+)")
-    near = lambda a: int(top) / (a**2 * (1 + mpmath.mpf("1e-12")) ** 2 - a**2) * a * mpmath.mpf("1e-12")
+
+    def near(a):
+        return int(top) / (a**2 * (1 + mpmath.mpf("1e-12")) ** 2 - a**2) * a * mpmath.mpf("1e-12")
+
     return mpmath.nint(mpmath.findroot(lambda a: near(a) - mpmath.mpf(value), 5) * 1000) / 1000
 
 
@@ -560,7 +562,9 @@ def _given_ratio(q) -> mpmath.mpf:
     (ratio,) = deep.shown(q, r"B = (\d+)A")
 
     def constants(k):
-        f = lambda x: (k * x + int(five)) / ((x - 1) * (x + 2))
+        def f(x):
+            return (k * x + int(five)) / ((x - 1) * (x + 2))
+
         rows = [[mpmath.mpf(1) / (x - 1), mpmath.mpf(1) / (x + 2)] for x in (3, 5)]
         return mpmath.lu_solve(mpmath.matrix(rows), mpmath.matrix([f(3), f(5)]))
 
@@ -584,8 +588,13 @@ def _upper_limit(q) -> mpmath.mpf:
     low, _, body, _ = deep.integral(printed)
     (value,) = deep.shown(q, r"= \\ln ([\d.]+)")
     bottom = re.fullmatch(r"\\frac\{1\}\{x\(x - (\d+)\)\}", body)
-    f = lambda x: 1 / (x * (x - int(bottom[1])))
-    gap = lambda k: mpmath.quad(f, [int(low), k]) - mpmath.log(mpmath.mpf(value))
+
+    def f(x):
+        return 1 / (x * (x - int(bottom[1])))
+
+    def gap(k):
+        return mpmath.quad(f, [int(low), k]) - mpmath.log(mpmath.mpf(value))
+
     return mpmath.nint(mpmath.findroot(gap, 3) * 10**6) / 10**6
 
 
@@ -626,7 +635,9 @@ CHECKS = {
     "s02": when_asked(r"What is \(A\)?", _constant_over),
     "s03": _chosen,
     "s04": when_asked(r"What is \(k\)?", _log_of_k),
-    "s06": when_asked(r"Which form can \(f(x)\) have, for constants \(A\) and \(B\)?", _form_of_the_graph),
+    "s06": when_asked(
+        r"Which form can \(f(x)\) have, for constants \(A\) and \(B\)?", _form_of_the_graph
+    ),
     "s07": when_asked(r"What is \(a\)?", _pole_from_residue),
     "s08": when_asked(r"What is \(k\)?", _given_ratio),
     "s09": when_asked(

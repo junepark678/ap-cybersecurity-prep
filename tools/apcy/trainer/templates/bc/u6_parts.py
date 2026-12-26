@@ -30,14 +30,15 @@ from apcy.trainer.template import (
     plain_text,
     table,
 )
-from apcy.trainer.templates.bc._shared import nonzero, work
 from apcy.trainer.templates.bc import _deep as deep
+from apcy.trainer.templates.bc._shared import nonzero, work
 from apcy.trainer.templates.bc._u6 import (
     INTEGRAL_IS,
     by_level,
     definite,
     joined,
     options,
+    read_graph,
     scaled,
     solve_antiderivative,
     value_typed,
@@ -52,7 +53,6 @@ FACTOR = "lost-constant"
 SPLIT = "product-rule"
 
 VALUE = "What is the value of this integral?"
-from apcy.trainer.templates.bc._u6 import read_graph
 
 
 def _inner(k: Fraction) -> str:
@@ -642,7 +642,6 @@ def _cycle(q) -> mpmath.mpf:
     return mathread.read_integral(said[1])
 
 
-
 def _after_one_step(q) -> str:
     """Each option's first term, differentiated, less what it still integrates."""
     _, body = deep.tex(q)[1].split(r"\int ")
@@ -667,11 +666,19 @@ def _parts_twice(q) -> mpmath.mpf:
     values = deep.table(q)["f(x)"]
     (known,) = deep.shown(q, r"f\(x\)\\sin x\\,dx = (-?\d+)\\\)")
     a, b = values.values()
-    weight = lambda x: x * (mpmath.pi - x)
-    line = lambda x: a + (b - a) * x / mpmath.pi
+
+    def weight(x):
+        return x * (mpmath.pi - x)
+
+    def line(x):
+        return a + (b - a) * x / mpmath.pi
+
     missing = int(known) - deep.area(lambda x: line(x) * mpmath.sin(x), 0, mpmath.pi)
     scale = missing / deep.area(lambda x: weight(x) * mpmath.sin(x), 0, mpmath.pi)
-    second = lambda x: -2 * scale
+
+    def second(x):
+        return -2 * scale
+
     return mpmath.nint(deep.area(lambda x: second(x) * mpmath.sin(x), 0, mpmath.pi) * 10**8) / 10**8
 
 
@@ -705,7 +712,10 @@ def _antiderivatives_in_turn(q) -> mpmath.mpf:
     """p is read from its rows; F3 is the quintic with the values of F1, F2 and F3 at both ends."""
     values = deep.table(q)
     p0, p1, p2 = (values[name][0] for name in ("p(x)", "p'(x)", "p''(x)"))
-    p = lambda x: p0 + p1 * x + p2 * x**2 / 2
+
+    def p(x):
+        return p0 + p1 * x + p2 * x**2 / 2
+
     if p(1) != values["p(x)"][1] or p1 + p2 != values["p'(x)"][1] or p2 != values["p''(x)"][1]:
         raise ValueError("the rows of p do not belong to one quadratic")
     rows, known = [], []
@@ -719,7 +729,10 @@ def _antiderivatives_in_turn(q) -> mpmath.mpf:
             )
             known.append(values[name][x])
     quintic = mpmath.lu_solve(mpmath.matrix(rows), mpmath.matrix(known))
-    f = lambda x: sum(mpmath.ff(k, 3) * quintic[k] * x ** (k - 3) for k in range(3, 6))
+
+    def f(x):
+        return sum(mpmath.ff(k, 3) * quintic[k] * x ** (k - 3) for k in range(3, 6))
+
     return mpmath.nint(deep.area(lambda x: p(x) * f(x), 0, 1) * 10**8) / 10**8
 
 

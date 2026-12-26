@@ -33,9 +33,9 @@ from apcy.trainer.template import (
     paragraph,
     plain_text,
 )
-from apcy.trainer.templates.bc._shared import nonzero, typed, work
 from apcy.trainer.templates.bc import _deep as deep
-from apcy.trainer.templates.bc._u6 import by_level, joined, options, unread, when_asked
+from apcy.trainer.templates.bc._shared import nonzero, typed, work
+from apcy.trainer.templates.bc._u6 import by_level, joined, options, read_graph, unread, when_asked
 from apcy.trainer.templates.bc._u7 import function_of, rate_of, solves
 
 SKILL = "bc-u7-model-verify"
@@ -60,7 +60,6 @@ PRODUCT = (
 B_ASKED = r"The line \(y = Ax + B\) is a solution. What is \(B\)?"
 
 _WHY = "Put the function and its derivative into both sides and compare them."
-from apcy.trainer.templates.bc._u6 import read_graph
 
 
 def _ode(right: str) -> str:
@@ -657,7 +656,6 @@ def _sine_part(q) -> mpmath.mpf:
     return _round(b)
 
 
-
 def _constant_from_rows(q) -> mpmath.mpf:
     head, row = deep.rows(q)
     ratios = {deep.number(r) / deep.number(y) for y, r in zip(head[1:], row[1:])}
@@ -684,7 +682,10 @@ def _from_one_point(q) -> mpmath.mpf:
 def _roots_apart(q) -> mpmath.mpf:
     """The two exponents at which e^{rx} leaves no remainder at x = 0."""
     (middle, last) = deep.shown(q, r"y'' \+ (\d*)y' - (\d+)y = 0")
-    left = lambda r: r**2 + int(middle or 1) * r - int(last)
+
+    def left(r):
+        return r**2 + int(middle or 1) * r - int(last)
+
     found = [mpmath.findroot(left, start) for start in (10, -10)]
     return mpmath.nint((found[0] - found[1]) * 10**6) / 10**6
 
@@ -725,12 +726,18 @@ CHECKS = {
     "s05": _value_of_c,
     "s06": when_asked(r"What is \(B\) for that solution?", _sine_part),
     "s07": when_asked(r"What is \(k\)? Give a fraction or a decimal.", _constant_from_rows),
-    "s08": when_asked("Which equation does it show?", _line_of_the_graph, r"The graph shows \(\frac{dy}{dt}\) against \(y\)."),
+    "s08": when_asked(
+        "Which equation does it show?",
+        _line_of_the_graph,
+        r"The graph shows \(\frac{dy}{dt}\) against \(y\).",
+    ),
     "s11": when_asked(r"What is \(n\)?", _from_one_point),
     "s13": when_asked("By how much does the larger value exceed the smaller?", _roots_apart),
     "s14": when_asked(
         "What is the constant of proportionality? Give a fraction or a decimal.",
         _constant_over_time,
     ),
-    "s15": when_asked("Which differential equation do all these functions satisfy?", _family_equation),
+    "s15": when_asked(
+        "Which differential equation do all these functions satisfy?", _family_equation
+    ),
 }

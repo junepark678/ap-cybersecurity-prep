@@ -31,8 +31,8 @@ from apcy.trainer.template import (
     paragraph,
     plain_text,
 )
-from apcy.trainer.templates.bc._shared import decimal, frac, nonzero, typed, work
 from apcy.trainer.templates.bc import _deep as deep
+from apcy.trainer.templates.bc._shared import decimal, frac, nonzero, typed, work
 from apcy.trainer.templates.bc._u6 import (
     INTEGRAL_IS,
     by_level,
@@ -883,7 +883,6 @@ def _written_as_g(q) -> str:
     return name
 
 
-
 def _end_values(q) -> mpmath.mpf:
     """F is drawn: its values at the two limits, read from the figure."""
     big, _ = read_graph(SKILL, q.stem[0])
@@ -920,7 +919,7 @@ def _product_rule_back(q) -> mpmath.mpf:
 
 def _half_change(q) -> mpmath.mpf:
     values = deep.table(q)["F(x)"]
-    scale, = deep.shown(q, r"F'\(x\) = (\d+)f\(x\)")
+    (scale,) = deep.shown(q, r"F'\(x\) = (\d+)f\(x\)")
     at, start = deep.shown(q, r"G\((\d+)\) = (\d+)\\\)")
     (end,) = deep.shown(q, r"What is \\\(G\((\d+)\)\\\)")
     a, b = int(at), int(end)

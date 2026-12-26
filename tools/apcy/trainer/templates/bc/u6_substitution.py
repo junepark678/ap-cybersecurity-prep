@@ -32,9 +32,8 @@ from apcy.trainer.template import (
     paragraph,
     plain_text,
 )
-from apcy.trainer.templates.bc._shared import drawn, frac, nonzero, operand, typed, work
 from apcy.trainer.templates.bc import _deep as deep
-from apcy.trainer.templates.bc._u6 import read_graph
+from apcy.trainer.templates.bc._shared import drawn, frac, nonzero, operand, typed, work
 from apcy.trainer.templates.bc._u6 import (
     EQUAL_TO,
     INTEGRAL_IS,
@@ -45,6 +44,7 @@ from apcy.trainer.templates.bc._u6 import (
     plus_c,
     power_of,
     quadrature,
+    read_graph,
     scaled,
     solve_antiderivative,
     u_power,
@@ -1698,7 +1698,6 @@ def _s06(q) -> str:
         body = mathread.read_expr(tex.removesuffix(" + C"))
         options[name] = beyond_one(lambda x, body=body: body(x=x))
     return _only(antiderivatives(beyond_one(lambda x: expr(x=x)), options))
-
 
 
 def _multiple_of_du(q) -> mpmath.mpf:

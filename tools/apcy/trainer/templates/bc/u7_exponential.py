@@ -32,9 +32,9 @@ from apcy.trainer.template import (
     paragraph,
     plain_text,
 )
-from apcy.trainer.templates.bc._shared import decimal, typed, work
 from apcy.trainer.templates.bc import _deep as deep
-from apcy.trainer.templates.bc._u6 import by_level, options, unread, when_asked
+from apcy.trainer.templates.bc._shared import decimal, typed, work
+from apcy.trainer.templates.bc._u6 import by_level, options, read_graph, unread, when_asked
 
 SKILL = "bc-u7-exponential-model"
 AUTHOR = "sonnet-5.6"
@@ -52,7 +52,6 @@ COOL_ASKED = (
     "After how many minutes from the start does it read %d degrees? Give a decimal to three places."
 )
 MODEL_ASKED = r"Which is \(y\) at time \(t\)?"
-from apcy.trainer.templates.bc._u6 import read_graph
 
 
 def _ratio(value: Fraction) -> str:
@@ -751,7 +750,6 @@ def _salt_level(q) -> mpmath.mpf:
     return _round(mpmath.findroot(lambda s: rate(S=s), 1))
 
 
-
 def _slope_of_the_log(q) -> mpmath.mpf:
     g, xs = read_graph(SKILL, q.stem[0])
     return (g(xs[-1]) - g(xs[0])) / (xs[-1] - xs[0])
@@ -774,7 +772,10 @@ def _doubled_rate(q) -> mpmath.mpf:
     (first,) = deep.shown(q, r"grows at (\d+) units per hour\. ")
     (later,) = deep.shown(q, r"grow at (\d+) units")
     k = mpmath.mpf(int(first)) / int(start)
-    gap = lambda t: k * int(start) * mpmath.exp(k * t) - int(later)
+
+    def gap(t):
+        return k * int(start) * mpmath.exp(k * t) - int(later)
+
     return mpmath.nint(mpmath.findroot(gap, 3) * 1000) / 1000
 
 
@@ -833,12 +834,16 @@ CHECKS = {
         "What percent of the amount present is lost in one hour? Give a decimal to three places.",
         _percent_each_hour,
     ),
-    "s12": when_asked(r"What is \(y''(0)\)? Give a fraction or a decimal.", _second_derivative_at_start),
+    "s12": when_asked(
+        r"What is \(y''(0)\)? Give a fraction or a decimal.", _second_derivative_at_start
+    ),
     "s13": when_asked(
         r"After how many days is \(y\) three times its starting value? Give a decimal to three "
         "places.",
         _time_to_triple,
     ),
     "s14": when_asked("What is the temperature of the room, in degrees?", _room),
-    "s15": when_asked("When is the amount greatest? Give a decimal to three places.", _greatest_amount),
+    "s15": when_asked(
+        "When is the amount greatest? Give a decimal to three places.", _greatest_amount
+    ),
 }

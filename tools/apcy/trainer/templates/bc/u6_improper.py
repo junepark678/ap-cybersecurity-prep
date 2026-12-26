@@ -28,12 +28,14 @@ from apcy.trainer.template import (
     paragraph,
     plain_text,
 )
-from apcy.trainer.templates.bc._shared import work
 from apcy.trainer.templates.bc import _deep as deep
+from apcy.trainer.templates.bc._shared import work
 from apcy.trainer.templates.bc._u6 import (
     by_level,
     definite,
+    graph_area,
     options,
+    read_graph,
     scaled,
     two_by_two,
     value_typed,
@@ -54,7 +56,6 @@ CONVERGES_ASKED = "Which of these integrals converges?"
 DIVERGES_ASKED = "Which of these integrals diverges?"
 DEFINES = r"Which is the definition of \({}\) as an improper integral?"
 INF = r"\infty"
-from apcy.trainer.templates.bc._u6 import graph_area, read_graph
 
 
 def _typed(tex: str, key, mistakes: list, words: str) -> Draft:
@@ -842,7 +843,6 @@ def _both_converge(q) -> str:
     return name
 
 
-
 def _from_marked_point(q) -> mpmath.mpf:
     """c from the drawn curve, then the integral by quadrature."""
     (curve,), _ = deep.drawn_points(SKILL, q.stem[0])
@@ -877,7 +877,10 @@ def _start_of_tail(q) -> mpmath.mpf:
     _, _, body, _ = deep.integral(printed)
     f = deep.function(body)
     (value,) = deep.shown(q, r"\\,dx = ([\d.]+)\\\)")
-    gap = lambda k: mpmath.quad(f, [k, mpmath.inf]) - mpmath.mpf(value)
+
+    def gap(k):
+        return mpmath.quad(f, [k, mpmath.inf]) - mpmath.mpf(value)
+
     return mpmath.nint(mpmath.findroot(gap, 1.5) * 10**8) / 10**8
 
 
@@ -885,7 +888,10 @@ def _both_ends(q) -> mpmath.mpf:
     """After x = t squared, so that the end at 0 is smooth."""
     found = re.fullmatch(r"\\int_\{0\}\^\{\\infty\} \\frac\{dx\}\{(.*)\}", deep.tex(q)[-1])
     bottom = deep.function(found[1])
-    f = lambda x: 1 / bottom(x)
+
+    def f(x):
+        return 1 / bottom(x)
+
     return mpmath.quad(lambda t: 2 * t * f(t**2), [mpmath.mpf("1e-12"), 1, mpmath.inf])
 
 
@@ -903,7 +909,10 @@ def _change_to_the_line(q) -> mpmath.mpf:
 def _rate_of_decay(q) -> mpmath.mpf:
     (shift,) = deep.shown(q, r"e\^\{\(k - (\d+)\)x\}")
     (value,) = deep.shown(q, r"\\,dx = (\d+)\\\)")
-    gap = lambda k: mpmath.quad(lambda x: mpmath.exp((k - int(shift)) * x), [0, mpmath.inf]) - int(value)
+
+    def gap(k):
+        return mpmath.quad(lambda x: mpmath.exp((k - int(shift)) * x), [0, mpmath.inf]) - int(value)
+
     return mpmath.nint(mpmath.findroot(gap, int(shift) - 0.3) * 10**8) / 10**8
 
 

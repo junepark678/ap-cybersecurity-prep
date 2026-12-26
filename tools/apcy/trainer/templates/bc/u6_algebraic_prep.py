@@ -30,8 +30,8 @@ from apcy.trainer.template import (
     paragraph,
     plain_text,
 )
-from apcy.trainer.templates.bc._shared import nonzero, work
 from apcy.trainer.templates.bc import _deep as deep
+from apcy.trainer.templates.bc._shared import nonzero, work
 from apcy.trainer.templates.bc._u6 import (
     INTEGRAL_IS,
     by_level,
@@ -607,7 +607,6 @@ def _multiple_of_pi(q) -> mpmath.mpf:
     return mpmath.nint(mathread.read_integral(said[1]) / mpmath.pi * 10**9) / 10**9
 
 
-
 def _by_quadrature(q) -> mpmath.mpf:
     low, high, body, _ = deep.integral(deep.tex(q)[-1])
     f = deep.function(body)
@@ -640,7 +639,9 @@ def _over_the_quadratic(q) -> mpmath.mpf:
     (curve,), _ = deep.drawn_points(SKILL, q.stem[0])
     chosen = [curve[0], curve[len(curve) // 2], curve[-1]]
     matrix = mpmath.matrix([[x**2, x, 1] for x, _ in chosen])
-    a, b, c = (mpmath.nint(v) for v in mpmath.lu_solve(matrix, mpmath.matrix([y for _, y in chosen])))
+    a, b, c = (
+        mpmath.nint(v) for v in mpmath.lu_solve(matrix, mpmath.matrix([y for _, y in chosen]))
+    )
     (low,), (high,) = [(v,) for v in deep.shown(q, r"\\int_\{(\d+)\}\^\{(\d+)\}")]
     return mpmath.quad(lambda x: 1 / (a * x**2 + b * x + c), [int(low), int(high)])
 
@@ -676,7 +677,8 @@ CHECKS = {
         _by_quadrature,
     ),
     "s11": when_asked(
-        r"What is \(\int_{\pi/3}^{\pi/2} \frac{1}{1 + \cos x}\,dx\)? Give a decimal to three places.",
+        r"What is \(\int_{\pi/3}^{\pi/2} \frac{1}{1 + \cos x}\,dx\)? "
+        "Give a decimal to three places.",
         _by_quadrature,
     ),
     "s13": when_asked(

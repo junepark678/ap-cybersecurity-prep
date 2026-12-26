@@ -31,13 +31,18 @@ from apcy.trainer.template import (
     paragraph,
     plain_text,
 )
-from apcy.trainer.templates.bc._shared import nonzero, work
 from apcy.trainer.templates.bc import _deep as deep
-from apcy.trainer.templates.bc._u6 import _CONTENT, _X_TICK, _Y_TICK, _scale
+from apcy.trainer.templates.bc._shared import nonzero, work
 from apcy.trainer.templates.bc._u6 import (
+    _CONTENT,
+    _X_TICK,
+    _Y_TICK,
+    _scale,
     by_level,
     definite,
+    graph_area,
     options,
+    read_graph,
     two_by_two,
     value_typed,
     when_asked,
@@ -52,7 +57,6 @@ FALSE = "false-rule"
 AREA = "area-sign"
 
 VALUE = "What is the value of this integral?"
-from apcy.trainer.templates.bc._u6 import graph_area, read_graph
 
 
 def _int(low, high, body: str = "f(x)") -> str:
@@ -912,7 +916,6 @@ def _stepped(q) -> mpmath.mpf:
     return mpmath.quad(f, [0, period, 2 * period])
 
 
-
 def _balanced_end(q) -> mpmath.mpf:
     f, xs = read_graph(SKILL, q.stem[0])
     found = [
@@ -1003,6 +1006,7 @@ def _between_bounds(q) -> str:
         areas.append(sum((b - a) * (c + d) / 2 for (a, c), (b, d) in zip(points, points[1:])))
     least, most = areas
     return deep.pick(q, lambda text: least - 0.01 <= deep.number(text) <= most + 0.01)
+
 
 CHECKS = {
     "s01": when_asked("What is its value?", _half_disc),
