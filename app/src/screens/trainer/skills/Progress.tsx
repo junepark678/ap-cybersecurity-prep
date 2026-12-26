@@ -31,7 +31,7 @@ export interface ProgressProps {
   clock(): number;
   sets: SetController;
   list: ListView;
-  /** Loads the questions of a group. */
+  /** Loads the questions of a skill. */
   pack: (skill: string) => Promise<TrainerPack>;
   go(place: ProgressPlace | 'settings'): void;
   back(): void;

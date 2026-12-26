@@ -19,7 +19,8 @@ export function releaseBank(programs: readonly string[] = RELEASE_PROGRAMS): str
     try {
       mkdirSync(lock);
     } catch (error) {
-      if ((error as NodeJS.ErrnoException).code !== 'EEXIST' || Date.now() > until) throw error;
+      if ((error as NodeJS.ErrnoException).code !== 'EEXIST') throw error;
+      if (Date.now() > until) throw new Error(`${lock} is still there. If no other run compiles this bank, a stopped one left it: remove it.`);
       Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, 500);
       continue;
     }
