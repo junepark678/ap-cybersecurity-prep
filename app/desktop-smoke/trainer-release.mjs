@@ -338,7 +338,9 @@ export function releaseSteps(ctx) {
         await setNextUp(phone, false);
         await setNextUp(desktop, false);
         const { logs } = await agree('end', desktop);
-        note('content version, the same in both apps', (await desktop.index()).content_version);
+        const shipped = await desktop.index();
+        note('content version, the same in both apps', shipped.content_version);
+        note('questions and skills in the built index', { questions: Object.values(shipped.pools).reduce((sum, pool) => sum + pool.length, 0), skills: shipped.skills.length });
         const answers = logs[0].answers;
         assert.equal(answers.length, 2 * PER_DEVICE, 'every answer of the fortnight, and no other');
         const perDay = {}, result = { right: 0, wrong: 0, unknown: 0 };
