@@ -704,12 +704,12 @@ def _s04(q) -> str:
 
 
 def _s06(q) -> str:
-    """f'(3) as the height the drawn quotient heads to at h = 0, found from the line through the
+    """f'(6) as the height the drawn quotient heads to at h = 0, found from the line through the
     points its description names. The open circle, the last one named, is not read."""
     (figure,) = [block for block in q.stem if block["type"] == "figure"]
-    if q.stem[-2]["tex"] != r"q(h) = \frac{f(3 + h) - f(3)}{h}":
+    if q.stem[-2]["tex"] != r"q(h) = \frac{f(6 + h) - f(6)}{h}":
         raise ValueError("another quotient")
-    match(r"What is \\\(f'\(3\)\\\)\?", plain_text([q.stem[-1]]))
+    match(r"What is \\\(f'\(6\)\\\)\?", plain_text([q.stem[-1]]))
     words = figure["long_description"].replace("−", "-")
     *drawn_through, _ = [
         (int(h), int(value)) for h, value in re.findall(r"\((-?\d+), (-?\d+)\)", words)

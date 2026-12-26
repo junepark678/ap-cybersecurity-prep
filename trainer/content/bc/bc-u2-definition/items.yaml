@@ -182,15 +182,15 @@ items:
     stem:
     - type: figure
       src: figures/quotient.svg
-      sha256: d16a1f30b183bfd66805d9102806048b5c834e85f846b624b129d81de99bebbf
+      sha256: f0528ee82bd8d59a99895cdd419079ccaaac2c41fabf206930bbad2b1b2b48df
       alt: The graph of q, a straight line with an open circle where it crosses the vertical axis.
       long_description: The graph of q against h is a straight line through the points (−2, −1), (−1, 1), (1, 5) and (2, 7), with an open circle at (0, 3).
     - type: paragraph
-      text: \(f\) is differentiable at 3. The figure shows the graph of \(q\), where \(q(h)\) is given below for \(h \ne 0\).
+      text: \(f\) is differentiable at 6. The figure shows the graph of \(q\), where \(q(h)\) is given below for \(h \ne 0\).
     - type: math-display
-      tex: q(h) = \frac{f(3 + h) - f(3)}{h}
+      tex: q(h) = \frac{f(6 + h) - f(6)}{h}
     - type: paragraph
-      text: What is \(f'(3)\)?
+      text: What is \(f'(6)\)?
     answer:
       kind: choice
       order: shuffle
@@ -200,7 +200,7 @@ items:
         content:
         - type: math-inline
           tex: '3'
-        feedback: As \(h\) nears 0 from either side, \(q(h)\) nears 3, and that limit is \(f'(3)\).
+        feedback: As \(h\) nears 0 from either side, \(q(h)\) nears 3, and that limit is \(f'(6)\).
       - id: b
         correct: false
         trap: value-for-derivative
@@ -223,7 +223,7 @@ items:
         feedback: A limit needs no value at the point itself. Both sides of the graph head to one height.
     explanation:
     - type: paragraph
-      text: By definition \(f'(3)\) is the limit of \(q(h)\) as \(h \to 0\). The open circle says that \(q(0)\) is not defined, and the height that the graph heads to there is 3.
+      text: By definition \(f'(6)\) is the limit of \(q(h)\) as \(h \to 0\). The open circle says that \(q(0)\) is not defined, and the height that the graph heads to there is 3.
     origin:
       kind: authored
       author: sonnet-5.6

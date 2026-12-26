@@ -547,7 +547,7 @@ items:
     kind: blind
 - id: bc-u6-improper-s17
   rev: 2
-  difficulty: hard
+  difficulty: medium
   est_seconds: 130
   tags:
     lo: []

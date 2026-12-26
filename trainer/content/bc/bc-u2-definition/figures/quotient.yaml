@@ -8,16 +8,17 @@ window:
   - -3
   - 3
   y:
-  - -3
-  - 9
+  - -2
+  - 8
 grid:
   step: 1
+scale: 28
 curves:
 - id: q
   expr: 3+2*x
   domain:
-  - '-2.5'
-  - '2.5'
+  - '-2.4'
+  - '2.4'
   label:
     text: y = q(h)
     x: '1.2'

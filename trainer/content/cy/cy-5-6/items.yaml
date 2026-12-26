@@ -979,8 +979,8 @@ items:
           feedback: "A digest is worked out from the bytes of a file, and a program can write the same figures in another form."
         - id: b
           correct: false
-          content: [{type: paragraph, text: "The time of saving is part of the digest, and that time is new"}]
-          feedback: "The time a file was saved is kept outside its contents, so a digest of the contents does not read it."
+          content: [{type: paragraph, text: "The file’s bytes are the same, and its date in the folder is new"}]
+          feedback: "The date that a folder shows for a file is kept outside the file and is not hashed. A new digest means that bytes inside the file differ."
         - id: c
           correct: false
           content: [{type: paragraph, text: "The digest tool is at fault, as the helper changed no figure"}]

@@ -68,9 +68,9 @@ items:
   passage: null
   stem:
   - type: math-display
-    tex: y = x^{2} - 4
+    tex: y = x^{2} - 15
   - type: math-display
-    tex: y = 3x
+    tex: y = 2x
   - type: paragraph
     text: Which of these points is on the graph of the first equation but is not a solution of the system?
   answer:
@@ -81,32 +81,32 @@ items:
       correct: true
       content:
       - type: math-inline
-        tex: (2, 0)
-      feedback: Here 2² − 4 is 0, so the first equation holds, but 3 · 2 is 6, so the second fails.
+        tex: (4, 1)
+      feedback: Here 4² − 15 is 1, so the first equation holds, but 2 · 4 is 8, so the second fails.
     - id: b
       correct: false
       trap: check
       content:
       - type: math-inline
-        tex: (4, 12)
+        tex: (5, 10)
       feedback: This point fits both equations, so it is a solution of the system.
     - id: c
       correct: false
       trap: check
       content:
       - type: math-inline
-        tex: (-1, -3)
+        tex: (-3, -6)
       feedback: This point fits both equations, so it is a solution of the system.
     - id: d
       correct: false
       trap: asked
       content:
       - type: math-inline
-        tex: (1, 3)
-      feedback: This point fits y = 3x, but 1² − 4 is −3, not 3, so it is not on the first graph.
+        tex: (3, 6)
+      feedback: This point fits y = 2x, but 3² − 15 is −6, not 6, so it is not on the first graph.
   explanation:
   - type: paragraph
-    text: A solution of the system fits both equations. The point (2, 0) fits the first one only.
+    text: A solution of the system fits both equations. The point (4, 1) fits the first one only.
   origin:
     kind: authored
     author: sonnet-5.6
