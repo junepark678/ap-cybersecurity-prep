@@ -283,6 +283,23 @@ describe('the choice', () => {
     await sets.type('a');
     await nextUp.open({ ...all, program: 'cy' });
     expect(at(sets, 'question')).toMatchObject({ pick, text: 'a' });
+    expect(await nextUp.close(), 'the switch waits for it').toBe('failed');
+    expect(at(sets, 'question')).toMatchObject({ pick, text: 'a' });
+  });
+
+  it('asks from other packs in place of a question that does not load, one after the other', async () => {
+    const { open, records, index } = device();
+    const { nextUp } = await open(), { sets } = nextUp;
+    // Here each skill counts as a pack of its own.
+    expect(index.packs).toEqual([]);
+    const packOf = ({ skill }: { skill: string }) => skill;
+    const packs = [packOf(at(sets, 'question').pick)];
+    for (let k = 0; k < 4; k++) {
+      await nextUp.pass();
+      packs.push(packOf(at(sets, 'question').pick));
+    }
+    expect(new Set(packs).size).toBe(5);
+    expect(records().filter(({ type }) => type !== 'device')).toEqual([]);
   });
 
   it('leaves a question that something was entered for, and holds from the next one', async () => {

@@ -156,10 +156,15 @@ export function createNextUp(deps: SetDeps, note: Note): { engine: SetController
     return !!of && findItem(deps.index, skill, item)?.rev === rev && !flagged.has(item)
       && (choice.skills.length ? choice.skills.includes(skill) : choice.program ? of.program === choice.program : prefs.programs[of.program].on);
   }
+  /** The packs that did not load. Until the next answer the others come first. */
+  const passed = new Set<string>();
+  const packOf = (skill: string) => deps.index.packs.find(({ skills }) => skills.includes(skill))?.id ?? skill;
+  const withoutPassed = (): TrainerIndex => ({ ...deps.index, pools: Object.fromEntries(Object.entries(deps.index.pools).filter(([skill]) => !passed.has(packOf(skill)))) });
   /** The question that a set of `choice` would begin with. `before`: the last answers, whose skills it leaves for a while. */
   function begins(before: readonly DoneAnswer[], wanted?: Pick): { plan: SetPlan; pick: Pick } | null {
     const plan: SetPlan = { set: nextId(), ...choice }, now = clock();
-    const pick = wanted ?? nextPick(learner(), deps.index, plan, before.slice(-2), now);
+    const from = (index: TrainerIndex) => nextPick(learner(), index, plan, before.slice(-2), now);
+    const pick = wanted ?? ((passed.size && from(withoutPassed())) || from(deps.index));
     // As the controller will choose it, with the reason that it will write.
     return pick && { plan, pick: nextPick(asking(learner(), pick), bankOf(pick), plan, [], now) ?? pick };
   }
@@ -295,6 +300,7 @@ export function createNextUp(deps: SetDeps, note: Note): { engine: SetController
       const next = upcoming();
       if (!next) return;
       const { pick, plan } = next;
+      passed.clear();
       await holding(async () => {
         const resumed = cover?.kind === 'feedback' ? cover.view.pick : null;
         cover = null;
@@ -379,6 +385,7 @@ export function createNextUp(deps: SetDeps, note: Note): { engine: SetController
         const now = shown();
         if (now.phase !== 'question') return;
         const { item, skill } = now.pick;
+        passed.add(packOf(skill));
         propose(begins([{ item, skill, d: 'e', ok: true, why: 'new' }]));
       }),
       waiting: () => cover?.kind === 'question' || kept() !== null,
