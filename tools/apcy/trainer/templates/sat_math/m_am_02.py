@@ -5,7 +5,7 @@ by factoring, an absolute value, a rational equation in which both roots are sol
 number of solutions of a quadratic (medium); a radical and a rational equation in which a root
 found by algebra may not be a solution (hard). ``t2`` writes and uses equations: an equation for an
 area and a plain rational equation (easy); a side of a rectangle, the time a thrown object lands and
-the number under the root of the quadratic formula (medium); and a constant that leaves one
+the width of a border of which the total area is given (medium); and a constant that leaves one
 solution, or the constants that leave none (hard).
 
 Why the hard forms are hard, each by the first reading that fails or the two ideas it joins:
@@ -27,12 +27,13 @@ from __future__ import annotations
 
 import re
 from fractions import Fraction
-from functools import partial
+from functools import cache, partial
 from math import isqrt
 from random import Random
 
 from apcy.trainer import mathread, mathwrite
 from apcy.trainer.template import (
+    COUNT,
     Choices,
     Draft,
     Option,
@@ -49,6 +50,7 @@ from apcy.trainer.templates.sat_math import _common as c
 SKILL = "sat-m-am-02"
 AUTHOR = "sonnet-5.6"  # of the templates; a blind solver is another line
 TURNS: dict = {}
+T2_VERSION = 2
 
 
 def _quadratic(a: int, b: int, constant: int) -> str:
@@ -627,6 +629,8 @@ def _lands(rng: Random) -> Draft:
     land, back = rng.randint(2, 8), rng.randint(1, 5)
     if back >= land or land * back > 12:
         raise Reject("an upward launch from no higher than 60 m")
+    if (land, back) == (7, 1):
+        raise Reject("the zeros 7 and -1")
     speed, start = 5 * (land - back), 5 * land * back
     slips = [
         (back, "A time before the launch does not count.", "check"),
@@ -654,35 +658,64 @@ def _lands(rng: Random) -> Draft:
     )
 
 
-ROOT = r"What is the value of \(k\)?"
+# (the rectangle, what lies around it, its shorter side, its longer side, the border's width), in
+# feet, each number as (low, high)
+BORDERS = (
+    ("A rectangular mural", "A painted border", (5, 10), (8, 18), (2, 4)),
+    ("A rectangular flower bed", "A gravel border", (4, 12), (7, 20), (2, 5)),
+    ("A rectangular patio", "A brick border", (8, 14), (10, 22), (2, 5)),
+    ("A rectangular pool", "A tile border", (10, 16), (18, 30), (3, 7)),
+)
+WIDE = r"What is the width of the border, in feet?"
 
 
-def _root_form(rng: Random) -> Draft:
-    b, constant = c.nonzero(rng, -11, 11), c.nonzero(rng, -12, 12)
-    under = b * b - 4 * constant
-    if under <= 0 or int(under**0.5) ** 2 == under or under > 200 or abs(b) == 1:
-        raise Reject("two irrational roots")
+def _border(rng: Random) -> Draft:
+    """A border of one width on all four sides. It lengthens each side at both ends."""
+    thing, around, short, long, widths = rng.choice(BORDERS)
+    w, length, x = rng.randint(*short), rng.randint(*long), rng.randint(*widths)
+    if length - w < 2:
+        raise Reject("a rectangle that is not nearly square")
+    wide, tall = w + 2 * x, length + 2 * x
+    total, inside = wide * tall, w * length
+    # What one operation on two printed numbers gives must not be the key.
+    pairs = ((w, length), (total, w), (total, length))
+    if x in {w, length} or any(x in (abs(a - b), a + b, Fraction(a, b)) for a, b in pairs):
+        raise Reject("a width that can be told")
+    corners = Fraction(total - inside, 2 * (w + length))
     slips = [
-        (b * b + 4 * constant, "The sign of 4ac is turned.", "sign"),
-        (b * b - constant, "The formula has 4ac, not ac, under the root.", "step"),
-        (Fraction(under, 4), "The 2 below the fraction stays outside the root.", "step"),
+        (
+            2 * x,
+            "This adds the width once to each side. The border lies at both ends of a side, so "
+            "each side grows by twice its width.",
+            "step",
+        ),
+        (wide, "This is a side of the whole rectangle, border and all.", "asked"),
+        (
+            corners,
+            "This leaves out the four square corners of the border, which belong to its area.",
+            "step",
+        ),
     ]
-    top = f"{-b} "
     return Draft(
         stem=[
-            _equation(_quadratic(1, b, constant), "0"),
             paragraph(
-                rf"The solutions to this equation are \(\frac{{{top}\pm \sqrt{{k}}}}{{2}}\), where "
-                rf"\(k\) is a constant."
+                f"{thing} is {w} feet wide and {length} feet long. {around} of the same width "
+                "runs along all four of its sides. The rectangle and the border together cover "
+                f"{total} square feet."
             ),
-            paragraph(ROOT),
+            paragraph(WIDE),
         ],
-        answer=c.typed(under, slips),
+        answer=c.typed(x, slips),
         explanation=[
-            paragraph("By the quadratic formula the number under the root is b² − 4ac:"),
-            math(rf"{c.paren(b)}^{{2}} - 4({constant}) = {under}", display=True),
+            paragraph(r"With a width of \(x\), each side grows by \(2x\):"),
+            math(rf"\left({w} + 2x\right)\left({length} + 2x\right) = {total}", display=True),
+            paragraph(
+                f"The two brackets differ by {length - w}, and the two numbers that differ by "
+                f"{length - w} and multiply to {total} are {wide} and {tall}."
+            ),
+            math(rf"{w} + 2x = {wide}, \quad x = {x}", display=True),
         ],
-        identity=f"root {b} {constant}",
+        identity=f"border {w} {length} {x}",
     )
 
 
@@ -825,11 +858,26 @@ CELLS = ((1, 1), (1, -1), (-1, 1), (-1, -1))
 
 T2 = {
     "easy": (_area_model, _simple_rational),
-    "medium": (_side, _lands, _root_form),
+    "medium": (_side, _lands, _border),
 }
 
 
+@cache
+def _starts(level: str) -> dict:
+    """The states in which the build hands t2 its variants, each with the variant's number."""
+    seeds = (f"{SKILL}/t2{level}/{T2_VERSION}/{n}" for n in range(1, COUNT + 1))
+    return {Random(seed).getstate(): number for number, seed in enumerate(seeds, 1)}
+
+
+def _first_stream(level: str, rng: Random) -> None:
+    """The build seeds a variant with the template's version. Seed it as version 1 did, so that
+    the forms that did not change since then print as they did."""
+    if number := _starts(level).get(rng.getstate()):
+        rng.seed(f"{SKILL}/t2{level}/1/{number}")
+
+
 def draw_words(rng: Random, level: str) -> Draft:
+    _first_stream(level, rng)
     if level != "hard":
         return c.drawn(T2[level], rng)
     if rng.random() < 0.5:
@@ -987,17 +1035,27 @@ def _solve_lands(q: Printed) -> Fraction:
     return found
 
 
-def _solve_root_form(q: Printed) -> Fraction:
-    printed = re.fullmatch(
-        r"The solutions to this equation are \\\(\\frac\{(-?\d+) \\pm \\sqrt\{k\}\}\{2\}\\\), "
-        r"where \\\(k\\\) is a constant\.",
-        q.stem[1]["text"],
+def _solve_border(q: Printed) -> Fraction:
+    """The two outer sides differ as the inner ones do and have the printed area as their product,
+    which gives them without any equation in the width."""
+    things = "|".join(re.escape(row[0]) for row in BORDERS)
+    borders = "|".join(re.escape(row[1]) for row in BORDERS)
+    _expect(q, r".+", re.escape(WIDE))
+    w, length, total = map(
+        int,
+        re.fullmatch(
+            rf"(?:{things}) is (\d+) feet wide and (\d+) feet long\. (?:{borders}) of the same "
+            r"width runs along all four of its sides\. The rectangle and the border together "
+            r"cover (\d+) square feet\.",
+            q.stem[0]["text"],
+        ).groups(),
     )
-    a, b, constant = _fit(q.stem[0]["tex"])
-    if a != 1 or int(printed[1]) != -b:
-        raise ValueError("the printed form does not fit the equation")
-    _expect(q, r".+", re.escape(ROOT))
-    return b * b - 4 * constant
+    apart = length - w
+    under = apart * apart + 4 * total
+    if isqrt(under) ** 2 != under or total <= w * length:
+        raise ValueError("no border of a whole area")
+    shorter = Fraction(isqrt(under) - apart, 2)
+    return (shorter - w) / 2
 
 
 def _solve_one(q: Printed) -> Fraction:
@@ -1045,8 +1103,8 @@ def solve_words(q: Printed):
         return _solve_none(q)
     if line in (ONE, ONE_POSITIVE):
         return _solve_one(q)
-    if line == ROOT:
-        return _solve_root_form(q)
+    if line == WIDE:
+        return _solve_border(q)
     if line.startswith("What is its "):
         return _solve_side(q)
     if line.startswith("After how many seconds"):
@@ -1066,7 +1124,7 @@ TEMPLATES = [
     ),
     Template(
         "t2",
-        1,
+        T2_VERSION,
         ("easy", "medium", "hard"),
         draw_words,
         solve_words,
