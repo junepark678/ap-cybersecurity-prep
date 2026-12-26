@@ -1302,18 +1302,18 @@ items:
   stem:
   - type: figure
     src: figures/touch-and-two.svg
-    sha256: 26180fc78cd540965c50530ac937a0b23e0410d86be2c8bb406ef89d85e74741
-    alt: The graph of a derivative that falls through the x-axis, turns back up through it, and later comes down to touch it.
-    long_description: The graph of f′ falls from above the axis and crosses it downward at x = −2, crosses it upward at x = 0, rises and falls to touch it at x = 3, and rises again.
+    sha256: c807cb39db943c0f30c31a70bcda908916f98fc7ac085375e390733c41b1de9c
+    alt: The graph of a derivative that rises through the x-axis, falls back through it, and later comes up to touch it from below.
+    long_description: The graph of f′ rises from below the axis and crosses it upward at x = −3, crosses it downward at x = 0, comes up from below to touch it at x = 2, and falls again.
     caption: The graph of f′.
   - type: paragraph
     text: |-
-      The graph of \(f'\), the derivative of \(f\), is shown. It crosses the axis at \(x = -2\) and at \(x = 0\), and touches it at \(x = 3\).
+      The graph of \(f'\), the derivative of \(f\), is shown. It crosses the axis at \(x = -3\) and at \(x = 0\), and touches it at \(x = 2\).
   - type: figure
-    src: figures/rise-choices.svg
-    sha256: bdd48a331c226ff5dfb194c5e740656c7d61675f21e016fa2d4911d3c0dd3a52
-    alt: Four candidate graphs, A to D, on the interval from −2.5 to 4.
-    long_description: Graph A rises to a high point near x = −2, falls to a low point near x = 0 and then rises all the way. Graph B rises to a high point near x = −2, falls to a low point near x = 0, rises, is level for a moment near x = 3 and rises again. Graph C rises to a high point near x = −2, falls to a low point near x = 0, rises to a second high point near x = 3 and falls. Graph D falls through the x-axis at x = −2, crosses it upward at x = 0, comes down to touch it at x = 3 and rises again.
+    src: figures/fall-choices.svg
+    sha256: 0525aadd28ea81689df24eebd380ab29bbc8a424c0dd2aa2427b9da54dd153c4
+    alt: Four candidate graphs, A to D, on the interval from −3.5 to 2.8.
+    long_description: Graph A falls to a low point at x = −3, rises to a high point at x = 0 and then falls all the way. Graph B falls to a low point at x = −3, rises to a high point at x = 0, falls, is level for a moment at x = 2 and falls again. Graph C falls to a low point at x = −3, rises to a high point at x = 0, falls to a low point at x = 2 and rises. Graph D rises through the x-axis at x = −3, crosses it downward at x = 0, comes up to touch it at x = 2 and falls.
     caption: Graphs A to D.
   - type: paragraph
     text: Which graph could be the graph of \(f\)?
@@ -1327,20 +1327,20 @@ items:
       - type: paragraph
         text: Graph A
       feedback: |-
-        It is still climbing at \(x = 3\), but \(f'(3) = 0\) makes the graph of \(f\) level there.
+        It is still falling at \(x = 2\), but \(f'(2) = 0\) makes the graph of \(f\) level there.
     - id: b
       correct: true
       content:
       - type: paragraph
         text: Graph B
-      feedback: It turns down at −2, turns up at 0, and is level at 3 without turning.
+      feedback: It turns up at −3, turns down at 0, and is level at 2 without turning.
     - id: c
       correct: false
       content:
       - type: paragraph
         text: Graph C
       feedback: |-
-        It falls after 3, but \(f' > 0\) there. \(f'\) touches 0 without changing sign, so \(f\) does not turn.
+        It rises after 2, but \(f' < 0\) there. \(f'\) touches 0 without changing sign, so \(f\) does not turn.
     - id: d
       correct: false
       trap: slope-not-height
@@ -1348,11 +1348,11 @@ items:
       - type: paragraph
         text: Graph D
       feedback: |-
-        This is the graph of \(f'\) itself. It falls before \(-2\), where \(f\) must rise.
+        This is the graph of \(f'\) itself. It rises before \(-3\), where \(f\) must fall.
   explanation:
   - type: paragraph
     text: |-
-      \(f'\) changes from positive to negative at \(-2\) and from negative to positive at 0, so \(f\) has a high point at \(-2\) and a low point at 0. At 3 the sign of \(f'\) stays positive, so \(f\) is level there and goes on rising.
+      \(f'\) changes from negative to positive at \(-3\) and from positive to negative at 0, so \(f\) has a low point at \(-3\) and a high point at 0. At 2 the sign of \(f'\) stays negative, so \(f\) is level there and goes on falling.
   origin:
     kind: authored
     author: sonnet-5.6

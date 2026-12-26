@@ -4,21 +4,21 @@ kind: function-graph
 title: A derivative with three zeros
 window:
   x:
-  - '-2.5'
-  - 4
+  - '-3.5'
+  - '2.8'
   y:
-  - -3
-  - 5
+  - -4
+  - '3.5'
 grid:
   step: 1
 scale: 56
 curves:
 - id: f
-  expr: 0.12*(x^4-4*x^3-3*x^2+18*x)
+  expr: -0.15*exp(x/4)*x*(x+3)*(x-2)^2
   domain:
-  - '-2.5'
-  - 4
+  - '-3.5'
+  - '2.8'
   label:
     text: y = f′(x)
-    x: '1'
-    y: '2.6'
+    x: '0.5'
+    y: '1.6'
