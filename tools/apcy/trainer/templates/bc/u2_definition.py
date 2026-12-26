@@ -703,4 +703,24 @@ def _s04(q) -> str:
         return str(Fraction(float(value)).limit_denominator(100))
 
 
-CHECKS = {"s01": _s01, "s03": _s03, "s04": _s04}
+def _s06(q) -> str:
+    """f'(3) as the height the drawn quotient heads to at h = 0, found from the line through the
+    points its description names. The open circle, the last one named, is not read."""
+    (figure,) = [block for block in q.stem if block["type"] == "figure"]
+    if q.stem[-2]["tex"] != r"q(h) = \frac{f(3 + h) - f(3)}{h}":
+        raise ValueError("another quotient")
+    match(r"What is \\\(f'\(3\)\\\)\?", plain_text([q.stem[-1]]))
+    words = figure["long_description"].replace("−", "-")
+    *drawn_through, _ = [
+        (int(h), int(value)) for h, value in re.findall(r"\((-?\d+), (-?\d+)\)", words)
+    ]
+    (h, value), (other_h, other) = drawn_through[:2]
+    slope = Fraction(other - value, other_h - h)
+    if any(v != value + slope * (k - h) for k, v in drawn_through):
+        raise ValueError("the graph is not one line")
+    limit = str(value - slope * h)
+    (found,) = [ident for ident, content in q.options.items() if content[0].get("tex") == limit]
+    return found
+
+
+CHECKS = {"s01": _s01, "s03": _s03, "s04": _s04, "s06": _s06}

@@ -1,6 +1,6 @@
 schema_version: 1
 skill: bc-u3-higher-order
-rev: 1
+rev: 2
 title: Higher-order derivatives
 minutes: 4
 key_idea:
@@ -11,15 +11,15 @@ key_idea:
 worked:
   - prompt:
       - type: paragraph
-        text: 'For the circle \(x^{2} + y^{2} = 4\), find \(\frac{d^{2}y}{dx^{2}}\).'
+        text: 'The point \((1, 1)\) lies on the curve \(xy + y^{3} = 2\). Find \(\frac{d^{2}y}{dx^{2}}\) at that point.'
     steps:
-      - do: [{type: paragraph, text: 'Differentiate once: \(2x + 2yy'' = 0\), so \(y'' = -\frac{x}{y}\).'}]
-        why: 'The first derivative comes from implicit differentiation.'
-      - do: [{type: paragraph, text: 'Differentiate the quotient: \(y'''' = -\frac{y - xy''}{y^{2}}\).'}]
-        why: 'The bottom \(y\) is a function of \(x\), so it brings \(y''\).'
-      - do: [{type: paragraph, text: 'Put \(y'' = -\frac{x}{y}\) in: \(y'''' = -\frac{y^{2} + x^{2}}{y^{3}} = -\frac{4}{y^{3}}\).'}]
-        why: 'The answer is wanted in \(x\) and \(y\), and the equation of the circle shortens it.'
-    answer: [{type: math-display, tex: '\frac{d^{2}y}{dx^{2}} = -\frac{4}{y^{3}}'}]
+      - do: [{type: paragraph, text: 'Differentiate once: \(y + xy'' + 3y^{2}y'' = 0\). At \((1, 1)\) this is \(1 + 4y'' = 0\), so \(y'' = -\frac{1}{4}\).'}]
+        why: 'The first derivative at the point is needed before the second.'
+      - do: [{type: paragraph, text: 'Differentiate the whole equation again: \(2y'' + xy'''' + 6y(y'')^{2} + 3y^{2}y'''' = 0\).'}]
+        why: 'Both \(xy''\) and \(3y^{2}y''\) are products, so each takes the whole product rule.'
+      - do: [{type: paragraph, text: 'At \((1, 1)\): \(-\frac{1}{2} + \frac{3}{8} + 4y'''' = 0\), so \(y'''' = \frac{1}{32}\).'}]
+        why: 'Putting the numbers in now saves solving for \(y''''\) in general.'
+    answer: [{type: math-display, tex: '\frac{d^{2}y}{dx^{2}} = \frac{1}{32}'}]
   - prompt:
       - type: paragraph
         text: 'If \(\frac{dy}{dx} = \frac{3x}{y}\), which of these is \(\frac{d^{2}y}{dx^{2}}\)?'

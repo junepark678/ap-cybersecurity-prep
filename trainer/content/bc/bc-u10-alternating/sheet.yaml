@@ -1,6 +1,6 @@
 schema_version: 1
 skill: bc-u10-alternating
-rev: 1
+rev: 2
 title: The alternating series test
 minutes: 5
 key_idea:
@@ -13,12 +13,12 @@ worked:
       - type: paragraph
         text: 'Does this series converge?'
       - type: math-display
-        tex: '\sum_{n=1}^{\infty} (-1)^{n} \frac{n}{n^{2} + 4}'
+        tex: '\sum_{n=2}^{\infty} (-1)^{n} \frac{\ln n}{\sqrt{n}}'
     steps:
-      - do: [{type: paragraph, text: 'The sizes \(\dfrac{n}{n^{2}+4}\) go to 0.'}]
-        why: 'The bottom grows faster than the top.'
-      - do: [{type: paragraph, text: 'The derivative of \(\dfrac{x}{x^{2}+4}\) is negative for \(x > 2\).'}]
-        why: 'The sizes only need to decrease from some point on.'
+      - do: [{type: paragraph, text: 'The sizes \(\dfrac{\ln n}{\sqrt{n}}\) go to 0.'}]
+        why: 'A logarithm grows more slowly than any positive power, and \(\sqrt{n}\) is one.'
+      - do: [{type: paragraph, text: 'The derivative of \(\dfrac{\ln x}{\sqrt{x}}\) is \(\dfrac{2 - \ln x}{2x^{3/2}}\), negative for \(x > e^{2}\).'}]
+        why: 'The sizes rise at first. They decrease from \(n = 8\) on, and that is enough.'
     answer: [{type: paragraph, text: 'It converges, by the alternating series test.'}]
   - prompt:
       - type: paragraph

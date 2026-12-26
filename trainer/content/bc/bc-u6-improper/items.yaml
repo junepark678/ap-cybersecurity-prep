@@ -546,7 +546,7 @@ items:
   check:
     kind: blind
 - id: bc-u6-improper-s17
-  rev: 1
+  rev: 2
   difficulty: hard
   est_seconds: 130
   tags:
@@ -555,24 +555,24 @@ items:
   passage: null
   stem:
   - type: math-display
-    tex: \int_{e}^{\infty} \frac{\ln x}{x^{2}}\,dx
+    tex: \int_{1}^{\infty} \frac{e^{1/x}}{x^{2}}\,dx
   - type: paragraph
     text: What is the value of this integral? Give a decimal to three places.
   answer:
     kind: numeric
     accept:
-    - '0.736'
+    - '1.718'
     tolerance: '0.001'
     entry: plain
     unit: null
     near:
-    - value: '0.368'
-      feedback: This is \(\frac{1}{e}\), the term \(uv\) alone. \(\int_{e}^{\infty} \frac{dx}{x^{2}}\) is still to be added.
-    - value: '-0.736'
-      feedback: The integrand is positive, so the value is too. The value at \(e\) is subtracted from the limit, which is 0.
+    - value: '2.718'
+      feedback: This takes the limit of \(e^{1/x}\) as \(x\) grows to be 0. Since \(\frac{1}{x} \to 0\), the limit is \(e^{0} = 1\).
+    - value: '-1.718'
+      feedback: The integrand is positive, so the value is too. An antiderivative is \(-e^{1/x}\), with a minus sign.
   explanation:
   - type: paragraph
-    text: By parts an antiderivative is \(-\frac{\ln x + 1}{x}\). It approaches 0, since \(\frac{\ln x}{x} \to 0\), so the value is \(\frac{2}{e} \approx 0.736\).
+    text: With \(u = \frac{1}{x}\) an antiderivative is \(-e^{1/x}\). As \(x\) grows it approaches \(-e^{0} = -1\), so the value is \(-1 - (-e) = e - 1 \approx 1.718\).
   origin:
     kind: authored
     author: sonnet-5.6

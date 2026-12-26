@@ -163,7 +163,8 @@ def _slope_at(q) -> mpmath.mpf:
 
 
 def _long_run(q) -> mpmath.mpf:
-    """Walks up the drawn rows from the printed start while the segments rise."""
+    """Walks the drawn rows from the printed start, up while the segments rise and down while
+    they fall, to the first flat row."""
     rows = {}
     for (_, y), angle in _field(q.stem[0]).items():
         rows.setdefault(y, []).append(angle)
@@ -171,10 +172,11 @@ def _long_run(q) -> mpmath.mpf:
         raise ValueError("the slope changes along a row")
     start = re.search(r"passes through \\\(\((-?\d+), (-?\d+)\)\\\)\.", plain_text(q.stem[1:2]))
     y = int(start[2])
-    while rows[y][0] > 0.5:
-        y += 1
+    step = 1 if rows[y][0] > 0 else -1
+    while rows[y][0] * step > 0.5:
+        y += step
     if abs(rows[y][0]) > 0.5:
-        raise ValueError("no flat row above the start")
+        raise ValueError("no flat row ahead of the start")
     return mpmath.mpf(y)
 
 
