@@ -165,3 +165,97 @@ reviews:
   note: 'level: medium; the recurrence ratio tends to 4/3, which exceeds 1 and proves divergence; positive
     terms meet the ratio test condition.'
   ruling: null
+- item: bc-u10-ratio-t2h-010
+  rev: 1
+  hash: 9a2f234cf932b6e2f81a7ade8371a4059c62a143513f23ca94016ea59aae928e
+  author: sonnet-5.6
+  solver: luna
+  given: null
+  agrees: false
+  note: 'Medium: the ratio limit is 1/c, so convergence requires c > 1; no listed choice gives all such
+    c, and no second choice is defensible from the page wording.'
+  ruling:
+    by: opus-5.6
+    verdict: keep
+    why: A slip of the solver, which takes the limit of the ratio for 1/c. The factorials leave (n+1)^2
+      / ((2n+2)(2n+1)), which goes to 1/4, so the limit is 2/(4c) = 1/(2c), and that is below 1 for c
+      > 1/2. The terms with c left out have ratios 0.634, 0.513 and 0.501 at n = 10, 100 and 1000.
+- item: bc-u10-ratio-t2h-013
+  rev: 1
+  hash: 2fe380432362e694ac41fec0a445994bc796db9a24242dc9c438a14480e8e246
+  author: sonnet-5.6
+  solver: luna
+  given: d
+  agrees: true
+  note: 'Medium: the ratio limit is c/2, so divergence occurs for c > 2; no second choice is defensible
+    from the page wording.'
+  ruling: null
+- item: bc-u10-ratio-s11
+  rev: 1
+  hash: 924ec0b5acf164685dbebf4a3b480a7d7f7e95c5688e0a56b033b8fd0f707cb0
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: medium; no second option is defensible. Every ratio is greater than 1, so the positive terms increase
+    and cannot approach 0; the series diverges. The figure description also gives ratio limit 1.
+  ruling: null
+- item: bc-u10-ratio-s13
+  rev: 1
+  hash: 8506524b1a52f43ae2876646af9694015bd3479805691ced3f9a5dd8fb2b8df0
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: medium; no second option is defensible. The ratio tends to c/e, so the ratio test shows convergence
+    exactly when 0<c<e.
+  ruling: null
+- item: bc-u10-ratio-s06
+  rev: 1
+  hash: 7f8cb3aa3841937184cdd2354045c7d12de818fb0932a5a4019f2e9e675785a0
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium; an eventual ratio greater than 1 makes the positive magnitudes grow, so the alternating
+    series terms do not approach 0.'
+  ruling: null
+- item: bc-u10-ratio-s07
+  rev: 1
+  hash: ffe29a2250549ee7602c1603a3a4aedfa68b4811e3b23f89d7a64ba2c5bd636d
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: easy; the factor 3 cancels in b_(n+1)/b_n, leaving the original absolute ratio limit L.'
+  ruling: null
+- item: bc-u10-ratio-s10
+  rev: 1
+  hash: a4c3e70b1c0c26d479c4a89da10e5729021684cd7bbde34758596025562290c4
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium; ratios multiply for a_n=b_n c_n, so the limit is 3(1/4)=3/4 and the series converges
+    absolutely.'
+  ruling: null
+- item: bc-u10-ratio-s12
+  rev: 1
+  hash: b0ef35b65e588915a0fdf002417518a51dfe46abc17d38b348d1324e74e95e1f
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: hard; each two-step multiplier is 2(1/8)=1/4, so both parity subsequences are geometric
+    and their sums converge.'
+  ruling: null
+- item: bc-u10-ratio-s15
+  rev: 1
+  hash: 5f48e2e84087e4603c4179eef8d9cbd038f48ca5c56651f791d2b90d916ff38f
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium; the ratio tends to p, so convergence requires p<1; at p=1 the series is harmonic,
+    and p>1 fails the ratio test in the divergent direction.'
+  ruling: null

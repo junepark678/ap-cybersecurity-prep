@@ -112,3 +112,29 @@ reviews:
   note: 'level: medium; the next term after N terms is 8/((N+1)^2+10); N=126 is just above 1/2021, while
     N=127 is below.'
   ruling: null
+- item: bc-u10-alt-error-s09
+  rev: 1
+  hash: ffe856680656f121e23cc850fa766d2a3f7b88cacd7110e32c1a33871bc68646
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: false
+  note: 'also defensible: c. level: hard; at x=-0.3 the Maclaurin terms alternate and decrease, so the
+    first omitted term gives the bound; D is also defensible because it states the decreasing term sizes
+    and same alternating remainder conclusion.'
+  ruling:
+    by: opus-5.6
+    verdict: keep
+    why: The solver marks the key and calls the option about the sizes alone defensible too. That option
+      leaves out that the signs alternate, and without that the error need not be at most the first term
+      left out (at a positive x it is larger). Its feedback says so.
+- item: bc-u10-alt-error-s14
+  rev: 1
+  hash: 1d0a90bc377eadee0bab662797970874e1e95200d8071cdc1f01472157ac07af
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium; the sizes rise at every even step (for example b2>b1), so the decreasing-size
+    condition for the alternating error bound fails.'
+  ruling: null

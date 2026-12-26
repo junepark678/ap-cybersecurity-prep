@@ -120,3 +120,23 @@ reviews:
   agrees: true
   note: 'level: medium; the point occurs at t = -1, where dy/dx = 5/7.'
   ruling: null
+- item: bc-u9-parametric-derivative-s10
+  rev: 1
+  hash: af8ffbecd77c0ba28303ba68f4f789e4a5db9bc4b58044776d9ec1bc255de358
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium; x is strictly increasing and dy/dx = y′/x′ < 0, so y decreases as a function of
+    x; no second option fits.'
+  ruling: null
+- item: bc-u9-parametric-derivative-s15
+  rev: 1
+  hash: 10b131aeff9a7740ed52ae75b3ad5960185663c556facc3653facd9c5b87ce42
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium; x′ changes sign, so continuity gives x′(c) = 0, and y′(c) > 0 ensures a vertical
+    tangent; no second option fits.'
+  ruling: null

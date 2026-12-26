@@ -315,3 +315,24 @@ reviews:
     verdict: keep
     why: The coefficients are n/3^n, which are 1/3, 2/9 and 1/9, in powers of x + 4. The solver's note
       says the same and its letter stands for another option.
+- item: bc-u10-taylor-polynomial-s09
+  rev: 1
+  hash: 97e55ae85807523724ed45de51fb70cc621ccc71d8eec60844162fbd7bb2366e
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: medium; no second option is defensible. A second-degree Taylor polynomial matches f's value, first
+    derivative, and second derivative at 0; the description identifies curve B as matching the bend as
+    well as the point and slope.
+  ruling: null
+- item: bc-u10-taylor-polynomial-s15
+  rev: 1
+  hash: 828c8db6c89dd4a4b71e464c495ab49b6203ac96acc503dc5c04b114e0d10f7f
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: medium; no second option is defensible. The given Taylor polynomial implies f(x)−5=2x³+o(x³) near
+    0, which changes sign across 0; therefore there is neither a relative maximum nor minimum.
+  ruling: null

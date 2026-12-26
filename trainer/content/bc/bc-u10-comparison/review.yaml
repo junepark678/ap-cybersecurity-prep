@@ -144,3 +144,72 @@ reviews:
   agrees: true
   note: 'level: hard; option C is asymptotic to n^(-2/3), whose p-series diverges; no unclear wording.'
   ruling: null
+- item: bc-u10-comparison-s08
+  rev: 1
+  hash: e23cc3f2c9d5f87e153865aa78520db8164dec70b48186e4e6f27656c82ee86c
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: medium; no second option is defensible. The figure states n·aₙ stays above 2, so aₙ>2/n; comparison
+    with the divergent harmonic series proves divergence.
+  ruling: null
+- item: bc-u10-comparison-s10
+  rev: 1
+  hash: 9872229009faee80ef889cbc861b7807d39c5b58c1f88f7611e5b9006263098a
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: medium; no second option is defensible. Since aₙ/bₙ→0, eventually 0<aₙ<bₙ; comparison with the
+    convergent series Σbₙ proves convergence. The figure description gives the limit behavior.
+  ruling: null
+- item: bc-u10-comparison-s11
+  rev: 1
+  hash: cbe5d7c6f5d015d683288f297d453456942d75346e9655d7e1cf3e031da9f5ff
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: medium; no second option is defensible. For n≥1, ln n≤√n, so ln(n)/n²≤1/n^(3/2); the latter p-series
+    converges.
+  ruling: null
+- item: bc-u10-comparison-s09
+  rev: 1
+  hash: f44584061f2e1fc9f795b2a14027ac5ec2fb556ecfe03d81a3ca09412e446964
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium; the positive ratio a_n/(1/n) tends to 3, a finite positive limit, so limit comparison
+    gives the harmonic series'' divergence.'
+  ruling: null
+- item: bc-u10-comparison-s12
+  rev: 1
+  hash: 0fd184ded88d7cef3c94590fb1457f5de11c2d882e31f598d3b85cdae6d75125
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium; 0<a_n/(1+a_n)≤a_n for positive a_n, so direct comparison proves this series converges.'
+  ruling: null
+- item: bc-u10-comparison-s14
+  rev: 1
+  hash: 9b5225f3ed5868544f4234730dc9439ad283b8ad447487a234749579d4921846
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium; the limit comparison test''s stated hypotheses require positive terms, but a_n
+    and b_n alternate in sign, so its conclusion does not apply here.'
+  ruling: null
+- item: bc-u10-comparison-s15
+  rev: 1
+  hash: bfed2791785ef2f2dd0f83c95dd97568406a7e3bd705271632f38ff46fd4a96c
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: hard; the ratio to 1/n is n^(-1/n)→1, a positive finite limit, so limit comparison with
+    the divergent harmonic series proves divergence.'
+  ruling: null

@@ -192,3 +192,23 @@ reviews:
   agrees: true
   note: 'level: medium; first term is 72 and ratio 2, so the finite sum is 72(1-2^(n-2))/(1-2).'
   ruling: null
+- item: bc-u10-geometric-s07
+  rev: 1
+  hash: dbfe3b249786c4fb895326e83ee662bbe1022e570e301247d6d80c5d4d13e634
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium; consecutive-term ratio is ((n+1)/2^(n+1))/(n/2^n)=(n+1)/(2n), which varies with
+    n; this directly rules out a geometric series.'
+  ruling: null
+- item: bc-u10-geometric-s12
+  rev: 1
+  hash: d7ae9fe237c511ae2e8eb8cd38e46f85c2acdc7844afa0330e797a2571ff47c6
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium; S=a/(1-r)=6 implies a=6(1-r), and -1<r<1 gives exactly 0<a<12. D only states the
+    broader sign fact, not the full range.'
+  ruling: null

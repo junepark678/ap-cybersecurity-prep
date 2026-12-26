@@ -125,3 +125,66 @@ reviews:
   note: 'level: hard; B has decreasing magnitude asymptotic to n^(-2/3), so it converges conditionally;
     C and D converge absolutely, and A fails the term test.'
   ruling: null
+- item: bc-u10-absolute-conditional-s10
+  rev: 1
+  hash: 1541634e42790450696a9557b15710e269c4170bb63c40e08c61c2a8acdfa966
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: medium; no second option is defensible. Conditional convergence requires the series of absolute
+    values, Σn/(n²+1), to diverge.
+  ruling: null
+- item: bc-u10-absolute-conditional-s12
+  rev: 1
+  hash: 3347a581aa43d0fa43e93dc3bd39979b8dcad6592972726df0558bedfa18f0f3
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: medium; no second option is defensible. The original partial sums tend to −3 and all terms are
+    nonpositive, so the absolute-value partial sums are their negatives and tend to 3. The series converges
+    absolutely. The figure description supplies the sign and limit.
+  ruling: null
+- item: bc-u10-absolute-conditional-s13
+  rev: 1
+  hash: 7fad15d45d1c5baea649574dd8c4743cbe12c0567e32d98cb2d5b3560f6f3bf5
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: medium; no second option is defensible. If the positive terms had finite sum, convergence of the
+    signed series would force the negative terms to have finite total magnitude too, making the series
+    absolutely convergent, contrary to conditional convergence.
+  ruling: null
+- item: bc-u10-absolute-conditional-s14
+  rev: 1
+  hash: 6defdad5b2863db607b27d480deed78259aaaa3bc32c7057a5499ec79a7572d0
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: medium; no second option is defensible. The alternating series converges for all p≥0, while the
+    absolute-value series Σ1/[n(ln n)^p] converges exactly for p>1. Conditional convergence therefore
+    holds for 0≤p≤1.
+  ruling: null
+- item: bc-u10-absolute-conditional-s11
+  rev: 1
+  hash: c701a82ec5ab8cedf5a88748cc60198643cea7a0991fb86a84221d0dcb0cd7be
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: easy; conditional convergence means the signed series converges while its absolute series
+    diverges, which describes B only.'
+  ruling: null
+- item: bc-u10-absolute-conditional-s15
+  rev: 1
+  hash: 58fa83dd09fdbf996896fed2b28f7f09cf732b6e6093ae6606e15ca0ee10a6ec
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: hard; conditional convergence requires a_n->0 but does not force square summability, as
+    alternating terms 1/sqrt(n) converge conditionally while their squares form the harmonic series.'
+  ruling: null
