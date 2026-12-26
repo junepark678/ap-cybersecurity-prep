@@ -659,21 +659,22 @@ def _s10(q, found) -> str:
 def _s11(q, found) -> str:
     (figure,) = [block for block in q.stem if block["type"] == "figure"]
     spec = (CONTENT / SKILL / figure["src"]).with_suffix(".yaml").read_text(encoding="utf-8")
-    drawn = re.search(r"expr: (.+)", spec)[1].strip("'")
-    f = bc_calc_expr.compile_expr(drawn, ("x",))
-    end = int(found[1])
-    curved = mpmath.quad(
-        lambda x: mpmath.sqrt(1 + mpmath.diff(lambda t: t * mpmath.sqrt(t), x) ** 2), [0, end]
-    )
-    if abs(f(end) - end * math.sqrt(end)) > 1e-9:
-        raise ValueError("another curve is drawn")
-    truth = end + f(end) + curved
+    ends = [(int(found[1]), int(found[2])), (int(found[3]), int(found[4]))]
+    low, high = ends[0][0], ends[1][0]
+    truth = 0
+    for text in re.findall(r"expr: (.+)", spec):
+        f = bc_calc_expr.compile_expr(text.strip("'"), ("x",))
+        if any(abs(f(x) - y) > 1e-9 for x, y in ends):
+            raise ValueError("a side has other ends")
+        truth += mpmath.quad(lambda x: mpmath.sqrt(1 + mpmath.diff(f, x) ** 2), [low, high])
     right = []
-    option = r"\\\((?:(\d+) \+ )?\\int_\{0\}\^\{(\d+)\} \\sqrt\{1 \+ (.+?)\}\\,dx\\\)"
+    option = r"\\\((?:(.+?) \+ )?\\int_\{(-?\d+)\}\^\{(\d+)\} \\sqrt\{1 \+ (.+?)\}\\,dx\\\)"
     for identifier, content in q.options.items():
-        side, high, under = re.fullmatch(option, plain_text(content)).groups()
+        side, a, b, under = re.fullmatch(option, plain_text(content)).groups()
         inside = function(under)
-        value = int(side or 0) + mpmath.quad(lambda x: mpmath.sqrt(1 + inside(x)), [0, int(high)])
+        value = mpmath.quad(lambda x: mpmath.sqrt(1 + inside(x)), [int(a), int(b)])
+        if side:
+            value += mathread.read_expr(side)()
         if abs(value - truth) < 1e-6:
             right.append(identifier)
     (identifier,) = right
@@ -686,10 +687,26 @@ def _s12(q, found) -> Fraction:
     return settled(mpmath.quad(lambda x: mpmath.sqrt(1 + inner(x) ** 2), [a, b]))
 
 
-def _s13(q, found) -> Fraction:
+def _s13(q, found) -> str:
     (table,) = [block for block in q.stem if block["type"] == "table"]
-    slopes = {int(x): Fraction(slope) for x, slope in table["rows"]}
-    return settled(mpmath.sqrt(1 + float(slopes[int(found[1])]) ** 2))
+    values = {int(x): int(y) for x, y in table["rows"]}
+    turn, after, level = int(found[1]), int(found[2]), int(found[3])
+    xs = sorted(values)
+    rises = [values[x] for x in xs if x <= turn]
+    falls = [values[x] for x in xs if x >= after]
+    if turn != after or rises != sorted(rises) or falls != sorted(falls, reverse=True):
+        raise ValueError("the table does not rise and then fall")
+    low, high = (x for x in xs if values[x] == level)
+    option = (
+        r"\\\(\\int_\{(\d+)\}\^\{(\d+)\} \\sqrt\{1 \+ \\left\((f'?)\(x\)\\right\)\^\{2\}\}\\,dx\\\)"
+    )
+    right = []
+    for identifier, content in q.options.items():
+        a, b, name = re.fullmatch(option, plain_text(content)).groups()
+        if (int(a), int(b), name) == (low, high, "f'"):
+            right.append(identifier)
+    (identifier,) = right
+    return identifier
 
 
 def _s16(q, found) -> str:
@@ -759,8 +776,8 @@ CHECKS = {
         check=_s10,
     ),
     "s11": asked(
-        r"The shaded region is bounded by the curve shown, the \(x\)-axis and the line \(x = "
-        r"§\). Which expression gives its perimeter?",
+        r"The shaded region is bounded by the curve shown and the line segment from \((§, §)\) "
+        r"to \((§, §)\). Which expression gives its perimeter?",
         check=_s11,
     ),
     "s12": asked(
@@ -769,9 +786,10 @@ CHECKS = {
         check=_s12,
     ),
     "s13": asked(
-        r"The derivative of \(f\) is continuous, and the table gives some of its values. For "
-        r"\(x \ge 0\), \(s(x)\) is the length of the graph of \(f\) from 0 to \(x\). What is "
-        r"\(s'(§)\)?",
+        r"The function \(f\) has a continuous derivative, is increasing for \(x \le §\) and is "
+        r"decreasing for \(x \ge §\). The table gives some of its values. Which integral gives "
+        r"the length of the part of the graph of \(f\) that lies on or above the line "
+        r"\(y = §\)?",
         check=_s13,
     ),
     "s16": asked(

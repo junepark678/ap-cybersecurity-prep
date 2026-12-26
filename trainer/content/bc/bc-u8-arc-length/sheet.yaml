@@ -144,25 +144,29 @@ more:
 - level: hard
   prompt:
   - type: paragraph
-    text: For which \(b\) does the graph of \(y = \frac{2}{3}x^{\frac{3}{2}}\) from \(x = 0\) to \(x = b\) have length \(\frac{14}{3}\)?
+    text: For which \(b\) does the graph of \(y = \frac{1}{4}\left(e^{2x} + e^{-2x}\right)\) from \(x = 0\) to \(x = b\) have length \(\frac{15}{16}\)?
   - type: paragraph
-    text: 1. \(4\)
+    text: 1. \(\ln 4\)
   - type: paragraph
-    text: 2. \(3\)
+    text: 2. \(\ln 2\)
   - type: paragraph
-    text: 3. \(7\)
+    text: 3. \(\frac{15}{16}\)
   - type: paragraph
-    text: 4. \(8\)
+    text: 4. \(\frac{1}{2}\ln \frac{15}{4}\)
   steps:
   - do:
     - type: paragraph
       text: |-
-        \(y' = \sqrt{x}\), so the length is \(\int_{0}^{b} \sqrt{1 + x}\,dx = \frac{2}{3}\left((1 + b)^{\frac{3}{2}} - 1\right)\).
-    why: The unknown is a limit, so integrate first and then solve. Choice 1 is the value of \(1 + b\).
+        \(y' = \frac{1}{2}\left(e^{2x} - e^{-2x}\right)\), and \(1 + (y')^{2} = \frac{1}{4}\left(e^{2x} + e^{-2x}\right)^{2}\).
+    why: Squaring the derivative and adding 1 turns the minus sign inside the square into a plus, so the root comes out whole.
   - do:
     - type: paragraph
-      text: \((1 + b)^{\frac{3}{2}} = 8\) gives \(b = 3\).
-    why: Choice 4 is \((1 + b)^{\frac{3}{2}}\) itself, and choice 3 takes 1 from it.
+      text: The length up to \(b\) is \(\int_{0}^{b} \frac{1}{2}\left(e^{2x} + e^{-2x}\right)\,dx = \frac{1}{4}\left(e^{2b} - e^{-2b}\right)\).
+    why: At the lower limit the two powers are both 1 and cancel. The curve is longer than its run along the \(x\)-axis, so choice 3 is wrong.
+  - do:
+    - type: paragraph
+      text: \(e^{2b} - e^{-2b} = \frac{15}{4}\) holds for \(e^{2b} = 4\), so \(b = \ln 2\).
+    why: Choice 1 is \(2b\), not \(b\). Choice 4 drops the term \(e^{-2b}\) and solves \(e^{2b} = \frac{15}{4}\).
   answer:
   - type: paragraph
-    text: 'Choice 2: \(3\).'
+    text: 'Choice 2: \(\ln 2\).'
