@@ -55,7 +55,7 @@ more:
     why: The square stays on the whole input.
   - do:
     - type: paragraph
-      text: The first choice leaves \(f(1) = 5\) out of the top, the second squares \(h\) alone and subtracts 5 for the wrong value, and the fourth drops the square.
+      text: The first choice leaves \(f(1) = 5\) out of the top, the second squares \(h\) alone, so it uses \(f(h)\) and not \(f(1 + h)\), and the fourth drops the square.
     why: The quotient needs both values of the right function.
   answer:
   - type: paragraph
