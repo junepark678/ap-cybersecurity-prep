@@ -180,7 +180,7 @@ def test_each_question_a_level_asks_gets_its_own_solve(tree: Tree) -> None:
     assert tree.problems(SKILL) == []
 
 
-def test_variants_compile_into_the_group_pack_the_same_way_twice(tree: Tree) -> None:
+def test_variants_compile_into_the_pack_of_their_skill_the_same_way_twice(tree: Tree) -> None:
     tree.template(MODULE, source())
     tree.finish(SKILL)
     outputs = []
