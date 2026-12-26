@@ -25,12 +25,12 @@ import { appVersion } from './version';
 import { bindPhone } from './trainer-android';
 import { bindBack, createTrainerNav, isDestination, type Place, type TrainerNav } from './trainer-nav';
 
-/** What the Trainer runs on. `pack` reads one group's questions. */
+/** What the Trainer runs on. `pack` reads one skill's questions. */
 export interface TrainerBackend {
   /** The questions, and the set that runs over them. Both are null when the build carries no questions. */
   index: TrainerIndex | null;
   sets: SetController | null;
-  /** Reads the questions of a group, the dropped ones among them. */
+  /** Reads the questions of a skill, the dropped ones among them. */
   pack: TrainerPackLoader['pack'];
   /** The questions as they now are: `index` with the dropped packs of the sync folder. */
   bank?: Bank;

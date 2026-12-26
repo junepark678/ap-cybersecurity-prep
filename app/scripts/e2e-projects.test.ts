@@ -47,7 +47,7 @@ describe('playwright projects (ADR 0002 section 7, R20)', () => {
     expect(titles.filter(title => title.startsWith('replays '))).toEqual(
       [2, 3, 4, 5].map(n => `replays bc-${n} through the standalone graphing calculator`),
     );
-    expect(titles).toEqual(expect.arrayContaining(['loads and checks every group pack under the policy',
+    expect(titles).toEqual(expect.arrayContaining(['loads and checks every pack under the policy',
       'names a missing, a cut-short and an altered pack and still loads the rest', 'the Trainer page opens on Start with the fixture packs']));
     expect(titles).toHaveLength(8 + 10 + 4 + 3);
   });

@@ -32,7 +32,7 @@ export interface ProgressProps {
   sets: SetController;
   list: ListView;
   /** Loads the questions of a group. */
-  pack: (group: string) => Promise<TrainerPack>;
+  pack: (skill: string) => Promise<TrainerPack>;
   go(place: ProgressPlace | 'settings'): void;
   back(): void;
   /** Begins a set in place of any open one. Rejects when it could not be saved. */

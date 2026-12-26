@@ -68,7 +68,7 @@ try {
     if (text && /(?:\/\/|\/\*)\s*[@#]\s*sourceMappingURL\s*=|"sources"\s*:\s*\[[^\]]*\][^}]*"mappings"\s*:/i.test(text)) {
       throw new Error('source map in release: ' + name);
     }
-    // The Trainer fixture's packs are named by their real groups, so its ids and authors are what mark them (#523).
+    // The Trainer fixture's packs are named by their real skills, so its ids and authors are what mark them (#523).
     if (text && /fxtrainer/i.test(text)) throw new Error('development content in release: ' + name);
     if (text && /\.(?:html|m?js|json)$/i.test(name) &&
         /["'\/](?:fx-|fixtures?(?=[\/._-]|\d)|gallery\.(?:html|m?js|css)\b)/i.test(text)) {

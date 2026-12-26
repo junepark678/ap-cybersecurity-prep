@@ -308,8 +308,8 @@ def test_populated_catalogue_and_launch_evidence(desktop: Path):
     [
         (None, None),
         ({"sat-rw"}, None),
-        (None, "trainer/packs/bc-u3.js"),
-        ({"sat-rw"}, "trainer/packs/sat-rw-s.js"),
+        (None, "trainer/packs/bc-u3-chain.js"),
+        ({"sat-rw"}, "trainer/packs/sat-rw-s-01.js"),
         (set(), None),
     ],
 )
@@ -319,7 +319,7 @@ def test_embedded_trainer_bank_has_whole_programs(desktop: Path, programs, lacki
     data = json.loads(path.read_bytes())
     skills = json.loads((ROOT / "trainer/skills.json").read_bytes())["skills"]
     names = {
-        f"trainer/packs/{skill['group']}.js"
+        f"trainer/packs/{skill['id']}.js"
         for skill in skills
         if programs is None or skill["program"] in programs
     }

@@ -119,14 +119,14 @@ def _signature(path: Path) -> None:
 
 
 def _trainer_assets(assets) -> set:
-    """The Trainer's embedded files (#526): none, or the index, figures and every group pack of
+    """The Trainer's embedded files (#526): none, or the index, figures and every pack of
     each program that has any."""
     names = {name for name in assets if name.startswith("trainer/")}
     if not names:
         return names
     programs: dict[str, set[str]] = {}
     for skill in load_json(_SKILLS)["skills"]:
-        programs.setdefault(skill["program"], set()).add(f"trainer/packs/{skill['group']}.js")
+        programs.setdefault(skill["program"], set()).add(f"trainer/packs/{skill['id']}.js")
     held = [packs for packs in programs.values() if packs & names]
     packs = {"trainer/index.js"}.union(*held)
     figure = r"trainer/figures/[a-z0-9-]+/[a-z0-9][a-z0-9._-]*\.svg"

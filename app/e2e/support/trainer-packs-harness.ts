@@ -1,4 +1,4 @@
-// The Trainer's loader on its own, in a page (#526): the index, then every group pack, one line each.
+// The Trainer's loader on its own, in a page (#526): the index, then every pack, one line each.
 import { createTrainerPackLoader, type TrainerPackError } from '../../src/content/trainer-packs';
 
 const loader = createTrainerPackLoader();
