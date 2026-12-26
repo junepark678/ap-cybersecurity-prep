@@ -96,6 +96,48 @@ describe('mirroring and importing', () => {
     expect(a.sync.state).toMatchObject({ folder: 'ready', label: 'Trainer folder', error: null, passedAt: now });
   });
 
+  it('reads only the end of its own month once the folder holds the rest', async () => {
+    let read = 0;
+    const counted: Gate = async (op, effect) => {
+      const result = effect();
+      if (op.call === 'read' && op.path.startsWith('private/trainer/own/')) read += (result as { text: string }).text.length;
+      return result;
+    };
+    const a = await device({ gate: counted });
+    for (let n = 0; n < 40; n++) await a.answer();
+    await a.sync.run();
+    await a.sync.run();
+    const held = a.replica.get(month(a))!.text;
+    const id = await a.answer();
+    read = 0;
+    await a.sync.run();
+    const grown = a.replica.get(month(a))!.text;
+    expect(grown).toBe([...a.disk].find(([path]) => path.startsWith('trainer/own/'))![1].text);
+    expect(grown.slice(held.length)).toContain(id);
+    // The new line with the newline before it, once before the log is asked to finish and once after.
+    expect(read).toBe(2 * (grown.length - held.length + 1));
+    read = 0;
+    await a.sync.run();
+    expect(read).toBe(1);
+    // After a new start nothing is known of the folder, and each month is read whole, once.
+    const again = await a.restart();
+    read = 0;
+    await again.sync.run();
+    expect(read).toBe(grown.length);
+  });
+
+  it('reads the lines of a file anew when it comes back with the same size and another text', async () => {
+    const [a, b] = await pair();
+    const path = month(b), was = a.replica.get(path)!.text;
+    const last = was.trimEnd().split('\n').pop()!;
+    const id = '5'.repeat(32);
+    a.replica.set(path, { text: was.replace(last, last.replace(/"id":"[0-9a-f]{32}"/, `"id":"${id}"`)), mtime: tick() });
+    expect(a.replica.get(path)!.text).toHaveLength(was.length);
+    await a.sync.run();
+    expect(ids(a).has(id)).toBe(true);
+    expect(a.sync.state.error).toBeNull();
+  });
+
   it('takes a half-copied month now and the rest later, with no error', async () => {
     const a = await device(), b = await device();
     const sent = [await a.answer(), await a.answer(), await a.answer()];

@@ -86,12 +86,12 @@ export function mergeLines(groups: Iterable<readonly Line[]>): Line[] {
 
 export const nextStamp = (now: number, last: number): number => Math.max(now, last + 1);
 
-/** A whole private file; none is empty text. */
-export async function readPrivate(store: PrivateStore, path: string): Promise<string> {
+/** A private file from `from` to its end: all of it by default. No file is empty text. */
+export async function readPrivate(store: PrivateStore, path: string, from = 0): Promise<string> {
   let text = '';
   try {
     for (;;) {
-      const part = await store.read(path, text.length, CHUNK);
+      const part = await store.read(path, from + text.length, CHUNK);
       text += part.text;
       if (part.eof) return text;
     }
