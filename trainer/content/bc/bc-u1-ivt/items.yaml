@@ -443,8 +443,8 @@ items:
         trap: more-than-promised
         content:
         - type: paragraph
-          text: \(f\) is differentiable on \((0, 5)\).
-        feedback: A differentiable function may rise, fall and rise again across 0.
+          text: \(f(0)\) and \(f(5)\) are not equal.
+        feedback: This follows from the two values already. It does not stop \(f\) from crossing 0 again.
       - id: d
         correct: false
         content:
@@ -657,8 +657,8 @@ items:
         trap: more-than-promised
         content:
         - type: paragraph
-          text: \(f(0) = 0\).
-        feedback: The theorem does not say where.
+          text: \(f(x) = 0\) for exactly two values of \(x\).
+        feedback: Once, three times or more often are all possible, and the theorem gives no count.
     explanation:
     - type: paragraph
       text: Pick a point with a negative value and one with a positive value, and use the theorem between them.
@@ -1111,11 +1111,11 @@ items:
       options:
       - id: a
         correct: false
-        trap: more-than-promised
+        trap: skipped-continuity
         content:
         - type: paragraph
-          text: The theorem forbids solutions for functions with a jump.
-        feedback: It forbids nothing.
+          text: The value 2 is between \(f(0)\) and \(f(4)\), so the theorem was used on \([0, 4]\).
+        feedback: The value is between, but the theorem also needs continuity on all of \([0, 4]\).
       - id: b
         correct: false
         trap: skipped-continuity
@@ -1496,14 +1496,14 @@ items:
         trap: more-than-promised
         content:
         - type: paragraph
-          text: No, since no reading is 50 meters.
+          text: No, since no reading in the table is equal to 50 meters.
         feedback: The theorem gives times between readings.
       - id: b
         correct: false
         trap: outside-range
         content:
         - type: paragraph
-          text: No, since 50 is not between \(D(0) = 20\) and \(D(15) = 44\).
+          text: No, since 50 is not between the first reading, 20 meters, and the last, 44 meters.
         feedback: Any two readings can serve as ends.
       - id: c
         correct: false
@@ -1658,7 +1658,7 @@ items:
         trap: outside-range
         content:
         - type: paragraph
-          text: \(g(x) = -1\)
+          text: \(g(x) = -10\)
         feedback: A square is never negative.
       - id: d
         correct: false

@@ -508,7 +508,7 @@ items:
       correct: false
       content:
       - type: paragraph
-        text: Because the bottom grows without bound instead of going to 0.
+        text: Because the bottom grows without bound instead of going to 0, and the rule is only for a bottom that goes to 0.
       feedback: A bottom that grows without bound is fine for the rule, if the top grows without bound too.
   explanation:
   - type: paragraph
@@ -699,11 +699,10 @@ items:
       feedback: The bottom goes to 0 faster than the top.
     - id: d
       correct: false
-      trap: form-not-checked
       content:
       - type: paragraph
-        text: \(-1\)
-      feedback: The quotient of the slopes is not finite here.
+        text: \(-\frac{1}{2}\)
+      feedback: This divides the slope of \(f\) by the second derivative of \(g\). Both are differentiated the same number of times.
   explanation:
   - type: paragraph
     text: \(f\) changes sign and \(g\) stays positive, with \(g\) much smaller than \(f\).

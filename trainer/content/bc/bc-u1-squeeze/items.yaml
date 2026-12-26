@@ -543,11 +543,10 @@ items:
       options:
       - id: a
         correct: false
-        trap: oscillation-misjudged
         content:
         - type: paragraph
-          text: It does not exist.
-        feedback: \(\arctan\frac{1}{x}\) has no limit at 0, but the factor \(x\) presses the product to 0 whatever that factor does.
+          text: It does not exist, because \(\arctan\frac{1}{x}\) has no limit at \(0\).
+        feedback: The factor \(x\) presses the product to 0 whatever that factor does.
       - id: b
         correct: true
         content:
@@ -556,11 +555,11 @@ items:
         feedback: \(\arctan\frac{1}{x}\) stays between \(-\frac{\pi}{2}\) and \(\frac{\pi}{2}\), so \(|f(x)| \le \frac{\pi}{2}|x|\).
       - id: c
         correct: false
-        trap: argument-not-matched
+        trap: oscillation-misjudged
         content:
         - type: paragraph
-          text: It is 1.
-        feedback: This treats \(\arctan u\) as \(u\), which holds only for \(u\) near 0. Here \(u = \frac{1}{x}\) grows without bound.
+          text: It does not exist, because \(\arctan\frac{1}{x}\) differs on the two sides of \(0\).
+        feedback: It does differ, but the factor \(x\) goes to 0 and the bounds \(\pm\frac{\pi}{2}|x|\) close on 0.
       - id: d
         correct: false
         content:
