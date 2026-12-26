@@ -15,6 +15,50 @@
   "bc-u1-continuity-s04": {
    "hash": "60b2b48a24c0121f54cfc12d95639b2e07311e219adab3e7020dc3e65a068a43",
    "rev": 1
+  },
+  "bc-u1-continuity-s05": {
+   "hash": "2d14d2ebad0986374a7ddaf18b95de71d036c0b5d20b5021cb33a0a96010f699",
+   "rev": 1
+  },
+  "bc-u1-continuity-s06": {
+   "hash": "f7ea6102f84ad1058302573e50bb0f6baa38529be4d1c7056c6dbecf0861ce9b",
+   "rev": 1
+  },
+  "bc-u1-continuity-s07": {
+   "hash": "15adb5ba03d6b2d592aa9724f277eb6819bc1bbc0a25e08083334b783bc7339f",
+   "rev": 1
+  },
+  "bc-u1-continuity-s08": {
+   "hash": "b618b70ed7b99d7608de4380096c06e89066661e56e61a7be39a6f3d732e5aa3",
+   "rev": 1
+  },
+  "bc-u1-continuity-s09": {
+   "hash": "a3eeb3a8797f888c850e5b8b33ffbfd296bc3f2f046703865576f3ed54dcecac",
+   "rev": 1
+  },
+  "bc-u1-continuity-s10": {
+   "hash": "521fba69b47a656f972d688d0c14fd8fcbc36d0dd75cb9814b3c542d0fba1e8b",
+   "rev": 1
+  },
+  "bc-u1-continuity-s11": {
+   "hash": "273e59f48bc03fb88e8c13a0fb1b6fd9fce82bf4c73bf8ac3a7b8ced74bb76d0",
+   "rev": 1
+  },
+  "bc-u1-continuity-s12": {
+   "hash": "fa4f0be6a34cbe51141138c37f65ab4f9b835742229fcb3e1a2759aa98e4f38c",
+   "rev": 1
+  },
+  "bc-u1-continuity-s13": {
+   "hash": "1a622400a51c98ba932e8ee77ebf137a00675da8ec5d653f26bee469c788d4c2",
+   "rev": 1
+  },
+  "bc-u1-continuity-s14": {
+   "hash": "e5ff03705230f9d6a8b44e9b94bc7d6b62663eaf11cf046152ab548e06a6ba3b",
+   "rev": 1
+  },
+  "bc-u1-continuity-s15": {
+   "hash": "b61f140039e2ded82eda46e684e9d2a8df92104c16631add7971bf5fb913c427",
+   "rev": 1
   }
  },
  "schema_version": 1,

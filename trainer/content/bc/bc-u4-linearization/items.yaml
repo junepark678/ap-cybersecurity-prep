@@ -232,7 +232,7 @@ items:
     kind: machine
     hook: bc.u4_linearization:s05
 - id: bc-u4-linearization-s06
-  rev: 1
+  rev: 2
   difficulty: easy
   est_seconds: 40
   tags:

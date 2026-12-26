@@ -23,6 +23,42 @@
   "bc-u2-tangent-line-s06": {
    "hash": "8365666f559d6a3a195fc30aa9af787521cf1758fa235b1bc7841222c736ae67",
    "rev": 1
+  },
+  "bc-u2-tangent-line-s07": {
+   "hash": "bcfa47f0472c7f72cb4dfd4be8bcda5aa3df61644b69ca517d900bc7d587df3f",
+   "rev": 1
+  },
+  "bc-u2-tangent-line-s08": {
+   "hash": "e21cdc66740726a1659011c393fa3c741ee195ed906c4ba567f3700a393be7e9",
+   "rev": 1
+  },
+  "bc-u2-tangent-line-s09": {
+   "hash": "13340b60e56742fc79a968db8209466455219174c82da04d0e12268141befac9",
+   "rev": 1
+  },
+  "bc-u2-tangent-line-s10": {
+   "hash": "0faaec1634250cf4691e4acd00320f215456a9af5e3cea924446067e00bc7a27",
+   "rev": 1
+  },
+  "bc-u2-tangent-line-s11": {
+   "hash": "95018f29d877b243e1712a2f95ad99e0bc423e5b8a3065508a51cc2ff07f7ff4",
+   "rev": 1
+  },
+  "bc-u2-tangent-line-s12": {
+   "hash": "75e873c53a4e8feb0921efd3a05819e39b55e8455d7dfece54714825bdddd11e",
+   "rev": 1
+  },
+  "bc-u2-tangent-line-s13": {
+   "hash": "3f25a6e4d9ca10c4ee4d4af3c0c0547cbb2d2e9e5dbf3f10a6ca0492d1ed8d0e",
+   "rev": 1
+  },
+  "bc-u2-tangent-line-s14": {
+   "hash": "07bb198d29ddf16374d7b6a2fe48f7fa031049689373700446751bd3da6fc60f",
+   "rev": 1
+  },
+  "bc-u2-tangent-line-s15": {
+   "hash": "75869f2786aa1a0ea4edfae30c71259e97c3b797821bb813c7d450bef60f4653",
+   "rev": 1
   }
  },
  "schema_version": 1,
