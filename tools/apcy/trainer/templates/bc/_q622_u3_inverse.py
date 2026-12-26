@@ -55,7 +55,7 @@ def _s15(q) -> str:
         q,
         r"\\\(f\\\)\ is\ increasing,\ \\\(f\((.+?)\)\ =\ (.+?)\\\)\ and\ \\\(f'\(6\)\ =\ (.+?)\\\)\.\ Let\ \\\(h\(x\)\ =\ f\((.+?)x\)\\\)\ and\ let\ \\\(k\\\)\ be\ the\ inverse\ of\ \\\(h\\\)\.\ What\ is\ \\\(k'\(7\)\\\)\?",
     )
-    return answer(q, frac(Fraction(1, int(m) * int(c))))
+    return answer(q, frac(Fraction(1, int(m) * int(c))) if b == "7" else "no")
 
 
 def _s16(q) -> str:

@@ -30,7 +30,7 @@ def _s06(q) -> str:
             lambda v: (
                 f"It is {'rising' if v > 0 else 'falling'} by {abs(v)} dollars per week each week."
             )
-        )(int(n) // 2 - int(p) * int(s)),
+        )(Fraction(int(n), 2) - int(p) * int(s)),
     )
 
 
@@ -97,7 +97,7 @@ def _s13(q) -> str:
         q,
         r"A\ ball\ drops\ from\ (.+?)\ feet,\ with\ height\ \\\(64\ \-\ 16t\^\{2\}\\\)\.\ A\ lamp\ (.+?)\ feet\ high\ stands\ (.+?)\ feet\ from\ the\ path\ of\ the\ ball,\ level\ with\ its\ start\.\ At\ what\ speed,\ in\ feet\ per\ second,\ does\ the\ ball's\ shadow\ move\ on\ the\ ground\ at\ \\\(t\ =\ 1\\\)\?",
     )
-    return answer(q, frac(abs(d(lambda t: int(s) * int(m) / (16 * t**2), 1))))
+    return answer(q, frac(abs(d(lambda t: int(s) * int(m) / (16 * t**2), 1))) if h == m else "no")
 
 
 def _s14(q) -> str:
