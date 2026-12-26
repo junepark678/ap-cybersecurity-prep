@@ -70,7 +70,7 @@ more:
 - level: medium
   prompt:
   - type: paragraph
-    text: A candle shaped like a cylinder with radius 3 inches and height 10 inches stands in a box 6 by 6 by 10 inches. How much room in the box is left around the candle, in cubic inches?
+    text: A jar of honey shaped like a cylinder, with radius 3 inches and height 10 inches, stands in a box 6 by 6 by 10 inches. How much room in the box is left around the jar, in cubic inches?
   - type: paragraph
     text: 1. \(90\pi\)
   - type: paragraph
@@ -86,11 +86,11 @@ more:
     why: Whole first.
   - do:
     - type: paragraph
-      text: The candle holds pi times 9 times 10, which is 90 pi. The rest is 360 minus 90 pi, choice 2.
+      text: The jar takes up pi times 9 times 10, which is 90 pi. The rest is 360 minus 90 pi, choice 2.
     why: Take the part from the whole.
   - do:
     - type: paragraph
-      text: Rule out choice 1. It is the candle itself.
+      text: Rule out choice 1. It is the jar itself.
     why: The question asks for what is left.
   - do:
     - type: paragraph

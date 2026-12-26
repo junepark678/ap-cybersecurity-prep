@@ -34,7 +34,7 @@ more:
 - level: easy
   prompt:
   - type: paragraph
-    text: In a random sample of 50 members of a theater, 30 bought snacks at the last show. The margin of error for the percent of all members is 6 percentage points. What is the plausible range for that percent?
+    text: In a random sample of 50 members of a zoo, 30 bought food on their last visit. The margin of error for the percent of all members is 6 percentage points. What is the plausible range for that percent?
   - type: paragraph
     text: 1. 24% to 36%
   - type: paragraph
@@ -66,7 +66,7 @@ more:
 - level: medium
   prompt:
   - type: paragraph
-    text: A random sample of the riders of a ferry gives an estimate of 2.5 trips a week for the mean, with a margin of error of 0.2 trip. The ferry has 4,000 riders. Which is a plausible total number of trips that all the riders make in a week?
+    text: A random sample of the riders of a tram line gives an estimate of 2.5 trips a week for the mean, with a margin of error of 0.2 trip. The line has 4,000 riders. Which is a plausible total number of trips that all the riders make in a week?
   - type: paragraph
     text: 1. 8,000
   - type: paragraph
@@ -98,15 +98,15 @@ more:
 - level: hard
   prompt:
   - type: paragraph
-    text: School P has 2,000 students, and school Q has 500. From random samples, the percent who bike is estimated as 20% at P and 40% at Q, with margins of error of 3 and 5 percentage points. Which statement about the numbers of students who bike is best supported?
+    text: School P has 2,000 students, and school Q has 500. From random samples, the percent who play in an orchestra is estimated as 20% at P and 40% at Q, with margins of error of 3 and 5 percentage points. Which statement about the numbers of students who play is best supported?
   - type: paragraph
-    text: 1. More students bike at Q, as its percent is greater
+    text: 1. More students play at Q, as its percent is greater
   - type: paragraph
-    text: 2. About the same number bike at each school
+    text: 2. About the same number play at each school
   - type: paragraph
     text: 3. The margins differ, so the numbers cannot be compared
   - type: paragraph
-    text: 4. Plausibly more students bike at P than at Q
+    text: 4. Plausibly more students play at P than at Q
   steps:
   - do:
     - type: paragraph
@@ -134,13 +134,13 @@ more:
 - level: hard
   prompt:
   - type: paragraph
-    text: A full count last year showed that 52% of a college's students walked to class. This year a random sample gives an estimate of 45%, with a margin of error of 4 percentage points. Which statement is best supported?
+    text: A full count last year showed that 52% of a college's students used a skateboard to get to class. This year a random sample gives an estimate of 45%, with a margin of error of 4 percentage points. Which statement is best supported?
   - type: paragraph
-    text: 1. The share of walkers is plausibly lower than last year
+    text: 1. The share of skateboard users is plausibly lower
   - type: paragraph
     text: 2. The share has not changed, as 45% is close to 52%
   - type: paragraph
-    text: 3. Exactly 7 points fewer students walk this year
+    text: 3. Exactly 7 points fewer students use one this year
   - type: paragraph
     text: 4. Last year's figure also needs a margin of error of 4 points
   steps:

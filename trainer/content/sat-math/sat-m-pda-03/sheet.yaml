@@ -87,7 +87,7 @@ more:
 - level: medium
   prompt:
   - type: paragraph
-    text: One class of 12 students has a mean score of 70 on a puzzle test, and another class of 18 students has a mean score of 80. What is the mean score of all 30 students?
+    text: One class of 12 students has a mean score of 70 on a map quiz, and another class of 18 students has a mean score of 80. What is the mean score of all 30 students?
   - type: paragraph
     text: 1. 75
   - type: paragraph

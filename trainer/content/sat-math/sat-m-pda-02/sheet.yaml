@@ -55,7 +55,7 @@ more:
 - level: easy
   prompt:
   - type: paragraph
-    text: A trail is 12 kilometers long. A walker has covered 9 kilometers of it. What percent of the trail is still ahead?
+    text: A quilt is to have 12 rows of squares, and 9 rows are sewn. What percent of the rows are still to be sewn?
   - type: paragraph
     text: 1. 75%
   - type: paragraph
@@ -67,23 +67,23 @@ more:
   steps:
   - do:
     - type: paragraph
-      text: The part ahead is 12 − 9 = 3 kilometers.
+      text: The rows left are 12 − 9 = 3.
     why: The question asks about what is left.
   - do:
     - type: paragraph
-      text: '3 is a quarter of 12, so 25% is ahead: choice 2.'
-    why: A percent is taken of the whole trail.
+      text: '3 is a quarter of 12, so 25% are left: choice 2.'
+    why: A percent is taken of the whole quilt.
   - do:
     - type: paragraph
-      text: Rule out 75%. It is the part already covered.
+      text: Rule out 75%. It is the part already sewn.
     why: Read which part is asked.
   - do:
     - type: paragraph
-      text: Rule out 3%. It is the number of kilometers.
+      text: Rule out 3%. It is the number of rows.
     why: A count is not a percent.
   - do:
     - type: paragraph
-      text: Rule out 33%. It compares 3 with the 9 covered.
+      text: Rule out 33%. It compares 3 with the 9 sewn.
     why: The whole is 12.
   answer:
   - type: paragraph

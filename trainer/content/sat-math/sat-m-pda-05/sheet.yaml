@@ -66,7 +66,7 @@ more:
 - level: medium
   prompt:
   - type: paragraph
-    text: A library cart holds 90 books. Of these, 36 are novels, and 9 of the novels are new. One of the novels is picked at random. What is the probability that it is new?
+    text: A bin at a thrift shop holds 90 games. Of these, 36 are board games, and 9 of the board games are new. One of the board games is picked at random. What is the probability that it is new?
   - type: paragraph
     text: 1. 1/10
   - type: paragraph
@@ -78,23 +78,23 @@ more:
   steps:
   - do:
     - type: paragraph
-      text: The pick is from the 36 novels only.
-    why: The words 'one of the novels' set the group.
+      text: The pick is from the 36 board games only.
+    why: The words 'one of the board games' set the group.
   - do:
     - type: paragraph
       text: 9 of 36 is 1/4, choice 3.
-    why: New novels over novels.
+    why: New board games over board games.
   - do:
     - type: paragraph
       text: Rule out 1/10. It divides by all 90 books.
-    why: Not every book can be picked.
+    why: Not every game can be picked.
   - do:
     - type: paragraph
-      text: Rule out 2/5. It is the share of books that are novels.
+      text: Rule out 2/5. It is the share of games that are board games.
     why: That answers another question.
   - do:
     - type: paragraph
-      text: Rule out 3/4. It is the chance of a novel that is not new.
+      text: Rule out 3/4. It is the chance of a board game that is not new.
     why: Read which part is asked.
   answer:
   - type: paragraph
@@ -134,7 +134,7 @@ more:
 - level: hard
   prompt:
   - type: paragraph
-    text: A box holds 3 red pens and 2 blue pens. Two pens are taken out at random, one after the other, and the first is not put back. What is the probability that both are red?
+    text: A tin holds 3 mint tea bags and 2 lemon tea bags. Two bags are taken at random, one after the other, and the first is not put back. What is the probability that both are mint?
   - type: paragraph
     text: 1. 3/10
   - type: paragraph
@@ -146,31 +146,31 @@ more:
   steps:
   - do:
     - type: paragraph
-      text: The first pen is red with probability 3/5.
-    why: 3 of the 5 pens are red.
+      text: The first bag is mint with probability 3/5.
+    why: 3 of the 5 bags are mint.
   - do:
     - type: paragraph
-      text: Then 2 of the 4 pens left are red, probability 1/2.
-    why: The first red pen is gone.
+      text: Then 2 of the 4 bags left are mint, probability 1/2.
+    why: The first mint bag is gone.
   - do:
     - type: paragraph
       text: Both happen with probability 3/5 · 1/2 = 3/10, choice 1.
     why: Multiply the two steps.
   - do:
     - type: paragraph
-      text: Rule out 9/25. It puts the first pen back.
-    why: The second draw is from 4 pens.
+      text: Rule out 9/25. It puts the first bag back.
+    why: The second draw is from 4 bags.
   - do:
     - type: paragraph
       text: Rule out 3/5 and 1/2. Each is the chance of one step alone.
-    why: Both pens must be red.
+    why: Both bags must be mint.
   answer:
   - type: paragraph
     text: 3/10, choice 1.
 - level: hard
   prompt:
   - type: paragraph
-    text: One spinner shows the numbers 1, 2 and 3, and another shows 1, 2, 3 and 4, all equally likely. Both are spun. What is the probability that the product of the two numbers is even?
+    text: One bag holds number tiles 1, 2 and 3, and another holds 1, 2, 3 and 4. One tile is drawn at random from each bag. What is the probability that the product of the two numbers is even?
   - type: paragraph
     text: 1. 1/2
   - type: paragraph

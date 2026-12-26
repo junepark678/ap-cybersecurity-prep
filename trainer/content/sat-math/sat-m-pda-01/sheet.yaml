@@ -89,7 +89,7 @@ more:
 - level: medium
   prompt:
   - type: paragraph
-    text: A swimmer covers 50 meters in 40 seconds. What is this speed in kilometers per hour? (1 kilometer = 1,000 meters; 1 hour = 3,600 seconds)
+    text: A conveyor belt carries a box 50 meters in 40 seconds. What is this speed in kilometers per hour? (1 kilometer = 1,000 meters; 1 hour = 3,600 seconds)
   - type: paragraph
     text: 1. 1.25
   - type: paragraph
