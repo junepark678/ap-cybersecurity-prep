@@ -3,8 +3,8 @@ r"""Variants for Calculus BC, ``bc-u8-average-value``.
 ``t1`` mixes typed numbers and choices of an expression. Easy: the average value of a polynomial;
 one of four quantities of a polynomial on an interval. Medium: the end of an interval found from a
 given average; an integral of a changed function found from a given average; one of four
-quantities of a cosine, an exponential, a root or a reciprocal. Hard: the number where f takes its
-average value; a quantity of f'.
+quantities of a cosine, an exponential, a root or a reciprocal; a quantity of f'. Hard: the number
+where f takes its average value; the interval whose average value is its average rate of change.
 
 In each choice form two things vary among the options (the integral or the two end values, f or
 f', divided by the length or not), so two wrong options are one slip from the question asked. Every
@@ -16,6 +16,7 @@ integrates numerically.
 
 from __future__ import annotations
 
+import math
 import re
 from fractions import Fraction
 from random import Random
@@ -47,6 +48,10 @@ INTEGRAL = r"What is the value of \(\int_{{{}}}^{{{}}} \left(f(x) {} {}\right)\,
 WHERE = (
     r"For what value of \(c\) in \(({}, {})\) is \(f(c)\) equal to the average value of \(f\) on "
     r"\([{}, {}]\)?"
+)
+EQUAL = (
+    r"For what value of \(b > 0\) is the average value of \(f\) on \([0, b]\) equal to the "
+    r"average rate of change of \(f\) on \([0, b]\)?"
 )
 # The keys a choice form can ask for. The fourth option of the first set is one slip away from
 # the others and is never asked for.
@@ -205,7 +210,7 @@ def _e_four(rng: Random) -> Draft:
 
 
 def _m_end(rng: Random) -> Draft:
-    b = rng.randint(2, 9)
+    b = rng.randint(2, 12)
     if rng.random() < 0.5:
         m = rng.choice((2, 4, 6, -2, 1, 3))
         q = rng.randint(-8, 12)
@@ -222,7 +227,7 @@ def _m_end(rng: Random) -> Draft:
             (Fraction(2 * (average + q), m), "The constant has the wrong sign here.", None),
         ]
         line = mathwrite.signed_sum([(1, mathwrite.term(Fraction(m, 2), "b")), (q, "")])
-        tag = f"line {m}"
+        tag = "line"  # the slope and the constant do not make another question
     else:
         q = rng.randint(-20, 20)
         shown = mathwrite.polynomial({2: 3, 0: q})
@@ -273,7 +278,7 @@ def _m_given(rng: Random) -> Draft:
             "the average times the length.",
             rf"The constant adds \({c} \cdot {b - a}\), for \({key}\) in all.",
         ],
-        identity=f"given {a} {b} {average} {c}",
+        identity=f"given {b - a} {c > 0} {average > 0}",
     )
 
 
@@ -293,62 +298,7 @@ def _m_four(rng: Random) -> Draft:
     return _four_draft(a, b, shown, f, rng.randrange(3), f"four {kind} {a} {b}")
 
 
-# -- hard -------------------------------------------------------------------
-
-
-def _h_where(rng: Random) -> Draft:
-    if rng.random() < 0.15:
-        k = rng.randint(1, 7)
-        b, c = 9 * k, 4 * k
-        a = 0
-        shown = r"\sqrt{x}"
-        average = rf"\frac{{2}}{{3}}\sqrt{{{b}}}"
-        at_c = r"\sqrt{c}"
-        slips = [
-            (Fraction(b, 2), "This is the middle of the interval.", CONFUSED),
-            (Fraction(2 * b, 3), r"Square the factor \(\frac{2}{3}\) too.", None),
-            (
-                Fraction(b, 4),
-                "The integral of the root is two thirds of x to the three halves.",
-                None,
-            ),
-        ]
-    else:
-        b = rng.randint(2, 20)
-        c = rng.randint(1, b - 1)
-        a = 0
-        if b == 2 * c:
-            raise Reject("the middle")
-        p = Fraction(3 * c * c - b * b, 1) / (Fraction(b, 2) - c)
-        if p.denominator != 1 or abs(p) > 60 or not p:
-            raise Reject("an awkward coefficient")
-        p = int(p)
-        shown = mathwrite.polynomial({2: 3, 1: p})
-        mean = b * b + Fraction(p * b, 2)
-        other = Fraction(-p, 3) - c
-        if 0 < other < b:
-            raise Reject("two such numbers")
-        average = mathwrite.number(mean)
-        at_c = mathwrite.polynomial({2: 3, 1: p}, "c")
-        slips = [
-            (Fraction(b, 2), "This is the middle of the interval.", CONFUSED),
-            (other, "This solves the equation but lies outside the interval.", None),
-            (mean, r"This is the average value, not \(c\).", None),
-        ]
-    return number(
-        [FUNCTION.format(shown), WHERE.format(a, b, a, b)],
-        c,
-        slips,
-        work(
-            "Find the average value and solve f(c) equal to it.",
-            rf"{_average_of(a, b, mathwrite.group(shown))} = {average}",
-            rf"{at_c} = {average} \text{{ gives }} c = {c}",
-        ),
-        identity="where root" if shown == r"\sqrt{x}" else f"where {shown} {b}",
-    )
-
-
-def _h_prime(rng: Random) -> Draft:
+def _m_prime(rng: Random) -> Draft:
     """f or f' at the two ends, divided by the length or not."""
     power = rng.choice((3, 4, 5))
     k = rng.choice((1, 2, 3))
@@ -416,10 +366,118 @@ def _h_prime(rng: Random) -> Draft:
     return _choice(shown, PRIMED[asked], a, b, rows, step, f"prime {power} {a} {b} {asked}")
 
 
+# -- hard -------------------------------------------------------------------
+
+
+def _h_where(rng: Random) -> Draft:
+    if rng.random() < 0.03:  # one question: the polynomial draws are often refused
+        k = rng.randint(1, 7)
+        b, c = 9 * k, 4 * k
+        a = 0
+        shown = r"\sqrt{x}"
+        average = rf"\frac{{2}}{{3}}\sqrt{{{b}}}"
+        at_c = r"\sqrt{c}"
+        slips = [
+            (Fraction(b, 2), "This is the middle of the interval.", CONFUSED),
+            (Fraction(2 * b, 3), r"Square the factor \(\frac{2}{3}\) too.", None),
+            (
+                Fraction(b, 4),
+                "The integral of the root is two thirds of x to the three halves.",
+                None,
+            ),
+        ]
+    else:
+        b = rng.randint(2, 20)
+        c = rng.randint(1, b - 1)
+        a = 0
+        if b == 2 * c:
+            raise Reject("the middle")
+        p = Fraction(3 * c * c - b * b, 1) / (Fraction(b, 2) - c)
+        if p.denominator != 1 or abs(p) > 60 or not p:
+            raise Reject("an awkward coefficient")
+        p = int(p)
+        shown = mathwrite.polynomial({2: 3, 1: p})
+        mean = b * b + Fraction(p * b, 2)
+        other = Fraction(-p, 3) - c
+        if 0 < other < b:
+            raise Reject("two such numbers")
+        average = mathwrite.number(mean)
+        at_c = mathwrite.polynomial({2: 3, 1: p}, "c")
+        slips = [
+            (Fraction(b, 2), "This is the middle of the interval.", CONFUSED),
+            (other, "This solves the equation but lies outside the interval.", None),
+            (mean, r"This is the average value, not \(c\).", None),
+        ]
+    return number(
+        [FUNCTION.format(shown), WHERE.format(a, b, a, b)],
+        c,
+        slips,
+        work(
+            "Find the average value and solve f(c) equal to it.",
+            rf"{_average_of(a, b, mathwrite.group(shown))} = {average}",
+            rf"{at_c} = {average} \text{{ gives }} c = {c}",
+        ),
+        identity="where root" if shown == r"\sqrt{x}" else f"where {shown} {b}",
+    )
+
+
+def _rational_roots(a: Fraction, b: Fraction, c: Fraction) -> list:
+    """The rational roots of a x^2 + b x + c."""
+    under = b * b - 4 * a * c
+    if under < 0:
+        return []
+    top, bottom = math.isqrt(under.numerator), math.isqrt(under.denominator)
+    if top * top != under.numerator or bottom * bottom != under.denominator:
+        return []
+    root = Fraction(top, bottom)
+    return [(-b - root) / (2 * a), (-b + root) / (2 * a)]
+
+
+def _h_equal(rng: Random) -> Draft:
+    """The end at which the average value and the average rate of change are one number."""
+    b = rng.randint(4, 10)  # 2 and 3 are printed in f
+    p = rng.randint(-12, 16)
+    q = 3 * b + p - b * b - Fraction(p * b, 2)
+    # q - p is the product of the two roots: only one of them is positive
+    if q.denominator != 1 or not q or abs(q) > 80 or not p or q >= p:
+        raise Reject("an awkward constant")
+    q, half = int(q), Fraction(p, 2)
+    slips = [
+        (3 - half - b, r"This solves the equation, but \(b\) is positive.", None),
+        (3 * b + p, r"This is the value of both averages, not \(b\).", None),
+    ]
+    named = (
+        (
+            (Fraction(-2), -half, Fraction(q)),
+            r"The average rate of change is the change in f divided by \(b\).",
+        ),
+        (
+            (Fraction(3, 2), half - 3, Fraction(q - p)),
+            "The average value needs the integral, not the mean of the two end values.",
+        ),
+    )
+    for quadratic, told in named:
+        slips += [(x, told, CONFUSED) for x in _rational_roots(*quadratic) if x > 0 and x != b]
+    average = mathwrite.signed_sum([(1, "b^{2}"), (half, "b"), (q, "")])
+    rate = mathwrite.linear(3, p, "b")
+    return number(
+        [FUNCTION.format(mathwrite.polynomial({2: 3, 1: p, 0: q})), EQUAL],
+        b,
+        slips,
+        work(
+            "Write both averages in terms of b, set them equal and keep the positive root.",
+            rf"\frac{{1}}{{b}}\int_{{0}}^{{b}} f(x)\,dx = {average}",
+            rf"\frac{{f(b) - f(0)}}{{b}} = {rate}",
+            rf"{average} = {rate} \text{{ gives }} b = {b}",
+        ),
+        identity=f"equal {p} {b}",
+    )
+
+
 _T1 = {
     "easy": (_e_poly, _e_four),
-    "medium": (_m_end, _m_given, _m_four),
-    "hard": (_h_where, _h_where, _h_prime),
+    "medium": (_m_end, _m_given, _m_four, _m_prime),
+    "hard": (_h_where, _h_where, _h_equal),
 }
 
 
@@ -498,6 +556,16 @@ def solve(q: Printed):
         c = int(found[4]) * (1 if found[3] == "+" else -1)
         average = int(given[3])
         return settled(mpmath.quad(lambda x: average + c, [a, b]))
+    if re.fullmatch(
+        r"For what value of \\\(b > 0\\\) is the average value of \\\(f\\\) on \\\(\[0, b\]\\\) "
+        r"equal to the average rate of change of \\\(f\\\) on \\\(\[0, b\]\\\)\?",
+        last,
+    ):
+        f = function(match(_FUNCTION, plain_text(q.stem[:1]))[1])
+        gap = lambda b: (mpmath.quad(f, [0, b], maxdegree=3) - (f(b) - f(0))) / b  # noqa: E731
+        points = [mpmath.mpf(i) / 8 + mpmath.mpf("0.037") for i in range(240)]
+        ((b, _),) = sign_changes(gap, points)
+        return settled(b)
     found = match(
         r"For what value of \\\(c\\\) in \\\(\((-?\d+), (-?\d+)\)\\\) is \\\(f\(c\)\\\) equal to "
         r"the average value of \\\(f\\\) on " + _PAIR + r"\?",
@@ -521,8 +589,6 @@ TEMPLATES = [
         draw,
         solve,
         est_seconds={"easy": 60, "medium": 80, "hard": 100},
-        # few functions reach their average at a whole number
-        count={"easy": 40, "medium": 40, "hard": 25},
         author=AUTHOR,
     ),
 ]

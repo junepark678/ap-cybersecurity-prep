@@ -92,6 +92,15 @@ def _at(terms: dict, x) -> Fraction:
     return sum((Fraction(c) * Fraction(x) ** p for p, c in terms.items()), Fraction(0))
 
 
+def _countable(scene: tuple, rates: tuple, times: tuple) -> None:
+    """Refuses a part of a box or of a person at a time that the question names; a part of a liter
+    is water."""
+    if scene is not SCENES[0] and any(
+        _whole(rate, 0, t).denominator != 1 for rate in rates for t in times
+    ):
+        raise Reject("a part of a box")
+
+
 def _integral(low: int, high: int, body: str) -> str:
     return rf"\int_{{{low}}}^{{{high}}} {body}\,dt"
 
@@ -112,6 +121,11 @@ def _rate(rng: Random) -> dict:
 
 def _shown(terms: dict) -> str:
     return mathwrite.polynomial(terms, "t")
+
+
+def _changing(terms: dict) -> str:
+    """The rate without its constant term, which alone does not make another question."""
+    return _shown({power: c for power, c in terms.items() if power})
 
 
 # -- easy -------------------------------------------------------------------
@@ -140,7 +154,7 @@ def _e_amount(rng: Random) -> Draft:
             rf"{start} + {_integral(0, end, mathwrite.group(_shown(rate)))} = "
             rf"{mathwrite.number(key)}",
         ),
-        identity=f"amount {rate} {end}",
+        identity=f"amount {_changing(rate)} {end}",
         places=True,
     )
 
@@ -197,7 +211,7 @@ def _e_four(rng: Random) -> Draft:
         rows,
         asked,
         step,
-        f"one {shown} {end} {into} {asked}",
+        f"one {_changing(rate)} {end} {into} {asked}",
     )
 
 
@@ -295,6 +309,7 @@ def _m_four(rng: Random) -> Draft:
     end, start = rng.randint(2, 8), rng.choice((200, 350, 500, 800, 1200))
     scene = rng.choice(SCENES)
     what, _, place = scene[3][1].partition(" ")
+    _countable(scene, (into, out), (end,))
     r, s = _shown(into), _shown(out)
     net = _integral(0, end, rf"\left({r} - {mathwrite.group(s)}\right)")
     gross = _integral(0, end, mathwrite.group(r))
@@ -382,7 +397,8 @@ def _h_most(rng: Random) -> Draft:
             rf"A(0) = {start},\quad A({turn}) = {mathwrite.number(start + at[turn])},\quad "
             rf"A({end}) = {mathwrite.number(start + at[end])}",
         ),
-        identity=f"most {k} {turn} {end} {kind}",
+        # the size of k only scales the change
+        identity=f"most {k > 0} {turn} {end} {kind}",
     )
 
 
@@ -393,10 +409,12 @@ def _h_four(rng: Random) -> Draft:
     known = rng.choice((200, 350, 500, 800, 1200))
     scene = rng.choice(SCENES)
     what = scene[3][1].split()[0]
+    _countable(scene, (into, out), (p, q))
     r, s = _shown(into), _shown(out)
     body = rf"\left({r} - {mathwrite.group(s)}\right)"
-    between, early = _integral(p, q, body), _integral(0, q, body)
-    # 0: a later amount, 1: an earlier one, 2: the change between
+    between = _integral(p, q, body)
+    average = rf"\frac{{1}}{{{q - p}}}{between}"
+    # 0: a later amount, 1: an earlier one, 2: the average rate of change between
     asked = rng.randrange(3)
     time = (p, q, rng.choice((p, q)))[asked]
     change = lambda t: Fraction(k * t * t, 2) - k * turn * t  # noqa: E731
@@ -405,22 +423,19 @@ def _h_four(rng: Random) -> Draft:
     rows = [
         (f"{known} + {between}", rf"This adds the change from {p} to {q} to {known}.", RATE),
         (f"{known} - {between}", rf"This takes the change from {p} to {q} from {known}.", RATE),
-        (between, "This is the change alone.", LEFT_OUT),
-        (
-            f"{known} + {early}",
-            rf"This integrates from 0, but {known} is not the amount then.",
-            LEFT_OUT,
-        ),
+        (between, "This is the change in the amount alone.", LEFT_OUT),
+        (average, "This is the average rate of change, not an amount.", RATE),
     ]
     question = (
         rf"the number of {scene[3][1]} at \(t = {q}\)",
         rf"the number of {scene[3][1]} at \(t = {p}\)",
-        rf"the change in the number of {what} from \(t = {p}\) to \(t = {q}\)",
+        rf"the average rate of change of the number of {what} from \(t = {p}\) to \(t = {q}\)",
     )[asked]
     step = (
         rf"The amount {known} is known at \(t = {p}\): add the change from {p} to {q}.",
         rf"The amount {known} is known at \(t = {q}\): take away the change from {p} to {q}.",
-        "The change is the integral of the net rate, without the known amount.",
+        "The average rate of change is the integral of the net rate divided by the time it takes; "
+        "the known amount plays no part.",
     )[asked]
     return _four_of(
         [

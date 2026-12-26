@@ -1,10 +1,11 @@
 r"""Variants for Calculus BC, ``bc-u8-area``.
 
-``t1`` mixes typed areas and, at hard, a choice of an integral. Easy: the area enclosed by a
+``t1`` mixes typed areas and, at medium, a choice of an integral. Easy: the area enclosed by a
 parabola and a line; the area between a parabola, a horizontal line and the y-axis. Medium: the
-area between two parabolas; the area between x = y^2 and a line, taken in y. Hard: an area between
-graphs that cross inside the interval, or a region on both sides of one cubic; one of four
-quantities of two graphs that cross.
+area between two parabolas; the area between x = y^2 and a line, taken in y; an area split at a
+crossing with a level line; one of four quantities of two graphs that cross. Hard: the area
+between a parabola and a sloped line that cross once or twice inside the interval, where the
+crossings have to be solved for, or a region on both sides of one cubic.
 
 In the choice form the four questions share one set of options, and each wrong one is a slip on
 each question (the split left out, the other part, the crossing taken as a limit).
@@ -206,10 +207,7 @@ def _m_dy(rng: Random) -> Draft:
     )
 
 
-# -- hard -------------------------------------------------------------------
-
-
-def _h_split(rng: Random) -> Draft:
+def _m_split(rng: Random) -> Draft:
     k = rng.randint(1, 6)
     b = k + rng.randint(1, 5)
     move = rng.choice((0, 0, rng.randint(1, 9)))
@@ -244,32 +242,7 @@ def _h_split(rng: Random) -> Draft:
     )
 
 
-def _h_odd(rng: Random) -> Draft:
-    k, lead = rng.randint(1, 5), rng.randint(1, 5)
-    move = rng.randint(-6, 6)
-    cubic = {3: lead, 0: move}
-    line = {1: lead * k * k, 0: move}
-    key = Fraction(lead * k**4, 2)
-    slips = [
-        (0, "This adds the two parts with their signs. Both areas count as positive.", SPLIT),
-        (key / 2, "This is one of the two parts.", SPLIT),
-    ]
-    one = "y = " + mathwrite.polynomial(cubic)
-    two = "y = " + mathwrite.polynomial(line)
-    return number(
-        [ENCLOSED.format(one, two)],
-        key,
-        slips,
-        work(
-            rf"The graphs meet at \(x = -{k}\), \(0\) and \({k}\), and they change places at 0.",
-            rf"2{_integral(0, k, mathwrite.polynomial(_minus(line, cubic)))} = "
-            rf"2 \cdot {mathwrite.number(key / 2)} = {mathwrite.number(key)}",
-        ),
-        identity="odd",
-    )
-
-
-def _h_four(rng: Random) -> Draft:
+def _m_four(rng: Random) -> Draft:
     m, q = rng.randint(2, 7), rng.randint(0, 6)
     h = m + rng.randint(1, 3)
     curve = mathwrite.polynomial({2: 1, 0: q})
@@ -324,10 +297,122 @@ def _h_four(rng: Random) -> Draft:
     )
 
 
+# -- hard -------------------------------------------------------------------
+
+
+def _crossing(rng: Random, r: int, s: int) -> tuple[dict, dict]:
+    """A parabola and a sloped line with line - parabola = -(x - r)(x - s)."""
+    b, c = rng.randint(-2, 2), rng.randint(0, 6)
+    curve = {2: 1, 1: b, 0: c}
+    line = {1: b + r + s, 0: c - r * s}
+    if not line[1]:
+        raise Reject("a level line")
+    return curve, line
+
+
+def _across(curve: dict, line: dict, end: int, key, slips: list, meet: str, parts: list, name: str):
+    """The typed total area of the two graphs from 0 to ``end``, split at the ``parts``."""
+    gap = _minus(line, curve)
+    upper = []
+    for low, high in zip([0, *parts], [*parts, end]):
+        sign = 1 if _whole(gap, low, high) > 0 else -1
+        upper.append(
+            _integral(low, high, mathwrite.polynomial({p: sign * v for p, v in gap.items()}))
+        )
+    one = "y = " + mathwrite.polynomial(curve)
+    two = "y = " + mathwrite.polynomial(line)
+    return number(
+        [ACROSS.format(one, two, end)],
+        key,
+        slips,
+        work(
+            meet,
+            rf"{mathwrite.polynomial(gap)} = 0",
+            " + ".join(upper) + f" = {mathwrite.number(key)}",
+        ),
+        identity=name,
+        places=True,
+    )
+
+
+def _h_once(rng: Random) -> Draft:
+    r, end = rng.randint(-6, -1), rng.randint(3, 7)
+    s = rng.randint(1, end - 1)
+    curve, line = _crossing(rng, r, s)
+    gap = _minus(line, curve)
+    first, second = _whole(gap, 0, s), -_whole(gap, s, end)
+    key = first + second
+    slips = [
+        (
+            abs(first - second),
+            "The graphs cross, so one integral of the difference cancels area. Split it.",
+            SPLIT,
+        ),
+        (first, "This is the part before the crossing only.", SPLIT),
+        (second, "This is the part after the crossing only.", SPLIT),
+    ]
+    meet = (
+        rf"Set the two equal. Of the solutions \(x = {r}\) and \(x = {s}\), only {s} lies in "
+        "the interval: integrate the upper less the lower on each side of it."
+    )
+    return _across(curve, line, end, key, slips, meet, [s], f"once {r} {s} {end}")
+
+
+def _h_twice(rng: Random) -> Draft:
+    r = rng.randint(1, 4)
+    s = r + rng.randint(1, 3)
+    end = s + rng.randint(1, 3)
+    if end > 7:
+        raise Reject("a long interval")
+    curve, line = _crossing(rng, r, s)
+    gap = _minus(line, curve)
+    first, middle, last = -_whole(gap, 0, r), _whole(gap, r, s), -_whole(gap, s, end)
+    key = first + middle + last
+    slips = [
+        (
+            abs(middle - first - last),
+            "The graphs cross twice, so one integral of the difference cancels area.",
+            SPLIT,
+        ),
+        (middle, "This is the part between the crossings only. The interval runs further.", REGION),
+        (first + last, "The part between the crossings counts too.", SPLIT),
+    ]
+    meet = (
+        rf"Set the two equal: \(x = {r}\) and \(x = {s}\), both in the interval. Integrate the "
+        "upper less the lower on each of the three parts."
+    )
+    return _across(curve, line, end, key, slips, meet, [r, s], f"twice {r} {s} {end}")
+
+
+def _h_odd(rng: Random) -> Draft:
+    k, lead = rng.randint(1, 5), rng.randint(1, 5)
+    move = rng.randint(-6, 6)
+    cubic = {3: lead, 0: move}
+    line = {1: lead * k * k, 0: move}
+    key = Fraction(lead * k**4, 2)
+    slips = [
+        (0, "This adds the two parts with their signs. Both areas count as positive.", SPLIT),
+        (key / 2, "This is one of the two parts.", SPLIT),
+    ]
+    one = "y = " + mathwrite.polynomial(cubic)
+    two = "y = " + mathwrite.polynomial(line)
+    return number(
+        [ENCLOSED.format(one, two)],
+        key,
+        slips,
+        work(
+            rf"The graphs meet at \(x = -{k}\), \(0\) and \({k}\), and they change places at 0.",
+            rf"2{_integral(0, k, mathwrite.polynomial(_minus(line, cubic)))} = "
+            rf"2 \cdot {mathwrite.number(key / 2)} = {mathwrite.number(key)}",
+        ),
+        identity="odd",
+    )
+
+
 _T1 = {
     "easy": (_e_line, _e_corner, _e_corner),
-    "medium": (_m_two, _m_dy),
-    "hard": (_h_split, _h_split, _h_odd, _h_four),
+    "medium": (_m_two, _m_dy, _m_split, _m_four),
+    "hard": (_h_once, _h_twice, _h_odd),
 }
 
 
@@ -440,6 +525,8 @@ TEMPLATES = [
         draw,
         solve,
         est_seconds={"easy": 60, "medium": 100, "hard": 120},
+        # the crossed-twice and odd forms hold few questions
+        count={"easy": 40, "medium": 40, "hard": 30},
         author=AUTHOR,
     ),
 ]

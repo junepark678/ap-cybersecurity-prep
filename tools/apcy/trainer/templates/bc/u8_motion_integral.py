@@ -3,9 +3,10 @@ r"""Variants for Calculus BC, ``bc-u8-motion-integral``.
 ``t1`` mixes typed numbers and choices of an expression about a particle on a line. Easy: a later
 position from the velocity and a starting position; distance, displacement, the distance between
 two positions or the average velocity. Medium: the total distance of a particle that turns once; a
-position before or after the known one, or the displacement. Hard: a position from the acceleration;
-the greatest distance from the start; the first three quantities of the easy form where the velocity
-has to be found from the acceleration.
+position before or after the known one, or the displacement; a position from the acceleration; the
+first three quantities of the easy form where the velocity has to be found from the acceleration.
+Hard: the greatest distance from the start; the total distance from the acceleration, with a
+velocity that is 0 twice.
 
 In each choice form three or four questions share one set of options, and for each of them two of
 the others are one slip away (an absolute value in the wrong place, a sign, a missing start).
@@ -103,6 +104,12 @@ def _one_turn(rng: Random) -> tuple:
     return (_linear_turn if rng.random() < 0.5 else _quadratic_turn)(rng)
 
 
+def _shape(terms: dict) -> str:
+    """The velocity without its multiplier: a multiple of it is not another question."""
+    lead = terms[max(terms)]
+    return mathwrite.polynomial({p: Fraction(c, lead) for p, c in terms.items()}, "t")
+
+
 # -- easy -------------------------------------------------------------------
 
 
@@ -132,7 +139,7 @@ def _e_position(rng: Random) -> Draft:
             rf"x({b}) = {start} + {_integral(a, b, _plain(mathwrite.polynomial(terms, 't')))} = "
             rf"{mathwrite.number(key)}",
         ),
-        identity=f"position {lead} {mid} {last} {a} {b}",
+        identity=f"position {lead} {mid} {a} {b}",
         places=True,
     )
 
@@ -221,7 +228,7 @@ def _e_four(rng: Random) -> Draft:
         low,
         high,
         step,
-        f"four {shown} {low} {high}",
+        f"four {_shape(terms)} {low} {high}",
         ("average velocity", why),
     )
 
@@ -251,7 +258,7 @@ def _m_total(rng: Random) -> Draft:
             rf"\left|{mathwrite.number(first)}\right| + \left|{mathwrite.number(second)}\right| = "
             rf"{mathwrite.number(key)}",
         ),
-        identity=f"total {shown} {end}",
+        identity=f"total {_shape(terms)} {end}",
         places=True,
     )
 
@@ -298,14 +305,11 @@ def _m_four(rng: Random) -> Draft:
         [MOVES.format(shown) + " " + AT.format(known, known, start), question],
         rows,
         work(told[asked], expressions[asked]),
-        identity=f"later {shown} {low} {high} {asked} {known == low}",
+        identity=f"later {_shape(terms)} {low} {high} {asked} {known == low}",
     )
 
 
-# -- hard -------------------------------------------------------------------
-
-
-def _h_accel(rng: Random) -> Draft:
+def _m_accel(rng: Random) -> Draft:
     lead, last = rng.choice((0, 6, 12, -6)), rng.choice((-4, -2, 2, 4, 6))
     speed, start = nonzero(rng, -6, 8), nonzero(rng, -5, 9)
     end = rng.randint(1, 4)
@@ -340,33 +344,6 @@ def _h_accel(rng: Random) -> Draft:
     )
 
 
-def _h_far(rng: Random) -> Draft:
-    terms, shown, turn = _one_turn(rng)
-    end = turn + rng.randint(1, 5)
-    first, total = _whole(terms, 0, turn), _whole(terms, 0, end)
-    if abs(first) == abs(total) or not total:
-        raise Reject("a tie")
-    key = max(abs(first), abs(total))
-    slips = [
-        (min(abs(first), abs(total)), "Compare the turn with the end of the interval.", TURN),
-        (abs(first) + abs(total - first), "This is the total distance traveled.", MOVED),
-    ]
-    if total < 0:
-        slips.append((total, "A distance is positive.", None))
-    return number(
-        [MOVES.format(shown), FAR.format(end)],
-        key,
-        slips,
-        work(
-            "The distance from the start is largest at a turn or at an end.",
-            rf"x({turn}) - x(0) = {_integral(0, turn, _plain(shown))} = {mathwrite.number(first)}",
-            rf"x({end}) - x(0) = {_integral(0, end, _plain(shown))} = {mathwrite.number(total)}",
-        ),
-        identity=f"far {shown} {end}",
-        places=True,
-    )
-
-
 def _velocity(rng: Random) -> tuple:
     """(acceleration, v(0), velocity, velocity with the constant mishandled)."""
     kind = rng.choice(("exp", "power", "cos"))
@@ -393,7 +370,7 @@ def _velocity(rng: Random) -> tuple:
     )
 
 
-def _h_four(rng: Random) -> Draft:
+def _m_accel_four(rng: Random) -> Draft:
     accel, speed, shown, wrong = _velocity(rng)
     high = rng.randint(2, 6)
     first = ACCELERATES.format(accel, speed)
@@ -406,10 +383,87 @@ def _h_four(rng: Random) -> Draft:
     )
 
 
+# -- hard -------------------------------------------------------------------
+
+
+def _h_far(rng: Random) -> Draft:
+    terms, shown, turn = _one_turn(rng)
+    end = turn + rng.randint(1, 5)
+    first, total = _whole(terms, 0, turn), _whole(terms, 0, end)
+    if abs(first) == abs(total) or not total:
+        raise Reject("a tie")
+    key = max(abs(first), abs(total))
+    slips = [
+        (min(abs(first), abs(total)), "Compare the turn with the end of the interval.", TURN),
+        (abs(first) + abs(total - first), "This is the total distance traveled.", MOVED),
+    ]
+    if total < 0:
+        slips.append((total, "A distance is positive.", None))
+    return number(
+        [MOVES.format(shown), FAR.format(end)],
+        key,
+        slips,
+        work(
+            "The distance from the start is largest at a turn or at an end.",
+            rf"x({turn}) - x(0) = {_integral(0, turn, _plain(shown))} = {mathwrite.number(first)}",
+            rf"x({end}) - x(0) = {_integral(0, end, _plain(shown))} = {mathwrite.number(total)}",
+        ),
+        identity=f"far {_shape(terms)} {end}",
+        places=True,
+    )
+
+
+def _h_turns(rng: Random) -> Draft:
+    """The total distance from the acceleration: the velocity has to be found, it is 0 twice."""
+    k = rng.choice((1, 2, 3, -1, -2, -3))
+    first = rng.randint(1, 3)
+    second = first + rng.randint(1, 4)
+    end = second + rng.randint(1, 3)
+    speed = k * first * second
+    terms = {2: k, 1: -k * (first + second), 0: speed}
+    shown = mathwrite.polynomial(terms, "t")
+    parts = [_whole(terms, a, b) for a, b in ((0, first), (first, second), (second, end))]
+    key = sum(abs(p) for p in parts)
+    whole = sum(parts)
+    slips = [
+        (whole, "This is the displacement. Distance counts each part as positive.", MOVED),
+        (abs(whole), "The particle turns twice, so split the integral where v is 0.", TURN),
+        (
+            abs(parts[0]) + abs(parts[1] + parts[2]),
+            "v is 0 at a second time too, and the particle turns there.",
+            TURN,
+        ),
+        (
+            abs(parts[0] + parts[1]) + abs(parts[2]),
+            "v is 0 at an earlier time too, and the particle turns there.",
+            TURN,
+        ),
+    ]
+    return number(
+        [
+            ACCELERATES.format(mathwrite.linear(2 * k, -k * (first + second), "t"), speed),
+            DISTANCE.format(0, end),
+        ],
+        key,
+        slips,
+        work(
+            rf"Integrate and use \(v(0) = {speed}\): \(v(t) = {shown}\). It is 0 at "
+            rf"\(t = {first}\) and \(t = {second}\), so integrate three parts and add the sizes.",
+            rf"{_integral(0, first, _plain(shown))} = {mathwrite.number(parts[0])}",
+            rf"{_integral(first, second, _plain(shown))} = {mathwrite.number(parts[1])}",
+            rf"{_integral(second, end, _plain(shown))} = {mathwrite.number(parts[2])}",
+            " + ".join(rf"\left|{mathwrite.number(p)}\right|" for p in parts)
+            + rf" = {mathwrite.number(key)}",
+        ),
+        identity=f"turns {first} {second} {end}",
+        places=True,
+    )
+
+
 _T1 = {
     "easy": (_e_position, _e_four),
-    "medium": (_m_total, _m_four),
-    "hard": (_h_accel, _h_far, _h_four),
+    "medium": (_m_total, _m_four, _m_accel, _m_accel_four),
+    "hard": (_h_far, _h_turns, _h_turns),
 }
 
 
@@ -503,6 +557,11 @@ def solve(q: Printed):
         r"\\\(t = (\d+)\\\)\?",
         last,
     ):
+        if accelerates := re.fullmatch(_ACCELERATES, line):
+            if int(found[1]):
+                raise ValueError("an interval that does not start at 0")
+            end = int(found[2])
+            return _exact(_from_acceleration(accelerates, "total distance traveled", end))
         return _exact(_split(v, int(found[1]), int(found[2]))[1])
     if found := re.fullmatch(
         r"What is the greatest distance between the particle and its position at \\\(t = 0\\\), "

@@ -5,9 +5,11 @@ given; the integral on the region under a graph. Medium: a shape on the region b
 parabola, or on a disk; the integral on a base between two graphs. Hard: sections across the
 y-axis; rectangles whose height varies; the integral on a region beside the y-axis.
 
-The four options of each choice form are two shapes times two directions of slicing (the shapes
-are a pair a student mixes up, such as a leg and a hypotenuse in the base). So two wrong options
-are one slip from the question asked, and each of the four is the key as often as the others.
+The options of the choice forms: at easy, one side with the factors of four shapes; at medium,
+two shapes a student mixes up (such as a leg and a hypotenuse in the base) times two directions
+of slicing; at hard, the same two shapes times the two sides that a horizontal section of this
+curve could have, from the y-axis to the graph or from the graph to the line x = b. Each option is
+the key as often as the others.
 
 ``draw`` integrates polynomials by formula. ``solve`` reads the printed base and shape, finds the
 length of each section numerically and integrates the area of the shape by quadrature.
@@ -207,24 +209,74 @@ def _e_given(rng: Random) -> Draft:
 
 
 def _under_base(rng: Random) -> tuple:
-    """A region under a graph, cut either way."""
-    kind = rng.choice(("root", "square", "line"))
+    """(name, side, end) of a region under a graph, from x = 0."""
+    kind = rng.choice(
+        ("root", "square", "line", "cube", "fall", "dome", "exp", "sine", "cosine", "over", "ln")
+    )
+    c, k = rng.randint(1, 3), rng.randint(1, 3)
     if kind == "root":
-        c, k = rng.randint(1, 3), rng.randint(1, 3)
-        side, b = mathwrite.term(c, r"\sqrt{x}"), k * k
-        square = r"y^{2}" if c == 1 else rf"\frac{{y^{{2}}}}{{{c * c}}}"
-        across, top = f"{b} - {square}", c * k
+        side, end = mathwrite.term(c, r"\sqrt{x}"), str(k * k)
     elif kind == "square":
-        b = rng.randint(2, 4)
-        side, across, top = "x^{2}", rf"{b} - \sqrt{{y}}", b * b
+        side, end = "x^{2}", str(k + 1)
+    elif kind == "line":
+        side, end = mathwrite.term(c + 1, "x"), str(rng.randint(2, 5))
+    elif kind == "cube":
+        side, end = "x^{3}", str(rng.randint(1, 2))
+    elif kind == "fall":
+        side, end = f"{k + c} - x", str(k + c)
+    elif kind == "dome":
+        side, end = f"{k * k} - x^{{2}}", str(k)
+    elif kind == "exp":
+        side, end = "e^{x}", str(rng.randint(1, 2))
+    elif kind == "sine":
+        side, end = mathwrite.term(c, r"\sin x"), r"\pi"
+    elif kind == "cosine":
+        side, end = mathwrite.term(c, r"\cos x"), r"\frac{\pi}{2}"
+    elif kind == "over":
+        side, end = rf"\frac{{{c}}}{{x + 1}}", str(rng.randint(1, 4))
     else:
-        c, b = rng.randint(2, 4), rng.randint(2, 5)
-        side, across, top = mathwrite.term(c, "x"), rf"{b} - \frac{{y}}{{{c}}}", c * b
-    return (f"under {kind}", UNDER.format(f=side, b=b), side, b, across, top)
+        side, end = r"\ln\left(x + 1\right)", str(rng.randint(1, 4))
+    return kind, side, end
+
+
+# (words, factor of s squared, how the area follows)
+BASIC = (
+    PAIRS["triangle"][0],
+    PAIRS["triangle"][1],
+    PAIRS["semicircle"][0],
+    (
+        "an equilateral triangle with a side in the base",
+        r"\frac{{\sqrt{{3}}}}{{4}}",
+        r"An equilateral triangle of side \(s\) has area \(\frac{{\sqrt{{3}}}}{{4}}s^{{2}}\).",
+    ),
+)
 
 
 def _e_four(rng: Random) -> Draft:
-    return _four_shapes(rng, _under_base(rng))
+    """One side, four shapes: the question is which area formula the shape named has."""
+    kind, side, end = _under_base(rng)
+    shape = rng.randrange(4)
+    shapes = [tuple(part.format() for part in row) for row in BASIC]
+
+    def integral(factor: str) -> str:
+        return rf"{factor}\int_{{0}}^{{{end}}} \left({side}\right)^{{2}}\,dx"
+
+    words, factor, how = shapes[shape]
+    rows = [(rf"\({integral(factor)}\)", "The side and the area both fit the question.", None)]
+    rows += [
+        (rf"\({integral(other)}\)", f"This is for {named}.", SHAPE)
+        for i, (named, other, _) in enumerate(shapes)
+        if i != shape
+    ]
+    return four(
+        [UNDER.format(f=side, b=end), SECTIONS.format(axis="x", shape=words), WHICH],
+        rows,
+        work(
+            rf"The side of a section is \(s = {side}\), for \(x\) from 0 to \({end}\). {how}",
+            integral(factor),
+        ),
+        identity=f"under {kind} {shape}",
+    )
 
 
 # -- medium -----------------------------------------------------------------
@@ -393,28 +445,6 @@ def _m_four(rng: Random) -> Draft:
 # -- hard -------------------------------------------------------------------
 
 
-def _corner(rng: Random) -> tuple:
-    """A region beside the y-axis, cut either way."""
-    kind = rng.choice(("square", "cube", "line", "root"))
-    if kind == "square":
-        k = rng.randint(2, 5)
-        f, top, end = "x^{2}", k * k, k
-        along, across = rf"{k * k} - x^{{2}}", r"\sqrt{y}"
-    elif kind == "cube":
-        k = rng.randint(1, 3)
-        f, top, end = "x^{3}", k**3, k
-        along, across = rf"{k**3} - x^{{3}}", r"\sqrt[3]{y}"
-    elif kind == "line":
-        m, end = rng.randint(2, 5), rng.randint(1, 3)
-        f, top = mathwrite.term(m, "x"), m * end
-        along, across = f"{top} - {f}", rf"\frac{{y}}{{{m}}}"
-    else:
-        c, k = rng.randint(2, 3), rng.randint(1, 3)
-        f, top, end = mathwrite.term(c, r"\sqrt{x}"), c * k, k * k
-        along, across = f"{top} - {f}", rf"\frac{{y^{{2}}}}{{{c * c}}}"
-    return (f"corner {kind}", CORNER.format(f=f, c=top), along, end, across, top)
-
-
 def _h_across(rng: Random) -> Draft:
     curve = rng.choice(("square", "cube", "line"))
     shape = rng.choice(("square", "leg", "semicircle"))
@@ -498,7 +528,61 @@ def _h_height(rng: Random) -> Draft:
 
 
 def _h_four(rng: Random) -> Draft:
-    return _four_shapes(rng, _corner(rng))
+    """Sections across the y-axis of a region that lies beside the y-axis in half of the draws and
+    under the graph in the other half, so the stem decides which side the integral holds."""
+    kind, beside = rng.choice(("square", "cube", "root")), rng.random() < 0.5
+    if kind == "square":
+        b = rng.randint(2, 5)
+        f, top, graph = "x^{2}", b * b, r"\sqrt{y}"
+    elif kind == "cube":
+        b = rng.randint(1, 3)
+        f, top, graph = "x^{3}", b**3, r"\sqrt[3]{y}"
+    else:
+        c, k = rng.randint(1, 3), rng.randint(1, 3)
+        f, top, b = mathwrite.term(c, r"\sqrt{x}"), c * k, k * k
+        graph = r"y^{2}" if c == 1 else rf"\frac{{y^{{2}}}}{{{c * c}}}"
+    pair, times = rng.choice(sorted(PAIRS)), rng.choice((2, 3, 4))
+    which = rng.randrange(2)
+    from_axis, from_line = graph, f"{b} - {graph}"
+    side, wrong = (from_axis, from_line) if beside else (from_line, from_axis)
+    not_this = (
+        rf"This side runs from the graph to \(x = {b}\). Here the region lies between the "
+        r"\(y\)-axis and the graph."
+        if beside
+        else r"This side runs from the \(y\)-axis to the graph. Here the region lies under the "
+        rf"graph, out to \(x = {b}\)."
+    )
+
+    def integral(shape: int, across: str) -> str:
+        factor = PAIRS[pair][shape][1].format(k=times)
+        return rf"{factor}\int_{{0}}^{{{top}}} \left({across}\right)^{{2}}\,dy"
+
+    words, _, how = (part.format(k=times) for part in PAIRS[pair][which])
+    swapped = PAIRS[pair][1 - which][0].format(k=times)
+    rows = [
+        (rf"\({integral(which, side)}\)", "The side and the area both fit the question.", None),
+        (rf"\({integral(which, wrong)}\)", not_this, SIDE),
+        (rf"\({integral(1 - which, side)}\)", f"This is for {swapped}.", SHAPE),
+        (
+            rf"\({integral(1 - which, wrong)}\)",
+            f"{not_this} It is for {swapped}, too.",
+            SIDE,
+        ),
+    ]
+    values = [mathread.read_expr(text[2:-2])() for text, _, _ in rows]
+    if any(abs(x - y) < mpmath.mpf("1e-5") for i, x in enumerate(values) for y in values[:i]):
+        raise Reject("two integrals of one value")
+    statement = CORNER.format(f=f, c=top) if beside else UNDER.format(f=f, b=b)
+    return four(
+        [statement, SECTIONS.format(axis="y", shape=words), WHICH],
+        rows,
+        work(
+            rf"Across the \(y\)-axis the side of a section runs along \(x\): here it is "
+            rf"\(s = {side}\), for \(y\) from 0 to {top}. {how}",
+            integral(which, side),
+        ),
+        identity=f"across {kind} {beside} {pair} {which}",
+    )
 
 
 _T1 = {
@@ -523,11 +607,11 @@ def _region(line: str) -> tuple:
     zero = mpmath.mpf(0)
     if found := re.fullmatch(
         r"The base of a solid is the region between the graph of \\\(y = " + _TEX + r"\\\) and "
-        r"the \\\(x\\\)-axis for \\\(0 \\le x \\le (\d+)\\\)\.",
+        r"the \\\(x\\\)-axis for \\\(0 \\le x \\le " + _TEX + r"\\\)\.",
         line,
     ):
         f = function(found[1])
-        return (lambda x: zero), f, zero, mpmath.mpf(found[2])
+        return (lambda x: zero), f, zero, mathread.read_expr(found[2])()
     if found := re.fullmatch(
         r"The base of a solid is the region (?:in the first quadrant )?enclosed by the graphs of "
         r"\\\(y = " + _TEX + r"\\\) and \\\(y = " + _TEX + r"\\\)\.",
@@ -703,7 +787,7 @@ def _s04(q, found) -> Fraction:
 
 def _s05(q, found) -> Fraction:
     points = drawn_curve(SKILL, q, "f")
-    inside = [(x, max(y, 0)) for x, y in points if -1e-6 <= x <= 3 + 1e-6]
+    inside = [(x, max(y, 0)) for x, y in points if -1e-6 <= x <= 6 + 1e-6]
     total = 0.0
     for (x0, y0), (x1, y1) in zip(inside, inside[1:]):
         total += (x1 - x0) * (y0 * y0 + y0 * y1 + y1 * y1) / 3

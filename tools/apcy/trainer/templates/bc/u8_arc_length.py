@@ -3,13 +3,14 @@ r"""Variants for Calculus BC, ``bc-u8-arc-length``.
 ``t1`` mixes typed lengths and choices of an integral. Easy: the length of a segment of a line
 given as a curve; the integral for a curve described through a power. Medium: the length of a
 curve whose slope is a root; the integral through an exponential, a sine or a cosine. Hard: a
-curve for which 1 + (dy/dx)^2 is a perfect square; the integral for a curve x = g(y).
+curve for which 1 + (dy/dx)^2 is a perfect square; the integral for a curve x = g(y) between two
+points.
 
-A choice form prints one function and describes the curve in one of three ways: the graph is of
-the printed function (differentiate it), the function is the derivative (use it), or it is the
-second derivative (integrate it). The options put the four functions of that chain inside the
-root, so the two neighbors of the right one are one slip away, and each of the three askable is
-the key as often as the others.
+The easy and medium choice forms print one function P and say what it is: the curve itself, its
+slope, or the square of its slope. The options put P'^2, P^2, P and P' beside the 1, so each of
+the three readings has its own option and the other options are what a student gets who takes the
+function for the slope, leaves a square out or differentiates a slope. In the hard one the two
+limits are the values of x or of y of the two points, and the root holds g or its derivative.
 
 ``draw`` integrates by formula. ``solve`` reads the printed curve, differentiates it by numbers
 and integrates the root by quadrature.
@@ -17,6 +18,7 @@ and integrates the root by quadrature.
 
 from __future__ import annotations
 
+import math
 import re
 from fractions import Fraction
 from random import Random
@@ -38,16 +40,28 @@ FUNCTION = "function-for-derivative"
 CURVE = "wrong-curve"
 
 LENGTH = r"What is the length of the curve \({}\) from \({} = {}\) to \({} = {}\)?"
-OF_F = r"Let \(f({v}) = {f}\)."
-SLOPE = r"Let \(g\) be a function with \(g'({v}) = {f}\)."
-SECOND = r"Let \(g\) be a function with \(g''({v}) = {f}\) and \(g'(0) = {start}\)."
-ASKED = r"Which integral gives the length of the {curve} for \({a} \le {v} \le {b}\)?"
+OF_F = r"Let \(f(x) = {}\)."
+SLOPE = r"Let \(g\) be a function with \(g'(x) = {}\)."
+SQUARED_SLOPE = r"Let \(g\) be a function with \(\left(g'(x)\right)^{{2}} = {}\)."
+ASKED = r"Which integral gives the length of the graph of \({}\) for \({} \le x \le {}\)?"
+TURNED = (
+    r"Which integral gives the length of the curve \(x = {}\) from the point \(({}, {})\) to "
+    r"the point \(({}, {})\)?"
+)
 # (rise, run, slant) of the lines
 LINES = ((3, 4, 5), (4, 3, 5), (5, 12, 13), (12, 5, 13), (8, 15, 17), (15, 8, 17), (7, 24, 25))
 
 
-def _length_of(a, b, slope: str, var: str) -> str:
-    return rf"\int_{{{a}}}^{{{b}}} \sqrt{{1 + \left({slope}\right)^{{2}}}}\,d{var}"
+def _squared(inside: str) -> str:
+    if re.fullmatch(r"\d+|[xy]", inside):
+        return f"{inside}^{{2}}"
+    return rf"\left({inside}\right)^{{2}}"
+
+
+def _length_of(a, b, inside: str, var: str) -> str:
+    """The integral of the root of 1 plus ``inside``."""
+    plus = f"1 - {inside[1:]}" if inside.startswith("-") else f"1 + {inside}"
+    return rf"\int_{{{a}}}^{{{b}}} \sqrt{{{plus}}}\,d{var}"
 
 
 def _apart(expressions: list) -> None:
@@ -60,65 +74,45 @@ def _apart(expressions: list) -> None:
         raise Reject("two curves of one length")
 
 
-def _chain(rng: Random, var: str, chain: tuple, start: int, a: int, b: int, identity: str):
-    """``chain`` is an antiderivative of the printed function, the function, and its first and
-    second derivative; ``start`` is the value of the antiderivative at 0."""
-    whole, given, first, second = chain
-    # 0: the printed function is g'', 1: it is g', 2: it is the function of the curve
-    asked = rng.randrange(3)
-    letter = "fg"[asked != 2]
-    curve = rf"graph of \({letter}\)" if var == "x" else rf"curve \(x = {letter}(y)\)"
-    opening = (
-        SECOND.format(v=var, f=given, start=start),
-        SLOPE.format(v=var, f=given),
-        OF_F.format(v=var, f=given),
-    )[asked]
-    expressions = [_length_of(a, b, inside, var) for inside in chain]
+def _one_function(
+    rng: Random, stems: tuple, printed: str, slope: str, a: str, b: str, identity: str
+) -> Draft:
+    """One function P, which the stem calls the curve, its slope or the square of its slope.
+    ``slope`` is P', and P >= 0 and P' >= -1 from a to b, so that all four roots are real."""
+    asked = rng.choice(stems)
+    insides = (_squared(slope), _squared(printed), printed, slope)
+    expressions = [_length_of(a, b, inside, "x") for inside in insides]
     _apart(expressions)
-    step = (
-        rf"Integrate once and use \(g'(0) = {start}\): \(g'({var}) = {whole}\).",
-        rf"The slope is given: \(g'({var}) = {given}\).",
-        rf"Differentiate once: \(f'({var}) = {first}\).",
-    )[asked]
-    short = "Integrate once more to reach the slope."
-    far = "This differentiates, where the slope needs an integral."
-    slips = (
-        {1: (short, FUNCTION), 2: (far, CURVE), 3: (far, CURVE)},
-        {
-            0: ("This integrates, but the slope is already given.", CURVE),
-            2: ("This differentiates, but the slope is already given.", CURVE),
-            3: ("This differentiates twice, but the slope is already given.", CURVE),
+    opening, letter, right, step = {
+        "curve": (OF_F, "f", 0, "f is the curve itself: differentiate it and square the result."),
+        "slope": (SLOPE, "g", 1, "The given function is the slope: square it."),
+        "square": (SQUARED_SLOPE, "g", 2, "The square of the slope is given: add 1 to it."),
+    }[asked]
+    wrong = {
+        "curve": {
+            1: ("This puts the function itself where its derivative belongs.", FUNCTION),
+            2: ("The function is neither differentiated nor squared.", FUNCTION),
+            3: ("The derivative has to be squared.", SQUARE),
         },
-        {
-            0: ("This integrates, where the slope needs a derivative.", CURVE),
-            1: ("This puts the function itself inside. The slope is its derivative.", FUNCTION),
-            3: ("This differentiates once too often.", CURVE),
+        "slope": {
+            0: ("This differentiates, but the slope is already given.", CURVE),
+            2: ("The slope has to be squared.", SQUARE),
+            3: ("This differentiates the slope and does not square it.", CURVE),
         },
-    )[asked]
-    rows = [(rf"\({expressions[asked + 0]}\)", step, None)]
-    rows += [(rf"\({expressions[i]}\)", *slips[i]) for i in range(4) if i != asked]
+        "square": {
+            0: ("This differentiates and squares, but the square of the slope is given.", CURVE),
+            1: ("The given function is the square already: do not square it again.", SQUARE),
+            3: ("This differentiates, but the square of the slope is given.", CURVE),
+        },
+    }[asked]
+    rows = [(rf"\({expressions[right]}\)", step, None)]
+    rows += [(rf"\({expressions[i]}\)", *wrong[i]) for i in sorted(wrong)]
     return four(
-        [opening, ASKED.format(curve=curve, a=a, b=b, v=var)],
+        [opening.format(printed), ASKED.format(letter, a, b)],
         rows,
-        work(
-            step + " The length is the integral of the root of 1 plus its square.",
-            expressions[asked],
-        ),
-        identity=f"{identity} {a} {b} {asked}",
+        work(step + " The length is the integral of the root of 1 plus it.", expressions[right]),
+        identity=f"{identity} {asked}",
     )
-
-
-def _powers(rng: Random, var: str) -> tuple:
-    """(the chain of m var^(n+1), its value at 0, name)."""
-    m, n = rng.randint(1, 3), rng.randint(2, 4)
-    c = m * (n + 1)
-    chain = (
-        mathwrite.term(m, f"{var}^{{{n + 1}}}"),
-        mathwrite.term(c, f"{var}^{{{n}}}"),
-        mathwrite.term(c * n, mathwrite.power(var, n - 1)),
-        mathwrite.term(c * n * (n - 1), mathwrite.power(var, n - 2)) if n > 2 else str(c * n),
-    )
-    return chain, 0, f"power {n}"
 
 
 # -- easy -------------------------------------------------------------------
@@ -154,11 +148,32 @@ def _e_line(rng: Random) -> Draft:
     )
 
 
-def _e_four(rng: Random) -> Draft:
-    chain, start, name = _powers(rng, "x")
-    a = rng.choice((0, 1))
-    b = a + rng.randint(1, 3)
-    return _chain(rng, "x", chain, start, a, b, name)
+def _e_one(rng: Random) -> Draft:
+    shape = rng.choice(("2", "3", "4", "5", "6", "3/2", "5/2", "1/2", "-1", "-2"))
+    m = rng.randint(1, 3)
+    low, widest = rng.choice((0, 1)), 3
+    if shape == "1/2":
+        printed = mathwrite.term(m, r"\sqrt{x}")
+        slope, low = rf"\frac{{{m}}}{{2\sqrt{{x}}}}", 1
+    elif shape == "-1":
+        # the slope stays above -1 from x = 2 on
+        printed, slope, low = rf"\frac{{{m}}}{{x}}", rf"-\frac{{{m}}}{{x^{{2}}}}", 2
+    elif shape == "-2":
+        printed, slope, low = rf"\frac{{{m}}}{{x^{{2}}}}", rf"-\frac{{{2 * m}}}{{x^{{3}}}}", 2
+    elif shape == "3/2":
+        printed = mathwrite.term(m, r"x^{\frac{3}{2}}")
+        slope = mathwrite.term(Fraction(3 * m, 2), r"\sqrt{x}")
+    elif shape == "5/2":
+        printed = mathwrite.term(m, r"x^{\frac{5}{2}}")
+        slope = mathwrite.term(Fraction(5 * m, 2), r"x^{\frac{3}{2}}")
+    else:
+        n = int(shape)
+        printed = mathwrite.term(m, f"x^{{{n}}}")
+        slope = mathwrite.term(m * n, mathwrite.power("x", n - 1))
+        widest = 3 if n < 5 else 1
+    high = low + rng.randint(1, widest)
+    identity = f"one power {shape}"
+    return _one_function(rng, ("curve", "slope"), printed, slope, str(low), str(high), identity)
 
 
 # -- medium -----------------------------------------------------------------
@@ -228,23 +243,23 @@ def _m_root(rng: Random) -> Draft:
     )
 
 
-def _transcendental(rng: Random, var: str) -> tuple:
-    """(chain, value of its first member at 0, name) of an exponential, a sine or a cosine."""
-    kind, k = rng.choice(("exp", "sin", "cos")), rng.randint(2, 4)
+def _m_one(rng: Random) -> Draft:
+    kind = rng.choice(("exp", "sin", "cos"))
+    k = rng.randint(2, 4 if kind == "exp" else 5)
     if kind == "exp":
-        e = f"e^{{{k}{var}}}"
-        return tuple(mathwrite.term(k**i, e) for i in range(4)), 1, f"exp {k}"
-    s, c = rf"\sin {k}{var}", rf"\cos {k}{var}"
-    if kind == "sin":
-        chain = (s, mathwrite.term(k, c), mathwrite.term(-(k**2), s), mathwrite.term(-(k**3), c))
-        return chain, 0, f"sin {k}"
-    chain = (c, mathwrite.term(-k, s), mathwrite.term(-(k**2), c), mathwrite.term(k**3, s))
-    return chain, 1, f"cos {k}"
-
-
-def _m_four(rng: Random) -> Draft:
-    chain, start, name = _transcendental(rng, "x")
-    return _chain(rng, "x", chain, start, 0, rng.randint(1, 2), name)
+        printed = f"e^{{{k}x}}"
+        slope, a, b = mathwrite.term(k, printed), "0", str(rng.randint(1, 2) if k < 4 else 1)
+    else:
+        # up to a quarter of a wave on the side where the function is positive and the slope
+        # never below -1
+        quarter = rf"\frac{{\pi}}{{{2 * k}}}"
+        if kind == "sin":
+            printed, slope = rf"\sin {k}x", mathwrite.term(k, rf"\cos {k}x")
+            a, b = "0", quarter
+        else:
+            printed, slope = rf"\cos {k}x", mathwrite.term(-k, rf"\sin {k}x")
+            a, b = f"-{quarter}", "0"
+    return _one_function(rng, ("curve", "slope", "square"), printed, slope, a, b, f"one {kind} {k}")
 
 
 # -- hard -------------------------------------------------------------------
@@ -277,6 +292,8 @@ def _h_perfect(rng: Random) -> Draft:
     one, two = (part % var for part in slope)
     a = rng.randint(1, 2)
     b = a + rng.randint(1, 4)
+    if which == 1 and b > 3:
+        raise Reject("heavy numbers")
     name = "y" if var == "x" else "x"
     curve = f"{name} = " + pattern % (var, var)
     key = sum(c * (Fraction(b) ** p - Fraction(a) ** p) for p, c in primitive.items())
@@ -307,21 +324,68 @@ def _h_perfect(rng: Random) -> Draft:
     )
 
 
-def _h_four(rng: Random) -> Draft:
-    if rng.random() < 0.5:
-        chain, start, name = _powers(rng, "y")
-        a = rng.choice((1, 2))
-        b = a + rng.randint(1, 2)
-    else:
-        chain, start, name = _transcendental(rng, "y")
-        a, b = 0, rng.randint(1, 2)
-    return _chain(rng, "y", chain, start, a, b, name)
+# x = g(y): (g, g', the pairs of y with the x of each as printed)
+def _turned_shapes() -> tuple:
+    def powers(printed, slope, value, pairs):
+        return printed, slope, tuple((a, b, str(value(a)), str(value(b))) for a, b in pairs)
+
+    steps = ((1, 2), (1, 3), (1, 4), (2, 3), (2, 4), (2, 5), (3, 4), (3, 5))
+    squares = ((1, 4), (1, 9), (1, 16), (4, 9), (4, 16), (9, 16))
+    ends = {0: "1", 1: "e^{2}", 2: "e^{4}"}
+    return (
+        powers("y^{2}", "2y", lambda y: y**2, steps),
+        powers("y^{3}", "3y^{2}", lambda y: y**3, ((1, 2), (1, 3), (2, 3))),
+        powers(r"\sqrt{y}", r"\frac{1}{2\sqrt{y}}", math.isqrt, squares),
+        powers(
+            r"y^{\frac{3}{2}}",
+            r"\frac{3}{2}\sqrt{y}",
+            lambda y: math.isqrt(y) ** 3,
+            squares[:2] + squares[3:4],
+        ),
+        powers(
+            r"\frac{1}{y}",
+            r"-\frac{1}{y^{2}}",
+            lambda y: mathwrite.number(Fraction(1, y)),
+            steps,
+        ),
+        powers("e^{2y}", "2e^{2y}", ends.get, ((0, 1), (0, 2), (1, 2))),
+    )
+
+
+def _h_turned(rng: Random) -> Draft:
+    printed, slope, pairs = rng.choice(_turned_shapes())
+    y1, y2, x1, x2 = rng.choice(pairs)
+    # a falling curve has its smaller x at the second point
+    low, high = (x2, x1) if slope.startswith("-") else (x1, x2)
+    inside, taken = _squared(slope), _squared(printed)
+    in_y, in_x = (str(y1), str(y2)), (low, high)
+    expressions = [
+        _length_of(*ends, what, "y") for what in (inside, taken) for ends in (in_y, in_x)
+    ]
+    _apart(expressions)
+    told = (
+        ("The limits are values of y, and the root holds the derivative.", None),
+        ("These limits are values of x. The integral is in y.", CURVE),
+        ("This puts g itself where its derivative belongs.", FUNCTION),
+        ("These limits are values of x, and g itself stands where its derivative belongs.", CURVE),
+    )
+    rows = [(rf"\({text}\)", *why) for text, why in zip(expressions, told)]
+    return four(
+        [TURNED.format(printed, x1, y1, x2, y2)],
+        rows,
+        work(
+            rf"The curve is x as a function of y: integrate in y, from {y1} to {y2}, with the "
+            r"derivative of x in the root.",
+            expressions[0],
+        ),
+        identity=f"turned {printed} {y1} {y2}",
+    )
 
 
 _T1 = {
-    "easy": (_e_line, _e_four),
-    "medium": (_m_root, _m_four),
-    "hard": (_h_perfect, _h_four),
+    "easy": (_e_line, _e_one),
+    "medium": (_m_root, _m_one),
+    "hard": (_h_perfect, _h_turned),
 }
 
 
@@ -341,21 +405,32 @@ def _long(f, a, b):
 
 
 def _slope(line: str) -> tuple:
-    """(letter of the curve, variable, its slope) from the paragraph that describes it."""
-    if found := re.fullmatch(r"Let \\\(f\(([xy])\) = " + _TEX + r"\\\)\.", line):
-        f = function(found[2], found[1])
-        return "f", found[1], lambda t: mpmath.diff(f, t)
+    """(letter of the curve, its slope) from the paragraph that describes it."""
+    if found := re.fullmatch(r"Let \\\(f\(x\) = " + _TEX + r"\\\)\.", line):
+        f = function(found[1])
+        return "f", lambda t: mpmath.diff(f, t)
     if found := re.fullmatch(
-        r"Let \\\(g\\\) be a function with \\\(g'\(([xy])\) = " + _TEX + r"\\\)\.", line
+        r"Let \\\(g\\\) be a function with \\\(g'\(x\) = " + _TEX + r"\\\)\.", line
     ):
-        return "g", found[1], function(found[2], found[1])
+        return "g", function(found[1])
     found = match(
-        r"Let \\\(g\\\) be a function with \\\(g''\(([xy])\) = " + _TEX + r"\\\) and "
-        r"\\\(g'\(0\) = (-?\d+)\\\)\.",
+        r"Let \\\(g\\\) be a function with \\\(\\left\(g'\(x\)\\right\)\^\{2\} = "
+        + _TEX
+        + r"\\\)\.",
         line,
     )
-    second, start = function(found[2], found[1]), int(found[3])
-    return "g", found[1], lambda t: start + mpmath.quad(second, [0, t], maxdegree=4)
+    squared = function(found[1])
+    return "g", lambda t: mpmath.sqrt(squared(t))
+
+
+def _chosen(q: Printed, slope, low, high) -> list:
+    truth = mpmath.quad(lambda t: mpmath.sqrt(1 + slope(t) ** 2), [low, high], maxdegree=5)
+    return [
+        identifier
+        for identifier, content in q.options
+        if abs(mathread.read_expr(formulas(content)[0])() - truth)
+        < mpmath.mpf("1e-4") * max(1, truth)
+    ]
 
 
 def solve(q: Printed):
@@ -368,23 +443,30 @@ def solve(q: Printed):
         f = function(found[1], found[2])
         length = _long(f, int(found[3]), int(found[4]))
         return Fraction(float(length)).limit_denominator(2000)
-    letter, var, slope = _slope(plain_text(q.stem[:1]))
+    if found := re.fullmatch(
+        r"Which integral gives the length of the curve \\\(x = " + _TEX + r"\\\) from the point "
+        r"\\\(\(" + _TEX + r", (\d+)\)\\\) to the point \\\(\(" + _TEX + r", (\d+)\)\\\)\?",
+        last,
+    ):
+        g = function(found[1], "y")
+        low, high = int(found[3]), int(found[5])
+        for printed, y in ((found[2], low), (found[4], high)):
+            if not mathread.close(mathread.read_expr(printed)(), g(mpmath.mpf(y))):
+                raise ValueError("a point that is not on the curve")
+        return _chosen(q, lambda y: mpmath.diff(g, y), low, high)
+    letter, slope = _slope(plain_text(q.stem[:1]))
     found = match(
-        r"Which integral gives the length of the (?:graph of \\\(([fg])\\\)|curve "
-        r"\\\(x = ([fg])\(y\)\\\)) for \\\((-?\d+) \\le ([xy]) \\le (-?\d+)\\\)\?",
+        r"Which integral gives the length of the graph of \\\(([fg])\\\) for \\\("
+        + _TEX
+        + r" \\le x \\le "
+        + _TEX
+        + r"\\\)\?",
         last,
     )
-    if (found[1] or found[2]) != letter or found[4] != var or bool(found[1]) != (var == "x"):
+    if found[1] != letter:
         raise ValueError("a curve that the question did not describe")
-    truth = mpmath.quad(
-        lambda t: mpmath.sqrt(1 + slope(t) ** 2), [int(found[3]), int(found[5])], maxdegree=4
-    )
-    return [
-        identifier
-        for identifier, content in q.options
-        if abs(mathread.read_expr(formulas(content)[0])() - truth)
-        < mpmath.mpf("1e-4") * max(1, truth)
-    ]
+    low, high = (mathread.read_expr(found[i])() for i in (2, 3))
+    return _chosen(q, slope, low, high)
 
 
 TEMPLATES = [

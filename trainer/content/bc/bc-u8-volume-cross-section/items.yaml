@@ -181,29 +181,29 @@ items:
   stem:
   - type: figure
     src: figures/triangle.svg
-    sha256: 783afa81939dcc667dab9d0aea586c10ae0a3862fb333fd5c6d516fa50fd9564
+    sha256: 0ca7e68c27dad369d20eda088c62010a81eba3f91333873741d8d7740b424663
     alt: A shaded triangle under a line in the first quadrant.
-    long_description: The line y = 3 − x meets the y-axis at (0, 3) and the x-axis at (3, 0). The region R is the triangle between the line and the two axes.
+    long_description: The line y = 2 − x/3 meets the y-axis at (0, 2) and the x-axis at (6, 0). The region R is the triangle between the line and the two axes.
     caption: The region R.
   - type: paragraph
     text: The base of a solid is the shaded region \(R\), and its cross sections perpendicular to the \(x\)-axis are squares. What is its volume?
   answer:
     kind: numeric
     accept:
-    - '9'
+    - '8'
     tolerance: null
     entry: plain
     unit: null
     near:
-    - value: '4.5'
+    - value: '6'
       trap: side-length
       feedback: This is the area of \(R\). Integrate the area of a section, the square of its side.
-    - value: '27'
+    - value: '24'
       trap: side-length
       feedback: This treats the solid as a prism. The side of the square changes with \(x\).
   explanation:
   - type: paragraph
-    text: The side at \(x\) is \(3 - x\), so \(V = \int_{0}^{3} (3 - x)^{2}\,dx = 9\).
+    text: The side at \(x\) is \(2 - \frac{x}{3}\), so \(V = \int_{0}^{6} \left(2 - \frac{x}{3}\right)^{2}\,dx = 8\).
   origin:
     kind: authored
     author: sonnet-5.6
