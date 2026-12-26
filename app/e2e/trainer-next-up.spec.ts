@@ -1,0 +1,492 @@
+import { join } from 'node:path';
+import { build } from 'esbuild';
+import type { Page } from '@playwright/test';
+import { expect, test } from './fixtures.ts';
+import { appRoot } from './support/paths.ts';
+import { expectFits } from './support/trainer-page.ts';
+import type {} from './support/trainer-native.ts';
+import { fill, trainerText } from '../src/text/trainer.ts';
+import { nextText } from '../src/text/trainer-next.ts';
+import { setText } from '../src/text/trainer-set.ts';
+import { skillsText } from '../src/text/trainer-skills.ts';
+import { startText } from '../src/text/trainer-start.ts';
+
+/**
+ * Next up (#674), on the built pages over the fakes of the app's native bridge and the fixture bank: `phone` is the
+ * Trainer alone as Android has it, `desk` the exam app. Opening the page again is the app opened after it was killed.
+ * Every learner here is made up. The specs of Start and of timed sets hold for the other way.
+ */
+test.use({ deviceScaleFactor: 1, timezoneId: 'UTC', locale: 'en-US' });
+
+const NOW = Date.UTC(2027, 0, 15, 9), MINUTE = 60_000, DAY = 86_400_000;
+/** Longer than the time in which a second tap is taken for a slip. */
+const SETTLED = 400;
+const OTHER = '00000000000000b1';
+type Host = 'phone' | 'desk';
+const HOSTS = [['phone', 412, 915], ['desk', 1440, 900]] as const;
+
+let bridge: string;
+test.beforeAll(async () => {
+  const { outputFiles: [script] } = await build({ entryPoints: [join(appRoot, 'e2e/support/trainer-native.ts')], bundle: true, write: false });
+  bridge = script.text;
+});
+
+const button = (page: Page, name: string | RegExp) => page.getByRole('button', { name, exact: true });
+const way = (page: Page, name: string) => page.locator('.Trainer').getByRole('button', { name, exact: true });
+const title = (page: Page) => page.getByRole('heading', { level: 1 });
+const move = (page: Page) => page.getByRole('switch', { name: nextText.name, exact: true });
+const entry = (page: Page) => page.locator('.TrainerChoiceRow, .TrainerEntry').first();
+const verdict = (page: Page) => page.getByRole('heading', { name: setText.explanation });
+const primary = (page: Page) => page.locator('.TrainerButton--primary');
+const notice = (page: Page) => page.locator('.TrainerPage__notice');
+
+type Record = { type: string; dev: string } & { [field: string]: unknown };
+/** The records of that type that this device wrote itself, oldest first. */
+const own = (page: Page, type?: string): Promise<Record[]> => page.evaluate(() => [...window.native!.files].filter(([path]) => path.startsWith('trainer/own/')).map(([, text]) => text).join(''))
+  .then(text => text.trimEnd().split('\n').filter(Boolean).map(line => JSON.parse(line) as Record).filter(record => !type || record.type === type));
+
+/** Lines of another device, three answers each on some skills of every program. */
+function history(dev = OTHER, at = NOW - 4 * DAY): string {
+  const set = 'ab'.repeat(16), skills = ['sat-rw-c-01', 'sat-rw-c-03', 'cy-3-4', 'bc-u3-chain', 'sat-m-a-01'];
+  return [{ type: 'device', name: 'Laptop', platform: 'linux', app: '0.1.0', tz: 'UTC' }, { type: 'set_start', set, mode: 'quick', minutes: 5, program: null, skills: [] },
+    ...skills.flatMap((skill, s) => [0, 1, 2].map(k => ({ type: 'answer', set, n: s * 3 + k + 1, item: `x-old-${s}${k}1`, rev: 1, skill, d: 'e', kind: 'choice', given: 'a', ok: (s + k) % 2 === 0, ms: 20_000, why: 'new' }))),
+    { type: 'set_end', set, reason: 'done', ms: 300_000 },
+  ].map((record, k) => `${JSON.stringify({ v: 1, id: dev.repeat(2).slice(0, 30) + String(k + 10), dev, seq: k + 1, t: at + k * 1000, ...record })}\n`).join('');
+}
+
+const address = (appUrl: string, host: Host, next = 'default') => new URL(host === 'phone' ? `gallery-trainer.html?platform=android&next=${next}` : `index.html?next=${next}`, appUrl).href;
+interface Made { files?: [string, string][]; shared?: [string, string][]; state?: string; kept?: { [key: string]: string } }
+/** A device before the app is opened on it for the first time: one with a history, unless `files` says otherwise. */
+async function device(page: Page, { files = [[`trainer/seen/${OTHER}.jsonl`, history()]], shared = [], state = 'off', kept = {} }: Made = {}) {
+  await page.addInitScript(([native, kept]) => {
+    if (!sessionStorage.getItem('e2e:native')) {
+      sessionStorage.setItem('e2e:native', native);
+      for (const [key, value] of Object.entries(kept)) localStorage.setItem(key, value);
+    }
+    // Every tap, by the browser's own count.
+    addEventListener('pointerdown', event => { if (event.isTrusted) sessionStorage.setItem('e2e:taps', String(Number(sessionStorage.getItem('e2e:taps')) + 1)); }, true);
+  }, [JSON.stringify({ files, shared, state }), kept] as const);
+  await page.addInitScript(bridge);
+  await page.clock.install({ time: NOW });
+}
+const taps = (page: Page) => page.evaluate(() => Number(sessionStorage.getItem('e2e:taps')));
+const ON = { 'apcy:next-up': 'on', 'apcy:opens-in-trainer': '1' };
+
+/** The question on screen: its skill, and its words. */
+async function question(page: Page) {
+  await expect(entry(page)).toBeVisible();
+  await expect(verdict(page)).toHaveCount(0);
+  return { skill: await title(page).innerText(), words: await page.locator('.TrainerQuestion').innerText() };
+}
+/** Chooses the first option, or types a 1, with one tap, and leaves it unchecked. */
+async function enter(page: Page) {
+  if (await page.locator('.TrainerChoiceRow').count()) await page.locator('[data-option]').first().click();
+  else {
+    await page.locator('.TrainerEntry__field').click();
+    await page.keyboard.type('1');
+  }
+}
+async function check(page: Page) {
+  await page.waitForTimeout(SETTLED);
+  await button(page, setText.check).click();
+  await expect(verdict(page)).toBeVisible();
+  await page.waitForTimeout(SETTLED);
+}
+/** What the button says comes next: its skill. */
+const coming = (page: Page) => page.locator('.Coming > span, .Coming').first().innerText().then(text => text.split('\n')[0].replace(fill(nextText.coming, { skill: '' }), '').trim());
+
+for (const [host, width, height] of HOSTS) {
+  test(`the opened app shows a question, and ten follow each other with one press between them: ${host}`, async ({ page, appUrl }) => {
+    test.setTimeout(60_000);
+    await page.setViewportSize({ width, height });
+    await device(page, { kept: host === 'desk' ? ON : {} });
+    await page.goto(address(appUrl, host));
+    await question(page);
+    expect(await taps(page), 'from the opened app to a question').toBe(0);
+    for (let n = 1; n <= 10; n++) {
+      await enter(page);
+      await check(page);
+      expect(await taps(page)).toBe(3 * n - 1);
+      const named = await coming(page);
+      await primary(page).click();
+      await expect(verdict(page)).toHaveCount(0);
+      expect((await question(page)).skill, 'the button named it').toBe(named);
+    }
+    expect(await taps(page), 'choose, Check and the next one, ten times').toBe(30);
+    expect(await own(page, 'answer')).toHaveLength(10);
+    for (const words of [setText.finish, setText.leave, skillsText.done]) await expect(button(page, words)).toHaveCount(0);
+  });
+
+  test(`opening and closing the app writes nothing, and the question stays the same: ${host}`, async ({ page, appUrl }) => {
+    test.setTimeout(60_000);
+    await page.setViewportSize({ width, height });
+    await device(page, { kept: host === 'desk' ? ON : {} });
+    await page.goto(address(appUrl, host));
+    const first = await question(page);
+    for (let k = 0; k < 10; k++) {
+      await page.clock.fastForward(MINUTE);
+      await page.goto(address(appUrl, host));
+      expect(await question(page)).toEqual(first);
+    }
+    expect((await own(page)).filter(({ type }) => type !== 'device')).toEqual([]);
+    expect(await taps(page)).toBe(0);
+  });
+
+  test(`a killed app comes back to the question, to what was entered and to the explanation: ${host}`, async ({ page, appUrl }) => {
+    await page.setViewportSize({ width, height });
+    await device(page, { kept: host === 'desk' ? ON : {} });
+    const again = async () => { await page.goto(address(appUrl, host)); await expect(entry(page)).toBeVisible(); };
+    await again();
+    const first = await question(page);
+    await again();
+    expect(await question(page)).toEqual(first);
+
+    await enter(page);
+    const entered = () => page.evaluate(() => document.querySelector('.TrainerChoice--selected')?.closest('[data-row]')?.getAttribute('data-row') ?? document.querySelector<HTMLInputElement>('.TrainerEntry__field')?.value);
+    const mine = await entered();
+    expect(mine).toBeTruthy();
+    await expect.poll(async () => (await own(page, 'set_start')).length).toBe(1);
+    await again();
+    expect((await question(page)).skill).toBe(first.skill);
+    expect(await entered()).toBe(mine);
+
+    await check(page);
+    const named = await coming(page);
+    await again();
+    await expect(verdict(page)).toBeVisible();
+    expect(await coming(page)).toBe(named);
+    await page.waitForTimeout(SETTLED);
+    await primary(page).click();
+    await expect(verdict(page)).toHaveCount(0);
+    expect((await question(page)).skill).toBe(named);
+    // Going to another section and back is no different.
+    const second = await question(page);
+    await way(page, trainerText.skills).click();
+    await way(page, trainerText.start).click();
+    expect(await question(page)).toEqual(second);
+    expect(await own(page, 'answer')).toHaveLength(1);
+    expect(await own(page, 'set_start')).toHaveLength(1);
+    expect(await own(page, 'set_end')).toHaveLength(0);
+  });
+
+  test(`the switch takes a question, an entry and an explanation from one way to the other: ${host}`, async ({ page, appUrl }) => {
+    test.setTimeout(60_000);
+    await page.setViewportSize({ width, height });
+    await device(page, { kept: host === 'desk' ? ON : {} });
+    await page.goto(address(appUrl, host));
+
+    // Only looked at: nothing was begun, so Start offers a set.
+    await question(page);
+    await move(page).click();
+    await expect(button(page, /^Start 5 minutes: /)).toBeVisible();
+    await expect(move(page)).not.toBeChecked();
+    expect(await own(page, 'set_start')).toHaveLength(0);
+    await move(page).click();
+
+    // An entry stays, and its set goes on as a timed one.
+    await question(page);
+    const words = (await page.locator('.TrainerQuestion').textContent())!;
+    await enter(page);
+    await expect.poll(async () => (await own(page, 'set_start')).length).toBe(1);
+    await move(page).click();
+    await expect(title(page)).toHaveText(fill(setText.question, { n: 1 }));
+    await expect(page.locator('.TrainerQuestion')).toHaveText(words);
+    await expect(page.locator('.TrainerChoice--selected, .TrainerEntry__field')).toHaveCount(1);
+    await expect(move(page), 'the switch is on Start and over the questions of Next up, nowhere else').toHaveCount(0);
+
+    // Back on, from the middle of that set.
+    await button(page, setText.leave).click();
+    await expect(button(page, /^Continue, /)).toBeVisible();
+    await move(page).click();
+    await expect(page.locator('.TrainerQuestion')).toHaveText(words);
+    await expect(page.locator('.TrainerChoice--selected, .TrainerEntry__field')).toHaveCount(1);
+
+    // The explanation stays too, in both directions.
+    await check(page);
+    await move(page).click();
+    await expect(title(page)).toHaveText(fill(setText.question, { n: 1 }));
+    await expect(verdict(page)).toBeVisible();
+    await expect(button(page, setText.next)).toBeVisible();
+    await button(page, setText.leave).click();
+    await move(page).click();
+    await expect(verdict(page)).toBeVisible();
+    await expect(primary(page)).toContainText(fill(nextText.coming, { skill: '' }).trim());
+    expect(await own(page, 'answer')).toHaveLength(1);
+    expect(await own(page, 'set_start')).toHaveLength(1);
+    expect(await own(page, 'set_end')).toHaveLength(0);
+
+    // And off survives a restart.
+    await move(page).click();
+    await page.goto(address(appUrl, host));
+    await expect(title(page)).toHaveText(trainerText.area);
+    await expect(move(page)).not.toBeChecked();
+  });
+}
+
+test('the switch is one for the keyboard and a screen reader, and neither the log nor the folder hears of it', async ({ page, appUrl }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await device(page, { kept: { 'apcy:opens-in-trainer': '1' }, state: 'ready' });
+  await page.goto(address(appUrl, 'desk'));
+  await expect(move(page), 'off at the desk').not.toBeChecked();
+  await expect(move(page)).toHaveAccessibleDescription(nextText.about);
+  await expect(notice(page)).not.toContainText(nextText.news);
+  const place = await move(page).boundingBox();
+  const heard = () => page.evaluate(() => JSON.stringify([...window.native!.files].filter(([path]) => path !== 'trainer/draft.json').concat([...window.native!.shared])).match(/next-up/)?.[0] ?? null);
+  const prefs = (await own(page, 'prefs')).length;
+  await move(page).focus();
+  await page.keyboard.press('Space');
+  await question(page);
+  await expect(move(page)).toBeChecked();
+  await expect(move(page), 'the focus stays on it').toBeFocused();
+  const there = await move(page).boundingBox();
+  expect(Math.abs(there!.x - place!.x), 'in the same place').toBeLessThanOrEqual(1);
+  expect(Math.abs(there!.y - place!.y), 'in the same place').toBeLessThanOrEqual(1);
+  await page.keyboard.press('Space');
+  await expect(button(page, /^Start 5 minutes: /)).toBeVisible();
+  await expect(move(page)).toBeFocused();
+  await page.keyboard.press('Space');
+  await question(page);
+  expect(await heard()).toBeNull();
+  expect((await own(page, 'prefs')).length).toBe(prefs);
+});
+
+test('the desk has its keys: a number, Enter and Enter', async ({ page, appUrl }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await device(page, { kept: { ...ON, 'apcy:trainer-choice': JSON.stringify({ program: null, skills: ['sat-rw-c-01', 'sat-rw-c-03'], t: NOW }) } });
+  await page.goto(address(appUrl, 'desk'));
+  for (let n = 1; n <= 3; n++) {
+    await question(page);
+    await page.waitForTimeout(SETTLED);
+    if (n === 2) await page.keyboard.press('d');
+    else {
+      await page.keyboard.press('1');
+      await page.keyboard.press('Enter');
+    }
+    await expect(verdict(page)).toBeVisible();
+    await page.waitForTimeout(SETTLED);
+    await page.keyboard.press('Enter');
+    await expect(verdict(page)).toHaveCount(0);
+  }
+  expect(await taps(page)).toBe(0);
+  expect((await own(page, 'answer')).map(({ given }) => given === null)).toEqual([false, true, false]);
+});
+
+test('the phone has it on, says so once, and one press switches it off', async ({ page, appUrl }) => {
+  await page.setViewportSize({ width: 412, height: 915 });
+  await device(page);
+  await page.goto(address(appUrl, 'phone'));
+  await question(page);
+  await expect(move(page)).toBeChecked();
+  await expect(notice(page)).toContainText(nextText.news);
+  await page.goto(address(appUrl, 'phone'));
+  await question(page);
+  await expect(notice(page), 'once').not.toContainText(nextText.news);
+  await page.evaluate(() => { localStorage.removeItem('apcy:next-up-told'); });
+  await page.goto(address(appUrl, 'phone'));
+  await button(page, nextText.newsOff).click();
+  await expect(button(page, /^Start 5 minutes: /)).toBeVisible();
+  await expect(move(page)).not.toBeChecked();
+  await page.goto(address(appUrl, 'phone'));
+  await expect(button(page, /^Start 5 minutes: /)).toBeVisible();
+});
+
+test('the first page of a new learner leads into it', async ({ page, appUrl }) => {
+  await page.setViewportSize({ width: 412, height: 915 });
+  await device(page, { files: [] });
+  await page.goto(address(appUrl, 'phone'));
+  await expect(page.getByText(nextText.lead)).toBeVisible();
+  await expect(notice(page)).not.toContainText(nextText.news);
+  await button(page, `${nextText.start} ${nextText.startHolds}`).click();
+  await question(page);
+  expect(await own(page, 'set_start')).toHaveLength(0);
+  // What nobody has touched is still there, and is not the first page again.
+  await page.goto(address(appUrl, 'phone'));
+  await question(page);
+});
+
+test('twenty questions are of the chosen program, after a restart and on the other device too', async ({ page, context, appUrl }) => {
+  test.setTimeout(90_000);
+  await page.setViewportSize({ width: 412, height: 915 });
+  await device(page, { kept: { 'apcy:trainer-choice': JSON.stringify({ program: 'sat-rw', skills: [], t: NOW }) } });
+  await page.goto(address(appUrl, 'phone'));
+  for (let n = 1; n <= 20; n++) {
+    if (n === 8) {
+      // The note goes, and the log remembers.
+      await page.evaluate(() => { localStorage.removeItem('apcy:trainer-choice'); });
+      await page.goto(address(appUrl, 'phone'));
+    }
+    await question(page);
+    await page.waitForTimeout(SETTLED);
+    await button(page, setText.dontKnow).click();
+    await expect(verdict(page)).toBeVisible();
+    await page.waitForTimeout(SETTLED);
+    await page.clock.fastForward(MINUTE / 2);
+    await primary(page).click();
+    await expect(verdict(page)).toHaveCount(0);
+  }
+  const answers = await own(page, 'answer'), sets = await own(page, 'set_start');
+  expect(answers).toHaveLength(20);
+  expect(answers.filter(({ skill }) => !String(skill).startsWith('sat-rw-'))).toEqual([]);
+  expect(sets.length, 'the time ran out in between').toBeGreaterThan(1);
+  for (const set of sets) expect(set).toMatchObject({ mode: 'quick', minutes: 5, program: 'sat-rw', skills: [] });
+
+  const [log] = await page.evaluate(() => [...window.native!.files].filter(([path]) => path.startsWith('trainer/own/')));
+  const other = await context.newPage();
+  await other.setViewportSize({ width: 1440, height: 900 });
+  await device(other, { files: [[`trainer/seen/${sets[0].dev}.jsonl`, log[1]]] });
+  await other.evaluate(() => { localStorage.clear(); }).catch(() => {});
+  await other.goto(address(appUrl, 'desk'));
+  await button(other, trainerText.homeOpen).or(title(other)).first().waitFor();
+  if (await button(other, trainerText.homeOpen).isVisible()) await button(other, trainerText.homeOpen).click();
+  if (!await move(other).isChecked()) await move(other).click();
+  await question(other);
+  await other.waitForTimeout(SETTLED);
+  await button(other, setText.dontKnow).click();
+  await expect(verdict(other)).toBeVisible();
+  expect(await own(other, 'set_start')).toMatchObject([{ program: 'sat-rw' }]);
+});
+
+test('a set of one skill keeps its end and its summary, and that leads back', async ({ page, appUrl }) => {
+  await page.setViewportSize({ width: 412, height: 915 });
+  await device(page);
+  await page.goto(address(appUrl, 'phone'));
+  await question(page);
+  await way(page, trainerText.skills).click();
+  await page.locator('.SkillRow').first().click();
+  await button(page, skillsText.practise).click();
+  await expect(title(page)).toHaveText(fill(setText.question, { n: 1 }));
+
+  // Left open, it is named over the question of Next up, and one press goes back.
+  await button(page, setText.leave).click();
+  await way(page, trainerText.start).click();
+  await question(page);
+  await expect(notice(page)).toContainText('is still open.');
+  await notice(page).getByRole('button', { name: startText.resume, exact: true }).click();
+  await expect(title(page)).toHaveText(fill(setText.question, { n: 1 }));
+
+  await enter(page);
+  await check(page);
+  await page.clock.fastForward(MINUTE);
+  await button(page, setText.next).click();
+  // The clock takes no more than five minutes for one step, so it goes a minute at a time.
+  for (let k = 0; k < 6; k++) { await page.clock.fastForward(MINUTE); }
+  await enter(page);
+  await check(page);
+  await button(page, setText.finish).click();
+  await expect(title(page)).not.toHaveText(/^Question/);
+  await expect(primary(page)).toHaveText(nextText.name);
+  await expect(button(page, skillsText.done)).toBeVisible();
+  await primary(page).click();
+  await question(page);
+  await expect(notice(page)).not.toContainText('is still open.');
+});
+
+test('what sync brings does not change the question on screen', async ({ page, appUrl }) => {
+  await page.setViewportSize({ width: 412, height: 915 });
+  await device(page, { state: 'ready' });
+  await page.goto(address(appUrl, 'phone'));
+  const before = await question(page);
+  const late = '00000000000000b2';
+  await page.evaluate(([path, text]) => { window.native!.shared.set(path, text); }, [`v1/${late}/2027-01.jsonl`, history(late, NOW - DAY)] as const);
+  await page.clock.fastForward(MINUTE);
+  await page.evaluate(() => { document.dispatchEvent(new Event('visibilitychange')); });
+  await expect.poll(() => page.evaluate(dev => [...window.native!.files.keys()].some(path => path.includes(dev)), late)).toBe(true);
+  expect(await question(page)).toEqual(before);
+  // Nor does going to another section and back.
+  await way(page, trainerText.sheets).click();
+  await way(page, trainerText.start).click();
+  expect(await question(page)).toEqual(before);
+});
+
+test('an answer that cannot be saved stays on screen, and the switch waits for it', async ({ page, appUrl }) => {
+  await page.setViewportSize({ width: 412, height: 915 });
+  await device(page);
+  await page.goto(address(appUrl, 'phone'));
+  await question(page);
+  await page.evaluate(() => { window.native!.fail('append', 'no-space'); });
+  await enter(page);
+  await check(page);
+  await expect(page.getByText(setText.unsaved)).toBeVisible();
+  await expect(primary(page)).toHaveAttribute('aria-disabled', 'true');
+  await move(page).click();
+  await expect(page.getByText(nextText.unsavedSwitch)).toBeVisible();
+  await expect(move(page)).toBeChecked();
+  await expect(verdict(page)).toBeVisible();
+  expect(await own(page, 'answer')).toHaveLength(0);
+  await page.evaluate(() => { window.native!.fail('append', null); });
+  await button(page, trainerText.tryAgain).first().click();
+  await expect(page.getByText(setText.unsaved)).toHaveCount(0);
+  expect(await own(page, 'answer')).toHaveLength(1);
+  const named = await coming(page);
+  await primary(page).click();
+  await expect(verdict(page)).toHaveCount(0);
+  expect((await question(page)).skill).toBe(named);
+});
+
+test('a question that does not load can be tried again or passed over', async ({ page, appUrl }) => {
+  await page.setViewportSize({ width: 412, height: 915 });
+  await device(page);
+  let broken: string | null = null;
+  await page.route('**/trainer/packs/**', route => {
+    broken ??= route.request().url();
+    return route.request().url() === broken ? route.abort() : route.fallback();
+  });
+  await page.goto(address(appUrl, 'phone'));
+  await expect(page.getByText(setText.loadFailed)).toBeVisible();
+  await button(page, trainerText.tryAgain).click();
+  await expect(page.getByText(setText.loadFailed)).toBeVisible();
+  // The other question may be in the same file.
+  await expect(async () => {
+    if (await button(page, nextText.another).isVisible()) await button(page, nextText.another).click();
+    await expect(entry(page)).toBeVisible({ timeout: 500 });
+  }).toPass();
+  expect(await own(page, 'set_start')).toHaveLength(0);
+});
+
+test('the exam app opens where it was used last', async ({ page, appUrl }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await device(page, { kept: { 'apcy:next-up': 'on' } });
+  await page.goto(address(appUrl, 'desk'));
+  await button(page, trainerText.homeOpen).click();
+  const first = await question(page);
+  await page.goto(address(appUrl, 'desk'));
+  expect(await question(page)).toEqual(first);
+  await way(page, trainerText.home).click();
+  await expect(button(page, trainerText.homeOpen)).toBeVisible();
+  await page.goto(address(appUrl, 'desk'));
+  await expect(button(page, trainerText.homeOpen)).toBeVisible();
+  await expect(page.locator('.Trainer')).toHaveCount(0);
+});
+
+for (const [width, height] of [[360, 640], [412, 915], [960, 540], [1440, 900]] as const) for (const text of [1, 2]) {
+  test(`it fits ${width}x${height}${text === 2 ? ' with the text at twice its size' : ''}`, async ({ page, appUrl, shot }) => {
+    await page.setViewportSize({ width, height });
+    if (text === 2) await page.addInitScript(() => { document.addEventListener('DOMContentLoaded', () => { document.documentElement.style.fontSize = '200%'; }); });
+    await device(page, { kept: { ...ON, 'apcy:trainer-choice': JSON.stringify({ program: 'sat-rw', skills: [], t: NOW }) } });
+    await page.goto(address(appUrl, width > 600 ? 'desk' : 'phone'));
+    const name = (state: string) => `next-up-${state}-${width}x${height}${text === 2 ? '-text200' : ''}`;
+    const sections = page.getByRole('navigation', { name: trainerText.sections });
+    await question(page);
+    await expectFits(page);
+    await expect(sections, 'the other sections are one tap away').toBeInViewport({ ratio: 1 });
+    await shot(name('question'), 'viewport');
+    const at = async () => { const box = (await primary(page).boundingBox())!; return { ...box, middle: box.y + box.height / 2 }; };
+    const before = await at();
+    if (width < 600 && text === 1) {
+      expect(before.height, 'big enough for a thumb').toBeGreaterThanOrEqual(48);
+      expect(before.middle, 'in the lower part').toBeGreaterThan(height * 0.6);
+    }
+    await enter(page);
+    await check(page);
+    await expectFits(page);
+    await expect(sections).toBeInViewport({ ratio: 1 });
+    await shot(name('feedback'), 'viewport');
+    const after = await at();
+    if (width < 600) expect(after.middle > before.y - after.height / 2 && after.y <= before.middle && before.middle <= after.y + after.height, 'the thumb does not move').toBe(true);
+    await move(page).click();
+    await button(page, setText.leave).click();
+    await expect(move(page)).toBeInViewport({ ratio: 1 });
+    await expectFits(page);
+    await shot(name('start-off'), 'viewport');
+  });
+}

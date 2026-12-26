@@ -5,6 +5,7 @@ import { expect, test } from './fixtures.ts';
 import { expectNoHorizontalOverflow } from './harness.ts';
 import { appRoot } from './support/paths.ts';
 import { bankItems, releaseBank, serveBank } from './support/trainer-bank.ts';
+import { enterTrainer } from './support/trainer-open.ts';
 import type {} from './support/trainer-native.ts';
 import type { TrainerItem } from '../src/trainer/types.ts';
 import { gradeAnswer } from '../src/trainer/grade.ts';
@@ -50,7 +51,7 @@ const program = (page: Page, name: string) => page.getByRole('switch', { name, e
 
 async function open(page: Page, appUrl: string, host: Host) {
   await page.goto(new URL(host === 'android' ? 'gallery-trainer.html?platform=android' : 'index.html', appUrl).href);
-  if (host !== 'android') await button(page, trainerText.homeOpen).click();
+  if (host !== 'android') await enterTrainer(page);
   await expect(heading(page, trainerText.area)).toBeVisible();
   await page.evaluate(() => document.fonts.ready);
 }

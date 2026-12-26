@@ -19,6 +19,8 @@ export const nextText = {
   start: 'Start',
   startHolds: 'with new skills',
 
+  /** Beside "Try again", for a question that does not load. */
+  another: 'Another question',
   packMissing: 'The pack with your last question has not loaded yet. This is another question.',
   missing: 'This question is not in this version of the app.',
   unsavedSwitch: 'Next up stays on until your answer is saved.',

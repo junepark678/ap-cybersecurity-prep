@@ -5,6 +5,7 @@ import { expect, recordCspViolations, test } from './fixtures.ts';
 import { expectNoHorizontalOverflow } from './harness.ts';
 import { appRoot } from './support/paths.ts';
 import { bankItems, releaseBank, serveBank } from './support/trainer-bank.ts';
+import { enterTrainer } from './support/trainer-open.ts';
 import { RELEASE_PROGRAMS } from '../scripts/trainer-packs.mjs';
 import type {} from './support/trainer-native.ts';
 import type { AnswerEvent, TrainerItem } from '../src/trainer/types.ts';
@@ -46,7 +47,7 @@ type Host = 'browser' | 'linux' | 'android';
 /** The Trainer as that host opens it: from the exam app's Home, or by itself on the phone. Opening the page again is a restart. */
 async function open(page: Page, appUrl: string, host: Host) {
   await page.goto(new URL(host === 'android' ? 'gallery-trainer.html?platform=android' : 'index.html', appUrl).href);
-  if (host !== 'android') await button(page, trainerText.homeOpen).click();
+  if (host !== 'android') await enterTrainer(page);
   await expect(heading(page, trainerText.area)).toBeVisible();
   await page.evaluate(() => document.fonts.ready);
 }

@@ -239,7 +239,7 @@ function Question({ view, title, sets, items, skill, keys, onFlag, onLeave, onTr
       <div role="alert">{unsaved ? <Notice action={trainerText.tryAgain} onAction={() => { void sets.retry(); }}>{setText.unsaved}</Notice> : null}</div>
       {item?.answer.kind === 'choice' ? <p class="TrainerSet__problem" role="status">{problem?.words}</p> : null}
       <div class="TrainerSet__buttons">
-        {shown || failed || missing ? null : <button type="button" class="TrainerButton TrainerButton--quiet" aria-keyshortcuts="D" aria-disabled={!item || saving || undefined} onClick={dontKnow}>{setText.dontKnow}</button>}
+        {flow && failed ? <Button onClick={flow.onPass}>{nextText.another}</Button> : shown || failed || missing ? null : <button type="button" class="TrainerButton TrainerButton--quiet" aria-keyshortcuts="D" aria-disabled={!item || saving || undefined} onClick={dontKnow}>{setText.dontKnow}</button>}
         <button ref={primary} type="button" class="TrainerButton TrainerButton--primary" aria-disabled={unsaved || saving || (!item && !failed && !missing) || undefined}
           data-idle={item && !locked && !answered ? '' : undefined}
           onKeyDown={event => { if (event.repeat) event.preventDefault(); }} onClick={goOn}>

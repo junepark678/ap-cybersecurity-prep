@@ -9,6 +9,8 @@ import './trainer-dropped-boundary';
 // The Trainer as the app opens it, over the built bank, with a private store and a sync folder that are fakes. The
 // folder holds `window.FOLDER` at the start and is in use, unless the address gives it another `state`.
 async function start(): Promise<void> {
+  // As in `trainer-native.ts`: a phone whose learner has switched Next up off, unless the address says otherwise.
+  if (!new URLSearchParams(location.search).has('next')) localStorage.setItem('apcy:next-up', 'off');
   const files = new Map(Object.entries(window.FOLDER ?? {}));
   let dev = '', back = 3_600_000;
   const store = fakePrivateStore(Date.now);
