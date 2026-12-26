@@ -217,6 +217,6 @@ it('asks the same of a desktop release once that carries the Trainer', () => {
 }, 60_000);
 
 it('refuses a bank over its size limits', () => {
-  const files = new Map([['index.js', Buffer.alloc(10)], ['packs/bc-u3.js', Buffer.alloc(4_000_001)]]);
-  expect(() => bankSizes({ files, index: { packs: [] } })).toThrow(/pack size 4000001 bytes is over/);
+  const files = new Map([['index.js', Buffer.alloc(10)], ['packs/bc-u3.js', Buffer.alloc(5_000_001)]]);
+  expect(() => bankSizes({ files, index: { packs: [] } })).toThrow(/pack size 5000001 bytes is over/);
 });
