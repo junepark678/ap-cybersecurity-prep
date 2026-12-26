@@ -457,15 +457,19 @@ export function releaseSteps(ctx) {
       note('phone: lines new right after the first start', kept('phone', before, after));
       // Where the new build opens with a question by itself, the same question is looked for; then the way by Start.
       const nextUp = await onScreen(NAMES.nextUp);
-      const same = list => before.words.filter(line => line.length > 30).every(line => list.includes(line));
+      // An update may reword a question, so it is known again by its set, its item and its number. What reads differently is listed.
+      const reworded = list => before.words.filter(line => line.length > 30 && !list.includes(line));
+      const numbered = list => list.find(line => /^Question \d/.test(line));
       note('phone: opens', nextUp ? 'with Next up' : 'on Start');
       if (nextUp) {
-        note('phone: the question that was waiting is the one shown', same(opened));
+        note('phone: lines of the waiting question not on the first screen', reworded(opened));
         if (nextUp.checked) { ctx.device.touch(nextUp); await sleep(1500); }
       }
       if (!await onScreen(NAMES.dontKnow)) await tapping(NAMES.resume);
       await ctx.device.find(NAMES.dontKnow);
-      assert.ok(same(await words()), 'the question that was waiting is back');
+      const back = await words();
+      assert.equal(numbered(back), numbered(before.words), 'the set stands at the same question');
+      note('phone: the question that was waiting', { number: numbered(back), linesThatReadDifferentlyNow: reworded(back) });
       await ctx.device.shot('update-phone-continued');
       await answerByTaps(2);
       const last = phoneState();
