@@ -11,7 +11,7 @@ export const docDir = 'usr/share/doc/practice-exam';
 export const nativePath = 'usr/bin/practice-exam';
 export const target = 'x86_64-alpine-linux-musl';
 // The libraries build.sh writes itself in place of ones the app never runs.
-const standIn = /^usr\/lib\/libgallium-[0-9.]+\.so$/;
+const standIn = /^usr\/lib\/(libgallium-[0-9.]+\.so|libflite[a-z0-9_]*\.so\.1)$/;
 
 export async function appImageInventory({ installed, bundle, report, lock, rust, runtime, runtimePolicy }) {
   const table = await readRegular(join(report, 'alpine-packages.tsv'));

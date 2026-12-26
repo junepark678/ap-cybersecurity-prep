@@ -76,6 +76,7 @@ stand_in() {
   lib=$1; name=${lib##*/}; shift
   readelf -W --dyn-syms "$lib" | awk '$7 != "UND" && ($5 == "GLOBAL" || $5 == "WEAK") {
     split($8, v, "@")
+    if (v[1] == "_init" || v[1] == "_fini") next   # the compiler adds its own
     if ($4 == "FUNC") print "long " v[1] "(void) { return 0; }"
     else if ($4 == "TLS") print "__thread char " v[1] "[" $3 "];"
     else if ($4 == "OBJECT" && $7 != "ABS") print "char " v[1] "[" $3 "];"
@@ -102,6 +103,9 @@ say "stand-ins"
 # libgstgl makes WebKit link libEGL and libGL, and Alpine's link Mesa's driver,
 # which links LLVM: 236 MB that a page painted on the CPU never runs.
 stand_in /usr/lib/libgallium-*.so -Wl,--default-symver
+# Flite, WebKit's speech synthesis: 12 MB of voices, and 5 MB of memory in every
+# run for an API the app does not call. Calling it ends the web process.
+for f in /usr/lib/libflite*.so.1; do stand_in "$f"; done
 
 say "program, WebKit helpers and modules"
 root "$BIN" usr/bin/$PROGRAM

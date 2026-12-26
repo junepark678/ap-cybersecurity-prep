@@ -144,11 +144,6 @@ while read -r id; do
   fi
 done < "$R/licence-ids.txt"
 
-if grep -q '^flite[[:space:]]' "$R/alpine-packages.tsv"; then
-  mkdir -p "$DOC/licenses/flite"
-  grep -Fx 'This product includes software developed by Carnegie Mellon University.' \
-    /src/NOTICE.md > "$DOC/licenses/flite/ADVERTISING.txt"
-fi
 # Keep the pinned outer runtime's own attribution alongside the SPDX texts.
 mkdir -p "$DOC/appimage-runtime"
 cp /spike/runtime-policy.json "$DOC/appimage-runtime/components.json"

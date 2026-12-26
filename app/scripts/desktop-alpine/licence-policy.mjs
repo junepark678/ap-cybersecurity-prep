@@ -46,7 +46,7 @@ console.log(`${packages.size} Alpine packages accepted by the notice gate`);
 
 await walk(join(doc, '../../../..'), (name, file, bytes) => {
   const prefix = 'usr/share/doc/practice-exam/';
-  if (name.startsWith(prefix + 'licenses/') && name !== prefix + 'licenses/flite/ADVERTISING.txt') {
+  if (name.startsWith(prefix + 'licenses/')) {
     assert.ok(notices.has(name.slice(prefix.length)), 'unreviewed package notice: ' + name);
   }
   if (binaryType(bytes)) {

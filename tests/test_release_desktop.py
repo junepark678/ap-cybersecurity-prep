@@ -79,7 +79,6 @@ def package(folder: Path, rust: bytes, expected: dict):
         {
             _DOC + "ALPINE-PACKAGES.tsv": alpine,
             _DOC + notice: b"package notice",
-            _DOC + "licenses/flite/ADVERTISING.txt": b"acknowledgement",
             "usr/share/example": b"package data",
         }
     )

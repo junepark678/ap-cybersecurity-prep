@@ -554,4 +554,5 @@ The user asked on 2026-12-25 for "an Android app" and to "make progress able to 
 
 - **D6, graphics.** CPU painting is the only mode; `PRACTICE_EXAM_RENDERER` is removed. The web view offers no WebGL.
 - **D13, size.** Alpine's `libEGL` and `libGL` link Mesa's driver (`libgallium`), which links LLVM. The build compiles a library with the driver's name and symbols, each returning 0, and ships it instead, so LLVM and SPIRV-Tools are not shipped either. No Alpine package is rebuilt or changed. The AppImage goes from 171 MB to 100 MB (at 128 KiB blocks).
+- **D8, notices.** The same for Flite, the speech synthesis library WebKit links: no Flite code is shipped, so its acknowledgement goes. Calling `speechSynthesis` ends the web process.
 - **What would break.** Anything that needs a GL context ends the web process. WebGL is turned off for that reason. The launch matrix passes on X11 and on Plasma Wayland.
