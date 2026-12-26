@@ -49,3 +49,100 @@ traps:
     right: 'The derivative, power and factorial all take \(n + 1\).'
 checks: [bc-u10-lagrange-s06, bc-u10-lagrange-s02]
 see_also: []
+'more':
+- 'level': 'easy'
+  'prompt':
+  - 'type': 'paragraph'
+    'text': 'The Lagrange bound of \(P_{2}\) about 0 is \(0.5\) at \(x = 1\), and the same \(M\) holds on \([-1, 1]\). What is the bound at \(x = -1\)?'
+  - 'type': 'paragraph'
+    'text': '1. \(0.5\)'
+  - 'type': 'paragraph'
+    'text': '2. \(-0.5\)'
+  - 'type': 'paragraph'
+    'text': '3. \(0\)'
+  - 'type': 'paragraph'
+    'text': '4. \(1\)'
+  'steps':
+  - 'do':
+    - 'type': 'paragraph'
+      'text': 'The bound is \(\dfrac{M |x - 0|^{3}}{3!}\).'
+    'why': 'Only the distance from the center enters.'
+  - 'do':
+    - 'type': 'paragraph'
+      'text': 'The distance is 1 again, so the bound is \(0.5\): choice 1.'
+    'why': 'Choice 2 keeps the sign of x, but a bound is never negative. Choice 3 is the bound at the center, and choice 4 adds the bounds of both sides.'
+  'answer':
+  - 'type': 'paragraph'
+    'text': 'Choice 1.'
+- 'level': 'medium'
+  'prompt':
+  - 'type': 'paragraph'
+    'text': '\(P_{3}\) is the Taylor polynomial of \(f\) about 0, and \(|f^{(4)}| \le 48\). What bound follows for \(|f''(0.5) - P_{3}''(0.5)|\)?'
+  - 'type': 'paragraph'
+    'text': '1. \(0.125\)'
+  - 'type': 'paragraph'
+    'text': '2. \(1\)'
+  - 'type': 'paragraph'
+    'text': '3. \(0.25\)'
+  - 'type': 'paragraph'
+    'text': '4. \(6\)'
+  'steps':
+  - 'do':
+    - 'type': 'paragraph'
+      'text': '\(P_{3}''\) is the degree-2 Taylor polynomial of \(f''\), and the third derivative of \(f''\) is \(f^{(4)}\).'
+    'why': 'Apply the bound to the function f′.'
+  - 'do':
+    - 'type': 'paragraph'
+      'text': '\(\dfrac{48 \cdot 0.5^{3}}{3!} = 1\): choice 2.'
+    'why': 'Choice 1 bounds f − P₃, not the derivatives. Choice 3 divides by 4! with the power 3, and choice 4 leaves out the factorial.'
+  'answer':
+  - 'type': 'paragraph'
+    'text': 'Choice 2.'
+- 'level': 'hard'
+  'prompt':
+  - 'type': 'paragraph'
+    'text': '\(|f''''(u)| \le 8\) for \(0 \le u \le 1\). The polynomial \(f(0) + f''(0)x^{2}\) is used for \(f(x^{2})\) at \(x = 0.5\). What bound follows?'
+  - 'type': 'paragraph'
+    'text': '1. \(1\)'
+  - 'type': 'paragraph'
+    'text': '2. \(\dfrac{1}{6}\)'
+  - 'type': 'paragraph'
+    'text': '3. \(\dfrac{1}{4}\)'
+  - 'type': 'paragraph'
+    'text': '4. \(\dfrac{1}{2}\)'
+  'steps':
+  - 'do':
+    - 'type': 'paragraph'
+      'text': 'This is the degree-1 polynomial of \(f\) at \(u = x^{2} = 0.25\).'
+    'why': 'Name the function the bound speaks of.'
+  - 'do':
+    - 'type': 'paragraph'
+      'text': '\(\dfrac{8 \cdot 0.25^{2}}{2!} = \dfrac{1}{4}\): choice 3.'
+    'why': 'Choice 1 puts x where u belongs, choice 2 treats the polynomial as degree 2 in x and uses 8 for a third derivative, and choice 4 leaves out 2!.'
+  'answer':
+  - 'type': 'paragraph'
+    'text': 'Choice 3.'
+- 'level': 'hard'
+  'prompt':
+  - 'type': 'paragraph'
+    'text': '\(P_{3}\) about 0 of \(f\) is used at \(x = 1\), with \(|f^{(4)}| \le 5\). Is the error below \(0.1\)?'
+  - 'type': 'paragraph'
+    'text': '1. Yes: the bound is \(\dfrac{5}{6}\).'
+  - 'type': 'paragraph'
+    'text': '2. No: the bound is \(5\).'
+  - 'type': 'paragraph'
+    'text': '3. Yes: the bound is \(\dfrac{5}{120}\).'
+  - 'type': 'paragraph'
+    'text': '4. Not guaranteed: the bound is \(\dfrac{5}{24}\).'
+  'steps':
+  - 'do':
+    - 'type': 'paragraph'
+      'text': 'The bound is \(\dfrac{5 \cdot 1^{4}}{4!}\).'
+    'why': 'Degree 3 uses the fourth derivative.'
+  - 'do':
+    - 'type': 'paragraph'
+      'text': '\(\dfrac{5}{24} > 0.1\), so it is not guaranteed: choice 4.'
+    'why': 'Choice 3 divides by 5!, choice 1 by 3! and choice 2 by nothing. A bound above 0.1 does not show that the error is above 0.1, so the answer is not a plain no.'
+  'answer':
+  - 'type': 'paragraph'
+    'text': 'Choice 4.'

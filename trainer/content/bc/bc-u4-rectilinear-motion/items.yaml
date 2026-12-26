@@ -339,3 +339,396 @@ items:
   check:
     kind: machine
     hook: bc.u4_rectilinear_motion:s07
+- id: bc-u4-rectilinear-motion-s08
+  rev: 1
+  difficulty: medium
+  est_seconds: 70
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: paragraph
+    text: A particle moves along a line. The graph shows its position \(x\), in meters, at time \(t\) seconds.
+  - type: figure
+    src: figures/position-pieces.svg
+    sha256: 43271fd1547fbb458f84ff329dea9c1c89aa77fadf18d1442a309532ea8f62b9
+    alt: 'Graph of position x against time t in four straight pieces: rising, level, falling steeply, rising slowly.'
+    long_description: 'The graph of x is made of straight segments: from (0, 1) to (2, 5), closed at its left end; from (2, 5) to (3, 5); from (3, 5) to (5, −3); from (5, −3) to (8, 0), closed at its right end.'
+    caption: Position against time.
+  - type: paragraph
+    text: On which interval is the speed of the particle greatest?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: false
+      trap: speed-and-velocity
+      content:
+      - type: paragraph
+        text: \(0 < t < 2\)
+      feedback: This is the steepest rise, at speed 2. A falling graph can be steeper.
+    - id: b
+      correct: true
+      content:
+      - type: paragraph
+        text: \(3 < t < 5\)
+      feedback: The position changes by \(-8\) meters in 2 seconds, a speed of 4 meters per second.
+    - id: c
+      correct: false
+      trap: wrong-derivative
+      content:
+      - type: paragraph
+        text: \(2 < t < 3\)
+      feedback: The graph is highest there, but level, so the particle is at rest.
+    - id: d
+      correct: false
+      content:
+      - type: paragraph
+        text: \(5 < t < 8\)
+      feedback: The speed there is 1 meter per second.
+  explanation:
+  - type: paragraph
+    text: Speed is the size of the slope of the position graph. The slopes are 2, 0, \(-4\) and 1, so the speed is greatest, 4, on \(3 < t < 5\).
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: machine
+    hook: bc.u4_rectilinear_motion:s08
+- id: bc-u4-rectilinear-motion-s09
+  rev: 1
+  difficulty: medium
+  est_seconds: 70
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: paragraph
+    text: A particle moves along a line. The graph shows its velocity \(v\) at time \(t\) for \(0 \le t \le 6\).
+  - type: figure
+    src: figures/velocity-touch.svg
+    sha256: ca201d8d0d7e64a7d440bf0d5f63323f0c33f43d9219717815624cba62a73f3e
+    alt: Graph of velocity v against time t in straight pieces that reaches zero twice.
+    long_description: 'The graph of v is made of straight segments: from (0, 3) to (2, 0), closed at its left end; from (2, 0) to (3, 2); from (3, 2) to (4, 1); from (4, 1) to (6, −1), closed at its right end.'
+    caption: Velocity against time.
+  - type: paragraph
+    text: At what time does the particle change direction?
+  answer:
+    kind: numeric
+    accept:
+    - '5'
+    tolerance: null
+    entry: plain
+    unit: null
+    near:
+    - value: '2'
+      feedback: The velocity reaches 0 at 2 and stays positive on both sides, so the particle only stops for an instant.
+      trap: turns-missed
+    - value: '3'
+      feedback: The graph turns there, but the velocity stays positive.
+      trap: sign-reading
+  explanation:
+  - type: paragraph
+    text: A change of direction needs \(v\) to change sign. That happens only at \(t = 5\).
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: machine
+    hook: bc.u4_rectilinear_motion:s09
+- id: bc-u4-rectilinear-motion-s10
+  rev: 1
+  difficulty: easy
+  est_seconds: 40
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: paragraph
+    text: The graph shows the velocity \(v\), in meters per second, of a sled at time \(t\) seconds.
+  - type: figure
+    src: figures/velocity-drop.svg
+    sha256: c334906e9ea58455a1871b475be3b7c72ddaff03f04802203c62cba1d1098bde
+    alt: 'Graph of velocity v against time t: rising, then falling steeply, then level.'
+    long_description: 'The graph of v is made of straight segments: from (0, 2) to (3, 6), closed at its left end; from (3, 6) to (5, −2); from (5, −2) to (7, −2), closed at its right end.'
+    caption: Velocity against time.
+  - type: paragraph
+    text: What is the acceleration of the sled, in meters per second per second, at \(t = 4\)?
+  answer:
+    kind: numeric
+    accept:
+    - '-4'
+    tolerance: null
+    entry: plain
+    unit: null
+    near:
+    - value: '2'
+      feedback: This is the velocity at \(t = 4\). Acceleration is the slope of the velocity graph.
+      trap: wrong-derivative
+    - value: '-8'
+      feedback: This is the change of velocity from 3 to 5. Divide it by the 2 seconds.
+    - value: '4'
+      feedback: The velocity is falling there, so the slope is negative.
+      trap: sign-reading
+  explanation:
+  - type: paragraph
+    text: At \(t = 4\) the graph runs from \((3, 6)\) to \((5, -2)\), with slope \(\frac{-2 - 6}{5 - 3} = -4\).
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: machine
+    hook: bc.u4_rectilinear_motion:s10
+- id: bc-u4-rectilinear-motion-s11
+  rev: 1
+  difficulty: easy
+  est_seconds: 40
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: paragraph
+    text: A particle moves along a line with a continuous velocity \(v\) and acceleration \(a\).
+  - type: paragraph
+    text: Which fact alone shows that the particle changes direction at \(t = 4\)?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: false
+      trap: turns-missed
+      content:
+      - type: paragraph
+        text: \(v(4) = 0\)
+      feedback: The particle can stop and then continue the same way.
+    - id: b
+      correct: false
+      trap: wrong-derivative
+      content:
+      - type: paragraph
+        text: \(a\) changes sign at \(t = 4\).
+      feedback: The velocity can stop rising and start falling while it stays positive.
+    - id: c
+      correct: true
+      content:
+      - type: paragraph
+        text: \(v\) changes sign at \(t = 4\).
+      feedback: The direction is the sign of the velocity.
+    - id: d
+      correct: false
+      trap: sign-reading
+      content:
+      - type: paragraph
+        text: \(x(4) = 0\)
+      feedback: The particle is at the origin there, which says nothing about its direction.
+  explanation:
+  - type: paragraph
+    text: The direction of motion is given by the sign of the velocity, so it changes exactly where that sign changes.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: blind
+- id: bc-u4-rectilinear-motion-s12
+  rev: 1
+  difficulty: medium
+  est_seconds: 60
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: paragraph
+    text: A particle moves along a line. At \(t = 3\) its velocity is \(-4\) and its acceleration is \(-2\).
+  - type: paragraph
+    text: Which explains why its speed is increasing at \(t = 3\)?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: false
+      trap: speed-and-velocity
+      content:
+      - type: paragraph
+        text: The acceleration is not 0.
+      feedback: An acceleration of the other sign would slow the particle.
+    - id: b
+      correct: true
+      content:
+      - type: paragraph
+        text: The velocity and the acceleration are both negative.
+      feedback: Equal signs mean the velocity moves away from 0.
+    - id: c
+      correct: false
+      trap: speed-and-velocity
+      content:
+      - type: paragraph
+        text: The velocity is less than the acceleration.
+      feedback: Comparing the two sizes does not decide it. Their signs do.
+    - id: d
+      correct: false
+      trap: sign-reading
+      content:
+      - type: paragraph
+        text: The particle is moving in the negative direction.
+      feedback: A particle moving in the negative direction can also be slowing down.
+  explanation:
+  - type: paragraph
+    text: The speed is \(|v|\). It grows when \(v\) and \(a\) have the same sign, as \(-4\) and \(-2\) do.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: machine
+    hook: bc.u4_rectilinear_motion:s12
+- id: bc-u4-rectilinear-motion-s13
+  rev: 1
+  difficulty: medium
+  est_seconds: 75
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: paragraph
+    text: At \(t = 2\), particle \(A\) is at \(x = 5\) with velocity 4, and particle \(B\) is at \(x = 14\) with velocity 3. Both move on the same line, and \(t\) is in seconds.
+  - type: paragraph
+    text: How is the distance between them changing at \(t = 2\)?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - type: paragraph
+        text: It is decreasing by 1 unit per second.
+      feedback: \(B\) is ahead, and \(A\) gains on it by \(4 - 3\).
+    - id: b
+      correct: false
+      trap: sign-reading
+      content:
+      - type: paragraph
+        text: It is increasing by 1 unit per second.
+      feedback: \(A\) is faster but behind, so it closes the gap.
+    - id: c
+      correct: false
+      trap: sign-reading
+      content:
+      - type: paragraph
+        text: It is increasing by 7 units per second.
+      feedback: The particles move the same way, so their velocities are subtracted.
+    - id: d
+      correct: false
+      trap: speed-and-velocity
+      content:
+      - type: paragraph
+        text: It is decreasing by 7 units per second.
+      feedback: Adding the velocities would fit particles that move toward each other.
+  explanation:
+  - type: paragraph
+    text: The distance is \(x_{B} - x_{A} = 9\), and its rate is \(v_{B} - v_{A} = 3 - 4 = -1\).
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: machine
+    hook: bc.u4_rectilinear_motion:s13
+- id: bc-u4-rectilinear-motion-s14
+  rev: 1
+  difficulty: hard
+  est_seconds: 100
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: paragraph
+    text: A particle moves along the \(x\)-axis with position \(x(t) = t^{2} - 6t + 5\) for \(t \ge 0\).
+  - type: paragraph
+    text: Which describes all the times at which it is moving toward the origin?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: false
+      trap: sign-reading
+      content:
+      - type: paragraph
+        text: \(0 < t < 3\)
+      feedback: This is where \(v < 0\). Moving left is toward the origin only from the right of it.
+    - id: b
+      correct: false
+      trap: sign-reading
+      content:
+      - type: paragraph
+        text: \(3 < t < 5\) only
+      feedback: Before \(t = 1\) the particle is right of the origin and moving left, so it also approaches.
+    - id: c
+      correct: false
+      trap: sign-reading
+      content:
+      - type: paragraph
+        text: \(1 < t < 3\) and \(t > 5\)
+      feedback: These are the times when it moves away from the origin.
+    - id: d
+      correct: true
+      content:
+      - type: paragraph
+        text: \(0 < t < 1\) and \(3 < t < 5\)
+      feedback: On these intervals \(x\) and \(v\) have opposite signs.
+  explanation:
+  - type: paragraph
+    text: The particle approaches the origin when \(x\) and \(v = 2t - 6\) have opposite signs. \(x = (t - 1)(t - 5)\) is positive for \(t < 1\) with \(v < 0\), and negative for \(3 < t < 5\) with \(v > 0\).
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: machine
+    hook: bc.u4_rectilinear_motion:s14
+- id: bc-u4-rectilinear-motion-s15
+  rev: 1
+  difficulty: hard
+  est_seconds: 100
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: paragraph
+    text: A particle moves along the \(x\)-axis with position \(x(t) = 2t^{3} - 15t^{2} + kt\) for \(t \ge 0\), where \(k\) is a constant.
+  - type: paragraph
+    text: What is the least value of \(k\) for which the particle never moves to the left?
+  answer:
+    kind: numeric
+    accept:
+    - '37.5'
+    tolerance: null
+    entry: plain
+    unit: null
+    near:
+    - value: '0'
+      feedback: 'This looks only at the start, \(v(0) = k\). The velocity is least at \(t = \frac{5}{2}\).'
+    - value: '28.125'
+      feedback: 'This keeps the particle from going left of the origin. Moving left is about the sign of \(v\).'
+      trap: wrong-derivative
+    - value: '-37.5'
+      feedback: '\(v(\frac{5}{2}) = k - \frac{75}{2}\), so \(k\) must be at least 37.5.'
+      trap: sign-reading
+  explanation:
+  - type: paragraph
+    text: 'The velocity \(6t^{2} - 30t + k\) is least at \(t = \frac{5}{2}\), where it is \(k - 37.5\). It is never negative when \(k \ge 37.5\).'
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: machine
+    hook: bc.u4_rectilinear_motion:s15

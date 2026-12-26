@@ -128,3 +128,31 @@ reviews:
   agrees: true
   note: 'level: medium; product rule gives h''''=2f+4xf''+x^2f'''' at x=4; no unclear wording.'
   ruling: null
+- item: bc-u3-higher-order-s07
+  rev: 1
+  hash: c4d8d30b5400d9bf8e80047e820b7b611f8ec56a5cf9d7463c1f7a21d74439a8
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium; equal second derivatives mean their difference has second derivative zero, so
+    it is linear mx+b.'
+  ruling: null
+- item: bc-u3-higher-order-s09
+  rev: 1
+  hash: b11306546cd8f210e87ca8fa87c34a10e08fb0e80612639c95a47677ee0408ac
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: true
+  note: 'level: easy; e^-x has second derivative e^-x while its first derivative is -e^-x.'
+  ruling: null
+- item: bc-u3-higher-order-s11
+  rev: 1
+  hash: b45b79d93affdc6907af2995f9c89ad8937e477dfbb167b975bcf04222a56ca9
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium; differentiating 2ff'' gives 2(f'')²+2ff'''', so the missing term is 2(f'')².'
+  ruling: null

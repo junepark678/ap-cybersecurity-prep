@@ -101,3 +101,62 @@ reviews:
   agrees: true
   note: 'level: easy; constant speed is sqrt(144 + 81) = 15 over an interval of length 3.'
   ruling: null
+- item: bc-u9-parametric-arc-length-s10
+  rev: 1
+  hash: 417e7fc02774b449cfdbe753c0afc2d1106944d7408dd0485f6fbe6c2b837338
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: medium; no second option is defensible. From |x′|≤3 and |y′|≤4, speed √(x′²+y′²)≤5, so length
+    over a time interval of length 2 is at most 10. Option A's claimed bound of 14 is not the smallest
+    certain bound.
+  ruling: null
+- item: bc-u9-parametric-arc-length-s13
+  rev: 1
+  hash: 9de6979e46f61a2774b52f1217d5d4fa3e8b86d38d42f46cd56c938e73804a79
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: easy; no second option is defensible. x′=−sin(2t), y′=sin(2t), so the integral is √2∫₀^π|sin(2t)|dt=2√2;
+    the point traverses the segment twice.
+  ruling: null
+- item: bc-u9-parametric-arc-length-s06
+  rev: 1
+  hash: dfea03b8cfa850d1b4d9ba239bb9023bc4f66afd874b0ec8170fd294213d9b1b
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium; the speed for x = t² and y = 3t is sqrt(4t² + 9), matching the integral; no second
+    option fits.'
+  ruling: null
+- item: bc-u9-parametric-arc-length-s08
+  rev: 1
+  hash: 28234f4e3b1fb95b1fb7eb3c2ddbd12ec07e3a6c9d35b44960b777bc426b1dbe
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: easy; scaling both coordinates by 3 scales every distance and the curve length by 3.'
+  ruling: null
+- item: bc-u9-parametric-arc-length-s11
+  rev: 1
+  hash: a42d5fc899706a9e3f026f561d286815786f43118de2a047f4aa856573c0bc8b
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium; setting u = t/2 makes (x, y) = (2u, 4u²) on 0 ≤ u ≤ 1, the same trace once.'
+  ruling: null
+- item: bc-u9-parametric-arc-length-s15
+  rev: 1
+  hash: 0150a8aa30f4c49a9277a2e43794ce0e200d26d9c9f076f9cdbd165d205d6c5d
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: hard; the loop runs from t = −sqrt(3) to t = sqrt(3), with speed sqrt(4t² + (3t² − 3)²);
+    options A and D duplicate a half-loop integral, and A also has the wrong y′.'
+  ruling: null

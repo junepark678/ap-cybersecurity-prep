@@ -58,3 +58,100 @@ traps:
     right: 'Keep it: the bottom is then 1 plus the size of the ratio.'
 checks: [bc-u10-geometric-s03, bc-u10-geometric-s02]
 see_also: []
+'more':
+- 'level': 'easy'
+  'prompt':
+  - 'type': 'paragraph'
+    'text': 'Which of these series has a sum?'
+  - 'type': 'paragraph'
+    'text': '1. \(\sum_{n=0}^{\infty} \left(-\dfrac{4}{5}\right)^{n}\)'
+  - 'type': 'paragraph'
+    'text': '2. \(\sum_{n=0}^{\infty} \left(\dfrac{5}{4}\right)^{n}\)'
+  - 'type': 'paragraph'
+    'text': '3. \(\sum_{n=0}^{\infty} (-1)^{n}\)'
+  - 'type': 'paragraph'
+    'text': '4. \(\sum_{n=0}^{\infty} \left(\dfrac{\pi}{3}\right)^{n}\)'
+  'steps':
+  - 'do':
+    - 'type': 'paragraph'
+      'text': 'Read each ratio: \(-\dfrac{4}{5}\), \(\dfrac{5}{4}\), \(-1\) and \(\dfrac{\pi}{3}\).'
+    'why': 'Only the size of the ratio matters.'
+  - 'do':
+    - 'type': 'paragraph'
+      'text': 'Only the first is below 1 in size: choice 1.'
+    'why': 'Choice 2 and choice 4 have ratios above 1, and in choice 3 the ratio −1 gives the partial sums 1, 0, 1, 0.'
+  'answer':
+  - 'type': 'paragraph'
+    'text': 'Choice 1.'
+- 'level': 'medium'
+  'prompt':
+  - 'type': 'paragraph'
+    'text': 'For \(\sum_{n=1}^{\infty} \left(\dfrac{1}{3}\right)^{n}\), what is the sum of the terms with odd \(n\)?'
+  - 'type': 'paragraph'
+    'text': '1. \(\dfrac{1}{2}\)'
+  - 'type': 'paragraph'
+    'text': '2. \(\dfrac{3}{8}\)'
+  - 'type': 'paragraph'
+    'text': '3. \(\dfrac{1}{4}\)'
+  - 'type': 'paragraph'
+    'text': '4. \(\dfrac{1}{8}\)'
+  'steps':
+  - 'do':
+    - 'type': 'paragraph'
+      'text': 'The odd terms are \(\dfrac{1}{3}, \dfrac{1}{27}, \dots\), with ratio \(\dfrac{1}{9}\).'
+    'why': 'Every second term of a geometric series is geometric, with ratio r².'
+  - 'do':
+    - 'type': 'paragraph'
+      'text': '\(\dfrac{1/3}{1 - 1/9} = \dfrac{3}{8}\): choice 2.'
+    'why': 'Choice 1 is the whole sum, choice 3 half of it, and choice 4 the even terms.'
+  'answer':
+  - 'type': 'paragraph'
+    'text': 'Choice 2.'
+- 'level': 'hard'
+  'prompt':
+  - 'type': 'paragraph'
+    'text': 'The sum of a geometric series that starts with its first term \(a \neq 0\) is 3 times \(a\). What is its ratio?'
+  - 'type': 'paragraph'
+    'text': '1. \(\dfrac{1}{3}\)'
+  - 'type': 'paragraph'
+    'text': '2. \(\dfrac{3}{4}\)'
+  - 'type': 'paragraph'
+    'text': '3. \(\dfrac{2}{3}\)'
+  - 'type': 'paragraph'
+    'text': '4. \(-2\)'
+  'steps':
+  - 'do':
+    - 'type': 'paragraph'
+      'text': '\(\dfrac{a}{1 - r} = 3a\).'
+    'why': 'Write the sum with a and r.'
+  - 'do':
+    - 'type': 'paragraph'
+      'text': '\(1 - r = \dfrac{1}{3}\), so \(r = \dfrac{2}{3}\): choice 3.'
+    'why': 'Choice 1 takes 1 − r for r, choice 2 takes 3a for what comes after the first term alone, and choice 4 has a ratio too large in size.'
+  'answer':
+  - 'type': 'paragraph'
+    'text': 'Choice 3.'
+- 'level': 'hard'
+  'prompt':
+  - 'type': 'paragraph'
+    'text': 'Each circle in a chain has half the radius of the one before, and the first has radius 1. What is the total area of all of them?'
+  - 'type': 'paragraph'
+    'text': '1. \(2\pi\)'
+  - 'type': 'paragraph'
+    'text': '2. \(\dfrac{8\pi}{7}\)'
+  - 'type': 'paragraph'
+    'text': '3. \(4\pi\)'
+  - 'type': 'paragraph'
+    'text': '4. \(\dfrac{4\pi}{3}\)'
+  'steps':
+  - 'do':
+    - 'type': 'paragraph'
+      'text': 'The radius halves, so the area is divided by 4 each time.'
+    'why': 'Areas go with the square of the radius.'
+  - 'do':
+    - 'type': 'paragraph'
+      'text': '\(\dfrac{\pi}{1 - 1/4} = \dfrac{4\pi}{3}\): choice 4.'
+    'why': 'Choice 1 uses the ratio of the radii, choice 2 divides by 8 as for volumes, and choice 3 multiplies by 4.'
+  'answer':
+  - 'type': 'paragraph'
+    'text': 'Choice 4.'

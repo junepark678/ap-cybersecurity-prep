@@ -1,0 +1,684 @@
+schema_version: 1
+skill: bc-u8-area
+reviews:
+- item: bc-u8-area-t1h-007
+  rev: 1
+  hash: 0b1985d076f96b3e8c9b536c496443c3dbedca85c785fa20c222c58f2ed2142c
+  author: sonnet-5.6
+  solver: luna
+  given: 55/3
+  agrees: true
+  note: 'level: medium; split at x=3,4 where the curves switch order.'
+  ruling: null
+- item: bc-u8-area-t1h-019
+  rev: 1
+  hash: 30787459ec7db3eeb98657dedf66963a72bc035e26b4eb55b08873cb3c0d65e7
+  author: sonnet-5.6
+  solver: luna
+  given: '55'
+  agrees: true
+  note: 'level: easy; split at x=1, outside root x=-3 is irrelevant.'
+  ruling: null
+- item: bc-u8-area-t1h-023
+  rev: 1
+  hash: 8d9a008b0f98b973655774460fe43127c20c736229c7546894dd97c4cec375a7
+  author: sonnet-5.6
+  solver: luna
+  given: 38/3
+  agrees: true
+  note: 'level: easy; split at x=2, outside root x=-4 is irrelevant.'
+  ruling: null
+- item: bc-u8-area-t1h-022
+  rev: 1
+  hash: 0da84556d7aa00202e0a7a43db9de802dfa9a37d9ae9cba3b238888218e786b7
+  author: sonnet-5.6
+  solver: luna
+  given: 125/2
+  agrees: true
+  note: 'level: easy; split at x=5, outside root x=-2 is irrelevant.'
+  ruling: null
+- item: bc-u8-area-t1h-030
+  rev: 1
+  hash: abc8b4929ae34c6161191e9b2d0f76333c992c09678c9c1a3b2431230b6cc8a0
+  author: sonnet-5.6
+  solver: luna
+  given: 131/6
+  agrees: true
+  note: 'level: medium; split at x=2,5 and add both signed regions.'
+  ruling: null
+- item: bc-u8-area-t1h-018
+  rev: 1
+  hash: 281dbc9a97049092ec436e02bc616810fc660b9f420e42615af5014a131636a6
+  author: sonnet-5.6
+  solver: luna
+  given: 233/6
+  agrees: true
+  note: 'level: easy; split at x=2, outside root x=-3 is irrelevant.'
+  ruling: null
+- item: bc-u8-area-t1h-025
+  rev: 1
+  hash: 5ac5d63c3008435287d71d4e400b6d8e6d515fc526c3f946b71b888d06a69736
+  author: sonnet-5.6
+  solver: luna
+  given: '12'
+  agrees: true
+  note: 'level: easy; split at x=2, outside root x=-1 is irrelevant.'
+  ruling: null
+- item: bc-u8-area-t1h-026
+  rev: 1
+  hash: 2fb537cdb57de4982b15bcf071bbf9cb5c3d0c233945fcbf166db440e5ed2b52
+  author: sonnet-5.6
+  solver: luna
+  given: 347/6
+  agrees: true
+  note: 'level: medium; split at x=6, outside root x=-1 is irrelevant.'
+  ruling: null
+- item: bc-u8-area-t1h-002
+  rev: 1
+  hash: 23c127ef9db480e79c334e201beecabbd834a7e67542a6893fb04afe9c503ce0
+  author: sonnet-5.6
+  solver: luna
+  given: '26'
+  agrees: true
+  note: 'level: medium; split at x=2,4 and integrate absolute difference.'
+  ruling: null
+- item: bc-u8-area-t1h-013
+  rev: 1
+  hash: 969c50f2dbcb24e9d6331381d789a17611b670e289042646d7e082ec798d2720
+  author: sonnet-5.6
+  solver: luna
+  given: 266/3
+  agrees: true
+  note: 'level: easy; split at x=5, outside root x=-5 is irrelevant.'
+  ruling: null
+- item: bc-u8-area-t1h-020
+  rev: 1
+  hash: e4e15a9191f4f65ccd3023dc213a815f7781c212ba4409e26b9337ab94634f60
+  author: sonnet-5.6
+  solver: luna
+  given: 52/3
+  agrees: true
+  note: 'level: medium; split at positive root sqrt(7)-2; equivalent exact form is (28*sqrt(7)-14)/3.'
+  ruling: null
+- item: bc-u8-area-t1h-029
+  rev: 1
+  hash: 488b1545aae871935b9a7daf3672f56003d2a1415ae1ce12be9f688e12dca0ee
+  author: sonnet-5.6
+  solver: luna
+  given: 37/3
+  agrees: true
+  note: 'level: easy; curves meet at x=1 and are otherwise ordered on [0,3].'
+  ruling: null
+- item: bc-u8-area-t1h-015
+  rev: 1
+  hash: 9c6f0ca494deea6b5af5167f9ed26f1f362f367946c691a11eed42de5327d474
+  author: sonnet-5.6
+  solver: luna
+  given: '15'
+  agrees: true
+  note: 'level: medium; split at x=2,5 and add both regions.'
+  ruling: null
+- item: bc-u8-area-t1h-014
+  rev: 1
+  hash: 3edced55b6d59393231b2f023f80ecf653c79c53e653fea63bd4472abaf652b9
+  author: sonnet-5.6
+  solver: luna
+  given: 44/3
+  agrees: true
+  note: 'level: medium; split at x=2,4 and add both regions.'
+  ruling: null
+- item: bc-u8-area-t1h-017
+  rev: 1
+  hash: 3b84cbbd1ac3af65a80e50d5bbbed9cb14e230966c602fdb309eddcecfd7a322
+  author: sonnet-5.6
+  solver: luna
+  given: 281/2
+  agrees: true
+  note: 'level: medium; split at x=2, outside root x=-5 is irrelevant.'
+  ruling: null
+- item: bc-u8-area-t1h-028
+  rev: 1
+  hash: cee641f8b707c6088ed9a546d43c33f4824f4503f248b54f83ddcb9b1f64449f
+  author: sonnet-5.6
+  solver: luna
+  given: 119/6
+  agrees: true
+  note: 'level: medium; split at x=1, outside root x=-6 is irrelevant.'
+  ruling: null
+- item: bc-u8-area-t1h-009
+  rev: 1
+  hash: 601523fb7b75b007a7208e9141c0eec63244ef49a059a22dc5f5a927a471bc0b
+  author: sonnet-5.6
+  solver: luna
+  given: 29/2
+  agrees: true
+  note: 'level: medium; split at x=1, outside root x=2 is irrelevant.'
+  ruling: null
+- item: bc-u8-area-t1h-004
+  rev: 1
+  hash: d0c785b683eb1aaa565982b44bb6fb1dd50d531da9f9212aa527d35517c7213d
+  author: sonnet-5.6
+  solver: luna
+  given: 49/6
+  agrees: true
+  note: 'level: medium; split at x=1, outside root x=-5 is irrelevant.'
+  ruling: null
+- item: bc-u8-area-t1h-008
+  rev: 1
+  hash: 7e3b9b3a7bc9e8c28e1cd5e3d55051209e86aa269bb1ca16bfdee91f7ed10339
+  author: sonnet-5.6
+  solver: luna
+  given: 29/2
+  agrees: true
+  note: 'level: medium; split at x=3,4 and add all three absolute regions.'
+  ruling: null
+- item: bc-u8-area-t1h-016
+  rev: 1
+  hash: 8d6774e238d6a8d11640f27b1b7f46c25239f87ed898f81ff905b07ee4c1fe91
+  author: sonnet-5.6
+  solver: luna
+  given: 437/3
+  agrees: true
+  note: 'level: medium; split at x=1, outside root x=-3 is irrelevant.'
+  ruling: null
+- item: bc-u8-area-t1h-011
+  rev: 1
+  hash: c54667cbf873783f70dcbbab60f63438c9e2883ba8f4c24ad3bb703d787e1a87
+  author: sonnet-5.6
+  solver: luna
+  given: 262/3
+  agrees: true
+  note: 'level: medium; split at x=3, where the difference is x^2-9.'
+  ruling: null
+- item: bc-u8-area-t1h-010
+  rev: 1
+  hash: 9c2d178fc549e0cf3834aab65f061420020f26da6b143a1f957f389055d1a2e9
+  author: sonnet-5.6
+  solver: luna
+  given: 34/3
+  agrees: true
+  note: 'level: medium; split at x=3, outside root x=-1 is irrelevant.'
+  ruling: null
+- item: bc-u8-area-t1h-024
+  rev: 1
+  hash: 708773b8294d35aa886f606216df9ad97769e1dfaf910641499dbc714891cb73
+  author: sonnet-5.6
+  solver: luna
+  given: '26'
+  agrees: true
+  note: 'level: medium; split at x=3,5 and add both regions.'
+  ruling: null
+- item: bc-u8-area-t1h-003
+  rev: 1
+  hash: d5ef04faba0ea49d105bb9d52aabf9db6486dd073ab40752144e36abe493cca6
+  author: sonnet-5.6
+  solver: luna
+  given: '16'
+  agrees: true
+  note: 'level: medium; split at x=2, outside root x=-2 is irrelevant.'
+  ruling: null
+- item: bc-u8-area-t1h-027
+  rev: 1
+  hash: 4b58fc2acd5827bda2d8b7d4ce0ff7dd459df24faa6b2206f42a5205c8f4898d
+  author: sonnet-5.6
+  solver: luna
+  given: 17/3
+  agrees: true
+  note: 'level: medium; split at x=2,3 and add both regions.'
+  ruling: null
+- item: bc-u8-area-t1h-001
+  rev: 1
+  hash: ee77e1526fd0c918112c241af309925a60bdc5f04fdf11dd12b36d695513f11c
+  author: sonnet-5.6
+  solver: luna
+  given: '32'
+  agrees: true
+  note: 'level: hard; intersections -2,0,2 enclose two lobes, each area 16.'
+  ruling: null
+- item: bc-u8-area-t1m-008
+  rev: 1
+  hash: 74e4a0b4c362e42e2f189e2028d294f8d669ee8d82a5f31e75e9c258c9d94f6a
+  author: sonnet-5.6
+  solver: luna
+  given: '106'
+  agrees: true
+  note: 'level: medium; split at x=5 where x^2+6=31.'
+  ruling: null
+- item: bc-u8-area-t1m-020
+  rev: 1
+  hash: f22c5cb4e0719e2d319f25c16807149ec37b6636ef0f3a84c367053085c176a0
+  author: sonnet-5.6
+  solver: luna
+  given: 404/3
+  agrees: true
+  note: 'level: medium; split at x=3 where x^2+5=14.'
+  ruling: null
+- item: bc-u8-area-t1m-021
+  rev: 1
+  hash: 7bd77f2c37dea18032f8eccecb32cea21954ff4a09147499c284f836bcecf802
+  author: sonnet-5.6
+  solver: luna
+  given: '128'
+  agrees: true
+  note: 'level: medium; split at x=4 where x^2=16.'
+  ruling: null
+- item: bc-u8-area-t1m-037
+  rev: 1
+  hash: 33d8fd2e8a422d94bbeee3157fc7067ab4be5d1434666d85eabf4076516be69c
+  author: sonnet-5.6
+  solver: luna
+  given: 172/3
+  agrees: false
+  note: 'level: medium; split at x=1 where x^2=1.'
+  ruling:
+    by: opus-5.6
+    verdict: keep
+    why: The parts are 2/3 on [0, 1] and (72 - 6) - (1/3 - 1) = 200/3 on [1, 6], together 202/3. The solver
+      split at the right place and made an arithmetic slip.
+- item: bc-u8-area-t1m-036
+  rev: 1
+  hash: 491f35b1f1b4aac80d9e17cdaeb5912e542d4cb769d0dc7bd65de6c05f1cc054
+  author: sonnet-5.6
+  solver: luna
+  given: 9/2
+  agrees: true
+  note: 'level: easy; integrate horizontal width 3y-y^2 from y=0 to 3.'
+  ruling: null
+- item: bc-u8-area-t1m-016
+  rev: 1
+  hash: ee2e3c68bd830efa961068d54d877082d9398b242ad48dcee2b3d59efd8750ff
+  author: sonnet-5.6
+  solver: luna
+  given: 4/3
+  agrees: true
+  note: 'level: easy; integrate horizontal width 2y-y^2 from y=0 to 2.'
+  ruling: null
+- item: bc-u8-area-t1m-025
+  rev: 1
+  hash: 848951b27ea3a34c15c7991ed11612788523457132dbb0513013c05cdfc11565
+  author: sonnet-5.6
+  solver: luna
+  given: 32/3
+  agrees: true
+  note: 'level: medium; intersections y=-3,1 set the horizontal limits.'
+  ruling: null
+- item: bc-u8-area-t1m-012
+  rev: 1
+  hash: 66282e66137dee54fd29aef59d12dd30a1fa949b444b5e3536481da8af9771f2
+  author: sonnet-5.6
+  solver: luna
+  given: 9/2
+  agrees: true
+  note: 'level: medium; intersections y=1,4 set the horizontal limits.'
+  ruling: null
+- item: bc-u8-area-t1m-011
+  rev: 1
+  hash: d422095be41d8add6f5c87fb1d1750a13f20ee24d443b064a817a35ea15a7385
+  author: sonnet-5.6
+  solver: luna
+  given: 32/3
+  agrees: true
+  note: 'level: medium; intersections y=1,5 set the horizontal limits.'
+  ruling: null
+- item: bc-u8-area-t1m-029
+  rev: 1
+  hash: ccf45b25e0e933269109de1766838d87397917cbb3fdbb1b3173049d69e81bbd
+  author: sonnet-5.6
+  solver: luna
+  given: 32/3
+  agrees: true
+  note: 'level: medium; intersections y=-1,3 set the horizontal limits.'
+  ruling: null
+- item: bc-u8-area-t1m-004
+  rev: 1
+  hash: b894d15ab04f56863a37f8ec7a6b5cc33bbe3e21c0ea6476b99f1023eb2438ed
+  author: sonnet-5.6
+  solver: luna
+  given: '4'
+  agrees: true
+  note: 'level: medium; intersections x=1,3 bound the enclosed region.'
+  ruling: null
+- item: bc-u8-area-t1m-035
+  rev: 1
+  hash: df49554badc2947bf74053711c6c51f1a33fab9c81f8ccc79e1c8a569a7bc364
+  author: sonnet-5.6
+  solver: luna
+  given: '32'
+  agrees: true
+  note: 'level: medium; intersections x=-3,1 bound the enclosed region.'
+  ruling: null
+- item: bc-u8-area-t1m-017
+  rev: 1
+  hash: e4e0f5ebd065b8b2919a9ce1f4cb96d48668295a57dbfe9b7d0c0e48704cd5e2
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: true
+  note: 'level: easy; f-g=x^2-4x is positive on (4,7), so A matches.'
+  ruling: null
+- item: bc-u8-area-t1m-006
+  rev: 1
+  hash: c9a48a46d1a037585711b9604e003a8167e34a2486181d400ff7be0fe6cb3e44
+  author: sonnet-5.6
+  solver: luna
+  given: d
+  agrees: true
+  note: 'level: easy; g-f=3x-x^2 is positive on (0,3), so B matches.'
+  ruling: null
+- item: bc-u8-area-t1m-040
+  rev: 1
+  hash: 9f0043760978e0de405feb0c02956dd849eaff1159d7af0a5e4f4943edefbef5
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: true
+  note: 'level: medium; the requested signed difference is integral of g-f over all [0,9], so C.'
+  ruling: null
+- item: bc-u8-area-t1m-023
+  rev: 1
+  hash: 44b616ee8b4fc834e5d3893db7a4c423ef94b5c687a85ca48616b4bce1702260
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium; split total area at intersection x=7, so C.'
+  ruling: null
+- item: bc-u8-area-t1e-025
+  rev: 1
+  hash: 02d9ed2cc661897a07466e53767f047a4a512cd2e6689783d792f7bd11998cb4
+  author: sonnet-5.6
+  solver: luna
+  given: 32/3
+  agrees: true
+  note: 'level: medium; meet at x=-3,1; parabola above line between them; same enclosed-area task as t1e-027
+    with other numbers.'
+  ruling: null
+- item: bc-u8-area-t1e-027
+  rev: 1
+  hash: 1078786ce1172914720741956e36ba51252c9be215ff2901b125ed87694b715f
+  author: sonnet-5.6
+  solver: luna
+  given: 9/2
+  agrees: true
+  note: 'level: medium; meet at x=-3,0; parabola above line between them; same enclosed-area task as t1e-025
+    with other numbers.'
+  ruling: null
+- item: bc-u8-area-t1e-029
+  rev: 1
+  hash: fcb87a3a8b6355972efc11dab46cab963b8022b46ced1b6b445c71dd11adf8b5
+  author: sonnet-5.6
+  solver: luna
+  given: 4/3
+  agrees: true
+  note: 'level: medium; meet at x=-1,1; horizontal y=-1 above parabola between them; same enclosed-area
+    setup as t1e-024 with other numbers.'
+  ruling: null
+- item: bc-u8-area-t1e-014
+  rev: 1
+  hash: 1dd705b5241564143eed32ad8c2944822647bc81a74a31455ad0ae011280b460
+  author: sonnet-5.6
+  solver: luna
+  given: '36'
+  agrees: true
+  note: 'level: medium; meet at x=1,7; parabola above line between them; same enclosed-area task as t1e-017
+    with other numbers.'
+  ruling: null
+- item: bc-u8-area-t1e-017
+  rev: 1
+  hash: 27a16f4880f6dbda076d92b59435a242bf76dd1c6cffa27cedebb2f7f3f44079
+  author: sonnet-5.6
+  solver: luna
+  given: 32/3
+  agrees: true
+  note: 'level: medium; meet at x=1,5; parabola above line between them; same enclosed-area task as t1e-014
+    with other numbers.'
+  ruling: null
+- item: bc-u8-area-t1e-019
+  rev: 1
+  hash: 82830bcf610b96be19a07065ca910930c1d2e033849cbcc4ffb0c2e3ae8cbd2a
+  author: sonnet-5.6
+  solver: luna
+  given: 32/3
+  agrees: true
+  note: 'level: medium; meet at x=-1,3; parabola above line between them; same enclosed-area task as t1e-025
+    with other numbers.'
+  ruling: null
+- item: bc-u8-area-t1e-002
+  rev: 1
+  hash: 8c99e41d5870ce0df3556b3cb30423c23974b652f355fe1636b0b8fe4c62a37f
+  author: sonnet-5.6
+  solver: luna
+  given: 9/2
+  agrees: true
+  note: 'level: medium; meet at x=-2,1; parabola above line between them; same enclosed-area task as t1e-027
+    with other numbers.'
+  ruling: null
+- item: bc-u8-area-t1e-040
+  rev: 1
+  hash: 609ec853da99266e3c939904c28ea30aa75ac123dc79c54951ea89c1ce256e17
+  author: sonnet-5.6
+  solver: luna
+  given: 125/6
+  agrees: true
+  note: 'level: medium; meet at x=-3,2; parabola above line between them; same enclosed-area task as t1e-027
+    with other numbers.'
+  ruling: null
+- item: bc-u8-area-t1e-024
+  rev: 1
+  hash: d3b5b020a154d9ba42c9ad42292c299916b3058cb6d3bd22f1f71fb4a110620e
+  author: sonnet-5.6
+  solver: luna
+  given: 32/3
+  agrees: true
+  note: 'level: medium; meet at x=-2,2; horizontal y=4 above parabola between them; same enclosed-area
+    setup as t1e-029 with other numbers.'
+  ruling: null
+- item: bc-u8-area-t1e-035
+  rev: 1
+  hash: ea3ab878631346cc1fdf11cac836be0bf9d820973a0ae67b67e0413af1035cea
+  author: sonnet-5.6
+  solver: luna
+  given: '36'
+  agrees: true
+  note: 'level: medium; meet at x=-2,4; line above parabola between them; same enclosed-area task as t1e-036
+    with other numbers.'
+  ruling: null
+- item: bc-u8-area-t1e-036
+  rev: 1
+  hash: 1e1c684022aa3f0304f8866be3bcaf101d5b4d6bc98a18e47cc6279af061ea92
+  author: sonnet-5.6
+  solver: luna
+  given: 32/3
+  agrees: true
+  note: 'level: medium; meet at x=-1,3; line above parabola between them; same enclosed-area task as t1e-035
+    with other numbers.'
+  ruling: null
+- item: bc-u8-area-t1e-037
+  rev: 1
+  hash: 571331298c0dcd498923cdb67cc6247b7424d457764542e9ef6f0a0b9a804d9c
+  author: sonnet-5.6
+  solver: luna
+  given: '36'
+  agrees: true
+  note: 'level: medium; meet at x=1,7; line above parabola between them; same enclosed-area task as t1e-035
+    with other numbers.'
+  ruling: null
+- item: bc-u8-area-t1e-034
+  rev: 1
+  hash: 7d6c425df0d7b49acd690e0854e94b0988e05ece88d03ef0ec2548fc1c15b2e3
+  author: sonnet-5.6
+  solver: luna
+  given: '36'
+  agrees: true
+  note: 'level: medium; meet at x=0,6; line above parabola between them; same enclosed-area task as t1e-028
+    with other numbers.'
+  ruling: null
+- item: bc-u8-area-t1e-028
+  rev: 1
+  hash: e2f7094d83b3f0a2ab4c33e9ed25d4271158bba787a12fc63f034a8b2eba60a4
+  author: sonnet-5.6
+  solver: luna
+  given: 125/6
+  agrees: true
+  note: 'level: medium; meet at x=0,5; line above parabola between them; same enclosed-area task as t1e-034
+    with other numbers.'
+  ruling: null
+- item: bc-u8-area-t1e-012
+  rev: 1
+  hash: 0e607fb3a5b2cabf1b7917f6f30e5d083dbdb0066e7e861aa3594a0bc2267655
+  author: sonnet-5.6
+  solver: luna
+  given: 32/3
+  agrees: true
+  note: 'level: medium; meet at x=-3,1; line above parabola between them; same enclosed-area task as t1e-035
+    with other numbers.'
+  ruling: null
+- item: bc-u8-area-t1e-016
+  rev: 1
+  hash: cf6e31623c2fa89856ef724b29b5ca4bbd8f94400a3239e0549784289a52ba2a
+  author: sonnet-5.6
+  solver: luna
+  given: 9/2
+  agrees: true
+  note: 'level: medium; meet at x=-3,0; parabola above line between them; same enclosed-area task as t1e-027
+    with other numbers.'
+  ruling: null
+- item: bc-u8-area-t1e-021
+  rev: 1
+  hash: 7192b51b5c2b77874b51723b35e6d4c7fe764ce0429f10c855ca209b0704bca2
+  author: sonnet-5.6
+  solver: luna
+  given: 9/2
+  agrees: true
+  note: 'level: medium; meet at x=-1,2; line above parabola between them; same enclosed-area task as t1e-027
+    with other numbers.'
+  ruling: null
+- item: bc-u8-area-t1e-031
+  rev: 1
+  hash: 22a54ae56acbcd29152300455f338e57cbe6389ffafbe7d002375bb730787458
+  author: sonnet-5.6
+  solver: luna
+  given: 343/6
+  agrees: true
+  note: 'level: medium; meet at x=-3,4; line above parabola between them; same enclosed-area task as t1e-035
+    with other numbers.'
+  ruling: null
+- item: bc-u8-area-t1e-010
+  rev: 1
+  hash: 86c36798a51d32421e666fa208fae0a9125ff8633c39b236e84fc7268e3f2dc9
+  author: sonnet-5.6
+  solver: luna
+  given: '234'
+  agrees: true
+  note: 'level: medium; meet at x=6 in the first quadrant; horizontal y=66 is above the curve from x=0
+    to 6; same y-axis-bounded setup as t1e-026 with other numbers.'
+  ruling: null
+- item: bc-u8-area-t1e-026
+  rev: 1
+  hash: f8787e77c7814986ab2ac8927c4ec3e61091f921db6c5a7009f2f4a21a2a49ee
+  author: sonnet-5.6
+  solver: luna
+  given: 248/3
+  agrees: true
+  note: 'level: medium; meet at x=4 in the first quadrant; horizontal y=36 is above the curve from x=0
+    to 4; same y-axis-bounded setup as t1e-010 with other numbers.'
+  ruling: null
+- item: bc-u8-area-t1e-033
+  rev: 1
+  hash: 4155a98a6e7483a03a014c7c767c6831c4906d78cc410cf72837648c86ba450d
+  author: sonnet-5.6
+  solver: luna
+  given: 45/2
+  agrees: true
+  note: 'level: medium; meet at x=3 in the first quadrant; horizontal y=12 is above the curve from x=0
+    to 3; same y-axis-bounded setup as t1e-007 with other numbers.'
+  ruling: null
+- item: bc-u8-area-t1e-007
+  rev: 1
+  hash: eb3873cdd6ae9e92fde5938804f58fb5269eb4ef04d1bff0c490749f6552e74b
+  author: sonnet-5.6
+  solver: luna
+  given: 152/3
+  agrees: true
+  note: 'level: medium; meet at x=4 in the first quadrant; horizontal y=20 is above the curve from x=0
+    to 4; same y-axis-bounded setup as t1e-033 with other numbers.'
+  ruling: null
+- item: bc-u8-area-t1e-001
+  rev: 1
+  hash: cfdb16eca3f3df93689e268b8eeef81b11d59f2482d88d703452226945b06f7a
+  author: sonnet-5.6
+  solver: luna
+  given: 16/3
+  agrees: true
+  note: 'level: medium; meet at x=2 in the first quadrant; y=4 is above y=x² from x=0 to 2; same enclosed-area
+    setup as t1e-024 with other bounds.'
+  ruling: null
+- item: bc-u8-area-t1m-014
+  rev: 1
+  hash: 303f7e2240e561490c8dd317e4ba73d631806612d2509c2ad40aa8e8f065c6ae
+  author: sonnet-5.6
+  solver: luna
+  given: '32'
+  agrees: true
+  note: 'level: medium; meet at x=-2,2; first downward parabola is above the upward parabola between them;
+    same quadratic-enclosure task as t1m-029 with other numbers.'
+  ruling: null
+- item: bc-u8-area-t1m-003
+  rev: 1
+  hash: 805eace999c541f7f79391d76b5df2a92958978520186aefc2dc12a8b23bf72e
+  author: sonnet-5.6
+  solver: luna
+  given: 64/3
+  agrees: true
+  note: 'level: medium; meet at x=0,4; first downward parabola is above the upward parabola between them;
+    same quadratic-enclosure task as t1m-038 with other numbers.'
+  ruling: null
+- item: bc-u8-area-t1m-030
+  rev: 1
+  hash: 5c13b3034201e1e8f857c6047717e77d262dc23800edf47e564277c95385cbe9
+  author: sonnet-5.6
+  solver: luna
+  given: 8/3
+  agrees: true
+  note: 'level: medium; meet at x=2,4; first downward parabola is above the upward parabola between them;
+    same quadratic-enclosure task as t1m-036 with other numbers.'
+  ruling: null
+- item: bc-u8-area-t1m-005
+  rev: 1
+  hash: a31f98f0ca005df02a9a9a4e43495df17d5d4d3e4f763709ed9fbf16142a74b2
+  author: sonnet-5.6
+  solver: luna
+  given: 8/3
+  agrees: true
+  note: 'level: medium; meet at x=-2,0; second downward parabola is above the first upward parabola between
+    them; same quadratic-enclosure task as t1m-016 with other numbers.'
+  ruling: null
+- item: bc-u8-area-t1m-031
+  rev: 1
+  hash: 567fa51fba8f1480d459d0e0b13155877fc3597a683a167ab38b3059e1e09616
+  author: sonnet-5.6
+  solver: luna
+  given: 125/2
+  agrees: true
+  note: 'level: medium; meet at x=1,6; second downward parabola is above the first upward parabola between
+    them; same quadratic-enclosure task as t1m-027 with other numbers.'
+  ruling: null
+- item: bc-u8-area-t1m-019
+  rev: 1
+  hash: 1b655a5ae8b331c05062d1d2dafac362eb2079a27224ee0093cf368753b830a2
+  author: sonnet-5.6
+  solver: luna
+  given: 27/2
+  agrees: true
+  note: 'level: medium; meet at x=-3,0; second downward parabola is above the first upward parabola between
+    them; same quadratic-enclosure task as t1m-032 with other numbers.'
+  ruling: null
+- item: bc-u8-area-s05
+  rev: 1
+  hash: 9943216fdba82d1c94de9b0e873019cba19a00d9e08a077f0ad48f4c464a7dfb
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: easy; integrate the pointwise vertical distance |f−g| across 0≤x≤6; no extra domain ambiguity.'
+  ruling: null

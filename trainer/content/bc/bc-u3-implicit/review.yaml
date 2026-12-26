@@ -113,3 +113,52 @@ reviews:
   agrees: true
   note: 'level: medium; x=-3 gives y=5 as the positive point, then y''=-(2x+y)/(x+2y)=1/7.'
   ruling: null
+- item: bc-u3-implicit-s13
+  rev: 1
+  hash: 223393df8519baeaad38b8b129a1b9cef49fe89a43d76d446b6efc7218513ea4
+  author: sonnet-5.6
+  solver: luna
+  given: '4'
+  agrees: true
+  note: 'level: hard; y′=2x(1-x^2)/y is zero only at x=±1 with y=±1, giving four points; the origin has
+    nonhorizontal branch tangents.'
+  ruling: null
+- item: bc-u3-implicit-s06
+  rev: 1
+  hash: 0aedfe2fc18400c1e153de4ed637e3601358c27db64daab5604c97d15180f1c7
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: true
+  note: 'level: easy; y is a function of x, so differentiating y³ uses the chain rule and contributes
+    3y²y''.'
+  ruling: null
+- item: bc-u3-implicit-s07
+  rev: 1
+  hash: d4305d4555010ab97e9caf226c2c96c3085551300f5ec89bbcc7cc34809bd413
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium; differentiating the circle gives y''=-x/y, which is negative at P and positive
+    at Q and R; at S it is undefined.'
+  ruling: null
+- item: bc-u3-implicit-s08
+  rev: 1
+  hash: 2f2f70bb7efc9ce66c860994cbcc2e65f439f475b579877655cc6e7f6f9bd535
+  author: sonnet-5.6
+  solver: luna
+  given: d
+  agrees: true
+  note: 'level: easy; differentiating x²+y²=25 gives y''=-x/y wherever y≠0.'
+  ruling: null
+- item: bc-u3-implicit-s12
+  rev: 1
+  hash: 27dafb666485f588f0d21686338b130a394b3b106fad3533856f24615e94ded4
+  author: sonnet-5.6
+  solver: luna
+  given: d
+  agrees: true
+  note: 'level: medium; substituting (0,0) into the differentiated relation gives 0=0, which places no
+    condition on y''.'
+  ruling: null

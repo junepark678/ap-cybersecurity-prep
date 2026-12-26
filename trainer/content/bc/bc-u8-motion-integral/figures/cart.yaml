@@ -1,0 +1,33 @@
+schema_version: 1
+id: cart
+kind: function-graph
+x_title: t
+title: Velocity of a cart
+window:
+  x:
+  - 0
+  - 8
+  y:
+  - -4
+  - 4
+grid:
+  step: 1
+describe: vertices
+curves:
+- id: v
+  data:
+  - - 0
+    - 3
+  - - 2
+    - 3
+  - - 4
+    - -3
+  - - 7
+    - -3
+  - - 8
+    - 0
+  label:
+    text: y = v(t)
+    x: '0.3'
+    y: '3.4'
+    anchor: start

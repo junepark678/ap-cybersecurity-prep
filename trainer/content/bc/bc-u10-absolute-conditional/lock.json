@@ -35,6 +35,30 @@
   "bc-u10-absolute-conditional-s09": {
    "hash": "069ba7c8588c6fa33b9f59800438d9d6b7d558c40d8dc4bf1ffce70ab199149f",
    "rev": 1
+  },
+  "bc-u10-absolute-conditional-s10": {
+   "hash": "d7002b482ad39173d2141dd758af2f21dd470a9e6b971905fcf553bc979b1a07",
+   "rev": 1
+  },
+  "bc-u10-absolute-conditional-s11": {
+   "hash": "279502498ffc61b29d52b4befeb256336973a212a61bb3b0dee4099ff9a7a584",
+   "rev": 1
+  },
+  "bc-u10-absolute-conditional-s12": {
+   "hash": "ab029b1690f64032c87af1871bf59b6b7ec4639d42965fea27ae3de1d978f44c",
+   "rev": 1
+  },
+  "bc-u10-absolute-conditional-s13": {
+   "hash": "780141ae4f11e891a1b0814d46c3531c98f1055d135cc33d73303069388af5a2",
+   "rev": 1
+  },
+  "bc-u10-absolute-conditional-s14": {
+   "hash": "bbbfd4d77e30fdacff19b49f49fc80df4d0accbb2017d4d1764ed7f368c6d9a5",
+   "rev": 1
+  },
+  "bc-u10-absolute-conditional-s15": {
+   "hash": "a65f01048face168f77b19bc5f59e2b6b4968a9533b176dcc49491ea60772ba6",
+   "rev": 1
   }
  },
  "schema_version": 1,

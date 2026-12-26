@@ -1,0 +1,70 @@
+schema_version: 1
+skill: bc-u8-net-change
+rev: 1
+title: Net change from a rate
+minutes: 4
+key_idea:
+- type: paragraph
+  text: 'The integral of a rate of change over an interval is the change in the amount: \(A(b) = A(a) + \int_{a}^{b} A''(t)\,dt\).'
+- type: paragraph
+  text: Read whether the question asks for an amount or a rate. With a rate in and a rate out, the amount changes at their difference, and it is largest or smallest at an end or where the two are equal.
+worked:
+- prompt:
+  - type: paragraph
+    text: A tank holds 40 liters, and water enters at \(2t\) liters per minute. How much does it hold at \(t = 5\)?
+  - type: paragraph
+    text: 1. 25
+  - type: paragraph
+    text: 2. 90
+  - type: paragraph
+    text: 3. 65
+  steps:
+  - do:
+    - type: paragraph
+      text: The water added is \(\int_{0}^{5} 2t\,dt = 25\).
+    why: Choice 1 stops here.
+  - do:
+    - type: paragraph
+      text: 'Add the 40 liters: \(65\).'
+    why: Choice 3, not 90, which takes the last rate, 10, for all five minutes.
+  answer:
+  - type: paragraph
+    text: 'Choice 3: 65.'
+- prompt:
+  - type: paragraph
+    text: Water enters at 8 and leaves at \(t\) liters per minute. When is the amount largest on \([0, 10]\)?
+  - type: paragraph
+    text: 1. 0
+  - type: paragraph
+    text: 2. 8
+  - type: paragraph
+    text: 3. 10
+  steps:
+  - do:
+    - type: paragraph
+      text: The amount changes at \(8 - t\), which is positive before 8 and negative after.
+    why: So the largest amount is at 8, not at an end.
+  - do:
+    - type: paragraph
+      text: The ends are lower.
+    why: That is choice 2.
+  answer:
+  - type: paragraph
+    text: 'Choice 2: 8.'
+traps:
+- id: initial-amount
+  wrong: Leaving out what was there at the start.
+  right: Add the change to the amount at the known time.
+- id: rates-added
+  wrong: Adding the rate out, or using only one rate.
+  right: The amount changes at rate in less rate out.
+- id: rate-for-amount
+  wrong: Confusing a rate with an amount.
+  right: Integrate a rate to get an amount; divide an amount by time to get an average rate.
+- id: end-or-turn
+  wrong: Taking the time where the rates cross, or an end, without comparing.
+  right: Compare the amounts at the ends and where the rates are equal.
+checks:
+- bc-u8-net-change-s02
+- bc-u8-net-change-s06
+see_also: []

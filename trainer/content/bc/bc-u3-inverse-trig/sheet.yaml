@@ -43,6 +43,119 @@ worked:
       - do: [{type: paragraph, text: 'Choice 4 puts \(u\) under the root, not \(u^{2}\).'}]
         why: 'The rule squares the whole inside.'
     answer: [{type: paragraph, text: 'Choice 1.'}]
+more:
+- level: easy
+  prompt:
+  - type: paragraph
+    text: Which is the line tangent to \(y = \arctan x\) at \(x = 1\)?
+  - type: paragraph
+    text: 1. \(y - 1 = \frac{1}{2}\left(x - \frac{\pi}{4}\right)\)
+  - type: paragraph
+    text: 2. \(y - \frac{\pi}{4} = \frac{1}{2}(x - 1)\)
+  - type: paragraph
+    text: 3. \(y - \frac{\pi}{4} = 2(x - 1)\)
+  - type: paragraph
+    text: 4. \(y - \frac{\pi}{4} = x - 1\)
+  steps:
+  - do:
+    - type: paragraph
+      text: The point is \((1, \frac{\pi}{4})\), and the slope is \(\frac{1}{1 + 1^{2}} = \frac{1}{2}\).
+    why: Value first, then slope.
+  - do:
+    - type: paragraph
+      text: So the line is \(y - \frac{\pi}{4} = \frac{1}{2}(x - 1)\), the second choice.
+    why: Point-slope form.
+  - do:
+    - type: paragraph
+      text: The first choice swaps the coordinates, the third turns the slope over, and the fourth takes the slope 1.
+    why: Each number has one place.
+  answer:
+  - type: paragraph
+    text: The second choice.
+- level: medium
+  prompt:
+  - type: paragraph
+    text: Which describes the slope of \(y = \arcsin x\) as \(x\) approaches \(1\) from the left?
+  - type: paragraph
+    text: 1. It approaches \(1\).
+  - type: paragraph
+    text: 2. It approaches \(\frac{\pi}{2}\).
+  - type: paragraph
+    text: 3. It grows without bound.
+  - type: paragraph
+    text: 4. It approaches \(0\).
+  steps:
+  - do:
+    - type: paragraph
+      text: The slope is \(\frac{1}{\sqrt{1 - x^{2}}}\).
+    why: Differentiate first.
+  - do:
+    - type: paragraph
+      text: 'As \(x \to 1\) the bottom goes to 0 and the top stays 1, so the slope grows without bound: the third choice.'
+    why: The graph turns upright.
+  - do:
+    - type: paragraph
+      text: \(1\) is the slope at \(0\), \(\frac{\pi}{2}\) is the height of the graph at \(1\), and \(0\) would need a flat graph.
+    why: Height and slope are different things.
+  answer:
+  - type: paragraph
+    text: The third choice.
+- level: hard
+  prompt:
+  - type: paragraph
+    text: Which describes the slopes of \(y = \arctan(x^{2})\)?
+  - type: paragraph
+    text: 1. Positive everywhere.
+  - type: paragraph
+    text: 2. Negative everywhere.
+  - type: paragraph
+    text: 3. Positive left of 0, negative right of 0.
+  - type: paragraph
+    text: 4. Negative left of 0, positive right of 0.
+  steps:
+  - do:
+    - type: paragraph
+      text: \(y' = \frac{2x}{1 + x^{4}}\).
+    why: Differentiate first.
+  - do:
+    - type: paragraph
+      text: The sign is the sign of \(x\). So the fourth choice.
+    why: The bottom is positive.
+  - do:
+    - type: paragraph
+      text: Positive everywhere and negative everywhere ignore that \(2x\) changes sign at 0, and the third choice has the sides swapped.
+    why: Read the sign of the top.
+  answer:
+  - type: paragraph
+    text: The fourth choice.
+- level: hard
+  prompt:
+  - type: paragraph
+    text: For which \(x\) does \(y = \arctan(2x)\) have the same slope as \(y = \arctan x\)?
+  - type: paragraph
+    text: 1. \(x = \pm \frac{1}{\sqrt{2}}\)
+  - type: paragraph
+    text: 2. \(x = 0\)
+  - type: paragraph
+    text: 3. \(x = \pm 1\)
+  - type: paragraph
+    text: 4. No value of \(x\)
+  steps:
+  - do:
+    - type: paragraph
+      text: The slopes are \(\frac{2}{1 + 4x^{2}}\) and \(\frac{1}{1 + x^{2}}\).
+    why: The inner factor 2 appears in the first.
+  - do:
+    - type: paragraph
+      text: 'Set them equal: \(2 + 2x^{2} = 1 + 4x^{2}\), so \(x^{2} = \frac{1}{2}\), the first choice.'
+    why: Cross multiply.
+  - do:
+    - type: paragraph
+      text: At \(0\) the slopes are 2 and 1, at \(\pm 1\) they are \(\frac{2}{5}\) and \(\frac{1}{2}\), and "no value" assumes that \(\arctan 2x\) is always steeper.
+    why: The order of the slopes changes.
+  answer:
+  - type: paragraph
+    text: The first choice.
 traps:
   - id: no-inner-derivative
     wrong: 'Leave out the derivative of what is inside.'

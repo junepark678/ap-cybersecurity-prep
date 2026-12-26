@@ -1,0 +1,39 @@
+schema_version: 1
+id: rates
+kind: function-graph
+x_title: t
+title: Rates in and out
+window:
+  x:
+  - 0
+  - 8
+  y:
+  - 0
+  - 7
+grid:
+  step: 1
+curves:
+- id: r
+  data:
+  - - 0
+    - 5
+  - - 4
+    - 5
+  - - 8
+    - 1
+  label:
+    text: y = r(t)
+    x: '0.3'
+    y: '5.5'
+    anchor: start
+- id: s
+  data:
+  - - 0
+    - 1
+  - - 8
+    - 5
+  label:
+    text: y = s(t)
+    x: '0.4'
+    y: '0.5'
+    anchor: start

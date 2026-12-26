@@ -1,0 +1,45 @@
+{
+ "items": {
+  "bc-u8-volume-cross-section-s01": {
+   "hash": "4292d730825edd0304c137fcb208ed46e8f2b7eef5142f419a4a294ba61784db",
+   "rev": 1
+  },
+  "bc-u8-volume-cross-section-s02": {
+   "hash": "5246259caedf34d07017f23b3c8398868763c2ddd8e5f0f60ed08e06f8078035",
+   "rev": 1
+  },
+  "bc-u8-volume-cross-section-s03": {
+   "hash": "ba70526089f21e0b87b17738ae09ef7c339d9d95352b9a78dedf72d0462bfe7f",
+   "rev": 1
+  },
+  "bc-u8-volume-cross-section-s04": {
+   "hash": "993b78fb559fcd18b3e72db3e0f7c55b83c4f6fa3958dedf4cb1e2eeca00ea31",
+   "rev": 1
+  },
+  "bc-u8-volume-cross-section-s05": {
+   "hash": "c6ec19d8054003ccd9d9298b6065781479bad76d94b524ce04dcfb71d6095e2e",
+   "rev": 1
+  },
+  "bc-u8-volume-cross-section-s06": {
+   "hash": "573c89825c414c947fa1bca191a5f7ef7d291b6bcfab5f9cac6b631c91d8e5e5",
+   "rev": 1
+  },
+  "bc-u8-volume-cross-section-s07": {
+   "hash": "f71fa94661e8ca05201a86f4ee7ab102db8afc5ec80e97a435056d7280cc47d1",
+   "rev": 1
+  },
+  "bc-u8-volume-cross-section-s08": {
+   "hash": "f9f2ce9e7e7b1bcb64d79334082191e08b191092a4df5e1160b68491b0b1eac0",
+   "rev": 1
+  }
+ },
+ "schema_version": 1,
+ "skill": "bc-u8-volume-cross-section",
+ "templates": {
+  "t1": {
+   "count": 120,
+   "digest": "0821a83bbb4c69e6f94918621855b8bb1728e2dcc497505db07f3facd377c6d2",
+   "version": 1
+  }
+ }
+}

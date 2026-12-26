@@ -312,3 +312,33 @@ reviews:
   agrees: true
   note: 'level: medium; x=12 gives y=5 from x²+y²=13²; 12(3)+5 dy/dt=0, hence -36/5.'
   ruling: null
+- item: bc-u4-related-rates-s05
+  rev: 1
+  hash: 0e8144b0de50a53b932ada769ecc73b08465562d0700298f9205ce4de226b6fa
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium; values inserted before differentiating freeze changing quantities, so their derivatives
+    lose the rates.'
+  ruling: null
+- item: bc-u4-related-rates-s04
+  rev: 1
+  hash: 1cf64d754ddfe3122de58cb7cd00a7c1cfd59679ff2b94dfb42e793df70a8d9e
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: true
+  note: 'level: medium; x and y both decrease and s''= (x x''+y y'')/s<0 while both cars remain short
+    of the crossing.'
+  ruling: null
+- item: bc-u4-related-rates-s10
+  rev: 1
+  hash: 01ccef37eabcf04705f5272ec62334b9d96a30f18549c2ed4b09d8e68ec3ff71
+  author: sonnet-5.6
+  solver: luna
+  given: d
+  agrees: true
+  note: 'level: easy; increasing water depth widens the surface area, so a constant volume inflow produces
+    a smaller dh/dt.'
+  ruling: null

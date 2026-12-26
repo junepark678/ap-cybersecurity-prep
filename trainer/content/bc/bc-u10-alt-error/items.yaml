@@ -174,3 +174,477 @@ items:
         text: 'The series at \(x = -0.5\) is \(-0.5 + \dfrac{(0.5)^{3}}{3!} - \dfrac{(0.5)^{5}}{5!} + \dots\). The signs alternate and the sizes decrease. The first term left out is negative, so \(f(-0.5) < P\).'
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: machine, hook: 'bc.u10_alt_error:s05'}
+  - 'id': 'bc-u10-alt-error-s06'
+    'rev': 1
+    'difficulty': 'easy'
+    'est_seconds': 40
+    'tags':
+      'lo': []
+      'code': null
+    'passage': null
+    'stem':
+    - 'type': 'paragraph'
+      'text': 'The sizes of the terms of an alternating series decrease to 0. Its partial sums include \(S_{7} = 0.7605\) and \(S_{8} = 0.6380\).'
+    - 'type': 'paragraph'
+      'text': 'Which of these could be the sum of the series?'
+    'answer':
+      'kind': 'choice'
+      'order': 'shuffle'
+      'options':
+      - 'id': 'a'
+        'correct': true
+        'content':
+        - 'type': 'math-inline'
+          'tex': '0.69'
+        'feedback': 'It lies between \(S_{8}\) and \(S_{7}\), and the sum always lies between two neighbouring partial sums.'
+      - 'id': 'b'
+        'correct': false
+        'trap': 'direction'
+        'content':
+        - 'type': 'math-inline'
+          'tex': '0.77'
+        'feedback': 'This is above \(S_{7}\). The next term takes the sum below \(S_{7}\), and no later sum comes back above it.'
+      - 'id': 'c'
+        'correct': false
+        'trap': 'direction'
+        'content':
+        - 'type': 'math-inline'
+          'tex': '0.63'
+        'feedback': 'This is below \(S_{8}\). The term after \(S_{8}\) is positive, and no later sum goes below \(S_{8}\).'
+      - 'id': 'd'
+        'correct': false
+        'content':
+        - 'type': 'math-inline'
+          'tex': '0.52'
+        'feedback': 'This is farther below \(S_{8}\) than the next term can be above it.'
+    'explanation':
+    - 'type': 'paragraph'
+      'text': 'Each step is smaller than the one before and in the opposite direction, so the sum stays between \(S_{8}\) and \(S_{7}\).'
+    'origin':
+      'kind': 'authored'
+      'author': 'sonnet-5.6'
+    'check':
+      'kind': 'machine'
+      'hook': 'bc.u10_alt_error:s06'
+  - 'id': 'bc-u10-alt-error-s07'
+    'rev': 1
+    'difficulty': 'easy'
+    'est_seconds': 45
+    'tags':
+      'lo': []
+      'code': null
+    'passage': null
+    'stem':
+    - 'type': 'paragraph'
+      'text': 'The sum of the first 4 terms of the series below is used for its sum. What bound does the alternating series error bound give for the error?'
+    - 'type': 'math-display'
+      'tex': '\sum_{n=0}^{\infty} \frac{(-1)^{n}}{2n+3}'
+    - 'type': 'paragraph'
+      'text': 'Give a fraction or a decimal to three places.'
+    'answer':
+      'kind': 'numeric'
+      'accept':
+      - '1/11'
+      'tolerance': '0.001'
+      'entry': 'plain'
+      'unit': null
+      'near':
+      - 'value': '1/9'
+        'trap': 'term-used'
+        'feedback': 'This is the last term used. The series starts at \(n = 0\), so the first 4 terms end at \(n = 3\).'
+      - 'value': '1/13'
+        'trap': 'term-used'
+        'feedback': 'The first term left out is at \(n = 4\), since counting starts at \(n = 0\).'
+    'explanation':
+    - 'type': 'paragraph'
+      'text': 'The first 4 terms have \(n = 0, 1, 2, 3\). The first one left out has \(n = 4\), with size \(\dfrac{1}{11}\).'
+    'origin':
+      'kind': 'authored'
+      'author': 'sonnet-5.6'
+    'check':
+      'kind': 'machine'
+      'hook': 'bc.u10_alt_error:s07'
+  - 'id': 'bc-u10-alt-error-s08'
+    'rev': 1
+    'difficulty': 'easy'
+    'est_seconds': 50
+    'tags':
+      'lo': []
+      'code': null
+    'passage': null
+    'stem':
+    - 'type': 'paragraph'
+      'text': 'The graph shows partial sums of an alternating series whose term sizes decrease to 0.'
+    - 'type': 'figure'
+      'src': 'figures/partial-sums.svg'
+      'sha256': 'ca44f4fe4403b784c25b2d514f6290b732ae9182c2a4aa7dfea35ad5b300f763'
+      'alt': 'The first six partial sums of an alternating series, plotted as points.'
+      'long_description': 'Points (n, S_n) for n from 1 to 6: (1, 9.5), (2, 2), (3, 8), (4, 3), (5, 7.5), (6, 4).'
+      'caption': 'Partial sums of the series.'
+    - 'type': 'paragraph'
+      'text': '\(S_{4}\) is used for the sum. What bound does the alternating series error bound give for the error?'
+    'answer':
+      'kind': 'numeric'
+      'accept':
+      - '4.5'
+      'tolerance': null
+      'entry': 'plain'
+      'unit': null
+      'near':
+      - 'value': '5'
+        'trap': 'term-used'
+        'feedback': 'This is the step from \(S_{3}\) to \(S_{4}\), the last term used. The bound is the next step.'
+      - 'value': '3.5'
+        'trap': 'term-used'
+        'feedback': 'This is the step from \(S_{5}\) to \(S_{6}\). The first term left out is the step from \(S_{4}\) to \(S_{5}\).'
+    'explanation':
+    - 'type': 'paragraph'
+      'text': 'The first term left out is \(S_{5} - S_{4} = 7.5 - 3 = 4.5\).'
+    'origin':
+      'kind': 'authored'
+      'author': 'sonnet-5.6'
+    'check':
+      'kind': 'machine'
+      'hook': 'bc.u10_alt_error:s08'
+  - 'id': 'bc-u10-alt-error-s09'
+    'rev': 1
+    'difficulty': 'medium'
+    'est_seconds': 90
+    'tags':
+      'lo': []
+      'code': null
+    'passage': null
+    'stem':
+    - 'type': 'paragraph'
+      'text': 'The Maclaurin polynomial of degree 4 for \(e^{x}\) is used to estimate \(e^{-0.3}\).'
+    - 'type': 'paragraph'
+      'text': 'Which reason shows that the error is at most \(\dfrac{(0.3)^{5}}{5!}\)?'
+    'answer':
+      'kind': 'choice'
+      'order': 'shuffle'
+      'options':
+      - 'id': 'a'
+        'correct': true
+        'content':
+        - 'type': 'paragraph'
+          'text': 'At \(x = -0.3\) the terms of the series alternate in sign, and their sizes decrease to 0.'
+        'feedback': 'These are the conditions of the alternating series error bound, and they hold at this x.'
+      - 'id': 'b'
+        'correct': false
+        'trap': 'hypotheses'
+        'content':
+        - 'type': 'paragraph'
+          'text': 'Every derivative of \(e^{x}\) is positive, so the error is at most the first term left out.'
+        'feedback': 'Positive derivatives do not give the bound. For a positive x they are positive too, and the error is larger than that term.'
+      - 'id': 'c'
+        'correct': false
+        'trap': 'hypotheses'
+        'content':
+        - 'type': 'paragraph'
+          'text': 'The sizes \(\dfrac{(0.3)^{n}}{n!}\) decrease to 0, so the error is at most the first term left out.'
+        'feedback': 'That is one of two conditions. The signs must alternate as well, and at a positive x they do not.'
+      - 'id': 'd'
+        'correct': false
+        'content':
+        - 'type': 'paragraph'
+          'text': 'Every derivative of \(e^{x}\) is at most \(e^{0.3}\) for \(-0.3 \le x \le 0.3\), and the Lagrange bound with that number is \(\dfrac{(0.3)^{5}}{5!}\).'
+        'feedback': 'With \(M = e^{0.3}\) the Lagrange bound is \(\dfrac{e^{0.3} (0.3)^{5}}{5!}\), which is larger. Only between \(-0.3\) and 0, where the derivatives are at most 1, does it give this number.'
+    'explanation':
+    - 'type': 'paragraph'
+      'text': 'For \(x < 0\) the odd powers are negative, so the signs alternate, and \(\dfrac{(0.3)^{n}}{n!}\) decreases to 0.'
+    'origin':
+      'kind': 'authored'
+      'author': 'sonnet-5.6'
+    'check':
+      'kind': 'blind'
+  - 'id': 'bc-u10-alt-error-s10'
+    'rev': 1
+    'difficulty': 'medium'
+    'est_seconds': 90
+    'tags':
+      'lo': []
+      'code': null
+    'passage': null
+    'stem':
+    - 'type': 'paragraph'
+      'text': '\(\sin x\) is estimated by \(x - \dfrac{x^{3}}{6}\). Which is the greatest of these values of \(x\) at which the alternating series error bound is less than \(0.001\)?'
+    'answer':
+      'kind': 'choice'
+      'order': 'shuffle'
+      'options':
+      - 'id': 'a'
+        'correct': true
+        'content':
+        - 'type': 'math-inline'
+          'tex': '0.6'
+        'feedback': '\(\dfrac{(0.6)^{5}}{120}\) is about \(0.0006\).'
+      - 'id': 'b'
+        'correct': false
+        'trap': 'term-used'
+        'content':
+        - 'type': 'math-inline'
+          'tex': '0.15'
+        'feedback': 'This treats \(\dfrac{x^{3}}{6}\), the last term used, as the bound. The bound is \(\dfrac{x^{5}}{120}\).'
+      - 'id': 'c'
+        'correct': false
+        'content':
+        - 'type': 'math-inline'
+          'tex': '0.35'
+        'feedback': 'A larger x still works: \(\dfrac{(0.6)^{5}}{120}\) is below \(0.001\).'
+      - 'id': 'd'
+        'correct': false
+        'content':
+        - 'type': 'math-inline'
+          'tex': '0.9'
+        'feedback': 'Here \(\dfrac{x^{5}}{120}\) is about \(0.0049\), too large.'
+    'explanation':
+    - 'type': 'paragraph'
+      'text': 'The first term left out is \(\dfrac{x^{5}}{5!}\). At 0.6 it is about \(0.0006\), and at 0.9 about \(0.0049\).'
+    'origin':
+      'kind': 'authored'
+      'author': 'sonnet-5.6'
+    'check':
+      'kind': 'machine'
+      'hook': 'bc.u10_alt_error:s10'
+  - 'id': 'bc-u10-alt-error-s11'
+    'rev': 1
+    'difficulty': 'medium'
+    'est_seconds': 90
+    'tags':
+      'lo': []
+      'code': null
+    'passage': null
+    'stem':
+    - 'type': 'paragraph'
+      'text': 'The table gives the derivatives of \(f\) at 0. At \(x = 0.5\) the Maclaurin series of \(f\) alternates in sign, and the sizes of its terms decrease to 0.'
+    - 'type': 'table'
+      'columns':
+      - '\(n\)'
+      - '0'
+      - '1'
+      - '2'
+      - '3'
+      - '4'
+      'rows':
+      - - '\(f^{(n)}(0)\)'
+        - '3'
+        - '-4'
+        - '6'
+        - '-10'
+        - '18'
+    - 'type': 'paragraph'
+      'text': 'What bound does the alternating series error bound give for the error when \(P_{3}(0.5)\) is used for \(f(0.5)\)?'
+    - 'type': 'paragraph'
+      'text': 'Give a fraction or an exact decimal.'
+    'answer':
+      'kind': 'numeric'
+      'accept':
+      - '0.046875'
+      'tolerance': null
+      'entry': 'plain'
+      'unit': null
+      'near':
+      - 'value': '18'
+        'feedback': 'This is the derivative alone. The term is \(\dfrac{18}{4!}(0.5)^{4}\).'
+      - 'value': '1.125'
+        'feedback': 'Divide by \(4!\) as well: the term of a Taylor series carries it.'
+      - 'value': '0.208'
+        'trap': 'term-used'
+        'feedback': 'This is the size of the term of degree 3, the last one used.'
+    'explanation':
+    - 'type': 'paragraph'
+      'text': 'The first term left out has degree 4: \(\dfrac{18}{4!}(0.5)^{4} = \dfrac{3}{64}\).'
+    'origin':
+      'kind': 'authored'
+      'author': 'sonnet-5.6'
+    'check':
+      'kind': 'machine'
+      'hook': 'bc.u10_alt_error:s11'
+  - 'id': 'bc-u10-alt-error-s12'
+    'rev': 1
+    'difficulty': 'hard'
+    'est_seconds': 130
+    'tags':
+      'lo': []
+      'code': null
+    'passage': null
+    'stem':
+    - 'type': 'paragraph'
+      'text': '\(\int_{0}^{0.5} e^{-x^{2}} \, dx\) is estimated by integrating the first two nonzero terms of the Maclaurin series of \(e^{-x^{2}}\).'
+    - 'type': 'paragraph'
+      'text': 'What bound does the alternating series error bound give for the error?'
+    - 'type': 'paragraph'
+      'text': 'Give a fraction or an exact decimal.'
+    'answer':
+      'kind': 'numeric'
+      'accept':
+      - '0.003125'
+      'tolerance': null
+      'entry': 'plain'
+      'unit': null
+      'near':
+      - 'value': '0.03125'
+        'feedback': 'This is the term left out before integrating. The error is in the integral, so integrate \(\dfrac{x^{4}}{2}\).'
+      - 'value': '0.00625'
+        'feedback': 'The term is \(\dfrac{x^{4}}{2}\). Keep the 2 when you integrate.'
+      - 'value': '0.042'
+        'trap': 'term-used'
+        'feedback': 'This is the integral of the last term used, \(x^{2}\).'
+    'explanation':
+    - 'type': 'paragraph'
+      'text': 'The series is \(1 - x^{2} + \dfrac{x^{4}}{2} - \dots\). The first term left out integrates to \(\dfrac{(0.5)^{5}}{10} = \dfrac{1}{320}\).'
+    'origin':
+      'kind': 'authored'
+      'author': 'sonnet-5.6'
+    'check':
+      'kind': 'machine'
+      'hook': 'bc.u10_alt_error:s12'
+  - 'id': 'bc-u10-alt-error-s13'
+    'rev': 1
+    'difficulty': 'hard'
+    'est_seconds': 130
+    'tags':
+      'lo': []
+      'code': null
+    'passage': null
+    'stem':
+    - 'type': 'paragraph'
+      'text': 'The table gives the sizes \(b_{n}\) of the first six terms of \(\sum_{n=1}^{\infty} (-1)^{n+1} b_{n}\). After \(b_{6}\) the sizes keep decreasing to 0.'
+    - 'type': 'table'
+      'columns':
+      - '\(n\)'
+      - '1'
+      - '2'
+      - '3'
+      - '4'
+      - '5'
+      - '6'
+      'rows':
+      - - '\(b_{n}\)'
+        - '1.5'
+        - '2.5'
+        - '9'
+        - '5'
+        - '3'
+        - '1.8'
+    - 'type': 'paragraph'
+      'text': 'What is the least \(N\) for which the alternating series error bound gives \(|S - S_{N}| \le b_{N+1}\)?'
+    'answer':
+      'kind': 'numeric'
+      'accept':
+      - '2'
+      'tolerance': null
+      'entry': 'plain'
+      'unit': null
+      'near':
+      - 'value': '3'
+        'trap': 'hypotheses'
+        'feedback': 'The sizes decrease from \(b_{3}\) on. The bound for \(S_{N}\) needs that from term \(N + 1\) on, so \(N + 1 = 3\).'
+      - 'value': '1'
+        'trap': 'hypotheses'
+        'feedback': 'For \(N = 1\) the terms left out start at \(b_{2}\), and \(b_{2} < b_{3}\): the sizes still rise. Here \(S - S_{1}\) is in fact more than 2.7, above \(b_{2}\).'
+      - 'value': '6'
+        'feedback': 'The sizes already decrease before \(b_{6}\): from \(b_{3}\) on.'
+    'explanation':
+    - 'type': 'paragraph'
+      'text': 'The terms after \(S_{N}\) form an alternating series that starts at term \(N + 1\). Its sizes decrease when \(N + 1 \ge 3\), so \(N = 2\). For \(N = 1\) the bound is false: \(S - S_{1} = -2.5 + 9 - 5 + 3 - 1.8 + \dots\), which is more than \(2.7\).'
+    'origin':
+      'kind': 'authored'
+      'author': 'sonnet-5.6'
+    'check':
+      'kind': 'machine'
+      'hook': 'bc.u10_alt_error:s13'
+  - 'id': 'bc-u10-alt-error-s14'
+    'rev': 1
+    'difficulty': 'hard'
+    'est_seconds': 130
+    'tags':
+      'lo': []
+      'code': null
+    'passage': null
+    'stem':
+    - 'type': 'paragraph'
+      'text': 'The graph shows the sizes \(b_{n}\) in \(\sum_{n=1}^{\infty} (-1)^{n+1} b_{n}\) for \(n\) up to 8. The pattern continues, and \(b_{n}\) approaches 0.'
+    - 'type': 'figure'
+      'src': 'figures/zigzag.svg'
+      'sha256': '4052598c5ce863c948a50218a9fdcf46f960e084c240844f91839b96dd040e0d'
+      'alt': 'The sizes b_n for n from 1 to 8: they rise at every even n, fall at every odd n, and get smaller overall.'
+      'long_description': 'Points (n, b_n): (1, 1/4), (2, 1/2), (3, 1/9), (4, 2/9), (5, 1/16), (6, 1/8), (7, 1/25), (8, 2/25). Each even-numbered size is twice the size before it.'
+      'caption': 'Sizes of the terms.'
+    - 'type': 'paragraph'
+      'text': 'A student says that \(|S - S_{4}| \le b_{5}\) by the alternating series error bound. Which response is right?'
+    'answer':
+      'kind': 'choice'
+      'order': 'shuffle'
+      'options':
+      - 'id': 'a'
+        'correct': true
+        'content':
+        - 'type': 'paragraph'
+          'text': 'It is not justified, since the sizes do not keep decreasing, although they approach 0.'
+        'feedback': 'The bound needs sizes that decrease, and here every second one rises.'
+      - 'id': 'b'
+        'correct': false
+        'trap': 'hypotheses'
+        'content':
+        - 'type': 'paragraph'
+          'text': 'It is justified, since the signs alternate and the sizes of the terms approach 0.'
+        'feedback': 'A third condition is missing: each size must be at most the one before.'
+      - 'id': 'c'
+        'correct': false
+        'trap': 'direction'
+        'content':
+        - 'type': 'paragraph'
+          'text': 'It is justified, since \(S_{4}\) ends with a negative term and the next term is positive.'
+        'feedback': 'The sign of the next term gives the side only when the bound applies.'
+      - 'id': 'd'
+        'correct': false
+        'trap': 'hypotheses'
+        'content':
+        - 'type': 'paragraph'
+          'text': 'It is not justified, since a series that fails this test must diverge.'
+        'feedback': 'The verdict on the bound is right, but failing a test says nothing about convergence.'
+    'explanation':
+    - 'type': 'paragraph'
+      'text': '\(b_{2} > b_{1}\), \(b_{4} > b_{3}\), and so on: the sizes are not decreasing. Here the pairs \(b_{2k-1} - b_{2k}\) are all negative, and the error after \(S_{4}\) is in fact larger than \(b_{5}\).'
+    'origin':
+      'kind': 'authored'
+      'author': 'sonnet-5.6'
+    'check':
+      'kind': 'blind'
+  - 'id': 'bc-u10-alt-error-s15'
+    'rev': 1
+    'difficulty': 'hard'
+    'est_seconds': 130
+    'tags':
+      'lo': []
+      'code': null
+    'passage': null
+    'stem':
+    - 'type': 'paragraph'
+      'text': 'For \(S = \sum_{n=1}^{\infty} \dfrac{(-1)^{n+1}}{n^{2}}\), the number halfway between \(S_{4}\) and \(S_{5}\) is used as an estimate.'
+    - 'type': 'paragraph'
+      'text': 'Knowing that \(S\) lies between \(S_{4}\) and \(S_{5}\), what is the least bound for the error of this estimate?'
+    'answer':
+      'kind': 'numeric'
+      'accept':
+      - '0.02'
+      'tolerance': null
+      'entry': 'plain'
+      'unit': null
+      'near':
+      - 'value': '0.04'
+        'trap': 'term-used'
+        'feedback': 'This is the distance from \(S_{4}\) to \(S_{5}\). The estimate is in the middle, so no point between is farther than half of it.'
+      - 'value': '0.028'
+        'trap': 'term-used'
+        'feedback': 'This is the bound for \(S_{5}\), the next term \(\dfrac{1}{36}\). The estimate is the midpoint.'
+    'explanation':
+    - 'type': 'paragraph'
+      'text': '\(S_{5} - S_{4} = \dfrac{1}{25}\). The midpoint is at most half that from any number between them: \(\dfrac{1}{50}\).'
+    'origin':
+      'kind': 'authored'
+      'author': 'sonnet-5.6'
+    'check':
+      'kind': 'machine'
+      'hook': 'bc.u10_alt_error:s15'

@@ -23,6 +23,42 @@
   "bc-u3-inverse-s06": {
    "hash": "bb57662f1122f47c9b183eb2beace8f718dc16494a3fcd4596bc58f5dec72f92",
    "rev": 1
+  },
+  "bc-u3-inverse-s07": {
+   "hash": "39a59183a944b249f1b307cde1ad61a94c8b2062411ea81ca6469dadc21f0da7",
+   "rev": 1
+  },
+  "bc-u3-inverse-s08": {
+   "hash": "b596a2328bfe2366a4a5c1dcd48a43a066acde418353c2cf27fe3f41382746b6",
+   "rev": 1
+  },
+  "bc-u3-inverse-s09": {
+   "hash": "39c9f430f3c447c4a43db52ed308dacd6c93a3bd56fb94ff39a2ce977817eede",
+   "rev": 1
+  },
+  "bc-u3-inverse-s10": {
+   "hash": "b2a66ca57eece7587dbaf17d9ca68fdc7272fd375b23622a7d2f3d24a258b341",
+   "rev": 1
+  },
+  "bc-u3-inverse-s11": {
+   "hash": "22626cb2c059cd537fea4f6d82a53bec807c83523abc4f24f4cc3bacf674eb1c",
+   "rev": 1
+  },
+  "bc-u3-inverse-s12": {
+   "hash": "172d2372ac5bf0690a2f7d5e4d56a0d04eb79ac438d7eb3e4f155738a521d6c5",
+   "rev": 1
+  },
+  "bc-u3-inverse-s13": {
+   "hash": "8c1a74176bd72880ce1cd6d56f6d1748fe871b0facda330e3a2880663ef86b15",
+   "rev": 1
+  },
+  "bc-u3-inverse-s14": {
+   "hash": "0ad5acb17ddc2687150c0da42e8fd0cfe6b6877adab51995572f7b000aefb8fe",
+   "rev": 1
+  },
+  "bc-u3-inverse-s15": {
+   "hash": "4f31b1c0c924230ee42455e73590daf8afe017db4d93b603cdc0d7fc7c5bef9d",
+   "rev": 1
   }
  },
  "schema_version": 1,

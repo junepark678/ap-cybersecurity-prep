@@ -15,6 +15,50 @@
   "bc-u2-average-vs-instant-s04": {
    "hash": "590520ee464922d82b0d78d7bde68fe3a503709d6131dec2bf776930f9d6c39e",
    "rev": 1
+  },
+  "bc-u2-average-vs-instant-s05": {
+   "hash": "7d94cae5f03273ac14f879bc80de84a5710b3306460caf4e765e7e92c7bed8c4",
+   "rev": 1
+  },
+  "bc-u2-average-vs-instant-s06": {
+   "hash": "9f59ecb8f03153e66ccd2c9287fdec98e8067572ea1d386c67022110170ac254",
+   "rev": 1
+  },
+  "bc-u2-average-vs-instant-s07": {
+   "hash": "b469cd8f969d46a96f58bfa519fca06250de805835b5a0cbcebdbdd6405e32c7",
+   "rev": 1
+  },
+  "bc-u2-average-vs-instant-s08": {
+   "hash": "53d1af0e7be199f9487a632341ec8c9d3c6afba30a8d1693a7a250d291293e99",
+   "rev": 1
+  },
+  "bc-u2-average-vs-instant-s09": {
+   "hash": "62bdebb4cd454cfad5b63824fcb0594ac31b2eabf419ef8f1fd899851801b647",
+   "rev": 1
+  },
+  "bc-u2-average-vs-instant-s10": {
+   "hash": "da307a131624c88dd194380af059b572f7bfb360d052c1c0b0b9e1b86eab61dd",
+   "rev": 1
+  },
+  "bc-u2-average-vs-instant-s11": {
+   "hash": "38b10e0ce9b12697124dee76895b4467b5b78cb007b90bf0cae97e2841601538",
+   "rev": 1
+  },
+  "bc-u2-average-vs-instant-s12": {
+   "hash": "0dcdbdc8412287d9466b7067a0d1a6e751b07c2a9ac581c372c0acf9e169866e",
+   "rev": 1
+  },
+  "bc-u2-average-vs-instant-s13": {
+   "hash": "8bf8ea8bdf2a46097dded10cfddf9c1b0e7d9d0a3c4e22fd06782d83f8158822",
+   "rev": 1
+  },
+  "bc-u2-average-vs-instant-s14": {
+   "hash": "5218ca157e8e7fbfe1781fce2f19381b994a28c2f893a3af7bd8fe63c4dec269",
+   "rev": 1
+  },
+  "bc-u2-average-vs-instant-s15": {
+   "hash": "c97804bb04fefe5599a75ebc6407983545854651de73d165a51bf8e3b7ba4011",
+   "rev": 1
   }
  },
  "schema_version": 1,

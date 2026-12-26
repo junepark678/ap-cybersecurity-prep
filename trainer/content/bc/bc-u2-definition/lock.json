@@ -15,6 +15,50 @@
   "bc-u2-definition-s04": {
    "hash": "b823481b2556c05cb058e0da1d2eb412d2e4262a180b0b912802962b4fd975ca",
    "rev": 1
+  },
+  "bc-u2-definition-s05": {
+   "hash": "832b60d2e25e3d2d118538b6019e845d2f2e2ecafff2ff18d4a61672935bf2ca",
+   "rev": 1
+  },
+  "bc-u2-definition-s06": {
+   "hash": "231067a6054524723a76d1ad825492ac952cf4d3ebaf38819ced5fa8acd580cf",
+   "rev": 1
+  },
+  "bc-u2-definition-s07": {
+   "hash": "2f912f0c0d383f99fce291578fd70ea2ab6ad6626c26b31b0c376053071e50c9",
+   "rev": 1
+  },
+  "bc-u2-definition-s08": {
+   "hash": "18b6fbb7763186f90b3d74cac477365e1238e61724f7e2e8637dc8cdeaf82514",
+   "rev": 1
+  },
+  "bc-u2-definition-s09": {
+   "hash": "678b12b06109e5c13072257788eccd90e8c30f13191c9997f10bd88bfc76b375",
+   "rev": 1
+  },
+  "bc-u2-definition-s10": {
+   "hash": "84d5b91fbcff1155ac0d487c5e721a7dc7f253e2053c96a7eed70026f420e16d",
+   "rev": 1
+  },
+  "bc-u2-definition-s11": {
+   "hash": "58722177bac418a91bc70ab82530568aa76c13802ff3d87e31bfb56060e93bb9",
+   "rev": 1
+  },
+  "bc-u2-definition-s12": {
+   "hash": "557c39cdcc28db23266d3f6b7ca43b2bc3c9b12ee538bf8394b3a940066e8d1b",
+   "rev": 1
+  },
+  "bc-u2-definition-s13": {
+   "hash": "60de7333f0138afa9bc076e32f1adaf0d2e300899520b811e6d9a625357f1add",
+   "rev": 1
+  },
+  "bc-u2-definition-s14": {
+   "hash": "f04725a4a80dd18c2fa3a551488484e8da1d93127bebf37cc0dc8f4f069051f1",
+   "rev": 1
+  },
+  "bc-u2-definition-s15": {
+   "hash": "7f60ce0d9ed8a0869d1c88f50746acba52450517b6b35659e6c042e800aab7fe",
+   "rev": 1
   }
  },
  "schema_version": 1,

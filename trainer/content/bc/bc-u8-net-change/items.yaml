@@ -1,0 +1,345 @@
+schema_version: 1
+skill: bc-u8-net-change
+items:
+- id: bc-u8-net-change-s01
+  rev: 1
+  difficulty: easy
+  est_seconds: 45
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: paragraph
+    text: A tank's volume of water changes at the rate \(r(t)\) liters per minute, and \(\int_{0}^{4} r(t)\,dt = -30\). What does this say?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - type: paragraph
+        text: The tank holds 30 liters less at minute 4 than at minute 0.
+      feedback: The integral of a rate of change is the change in the amount, and a negative change is a loss.
+    - id: b
+      correct: false
+      trap: initial-amount
+      content:
+      - type: paragraph
+        text: The tank holds 30 liters at minute 4.
+      feedback: The integral gives the change, not the amount.
+    - id: c
+      correct: false
+      trap: rate-for-amount
+      content:
+      - type: paragraph
+        text: At minute 4 the water flows out at 30 liters per minute.
+      feedback: That would be \(r(4) = -30\).
+    - id: d
+      correct: false
+      trap: rate-for-amount
+      content:
+      - type: paragraph
+        text: The tank loses 30 liters in each minute.
+      feedback: The 30 liters are the loss over the four minutes together.
+  explanation:
+  - type: paragraph
+    text: The integral of a rate over an interval is the net change of the amount.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: blind
+- id: bc-u8-net-change-s02
+  rev: 1
+  difficulty: easy
+  est_seconds: 40
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: paragraph
+    text: A lake holds 500 fish at \(t = 0\). The number of fish changes at the rate \(R(t)\) per month, and \(\int_{0}^{6} R(t)\,dt = -40\). How many fish does the lake hold at \(t = 6\)?
+  answer:
+    kind: numeric
+    accept:
+    - '460'
+    tolerance: null
+    entry: plain
+    unit: null
+    near:
+    - value: '540'
+      feedback: The integral is negative, so fish have been lost.
+    - value: '40'
+      trap: initial-amount
+      feedback: This is the loss. Start from the 500 fish.
+  explanation:
+  - type: paragraph
+    text: The number is \(500 + (-40) = 460\).
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: machine
+    hook: bc.u8_net_change:s02
+- id: bc-u8-net-change-s03
+  rev: 1
+  difficulty: medium
+  est_seconds: 100
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: figure
+    src: figures/rates.svg
+    sha256: 7ed892955b5073938cf80d0898414d3bb2b4e00bd1c1dbed981b883b317949f5
+    alt: Graphs of a rate in and a rate out, made of line segments.
+    long_description: The graph of r is drawn through the points (0, 5), (4, 5) and (8, 1), and the graph of s through (0, 1) and (8, 5), with straight segments.
+    caption: The rate in, r(t), and the rate out, s(t), in liters per minute. The horizontal axis shows the time t.
+  - type: paragraph
+    text: Water enters a tank at the rate \(r(t)\) and leaves at the rate \(s(t)\) shown. By how many liters does the amount of water change from \(t = 0\) to \(t = 4\)?
+  answer:
+    kind: numeric
+    accept:
+    - '12'
+    tolerance: null
+    entry: plain
+    unit: null
+    near:
+    - value: '20'
+      trap: rates-added
+      feedback: This is only the water that enters. Take away what leaves.
+    - value: '28'
+      trap: rates-added
+      feedback: What leaves is taken away, not added.
+    - value: '8'
+      trap: rates-added
+      feedback: This is only the water that leaves.
+  explanation:
+  - type: paragraph
+    text: 'Between the graphs for \(0 \le t \le 4\) lies a trapezoid: the area under \(r\) is 20 and under \(s\) is 8, so the change is 12.'
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: machine
+    hook: bc.u8_net_change:s03
+- id: bc-u8-net-change-s04
+  rev: 1
+  difficulty: medium
+  est_seconds: 100
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: paragraph
+    text: A tank holds 100 liters of water at \(t = 0\). The rate \(R(t)\) at which water is added, in liters per minute, is measured at the times in the table.
+  - type: table
+    columns:
+    - \(t\) (minutes)
+    - \(R(t)\)
+    rows:
+    - - '0'
+      - '12'
+    - - '2'
+      - '16'
+    - - '4'
+      - '10'
+    - - '7'
+      - '8'
+  - type: paragraph
+    text: Use a trapezoidal sum with the three subintervals in the table to estimate the number of liters in the tank at \(t = 7\).
+  answer:
+    kind: numeric
+    accept:
+    - '181'
+    tolerance: null
+    entry: plain
+    unit: null
+    near:
+    - value: '81'
+      trap: initial-amount
+      feedback: This is only the water added. Add the 100 liters.
+    - value: '186'
+      feedback: This is a left Riemann sum. A trapezoid takes the mean of both ends.
+    - value: '146'
+      trap: rate-for-amount
+      feedback: This adds the readings. Each rate has to be multiplied by a time.
+  explanation:
+  - type: paragraph
+    text: The trapezoids have areas \(28\), \(26\) and \(27\), so the estimate is \(100 + 81 = 181\).
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: machine
+    hook: bc.u8_net_change:s04
+- id: bc-u8-net-change-s05
+  rev: 1
+  difficulty: medium
+  est_seconds: 75
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: paragraph
+    text: Water enters a tank at \(r(t) = 3t + 2\) and leaves at \(s(t) = t^{2} + 1\), in liters per minute. Is the amount in the tank increasing or decreasing at \(t = 3\), and why?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - type: paragraph
+        text: Increasing, because \(r(3) > s(3)\).
+      feedback: '\(r(3) = 11\) and \(s(3) = 10\): more enters than leaves.'
+    - id: b
+      correct: false
+      trap: rates-added
+      content:
+      - type: paragraph
+        text: Increasing, because \(r(3) > 0\).
+      feedback: Water always enters, but it also leaves.
+    - id: c
+      correct: false
+      trap: rate-for-amount
+      content:
+      - type: paragraph
+        text: Decreasing, because \(r'(3) < s'(3)\).
+      feedback: This compares how fast the two rates grow, not which is larger.
+    - id: d
+      correct: false
+      trap: rate-for-amount
+      content:
+      - type: paragraph
+        text: Decreasing, because \(\int_{0}^{3} r(t)\,dt < \int_{0}^{3} s(t)\,dt\).
+      feedback: This compares the totals up to the time, and they are not what the question is about.
+  explanation:
+  - type: paragraph
+    text: The amount changes at the rate \(r(t) - s(t)\), and \(r(3) - s(3) = 1 > 0\).
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: machine
+    hook: bc.u8_net_change:s05
+- id: bc-u8-net-change-s06
+  rev: 1
+  difficulty: medium
+  est_seconds: 90
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: paragraph
+    text: Water enters a tank at 20 liters per minute and leaves at \(3t\) liters per minute. What is the average rate of change of the amount of water, in liters per minute, from \(t = 0\) to \(t = 4\)?
+  answer:
+    kind: numeric
+    accept:
+    - '14'
+    tolerance: null
+    entry: plain
+    unit: null
+    near:
+    - value: '56'
+      trap: rate-for-amount
+      feedback: This is the change in the amount. Divide it by the 4 minutes.
+    - value: '20'
+      trap: rates-added
+      feedback: This is only the rate in.
+    - value: '8'
+      trap: rate-for-amount
+      feedback: This is the rate of change at \(t = 4\) alone.
+  explanation:
+  - type: paragraph
+    text: The change is \(\int_{0}^{4} (20 - 3t)\,dt = 80 - 24 = 56\), so the average rate is \(\frac{56}{4} = 14\).
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: machine
+    hook: bc.u8_net_change:s06
+- id: bc-u8-net-change-s07
+  rev: 1
+  difficulty: hard
+  est_seconds: 110
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: figure
+    src: figures/tank.svg
+    sha256: 4f8841f40077c4c006521430b57fe12136597b2b20dfdb3aa079e918416cf042
+    alt: Graphs of a filling rate and a draining rate.
+    long_description: The graph of r is drawn through the points (0, 1), (2, 5), (6, 5) and (8, 1), and s is the horizontal line at height 3.
+    caption: The filling rate r(t) and the draining rate s(t), in liters per minute. The horizontal axis shows the time t.
+  - type: paragraph
+    text: A tank fills at the rate \(r(t)\) and drains at the rate \(s(t)\) for \(0 \le t \le 8\). At what time is the tank fullest?
+  answer:
+    kind: numeric
+    accept:
+    - '7'
+    tolerance: null
+    entry: plain
+    unit: null
+    near:
+    - value: '6'
+      trap: end-or-turn
+      feedback: \(r\) starts to fall here, but it stays above \(s\) a while longer.
+    - value: '8'
+      trap: end-or-turn
+      feedback: The amount falls after the rates cross.
+    - value: '1'
+      trap: end-or-turn
+      feedback: 'Here the amount is least: the tank starts to fill.'
+  explanation:
+  - type: paragraph
+    text: The amount rises while \(r > s\), from \(t = 1\) to \(t = 7\). The gain from 1 to 7 is far larger than the loss of 1 liter before it, so the fullest time is 7.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: machine
+    hook: bc.u8_net_change:s07
+- id: bc-u8-net-change-s08
+  rev: 1
+  difficulty: hard
+  est_seconds: 100
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: paragraph
+    text: A tank holds 48 liters at \(t = 0\). Water enters at 8 liters per minute and leaves at \(2t\) liters per minute. At what time \(t > 0\) is the tank first empty?
+  answer:
+    kind: numeric
+    accept:
+    - '12'
+    tolerance: null
+    entry: plain
+    unit: null
+    near:
+    - value: '4'
+      trap: end-or-turn
+      feedback: At this time the amount is largest.
+    - value: '8'
+      trap: initial-amount
+      feedback: At this time the tank holds 48 liters again. Set the whole amount equal to 0, not only the change.
+  explanation:
+  - type: paragraph
+    text: The amount is \(48 + 8t - t^{2} = (12 - t)(4 + t)\), which is 0 at \(t = 12\).
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: machine
+    hook: bc.u8_net_change:s08

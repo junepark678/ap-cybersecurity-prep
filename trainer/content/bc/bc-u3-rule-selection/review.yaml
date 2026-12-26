@@ -135,3 +135,49 @@ reviews:
   agrees: true
   note: 'level: medium; quotient rule on g(x)^3/f(x) gives the displayed numerator over f(x)^2.'
   ruling: null
+- item: bc-u3-rule-selection-s07
+  rev: 1
+  hash: e520176e0ae8fc44b810c08365fb154dbecb2dae04f99a503c54a0fee839d4e5
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: easy; f(x)/5=(1/5)f(x), a constant multiple, so the constant multiple rule suffices.'
+  ruling: null
+- item: bc-u3-rule-selection-s08
+  rev: 1
+  hash: 7bb9034e10f41583033bf01b16b1d3829e25f6d735097daba8242df9d87d4d6a
+  author: sonnet-5.6
+  solver: luna
+  given: d
+  agrees: true
+  note: 'level: medium; both ln(5x) and ln x have derivative 1/x for x>0.'
+  ruling: null
+- item: bc-u3-rule-selection-s10
+  rev: 1
+  hash: fd128892bae407adcdbc79eeee706564ed4695642d982de2ea452efdbe1c69e0
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: true
+  note: 'level: medium; the expression is (x²+1)⁻¹ for the chain rule, and also a quotient with numerator
+    1; both give −2x/(x²+1)².'
+  ruling: null
+- item: bc-u3-rule-selection-s13
+  rev: 1
+  hash: a94ae4c558262adae33991c1ae01cc5d01b9e8d3226ecf517cd28506c07b28df
+  author: sonnet-5.6
+  solver: luna
+  given: -3/2
+  agrees: true
+  note: 'level: medium; h=1/f where f≠0, so h′(1)=−f′(1)/f(1)²=−6/4=−3/2.'
+  ruling: null
+- item: bc-u3-rule-selection-s15
+  rev: 1
+  hash: e91a1df837c654dcc3cf9fd876c9d160318aae6c5ab8a12f31fde35b0bda62e4
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium; differentiating gives 2ff′−2gg′=2fg−2gf=0.'
+  ruling: null

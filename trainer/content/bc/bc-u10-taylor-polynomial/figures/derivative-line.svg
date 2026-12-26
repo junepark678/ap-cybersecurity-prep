@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="396" height="386" viewBox="0 0 396 386" role="img" font-family="sans-serif" font-size="14">
+<title>Graph of f′, a straight line near x = 1</title>
+<rect width="396" height="386" fill="#ffffff"/>
+<line x1="50" y1="338" x2="50" y2="30" stroke="#d0d0d0" stroke-width="0.6"/>
+<line x1="130" y1="338" x2="130" y2="30" stroke="#d0d0d0" stroke-width="0.6"/>
+<line x1="210" y1="338" x2="210" y2="30" stroke="#d0d0d0" stroke-width="0.6"/>
+<line x1="290" y1="338" x2="290" y2="30" stroke="#d0d0d0" stroke-width="0.6"/>
+<line x1="370" y1="338" x2="370" y2="30" stroke="#d0d0d0" stroke-width="0.6"/>
+<line x1="50" y1="338" x2="370" y2="338" stroke="#d0d0d0" stroke-width="0.6"/>
+<line x1="50" y1="310" x2="370" y2="310" stroke="#d0d0d0" stroke-width="0.6"/>
+<line x1="50" y1="282" x2="370" y2="282" stroke="#d0d0d0" stroke-width="0.6"/>
+<line x1="50" y1="254" x2="370" y2="254" stroke="#d0d0d0" stroke-width="0.6"/>
+<line x1="50" y1="226" x2="370" y2="226" stroke="#d0d0d0" stroke-width="0.6"/>
+<line x1="50" y1="198" x2="370" y2="198" stroke="#d0d0d0" stroke-width="0.6"/>
+<line x1="50" y1="170" x2="370" y2="170" stroke="#d0d0d0" stroke-width="0.6"/>
+<line x1="50" y1="142" x2="370" y2="142" stroke="#d0d0d0" stroke-width="0.6"/>
+<line x1="50" y1="114" x2="370" y2="114" stroke="#d0d0d0" stroke-width="0.6"/>
+<line x1="50" y1="86" x2="370" y2="86" stroke="#d0d0d0" stroke-width="0.6"/>
+<line x1="50" y1="58" x2="370" y2="58" stroke="#d0d0d0" stroke-width="0.6"/>
+<line x1="50" y1="30" x2="370" y2="30" stroke="#d0d0d0" stroke-width="0.6"/>
+<line x1="50" y1="254" x2="370" y2="254" stroke="#111111" stroke-width="1.4"/>
+<line x1="50" y1="338" x2="50" y2="30" stroke="#111111" stroke-width="1.4"/>
+<text x="50" y="356" text-anchor="middle" fill="#111111">0</text>
+<text x="130" y="356" text-anchor="middle" fill="#111111">1</text>
+<text x="210" y="356" text-anchor="middle" fill="#111111">2</text>
+<text x="290" y="356" text-anchor="middle" fill="#111111">3</text>
+<text x="370" y="356" text-anchor="middle" fill="#111111">4</text>
+<text x="42" y="315" text-anchor="end" fill="#111111">−2</text>
+<text x="42" y="259" text-anchor="end" fill="#111111">0</text>
+<text x="42" y="203" text-anchor="end" fill="#111111">2</text>
+<text x="42" y="147" text-anchor="end" fill="#111111">4</text>
+<text x="42" y="91" text-anchor="end" fill="#111111">6</text>
+<text x="42" y="35" text-anchor="end" fill="#111111">8</text>
+<text x="210" y="376" text-anchor="middle" fill="#111111" font-style="italic">x</text>
+<text x="20" y="18" text-anchor="start" fill="#111111" font-style="italic">f′(x)</text>
+<polyline fill="none" stroke="#111111" stroke-width="2.4" points="50,58 316.67,338"/>
+<circle cx="130" cy="142" r="4.5" fill="#111111" stroke="#111111" stroke-width="1.6"/>
+<circle cx="290" cy="310" r="4.5" fill="#111111" stroke="#111111" stroke-width="1.6"/>
+</svg>

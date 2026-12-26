@@ -1,0 +1,340 @@
+schema_version: 1
+skill: bc-u5-optimization
+items:
+- id: bc-u5-optimization-s01
+  rev: 1
+  difficulty: easy
+  est_seconds: 50
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: paragraph
+    text: A rectangle with perimeter 36 has one side of length \(x\), and \(A(x) = x(18 - x)\) for \(0 < x < 18\). Then \(A'(9) = 0\).
+  - type: paragraph
+    text: Which reason shows that \(A(9)\) is the absolute maximum of \(A\) on \((0, 18)\)?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - type: paragraph
+        text: \(A'(x) > 0\) for \(0 < x < 9\) and \(A'(x) < 0\) for \(9 < x < 18\).
+      feedback: \(A\) rises all the way to 9 and falls ever after.
+    - id: b
+      correct: false
+      trap: critical-not-value
+      content:
+      - type: paragraph
+        text: \(A'(9) = 0\).
+      feedback: A zero derivative alone does not say whether the point is high or low.
+    - id: c
+      correct: false
+      content:
+      - type: paragraph
+        text: \(A(x) > 0\) for all \(x\) in \((0, 18)\).
+      feedback: Every point of the interval has a positive area. That does not single out 9.
+    - id: d
+      correct: false
+      trap: domain-ends
+      content:
+      - type: paragraph
+        text: \(A(9) > A(0)\).
+      feedback: One comparison with an end does not cover all other points.
+  explanation:
+  - type: paragraph
+    text: With one critical point, a derivative that is positive before it and negative after it gives an absolute maximum.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: blind
+- id: bc-u5-optimization-s02
+  rev: 1
+  difficulty: medium
+  est_seconds: 90
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: paragraph
+    text: A farmer makes a row of three equal rectangular pens with 200 feet of fence. Neighboring pens share the fence between them.
+  - type: paragraph
+    text: What length, in feet, should each fence across the row, at the two ends and between pens, have for the greatest total area?
+  answer:
+    kind: numeric
+    accept:
+    - '25'
+    tolerance: null
+    entry: plain
+    unit: null
+    near:
+    - value: '50'
+      trap: constraint
+      feedback: This is the length of each long side. The question asks for a fence across the row.
+    - value: '20'
+      trap: constraint
+      feedback: This makes every pen a square, so that ten stretches of fence are equally long. A square is not the best shape here.
+    - value: '1250'
+      trap: critical-not-value
+      feedback: This is the area, not the length asked.
+  explanation:
+  - type: paragraph
+    text: With \(x\) for each of the four fences across the row and \(y\) for each of the two along it, \(4x + 2y = 200\). The area \(xy = x(100 - 2x)\) is greatest at \(x = 25\).
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: machine
+    hook: bc.u5_optimization:s02
+- id: bc-u5-optimization-s03
+  rev: 1
+  difficulty: medium
+  est_seconds: 45
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: paragraph
+    text: Squares of side \(x\) are cut from the corners of a 10 cm by 16 cm sheet, and the sides are folded up.
+  - type: paragraph
+    text: For which values of \(x\) does the volume \(x(16 - 2x)(10 - 2x)\) describe a box?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - type: paragraph
+        text: \(0 < x < 5\)
+      feedback: Both sides of the base have to stay positive, so \(10 - 2x > 0\).
+    - id: b
+      correct: false
+      trap: domain-ends
+      content:
+      - type: paragraph
+        text: \(0 < x < 8\)
+      feedback: For \(x > 5\) the side \(10 - 2x\) is negative.
+    - id: c
+      correct: false
+      trap: domain-ends
+      content:
+      - type: paragraph
+        text: \(0 < x < 10\)
+      feedback: Two cuts come off each side.
+    - id: d
+      correct: false
+      content:
+      - type: paragraph
+        text: \(5 < x < 8\)
+      feedback: Here one side of the base is negative.
+  explanation:
+  - type: paragraph
+    text: The height is \(x > 0\), and the base sides \(16 - 2x\) and \(10 - 2x\) have to be positive, so \(x < 5\).
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: blind
+- id: bc-u5-optimization-s04
+  rev: 1
+  difficulty: medium
+  est_seconds: 100
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: paragraph
+    text: A can without a top holds \(8\pi\) cubic centimeters and is shaped like a circular cylinder.
+  - type: paragraph
+    text: What radius, in centimeters, uses the least material?
+  answer:
+    kind: numeric
+    accept:
+    - '2'
+    tolerance: null
+    entry: plain
+    unit: null
+    near:
+    - value: '1.587'
+      trap: constraint
+      feedback: This solves \(r^{3} = 4\), which counts a top as well as a bottom. The can has no top.
+    - value: '8'
+      feedback: This is \(r^{3}\).
+    - value: '12'
+      trap: critical-not-value
+      feedback: This is the material used at the best radius, divided by \(\pi\). The question asks for the radius.
+  explanation:
+  - type: paragraph
+    text: The height is \(h = \frac{8}{r^{2}}\), so the material is \(\pi r^{2} + 2\pi r h = \pi\left(r^{2} + \frac{16}{r}\right)\). Its derivative is zero when \(r^{3} = 8\).
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: machine
+    hook: bc.u5_optimization:s04
+- id: bc-u5-optimization-s05
+  rev: 1
+  difficulty: hard
+  est_seconds: 120
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: paragraph
+    text: A wire 40 cm long is cut into two pieces. One is bent into a square and the other into a circle. A piece of length 0 is allowed.
+  - type: paragraph
+    text: How is the wire cut to make the total area of the two shapes as large as possible?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - type: paragraph
+        text: All of it goes into the circle.
+      feedback: The area as a function of the cut opens upward, so an end wins, and a circle holds more than a square.
+    - id: b
+      correct: false
+      trap: domain-ends
+      content:
+      - type: paragraph
+        text: All of it goes into the square.
+      feedback: A square of perimeter 40 has area 100, and the circle has area \(\frac{400}{\pi}\), about 127.
+    - id: c
+      correct: false
+      trap: constraint
+      content:
+      - type: paragraph
+        text: Each shape gets half of the wire.
+      feedback: Halving gives neither end and is not the critical point either.
+    - id: d
+      correct: false
+      trap: critical-not-value
+      content:
+      - type: paragraph
+        text: The square gets \(\frac{160}{\pi + 4}\) cm and the circle the rest.
+      feedback: This critical point makes the total area smallest, not largest.
+  explanation:
+  - type: paragraph
+    text: 'The total area is a quadratic in the length used for the square with a positive leading coefficient. Its critical point is a minimum, so the maximum is at an end: all circle gives \(\frac{400}{\pi}\), all square 100.'
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: blind
+- id: bc-u5-optimization-s06
+  rev: 1
+  difficulty: hard
+  est_seconds: 110
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: paragraph
+    text: What is the positive \(x\)-coordinate of the point on the graph of \(y = x^{2}\) closest to the point \(\left(0, \frac{3}{2}\right)\)?
+  answer:
+    kind: numeric
+    accept:
+    - '1'
+    tolerance: null
+    entry: plain
+    unit: null
+    near:
+    - value: '1.225'
+      feedback: This is the point at height \(\frac{3}{2}\), level with the fixed point. A nearer point lies lower.
+    - value: '0.707'
+      feedback: 'Check the derivative of \(\left(x^{2} - \frac{3}{2}\right)^{2}\): the chain rule gives \(4x\left(x^{2} - \frac{3}{2}\right)\).'
+    - value: '0'
+      trap: critical-not-value
+      feedback: \(x = 0\) is a critical point too, but it is a local maximum of the distance.
+  explanation:
+  - type: paragraph
+    text: Minimize \(D = x^{2} + \left(x^{2} - \frac{3}{2}\right)^{2}\). \(D' = 2x + 4x\left(x^{2} - \frac{3}{2}\right) = 4x\left(x^{2} - 1\right)\), and \(D\) is least at \(x = 1\).
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: machine
+    hook: bc.u5_optimization:s06
+- id: bc-u5-optimization-s07
+  rev: 1
+  difficulty: hard
+  est_seconds: 110
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: paragraph
+    text: What is the \(x\)-coordinate of the point on the graph of \(y = \sqrt{x}\) closest to the point \((3, 0)\)?
+  answer:
+    kind: numeric
+    accept:
+    - '2.5'
+    tolerance: null
+    entry: plain
+    unit: null
+    near:
+    - value: '3'
+      feedback: This is the point straight above \((3, 0)\). A point further left is nearer.
+    - value: '3.5'
+      feedback: The added \(x\) has derivative \(+1\), not \(-1\).
+    - value: '2.75'
+      trap: critical-not-value
+      feedback: This is the least value of the squared distance, not the place.
+  explanation:
+  - type: paragraph
+    text: Minimize \((x - 3)^{2} + x\). Its derivative \(2(x - 3) + 1\) is zero at \(x = \frac{5}{2}\).
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: machine
+    hook: bc.u5_optimization:s07
+- id: bc-u5-optimization-s08
+  rev: 1
+  difficulty: easy
+  est_seconds: 45
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: paragraph
+    text: What is the least possible sum of two positive numbers whose product is 49?
+  answer:
+    kind: numeric
+    accept:
+    - '14'
+    tolerance: null
+    entry: plain
+    unit: null
+    near:
+    - value: '7'
+      trap: critical-not-value
+      feedback: This is one of the two numbers. The question asks for their sum.
+    - value: '50'
+      trap: domain-ends
+      feedback: 1 and 49 have product 49, but 7 and 7 have a smaller sum.
+    - value: '49'
+      feedback: This is the product.
+  explanation:
+  - type: paragraph
+    text: Minimize \(x + \frac{49}{x}\) for \(x > 0\). The derivative \(1 - \frac{49}{x^{2}}\) is zero at \(x = 7\), so the least sum is 14.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: machine
+    hook: bc.u5_optimization:s08

@@ -1,0 +1,136 @@
+schema_version: 1
+skill: bc-u8-volume-cross-section
+reviews:
+- item: bc-u8-volume-cross-section-t1e-038
+  rev: 1
+  hash: 41876335dc6b3b5dbbaf99b25f44129f038c42e3635f47db837306240e24e002
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: easy; equilateral triangle area is sqrt(3)/4 times side squared.'
+  ruling: null
+- item: bc-u8-volume-cross-section-t1h-035
+  rev: 1
+  hash: f7b0425cbeb708fb5771ef0be4aa7d833da06aeedef1288d6f75036f273d835a
+  author: sonnet-5.6
+  solver: luna
+  given: 81/16
+  agrees: true
+  note: 'level: medium; semicircle area is pi*y/8 for diameter sqrt(y), integrated y=0 to 9.'
+  ruling: null
+- item: bc-u8-volume-cross-section-t1h-001
+  rev: 1
+  hash: 4e0ab86ecb6b3a83fbf0932559fbbb7732edbc3dd928cddba59e29841fc2036c
+  author: sonnet-5.6
+  solver: luna
+  given: 104/3
+  agrees: true
+  note: 'level: medium; integrate rectangle area (4-x)(x+3) from 0 to 4.'
+  ruling: null
+- item: bc-u8-volume-cross-section-t1h-023
+  rev: 1
+  hash: 4a662f46c6e21a828085a0a2a6d70d9dd01a3af732e6cb5df4edacac9dd9124a
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium; horizontal diameter is 3-cuberoot(y); semicircle area uses pi*d^2/8.'
+  ruling: null
+- item: bc-u8-volume-cross-section-t1m-015
+  rev: 1
+  hash: 81fff9cb93790c530feb5090e3cb87030577eb8cea816ce23b951c83f90c5536
+  author: sonnet-5.6
+  solver: luna
+  given: 32/15
+  agrees: true
+  note: 'level: medium; horizontal side is y-y^2/4 for 0<=y<=4; integrate its square.'
+  ruling: null
+- item: bc-u8-volume-cross-section-t1m-038
+  rev: 1
+  hash: fca4711ebe7b820569a5684159cc495ed0dd99b664c454b5b5430186d8a98496
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium; the hypotenuse is 6x-x^2, so area is one fourth its square.'
+  ruling: null
+- item: bc-u8-volume-cross-section-t1e-034
+  rev: 1
+  hash: 7470cb5f1215e5ab52e154c099740464185b1d8d363509399393612e54db68e3
+  author: sonnet-5.6
+  solver: luna
+  given: '18'
+  agrees: true
+  note: 'level: easy; integrate the given cross-sectional area from x=0 to x=3.'
+  ruling: null
+- item: bc-u8-volume-cross-section-t1h-037
+  rev: 1
+  hash: 288b3cf50991b8ce8e4e102ca3544bb9140725d135d570c0f9dcc6c978d5ddd5
+  author: sonnet-5.6
+  solver: luna
+  given: 4/3
+  agrees: true
+  note: 'level: medium; at height y the base width is y/4 and the semicircle area is π(y/4)²/8; same slice
+    orientation as t1h-009 with another boundary.'
+  ruling: null
+- item: bc-u8-volume-cross-section-t1h-007
+  rev: 1
+  hash: a05e0dccbf502949d63de8df5b82737218ec88da63a2041eb07308eaa34d521d
+  author: sonnet-5.6
+  solver: luna
+  given: 45/2
+  agrees: true
+  note: 'level: medium; multiply the base side 3-x by the stated rectangle height x+4 before integrating;
+    same rectangle-area task as t1h-039 with different dimensions.'
+  ruling: null
+- item: bc-u8-volume-cross-section-t1m-031
+  rev: 1
+  hash: e61d86c0c1ecde8575ff4ca2774465a829b696aa7f8061936e8f84cce785ac56
+  author: sonnet-5.6
+  solver: luna
+  given: 4/15
+  agrees: true
+  note: 'level: medium; intersections are x=0 and 4, and the semicircle diameter is 2√x-x; same enclosed-curve
+    semicircle task as t1h-009 with an x-slice.'
+  ruling: null
+- item: bc-u8-volume-cross-section-t1m-014
+  rev: 1
+  hash: d2bea64780cff59c5f63a1e9d21f63ae48b01d6558d5e53bc04159a133f20880
+  author: sonnet-5.6
+  solver: luna
+  given: 81/40
+  agrees: true
+  note: 'level: medium; between x=0 and 3 the triangle side is 3x-x², with area √3s²/4; same equilateral-section
+    task as t1m-010 with different curves.'
+  ruling: null
+- item: bc-u8-volume-cross-section-t1m-010
+  rev: 1
+  hash: fa42aa691279bf67519ceea4fc4073c15f3a861e9c9d2be8227fcd4823f174bf
+  author: sonnet-5.6
+  solver: luna
+  given: 512/15
+  agrees: true
+  note: 'level: medium; intersections are x=0 and 16, giving triangle side 4√x-x and coefficient k=∫s²/4;
+    same equilateral-section task as t1m-014 with different curves.'
+  ruling: null
+- item: bc-u8-volume-cross-section-t1m-006
+  rev: 1
+  hash: ff2d6d3de116f986194c97aedb6cc322a7eebcd5e2bc3227bd6d468fdf440624
+  author: sonnet-5.6
+  solver: luna
+  given: 243/20
+  agrees: true
+  note: 'level: medium; the curves meet at x=0 and 9, and the semicircle diameter is 3√x-x; integrate
+    πd²/8.'
+  ruling: null
+- item: bc-u8-volume-cross-section-s01
+  rev: 1
+  hash: 9b356d6d3ef86bf8d4ea352026d592f2bbacbf0bee057c4ed0ee112436c65af0
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium; each slice has base length √x, and a semicircle with that diameter has area πx/8,
+    matching the given volume.'
+  ruling: null

@@ -149,3 +149,83 @@ reviews:
   note: 'level: hard; option A''s cosine factor is 1 and its terms tend to 3, so the series diverges by
     the term test; the remaining positive series converge.'
   ruling: null
+- item: bc-u10-alternating-s09
+  rev: 1
+  hash: 3fabdb1069ae339188e0aba15f5b8ed352275a7aef74e112f52581391bc1190a
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: medium; no second option is defensible. P converges by the alternating series test because 1/ln(n+1)
+    decreases to 0. The terms of Q do not approach 0, since (n+3)/(4n)→1/4, so Q diverges.
+  ruling: null
+- item: bc-u10-alternating-s08
+  rev: 1
+  hash: af77612a2ff8cbe344902138ae791830bd4471dda04efb06550b5da4e11002b4
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium; alternating partial sums whose term sizes decrease to 0 must converge, so A fits;
+    B''s odd and even partial sums remain separated, and C''s jumps grow.'
+  ruling: null
+- item: bc-u10-alternating-s10
+  rev: 1
+  hash: 6a6660e5ba47ddab47a1487daa47edc2454b45c635a4ebc844e62cfd940533f5
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium; six initial terms cannot determine convergence because later terms are unspecified;
+    the alternating-series test needs conditions over the entire tail.'
+  ruling: null
+- item: bc-u10-alternating-s11
+  rev: 1
+  hash: a36219f8d6c98c6dbf310dfc9dc3324189f5ba62e6de69c73082df7454a29136
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: hard; adjacent odd/even partial-sum limits differ by 3, forcing b_n to tend to 3 and the
+    series not to converge.'
+  ruling: null
+- item: bc-u10-alternating-s12
+  rev: 1
+  hash: 0c3523ef5fe630e056fd400b882c41a7c7c8fc8fad44e1360156a9ca2f5e59dd
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium; the values b_n=f(n) decrease to 0 at integer inputs, which are the only sizes
+    the alternating-series test uses; behavior between integers is irrelevant.'
+  ruling: null
+- item: bc-u10-alternating-s13
+  rev: 1
+  hash: d070f328b77cd90be80dd614b9d73509c84e80d5612f0333b5dca228fe6c4658
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium; the displayed signs repeat in pairs, so they do not alternate from one term to
+    the next as the test requires; failure of the test alone says nothing about divergence.'
+  ruling: null
+- item: bc-u10-alternating-s14
+  rev: 1
+  hash: b4d1b85402684ac5cbc2c62bf95b7c7ee5a46d998c6f8b5ee6f5fd9cfd06441f
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium; b_n^2 stays positive, decreases to 0, and alternates in sign in the series, so
+    the alternating-series test guarantees convergence.'
+  ruling: null
+- item: bc-u10-alternating-s15
+  rev: 1
+  hash: 868fa28aa8a2929950fe8dde2a556ab708dd9d56c579e143c777baec4ba8e41c
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: hard; eventual nonincrease from n=1000 together with b_n>0 and b_n→0 gives the alternating-series
+    test on the tail, and a finite prefix does not affect convergence.'
+  ruling: null

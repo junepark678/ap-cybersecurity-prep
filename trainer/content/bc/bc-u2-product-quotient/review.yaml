@@ -105,3 +105,42 @@ reviews:
   agrees: true
   note: 'level: medium; for 3x² ln x, derivative is 6x ln x+3x, option D.'
   ruling: null
+- item: bc-u2-product-quotient-s06
+  rev: 1
+  hash: 6c822ccbfb3ca6182cbff8e9258b0ac125fcdaaff8437c2231e439bdd3da4abc
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium; each factor’s change is multiplied by the other factor’s current value, producing
+    the two derivative terms.'
+  ruling: null
+- item: bc-u2-product-quotient-s11
+  rev: 1
+  hash: f3d399207fab33a08879989ea3675a14af921687cdbcc3c038a2131cb674b4e3
+  author: sonnet-5.6
+  solver: luna
+  given: d
+  agrees: true
+  note: 'level: medium; (f/g)\u2032=0 gives f\u2032g=fg\u2032, and division by the nonzero f and g gives
+    equal relative rates.'
+  ruling: null
+- item: bc-u2-product-quotient-s07
+  rev: 1
+  hash: 80f7577d86a4ee9a02586a9d47f0975da5e1d27a411ca7fb61d5a4e7cb941591
+  author: sonnet-5.6
+  solver: luna
+  given: d
+  agrees: true
+  note: 'level: easy; the quotient rule for f(x)/x gives (xf''-f)/x².'
+  ruling: null
+- item: bc-u2-product-quotient-s10
+  rev: 1
+  hash: 8f439f61f0b6cd0797c3bb4a639b39914520963fe7bf57bdc288c13cd3cf5217
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium; f''g is positive and -fg'' is positive, while g²>0, so the quotient derivative
+    is positive.'
+  ruling: null

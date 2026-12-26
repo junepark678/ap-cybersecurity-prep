@@ -51,3 +51,43 @@ reviews:
   agrees: true
   note: 'level: easy; existence of f''(3) implies lim(x→3) f(x)=f(3) by the definition of derivative (A).'
   ruling: null
+- item: bc-u2-differentiability-s24
+  rev: 1
+  hash: 2a717afd17f78033450ba3552da2e5ec694ffca0e9d141a02e31908297fc5c10
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: true
+  note: 'level: easy; a continuous function can have a corner or cusp, while differentiability implies
+    continuity.'
+  ruling: null
+- item: bc-u2-differentiability-s35
+  rev: 1
+  hash: 36e86f61770e5e0a31e48540f55deb13bbedc40fe57ced246763263d578235d6
+  author: sonnet-5.6
+  solver: luna
+  given: d
+  agrees: true
+  note: 'level: medium; left and right derivatives of g(|x|) at 0 are -g-prime(0) and g-prime(0), equal
+    exactly when g-prime(0)=0.'
+  ruling: null
+- item: bc-u2-differentiability-s36
+  rev: 1
+  hash: ed46e764a3786e9c7a28b20a66459d402cae9c477057014f92f3192cc8dbd4a5
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: true
+  note: 'level: hard; continuity plus the derivative limit lets the mean value theorem identify the derivative
+    at 2 as 4.'
+  ruling: null
+- item: bc-u2-differentiability-s38
+  rev: 1
+  hash: 57d87cc7636ad8caef9297648386d6078a9ee18b769a5255c318c9e5966fe3f1
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium; a finite derivative quotient limit implies f(5+h)-f(5) tends to 0, which guarantees
+    continuity.'
+  ruling: null

@@ -105,3 +105,51 @@ reviews:
   note: 'level: medium; Cancel x+1 for the hole; x=7 remains and leading ratio is 5/3; reread B. Question
     values: 5x^2-5x-10, 3x^2-18x-21.'
   ruling: null
+- item: bc-u1-asymptotes-s06
+  rev: 1
+  hash: c4c36ba65179a52be7dfdd30cd42e3ebd55980856fdfb788e1d11515e793f854
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: true
+  note: 'level: easy; read the vertical and horizontal lines approached; no ambiguity.'
+  ruling: null
+- item: bc-u1-asymptotes-s14
+  rev: 1
+  hash: 0392382b546b4dabf96a87505521dc9b0284ef6ec3c37879757974963eaeaa45
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: true
+  note: 'level: medium; e^(1/x) tends to 1 at either infinity and diverges only as x approaches 0 from
+    the right; no ambiguity.'
+  ruling: null
+- item: bc-u1-asymptotes-s07
+  rev: 1
+  hash: 12f7a482be1da1109894ac97c88ee6505c4c6aac0bce1d6831635c42fe8c525f
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium; boundedness of sin x gives sin(x)/x→0 as x→∞ even though zeros recur; option C
+    states the limit.'
+  ruling: null
+- item: bc-u1-asymptotes-s09
+  rev: 1
+  hash: 8262122876f7caa14bca535519b1f45895e268f63d49ccdfff4203bd7e3b3619
+  author: sonnet-5.6
+  solver: luna
+  given: '-1'
+  agrees: true
+  note: 'level: medium; as x→∞, -x→-∞, where the graph approaches -1.'
+  ruling: null
+- item: bc-u1-asymptotes-s11
+  rev: 1
+  hash: 29b31e7ae1e4026937b9aaaeaf47848882eb9e8ff223787c48c29247a6b355fb
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium; arctan(1/(x-2)) tends to finite ±π/2 on the two sides, so neither side is unbounded;
+    option B.'
+  ruling: null

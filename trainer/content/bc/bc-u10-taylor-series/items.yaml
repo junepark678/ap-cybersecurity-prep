@@ -196,3 +196,423 @@ items:
         tex: '\cos x = 1 - \frac{x^{2}}{2!} + \frac{x^{4}}{4!} - \cdots'
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: machine, hook: 'bc.u10_taylor_series:s06'}
+  - 'id': 'bc-u10-taylor-series-s07'
+    'rev': 1
+    'difficulty': 'easy'
+    'est_seconds': 50
+    'tags':
+      'lo': []
+      'code': null
+    'passage': null
+    'stem':
+    - 'type': 'paragraph'
+      'text': 'The Maclaurin series of \(\cos x\) has only even powers of \(x\).'
+    - 'type': 'paragraph'
+      'text': 'Which is the reason?'
+    'answer':
+      'kind': 'choice'
+      'order': 'shuffle'
+      'options':
+      - 'id': 'a'
+        'correct': true
+        'content':
+        - 'type': 'paragraph'
+          'text': 'Every derivative of odd order of \(\cos x\) is 0 at \(x = 0\).'
+        'feedback': 'The coefficient of x^n is that derivative divided by n!.'
+      - 'id': 'b'
+        'correct': false
+        'content':
+        - 'type': 'paragraph'
+          'text': '\(\cos x\) is positive near 0, and only even powers are never negative.'
+        'feedback': 'The series of cos x has terms of both signs.'
+      - 'id': 'c'
+        'correct': false
+        'content':
+        - 'type': 'paragraph'
+          'text': '\(\cos x\) has period \(2\pi\), which is an even multiple of \(\pi\).'
+        'feedback': 'Sine has the same period and only odd powers.'
+      - 'id': 'd'
+        'correct': false
+        'content':
+        - 'type': 'paragraph'
+          'text': 'The derivative of \(\cos x\) is \(-\sin x\), and differentiating changes even powers into odd ones.'
+        'feedback': 'True of the powers, but it does not say which appear in cos x.'
+    'explanation':
+    - 'type': 'paragraph'
+      'text': 'The odd derivatives are \(\pm\sin x\), which is 0 at 0.'
+    'origin':
+      'kind': 'authored'
+      'author': 'sonnet-5.6'
+    'check':
+      'kind': 'blind'
+  - 'id': 'bc-u10-taylor-series-s08'
+    'rev': 1
+    'difficulty': 'easy'
+    'est_seconds': 50
+    'tags':
+      'lo': []
+      'code': null
+    'passage': null
+    'stem':
+    - 'type': 'paragraph'
+      'text': 'In the Maclaurin series of \(e^{x}\), the coefficient of \(x^{n}\) is \(\dfrac{1}{n!}\).'
+    - 'type': 'paragraph'
+      'text': 'Which is the reason?'
+    'answer':
+      'kind': 'choice'
+      'order': 'shuffle'
+      'options':
+      - 'id': 'a'
+        'correct': true
+        'content':
+        - 'type': 'paragraph'
+          'text': 'Every derivative of \(e^{x}\) is 1 at \(x = 0\), and the coefficient is that value divided by \(n!\).'
+        'feedback': 'That is the Taylor coefficient.'
+      - 'id': 'b'
+        'correct': false
+        'trap': 'factorial'
+        'content':
+        - 'type': 'paragraph'
+          'text': '\(e^{x}\) is its own derivative, so every coefficient equals the one before it.'
+        'feedback': 'The derivatives are equal, but the coefficients are divided by n!.'
+      - 'id': 'c'
+        'correct': false
+        'content':
+        - 'type': 'paragraph'
+          'text': 'The terms of the series must go to 0, and \(\dfrac{1}{n!}\) does.'
+        'feedback': 'Many sequences go to 0.'
+      - 'id': 'd'
+        'correct': false
+        'content':
+        - 'type': 'paragraph'
+          'text': '\(e^{0} = 1\), so the function takes the value 1 at the center, and that one value fixes every coefficient of the series about it.'
+        'feedback': 'The value at 0 fixes the constant term only.'
+    'explanation':
+    - 'type': 'paragraph'
+      'text': '\(c_{n} = \dfrac{f^{(n)}(0)}{n!}\) and \(f^{(n)}(0) = 1\).'
+    'origin':
+      'kind': 'authored'
+      'author': 'sonnet-5.6'
+    'check':
+      'kind': 'blind'
+  - 'id': 'bc-u10-taylor-series-s09'
+    'rev': 1
+    'difficulty': 'medium'
+    'est_seconds': 90
+    'tags':
+      'lo': []
+      'code': null
+    'passage': null
+    'stem':
+    - 'type': 'paragraph'
+      'text': 'Let \(f(x) = \sqrt{x}\).'
+    - 'type': 'paragraph'
+      'text': 'What is the coefficient of \((x - 4)^{3}\) in the Taylor series for \(f\) about \(x = 4\)?'
+    - 'type': 'paragraph'
+      'text': 'Give a fraction or an exact decimal.'
+    'answer':
+      'kind': 'numeric'
+      'accept':
+      - '1/512'
+      'tolerance': null
+      'entry': 'plain'
+      'unit': null
+      'near':
+      - 'value': '3/256'
+        'trap': 'factorial'
+        'feedback': 'This is f‴(4). Divide by 3!.'
+      - 'value': '1/256'
+        'trap': 'factorial'
+        'feedback': 'Divide by 3! = 6, not by 3.'
+      - 'value': '-1/64'
+        'feedback': 'This is the coefficient of (x − 4)², from the second derivative.'
+    'explanation':
+    - 'type': 'paragraph'
+      'text': '\(f''''''(x) = \dfrac{3}{8}x^{-5/2}\), so \(f''''''(4) = \dfrac{3}{256}\), and \(\dfrac{3/256}{6} = \dfrac{1}{512}\).'
+    'origin':
+      'kind': 'authored'
+      'author': 'sonnet-5.6'
+    'check':
+      'kind': 'machine'
+      'hook': 'bc._deep_ts:s09'
+  - 'id': 'bc-u10-taylor-series-s10'
+    'rev': 1
+    'difficulty': 'medium'
+    'est_seconds': 90
+    'tags':
+      'lo': []
+      'code': null
+    'passage': null
+    'stem':
+    - 'type': 'paragraph'
+      'text': 'The figure shows the coefficients \(c_{n}\) of the Maclaurin series of \(f\) for \(n\) from 0 to 6. The pattern goes on in the same way.'
+    - 'type': 'figure'
+      'src': 'figures/coefficient-plot.svg'
+      'sha256': 'abc0a2eb931e87cb22d28940ce51c277ef5fb319df00938d62a34902041ea625'
+      'alt': 'Plot of the Maclaurin coefficients c_n of a function for n from 0 to 6.'
+      'long_description': 'Points (n, c_n), where c_n is the coefficient of x to the n in the Maclaurin series of f. c_0 = 2, c_1 = 0, c_2 = 2, c_3 = 0, c_4 = 2, c_5 = 0, c_6 = 2.'
+    - 'type': 'paragraph'
+      'text': 'What is \(f\left(\dfrac{1}{2}\right)\)?'
+    - 'type': 'paragraph'
+      'text': 'Give a fraction or a decimal to three places.'
+    'answer':
+      'kind': 'numeric'
+      'accept':
+      - '8/3'
+      'tolerance': '0.001'
+      'entry': 'plain'
+      'unit': null
+      'near':
+      - 'value': '4'
+        'feedback': 'This puts 2 on every power. The odd coefficients are 0.'
+      - 'value': '5/2'
+        'feedback': 'This stops after the term in x². The pattern goes on.'
+      - 'value': '4/3'
+        'feedback': 'This is the sum of the even powers alone. Each has the coefficient 2.'
+      - 'value': '8/5'
+        'feedback': 'This takes alternating signs. Every nonzero coefficient is +2.'
+    'explanation':
+    - 'type': 'paragraph'
+      'text': '\(f(x) = 2(1 + x^{2} + x^{4} + \cdots) = \dfrac{2}{1 - x^{2}}\), which is \(\dfrac{8}{3}\) at \(x = \dfrac{1}{2}\).'
+    'origin':
+      'kind': 'authored'
+      'author': 'sonnet-5.6'
+    'check':
+      'kind': 'machine'
+      'hook': 'bc._deep_ts:s10'
+  - 'id': 'bc-u10-taylor-series-s11'
+    'rev': 1
+    'difficulty': 'medium'
+    'est_seconds': 90
+    'tags':
+      'lo': []
+      'code': null
+    'passage': null
+    'stem':
+    - 'type': 'paragraph'
+      'text': 'Let \(p\) be a cubic polynomial.'
+    - 'type': 'paragraph'
+      'text': 'Which statement about the Taylor series for \(p\) about \(x = 1\) is right, with its reason?'
+    'answer':
+      'kind': 'choice'
+      'order': 'shuffle'
+      'options':
+      - 'id': 'a'
+        'correct': true
+        'content':
+        - 'type': 'paragraph'
+          'text': 'It ends after the cubic term and equals \(p(x)\) for every \(x\), since all higher derivatives are 0.'
+        'feedback': 'A polynomial is its own Taylor series about any center.'
+      - 'id': 'b'
+        'correct': false
+        'content':
+        - 'type': 'paragraph'
+          'text': 'It equals \(p(x)\) only near \(x = 1\), since a Taylor series is an approximation near its center.'
+        'feedback': 'A finite series that matches a polynomial matches it everywhere.'
+      - 'id': 'c'
+        'correct': false
+        'content':
+        - 'type': 'paragraph'
+          'text': 'It has nonzero terms of every degree, since a Taylor series does not end.'
+        'feedback': 'Every derivative of a cubic from the fourth on is 0, so those terms are 0.'
+      - 'id': 'd'
+        'correct': false
+        'content':
+        - 'type': 'paragraph'
+          'text': 'It ends after the cubic term, so it differs from \(p(x)\) by the terms left out.'
+        'feedback': 'No terms are left out: they are all 0.'
+    'explanation':
+    - 'type': 'paragraph'
+      'text': '\(p^{(n)} = 0\) for \(n \ge 4\).'
+    'origin':
+      'kind': 'authored'
+      'author': 'sonnet-5.6'
+    'check':
+      'kind': 'blind'
+  - 'id': 'bc-u10-taylor-series-s12'
+    'rev': 1
+    'difficulty': 'hard'
+    'est_seconds': 130
+    'tags':
+      'lo': []
+      'code': null
+    'passage': null
+    'stem':
+    - 'type': 'paragraph'
+      'text': 'Consider the series below.'
+    - 'type': 'math-display'
+      'tex': '\sum_{n=0}^{\infty} \frac{n + 1}{n!}'
+    - 'type': 'paragraph'
+      'text': 'What is its sum?'
+    'answer':
+      'kind': 'choice'
+      'order': 'shuffle'
+      'options':
+      - 'id': 'a'
+        'correct': true
+        'content':
+        - 'type': 'math-inline'
+          'tex': '2e'
+        'feedback': 'Split it into the sum of n/n! and the sum of 1/n!. Each is e.'
+      - 'id': 'b'
+        'correct': false
+        'content':
+        - 'type': 'math-inline'
+          'tex': 'e + 1'
+        'feedback': 'The sum of n/n! is e, not 1.'
+      - 'id': 'c'
+        'correct': false
+        'content':
+        - 'type': 'math-inline'
+          'tex': 'e'
+        'feedback': 'This is the sum of 1/n! alone.'
+      - 'id': 'd'
+        'correct': false
+        'content':
+        - 'type': 'math-inline'
+          'tex': 'e - 1'
+        'feedback': 'This is the sum of 1/n! from n = 1 on.'
+    'explanation':
+    - 'type': 'paragraph'
+      'text': '\(\sum \dfrac{n}{n!} = \sum_{n=1}^{\infty} \dfrac{1}{(n-1)!} = e\), and \(\sum \dfrac{1}{n!} = e\).'
+    'origin':
+      'kind': 'authored'
+      'author': 'sonnet-5.6'
+    'check':
+      'kind': 'machine'
+      'hook': 'bc._deep_ts:s12'
+  - 'id': 'bc-u10-taylor-series-s13'
+    'rev': 1
+    'difficulty': 'medium'
+    'est_seconds': 90
+    'tags':
+      'lo': []
+      'code': null
+    'passage': null
+    'stem':
+    - 'type': 'paragraph'
+      'text': 'Which is the Taylor series for \(f(x) = \sin x\) about \(x = \dfrac{\pi}{2}\)?'
+    'answer':
+      'kind': 'choice'
+      'order': 'shuffle'
+      'options':
+      - 'id': 'a'
+        'correct': true
+        'content':
+        - 'type': 'math-inline'
+          'tex': '1 - \dfrac{(x - \pi/2)^{2}}{2!} + \dfrac{(x - \pi/2)^{4}}{4!} - \cdots'
+        'feedback': 'The derivatives at π/2 are 1, 0, −1, 0, so this is the pattern of the cosine.'
+      - 'id': 'b'
+        'correct': false
+        'content':
+        - 'type': 'math-inline'
+          'tex': '(x - \pi/2) - \dfrac{(x - \pi/2)^{3}}{3!} + \dfrac{(x - \pi/2)^{5}}{5!} - \cdots'
+        'feedback': 'This moves the series about 0 to the new center. The derivatives at π/2 are different.'
+      - 'id': 'c'
+        'correct': false
+        'trap': 'factorial'
+        'content':
+        - 'type': 'math-inline'
+          'tex': '1 - (x - \pi/2)^{2} + (x - \pi/2)^{4} - \cdots'
+        'feedback': 'Divide each derivative by the factorial.'
+      - 'id': 'd'
+        'correct': false
+        'content':
+        - 'type': 'math-inline'
+          'tex': '(x - \pi/2) - (x - \pi/2)^{3} + (x - \pi/2)^{5} - \cdots'
+        'feedback': 'This moves the series of sin x about 0 to the new center and leaves out the factorials.'
+    'explanation':
+    - 'type': 'paragraph'
+      'text': '\(\sin x = \cos\left(x - \dfrac{\pi}{2}\right)\).'
+    'origin':
+      'kind': 'authored'
+      'author': 'sonnet-5.6'
+    'check':
+      'kind': 'blind'
+  - 'id': 'bc-u10-taylor-series-s14'
+    'rev': 1
+    'difficulty': 'hard'
+    'est_seconds': 130
+    'tags':
+      'lo': []
+      'code': null
+    'passage': null
+    'stem':
+    - 'type': 'paragraph'
+      'text': 'The function \(f\) equals its Taylor series about \(x = 1\) for every \(x\). The table gives \(f^{(n)}(1)\), and the pattern continues.'
+    - 'type': 'table'
+      'columns':
+      - '\(n\)'
+      - '0'
+      - '1'
+      - '2'
+      - '3'
+      - '4'
+      'rows':
+      - - '\(f^{(n)}(1)\)'
+        - '1'
+        - '2'
+        - '4'
+        - '8'
+        - '16'
+    - 'type': 'paragraph'
+      'text': 'What is \(f\left(1 + \ln 5\right)\)?'
+    'answer':
+      'kind': 'numeric'
+      'accept':
+      - '25'
+      'tolerance': null
+      'entry': 'plain'
+      'unit': null
+      'near':
+      - 'value': '5'
+        'feedback': 'This takes f(x) = e^(x−1). The derivatives double, so the exponent is 2(x − 1).'
+      - 'value': '4.219'
+        'feedback': 'This stops after the term with x − 1. The series goes on.'
+      - 'value': '184.726'
+        'trap': 'center'
+        'feedback': 'This takes the exponent 2x. The series is about 1, so it is 2(x − 1).'
+    'explanation':
+    - 'type': 'paragraph'
+      'text': '\(f(x) = \sum \dfrac{2^{n}(x-1)^{n}}{n!} = e^{2(x-1)}\), and \(e^{2 \ln 5} = 25\).'
+    'origin':
+      'kind': 'authored'
+      'author': 'sonnet-5.6'
+    'check':
+      'kind': 'machine'
+      'hook': 'bc._deep_ts:s14'
+  - 'id': 'bc-u10-taylor-series-s15'
+    'rev': 1
+    'difficulty': 'medium'
+    'est_seconds': 90
+    'tags':
+      'lo': []
+      'code': null
+    'passage': null
+    'stem':
+    - 'type': 'paragraph'
+      'text': 'For a positive constant \(k\), the coefficient of \(x^{4}\) in the Maclaurin series for \(f(x) = \cos(kx)\) is \(\dfrac{27}{8}\).'
+    - 'type': 'paragraph'
+      'text': 'What is \(k\)?'
+    'answer':
+      'kind': 'numeric'
+      'accept':
+      - '3'
+      'tolerance': null
+      'entry': 'plain'
+      'unit': null
+      'near':
+      - 'value': '81'
+        'feedback': 'This is k⁴. Take the fourth root.'
+      - 'value': '2.523'
+        'trap': 'factorial'
+        'feedback': 'This takes k⁴ over 12. The divisor is 4!, which is 24.'
+    'explanation':
+    - 'type': 'paragraph'
+      'text': '\(\dfrac{k^{4}}{4!} = \dfrac{27}{8}\) gives \(k^{4} = 81\).'
+    'origin':
+      'kind': 'authored'
+      'author': 'sonnet-5.6'
+    'check':
+      'kind': 'machine'
+      'hook': 'bc._deep_ts:s15'

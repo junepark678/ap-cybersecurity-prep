@@ -1,0 +1,45 @@
+{
+ "items": {
+  "bc-u8-motion-integral-s01": {
+   "hash": "a53209af57513341e4b3824acea6e20344ad2a99a87184c5dcfc7c90450c2ceb",
+   "rev": 1
+  },
+  "bc-u8-motion-integral-s02": {
+   "hash": "ce34a7000052ed26204146d5fb9dfb57e841755c1d7e359e0c42371d61a6e689",
+   "rev": 1
+  },
+  "bc-u8-motion-integral-s03": {
+   "hash": "9c1657a1f5ddb0cdd118daadaabf1f907bbd72a0c6b5dc39da192bdf96cf2ab3",
+   "rev": 1
+  },
+  "bc-u8-motion-integral-s04": {
+   "hash": "45d1c476f5dc451f2d9d365be385d433fc4608d98830a1372fcdb99b66f7ed18",
+   "rev": 1
+  },
+  "bc-u8-motion-integral-s05": {
+   "hash": "a808d8e101f452be835b67d87300ca2f1efcc1b7780ab17d9344c711cb762db8",
+   "rev": 1
+  },
+  "bc-u8-motion-integral-s06": {
+   "hash": "2ad4ef4b8650454cc1ef6c3c4921c123b364391f57fcc4b30de57f7936df59ae",
+   "rev": 1
+  },
+  "bc-u8-motion-integral-s07": {
+   "hash": "89b5dd135ebbd6b594656a51795ec4969519a8dc62f543c37516a10f8f997ca6",
+   "rev": 1
+  },
+  "bc-u8-motion-integral-s08": {
+   "hash": "76fedb2ba8f32718ce637aa119aee797804e8acb4dc1d7a57f9521069c2c3ce1",
+   "rev": 1
+  }
+ },
+ "schema_version": 1,
+ "skill": "bc-u8-motion-integral",
+ "templates": {
+  "t1": {
+   "count": 120,
+   "digest": "c26a50689ad427e189c8ebb9d1895a48896e5d1012f5a856a6ae1d44ba74eceb",
+   "version": 1
+  }
+ }
+}

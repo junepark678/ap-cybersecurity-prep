@@ -71,3 +71,92 @@ reviews:
   note: 'level: medium; Continuity forces an interior value 5 between endpoint values 2 and 8; reread
     D. Question values: endpoints (1,2) and (5,8), target 5.'
   ruling: null
+- item: bc-u1-ivt-s24
+  rev: 1
+  hash: 03b7092ec2f4432ebf28dd8e5708c0b79b0539ad718a99a9d589ea3dfe0aee33
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: easy; the continuous difference p-q changes from positive to negative, so IVT gives a
+    zero.'
+  ruling: null
+- item: bc-u1-ivt-s16
+  rev: 1
+  hash: 6da8730ac6e4420dd1722391112be66c5952da68321e18a7050b0bd1e2b72cee
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium; increasingness plus the endpoint sign change gives existence by IVT and uniqueness;
+    no ambiguity.'
+  ruling: null
+- item: bc-u1-ivt-s17
+  rev: 1
+  hash: bb63983cacff3ccbdc82facbe03c8f832b311f2cfffcb7f2f26d3fab7b0fe00a
+  author: sonnet-5.6
+  solver: luna
+  given: d
+  agrees: true
+  note: 'level: medium; continuity on [1,2] and opposite endpoint signs invoke IVT; no ambiguity.'
+  ruling: null
+- item: bc-u1-ivt-s20
+  rev: 1
+  hash: f98737385529f6fb75e407e6f91374be2f6f6e4db4183087999ef1f8b29af765
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: easy; continuity and opposite sufficiently distant signs force a zero by IVT; uniqueness
+    is not implied.'
+  ruling: null
+- item: bc-u1-ivt-s26
+  rev: 1
+  hash: ab123abc00c7c5eb1548cf85686ab66f0a8a1a4e31e7983a8bd5590d843e8254
+  author: sonnet-5.6
+  solver: luna
+  given: '1.875'
+  agrees: true
+  note: 'level: medium; the shortest guaranteed sign-changing bracket is [1.75,2], whose midpoint is 1.875;
+    no ambiguity.'
+  ruling: null
+- item: bc-u1-ivt-s29
+  rev: 1
+  hash: da6aef98739cb8cc8a52585021746e807b6a9651acb0a2690b8e91f90c88fdf4
+  author: sonnet-5.6
+  solver: luna
+  given: d
+  agrees: true
+  note: 'level: medium; IVT cannot be applied on [0,4] because f is discontinuous there; the theorem makes
+    no claim in that case.'
+  ruling: null
+- item: bc-u1-ivt-s40
+  rev: 1
+  hash: a233dd7a520811b73eccc1fe8aadf69adc5308ff5e5097960caf7e8f14ef2d9a
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium; continuous f takes value 1 between endpoint values -3 and 2, hence g=f^2 takes
+    value 1; no ambiguity.'
+  ruling: null
+- item: bc-u1-ivt-s25
+  rev: 1
+  hash: aab0969800c8898a987a18a4d0097715e00c09e695de615d3eb0cd4b6cd26997
+  author: sonnet-5.6
+  solver: luna
+  given: d
+  agrees: true
+  note: 'level: medium; a continuous integer-valued function on an interval cannot change value by IVT,
+    hence it stays 2.'
+  ruling: null
+- item: bc-u1-ivt-s30
+  rev: 1
+  hash: 9cfca6fe6ff23f3c18e4a2c3e871853f51359ecbdbe5b4a1f96e7a1213fa04f0
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: true
+  note: 'level: hard; F(x)=f(x)-f(x+2) is continuous on [0,2] and has endpoint values -5 and 5, forcing
+    an interior zero.'
+  ruling: null

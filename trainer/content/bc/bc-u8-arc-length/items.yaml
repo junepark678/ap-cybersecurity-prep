@@ -1,0 +1,319 @@
+schema_version: 1
+skill: bc-u8-arc-length
+items:
+- id: bc-u8-arc-length-s01
+  rev: 1
+  difficulty: easy
+  est_seconds: 45
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: paragraph
+    text: For which curve does \(\int_{0}^{2} \sqrt{1 + 4x^{2}}\,dx\) give the length from \(x = 0\) to \(x = 2\)?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - type: paragraph
+        text: \(y = x^{2}\)
+      feedback: Its slope is \(2x\), and \((2x)^{2} = 4x^{2}\).
+    - id: b
+      correct: false
+      trap: function-for-derivative
+      content:
+      - type: paragraph
+        text: \(y = 2x\)
+      feedback: Its slope is 2, so the integrand would be \(\sqrt{5}\).
+    - id: c
+      correct: false
+      trap: derivative-not-squared
+      content:
+      - type: paragraph
+        text: \(y = 4x^{2}\)
+      feedback: Its slope is \(8x\), so \(64x^{2}\) would stand under the root.
+    - id: d
+      correct: false
+      trap: derivative-not-squared
+      content:
+      - type: paragraph
+        text: \(y = \frac{4}{3}x^{3}\)
+      feedback: Its slope is \(4x^{2}\), and its square is \(16x^{4}\).
+  explanation:
+  - type: paragraph
+    text: The integrand is \(\sqrt{1 + \left(y'\right)^{2}}\), so \(\left(y'\right)^{2} = 4x^{2}\).
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: machine
+    hook: bc.u8_arc_length:s01
+- id: bc-u8-arc-length-s02
+  rev: 1
+  difficulty: easy
+  est_seconds: 50
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: paragraph
+    text: A differentiable function \(f\) has \(f'(x) = 2\sqrt{2}\) for every \(x\). What is the length of the graph of \(f\) from \(x = 1\) to \(x = 5\)?
+  answer:
+    kind: numeric
+    accept:
+    - '12'
+    tolerance: null
+    entry: plain
+    unit: null
+    near:
+    - value: '36'
+      trap: derivative-not-squared
+      feedback: Take the root of 1 plus the slope squared before you integrate.
+    - value: '4'
+      trap: function-for-derivative
+      feedback: This is the width of the interval. The graph slants.
+  explanation:
+  - type: paragraph
+    text: The integrand is \(\sqrt{1 + 8} = 3\), and the interval has width 4, so the length is 12.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: machine
+    hook: bc.u8_arc_length:s02
+- id: bc-u8-arc-length-s03
+  rev: 1
+  difficulty: medium
+  est_seconds: 110
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: paragraph
+    text: Values of the derivative of \(f\) are given in the table.
+  - type: table
+    columns:
+    - \(x\)
+    - \(f'(x)\)
+    rows:
+    - - '0'
+      - '0.75'
+    - - '2'
+      - '0'
+    - - '6'
+      - '-0.75'
+  - type: paragraph
+    text: Use a trapezoidal sum with these two subintervals to estimate the length of the graph of \(f\) from \(x = 0\) to \(x = 6\).
+  answer:
+    kind: numeric
+    accept:
+    - '6.75'
+    tolerance: null
+    entry: plain
+    unit: null
+    near:
+    - value: '6.5'
+      feedback: This is a left Riemann sum. A trapezoid takes the mean of both ends.
+    - value: '7.6875'
+      trap: derivative-not-squared
+      feedback: Take the root of each value of 1 plus the slope squared.
+    - value: '7'
+      feedback: This is a right Riemann sum. A trapezoid takes the mean of both ends.
+  explanation:
+  - type: paragraph
+    text: The values of \(\sqrt{1 + (f')^{2}}\) are 1.25, 1 and 1.25. The trapezoids have areas \(2 \cdot 1.125\) and \(4 \cdot 1.125\), for \(6.75\).
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: machine
+    hook: bc.u8_arc_length:s03
+- id: bc-u8-arc-length-s04
+  rev: 1
+  difficulty: medium
+  est_seconds: 90
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: paragraph
+    text: Which integral gives the length of the graph of \(y = \ln(\cos x)\) from \(x = 0\) to \(x = \frac{\pi}{4}\)?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - type: paragraph
+        text: \(\int_{0}^{\frac{\pi}{4}} \sec x\,dx\)
+      feedback: The slope is \(-\tan x\), and \(\sqrt{1 + \tan^{2} x} = \sec x\) here.
+    - id: b
+      correct: false
+      trap: function-for-derivative
+      content:
+      - type: paragraph
+        text: \(\int_{0}^{\frac{\pi}{4}} \sqrt{1 + \left(\ln(\cos x)\right)^{2}}\,dx\)
+      feedback: The function stands where its derivative belongs.
+    - id: c
+      correct: false
+      trap: derivative-not-squared
+      content:
+      - type: paragraph
+        text: \(\int_{0}^{\frac{\pi}{4}} \tan x\,dx\)
+      feedback: This is the root of the square of the slope, without the 1.
+    - id: d
+      correct: false
+      trap: derivative-not-squared
+      content:
+      - type: paragraph
+        text: \(\int_{0}^{\frac{\pi}{4}} \left(1 + \tan x\right)\,dx\)
+      feedback: The root of a sum is not the sum of the roots.
+  explanation:
+  - type: paragraph
+    text: \(y' = \frac{-\sin x}{\cos x} = -\tan x\), and \(1 + \tan^{2} x = \sec^{2} x\), with \(\sec x > 0\) on this interval.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: machine
+    hook: bc.u8_arc_length:s04
+- id: bc-u8-arc-length-s05
+  rev: 1
+  difficulty: medium
+  est_seconds: 45
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: paragraph
+    text: A function \(f\) has a continuous derivative on \([0, 3]\), and \(L\) is the length of its graph on this interval. Which of these must be true?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - type: paragraph
+        text: \(L \ge 3\)
+      feedback: The integrand \(\sqrt{1 + (f')^{2}}\) is at least 1, so \(L\) is at least the width.
+    - id: b
+      correct: false
+      trap: wrong-curve
+      content:
+      - type: paragraph
+        text: \(L = \int_{0}^{3} f(x)\,dx\)
+      feedback: That is the area under the graph, not its length.
+    - id: c
+      correct: false
+      trap: wrong-curve
+      content:
+      - type: paragraph
+        text: \(L = \sqrt{9 + \left(f(3) - f(0)\right)^{2}}\)
+      feedback: That is the straight distance between the ends, which the graph may exceed.
+    - id: d
+      correct: false
+      trap: derivative-not-squared
+      content:
+      - type: paragraph
+        text: \(L = 3 + \int_{0}^{3} \left|f'(x)\right|\,dx\)
+      feedback: The root of a sum is not the sum of the roots.
+  explanation:
+  - type: paragraph
+    text: Since \(\sqrt{1 + (f')^{2}} \ge 1\), integrating over \([0, 3]\) gives \(L \ge 3\).
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: blind
+- id: bc-u8-arc-length-s06
+  rev: 1
+  difficulty: hard
+  est_seconds: 120
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: paragraph
+    text: An increasing function \(f\) has \(f(0) = 1\), and for every \(b > 0\) the length of its graph from \(x = 0\) to \(x = b\) is \(\int_{0}^{b} \sqrt{1 + 9x}\,dx\). What is \(f(4)\)?
+  answer:
+    kind: numeric
+    accept:
+    - '17'
+    tolerance: null
+    entry: plain
+    unit: null
+    near:
+    - value: '16'
+      feedback: This is \(f(4) - f(0)\). Add \(f(0) = 1\).
+    - value: '73'
+      trap: derivative-not-squared
+      feedback: 'The slope is the root of \(9x\): square it to get \(9x\).'
+  explanation:
+  - type: paragraph
+    text: \((f')^{2} = 9x\) and \(f\) increases, so \(f'(x) = 3\sqrt{x}\) and \(f(x) = 2x^{\frac{3}{2}} + 1\). Then \(f(4) = 17\).
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: machine
+    hook: bc.u8_arc_length:s06
+- id: bc-u8-arc-length-s07
+  rev: 1
+  difficulty: hard
+  est_seconds: 130
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: paragraph
+    text: Which is the length of the curve \(x = \frac{y^{2}}{4} - \frac{\ln y}{2}\) from \(y = 1\) to \(y = e\)?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - type: paragraph
+        text: \(\frac{e^{2} + 1}{4}\)
+      feedback: \(\sqrt{1 + (x')^{2}} = \frac{y}{2} + \frac{1}{2y}\), whose integral is \(\frac{y^{2}}{4} + \frac{\ln y}{2}\).
+    - id: b
+      correct: false
+      trap: function-for-derivative
+      content:
+      - type: paragraph
+        text: \(\frac{e^{2} - 3}{4}\)
+      feedback: This is \(x(e) - x(1)\), the change in \(x\), not the length.
+    - id: c
+      correct: false
+      content:
+      - type: paragraph
+        text: \(\frac{e^{2} - 1}{4}\)
+      feedback: The term \(\frac{1}{2y}\) has to be integrated too.
+    - id: d
+      correct: false
+      content:
+      - type: paragraph
+        text: \(\frac{e^{2} + 3}{4}\)
+      feedback: Subtract the value of the antiderivative at \(y = 1\).
+  explanation:
+  - type: paragraph
+    text: Here \(x' = \frac{y}{2} - \frac{1}{2y}\), so \(1 + (x')^{2} = \left(\frac{y}{2} + \frac{1}{2y}\right)^{2}\). The length is \(\left(\frac{e^{2}}{4} + \frac{1}{2}\right) - \frac{1}{4} = \frac{e^{2} + 1}{4}\).
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: machine
+    hook: bc.u8_arc_length:s07

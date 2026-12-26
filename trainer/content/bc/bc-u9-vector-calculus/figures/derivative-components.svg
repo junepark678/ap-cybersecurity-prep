@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="396" height="366" viewBox="0 0 396 366" role="img" font-family="sans-serif" font-size="14">
+<title>Graphs of the components x′(t) and y′(t) of r′(t) from t = 0 to t = 4</title>
+<rect width="396" height="366" fill="#ffffff"/>
+<line x1="50" y1="318" x2="50" y2="30" stroke="#d0d0d0" stroke-width="0.6"/>
+<line x1="130" y1="318" x2="130" y2="30" stroke="#d0d0d0" stroke-width="0.6"/>
+<line x1="210" y1="318" x2="210" y2="30" stroke="#d0d0d0" stroke-width="0.6"/>
+<line x1="290" y1="318" x2="290" y2="30" stroke="#d0d0d0" stroke-width="0.6"/>
+<line x1="370" y1="318" x2="370" y2="30" stroke="#d0d0d0" stroke-width="0.6"/>
+<line x1="50" y1="318" x2="370" y2="318" stroke="#d0d0d0" stroke-width="0.6"/>
+<line x1="50" y1="282" x2="370" y2="282" stroke="#d0d0d0" stroke-width="0.6"/>
+<line x1="50" y1="246" x2="370" y2="246" stroke="#d0d0d0" stroke-width="0.6"/>
+<line x1="50" y1="210" x2="370" y2="210" stroke="#d0d0d0" stroke-width="0.6"/>
+<line x1="50" y1="174" x2="370" y2="174" stroke="#d0d0d0" stroke-width="0.6"/>
+<line x1="50" y1="138" x2="370" y2="138" stroke="#d0d0d0" stroke-width="0.6"/>
+<line x1="50" y1="102" x2="370" y2="102" stroke="#d0d0d0" stroke-width="0.6"/>
+<line x1="50" y1="66" x2="370" y2="66" stroke="#d0d0d0" stroke-width="0.6"/>
+<line x1="50" y1="30" x2="370" y2="30" stroke="#d0d0d0" stroke-width="0.6"/>
+<line x1="50" y1="210" x2="370" y2="210" stroke="#111111" stroke-width="1.4"/>
+<line x1="50" y1="318" x2="50" y2="30" stroke="#111111" stroke-width="1.4"/>
+<text x="50" y="336" text-anchor="middle" fill="#111111">0</text>
+<text x="130" y="336" text-anchor="middle" fill="#111111">1</text>
+<text x="210" y="336" text-anchor="middle" fill="#111111">2</text>
+<text x="290" y="336" text-anchor="middle" fill="#111111">3</text>
+<text x="370" y="336" text-anchor="middle" fill="#111111">4</text>
+<text x="42" y="323" text-anchor="end" fill="#111111">−3</text>
+<text x="42" y="287" text-anchor="end" fill="#111111">−2</text>
+<text x="42" y="251" text-anchor="end" fill="#111111">−1</text>
+<text x="42" y="215" text-anchor="end" fill="#111111">0</text>
+<text x="42" y="179" text-anchor="end" fill="#111111">1</text>
+<text x="42" y="143" text-anchor="end" fill="#111111">2</text>
+<text x="42" y="107" text-anchor="end" fill="#111111">3</text>
+<text x="42" y="71" text-anchor="end" fill="#111111">4</text>
+<text x="42" y="35" text-anchor="end" fill="#111111">5</text>
+<text x="210" y="356" text-anchor="middle" fill="#111111" font-style="italic">t</text>
+<text x="20" y="18" text-anchor="start" fill="#111111" font-style="italic">component of r′</text>
+<polyline fill="none" stroke="#111111" stroke-width="2.4" points="50,174 370,174"/>
+<polyline fill="none" stroke="#111111" stroke-width="2.4" stroke-dasharray="9 5" points="50,282 210,138 370,66"/>
+<text x="330" y="166" text-anchor="middle" fill="#111111">first</text>
+<text x="258" y="86.8" text-anchor="middle" fill="#111111">second, dashed</text>
+</svg>

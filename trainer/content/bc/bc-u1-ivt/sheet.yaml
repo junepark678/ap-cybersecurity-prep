@@ -43,6 +43,119 @@ worked:
       - do: [{type: paragraph, text: 'Solve \(p(c) = 2.5\): \(c = 1.5\) works.'}]
         why: 'A function that is not continuous may still take a value, so statement 4 is false.'
     answer: [{type: paragraph, text: 'Statement 2.'}]
+more:
+- level: easy
+  prompt:
+  - type: paragraph
+    text: \(f\) is continuous with \(f(2) = 9\) and \(f(5) = 4\). Which value must \(f\) take in \((2, 5)\)?
+  - type: paragraph
+    text: 1. 10
+  - type: paragraph
+    text: 2. 3
+  - type: paragraph
+    text: 3. 0
+  - type: paragraph
+    text: 4. 6
+  steps:
+  - do:
+    - type: paragraph
+      text: The value must lie between 4 and 9.
+    why: Order of the ends does not matter.
+  - do:
+    - type: paragraph
+      text: Only 6 does. So the fourth choice.
+    why: Outside the end values nothing is promised.
+  - do:
+    - type: paragraph
+      text: \(10\), \(3\) and \(0\) lie outside the span from 4 to 9, so the theorem promises none of them.
+    why: Only values between the ends are certain.
+  answer:
+  - type: paragraph
+    text: The fourth choice.
+- level: medium
+  prompt:
+  - type: paragraph
+    text: On \([0, 2]\) the function \(g\) takes every value between \(g(0)\) and \(g(2)\), with \(g(0) < g(2)\). Which is true?
+  - type: paragraph
+    text: 1. \(g\) need not be continuous on \([0, 2]\).
+  - type: paragraph
+    text: 2. \(g\) is continuous on \([0, 2]\), by the theorem.
+  - type: paragraph
+    text: 3. \(g\) is increasing on \([0, 2]\).
+  - type: paragraph
+    text: 4. \(g\) takes each such value exactly once.
+  steps:
+  - do:
+    - type: paragraph
+      text: 'The theorem goes one way: continuity gives the values. It says nothing about the converse.'
+    why: A statement and its converse are different.
+  - do:
+    - type: paragraph
+      text: Take \(g(x) = 2x\) for \(x < 1\) and \(g(x) = x - 1\) for \(x \ge 1\). Then \(g(0) = 0\), \(g(2) = 1\), every value between them is taken, and \(g\) jumps at 1. So the first choice.
+    why: One example is enough to break a claim.
+  - do:
+    - type: paragraph
+      text: The same example is not continuous, not increasing, and takes \(\frac{1}{2}\) twice, at \(\frac{1}{4}\) and \(\frac{3}{2}\).
+    why: It breaks all three other claims at once.
+  answer:
+  - type: paragraph
+    text: The first choice.
+- level: hard
+  prompt:
+  - type: paragraph
+    text: A polynomial \(p\) crosses the \(x\)-axis at each of its zeros. \(p(0) = -1\) and \(p(5) = 4\). Which could not be the number of zeros of \(p\) in \((0, 5)\)?
+  - type: paragraph
+    text: 1. \(1\)
+  - type: paragraph
+    text: 2. \(2\)
+  - type: paragraph
+    text: 3. \(3\)
+  - type: paragraph
+    text: 4. \(5\)
+  steps:
+  - do:
+    - type: paragraph
+      text: Each crossing changes the sign of \(p\).
+    why: Follow the sign from 0 to 5.
+  - do:
+    - type: paragraph
+      text: 'The sign starts negative and ends positive, so the number of changes is odd. So 2 cannot happen: the second choice.'
+    why: An even number of changes returns to the starting sign.
+  - do:
+    - type: paragraph
+      text: \(1\), \(3\) and \(5\) are odd and each can happen, for example with 5 simple zeros between 0 and 5.
+    why: The theorem gives at least one, and more are allowed.
+  answer:
+  - type: paragraph
+    text: The second choice.
+- level: hard
+  prompt:
+  - type: paragraph
+    text: Let \(h(x) = \frac{\sin x}{x} - \frac{1}{2}\) for \(0 < x \le \pi\). Which choice of \(h(0)\) lets the theorem show that \(h\) has a zero in \((0, \pi)\)?
+  - type: paragraph
+    text: 1. \(h(0) = 1\)
+  - type: paragraph
+    text: 2. \(h(0) = 0\)
+  - type: paragraph
+    text: 3. \(h(0) = \frac{1}{2}\)
+  - type: paragraph
+    text: 4. \(h(0) = -\frac{1}{2}\)
+  steps:
+  - do:
+    - type: paragraph
+      text: \(h\) is continuous on \([0, \pi]\) only if \(h(0)\) is the limit \(1 - \frac{1}{2} = \frac{1}{2}\).
+    why: Fill the hole with the limit.
+  - do:
+    - type: paragraph
+      text: Then \(h(0) = \frac{1}{2} > 0\) and \(h(\pi) = -\frac{1}{2} < 0\), so the third choice.
+    why: Now the theorem applies.
+  - do:
+    - type: paragraph
+      text: \(h(0) = 1\) takes the limit of \(\frac{\sin x}{x}\) and forgets the \(-\frac{1}{2}\), so \(h\) jumps at 0. \(0\) and \(-\frac{1}{2}\) are not the limit, and they give no change of sign either.
+    why: Continuity at the end comes first.
+  answer:
+  - type: paragraph
+    text: The third choice.
 traps:
   - id: skipped-continuity
     wrong: 'Compare the end values without checking continuity on the whole closed interval.'

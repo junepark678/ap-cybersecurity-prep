@@ -280,3 +280,417 @@ items:
     author: sonnet-5.6
   check:
     kind: blind
+- id: bc-u2-tangent-line-s07
+  rev: 1
+  difficulty: easy
+  est_seconds: 45
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: paragraph
+    text: The graph of \(f\) and its tangent line at \(x = 3\), dashed, are shown.
+  - type: figure
+    src: figures/tangent-at-three.svg
+    sha256: 59402fa3f78159b3609b69e2fc7c51cd7fc6d196340679239ffb1283bfbd92ff
+    alt: Curve with its tangent line at x = 3.
+    long_description: The graph of f is a curve that rises ever more steeply from (0, 3.5) through (3, 5). The tangent line, drawn dashed, passes through (0, 2), (3, 5) and (4, 6).
+    caption: The graph of f (solid) and its tangent line t at x = 3 (dashed).
+  - type: paragraph
+    text: What is \(f'(3)\)?
+  answer:
+    kind: numeric
+    accept:
+    - '1'
+    tolerance: null
+    entry: plain
+    unit: null
+    near:
+    - value: '5'
+      feedback: This is \(f(3)\), the height of the point.
+      trap: value-or-intercept
+    - value: '2'
+      feedback: This is the intercept of the line.
+      trap: value-or-intercept
+    - value: 5/3
+      feedback: 'This is \(\frac{f(3)}{3}\), the slope of the line from the origin to the point. The tangent line does not pass through the origin.'
+      trap: value-or-intercept
+  explanation:
+  - type: paragraph
+    text: The tangent line rises from (0, 2) to (4, 6), so its slope is \(\frac{4}{4} = 1\).
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: machine
+    hook: bc._q622_u2_tangent_line:s07
+- id: bc-u2-tangent-line-s08
+  rev: 1
+  difficulty: easy
+  est_seconds: 45
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: paragraph
+    text: The line \(y = 0\) is tangent to \(y = x^{3}\) at 0, yet the curve crosses it there. Why is it still the tangent line?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - type: paragraph
+        text: It passes through the point and has the slope of the curve there.
+      feedback: Crossing does not matter.
+    - id: b
+      correct: false
+      content:
+      - type: paragraph
+        text: A tangent line only has to meet the curve exactly once, and this line does that.
+      feedback: Meeting once is not the test.
+    - id: c
+      correct: false
+      content:
+      - type: paragraph
+        text: The curve is below the line on one side of 0 and above it on the other.
+      feedback: 'True: that is the crossing itself. What makes the line tangent is the shared point and the shared slope.'
+    - id: d
+      correct: false
+      content:
+      - type: paragraph
+        text: The slope of \(y = x^{3}\) is positive on both sides of 0.
+      feedback: True, and it does not make a tangent. At 0 itself the slope is 0, the slope of the line, at a point they share.
+  explanation:
+  - type: paragraph
+    text: 'Tangency is local: same point, same slope.'
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: blind
+- id: bc-u2-tangent-line-s09
+  rev: 1
+  difficulty: medium
+  est_seconds: 75
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: paragraph
+    text: The table gives values of a differentiable function \(f\).
+  - type: table
+    columns:
+    - \(a\)
+    - '1'
+    - '2'
+    - '3'
+    - '4'
+    rows:
+    - - \(f(a)\)
+      - '3'
+      - '5'
+      - '6'
+      - '5'
+    - - \(f'(a)\)
+      - '4'
+      - '2'
+      - '2'
+      - '1'
+  - type: paragraph
+    text: At which of these points of the graph of \(f\) does the tangent line pass through the origin?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: false
+      content:
+      - type: paragraph
+        text: \((1, 3)\)
+      feedback: There the tangent is \(y = 4x - 1\).
+    - id: b
+      correct: false
+      content:
+      - type: paragraph
+        text: \((2, 5)\)
+      feedback: There the tangent is \(y = 2x + 1\).
+    - id: c
+      correct: false
+      content:
+      - type: paragraph
+        text: \((4, 5)\)
+      feedback: There the tangent is \(y = x + 1\).
+    - id: d
+      correct: true
+      content:
+      - type: paragraph
+        text: \((3, 6)\)
+      feedback: There the tangent is \(y = 2x\).
+  explanation:
+  - type: paragraph
+    text: 'The tangent passes through \((0, 0)\) when \(f(a) = a f''(a)\): \(6 = 3 \cdot 2\).'
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: machine
+    hook: bc._q622_u2_tangent_line:s09
+- id: bc-u2-tangent-line-s10
+  rev: 1
+  difficulty: medium
+  est_seconds: 75
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: paragraph
+    text: The tangent lines to \(y = x^{2} + x\) at \(x = -2\) and at \(x = 6\) meet at one point. What is its \(y\)-coordinate?
+  answer:
+    kind: numeric
+    accept:
+    - '-10'
+    tolerance: null
+    entry: plain
+    unit: null
+    near:
+    - value: '-12'
+      feedback: 'This leaves out the term \(x\): the slopes are \(2a + 1\).'
+    - value: '2'
+      feedback: That is the \(x\)-coordinate.
+  explanation:
+  - type: paragraph
+    text: The lines are \(y = -3x - 4\) and \(y = 13x - 36\), which meet at \((2, -10)\).
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: machine
+    hook: bc._q622_u2_tangent_line:s10
+- id: bc-u2-tangent-line-s11
+  rev: 1
+  difficulty: medium
+  est_seconds: 75
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: paragraph
+    text: 'A line meets the graph of \(y = x^{2}\) only at \(x = 3\): it is the line \(x = 3\). Why is that not enough to call it the tangent line there?'
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: false
+      content:
+      - type: paragraph
+        text: A tangent line may meet the curve at other points too.
+      feedback: True of many curves, and it does not test this line. The test is the slope at the point.
+    - id: b
+      correct: true
+      content:
+      - type: paragraph
+        text: A tangent line must have the slope of the curve, which is 6.
+      feedback: Meeting once says nothing about slope.
+    - id: c
+      correct: false
+      content:
+      - type: paragraph
+        text: A tangent line must pass through \((3, 9)\).
+      feedback: True, and the line \(x = 3\) does pass through it. What it lacks is the slope 6.
+    - id: d
+      correct: false
+      content:
+      - type: paragraph
+        text: A tangent line must meet the curve twice.
+      feedback: No such rule. Point and slope decide.
+  explanation:
+  - type: paragraph
+    text: Point and slope, not the number of meetings, make a tangent.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: blind
+- id: bc-u2-tangent-line-s12
+  rev: 1
+  difficulty: medium
+  est_seconds: 75
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: paragraph
+    text: The tangent line to the graph of \(f\) at \(x = 1\) is \(y = 2x + 1\). Which is the tangent line to \(g(x) = f(x) + x^{2}\) at \(x = 1\)?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - type: paragraph
+        text: \(y = 4x\)
+      feedback: \(g(1) = 3 + 1 = 4\) and \(g'(1) = 2 + 2 = 4\).
+    - id: b
+      correct: false
+      trap: wrong-slope
+      content:
+      - type: paragraph
+        text: \(y = 2x + 2\)
+      feedback: The slope of \(x^{2}\) adds too.
+    - id: c
+      correct: false
+      trap: wrong-point
+      content:
+      - type: paragraph
+        text: \(y = 4x + 1\)
+      feedback: The line must pass through \((1, 4)\).
+    - id: d
+      correct: false
+      content:
+      - type: paragraph
+        text: \(y = 2x + x^{2} + 1\)
+      feedback: A tangent line is a line.
+  explanation:
+  - type: paragraph
+    text: Add both the values and the slopes.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: machine
+    hook: bc._q622_u2_tangent_line:s12
+- id: bc-u2-tangent-line-s13
+  rev: 1
+  difficulty: medium
+  est_seconds: 75
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: paragraph
+    text: The tangent line to \(y = \frac{1}{x^{2}}\) at \(x = 1\) forms a triangle with the two axes. What is its area?
+  answer:
+    kind: numeric
+    accept:
+    - 9/4
+    tolerance: null
+    entry: plain
+    unit: null
+    near:
+    - value: '2'
+      feedback: This is the area for \(y = \frac{1}{x}\).
+      trap: wrong-slope
+    - value: 9/2
+      feedback: The area of a triangle is half of base times height.
+  explanation:
+  - type: paragraph
+    text: The line is \(y - 1 = -2(x - 1)\), with intercepts \(\frac{3}{2}\) and 3. The area is \(\frac{9}{4}\).
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: machine
+    hook: bc._q622_u2_tangent_line:s13
+- id: bc-u2-tangent-line-s14
+  rev: 1
+  difficulty: hard
+  est_seconds: 100
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: paragraph
+    text: Two lines are tangent to both \(y = x^{2}\) and \(y = -x^{2} + 10x - 13\). What is the product of their slopes?
+  answer:
+    kind: numeric
+    accept:
+    - '24'
+    tolerance: null
+    entry: plain
+    unit: null
+    near:
+    - value: '10'
+      feedback: This is the sum of the slopes 4 and 6.
+    - value: '6'
+      feedback: This multiplies the points of tangency, 2 and 3, not the slopes.
+      trap: wrong-point
+  explanation:
+  - type: paragraph
+    text: '\(y = 2ax - a^{2}\) touches the second curve when \(a = 2\) or \(a = 3\): slopes 4 and 6. So the answer is \(24\).'
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: machine
+    hook: bc._q622_u2_tangent_line:s14
+- id: bc-u2-tangent-line-s15
+  rev: 1
+  difficulty: hard
+  est_seconds: 100
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: paragraph
+    text: The graph of \(f\) is a parabola.
+  - type: figure
+    src: figures/two-tangents.svg
+    sha256: 4ffa5ddd04d1b197e45203937140b47a87239ab6316d6f7ce93d2c458b1b3d02
+    alt: Graph of f, a parabola, and four marked points.
+    long_description: 'The graph of f is a parabola with lowest point (2, −1) that passes through (0, 3) and (4, 3). Four points are marked: P(2, 1), Q(4, 3), R(5, 4) and S(1, 2).'
+    caption: The graph of f.
+  - type: paragraph
+    text: Through which marked point do exactly two tangent lines of the graph pass?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: false
+      trap: wrong-point
+      content:
+      - type: paragraph
+        text: \(P\)
+      feedback: \(P\) is inside the bowl. Every tangent line stays below the curve there, so none reaches \(P\).
+    - id: b
+      correct: true
+      content:
+      - type: paragraph
+        text: \(R\)
+      feedback: \(R\) is outside the bowl, so two tangent lines reach it, one touching each side.
+    - id: c
+      correct: false
+      trap: wrong-point
+      content:
+      - type: paragraph
+        text: \(Q\)
+      feedback: \(Q\) lies on the curve. Only the tangent at \(Q\) itself passes through it.
+    - id: d
+      correct: false
+      trap: wrong-point
+      content:
+      - type: paragraph
+        text: \(S\)
+      feedback: \(S\) is inside the bowl too, above the curve, so no tangent line reaches it.
+  explanation:
+  - type: paragraph
+    text: A tangent line of this parabola stays on or below the curve. So a point above the curve, inside the bowl, lies on none, a point on the curve on one, and a point outside the bowl on two. Only \(R\) is outside.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: machine
+    hook: bc._q622_u2_tangent_line:s15

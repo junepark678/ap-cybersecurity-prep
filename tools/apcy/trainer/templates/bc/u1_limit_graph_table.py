@@ -29,6 +29,17 @@ from apcy.trainer.template import (
     plain_text,
     table,
 )
+from apcy.trainer.templates.bc._depth622 import (
+    ends,
+    graphs,
+    option,
+    page,
+    sides,
+)
+from apcy.trainer.templates.bc._depth622 import table as read_table
+from apcy.trainer.templates.bc._depth622 import (
+    value as height_at,
+)
 from apcy.trainer.templates.bc._shared import (
     INF,
     MINUS_INF,
@@ -820,4 +831,178 @@ def _s03(q) -> str:
     return str(graph_side(_figure(q), total - point, -side))
 
 
-CHECKS = {"s01": _s01, "s02": _s02, "s03": _s03}
+FIG = r"FIGURE (.*)"
+
+
+def _f(said: str) -> list:
+    return graphs(said)["f"]
+
+
+def _s05(q) -> str:
+    (said,) = page(
+        q,
+        FIG,
+        r"At which of these values of \\\(x\\\) does \\\(f\\\) have a limit and a value that "
+        r"are different\?",
+    )
+    pieces = _f(said)
+    good = []
+    for name, content in q.options.items():
+        x = int(match(r"\\\(x = (-?\d+)\\\)", plain_text(content))[1])
+        left, right = sides(pieces, x)
+        here = height_at(pieces, x)
+        if left == right and here is not None and here != left:
+            good.append(name)
+    (only,) = good
+    return only
+
+
+def _s06(q) -> str:
+    start, rows, _ = page(
+        q,
+        r"The table gives values of \\\(f\\\) at points near \\\(x = (-?\d+)\\\)\.",
+        r"(TABLE .*)",
+        r"(What does this table let you estimate\?)",
+    )
+    header = read_table(rows)[0][1:]
+    if not all(float(x) > int(start) for x in header):
+        raise ValueError("the table is not one-sided about its point")
+    values = [float(x) for x in read_table(rows)[1][1:]]
+    return option(
+        q,
+        rf"Only .*x \\to {start}\^\{{\+.*as about {round(values[-1])}: no entry is "
+        rf"left of {start}\.",
+    )
+
+
+def _s08(q) -> str:
+    said, at = page(
+        q,
+        FIG,
+        r"Which statement explains why \\\(\\lim_\{x \\to (-?\d+)\} f\(x\)\\\) does not exist\?",
+    )
+    left, right = sides(_f(said), int(at))
+    if left == right:
+        raise ValueError("the sides agree")
+    said_of_f = rf"As \\\(x \\to {at}\\\), \\\(f\\\) heads to {left} from the left"
+    return option(q, said_of_f + rf" and to {right} from the right\.")
+
+
+def _quotient(said: str, at: int) -> str:
+    """The sign of an unbounded f/g: the two sides must agree, or the sides are refused."""
+    drawn_ = graphs(said)
+    signs = []
+    for side in (-1, 1):
+        step = Fraction(side, 10**6)
+        top = height_at(drawn_["f"], at + step)
+        bottom = height_at(drawn_["g"], at + step)
+        if (
+            height_at(drawn_["g"], at) != 0
+            or bottom == 0
+            or top == 0
+            or abs(bottom) > Fraction(1, 1000)
+        ):
+            raise ValueError("not a quotient with a bottom that goes to 0")
+        signs.append((top > 0) == (bottom > 0))
+    if signs[0] != signs[1]:
+        raise ValueError("the sides differ")
+    return r"\\infty" if signs[0] else r"-\\infty"
+
+
+def _sign(q) -> str:
+    said, at = page(
+        q, FIG, r"Which describes \\\(\\lim_\{x \\to (-?\d+)\} \\frac\{f\(x\)\}\{g\(x\)\}\\\)\?"
+    )
+    return option(q, rf"It is \\\({_quotient(said, int(at))}\\\)\.")
+
+
+def _s10(q) -> str:
+    rows, at, total, asked = page(
+        q,
+        r"The table gives values of \\\(f\\\) near \\\(x = -?\d+\\\)\.",
+        r"(TABLE .*)",
+        r"Suppose that \\\(\\lim_\{x \\to (-?\d+)\} \\left\(f\(x\) \+ kx\\right\) = (-?\d+)\\\) "
+        r"for a constant \\\(k\\\)\. What is the best estimate of \\\((k)\\\)\?",
+    )
+    xs, ys = read_table(rows)
+    points = sorted(
+        (Fraction(x), Fraction(y))
+        for x, y in zip(xs[1:], ys[1:], strict=True)
+        if int(at) != float(x)
+    )
+    below = [p for p in points if p[0] < int(at)][-2:]
+    above = [p for p in points if p[0] > int(at)][:2]
+    limits = {y1 + (y2 - y1) * (int(at) - x1) / (x2 - x1) for (x1, y1), (x2, y2) in (below, above)}
+    (limit,) = limits
+    return str((int(total) - limit) / int(at))
+
+
+def _s11(q) -> str:
+    said, low, high = page(
+        q,
+        FIG,
+        r"For how many values of \\\(x\\\) with \\\((-?\d+) < x < (-?\d+)\\\) does "
+        r"\\\(\\lim_\{x \\to a\} f\(x\)\\\) not exist, where \\\(a\\\) is that value\?",
+    )
+    pieces = _f(said)
+    count = 0
+    for x in ends(pieces):
+        if int(low) < x < int(high):
+            left, right = sides(pieces, x)
+            count += left != right
+    return str(count)
+
+
+def _s12(q) -> str:
+    g, f, at = page(
+        q,
+        r"The graphs of \\\(g\\\) and \\\(f\\\) are shown\.",
+        FIG,
+        FIG,
+        r"What is \\\(\\lim_\{x \\to (-?\d+)\^\{-\}\} f\(g\(x\)\)\\\)\?",
+    )
+    g, f = graphs(g)["g"], graphs(f)["f"]
+    inner = {height_at(g, int(at) - Fraction(1, 10**k)) for k in (3, 6, 9)}
+    (level,) = inner
+    return str(height_at(f, level))
+
+
+def _s13(q) -> str:
+    said, at = page(
+        q,
+        FIG,
+        r"Which describes \\\(\\lim_\{x \\to (-?\d+)\} \\left\(f\(x\) \+ g\(x\)\\right\)\\\)\?",
+    )
+    drawn_ = graphs(said)
+    totals = {sum(sides(drawn_[n], int(at))[i] for n in ("f", "g")) for i in (0, 1)}
+    (total,) = totals
+    return option(q, rf"It equals {total}\.")
+
+
+def _s14(q) -> str:
+    said, at = page(
+        q,
+        FIG,
+        r"For what value of the constant \\\(c\\\) does \\\(\\lim_\{x \\to (-?\d+)\} "
+        r"\\left\(f\(x\) \+ c g\(x\)\\right\)\\\) exist\?",
+    )
+    drawn_ = graphs(said)
+    f, g = sides(drawn_["f"], int(at)), sides(drawn_["g"], int(at))
+    return str((f[1] - f[0]) / (g[0] - g[1]))
+
+
+CHECKS = {
+    "s01": _s01,
+    "s02": _s02,
+    "s03": _s03,
+    "s05": _s05,
+    "s06": _s06,
+    "s08": _s08,
+    "s09": _sign,
+    "s10": _s10,
+    "s11": _s11,
+    "s12": _s12,
+    "s13": _s13,
+    "s14": _s14,
+    "s15": _sign,
+}

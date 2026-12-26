@@ -253,3 +253,27 @@ reviews:
   agrees: true
   note: 'level: medium; at x=-5 with slope 2, 4=f(-5)+2(-3), so f(-5)=10.'
   ruling: null
+- item: bc-u2-tangent-line-s08
+  rev: 1
+  hash: f94fcf2ac533a2e73dd5afb21f33b6c3b073c11995bd78e9fbc457af7ab512b7
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: easy; a tangent passes through the point and has the curve’s slope there, which is 0.'
+  ruling: null
+- item: bc-u2-tangent-line-s11
+  rev: 1
+  hash: 3059ca26b1fc8265080183df192dd765c90cc794f52617a6f59c29a3183ae1cf
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: false
+  note: 'also defensible: c. level: medium; x=3 is vertical and cannot have the curve’s finite slope 6;
+    A is also a valid reason because x=3 does not pass through (3,9).'
+  ruling:
+    by: opus-5.6
+    verdict: keep
+    why: The solver marks the key and adds "A tangent line must pass through (3, 9)", saying that the
+      line x = 3 misses that point. It does not, since every point with x = 3 lies on it. The sentence
+      is true and the line obeys it, so it is no reason. Only the slope decides.

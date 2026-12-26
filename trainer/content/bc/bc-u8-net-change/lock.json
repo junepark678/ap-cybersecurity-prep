@@ -1,0 +1,45 @@
+{
+ "items": {
+  "bc-u8-net-change-s01": {
+   "hash": "006663850e58bac9c12b519b98b660894e1ce2dcde480f11383e714983b89f47",
+   "rev": 1
+  },
+  "bc-u8-net-change-s02": {
+   "hash": "4cc0f1a70237b992e4327189d2284ca812ac5d8b02f32086662a417f88bdc3c0",
+   "rev": 1
+  },
+  "bc-u8-net-change-s03": {
+   "hash": "b1a4ebd6bdd6f6045338b843962f98eaddd76c82ddefa043e3b9f5f3816bc817",
+   "rev": 1
+  },
+  "bc-u8-net-change-s04": {
+   "hash": "6d991e71b476df540c72bf127e7ea54fb9ba0c077e3c31f5a44fb93bf23584db",
+   "rev": 1
+  },
+  "bc-u8-net-change-s05": {
+   "hash": "55025d53771d16f2522633c268010e7e856eb74bcccc91a90198424821132014",
+   "rev": 1
+  },
+  "bc-u8-net-change-s06": {
+   "hash": "0e0b533e3589329d7c385e151e47abf478aed0e88207a10d2977156dc2cd874b",
+   "rev": 1
+  },
+  "bc-u8-net-change-s07": {
+   "hash": "021624043e8d48cb1a7a936f73c0f546cc7b6d22bc7f783efca5a94337b77595",
+   "rev": 1
+  },
+  "bc-u8-net-change-s08": {
+   "hash": "4a2b5abdad4372de3c844e8a7c3f6d87286e3a8cecb4d0a0ea51f85427e52932",
+   "rev": 1
+  }
+ },
+ "schema_version": 1,
+ "skill": "bc-u8-net-change",
+ "templates": {
+  "t1": {
+   "count": 120,
+   "digest": "1e700bf4aa587805f967dc77b4da2c19e00e42c5a64ccc3272bfd59215e126cd",
+   "version": 1
+  }
+ }
+}

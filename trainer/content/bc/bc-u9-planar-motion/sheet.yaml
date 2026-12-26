@@ -54,3 +54,120 @@ traps:
     right: 'Name what is given, then differentiate or integrate to get what is asked.'
 checks: [bc-u9-planar-motion-s03, bc-u9-planar-motion-s04]
 see_also: []
+'more':
+- 'level': 'easy'
+  'prompt':
+  - 'type': 'paragraph'
+    'text': 'A particle has velocity \(\left\langle 3t^{2}, 4t^{2} \right\rangle\). What is the magnitude of its acceleration at \(t = 1\)?'
+  - 'type': 'paragraph'
+    'text': '1. 7'
+  - 'type': 'paragraph'
+    'text': '2. 10'
+  - 'type': 'paragraph'
+    'text': '3. 5'
+  - 'type': 'paragraph'
+    'text': '4. 14'
+  'steps':
+  - 'do':
+    - 'type': 'paragraph'
+      'text': 'Differentiate: \(a(t) = \left\langle 6t, 8t \right\rangle\), so \(a(1) = \left\langle 6, 8 \right\rangle\).'
+    'why': 'Acceleration is the derivative of velocity.'
+  - 'do':
+    - 'type': 'paragraph'
+      'text': 'The magnitude is \(\sqrt{36 + 64} = 10\), choice 2.'
+    'why': 'The length of a vector comes from the squares.'
+  - 'do':
+    - 'type': 'paragraph'
+      'text': 'Choice 1 adds the components of the velocity, choice 3 is the speed, and choice 4 adds the components of the acceleration.'
+    'why': 'The velocity was not asked, and components are not added.'
+  'answer':
+  - 'type': 'paragraph'
+    'text': 'Choice 2.'
+- 'level': 'medium'
+  'prompt':
+  - 'type': 'paragraph'
+    'text': 'A particle has velocity \(\left\langle 4t, 3 \right\rangle\) for \(t \ge 0\). At what time is its speed 5?'
+  - 'type': 'paragraph'
+    'text': '1. \(\dfrac{1}{2}\)'
+  - 'type': 'paragraph'
+    'text': '2. \(\dfrac{5}{4}\)'
+  - 'type': 'paragraph'
+    'text': '3. \(2\)'
+  - 'type': 'paragraph'
+    'text': '4. \(1\)'
+  'steps':
+  - 'do':
+    - 'type': 'paragraph'
+      'text': 'Set \(\sqrt{16t^{2} + 9} = 5\).'
+    'why': 'The speed is the length of the velocity, and here it is given.'
+  - 'do':
+    - 'type': 'paragraph'
+      'text': 'Then \(16t^{2} = 16\), so \(t = 1\): choice 4.'
+    'why': 'Only \(t \ge 0\) is allowed.'
+  - 'do':
+    - 'type': 'paragraph'
+      'text': 'Choice 1 solves \(4t + 3 = 5\), choice 2 sets \(4t = 5\), and choice 3 solves \(4t = 8\).'
+    'why': 'Each leaves out a component or adds the two.'
+  'answer':
+  - 'type': 'paragraph'
+    'text': 'Choice 4.'
+- 'level': 'hard'
+  'prompt':
+  - 'type': 'paragraph'
+    'text': 'A particle has velocity \(\left\langle t - 1, 4 - t \right\rangle\) and starts at the origin. At what time does it move parallel to the line \(y = 2x\)?'
+  - 'type': 'paragraph'
+    'text': '1. \(2\)'
+  - 'type': 'paragraph'
+    'text': '2. \(3\)'
+  - 'type': 'paragraph'
+    'text': '3. \(\dfrac{5}{2}\)'
+  - 'type': 'paragraph'
+    'text': '4. \(4\)'
+  'steps':
+  - 'do':
+    - 'type': 'paragraph'
+      'text': 'Moving parallel to the line means the velocity has slope 2: \(4 - t = 2(t - 1)\).'
+    'why': 'The direction of motion comes from the velocity, not from the position.'
+  - 'do':
+    - 'type': 'paragraph'
+      'text': 'So \(t = 2\), where \(v = \left\langle 1, 2 \right\rangle\): choice 1.'
+    'why': 'Check that the velocity is not the zero vector.'
+  - 'do':
+    - 'type': 'paragraph'
+      'text': 'Choice 2 sets \(x'' = 2y''\). Choice 3 sets \(x'' = y''\), the slope 1. Choice 4 is where the position is on the line.'
+    'why': 'The last one is a question about where the particle is, not where it is heading.'
+  'answer':
+  - 'type': 'paragraph'
+    'text': 'Choice 1.'
+- 'level': 'hard'
+  'prompt':
+  - 'type': 'paragraph'
+    'text': 'Particle A is at \(\left(t, 0\right)\) and particle B is at \(\left(0, 10 - 2t\right)\) at time \(t\). What is the least distance between them?'
+  - 'type': 'paragraph'
+    'text': '1. \(4\)'
+  - 'type': 'paragraph'
+    'text': '2. \(5\)'
+  - 'type': 'paragraph'
+    'text': '3. \(2\sqrt{5}\)'
+  - 'type': 'paragraph'
+    'text': '4. \(10\)'
+  'steps':
+  - 'do':
+    - 'type': 'paragraph'
+      'text': 'Write the square of the distance: \(t^{2} + (10 - 2t)^{2}\).'
+    'why': 'The distance depends on both positions at the same time.'
+  - 'do':
+    - 'type': 'paragraph'
+      'text': 'Its derivative \(10t - 40\) is 0 at \(t = 4\), where the square is \(16 + 4 = 20\).'
+    'why': 'The least square gives the least distance.'
+  - 'do':
+    - 'type': 'paragraph'
+      'text': 'So the least distance is \(2\sqrt{5}\), choice 3.'
+    'why': 'Take the root: \(\sqrt{20}\).'
+  - 'do':
+    - 'type': 'paragraph'
+      'text': 'Choice 1 is the time, choice 2 is the distance when B reaches the origin, and choice 4 is the distance at the start.'
+    'why': 'None of these is the least distance.'
+  'answer':
+  - 'type': 'paragraph'
+    'text': 'Choice 3.'

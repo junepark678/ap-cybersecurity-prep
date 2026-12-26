@@ -1,0 +1,70 @@
+schema_version: 1
+skill: bc-u8-volume-cross-section
+rev: 1
+title: Volumes with known cross sections
+minutes: 4
+key_idea:
+- type: paragraph
+  text: The volume is the integral of the cross-section area, along the axis the cross sections are perpendicular to.
+- type: paragraph
+  text: First find the side \(s\) of a section across the base, as upper less lower or right less left. The areas are \(s^{2}\) for a square, \(\frac{\pi}{8}s^{2}\) for a semicircle with diameter \(s\), \(\frac{\sqrt{3}}{4}s^{2}\) for an equilateral triangle, and for an isosceles right triangle \(\frac{1}{2}s^{2}\) on a leg or \(\frac{1}{4}s^{2}\) on the hypotenuse.
+worked:
+- prompt:
+  - type: paragraph
+    text: The base is the region under \(y = x\) for \(0 \le x \le 2\), and the sections perpendicular to the \(x\)-axis are squares. What is the volume?
+  - type: paragraph
+    text: 1. 2
+  - type: paragraph
+    text: 2. \(\frac{8}{3}\)
+  - type: paragraph
+    text: 3. 4
+  steps:
+  - do:
+    - type: paragraph
+      text: The side at \(x\) is \(x\), so the area is \(x^{2}\).
+    why: Choice 1 is the area of the base and choice 3 the area of one face.
+  - do:
+    - type: paragraph
+      text: \(\int_{0}^{2} x^{2}\,dx = \frac{8}{3}\).
+    why: That is choice 2.
+  answer:
+  - type: paragraph
+    text: 'Choice 2: \(\frac{8}{3}\).'
+- prompt:
+  - type: paragraph
+    text: A section is a semicircle whose diameter is 6. What is its area?
+  - type: paragraph
+    text: 1. \(18\pi\)
+  - type: paragraph
+    text: 2. \(9\pi\)
+  - type: paragraph
+    text: 3. \(\frac{9}{2}\pi\)
+  steps:
+  - do:
+    - type: paragraph
+      text: The radius is 3, so the circle has area \(9\pi\).
+    why: Choices 1 and 2 take 6 as a radius or keep the whole circle.
+  - do:
+    - type: paragraph
+      text: Half of it is \(\frac{9}{2}\pi\).
+    why: That is choice 3.
+  answer:
+  - type: paragraph
+    text: 'Choice 3: \(\frac{9}{2}\pi\).'
+traps:
+- id: wrong-shape
+  wrong: Using the area formula of another shape.
+  right: Read which shape the sections are.
+- id: diameter-as-radius
+  wrong: Using the side in the base as a radius, or a whole circle.
+  right: The side is the diameter and a semicircle is half a circle.
+- id: side-length
+  wrong: Integrating the side, or the area of the base, in place of the area of a section.
+  right: First the length of a section, then the area of its shape.
+- id: wrong-variable
+  wrong: Integrating along the wrong axis, or with limits of the other variable.
+  right: Integrate along the axis the sections are perpendicular to.
+checks:
+- bc-u8-volume-cross-section-s02
+- bc-u8-volume-cross-section-s08
+see_also: []

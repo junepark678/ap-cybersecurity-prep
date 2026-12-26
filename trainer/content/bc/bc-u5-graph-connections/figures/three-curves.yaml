@@ -1,0 +1,45 @@
+schema_version: 1
+id: three-curves
+kind: function-graph
+title: Three curves
+window:
+  x:
+  - -2.5
+  - 2.5
+  y:
+  - -3
+  - 4
+grid:
+  step: '0.5'
+label_every: 2
+curves:
+- id: u
+  expr: x^2-1
+  domain:
+  - -2.2
+  - 2.2
+  label:
+    text: u
+    x: '-1.9'
+    y: '3.3'
+    anchor: start
+- id: v
+  expr: x^4/12-x^2/2
+  domain:
+  - -2.5
+  - 2.5
+  label:
+    text: v
+    x: '1.7'
+    y: '-1.1'
+    anchor: start
+- id: w
+  expr: x^3/3-x
+  domain:
+  - -2.5
+  - 2.5
+  label:
+    text: w
+    x: '2.2'
+    y: '2'
+    anchor: end

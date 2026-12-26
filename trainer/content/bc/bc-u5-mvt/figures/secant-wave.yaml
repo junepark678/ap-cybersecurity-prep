@@ -1,0 +1,34 @@
+schema_version: 1
+id: secant-wave
+kind: function-graph
+title: Graph of f and a secant line
+window:
+  x:
+  - 0
+  - 6
+  y:
+  - 0
+  - 7
+grid:
+  step: 1
+curves:
+- id: f
+  expr: x+0.5*sin(pi*x/2)
+  domain:
+  - 0
+  - 6
+  label:
+    text: y = f(x)
+    x: '1.4'
+    y: '3'
+    anchor: middle
+- id: s
+  expr: x
+  domain:
+  - 0
+  - 6
+  label:
+    text: secant
+    x: '5'
+    y: '3.9'
+    anchor: middle

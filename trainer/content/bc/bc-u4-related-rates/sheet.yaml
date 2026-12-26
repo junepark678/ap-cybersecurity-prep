@@ -33,6 +33,119 @@ worked:
       - do: [{type: paragraph, text: 'Put in the moment: \(16\pi = 4\pi\frac{dh}{dt}\).'}]
         why: 'The 4 feet go in only now.'
     answer: [{type: paragraph, text: 'The height rises at 4 feet per minute.'}]
+more:
+- level: easy
+  prompt:
+  - type: paragraph
+    text: The radius of a circle shrinks at \(2\) cm per second. How does its circumference \(C\) change, in cm per second?
+  - type: paragraph
+    text: 1. \(\frac{dC}{dt} = -4\pi\)
+  - type: paragraph
+    text: 2. \(\frac{dC}{dt} = 4\pi\)
+  - type: paragraph
+    text: 3. \(\frac{dC}{dt} = -2\)
+  - type: paragraph
+    text: 4. \(\frac{dC}{dt} = -2\pi\)
+  steps:
+  - do:
+    - type: paragraph
+      text: The radius shrinks, so \(\frac{dr}{dt} = -2\).
+    why: Set the sign before the numbers.
+  - do:
+    - type: paragraph
+      text: \(C = 2\pi r\), so \(\frac{dC}{dt} = 2\pi \cdot (-2) = -4\pi\), the first choice.
+    why: The sign carries through.
+  - do:
+    - type: paragraph
+      text: \(4\pi\) loses the sign, \(-2\) takes the radius's rate for the circumference's, and \(-2\pi\) drops one of the factors 2.
+    why: Keep every factor.
+  answer:
+  - type: paragraph
+    text: The first choice.
+- level: medium
+  prompt:
+  - type: paragraph
+    text: A person \(6\) ft tall walks away from a lamp \(18\) ft high at \(4\) ft per second. How fast, in ft per second, does the shadow lengthen?
+  - type: paragraph
+    text: 1. \(4\)
+  - type: paragraph
+    text: 2. \(2\)
+  - type: paragraph
+    text: 3. \(6\)
+  - type: paragraph
+    text: 4. \(\frac{4}{3}\)
+  steps:
+  - do:
+    - type: paragraph
+      text: With \(x\) the distance from the lamp and \(s\) the shadow, similar triangles give \(\frac{s}{6} = \frac{s + x}{18}\).
+    why: The heights fix the ratio.
+  - do:
+    - type: paragraph
+      text: So \(s = \frac{x}{2}\) and \(\frac{ds}{dt} = 2\), the second choice.
+    why: Then differentiate.
+  - do:
+    - type: paragraph
+      text: \(4\) is the walking speed, \(6\) is the rate of the tip of the shadow, \(s + x\), and \(\frac{4}{3}\) takes the ratio \(\frac{6}{18}\) as the whole relation.
+    why: Put the shadow, not the tip, on the small triangle.
+  answer:
+  - type: paragraph
+    text: The second choice.
+- level: hard
+  prompt:
+  - type: paragraph
+    text: Water fills a cone, point down, whose radius at depth \(h\) is \(\frac{h}{2}\) cm, at \(4\pi\) cubic cm per second. How fast, in cm per second, is \(h\) rising when the water has volume \(18\pi\)?
+  - type: paragraph
+    text: 1. \(\frac{1}{9}\)
+  - type: paragraph
+    text: 2. \(\frac{4}{3}\)
+  - type: paragraph
+    text: 3. \(\frac{4}{9}\)
+  - type: paragraph
+    text: 4. \(\frac{9}{4}\)
+  steps:
+  - do:
+    - type: paragraph
+      text: \(V = \frac{\pi}{3} \left(\frac{h}{2}\right)^{2} h = \frac{\pi h^{3}}{12}\). At \(V = 18\pi\), \(h^{3} = 216\), so \(h = 6\).
+    why: First find the depth at that moment.
+  - do:
+    - type: paragraph
+      text: \(4\pi = \frac{\pi h^{2}}{4} \frac{dh}{dt} = 9\pi \frac{dh}{dt}\), so \(\frac{dh}{dt} = \frac{4}{9}\), the third choice.
+    why: Differentiate, then put in \(h\).
+  - do:
+    - type: paragraph
+      text: \(\frac{1}{9}\) takes the radius to be \(h\), \(\frac{4}{3}\) keeps the radius fixed at 3, and \(\frac{9}{4}\) turns the quotient over.
+    why: The radius changes with the depth.
+  answer:
+  - type: paragraph
+    text: The third choice.
+- level: hard
+  prompt:
+  - type: paragraph
+    text: A sphere's volume grows at \(72\pi\) cubic cm per second. How fast, in square cm per second, is its surface area growing when the radius is \(3\) cm?
+  - type: paragraph
+    text: 1. \(72\pi\)
+  - type: paragraph
+    text: 2. \(24\pi\)
+  - type: paragraph
+    text: 3. \(2\)
+  - type: paragraph
+    text: 4. \(48\pi\)
+  steps:
+  - do:
+    - type: paragraph
+      text: \(72\pi = 4\pi \cdot 9 \frac{dr}{dt}\), so \(\frac{dr}{dt} = 2\).
+    why: Get the rate of the radius first.
+  - do:
+    - type: paragraph
+      text: \(\frac{dS}{dt} = 8\pi r \frac{dr}{dt} = 48\pi\), the fourth choice.
+    why: Then the rate of the surface.
+  - do:
+    - type: paragraph
+      text: \(72\pi\) passes the volume rate on, \(24\pi\) forgets the factor \(\frac{dr}{dt} = 2\), and \(2\) is only the rate of the radius.
+    why: Two relations, two derivatives.
+  answer:
+  - type: paragraph
+    text: The fourth choice.
 traps:
   - id: numbers-before-rates
     wrong: 'Put in a value that is still changing before differentiating.'

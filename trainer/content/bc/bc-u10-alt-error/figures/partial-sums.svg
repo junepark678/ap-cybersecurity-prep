@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="401" height="354" viewBox="0 0 401 354" role="img" font-family="sans-serif" font-size="14">
+<title>Partial sums S_n of an alternating series</title>
+<rect width="401" height="354" fill="#ffffff"/>
+<line x1="50" y1="306" x2="50" y2="30" stroke="#d0d0d0" stroke-width="0.6"/>
+<line x1="100" y1="306" x2="100" y2="30" stroke="#d0d0d0" stroke-width="0.6"/>
+<line x1="150" y1="306" x2="150" y2="30" stroke="#d0d0d0" stroke-width="0.6"/>
+<line x1="200" y1="306" x2="200" y2="30" stroke="#d0d0d0" stroke-width="0.6"/>
+<line x1="250" y1="306" x2="250" y2="30" stroke="#d0d0d0" stroke-width="0.6"/>
+<line x1="300" y1="306" x2="300" y2="30" stroke="#d0d0d0" stroke-width="0.6"/>
+<line x1="350" y1="306" x2="350" y2="30" stroke="#d0d0d0" stroke-width="0.6"/>
+<line x1="50" y1="306" x2="375" y2="306" stroke="#d0d0d0" stroke-width="0.6"/>
+<line x1="50" y1="292.2" x2="375" y2="292.2" stroke="#d0d0d0" stroke-width="0.6"/>
+<line x1="50" y1="278.4" x2="375" y2="278.4" stroke="#d0d0d0" stroke-width="0.6"/>
+<line x1="50" y1="264.6" x2="375" y2="264.6" stroke="#d0d0d0" stroke-width="0.6"/>
+<line x1="50" y1="250.8" x2="375" y2="250.8" stroke="#d0d0d0" stroke-width="0.6"/>
+<line x1="50" y1="237" x2="375" y2="237" stroke="#d0d0d0" stroke-width="0.6"/>
+<line x1="50" y1="223.2" x2="375" y2="223.2" stroke="#d0d0d0" stroke-width="0.6"/>
+<line x1="50" y1="209.4" x2="375" y2="209.4" stroke="#d0d0d0" stroke-width="0.6"/>
+<line x1="50" y1="195.6" x2="375" y2="195.6" stroke="#d0d0d0" stroke-width="0.6"/>
+<line x1="50" y1="181.8" x2="375" y2="181.8" stroke="#d0d0d0" stroke-width="0.6"/>
+<line x1="50" y1="168" x2="375" y2="168" stroke="#d0d0d0" stroke-width="0.6"/>
+<line x1="50" y1="154.2" x2="375" y2="154.2" stroke="#d0d0d0" stroke-width="0.6"/>
+<line x1="50" y1="140.4" x2="375" y2="140.4" stroke="#d0d0d0" stroke-width="0.6"/>
+<line x1="50" y1="126.6" x2="375" y2="126.6" stroke="#d0d0d0" stroke-width="0.6"/>
+<line x1="50" y1="112.8" x2="375" y2="112.8" stroke="#d0d0d0" stroke-width="0.6"/>
+<line x1="50" y1="99" x2="375" y2="99" stroke="#d0d0d0" stroke-width="0.6"/>
+<line x1="50" y1="85.2" x2="375" y2="85.2" stroke="#d0d0d0" stroke-width="0.6"/>
+<line x1="50" y1="71.4" x2="375" y2="71.4" stroke="#d0d0d0" stroke-width="0.6"/>
+<line x1="50" y1="57.6" x2="375" y2="57.6" stroke="#d0d0d0" stroke-width="0.6"/>
+<line x1="50" y1="43.8" x2="375" y2="43.8" stroke="#d0d0d0" stroke-width="0.6"/>
+<line x1="50" y1="30" x2="375" y2="30" stroke="#d0d0d0" stroke-width="0.6"/>
+<line x1="50" y1="306" x2="375" y2="306" stroke="#111111" stroke-width="1.4"/>
+<line x1="50" y1="306" x2="50" y2="30" stroke="#111111" stroke-width="1.4"/>
+<text x="100" y="324" text-anchor="middle" fill="#111111">1</text>
+<text x="150" y="324" text-anchor="middle" fill="#111111">2</text>
+<text x="200" y="324" text-anchor="middle" fill="#111111">3</text>
+<text x="250" y="324" text-anchor="middle" fill="#111111">4</text>
+<text x="300" y="324" text-anchor="middle" fill="#111111">5</text>
+<text x="350" y="324" text-anchor="middle" fill="#111111">6</text>
+<text x="42" y="311" text-anchor="end" fill="#111111">0</text>
+<text x="42" y="283.4" text-anchor="end" fill="#111111">1</text>
+<text x="42" y="255.8" text-anchor="end" fill="#111111">2</text>
+<text x="42" y="228.2" text-anchor="end" fill="#111111">3</text>
+<text x="42" y="200.6" text-anchor="end" fill="#111111">4</text>
+<text x="42" y="173" text-anchor="end" fill="#111111">5</text>
+<text x="42" y="145.4" text-anchor="end" fill="#111111">6</text>
+<text x="42" y="117.8" text-anchor="end" fill="#111111">7</text>
+<text x="42" y="90.2" text-anchor="end" fill="#111111">8</text>
+<text x="42" y="62.6" text-anchor="end" fill="#111111">9</text>
+<text x="42" y="35" text-anchor="end" fill="#111111">10</text>
+<text x="212.5" y="344" text-anchor="middle" fill="#111111" font-style="italic">n</text>
+<text x="20" y="18" text-anchor="start" fill="#111111" font-style="italic">partial sum</text>
+<circle cx="100" cy="43.8" r="5" fill="#111111" stroke="#111111" stroke-width="1.6"/>
+<circle cx="150" cy="250.8" r="5" fill="#111111" stroke="#111111" stroke-width="1.6"/>
+<circle cx="200" cy="85.2" r="5" fill="#111111" stroke="#111111" stroke-width="1.6"/>
+<circle cx="250" cy="223.2" r="5" fill="#111111" stroke="#111111" stroke-width="1.6"/>
+<circle cx="300" cy="99" r="5" fill="#111111" stroke="#111111" stroke-width="1.6"/>
+<circle cx="350" cy="195.6" r="5" fill="#111111" stroke="#111111" stroke-width="1.6"/>
+</svg>

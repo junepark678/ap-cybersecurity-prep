@@ -1,0 +1,17 @@
+schema_version: 1
+id: root-region
+kind: region
+title: Region R and a dashed line
+window: {x: [-1, 5], y: [-2, 3]}
+grid: {step: 1}
+curves:
+  - id: f
+    expr: "sqrt(x)"
+    domain: [0, 4]
+    label: {text: 'y = √x', x: '2.2', y: '2.2', anchor: middle}
+  - id: z
+    expr: "0"
+    domain: [0, 4]
+    label: {text: 'y = 0', x: '4.5', y: '0.2', anchor: middle}
+region: {upper: f, lower: z, from: 0, to: 4}
+axis: {y: -1, label: 'y = −1'}

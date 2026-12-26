@@ -20,6 +20,7 @@ from __future__ import annotations
 
 import itertools
 import re
+from collections.abc import Callable
 from fractions import Fraction
 from math import ceil, floor, gcd, isqrt
 from random import Random
@@ -1064,6 +1065,127 @@ def _s05(q) -> str:
     return only
 
 
+def _figure(q) -> dict:
+    (figure,) = [b for b in q.stem if b["type"] == "figure"]
+    return figure
+
+
+def _ends_drawn(q) -> tuple[int, int]:
+    """The two ends of the bar that the long description of a number line names."""
+    found = re.search(
+        r"joins an? (?:filled|open) dot at (−?\d+) to an? (?:filled|open) dot at (−?\d+)\.",
+        _figure(q)["long_description"],
+    )
+    return tuple(int(found[i].replace("−", "-")) for i in (1, 2))
+
+
+def _number_option(q, value) -> str:
+    (only,) = [
+        identifier
+        for identifier, content in q.options.items()
+        if mathread.read_expr(content[0]["tex"])() == value
+    ]
+    return only
+
+
+def _s06(q) -> str:
+    """The x where the powered bracket of the printed series is 0."""
+    (tex,) = formulas(q.stem[1:])
+    inner = re.fullmatch(r"c_\{n\} \((.*)\)\^\{n\}", body_of(tex.replace("n=0", "n=1")))[1]
+    expr = mathread.read_expr(inner)
+    slope = expr(x=1) - expr(x=0)
+    return _number_option(q, -expr(x=0) / slope)
+
+
+def _s07(q) -> Fraction:
+    low, high = _ends_drawn(q)
+    return Fraction(high - low, 2)
+
+
+def _s08(q) -> str:
+    centre = int(re.search(r"centered at \\\(x = (-?\d+)\\\)", plain_text(q.stem))[1])
+    right = []
+    for identifier, content in q.options.items():
+        ends = re.fullmatch(r"[\[(](-?\d+), (-?\d+)[\])]", content[0]["tex"])
+        if int(ends[1]) + int(ends[2]) == 2 * centre:
+            right.append(identifier)
+    (only,) = right
+    return only
+
+
+def _s09(q) -> Fraction:
+    """The centre and the radius that give every printed limit, searched for on a grid."""
+    (table,) = [b for b in q.stem if b["type"] == "table"]
+    points = [Fraction(str(c)[2:-2]) for c in table["columns"][1:]]
+    limits = [Fraction(str(v)) for v in table["rows"][0][1:]]
+    radii = []
+    for step in range(-400, 401):
+        centre = Fraction(step, 20)
+        found = {abs(x - centre) / limit for x, limit in zip(points, limits)}
+        if len(found) == 1:
+            radii.append(found.pop())
+    (radius,) = radii
+    return radius
+
+
+def _s12(q) -> Fraction:
+    """The last centre on a grid for which some radius fits every verdict of the table."""
+    (table,) = [b for b in q.stem if b["type"] == "table"]
+    points = [int(str(c)[2:-2]) for c in table["columns"][1:]]
+    verdicts = table["rows"][0][1:]
+    fits = []
+    for step in range(-200, 201):
+        centre = Fraction(step, 4)
+        inside = max(abs(x - centre) for x, v in zip(points, verdicts) if v == "converges")
+        outside = min(abs(x - centre) for x, v in zip(points, verdicts) if v == "diverges")
+        if inside <= outside:
+            fits.append(centre)
+    return max(fits)
+
+
+def _s13(q) -> Fraction:
+    """c_n = R^-n has the drawn radius; the second series is then solved from its own terms."""
+    low, high = _ends_drawn(q)
+    radius = Fraction(high - low, 2)
+    tex = plain_text(q.stem[-1:])
+    inner = re.search(r"c_\{n\} \((.*?)\)\^\{2n\}", tex)[1]
+    start, end, *_ = _solved(
+        series(rf"\left(\frac{{1}}{{{radius}}}\right)^{{n}} \left({inner}\right)^{{2n}}")
+    )
+    return (end - start) / 2
+
+
+def _s14(q) -> Fraction:
+    """Each whole k is tried: the terms at the point must add up while their sizes do not."""
+    (tex,) = formulas(q.stem[1:])
+    at = int(re.search(r"at \\\(x = (-?\d+)\\\)", plain_text(q.stem[:1]))[1])
+    found = []
+    for k in range(-40, 61):
+        expr = mathread.read_expr(body_of(tex).replace("k", f"({k})"))
+
+        def term(n: int, expr=expr):
+            return expr(n=n, x=at)
+
+        try:
+            if converges_at(term) and not converges_at(lambda n: abs(term(n))):
+                found.append(k)
+        except (ValueError, ZeroDivisionError):
+            continue
+    (only,) = found
+    return Fraction(only)
+
+
+def _with_alt(alt: str, check: Callable) -> Callable:
+    """``check``, refused when the figure says another thing to a screen reader."""
+
+    def read(q):
+        if [block["alt"] for block in q.stem if block["type"] == "figure"] != [alt]:
+            raise ValueError("another figure")
+        return check(q)
+
+    return read
+
+
 CHECKS = {
     "s05": when_asked(r"Which of these series converges for every real number \\\(x\\\)\?", _s05),
     "s02": when_asked(
@@ -1079,4 +1201,51 @@ CHECKS = {
         r"reason\?",
         _s04,
     ),
+    "s06": when_asked(
+        r"Nothing is known about the numbers \\\(c_\{n\}\\\)\. At which value of \\\(x\\\) must "
+        r"the series below converge\?",
+        _s06,
+    ),
+    "s07": when_asked(
+        r"The interval of convergence of a power series is shown\.\n"
+        r"What is the radius of convergence of the series\?",
+        _s07,
+    ),
+    "s08": when_asked(
+        r"Which of these could be the interval of convergence of a power series centered at "
+        r"\\\(x = -?\d+\\\)\?",
+        _s08,
+    ),
+    "s09": when_asked(
+        r"For a power series \\\(\\sum_\{n=1\}\^\{\\infty\} b_\{n\} \(x-c\)\^\{n\}\\\), let "
+        r"\\\(L\(x\)\\\) be the limit of the size of the ratio of term \\\(n\+1\\\) to term "
+        r"\\\(n\\\)\. The table gives three values\.\n"
+        r"What is the radius of convergence of the series\?",
+        _s09,
+    ),
+    "s12": when_asked(
+        r"A power series was tested at four points\.\n"
+        r"What is the greatest value that the center of the series can have\?",
+        _s12,
+    ),
+    "s13": when_asked(
+        r"The interval of convergence of \\\(\\sum_\{n=0\}\^\{\\infty\} c_\{n\} x\^\{n\}\\\) is "
+        r"shown\.\nWhat is the radius of convergence of \\\(\\sum_\{n=0\}\^\{\\infty\} c_\{n\} "
+        r"\([^)]*\)\^\{2n\}\\\)\?",
+        _s13,
+    ),
+    "s14": when_asked(
+        r"For which value of \\\(k\\\) does this series converge conditionally at "
+        r"\\\(x = -?\d+\\\)\?",
+        _s14,
+    ),
 }
+CHECKS["s07"] = _with_alt(
+    "A number line with the interval from −11 to −3 marked: a filled dot at −11 and "
+    "an open dot at −3.",
+    CHECKS["s07"],
+)
+CHECKS["s13"] = _with_alt(
+    "A number line with the interval from −9 to 9 marked, with open dots at both ends.",
+    CHECKS["s13"],
+)

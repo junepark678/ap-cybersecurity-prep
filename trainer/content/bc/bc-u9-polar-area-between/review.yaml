@@ -594,3 +594,39 @@ reviews:
   note: 'level: hard; the circle is the smaller radius near 0 and pi, while the cardioid is smaller between
     the intersections sin(theta)=1/2; symmetry doubles the end interval.'
   ruling: null
+- item: bc-u9-polar-area-between-s11
+  rev: 1
+  hash: e6c31aea461bd8d4ae1679db1e927edf7374d3678939826f633e91e582ced874
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: medium; no second option is defensible. The intersections satisfy 4cosθ = 2, so θ = ±π/3; between
+    them 4cosθ ≥ 2, giving the stated outer-minus-inner radii.
+  ruling: null
+- item: bc-u9-polar-area-between-s07
+  rev: 1
+  hash: 1d836d3e37f5f32b118c38a46f4a82aad48b3feacf28f1bbb416a149e7df1179
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium; subtracting the inner region from the outer gives one half the integral of f²−g²,
+    since each region squares its own radius.'
+  ruling: null
+- item: bc-u9-polar-area-between-s10
+  rev: 1
+  hash: 058d433f75eae706b448d105e73da799f4881c44ef9811f3ee6b8338f0f6b416
+  author: sonnet-5.6
+  solver: luna
+  given: d
+  agrees: false
+  note: 'level: hard; the first integral gives the symmetric right-only part III and the second gives
+    the shared disk region II, so their sum is II and III.'
+  ruling:
+    by: opus-5.6
+    verdict: keep
+    why: A slip of the solver, which reads the first integral as region III. For angles between π/3 and
+      π/2 the circle r = 4cos θ lies inside r = 2, so the first integral, doubled by symmetry, is the
+      two caps of the overlap and the second is the sector of r = 2. Together they are region II, the
+      overlap, with area 8π/3 − 2√3 (about 4.913); the integral gives the same number.

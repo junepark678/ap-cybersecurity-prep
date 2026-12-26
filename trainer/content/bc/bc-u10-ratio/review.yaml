@@ -165,3 +165,193 @@ reviews:
   note: 'level: medium; the recurrence ratio tends to 4/3, which exceeds 1 and proves divergence; positive
     terms meet the ratio test condition.'
   ruling: null
+- item: bc-u10-ratio-t2h-010
+  rev: 1
+  hash: 9a2f234cf932b6e2f81a7ade8371a4059c62a143513f23ca94016ea59aae928e
+  author: sonnet-5.6
+  solver: luna
+  given: null
+  agrees: false
+  note: 'Medium: the ratio limit is 1/c, so convergence requires c > 1; no listed choice gives all such
+    c, and no second choice is defensible from the page wording.'
+  ruling:
+    by: opus-5.6
+    verdict: keep
+    why: A slip of the solver, which takes the limit of the ratio for 1/c. The factorials leave (n+1)^2
+      / ((2n+2)(2n+1)), which goes to 1/4, so the limit is 2/(4c) = 1/(2c), and that is below 1 for c
+      > 1/2. The terms with c left out have ratios 0.634, 0.513 and 0.501 at n = 10, 100 and 1000.
+- item: bc-u10-ratio-t2h-013
+  rev: 1
+  hash: 2fe380432362e694ac41fec0a445994bc796db9a24242dc9c438a14480e8e246
+  author: sonnet-5.6
+  solver: luna
+  given: d
+  agrees: true
+  note: 'Medium: the ratio limit is c/2, so divergence occurs for c > 2; no second choice is defensible
+    from the page wording.'
+  ruling: null
+- item: bc-u10-ratio-s11
+  rev: 1
+  hash: 924ec0b5acf164685dbebf4a3b480a7d7f7e95c5688e0a56b033b8fd0f707cb0
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: medium; no second option is defensible. Every ratio is greater than 1, so the positive terms increase
+    and cannot approach 0; the series diverges. The figure description also gives ratio limit 1.
+  ruling: null
+- item: bc-u10-ratio-s13
+  rev: 1
+  hash: 8506524b1a52f43ae2876646af9694015bd3479805691ced3f9a5dd8fb2b8df0
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: medium; no second option is defensible. The ratio tends to c/e, so the ratio test shows convergence
+    exactly when 0<c<e.
+  ruling: null
+- item: bc-u10-ratio-s06
+  rev: 1
+  hash: 7f8cb3aa3841937184cdd2354045c7d12de818fb0932a5a4019f2e9e675785a0
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium; an eventual ratio greater than 1 makes the positive magnitudes grow, so the alternating
+    series terms do not approach 0.'
+  ruling: null
+- item: bc-u10-ratio-s07
+  rev: 1
+  hash: ffe29a2250549ee7602c1603a3a4aedfa68b4811e3b23f89d7a64ba2c5bd636d
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: easy; the factor 3 cancels in b_(n+1)/b_n, leaving the original absolute ratio limit L.'
+  ruling: null
+- item: bc-u10-ratio-s10
+  rev: 1
+  hash: a4c3e70b1c0c26d479c4a89da10e5729021684cd7bbde34758596025562290c4
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium; ratios multiply for a_n=b_n c_n, so the limit is 3(1/4)=3/4 and the series converges
+    absolutely.'
+  ruling: null
+- item: bc-u10-ratio-s12
+  rev: 1
+  hash: b0ef35b65e588915a0fdf002417518a51dfe46abc17d38b348d1324e74e95e1f
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: hard; each two-step multiplier is 2(1/8)=1/4, so both parity subsequences are geometric
+    and their sums converge.'
+  ruling: null
+- item: bc-u10-ratio-s15
+  rev: 1
+  hash: 5f48e2e84087e4603c4179eef8d9cbd038f48ca5c56651f791d2b90d916ff38f
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium; the ratio tends to p, so convergence requires p<1; at p=1 the series is harmonic,
+    and p>1 fails the ratio test in the divergent direction.'
+  ruling: null
+- item: bc-u10-ratio-t2e-015
+  rev: 2
+  hash: 5ca9876a03deed4d6ca160055da842db729c3cb3e47a90bf32dd4106393aee2a
+  author: sonnet-5.6
+  solver: luna
+  given: d
+  agrees: true
+  note: ((n+1)!/9^(n+1))/(n!/9^n)=(n+1)/9; easy; no second option is defensible.
+  ruling: null
+- item: bc-u10-ratio-t2e-032
+  rev: 2
+  hash: c1f5af0df7054dc4859ac6999045bb0ea57f28412b722ecf11f440ef9aa47e3e
+  author: sonnet-5.6
+  solver: luna
+  given: d
+  agrees: true
+  note: a_(n+1)/a_n=((n+1)^3/(n^2+2n+2))/(n^3/(n^2+1)) -> 1; medium; no second option is defensible.
+  ruling: null
+- item: bc-u10-ratio-t2h-004
+  rev: 2
+  hash: 9136fa28f81884d24dcb23b921d172f6ff8fe1ac58a337466105edc317dfda4a
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: false
+  note: 'also defensible: d. A ratio=((3n+1)(3n+2)(3n+3))/(27(n+1)^3)->1; C ratio=((2n+1)(2n+2))/(2(n+1)^2)->1;
+    hard; yes, C is defensible too because both limits are 1.'
+  ruling:
+    by: opus-5.6
+    verdict: keep
+    why: The solver marks the key and adds the series with (2n)!/((n!)^2 2^n), whose limit it takes for
+      1. Its own quotient ((2n+1)(2n+2))/(2(n+1)^2) goes to 4/2 = 2 (1.99 at n = 100), so there the test
+      shows divergence. Only the key has the limit 1.
+- item: bc-u10-ratio-t2h-023
+  rev: 2
+  hash: 17f2d33b71d5f66f3ec4517bee62fd5618e239c159a7da78a8a7b40d80b92ce4
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: a_(n+1)/a_n=5c(n+1)^3/((3n+1)(3n+2)(3n+3)4)->5c/108, so convergence requires c<108/5; medium;
+    no second option is defensible.
+  ruling: null
+- item: bc-u10-ratio-t2h-030
+  rev: 2
+  hash: 40719ca11f82bdf15c7c9cf5ed017253a981daefffc2b2699fbc91173995d9d7
+  author: sonnet-5.6
+  solver: luna
+  given: null
+  agrees: false
+  note: a_(n+1)/a_n=2(n+1)(2n+1)(2n+2)/(c(3n+1)(3n+2)(3n+3))->4/(27c), so divergence requires 0<c<4/27;
+    hard; no listed option is defensible, since neither printed interval is this interval.
+  ruling:
+    by: opus-5.6
+    verdict: keep
+    why: 'A slip of the solver: its own quotient 2(n+1)(2n+1)(2n+2)/(c(3n+1)(3n+2)(3n+3)) goes to 2 ·
+      4/(27c) = 8/(27c), not to 4/(27c). At n = 400 it is 0.2967/c. So the test shows divergence for 0
+      < c < 8/27.'
+- item: bc-u10-ratio-t2m-034
+  rev: 2
+  hash: a96551e2d81e0ba521e035e2e1fe161b62c9ebb330e6882a9661e94a3f4caaa6
+  author: sonnet-5.6
+  solver: luna
+  given: d
+  agrees: true
+  note: A ratio=(n+1)/(n+4)->1; B ratio=(2n+1)(2n+2)/(9(n+1)^2)->4/9; C ratio=(n+1)^2(2n+1)(2n+2)/(3n^2(n+1)^2)->4/3;
+    D ratio=(n+1)^2(2n+1)(2n+2)/(4n^2(n+1)^2)->1; medium; no second option is defensible.
+  ruling: null
+- item: bc-u10-ratio-t2m-031
+  rev: 2
+  hash: 56955c2618f1a4426346b81acd42aa6501407dce25eb216374ced41e5e2404bf
+  author: sonnet-5.6
+  solver: luna
+  given: d
+  agrees: true
+  note: A ratio=2(n+1)^2/((2n+1)(2n+2))->1/2; B ratio=(n+1)^2(3n+1)(3n+2)(3n+3)/(27n^2(n+1)^3)->1; C ratio=((n+1)^4/((n+1)^3+5))/(n^4/(n^3+5))->1;
+    D ratio=5(n^7+2)/((n+1)^7+2)->5; hard; no second option is defensible.
+  ruling: null
+- item: bc-u10-ratio-t2m-019
+  rev: 2
+  hash: b128600981537bb803f3eac06d72c4c646144a44452739626d9eea5cf796ac32
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: true
+  note: (9^(n+1)/(2n+2)!)/(9^n/(2n)!)=9/((2n+1)(2n+2)); easy; no second option is defensible.
+  ruling: null
+- item: bc-u10-ratio-t2m-014
+  rev: 2
+  hash: f0d45ce56e01d639a31fae4e214c9a8cd8936de77241e4dfd3230a85997197e6
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: true
+  note: a_(n+1)/a_n=9(n+1)^2/(5(2n+1)(2n+2))->9/20; medium; no second option is defensible.
+  ruling: null

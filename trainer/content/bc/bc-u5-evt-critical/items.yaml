@@ -1,0 +1,678 @@
+schema_version: 1
+skill: bc-u5-evt-critical
+items:
+- id: bc-u5-evt-critical-s01
+  rev: 1
+  difficulty: easy
+  est_seconds: 40
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: paragraph
+    text: For which of these does the Extreme Value Theorem guarantee both an absolute maximum and an absolute minimum?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - type: paragraph
+        text: \(f(x) = |x - 2|\) on \([0, 5]\)
+      feedback: \(|x - 2|\) is continuous and the interval is closed.
+    - id: b
+      correct: false
+      trap: evt-conditions
+      content:
+      - type: paragraph
+        text: \(f(x) = \frac{1}{x - 2}\) on \([0, 5]\)
+      feedback: This is not continuous at 2, which lies inside the interval.
+    - id: c
+      correct: false
+      trap: evt-conditions
+      content:
+      - type: paragraph
+        text: \(f(x) = x^{2}\) on \((0, 5)\)
+      feedback: The interval is open, so the theorem does not apply.
+    - id: d
+      correct: false
+      trap: evt-conditions
+      content:
+      - type: paragraph
+        text: \(f(x) = x\) on \([0, \infty)\)
+      feedback: The interval has no right end.
+  explanation:
+  - type: paragraph
+    text: The theorem needs a function that is continuous on a closed, bounded interval. A corner does no harm.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: blind
+- id: bc-u5-evt-critical-s02
+  rev: 1
+  difficulty: medium
+  est_seconds: 45
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: paragraph
+    text: The function \(f\) is continuous for \(x > 0\) and has its only critical point at \(x = 3\). Also \(f'(x) < 0\) for \(0 < x < 3\) and \(f'(x) > 0\) for \(x > 3\).
+  - type: paragraph
+    text: Which statement must be true?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - type: paragraph
+        text: \(f\) has an absolute minimum at \(x = 3\).
+      feedback: \(f\) falls all the way to 3 and rises ever after.
+    - id: b
+      correct: false
+      content:
+      - type: paragraph
+        text: \(f\) has an absolute maximum at \(x = 3\).
+      feedback: \(f\) falls before 3 and rises after it, so 3 is the low point.
+    - id: c
+      correct: false
+      content:
+      - type: paragraph
+        text: \(f\) has a relative minimum at \(x = 3\), but it need not be absolute.
+      feedback: With one critical point, no other place can be lower.
+    - id: d
+      correct: false
+      content:
+      - type: paragraph
+        text: \(f(3) = 0\)
+      feedback: \(f'(3)\) may be 0. That says nothing about the value \(f(3)\).
+  explanation:
+  - type: paragraph
+    text: A continuous function with one critical point that is a relative minimum has its absolute minimum there.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: blind
+- id: bc-u5-evt-critical-s03
+  rev: 1
+  difficulty: easy
+  est_seconds: 35
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - &id001
+    type: figure
+    src: figures/zigzag-function.svg
+    sha256: 184003f5fcc39d77ff5c08d401cf2095dfb6503bcd0514e055c076720ae0f838
+    alt: Graph of f, made of line segments.
+    long_description: The graph of f is drawn through the points (−3, 1), (−1, 4), (1, −1), (2, 1) and (4, 2), with a straight segment between neighboring points.
+    caption: The graph of f on [−3, 4].
+  - type: paragraph
+    text: The graph of a function \(f\) is shown for \(-3 \le x \le 4\).
+  - type: paragraph
+    text: What is the absolute minimum value of \(f\) on \([-3, 4]\)?
+  answer:
+    kind: numeric
+    accept:
+    - '-1'
+    tolerance: null
+    entry: plain
+    unit: null
+    near:
+    - value: '1'
+      trap: place-for-value
+      feedback: This is the place of the minimum or the value at an end, not the least value of \(f\).
+    - value: '-3'
+      trap: place-for-value
+      feedback: This is the left end of the interval, not a value of \(f\).
+    - value: '4'
+      feedback: This is the greatest value.
+  explanation:
+  - type: paragraph
+    text: The lowest point of the graph is \((1, -1)\).
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: machine
+    hook: bc.u5_evt_critical:s03
+- id: bc-u5-evt-critical-s04
+  rev: 1
+  difficulty: easy
+  est_seconds: 50
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: paragraph
+    text: The function \(f\) is differentiable, and \(f'(x) = 0\) on \((-2, 5)\) only at \(x = 0\) and \(x = 3\). The table gives some values of \(f\).
+  - type: table
+    columns:
+    - \(x\)
+    - \(f(x)\)
+    rows:
+    - - '-2'
+      - '4'
+    - - '0'
+      - '-1'
+    - - '3'
+      - '7'
+    - - '5'
+      - '9'
+  - type: paragraph
+    text: What is the absolute maximum value of \(f\) on \([-2, 5]\)?
+  answer:
+    kind: numeric
+    accept:
+    - '9'
+    tolerance: null
+    entry: plain
+    unit: null
+    near:
+    - value: '7'
+      trap: ends-forgotten
+      feedback: This looks at the critical points only. The ends count too.
+    - value: '5'
+      trap: place-for-value
+      feedback: This is where the maximum is, not its value.
+    - value: '4'
+      feedback: This is \(f(-2)\). Compare all four values.
+  explanation:
+  - type: paragraph
+    text: 'Compare \(f\) at the two ends and at the two critical points: 4, \(-1\), 7 and 9.'
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: machine
+    hook: bc.u5_evt_critical:s04
+- id: bc-u5-evt-critical-s05
+  rev: 1
+  difficulty: medium
+  est_seconds: 60
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - *id001
+  - type: paragraph
+    text: Here is the graph of \(f\) on \([-3, 4]\), made of straight pieces.
+  - type: paragraph
+    text: How many critical points does \(f\) have in the interval \((-3, 4)\)?
+  answer:
+    kind: numeric
+    accept:
+    - '3'
+    tolerance: null
+    entry: plain
+    unit: null
+    near:
+    - value: '2'
+      trap: derivative-undefined
+      feedback: At \(x = 2\) the graph has a corner, so \(f'\) does not exist there, although there is no extremum.
+    - value: '1'
+      trap: derivative-undefined
+      feedback: 'Count every corner of the graph: \(f''\) does not exist at a corner.'
+    - value: '0'
+      trap: derivative-undefined
+      feedback: A critical point is where \(f'\) is 0 or does not exist. Each corner counts.
+  explanation:
+  - type: paragraph
+    text: The graph has corners at \(x = -1\), 1 and 2. At each of them \(f'\) does not exist, so each is a critical point.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: machine
+    hook: bc.u5_evt_critical:s05
+- id: bc-u5-evt-critical-s06
+  rev: 1
+  difficulty: medium
+  est_seconds: 60
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: paragraph
+    text: Which of these functions has an absolute maximum on the open interval \((-1, 2)\)?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - type: paragraph
+        text: \(f(x) = 1 - x^{2}\)
+      feedback: It is greatest at 0, inside the interval.
+    - id: b
+      correct: false
+      trap: evt-conditions
+      content:
+      - type: paragraph
+        text: \(f(x) = x^{2}\)
+      feedback: Its values come near 4 at the right end but never reach it.
+    - id: c
+      correct: false
+      trap: evt-conditions
+      content:
+      - type: paragraph
+        text: \(f(x) = 2x + 1\)
+      feedback: It keeps rising towards the missing right end.
+    - id: d
+      correct: false
+      trap: evt-conditions
+      content:
+      - type: paragraph
+        text: \(f(x) = \frac{1}{x + 1}\)
+      feedback: Its values grow without bound near \(-1\).
+  explanation:
+  - type: paragraph
+    text: On an open interval no theorem promises a maximum, but a function may still have one. Only \(1 - x^{2}\) has a highest point inside.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: blind
+- id: bc-u5-evt-critical-s07
+  rev: 1
+  difficulty: medium
+  est_seconds: 75
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: paragraph
+    text: Let \(f(x) = x\) for \(0 \le x < 3\), and \(f(x) = 1\) for \(3 \le x \le 4\).
+  - type: paragraph
+    text: Which statement about \(f\) on \([0, 4]\) is true?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - type: paragraph
+        text: It has an absolute minimum but no absolute maximum.
+      feedback: \(f(0) = 0\) is least. The values come near 3 and never reach it.
+    - id: b
+      correct: false
+      trap: evt-conditions
+      content:
+      - type: paragraph
+        text: It has both, as every function on a closed interval does.
+      feedback: The theorem needs continuity, and \(f\) jumps at 3.
+    - id: c
+      correct: false
+      trap: evt-conditions
+      content:
+      - type: paragraph
+        text: It has an absolute maximum of 3 and an absolute minimum of 0.
+      feedback: \(f(3) = 1\), so the value 3 is never taken.
+    - id: d
+      correct: false
+      content:
+      - type: paragraph
+        text: It has neither, because it is not continuous.
+      feedback: 'A function that is not continuous may still have a minimum: \(f(0) = 0\).'
+  explanation:
+  - type: paragraph
+    text: \(f\) rises towards 3 and jumps down to 1 at \(x = 3\), so no value is greatest. The least value is \(f(0) = 0\).
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: blind
+- id: bc-u5-evt-critical-s08
+  rev: 1
+  difficulty: medium
+  est_seconds: 50
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: paragraph
+    text: Let \(f'(x) = (x - 1)^{2}(x - 4)\).
+  - type: paragraph
+    text: Which statement is true about \(x = 1\)?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - type: paragraph
+        text: It is a critical point of \(f\) but not the place of an extremum.
+      feedback: \(f'(1) = 0\) and \(f'\) is negative on both sides.
+    - id: b
+      correct: false
+      content:
+      - type: paragraph
+        text: It is the place of a relative maximum of \(f\).
+      feedback: \(f'\) does not change from positive to negative at 1.
+    - id: c
+      correct: false
+      content:
+      - type: paragraph
+        text: It is the place of a relative minimum of \(f\).
+      feedback: \(f'\) stays negative on both sides of 1.
+    - id: d
+      correct: false
+      content:
+      - type: paragraph
+        text: It is not a critical point of \(f\).
+      feedback: \(f'(1) = 0\), which makes it one.
+  explanation:
+  - type: paragraph
+    text: \((x - 1)^{2}\) is never negative, so near 1 the sign of \(f'\) is that of \(x - 4\), which does not change.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: blind
+- id: bc-u5-evt-critical-s09
+  rev: 1
+  difficulty: medium
+  est_seconds: 80
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: paragraph
+    text: Let \(f(x) = x^{2} - 18\ln x\).
+  - type: paragraph
+    text: What is the absolute minimum value of \(f\) on \([1, 4]\)?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - type: paragraph
+        text: \(9 - 18\ln 3\)
+      feedback: This is \(f(3)\), and \(f'\) changes from negative to positive at 3.
+    - id: b
+      correct: false
+      trap: ends-forgotten
+      content:
+      - type: paragraph
+        text: \(1\)
+      feedback: This is \(f(1)\), an end. The value inside is lower.
+    - id: c
+      correct: false
+      trap: ends-forgotten
+      content:
+      - type: paragraph
+        text: \(16 - 18\ln 4\)
+      feedback: This is \(f(4)\), an end. \(f\) rises from 3 to 4, so \(f(3)\) is smaller.
+    - id: d
+      correct: false
+      trap: place-for-value
+      content:
+      - type: paragraph
+        text: \(3\)
+      feedback: \(x = 3\) is the place of the minimum, not its value.
+  explanation:
+  - type: paragraph
+    text: \(f'(x) = 2x - \frac{18}{x}\) is zero at \(x = 3\), negative before it and positive after it. So \(f\) falls from 1 to 3 and rises from 3 to 4, and \(f(3) = 9 - 18\ln 3\) is the least value.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: machine
+    hook: bc.u5_evt_critical:s09
+- id: bc-u5-evt-critical-s10
+  rev: 1
+  difficulty: hard
+  est_seconds: 120
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - &id002
+    type: figure
+    src: figures/derivative-steps.svg
+    sha256: 7c0e415b467be9280615cb8fb9effa642a9eafa3bcf02996b35fe24e1420ba76
+    alt: Graph of the derivative of f, made of line segments.
+    long_description: The graph of f′ is drawn through the points (0, 2), (2, 2), (4, −2), (6, −2) and (8, 2), with a straight segment between neighboring points.
+    caption: The graph of f′, the derivative of f, on [0, 8].
+  - type: paragraph
+    text: The graph of \(f'\) is shown for \(0 \le x \le 8\), and \(f(0) = 3\). The function \(f\) is continuous.
+  - type: paragraph
+    text: What is the absolute maximum value of \(f\) on \([0, 8]\)?
+  answer:
+    kind: numeric
+    accept:
+    - '8'
+    tolerance: null
+    entry: plain
+    unit: null
+    near:
+    - value: '5'
+      feedback: This is the area under \(f'\) up to \(x = 3\). Add \(f(0) = 3\).
+    - value: '3'
+      trap: place-for-value
+      feedback: This is \(f(0)\) and the place of the maximum. Add the area under \(f'\) up to 3.
+    - value: '2'
+      feedback: This is the greatest value of \(f'\), not of \(f\).
+    - value: '9'
+      feedback: This adds every area above the axis, also the one after \(x = 7\). The greatest value is reached at \(x = 3\), before \(f\) falls.
+    - value: '7'
+      feedback: This is \(f(2)\), where \(f'\) starts to fall. \(f'\) stays positive up to 3, so \(f\) rises until then.
+  explanation:
+  - type: paragraph
+    text: \(f\) rises while \(f' > 0\), up to \(x = 3\), then falls until \(x = 7\), then rises a little. \(f(3) = 3 + 4 + 1 = 8\), and \(f(8) = 3\).
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: machine
+    hook: bc.u5_evt_critical:s10
+- id: bc-u5-evt-critical-s11
+  rev: 1
+  difficulty: hard
+  est_seconds: 130
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - *id002
+  - type: paragraph
+    text: A continuous function \(f\) starts at \(f(0) = 3\), and its derivative is drawn for \(0 \le x \le 8\).
+  - type: paragraph
+    text: At what value of \(x\) does \(f\) have its absolute minimum on \([0, 8]\)?
+  answer:
+    kind: numeric
+    accept:
+    - '7'
+    tolerance: null
+    entry: plain
+    unit: null
+    near:
+    - value: '0'
+      trap: ends-forgotten
+      feedback: \(f(0) = 3\), but \(f\) gets lower than that. Compare the areas below and above the axis.
+    - value: '4'
+      feedback: This is where \(f'\) is least for the first time, not where \(f\) is.
+    - value: '3'
+      feedback: This is where \(f\) is greatest.
+    - value: '2'
+      trap: place-for-value
+      feedback: \(f(7) = 2\) is the least value. The question asks for the place.
+  explanation:
+  - type: paragraph
+    text: The minimum is at an end or where \(f'\) turns positive, at \(x = 7\). \(f(7) = 8 - 6 = 2\), which is below \(f(0) = 3\).
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: machine
+    hook: bc.u5_evt_critical:s11
+- id: bc-u5-evt-critical-s12
+  rev: 1
+  difficulty: hard
+  est_seconds: 100
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: paragraph
+    text: Let \(f(x) = xe^{-x}\).
+  - type: paragraph
+    text: What is the absolute maximum value of \(f\) on \([2, 5]\)?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - type: paragraph
+        text: \(\frac{2}{e^{2}}\)
+      feedback: \(f\) falls on the whole interval, so the left end is highest.
+    - id: b
+      correct: false
+      content:
+      - type: paragraph
+        text: \(\frac{1}{e}\)
+      feedback: This is \(f(1)\). The point \(x = 1\) is outside \([2, 5]\).
+    - id: c
+      correct: false
+      trap: ends-forgotten
+      content:
+      - type: paragraph
+        text: \(\frac{5}{e^{5}}\)
+      feedback: This is \(f(5)\), the least value on the interval.
+    - id: d
+      correct: false
+      trap: place-for-value
+      content:
+      - type: paragraph
+        text: \(2\)
+      feedback: This is the place of the maximum, not the value.
+  explanation:
+  - type: paragraph
+    text: \(f'(x) = (1 - x)e^{-x}\) is negative on \([2, 5]\), so the maximum is \(f(2) = 2e^{-2}\).
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: machine
+    hook: bc.u5_evt_critical:s12
+- id: bc-u5-evt-critical-s13
+  rev: 1
+  difficulty: hard
+  est_seconds: 120
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: paragraph
+    text: Let \(f(x) = x + 2\sin x\) for \(0 \le x \le 2\pi\).
+  - type: paragraph
+    text: What is the absolute maximum value of \(f\) on \([0, 2\pi]\)?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - type: paragraph
+        text: \(2\pi\)
+      feedback: The right end is higher than the value at the relative maximum.
+    - id: b
+      correct: false
+      trap: ends-forgotten
+      content:
+      - type: paragraph
+        text: \(\frac{2\pi}{3} + \sqrt{3}\)
+      feedback: This is the relative maximum, about 3.8. The end value \(2\pi\) is larger.
+    - id: c
+      correct: false
+      content:
+      - type: paragraph
+        text: \(\frac{4\pi}{3} - \sqrt{3}\)
+      feedback: This is the relative minimum.
+    - id: d
+      correct: false
+      trap: place-for-value
+      content:
+      - type: paragraph
+        text: \(\frac{2\pi}{3}\)
+      feedback: This is the place of the relative maximum.
+  explanation:
+  - type: paragraph
+    text: \(f'(x) = 1 + 2\cos x\) is zero at \(\frac{2\pi}{3}\) and \(\frac{4\pi}{3}\). Compare \(f(0) = 0\), \(f(\frac{2\pi}{3}) \approx 3.8\), \(f(\frac{4\pi}{3}) \approx 2.5\) and \(f(2\pi) = 2\pi\).
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: machine
+    hook: bc.u5_evt_critical:s13
+- id: bc-u5-evt-critical-s14
+  rev: 1
+  difficulty: easy
+  est_seconds: 35
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: figure
+    src: figures/zigzag-function.svg
+    sha256: 184003f5fcc39d77ff5c08d401cf2095dfb6503bcd0514e055c076720ae0f838
+    alt: Graph of f, made of line segments.
+    long_description: The graph of f is drawn through the points (−3, 1), (−1, 4), (1, −1), (2, 1) and (4, 2), with a straight segment between neighboring points.
+    caption: The graph of f on [−3, 4].
+  - type: paragraph
+    text: The graph of a function \(f\) is shown for \(-3 \le x \le 4\).
+  - type: paragraph
+    text: At what value of \(x\) does \(f\) have its absolute maximum on \([-3, 4]\)?
+  answer:
+    kind: numeric
+    accept:
+    - '-1'
+    tolerance: null
+    entry: plain
+    unit: null
+    near:
+    - value: '4'
+      trap: place-for-value
+      feedback: 4 is the greatest value of \(f\). The question asks where it is taken.
+    - value: '1'
+      feedback: This is where the graph is lowest.
+    - value: '-3'
+      trap: ends-forgotten
+      feedback: This is the left end, where \(f(-3) = 1\).
+  explanation:
+  - type: paragraph
+    text: The highest point of the graph is \((-1, 4)\).
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: machine
+    hook: bc.u5_evt_critical:s14

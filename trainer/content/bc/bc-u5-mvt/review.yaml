@@ -1,0 +1,88 @@
+schema_version: 1
+skill: bc-u5-mvt
+reviews:
+- item: bc-u5-mvt-s02
+  rev: 1
+  hash: d8d26c86ec3c87944a493a2b5e76366c9ea67f5b5725cefb45e5adebe57a18ce
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: easy; check continuity, interior differentiability and equal endpoint values; the polynomial
+    has both endpoint values 0.'
+  ruling: null
+- item: bc-u5-mvt-s03
+  rev: 1
+  hash: b220951163394edca351a467a8e5e80632e74d7406122267b7addf72767521c7
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: easy; the absolute value has a corner at x=2 inside the interval, so differentiability
+    fails.'
+  ruling: null
+- item: bc-u5-mvt-s05
+  rev: 1
+  hash: 60d3f738efbbf68d73273e3201c00cd1e0a7994eed742fe2042cfaf00f83df5b
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium; the secant slope from x=3 to 6 is (1−10)/3=−3.'
+  ruling: null
+- item: bc-u5-mvt-s06
+  rev: 1
+  hash: 5b68ff8b90d01f2378974d654dc58025091b8751992bac8ee25ea66a135f3bda
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium; displacement 10 miles in 8 minutes gives average velocity 75 mph; apply MVT to
+    position.'
+  ruling: null
+- item: bc-u5-mvt-s08
+  rev: 1
+  hash: 9c280a009287b601e8600ccb05246fd2c327491acad522a939ee00a428560963
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium; on (5,9), the velocity secant slope is (15−7)/4=2, which is an acceleration value.'
+  ruling: null
+- item: bc-u5-mvt-s10
+  rev: 1
+  hash: 00214c3ca25175774cd8cbe4c7f8769f5aa057e2ac4fb869572aed3db67f0e18
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: easy; continuity plus the intermediate value theorem gives value 50 between endpoint values
+    20 and 80.'
+  ruling: null
+- item: bc-u5-mvt-s12
+  rev: 1
+  hash: 3002b75d8f2737008a797dfda9a58b1322c157a255468e9d085ab6571aa7171c
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium; f is continuous on [−2,2], differentiable on (−2,2), and equal at endpoints; f′(0)=0.'
+  ruling: null
+- item: bc-u5-mvt-s13
+  rev: 1
+  hash: 092d2d37e667397f5d760825d4e995616451260c3821a9cd4c024fb27919a445
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: easy; the value at x=1 jumps from left limit 1 to f(1)=0, so continuity fails.'
+  ruling: null
+- item: bc-u5-mvt-s16
+  rev: 1
+  hash: 7ecba84264d060de9bfe2ebddfd01e76836c3e1627bb736b42b0f8152e83b716
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: easy; continuity and endpoint values 7 and 2 force height 4 at an interior point by IVT.'
+  ruling: null

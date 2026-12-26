@@ -103,3 +103,33 @@ reviews:
   agrees: true
   note: 'level: medium; f(5x)~5xfprime(0) and sin(7x)~7x, giving 5fprime(0)/7 (A).'
   ruling: null
+- item: bc-u4-lhospital-s11
+  rev: 1
+  hash: 2b56a9786d9342cc257c9bf5e31c81da5a694b7a4827f95bbda5930f90209d22
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: true
+  note: 'level: medium; the numerator is bounded and the denominator tends to infinity, so this is not
+    0/0 or infinity/infinity; the quotient actually tends to 0.'
+  ruling: null
+- item: bc-u4-lhospital-s15
+  rev: 1
+  hash: 9a7d866c61db6cc2964eec3db0326372e74f4023c5fd76ff4fb25eaf17baf143
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: true
+  note: 'level: medium; near 2 the falling line is negative on the right and vanishes linearly while g
+    vanishes quadratically, so the quotient tends to -infinity.'
+  ruling: null
+- item: bc-u4-lhospital-s08
+  rev: 1
+  hash: f9cacc5baf9253e720d661b373757cac71109a0be69ec4f22d1ed4462f5a068f
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium; line 2 correctly differentiates the 0/0 form, but at that point the ratio is 0/1,
+    so differentiating again in line 3 is invalid.'
+  ruling: null

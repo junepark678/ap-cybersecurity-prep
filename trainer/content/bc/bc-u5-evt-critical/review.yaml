@@ -1,0 +1,151 @@
+schema_version: 1
+skill: bc-u5-evt-critical
+reviews:
+- item: bc-u5-evt-critical-t1m-019
+  rev: 1
+  hash: 84b56ec7abb4c84874f85e3ff006d57291a68113965d8741cc13f0f2f5558e43
+  author: sonnet-5.6
+  solver: luna
+  given: '79'
+  agrees: true
+  note: 'level: medium; check endpoints and x=0; f(−3)=79 is the largest value.'
+  ruling: null
+- item: bc-u5-evt-critical-t1m-016
+  rev: 1
+  hash: da878fff3260d8ed69fc107d5347ac0eb23a519d467a3ebd08528a052a77b808
+  author: sonnet-5.6
+  solver: luna
+  given: '1'
+  agrees: true
+  note: 'level: medium; the vertex x=4 lies in the interval and gives 1.'
+  ruling: null
+- item: bc-u5-evt-critical-t1m-010
+  rev: 1
+  hash: 60f22424b285e9f929eb4b42b4fd6cc88ec2bf98482e0e2f74558f36b73bf566
+  author: sonnet-5.6
+  solver: luna
+  given: '-7'
+  agrees: true
+  note: 'level: easy; the vertex x=1 gives the minimum value −7.'
+  ruling: null
+- item: bc-u5-evt-critical-t1m-001
+  rev: 1
+  hash: c35ec8c4477e10423217e93e4367d02753ba304cd699b573195269d927dddcb3
+  author: sonnet-5.6
+  solver: luna
+  given: '1'
+  agrees: false
+  note: 'level: medium; the vertex x=−4 is outside, and endpoint comparison gives f(−6)=1.'
+  ruling:
+    by: opus-5.6
+    verdict: keep
+    why: The vertex is at x = -16/4 = -4, which lies inside [-6, -1]. The solver placed it outside. f(-4)
+      = 32 - 64 + 25 = -7 is below f(-6) = 1 and f(-1) = 11.
+- item: bc-u5-evt-critical-t1m-009
+  rev: 1
+  hash: 7bdcfb3aa233b0fb3cdd1b48f65c8c0364735440ff79dada572f67a0734d2657
+  author: sonnet-5.6
+  solver: luna
+  given: '1'
+  agrees: true
+  note: 'level: easy; f′=−3(x−1)(x+1), so the greater critical point is 1.'
+  ruling: null
+- item: bc-u5-evt-critical-t1m-020
+  rev: 1
+  hash: 9220a9944cf49b70fffbbf3e5a1f8c2c2e9d9c88d181d7ed6daa0c71f65b85ca
+  author: sonnet-5.6
+  solver: luna
+  given: '-3'
+  agrees: true
+  note: 'level: easy; f′=−3(x−3)(x+3), so the lesser critical point is −3.'
+  ruling: null
+- item: bc-u5-evt-critical-t1m-002
+  rev: 1
+  hash: 8a0f9bd1d429439569bd9ce7410821efa89d9e90b5afff80db0494a945231123
+  author: sonnet-5.6
+  solver: luna
+  given: '12'
+  agrees: true
+  note: 'level: medium; the base cubic has minimum −20 at x=2, requiring k=12.'
+  ruling: null
+- item: bc-u5-evt-critical-t1m-015
+  rev: 1
+  hash: 96031b106c798812d9b6b4acca7863faf575af5b94d55cf14e2efc5cc8f82329
+  author: sonnet-5.6
+  solver: luna
+  given: null
+  agrees: false
+  note: 'level: medium; only x=−5 is critical in the domain; x=1 is excluded and x=3 is outside, so no
+    listed option fits.'
+  ruling:
+    by: opus-5.6
+    verdict: keep
+    why: The solver found that only x = -5 is critical, and that is the key. It gave no answer because
+      it overlooked this option.
+- item: bc-u5-evt-critical-t1h-012
+  rev: 1
+  hash: 41e97450bf60ae467adb65e345fa7ef50b3aa2e1d565ccadab0f496091cb257d
+  author: sonnet-5.6
+  solver: luna
+  given: '4'
+  agrees: true
+  note: 'level: hard; compare endpoint and interior critical values -3, -7, and -5; their range is 4.'
+  ruling: null
+- item: bc-u5-evt-critical-t1m-006
+  rev: 1
+  hash: d59f89dfa3bd3abb62e49bb7310ad81961d0053734437036c34ad9cf2a6d92a8
+  author: sonnet-5.6
+  solver: luna
+  given: '123'
+  agrees: true
+  note: 'level: medium; the interior critical value at x=4 exceeds both endpoint values 83 and 67.'
+  ruling: null
+- item: bc-u5-evt-critical-s01
+  rev: 1
+  hash: f5c58473de0da4cb0fbcea6e519d90d660ff9237276e658c98082c60ff2b0580
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: easy; |x-2| is continuous on the closed bounded interval [0,5], the EVT hypotheses; no
+    ambiguity.'
+  ruling: null
+- item: bc-u5-evt-critical-s02
+  rev: 1
+  hash: 4abb03fc9225419895e95aa815bdbbd04d38c8121bb1b355e5e72914270c3faf
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium; f decreases before 3 and increases after 3, so the turning point is the absolute
+    minimum on the whole domain x>0.'
+  ruling: null
+- item: bc-u5-evt-critical-s06
+  rev: 1
+  hash: 6840b7ebe3c7fbc65aee86f06ddddb073f46a2799e42cdb6eaabbb9694a9c71c
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium; 1-x^2 attains its largest value 1 at the included point x=0 in (-1,2); no ambiguity.'
+  ruling: null
+- item: bc-u5-evt-critical-s07
+  rev: 1
+  hash: 1be0a606a4b9c283f5aa13736a6217b6a83ef13df1403f9a102ddac4bc08f618
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium; the range is [0,3) together with {1}, so 0 is attained and the unattained supremum
+    3 prevents an absolute maximum.'
+  ruling: null
+- item: bc-u5-evt-critical-s08
+  rev: 1
+  hash: e8be58320184aa85165f7910bd92edafbbe3b2a5b5e1555fee1944c9d6acccaf
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium; f''(1)=0 but the factor (x-1)^2 leaves f'' negative on both sides, so there is
+    no extremum there.'
+  ruling: null
