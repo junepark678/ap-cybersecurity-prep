@@ -92,6 +92,24 @@ describe('the questions at hand', () => {
       }
     } finally { vi.unstubAllGlobals(); }
   });
+
+  it('are shown without a drawing that has not come in three seconds', async () => {
+    vi.useFakeTimers();
+    vi.stubGlobal('Image', class {});
+    try {
+      const stem = [{ type: 'figure', src: 'figures/cy-1-1/a.svg' }];
+      const items = createItems(index, async () => ({ ...packOf('cy-1-1'), items: packOf('cy-1-1').items.map(found => ({ ...found, stem })) }) as unknown as TrainerPack);
+      const loaded = items.load(pick);
+      await vi.advanceTimersByTimeAsync(2900);
+      expect(items.ready(pick)).toBeUndefined();
+      await vi.advanceTimersByTimeAsync(200);
+      await loaded;
+      expect(items.ready(pick)?.id).toBe(pick.item);
+    } finally {
+      vi.unstubAllGlobals();
+      vi.useRealTimers();
+    }
+  });
 });
 
 it('says of a number that it is too long, and of anything else that it is no number', () => {
