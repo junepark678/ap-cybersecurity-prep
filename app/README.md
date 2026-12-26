@@ -58,10 +58,10 @@ A release holds the questions of the programs in `RELEASE_PROGRAMS` in [trainer-
 
 | Size | Limit in bytes | Release of the four programs on 2026-12-26 |
 |---|---|---|
-| All files | 40,000,000 | 37,890,983 |
+| All files | 40,000,000 | 37,889,370 |
 | Largest pack | 5,000,000 | 4,680,711 |
 | Index | 1,000,000 | 324,665 |
-| Added to the program (each file Brotli-compressed at quality 9) | 8,000,000 | 3,119,387 |
+| Added to the program (each file Brotli-compressed at quality 9) | 8,000,000 | 3,118,766 |
 
 The largest pack is Calculus BC unit 10. Its limit was 4,000,000 until Calculus BC was released. On 2026-12-26 `loader.pack` took that pack a median of 178 ms and at most 182 ms in 7 runs, in Chromium 160 with 4x CPU throttling at a host load average of 3.
 
