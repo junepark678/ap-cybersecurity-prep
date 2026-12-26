@@ -662,11 +662,12 @@ def _s61(q):
     )
     _, first, margin, _, second, _ = n
     inside = abs(second - first) <= margin
+    usual = "A difference this small between samples is ordinary, as 9% fits the first range."
     newer = "The second sample, being newer, shows that the first week's estimate was wrong."
     return statements(
         q,
         {
-            "A difference this small between samples is ordinary, as 9% fits the first range.": inside,
+            usual: inside,
             newer: not inside,
             "Damage rose by 1 percentage point during the week.": not inside,
             "Exactly 8.5% of the containers in the port are damaged.": False,
