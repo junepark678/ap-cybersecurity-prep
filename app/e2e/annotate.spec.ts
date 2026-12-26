@@ -1,6 +1,7 @@
 import type { Locator, Page } from '@playwright/test';
 import { annotationScope, defaultStyle } from '../src/annotations/index.ts';
 import { t, text } from '../src/text/catalogue.ts';
+import { blockLine } from '../src/text/blocks.ts';
 import { expect, test } from './fixtures.ts';
 import { checkRequirement, expectBox, expectPixel, expectStyle, measure, pressCode } from './harness.ts';
 import { EPOCH, questionPackage, resumeFromHome, seedSitting, sittingRecord, storedRecord } from './support/sitting.ts';
@@ -711,7 +712,7 @@ test('Q10 split keeps the selected radio, four eliminator controls and each choi
     await expect(stop).toBeFocused();
     await expect(stop).toHaveCSS('opacity', '1');
     await expect(stop).toHaveCSS('outline-width', '3px');
-    await expect(stop).toHaveAccessibleName(t('editHighlight', { order, quote: await painted(page, order) }));
+    await expect(stop).toHaveAccessibleName(blockLine('editHighlight', { order, quote: await painted(page, order) }));
     const box = await measure(group.locator(`[data-option="${letter}"]`));
     const button = await measure(stop);
     expect(button.y).toBeGreaterThanOrEqual(box.y);
