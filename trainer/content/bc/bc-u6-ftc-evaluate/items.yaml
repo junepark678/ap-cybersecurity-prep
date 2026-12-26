@@ -375,8 +375,8 @@ items:
       correct: false
       content:
       - type: paragraph
-        text: \(G(1) - F(1) = 7\), and 7 is a constant, so \(G(4) - F(4)\) is 7 too.
-      feedback: A number found at one point says nothing about another point until \(G - F\) is known to be constant.
+        text: \(G(1) - F(1) = 7\), and the difference of any two functions is the same at every point.
+      feedback: \(x^{2} - x\) is 0 at 1 and 12 at 4. A difference is constant only when its derivative is 0, and that has to be said.
     - id: c
       correct: false
       content:

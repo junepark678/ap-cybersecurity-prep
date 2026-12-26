@@ -181,8 +181,8 @@ items:
       trap: old-slope
       content:
       - type: paragraph
-        text: 'Each step takes its slope at the point where that step ends, and the two steps end at different points.'
-      feedback: 'Each step takes the slope at the point where it starts. The second step starts where the first one ended, and that is why it reads a new slope.'
+        text: 'Each step uses the slope at its far end, and the two steps have different far ends.'
+      feedback: 'Each step uses the slope at the point where it starts. The second step starts where the first one ended, and that is why it reads a new slope.'
     - id: d
       correct: false
       content:
