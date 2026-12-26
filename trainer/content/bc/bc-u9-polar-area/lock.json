@@ -1,0 +1,46 @@
+{
+ "items": {
+  "bc-u9-polar-area-s01": {
+   "hash": "b2e80af13de90a91ea568cfc15d013e6ecd5a2366be50cbea952f724d6c41798",
+   "rev": 1
+  },
+  "bc-u9-polar-area-s02": {
+   "hash": "6404ccba9a3528834e12a6f552813eedb95e8c037781d7aa57ecc7212ede007e",
+   "rev": 1
+  },
+  "bc-u9-polar-area-s03": {
+   "hash": "1044ce3ffc319de9a1a96364cee9ba45b4376f7f43e8775558b7554849466c42",
+   "rev": 1
+  },
+  "bc-u9-polar-area-s04": {
+   "hash": "a33af9a1d34aaa14486474137a1578cbbc47192cce1b415deabc1cdcac9ff810",
+   "rev": 1
+  },
+  "bc-u9-polar-area-s05": {
+   "hash": "c5524c340594207089374554b2e06c040b4ad66bba629c65d578082967db5aae",
+   "rev": 1
+  },
+  "bc-u9-polar-area-s06": {
+   "hash": "3b7636ba10d81eb913f0bee2a8881926a119f4ecf0ed75c09fd72bc8ca0043f9",
+   "rev": 1
+  },
+  "bc-u9-polar-area-s07": {
+   "hash": "d3f689521b82accb43bd5251d910b6410412fabc1358cf3871db93a1e57bdce2",
+   "rev": 1
+  }
+ },
+ "schema_version": 1,
+ "skill": "bc-u9-polar-area",
+ "templates": {
+  "t1": {
+   "count": 72,
+   "digest": "22cec382ca0165e4130bc8db69922032262741a9f2b4370b77f7f35d9ed2cad6",
+   "version": 1
+  },
+  "t2": {
+   "count": 72,
+   "digest": "acc18a62b027e817df775dd850aea3a21f48a547859c75d18543a2c7a4ff5eda",
+   "version": 1
+  }
+ }
+}

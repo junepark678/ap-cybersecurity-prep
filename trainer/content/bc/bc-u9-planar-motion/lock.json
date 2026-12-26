@@ -1,0 +1,38 @@
+{
+ "items": {
+  "bc-u9-planar-motion-s01": {
+   "hash": "9c872ff04f27f99cc2f76d1ba03a12864fd3c13e40cd1b148647f698585c31fb",
+   "rev": 1
+  },
+  "bc-u9-planar-motion-s02": {
+   "hash": "ae80dca04b330817ddd3b1e7f88bb1f7f7abde260c810a9e76bd4b5c69fc1477",
+   "rev": 1
+  },
+  "bc-u9-planar-motion-s03": {
+   "hash": "d1ba06da58de1f1e563bc1ef4e80d1de66ae3c0495db2f7a33f0bddff59c5684",
+   "rev": 1
+  },
+  "bc-u9-planar-motion-s04": {
+   "hash": "7445ce18a84defdb692de84d185d4d7fdef258fac082c5162bf56bfae0241bd4",
+   "rev": 1
+  },
+  "bc-u9-planar-motion-s05": {
+   "hash": "c2508a08bcbdd3a9000efc86dbf3466f13ec0e8108984db6a7f964bea2f7e146",
+   "rev": 1
+  }
+ },
+ "schema_version": 1,
+ "skill": "bc-u9-planar-motion",
+ "templates": {
+  "t1": {
+   "count": 80,
+   "digest": "694455399afbba8073fb098a6483733c7eb6775750a7668fddc283c083faca05",
+   "version": 1
+  },
+  "t2": {
+   "count": 120,
+   "digest": "8e4291804d77dcb0da750277592f34b33bd4c56837282d0b1d9f4ecf66d08158",
+   "version": 1
+  }
+ }
+}
