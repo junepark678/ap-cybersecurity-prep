@@ -727,6 +727,53 @@ def _s10(q, found) -> list[str]:
     return only
 
 
+def _s16(q, found) -> str:
+    (table,) = [block for block in q.stem if block["type"] == "table"]
+    before, after = (row[1] for row in table["rows"])
+    kinds = {("negative", "positive"): "minimum", ("positive", "negative"): "maximum"}
+    truth = f"has a relative {kinds[before, after]} at"
+    (identifier,) = [i for i, content in q.options.items() if truth in plain_text(content)]
+    return identifier
+
+
+def _s18(q, found) -> str:
+    (table,) = [block for block in q.stem if block["type"] == "table"]
+    value, slope, bend = (mpmath.mpf(cell) for cell in table["rows"][0])
+    power, at = int(found[1]), mpmath.mpf(found[2])
+    if found[2] != found[3]:
+        raise ValueError("two different points")
+    g = lambda x: x**power * (value + slope * (x - at) + bend * (x - at) ** 2 / 2)  # noqa: E731
+    first, second = mpmath.diff(g, at), mpmath.diff(g, at, 2)
+    if abs(first) > 1e-9:
+        truth = "has no relative extremum"
+    else:
+        truth = f"has a relative {'maximum' if second < 0 else 'minimum'}"
+    (identifier,) = [i for i, content in q.options.items() if truth in plain_text(content)]
+    return identifier
+
+
+def _s19(q, found) -> str:
+    c = int(found[1])
+
+    def none(k):
+        # f'' = 12x^2 + 6kx + 2c keeps one sign when it has no two zeros
+        return (6 * k) ** 2 - 4 * 12 * 2 * c <= 1e-9
+
+    probes = [Fraction(i, 4) for i in range(-40, 41)]
+    sets = {
+        r"\(-4 < k < 4\)": lambda k: -4 < k < 4,
+        r"\(-4 \le k \le 4\)": lambda k: -4 <= k <= 4,
+        r"\(k < -4\) or \(k > 4\)": lambda k: k < -4 or k > 4,
+        r"\(-2 \le k \le 2\)": lambda k: -2 <= k <= 2,
+    }
+    (identifier,) = [
+        i
+        for i, content in q.options.items()
+        if all(sets[plain_text(content)](k) == none(float(k)) for k in probes)
+    ]
+    return identifier
+
+
 CHECKS = {
     "s01": asked(_SHOWN, ON.format("up"), check=_s01),
     "s02": asked(
@@ -754,5 +801,20 @@ CHECKS = {
         r"Let \(f(x) = §\) for \(0 \le x \le 2\pi\).",
         r"Which gives all the intervals on which the graph of \(f\) is concave down?",
         check=_s10,
+    ),
+    "s16": asked(
+        r"The function \(f\) is twice differentiable, \(f'(3) = 0\) and \(f''(3) = 0\). The "
+        r"table gives the sign of \(f'\). Which must be true?",
+        check=_s16,
+    ),
+    "s18": asked(
+        r"The function \(f\) is twice differentiable, and \(g(x) = x^{§} f(x)\). The table "
+        r"gives values at \(x = §\). Which is true of \(g\) at \(x = §\)?",
+        check=_s18,
+    ),
+    "s19": asked(
+        r"Let \(f(x) = x^{4} + kx^{3} + §x^{2}\). Which describes all values of the constant "
+        r"\(k\) for which the graph of \(f\) has no point of inflection?",
+        check=_s19,
     ),
 }

@@ -707,3 +707,315 @@ items:
     author: sonnet-5.6
   check:
     kind: blind
+- id: bc-u5-concavity-s15
+  rev: 1
+  difficulty: easy
+  est_seconds: 60
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: figure
+    src: figures/peak.svg
+    sha256: 2bee5c6a01f1a83987f36ed9bf9f90bb8562e1c8dc31985f3f54521436b88f8c
+    alt: A graph that rises to a sharp peak and then falls.
+    long_description: The graph of f′ is drawn through the points (0, 1), (2, 3) and (4, 0), with straight segments.
+    caption: The graph of f′.
+  - type: paragraph
+    text: |-
+      The graph of \(f'\), the derivative of \(f\), is shown for \(0 \le x \le 4\). The graph of \(f\) has a point of inflection at \(x = 2\). What is the reason?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: false
+      content:
+      - type: paragraph
+        text: |-
+          \(f'\) has a corner at \(x = 2\), and a corner of \(f'\) always marks a point of inflection of \(f\).
+      feedback: |-
+        A corner where \(f'\) rises on both sides leaves \(f\) concave up on both.
+    - id: b
+      correct: false
+      trap: slope-not-height
+      content:
+      - type: paragraph
+        text: |-
+          \(f'\) has its greatest value at \(x = 2\), so this is where the graph of \(f\) turns round.
+      feedback: |-
+        \(f\) does not turn round: \(f' > 0\) on both sides, so \(f\) keeps rising.
+    - id: c
+      correct: true
+      content:
+      - type: paragraph
+        text: |-
+          \(f'\) changes from increasing to decreasing at \(x = 2\), so the bending of \(f\) changes.
+      feedback: |-
+        \(f\) is concave up where \(f'\) rises and concave down where it falls.
+    - id: d
+      correct: false
+      content:
+      - type: paragraph
+        text: |-
+          \(f'(x) > 0\) on both sides of \(x = 2\), so the graph of \(f\) passes through \(x = 2\) while rising.
+      feedback: True, and rising says nothing about how the graph bends.
+  explanation:
+  - type: paragraph
+    text: |-
+      A point of inflection is where concavity changes. Here \(f'\) increases before 2 and decreases after it, though \(f''(2)\) does not exist.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: blind
+- id: bc-u5-concavity-s16
+  rev: 1
+  difficulty: medium
+  est_seconds: 70
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: table
+    columns:
+    - Interval
+    - |-
+      Sign of \(f'(x)\)
+    rows:
+    - - \(x < 3\)
+      - negative
+    - - \(x > 3\)
+      - positive
+  - type: paragraph
+    text: |-
+      The function \(f\) is twice differentiable, \(f'(3) = 0\) and \(f''(3) = 0\). The table gives the sign of \(f'\). Which must be true?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: false
+      trap: zero-not-change
+      content:
+      - type: paragraph
+        text: |-
+          \(f\) has a point of inflection at \(x = 3\), because \(f''(3) = 0\).
+      feedback: |-
+        \(f''(3) = 0\) does not show that the bending changes. For \((x - 3)^{4}\) it does not.
+    - id: b
+      correct: false
+      content:
+      - type: paragraph
+        text: |-
+          \(f\) has a relative maximum at \(x = 3\), because \(f'\) changes sign there.
+      feedback: |-
+        \(f'\) changes from negative to positive, so \(f\) falls and then rises.
+    - id: c
+      correct: true
+      content:
+      - type: paragraph
+        text: |-
+          \(f\) has a relative minimum at \(x = 3\), since \(f'\) goes from minus to plus.
+      feedback: \(f\) falls before 3 and rises after it.
+    - id: d
+      correct: false
+      content:
+      - type: paragraph
+        text: |-
+          \(f\) has no relative extremum at \(x = 3\), because \(f''(3) = 0\).
+      feedback: The second derivative test says nothing here. The first derivative test still decides.
+  explanation:
+  - type: paragraph
+    text: |-
+      \(f'\) changes from negative to positive at 3, so \(f\) has a relative minimum there, whatever \(f''(3)\) is.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: machine
+    hook: bc.u5_concavity:s16
+- id: bc-u5-concavity-s17
+  rev: 1
+  difficulty: medium
+  est_seconds: 90
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: figure
+    src: figures/second-derivative.svg
+    sha256: 24cb1a8618c3149c4ebd663aeb29d2fe6db9937c7dbf0322818e5eb1b3ae9dff
+    alt: Graph of the second derivative of f, made of line segments.
+    long_description: The graph of f″ is drawn through the points (−3, 2), (−1, 0), (1, 2), (3, −2), (5, 0) and (6, −1), with a straight segment between neighboring points.
+    caption: The graph of f″, the second derivative of f, on [−3, 6].
+  - type: paragraph
+    text: |-
+      The graph of \(f''\) is shown for \(-3 \le x \le 6\), and \(f'(4) = 0\). Which is true of \(f\) at \(x = 4\)?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: false
+      trap: slope-not-height
+      content:
+      - type: paragraph
+        text: |-
+          \(f\) has a relative minimum at \(x = 4\), because \(f''\) is increasing there.
+      feedback: |-
+        The second derivative test uses the value of \(f''\), not its slope.
+    - id: b
+      correct: true
+      content:
+      - type: paragraph
+        text: |-
+          \(f\) has a relative maximum, since \(f''(4)\) is negative.
+      feedback: |-
+        \(f'(4) = 0\) and \(f''(4) = -1\).
+    - id: c
+      correct: false
+      content:
+      - type: paragraph
+        text: |-
+          \(f\) has a point of inflection at \(x = 4\), because \(f'(4) = 0\).
+      feedback: |-
+        A point of inflection needs a change of sign of \(f''\), and there is none at 4.
+    - id: d
+      correct: false
+      content:
+      - type: paragraph
+        text: |-
+          \(f\) has neither extremum at \(x = 4\), because \(f''\) does not change sign there.
+      feedback: |-
+        An extremum of \(f\) needs no change of sign of \(f''\). A negative \(f''\) at a critical point gives a maximum.
+  explanation:
+  - type: paragraph
+    text: |-
+      From the graph, \(f''(4) = -1\). With \(f'(4) = 0\), the second derivative test gives a relative maximum.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: blind
+- id: bc-u5-concavity-s18
+  rev: 1
+  difficulty: hard
+  est_seconds: 140
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: table
+    columns:
+    - \(f(2)\)
+    - |-
+      \(f'(2)\)
+    - |-
+      \(f''(2)\)
+    rows:
+    - - '3'
+      - '-3'
+      - '1'
+  - type: paragraph
+    text: The function \(f\) is twice differentiable, and \(g(x) = x^{2} f(x)\). The table gives values at \(x = 2\). Which is true of \(g\) at \(x = 2\)?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: false
+      trap: second-sign
+      content:
+      - type: paragraph
+        text: \(g\) has a relative minimum at \(x = 2\).
+      feedback: |-
+        \(f''(2) > 0\) is about \(f\). For \(g\), \(g''(2) = 2f(2) + 8f'(2) + 4f''(2) = -14\).
+    - id: b
+      correct: false
+      content:
+      - type: paragraph
+        text: \(g\) has a point of inflection at \(x = 2\).
+      feedback: |-
+        \(g''(2) = -14\), so \(g\) is concave down on both sides near 2 if \(g''\) is continuous there, and \(g'(2) = 0\).
+    - id: c
+      correct: false
+      content:
+      - type: paragraph
+        text: \(g\) has no relative extremum at \(x = 2\).
+      feedback: |-
+        \(g'(2) = 4f(2) + 4f'(2) = 0\), so 2 is a critical point of \(g\).
+    - id: d
+      correct: true
+      content:
+      - type: paragraph
+        text: \(g\) has a relative maximum at \(x = 2\).
+      feedback: |-
+        \(g'(2) = 0\) and \(g''(2) = -14\).
+  explanation:
+  - type: paragraph
+    text: |-
+      \(g' = 2xf + x^{2}f'\) gives \(g'(2) = 12 - 12 = 0\). \(g'' = 2f + 4xf' + x^{2}f''\) gives \(g''(2) = 6 - 24 + 4 = -14 < 0\).
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: machine
+    hook: bc.u5_concavity:s18
+- id: bc-u5-concavity-s19
+  rev: 1
+  difficulty: hard
+  est_seconds: 130
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: paragraph
+    text: Let \(f(x) = x^{4} + kx^{3} + 6x^{2}\). Which describes all values of the constant \(k\) for which the graph of \(f\) has no point of inflection?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: false
+      trap: zero-not-change
+      content:
+      - type: paragraph
+        text: \(-4 < k < 4\)
+      feedback: |-
+        At \(k = \pm 4\), \(f''\) touches 0 without changing sign, so there is still no point of inflection.
+    - id: b
+      correct: true
+      content:
+      - type: paragraph
+        text: \(-4 \le k \le 4\)
+      feedback: |-
+        \(f''(x) = 6(2x^{2} + kx + 2)\) changes sign only if \(k^{2} > 16\).
+    - id: c
+      correct: false
+      content:
+      - type: paragraph
+        text: \(k < -4\) or \(k > 4\)
+      feedback: |-
+        For these \(k\), \(f''\) has two zeros and changes sign at each, so there are two points of inflection.
+    - id: d
+      correct: false
+      content:
+      - type: paragraph
+        text: \(-2 \le k \le 2\)
+      feedback: This is too narrow. The discriminant of \(2x^{2} + kx + 2\) is \(k^{2} - 16\).
+  explanation:
+  - type: paragraph
+    text: |-
+      \(f''(x) = 12x^{2} + 6kx + 12\). Its sign changes exactly when it has two zeros, that is when \(k^{2} - 16 > 0\). So there is no point of inflection for \(-4 \le k \le 4\).
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: machine
+    hook: bc.u5_concavity:s19
