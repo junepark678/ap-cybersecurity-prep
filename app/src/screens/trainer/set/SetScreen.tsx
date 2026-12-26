@@ -22,7 +22,7 @@ import './Set.css';
 export interface SetScreenProps {
   sets: SetController;
   index: TrainerIndex;
-  /** Loads the questions of a group. */
+  /** Loads the questions of a skill. */
   pack: (skill: string) => Promise<TrainerPack>;
   /** The questions loaded so far, also by the page before. Without them the screen keeps its own. */
   items?: Items;
@@ -87,6 +87,7 @@ export function SetScreen({ sets, index, pack, onFlag, onEnd, onLeave, intercept
   const next = view.phase === 'checked' && view.saved === 'saved' && flow?.coming() || null;
   return <>
     <Question key={`${view.plan.set} ${view.n} ${view.pick.item}`} view={view} title={flow ? skill : titleOf(index, view)} sets={sets} items={items} skill={skill} keys={!guard.asking}
+      ending={now.phase === 'ended'}
       // A dropped question may name a trap for a skill that has no sheet to show it on.
       onFlag={onFlag} onLeave={onLeave} onTrap={index.sheets.some(sheet => sheet.skill === view.pick.skill) ? onTrap : undefined} corner={corner}
       flow={flow} next={next && { pick: next, skill: nameOf(next) }} />
@@ -123,8 +124,10 @@ function useItem(items: Items, pick: Pick): { item: TrainerItem | null; failed: 
 /** A second tap or key press so soon after the page changed was meant for the page before. */
 const SETTLE_MS = 350;
 
-function Question({ view, title, sets, items, skill, keys, onFlag, onLeave, onTrap, corner, flow, next }: {
+function Question({ view, title, sets, items, skill, keys, ending, onFlag, onLeave, onTrap, corner, flow, next }: {
   view: Running; title: string; sets: SetController; items: Items; skill: string;
+  /** The end of the set is being written, and this question stays for that long. */
+  ending: boolean;
   /** False while a dialog takes the keys. */
   keys: boolean;
   onFlag: SetScreenProps['onFlag']; onLeave: () => void; onTrap: SetScreenProps['onTrap']; corner: ComponentChildren;
@@ -147,7 +150,8 @@ function Question({ view, title, sets, items, skill, keys, onFlag, onLeave, onTr
   if (view.phase === 'checked' && view.saved !== 'saving') stored.current = true;
   const shown = view.phase === 'checked' && stored.current;
   const unsaved = shown && view.saved !== 'saved';
-  const saving = useLate(locked && !shown);
+  // A slow write of the set's end says so too: the button would otherwise look as if the tap had done nothing.
+  const saving = useLate((locked && !shown) || ending);
   const loading = useLate(!item && !failed && !missing, 200);
 
   const entry = view.phase === 'checked' ? view.given ?? '' : view.text;

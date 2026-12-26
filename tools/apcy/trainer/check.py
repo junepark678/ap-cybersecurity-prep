@@ -9,13 +9,16 @@ on what a learner reads run here over every variant too.
 from __future__ import annotations
 
 import hashlib
+import os
 import re
 from collections import Counter, defaultdict
 from collections.abc import Iterator
+from concurrent.futures import ProcessPoolExecutor
 from dataclasses import dataclass
 from fractions import Fraction
 from functools import cached_property
 from importlib import import_module
+from multiprocessing import get_context
 from pathlib import Path
 from types import SimpleNamespace
 from typing import Any
@@ -922,13 +925,39 @@ def _duplicates(bank: Bank, skills: list[Skill], report: Report) -> None:
             )
 
 
+# What a worker reads; it is forked with the bank in memory, so none of it is sent.
+_reading: tuple[Rules, Bank]
+
+
+def _check_one(skill_id: str) -> Report:
+    rules, bank = _reading
+    report = Report()
+    check_skill(rules, bank, bank.skills[skill_id], report)
+    return report
+
+
+def _check_skills(rules: Rules, bank: Bank, skills: list[Skill], report: Report) -> None:
+    """`check_skill` of each skill, several at a time, reported in the order of `skills`."""
+    global _reading
+    _reading = rules, bank
+    ids = [skill.id for skill in skills]
+    workers = min(8, os.cpu_count() or 1, len(ids))
+    if workers < 2:
+        found = list(map(_check_one, ids))
+    else:
+        with ProcessPoolExecutor(workers, mp_context=get_context("fork")) as pool:
+            found = list(pool.map(_check_one, ids))
+    for one in found:
+        report.problems += one.problems
+        report.warnings += one.warnings
+
+
 def check(root: Path, targets: list[str] | None = None) -> tuple[Bank, Report]:
     bank, report = load(root, targets=targets)
     skills = select(bank, targets or [], report)
     rules = Rules(root)
     report.problems.extend(rules.errors)
-    for skill in skills:
-        check_skill(rules, bank, skill, report)
+    _check_skills(rules, bank, skills, report)
     _repeated_names(bank, {item.id for skill in skills for item in skill.items}, report)
     _duplicates(bank, skills, report)
     report.problems = list(dict.fromkeys(report.problems))

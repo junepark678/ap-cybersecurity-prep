@@ -422,6 +422,24 @@ test('the first set of a new learner, and the first question of Next up, are of 
   await expect.poll(() => begun(other)).toEqual([quick('cy-1-2')]);
 });
 
+test('what Start has loaded is there at the tap, drawing and all', async ({ page, appUrl }) => {
+  await page.setViewportSize({ width: 412, height: 915 });
+  await device(page, { files: [], kept: timed('bc-u6-ftc-evaluate') });
+  let drawings = 0, shut = false;
+  await page.route('**/trainer/figures/**', async route => {
+    drawings++;
+    if (!shut) await route.fallback();
+  });
+  await page.goto(address(appUrl, 'phone'));
+  await expect.poll(() => drawings, 'its drawing is loaded ahead').toBeGreaterThan(0);
+  await page.waitForTimeout(SETTLED);
+  // From now on no drawing arrives. The one that is there already is not asked for again.
+  shut = true;
+  await button(page, /^Start 5 minutes: /).click();
+  await expect(page.locator('.TrainerQuestion img, .TrainerQuestion .PlanFigure__image').first()).toBeVisible({ timeout: 1500 });
+  await expect(entry(page)).toBeVisible();
+});
+
 test('Start counts what is chosen, and another set at the end of one is of what is chosen by then', async ({ page, appUrl }) => {
   test.setTimeout(60_000);
   await page.setViewportSize({ width: 412, height: 915 });

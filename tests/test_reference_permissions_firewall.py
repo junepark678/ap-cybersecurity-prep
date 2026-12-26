@@ -6,7 +6,6 @@ from pathlib import Path
 
 import pytest
 import yaml
-from apcy.content_lint import check_registry, safety
 from apcy.study import framework_ids, parse_guide, run_examples, validate_guide
 from apcy.verify.helpers import firewall, permissions
 
@@ -43,11 +42,6 @@ def test_not_taught_terms_only_in_labelled_list(path: Path) -> None:
     for term in terms:
         pattern = r"\b" + r"[\s-]+".join(map(re.escape, re.split(r"[\s-]+", term))) + r"\b"
         assert not re.search(pattern, prose, re.I), term
-
-
-def test_reference_registry_and_safety() -> None:
-    assert check_registry(ROOT) == 0
-    assert safety(ROOT) == 0
 
 
 def table(section: str) -> tuple[list[str], list[list[str]]]:

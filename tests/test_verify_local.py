@@ -6,7 +6,8 @@ import time
 from pathlib import Path
 
 import pytest
-from verify_local import check, materialize, slot
+import verify_local
+from verify_local import check, kept_templates, materialize, slot
 
 SCRIPT = Path(__file__).resolve().parents[1] / "tools/verify_local.py"
 PUBLISH = ("--publish", "--branch", "fix/example")
@@ -53,6 +54,7 @@ echo "$*" >> "$dir/log"
 test -z "${GH_TOKEN-}${GITHUB_TOKEN-}"
 test "$HOME" != "$dir"
 echo "$UV_PROJECT_ENVIRONMENT $UV_CACHE_DIR" >> "$dir/environments"
+echo "$* ${APCY_TEMPLATE_CACHE-none}" >> "$dir/kept"
 test ! -e .git
 test "$(cat marker)" = clean
 case "$*" in
@@ -93,6 +95,31 @@ def test_default_is_offline_and_isolated(repo):
     environments = set(Path("environments").read_text().splitlines())
     assert len(environments) == 1 and Path("workers").read_text() == "default\n"
     assert "    12.5  pytest, part of make -k check" in result.stdout
+
+
+def test_proved_templates_stay_outside_the_trees_unless_the_run_is_cold(repo, tmp_path):
+    place = str(tmp_path / ".cache/apcy-verify/templates")
+    assert verify("--job", "content").returncode == 0
+    assert Path("kept").read_text().splitlines() == [f"setup {place}", f"-k check {place}"]
+    Path("kept").unlink()
+    assert verify("--job", "content", "--cold").returncode == 0
+    assert Path("kept").read_text().splitlines() == ["setup none", "-k check none"]
+
+
+def test_old_and_surplus_proofs_are_removed(tmp_path, monkeypatch):
+    monkeypatch.setenv("HOME", str(tmp_path))
+    directory = kept_templates()
+    ages = {"old.proof": 15, "new.proof": 1, "older.proof": 2, "left.tmp": 2, "writing.tmp": 0}
+    for name, days in ages.items():
+        (directory / name).write_bytes(b"x" * 10)
+        then = time.time() - days * 86400 - 60
+        os.utime(directory / name, (then, then))
+    kept_templates()
+    left = {p.name for p in directory.iterdir()}
+    assert left == {"new.proof", "older.proof", "writing.tmp"}
+    monkeypatch.setattr(verify_local, "KEPT_BYTES", 25)
+    kept_templates()
+    assert sorted(p.name for p in directory.iterdir()) == ["new.proof", "writing.tmp"]
 
 
 def test_the_worker_count_reaches_the_content_job(repo, monkeypatch):

@@ -5,7 +5,7 @@ import { tmpdir } from 'node:os';
 import { join, relative, resolve } from 'node:path';
 import { afterAll, expect, it } from 'vitest';
 import { trainerScript } from '../src/content/trainer-script.ts';
-import { bankSizes, FIXTURE_BANK, RELEASE_PROGRAMS } from './trainer-packs.mjs';
+import { bankSizes, FIXTURE_BANK, readBank, RELEASE_PROGRAMS } from './trainer-packs.mjs';
 
 const app = resolve(import.meta.dirname, '..');
 const repo = resolve(app, '..');
@@ -211,4 +211,17 @@ it('asks the same of a desktop release once that carries the Trainer', () => {
 it('refuses a bank over its size limits', () => {
   const files = new Map([['index.js', Buffer.alloc(10)], ['packs/bc-u3-chain.js', Buffer.alloc(1_500_001)]]);
   expect(() => bankSizes({ files, index: { packs: [] } })).toThrow(/pack size 1500001 bytes is over/);
+  expect(() => bankSizes({ files: new Map([['index.js', Buffer.alloc(1_000_001)]]), index: { packs: [] } })).toThrow(/index size 1000001 bytes is over/);
+});
+
+it('refuses a pack that is listed for another skill than its own, or for more than one', async () => {
+  const root = bank('listed', { of: ['sat-rw'] });
+  const file = join(root, 'index.js');
+  const text = readFileSync(file, 'utf8');
+  const index = JSON.parse(text.slice(text.indexOf(']=') + 2, text.lastIndexOf(';})(')));
+  await expect(readBank(root, { complete: true, programs: ['sat-rw'] })).resolves.toBeTruthy();
+  for (const skills of [[index.packs[0].id, index.packs[1].id], [index.packs[1].id], []]) {
+    put(file, trainerScript('trainer/index', { ...index, packs: [{ ...index.packs[0], skills }, ...index.packs.slice(1)] }));
+    await expect(readBank(root)).rejects.toThrow(`pack ${index.packs[0].id} must hold the skill ${index.packs[0].id} and no other`);
+  }
 });

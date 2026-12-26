@@ -28,12 +28,16 @@ export const itemFinder = (index: TrainerIndex, pack: (skill: string) => Promise
   return held === undefined ? null : (await pack(held)).items.find(({ id }) => id === item) ?? null;
 };
 
+/** The longest a question waits for a drawing. Then it is shown without it, and the drawing takes its place when it comes. */
+const DRAWING_MS = 3000;
+
 /** The drawings of a question, loaded. One that is not there resolves too: the page then shows its words. */
 const drawings = (item: TrainerItem): Promise<HTMLImageElement>[] => item.stem.flatMap(block => {
   const url = block.type === 'figure' && figureUrl(TRAINER_FIGURES, block.src);
   return url ? [new Promise<HTMLImageElement>(done => {
     const image = new Image();
     image.onload = image.onerror = () => done(image);
+    setTimeout(() => done(image), DRAWING_MS);
     image.src = url;
   })] : [];
 });

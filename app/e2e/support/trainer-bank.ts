@@ -1,6 +1,6 @@
 import { execFileSync } from 'node:child_process';
 import { existsSync, mkdirSync, readdirSync, readFileSync, renameSync, rmdirSync, rmSync } from 'node:fs';
-import { join } from 'node:path';
+import { join, resolve } from 'node:path';
 import type { Page } from '@playwright/test';
 import { RELEASE_PROGRAMS } from '../../scripts/trainer-packs.mjs';
 import type { TrainerItem, TrainerPack } from '../../src/trainer/types';
@@ -12,14 +12,20 @@ const COMPILE_MS = 600_000;
 /**
  * The question bank that a release holds, or its part for `programs`, compiled from `trainer/content` once for a run of
  * the tests: a compile keeps every core busy for minutes, so one worker does it and the others wait.
+ * `APCY_E2E_BANKS=<dir>` hands in finished banks: a directory in it named `trainer-bank-<programs joined with ->` is
+ * used as it is, so it must have been compiled from these sources.
  */
 export function releaseBank(programs: readonly string[] = RELEASE_PROGRAMS): string {
-  const bank = join(outDir(), `trainer-bank-${programs.join('-')}-${runId()}`), lock = `${bank}.lock`;
+  const name = `trainer-bank-${programs.join('-')}`;
+  const handed = process.env.APCY_E2E_BANKS && resolve(process.env.APCY_E2E_BANKS, name);
+  if (handed && existsSync(handed)) return handed;
+  const bank = join(outDir(), `${name}-${runId()}`), lock = `${bank}.lock`;
   for (const until = Date.now() + COMPILE_MS; !existsSync(bank); ) {
     try {
       mkdirSync(lock);
     } catch (error) {
-      if ((error as NodeJS.ErrnoException).code !== 'EEXIST' || Date.now() > until) throw error;
+      if ((error as NodeJS.ErrnoException).code !== 'EEXIST') throw error;
+      if (Date.now() > until) throw new Error(`${lock} is still there. If no other run compiles this bank, a stopped one left it: remove it.`);
       Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, 500);
       continue;
     }
