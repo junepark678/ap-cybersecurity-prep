@@ -1,4 +1,4 @@
-# Comparison of the Trainer's material (#558)
+# Comparison of the Trainer's material (#558, #626)
 
 Four auditors compared the practice material at `c96878dc3c298c4d7594a329d25be78f9b3fa260` with the published reference of its program and with our own 15 mock forms. Each was a fresh Claude Opus 5.6 session in the dirty room that had written none of the material. They changed nothing outside this folder.
 
@@ -9,7 +9,7 @@ Four auditors compared the practice material at `c96878dc3c298c4d7594a329d25be78
 | SAT Reading and Writing | [sat-rw.md](sat-rw.md) | 1,360 | 875 | 0 | 0 | 1 finding |
 | SAT Math | [sat-math.md](sat-math.md) | 1,533 | 3,202 | 0 | 3 findings | 13 findings |
 
-The rows include every hand-written question, worked example and study sheet, and at least five variants of every template level. The questions of #623 were written later. #626 compares them.
+The rows include every hand-written question, worked example and study sheet, and at least five variants of every template level. The questions of #623 and every text replaced since were written later: see [Material added afterwards](#material-added-afterwards-626).
 
 ## Rulings
 
@@ -64,12 +64,29 @@ A fresh Claude Fable 5.2 session reviewed the four reports, agreed with every fi
 
 Not covered by either search: Cybersecurity variants one by one, matches of Cybersecurity questions across topics beyond the first audit's, and mock questions that exist only as a graph or a table, which were compared by their answers and numbers.
 
+## Material added afterwards (#626)
+
+A fifth auditor, a fresh Claude Opus 5.6 session under the same rules, compared the 265 questions, worked examples and variants that were new or changed after the first audit: [added.md](added.md). It read 2,097 pairs and found no near-copy. Each text that replaced a finding was compared again, so there were five batches. In the current material no finding is left.
+
+| Finding | Ruling |
+| --- | --- |
+| ADD-01 to ADD-08 | replace. The texts were not released yet, so the two weak matches (ADD-05, ADD-06) and the borderline one (ADD-08) were replaced as well |
+| ADD-09, ADD-12, ADD-13 | all three are the question `bc-u5-graph-connections-s24`, as ADD-03 was. Other numbers led to another match each time, so the question got another idea: a derivative that stays above the axis |
+| ADD-10 | replace the curve |
+| ADD-11 | other numbers |
+| what remains of ADD-08 | keep: an expression for a perimeter is a kind of task. The region, the curve and the numbers are others |
+| `bc-u5-graph-connections-s24` and sample question 7, p. 205 | keep: both graphs of a derivative turn at 2 and at 5, but one is the other upside down, and the published question asks about crossings, which ours does not have |
+| `cy-2-2-s16`, `cy-2-1/sheet/more-4`, `cy-1-3/sheet/more-4` | keep: the answer or the setting is shared, the reasoning that leads to it is not |
+| the other rows of section 8 | keep: they share course content, or a method on other numbers |
+
 ## Integrity
 
 SHA-256 of each file as its auditor pushed it:
 
 | File | SHA-256 |
 | --- | --- |
+| `added.md` | `6f7379e20ca70de27bb957277d2fb354bc338345ab6f3c82f8cac7b0411176f3` |
+| `added-items.csv` | `bdc1b3d4529a3bbbc5d56f554b700f5d0dde72a70e4a8c6e129702283bf4f9d3` |
 | `bc.md` | `f8100b8c5bf1b977d35e3b293ffbfd4b9f144a973945478a7a7c32c6860203b5` |
 | `bc-items.csv` | `19761bfcd552cad307efe8631f6431e073492f7ca9243c1631081e3146846bf0` |
 | `cy.md` | `7fead1d0455cbdaffa369ae13ac97f85f83049ed75655ece3a958322db2ba1d6` |
