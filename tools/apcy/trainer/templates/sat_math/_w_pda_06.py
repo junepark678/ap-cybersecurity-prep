@@ -12,17 +12,6 @@ from apcy.trainer.templates.sat_math._measure import says, walk
 from apcy.trainer.templates.sat_math._written import choose, statements, text, val
 
 
-def _s13(q):
-    n = says(
-        q,
-        "In a random sample of # of the # students at a college, # said that they walk to class.",
-        "Based on the sample, how many of all the students at the college would be "
-        "expected to walk to class?",
-    )
-    sample, everyone, yes = n
-    return yes / sample * everyone
-
-
 def _s14(q):
     n = says(
         q,
@@ -56,52 +45,6 @@ def _s16(q):
     )
     mean, margin = n
     return choose(q, lambda c: abs(Fraction(text(c).split()[0]) - mean) > margin)
-
-
-def _s17(q):
-    n = says(
-        q,
-        "A random sample gives an estimate that #% of a state's voters have visited a "
-        "state park this year. The margin of error is # percentage points.",
-        "What is the greatest plausible percent of the state's voters who have visited a "
-        "state park this year?",
-    )
-    estimate, margin = n
-    return estimate + margin
-
-
-def _s18(q):
-    n = says(
-        q,
-        "Poll | People asked, chosen at random from one city / A | # / B | # / C | #",
-        "Three polls asked the same question in the same way. Which poll most likely has "
-        "the smallest margin of error?",
-    )
-    sizes = dict(zip("ABC", n))
-    best = max(sizes, key=sizes.get)
-    return choose(q, lambda c: text(c) == f"Poll {best}")
-
-
-def _s19(q):
-    n = says(
-        q,
-        "A random sample of the teenagers in a county reports a mean of # hours of sleep "
-        "on school nights, with a margin of error of # hour.",
-        "Which statement is best supported?",
-    )
-    mean, margin = n
-    low, high = f"{float(mean - margin):g}", f"{float(mean + margin):g}"
-    everyone = "Every adult and teenager in the county averages "
-    everyone += f"exactly {float(mean):g} hours of sleep."
-    return statements(
-        q,
-        {
-            f"A mean from {low} to {high} hours is plausible for all the county's teenagers.": True,
-            f"Every teenager in the county sleeps from {low} to {high} hours.": False,
-            f"Exactly {float(mean):g} hours is the mean for all teenagers in the county.": False,
-            everyone: False,
-        },
-    )
 
 
 def _s20(q):
@@ -253,9 +196,10 @@ def _s31(q):
         q,
         "Horizontal axis: Answer. Vertical axis: Number of adults. Adults by answer: Yes: "
         "#; No: #.",
-        "A random sample of adults in a region was asked whether they keep a garden. The "
-        "graph shows their answers. The margin of error is # percentage points. What is "
-        "the smallest plausible percent of all adults in the region who keep a garden?",
+        "A random sample of adults in a region was asked whether they own a sewing "
+        "machine. The graph shows their answers. The margin of error is # percentage "
+        "points. What is the smallest plausible percent of all adults in the region who "
+        "own a sewing machine?",
     )
     yes, no, margin = n
     return yes * 100 / (yes + no) - margin
@@ -680,13 +624,9 @@ def _s61(q):
 
 
 CHECKS = {
-    "s13": _s13,
     "s14": _s14,
     "s15": _s15,
     "s16": _s16,
-    "s17": _s17,
-    "s18": _s18,
-    "s19": _s19,
     "s20": _s20,
     "s21": _s21,
     "s23": _s23,

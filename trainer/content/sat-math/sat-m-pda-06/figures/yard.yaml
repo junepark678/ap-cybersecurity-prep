@@ -1,7 +1,7 @@
 schema_version: 1
 id: yard
 kind: bar-graph
-title: Garden answers
+title: Answers about sewing machines
 x_label: Answer
 y_label: Number of adults
 y:

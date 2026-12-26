@@ -326,41 +326,54 @@ items:
   - id: sat-m-pda-06-s13
     rev: 1
     difficulty: easy
-    est_seconds: 45
+    est_seconds: 55
     tags:
       lo: []
       code: null
     passage: null
     stem:
     - type: paragraph
-      text: In a random sample of 80 of the 2,400 students at a college, 28 said that they walk to class.
+      text: A credit union with 5,000 members reports four figures.
     - type: paragraph
-      text: Based on the sample, how many of all the students at the college would be expected to walk to class?
+      text: Which of them should be given with a margin of error?
     answer:
-      kind: numeric
-      accept:
-      - '840'
-      tolerance: null
-      entry: sat
-      unit: null
-      near:
-      - value: '35'
-        feedback: This is the percent of the sample. Take that percent of all 2,400 students.
-      - value: '1560'
-        feedback: This estimates the students who do not walk.
-      - value: '2348'
-        feedback: This takes the 52 non-walkers of the sample from 2,400. Scale the share, not the count.
+      kind: choice
+      order: shuffle
+      options:
+      - id: a
+        correct: true
+        content:
+        - type: paragraph
+          text: An estimate, from 80 members drawn at random, of the share of all who bank by phone
+        feedback: A figure for the whole group, worked out from a part of it, has a margin.
+      - id: b
+        correct: false
+        content:
+        - type: paragraph
+          text: How many of those 80 drawn members say that they bank by phone
+        trap: wrong-subject
+        feedback: This counts what the 80 said. Nothing is estimated.
+      - id: c
+        correct: false
+        content:
+        - type: paragraph
+          text: What percent of all 5,000 members have a savings account, from its records
+        feedback: The records cover every member, so nothing is estimated.
+      - id: d
+        correct: false
+        content:
+        - type: paragraph
+          text: The share of the 80 drawn members with a savings account, from its records
+        trap: wrong-subject
+        feedback: This is a fact about the 80 alone, read from the records.
     explanation:
     - type: paragraph
-      text: The share in the sample is \(\frac{28}{80} = 0.35\).
-    - type: math-display
-      tex: 0.35 \cdot 2400 = 840
+      text: A margin of error goes with a figure for a whole group that is estimated from part of it.
     origin:
       kind: authored
       author: sonnet-5.6
     check:
-      kind: machine
-      hook: sat_math._w_pda_06:s13
+      kind: blind
   - id: sat-m-pda-06-s14
     rev: 1
     difficulty: easy
@@ -499,111 +512,14 @@ items:
   - id: sat-m-pda-06-s17
     rev: 1
     difficulty: easy
-    est_seconds: 35
+    est_seconds: 60
     tags:
       lo: []
       code: null
     passage: null
     stem:
     - type: paragraph
-      text: A random sample gives an estimate that 47% of a state's voters have visited a state park this year. The margin of error is 3 percentage points.
-    - type: paragraph
-      text: What is the greatest plausible percent of the state's voters who have visited a state park this year?
-    answer:
-      kind: numeric
-      accept:
-      - '50'
-      tolerance: null
-      entry: sat
-      unit: null
-      near:
-      - value: '44'
-        feedback: This is the smallest plausible percent.
-      - value: '48.41'
-        feedback: This adds 3 percent of 47. The margin is 3 percentage points.
-      - value: '53'
-        feedback: This adds 6, the whole width of the range, to the estimate.
-    explanation:
-    - type: paragraph
-      text: 'Add the margin to the estimate:'
-    - type: math-display
-      tex: 47 + 3 = 50
-    origin:
-      kind: authored
-      author: sonnet-5.6
-    check:
-      kind: machine
-      hook: sat_math._w_pda_06:s17
-  - id: sat-m-pda-06-s18
-    rev: 1
-    difficulty: easy
-    est_seconds: 40
-    tags:
-      lo: []
-      code: null
-    passage: null
-    stem:
-    - type: table
-      columns:
-      - Poll
-      - People asked, chosen at random from one city
-      rows:
-      - - A
-        - '100'
-      - - B
-        - '900'
-      - - C
-        - '400'
-    - type: paragraph
-      text: Three polls asked the same question in the same way. Which poll most likely has the smallest margin of error?
-    answer:
-      kind: choice
-      order: shuffle
-      options:
-      - id: a
-        correct: true
-        content:
-        - type: paragraph
-          text: Poll B
-        feedback: The largest random sample tends to give the smallest margin of error.
-      - id: b
-        correct: false
-        content:
-        - type: paragraph
-          text: Poll A
-        feedback: The smallest sample tends to give the largest margin.
-      - id: c
-        correct: false
-        content:
-        - type: paragraph
-          text: Poll C
-        feedback: 400 is larger than 100 but smaller than 900.
-      - id: d
-        correct: false
-        content:
-        - type: paragraph
-          text: All three have the same
-        feedback: They come from one city, but their sizes differ.
-    explanation:
-    - type: paragraph
-      text: With the same method and population, more people sampled means a smaller margin of error.
-    origin:
-      kind: authored
-      author: sonnet-5.6
-    check:
-      kind: machine
-      hook: sat_math._w_pda_06:s18
-  - id: sat-m-pda-06-s19
-    rev: 1
-    difficulty: easy
-    est_seconds: 50
-    tags:
-      lo: []
-      code: null
-    passage: null
-    stem:
-    - type: paragraph
-      text: A random sample of the teenagers in a county reports a mean of 7.1 hours of sleep on school nights, with a margin of error of 0.3 hour.
+      text: A help line says that callers wait 90 seconds on average. For a random sample of calls, the mean wait was 96 seconds, with a margin of error of 8 seconds.
     - type: paragraph
       text: Which statement is best supported?
     answer:
@@ -614,38 +530,138 @@ items:
         correct: true
         content:
         - type: paragraph
-          text: A mean from 6.8 to 7.4 hours is plausible for all the county's teenagers.
-        feedback: The range is the estimate minus and plus the margin, and it describes the mean of the county's teenagers.
+          text: It is plausible that the claim is true, since 90 seconds is inside the range.
+        feedback: The range runs from 88 to 104 seconds, and 90 is in it.
       - id: b
         correct: false
         content:
         - type: paragraph
-          text: Every teenager in the county sleeps from 6.8 to 7.4 hours.
-        trap: wrong-subject
-        feedback: The range is about a mean. Single teenagers vary far more.
+          text: There is good reason to doubt the claim, as 90 seconds is outside the range.
+        feedback: 96 − 8 is 88, so 90 seconds is inside the range.
       - id: c
         correct: false
         content:
         - type: paragraph
-          text: Exactly 7.1 hours is the mean for all teenagers in the county.
+          text: The claim is now proven, since 90 seconds is inside the range of means.
         trap: exact-value
-        feedback: 7.1 is an estimate from a sample, not an exact value.
+        feedback: A value inside the range is possible. So are many others.
       - id: d
         correct: false
         content:
         - type: paragraph
-          text: Every adult and teenager in the county averages exactly 7.1 hours of sleep.
-        trap: wrong-subject
-        feedback: 7.1 is only an estimate, and no adult was in the sample.
+          text: A mean above 90 seconds in the sample shows that the claim is false.
+        trap: ignore-overlap
+        feedback: The mean of all calls may well differ from the mean of the sample.
     explanation:
     - type: paragraph
-      text: The estimate and margin give a plausible range for the mean of the whole group sampled.
+      text: The plausible means run from 88 to 104 seconds. The claimed 90 is one of them, which does not prove it.
     origin:
       kind: authored
       author: sonnet-5.6
     check:
-      kind: machine
-      hook: sat_math._w_pda_06:s19
+      kind: blind
+  - id: sat-m-pda-06-s18
+    rev: 1
+    difficulty: easy
+    est_seconds: 60
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: paragraph
+      text: A news site asks its readers to vote on whether stores should close on holidays. Of 4,000 votes, 71% say yes, and the site prints a margin of error of 2 percentage points.
+    - type: paragraph
+      text: Which statement about this report is correct?
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+      - id: a
+        correct: true
+        content:
+        - type: paragraph
+          text: The margin cannot make up for the sample, since the voters chose themselves.
+        feedback: A margin covers the luck of a random draw, and no draw was made.
+      - id: b
+        correct: false
+        content:
+        - type: paragraph
+          text: It is plausible that 69% to 73% of all adults agree, as the margin says.
+        trap: wrong-subject
+        feedback: That would hold for a random sample. These readers chose to vote.
+      - id: c
+        correct: false
+        content:
+        - type: paragraph
+          text: With twice as many votes, the margin would shrink and the estimate be sound.
+        feedback: More votes from people who choose themselves lean the same way.
+      - id: d
+        correct: false
+        content:
+        - type: paragraph
+          text: A random draw of 400 adults would be a worse guide, as its margin is wider.
+        feedback: A small random sample can speak for all adults; these votes cannot.
+    explanation:
+    - type: paragraph
+      text: A margin of error does not repair a sample that chose itself.
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: blind
+  - id: sat-m-pda-06-s19
+    rev: 1
+    difficulty: easy
+    est_seconds: 60
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: paragraph
+      text: A random sample of 400 adults of a country gives an estimate that 52% hold a passport, with a margin of error of 5 percentage points. The next day, a second random sample of 400 of its adults gives 55%.
+    - type: paragraph
+      text: What does the second result show?
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+      - id: a
+        correct: true
+        content:
+        - type: paragraph
+          text: This is an ordinary result, lying within the range from the first sample.
+        feedback: 55% is between 47% and 57%.
+      - id: b
+        correct: false
+        content:
+        - type: paragraph
+          text: So high a figure is surprising, lying outside the first sample's range.
+        trap: margin-misused
+        feedback: The range runs up to 57%, so 55% is inside it.
+      - id: c
+        correct: false
+        content:
+        - type: paragraph
+          text: The share who hold a passport has risen by 3 points between the surveys.
+        trap: ignore-overlap
+        feedback: A gap this small between two samples can come from chance alone.
+      - id: d
+        correct: false
+        content:
+        - type: paragraph
+          text: The first sample must have been badly drawn, since it did not give 55%.
+        trap: exact-value
+        feedback: Two random samples rarely agree exactly.
+    explanation:
+    - type: paragraph
+      text: The first sample makes 47% to 57% plausible. Another random sample will usually land near there, not on the same figure.
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: blind
   - id: sat-m-pda-06-s20
     rev: 1
     difficulty: easy
@@ -857,16 +873,16 @@ items:
   - id: sat-m-pda-06-s25
     rev: 1
     difficulty: easy
-    est_seconds: 40
+    est_seconds: 60
     tags:
       lo: []
       code: null
     passage: null
     stem:
     - type: paragraph
-      text: A biologist estimates the mean length of the trout in a lake from a random sample of 40 trout. The margin of error is larger than the biologist would like.
+      text: A random sample of 400 adults of Alder County gives an estimate that 30% have flown in the past year, with a margin of error of 4 percentage points. Next to it lies Birch County, with about as many adults.
     - type: paragraph
-      text: Which plan would most likely give a smaller margin of error?
+      text: Which statement is best supported?
     answer:
       kind: choice
       order: shuffle
@@ -875,29 +891,30 @@ items:
         correct: true
         content:
         - type: paragraph
-          text: Draw a new random sample of 160 trout from the lake.
-        feedback: A larger random sample from the same lake usually gives a smaller margin.
+          text: The range 26% to 34% is plausible for all adults of Alder County.
+        feedback: The sample was drawn from them.
       - id: b
         correct: false
         content:
         - type: paragraph
-          text: Measure the same 40 trout four times each and average.
-        feedback: The same fish measured again tell nothing new about the others.
+          text: Adults of Birch County, too, plausibly have a share from 26% to 34%.
+        feedback: No adult of Birch County could be drawn.
       - id: c
         correct: false
         content:
         - type: paragraph
-          text: Add the 120 longest trout that can be caught to the sample.
-        feedback: Fish chosen by length are not random, and the estimate will lean long.
+          text: For the two counties taken together, 26% to 34% is a plausible share.
+        feedback: Half of those adults had no chance to be drawn.
       - id: d
         correct: false
         content:
         - type: paragraph
-          text: Use a random sample of 10 trout instead.
-        feedback: A smaller sample usually gives a larger margin.
+          text: Of the 400 adults asked, a share from 26% to 34% plausibly have flown.
+        trap: wrong-subject
+        feedback: 'The share among the 400 is known: it is 30%.'
     explanation:
     - type: paragraph
-      text: More fish, still chosen at random, give a steadier estimate.
+      text: 'The range is for the group the sample was drawn from: the adults of Alder County.'
     origin:
       kind: authored
       author: sonnet-5.6
@@ -1164,11 +1181,11 @@ items:
     stem:
     - type: figure
       src: figures/yard.svg
-      sha256: 933a063f1fc6bbbc2735f961fbc1b42e3c9328e48cd2587edcd10a32e4052ad4
+      sha256: 97f5598cfad45ac502949920664118980aa230338658d71f91bf6d15c79656ed
       alt: Bar graph of the yes and no answers of a random sample of adults.
       long_description: 'Horizontal axis: Answer. Vertical axis: Number of adults. Adults by answer: Yes: 220; No: 180.'
     - type: paragraph
-      text: A random sample of adults in a region was asked whether they keep a garden. The graph shows their answers. The margin of error is 5 percentage points. What is the smallest plausible percent of all adults in the region who keep a garden?
+      text: A random sample of adults in a region was asked whether they own a sewing machine. The graph shows their answers. The margin of error is 5 percentage points. What is the smallest plausible percent of all adults in the region who own a sewing machine?
     answer:
       kind: numeric
       accept:
