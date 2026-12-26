@@ -2,11 +2,11 @@
 
 A read-only comparison of the newest Trainer material with (1) the published references and (2) our own mock exams. It continues the first audit (#558) with its sources, classes and rules. Nothing was fixed and no replacement wording is suggested. Reference questions are named by page and number only and are never quoted.
 
-**Result.** The current texts have 1 finding: `ADD-12`, a `pattern` in Calculus BC. There is no `mock spoiler` and no `near-copy`. The 8 findings of batch 1 (`ADD-01` to `ADD-08`) and the 3 of batch 2 (`ADD-09` to `ADD-11`) are gone, since all of those texts were changed. `ADD-12` is in the newest text for `ADD-03` and `ADD-09`: its graph of f′ shares particulars with the graph of a 2026 free-response question. The old matches of the texts replaced in #660 are gone too.
+**Result.** The current texts have 1 finding: `ADD-13`, a `mock spoiler` in Calculus BC. There is no `pattern` and no `near-copy`. The 8 findings of batch 1 (`ADD-01` to `ADD-08`), the 3 of batch 2 (`ADD-09` to `ADD-11`) and the one of batch 3 (`ADD-12`) are gone, since all of those texts were changed. `ADD-13` is in the newest text for `ADD-03`, `ADD-09` and `ADD-12`: its graph of f′ has the zeros and signs of the graph in `bc-1-mcq-a-q05`, moved by 3. The old matches of the texts replaced in #660 are gone too.
 
 ## 1. What was audited
 
-The rows and classes describe commit `6355d1c270f4b10ea539e2e7b97d4aaa34d9d717` (branch `te-train-13`). Batch 1 is what `b05e43d4a19ef58079a0370830f9bf8ec5dd018a` added to `c96878dc3c298c4d7594a329d25be78f9b3fa260`. Batch 2 is what changed from `b05e43d4…` to `0c7b5181bed08ce599b1021aa724740c3377c2f4`, and batch 3 from there to `6355d1c2…`. Each time both banks were loaded and compared row by row. A row is listed here if its own text is new or different.
+The rows and classes describe commit `affb7acf3a67fb3be5b0f0f3f264ebdf5724a25e` (branch `te-train-13`). Batch 1 is what `b05e43d4a19ef58079a0370830f9bf8ec5dd018a` added to `c96878dc3c298c4d7594a329d25be78f9b3fa260`. Batch 2 is what changed from `b05e43d4…` to `0c7b5181bed08ce599b1021aa724740c3377c2f4`, batch 3 from there to `6355d1c270f4b10ea539e2e7b97d4aaa34d9d717`, and batch 4 from there to `affb7acf…`. Each time both banks were loaded and compared row by row. A row is listed here if its own text is new or different.
 
 | Batch | Material | Rows | Measured | Read |
 | --- | --- | ---: | ---: | ---: |
@@ -19,10 +19,11 @@ The rows and classes describe commit `6355d1c270f4b10ea539e2e7b97d4aaa34d9d717` 
 | 2 | SAT Math: 3 questions replaced | 3 | 3 | 3 |
 | 2 | BC: 3 questions and 4 worked examples replaced | 7 | 7 | 7 |
 | 3 | New texts for ADD-09 to ADD-11: 2 BC questions, 1 SAT Math question. They take the place of their old rows | (3) | 3 | 3 |
+| 4 | New text for ADD-12, `bc-u5-graph-connections-s24`. It takes the place of its old row | (1) | 1 | 1 |
 | | **Rows in `added-items.csv`** | **265** | **265** | **265** |
 
 - The SAT-RW questions whose question line alone changed (1,187) are not rows. The 18 lines of `trainer/question-lines.yaml` were compared once instead (section 7).
-- No key idea or mistake note of a BC sheet changed, and no BC variant. In batches 2 and 3 no variant changed at all.
+- No key idea or mistake note of a BC sheet changed, and no BC variant. In batches 2 to 4 no variant changed at all.
 - The 49 entries of `trainer/withdrawn.yaml` are not rows. Four of them name only revision 1 of `sat-m-am-02-t2m-003`, `-015`, `-027` and `-040`, so their current texts stay in batch 1.
 
 Mock side: 322 units of `bc-1` to `bc-5`, 330 SAT Math questions, 405 SAT Reading and Writing questions, 400 Cybersecurity units of `exam-1` to `exam-5`.
@@ -54,17 +55,17 @@ The downloads of the first audit were used again, after each file was hashed and
 
 **Numbers and curves (BC).** Each formula was evaluated and compared with the formulas of both sides after a shift, a stretch, a mirror image or an exchange of x and y. Regions were compared by width and height. This gave 835 hits in 60 rows in batch 1 and 130 in 9 rows in batch 2. In unit 8, hits between two plain quadratics were filtered first, because any two of them match after a stretch.
 
-**Figures (BC).** The 40 figures of our rows in batch 1, the 4 in batch 2 and the 3 in batch 3 were compared by their data with the 45 mock figures (`figures/*.fig.yaml`), again with shifts, mirror images and scales. Curves were also compared with the derivative of a mock curve. Reference figures were compared by looking at the pages.
+**Figures (BC).** The 40 figures of our rows in batch 1, the 4 in batch 2, the 3 in batch 3 and the 2 in batch 4 were compared by their data with the 45 mock figures (`figures/*.fig.yaml`), again with shifts, mirror images and scales. Curves were also compared with the derivative of a mock curve. In batch 4 this found nothing, because our curve has an extra factor e^(x/4). The match of ADD-13 was found by comparing the zeros of f′ and its signs between them, which was then done for all mock graphs of f′ or of f with this form of question. Reference figures were compared by looking at the pages.
 
 **Answers (BC).** The value of each mock answer was looked for in our keys and explanations.
 
-**Decisive step.** For each of the 174 BC rows, what the learner must see was written down in a few words and compared with the 66 mock units of units 5 and 8, and with other mock units read beside it. 42 rows share a step with a mock question (47 pairs). In 6 of these rows the curve or region is the same too, and those are ADD-01 to ADD-06. In the others the shared step is the method that the skill teaches. In batch 2, 11 of the 15 BC rows share a step (14 pairs), and in 2 of them the objects are the same too: ADD-09 and ADD-10. For SAT Math the step was compared by form of question, since a template repeats its forms.
+**Decisive step.** For each of the 174 BC rows, what the learner must see was written down in a few words and compared with the 66 mock units of units 5 and 8, and with other mock units read beside it. 42 rows share a step with a mock question (47 pairs). In 6 of these rows the curve or region is the same too, and those are ADD-01 to ADD-06. In the others the shared step is the method that the skill teaches. In batch 2, 11 of the 15 BC rows share a step (14 pairs), and in 2 of them the objects are the same too: ADD-09 and ADD-10. The same holds for the row of batch 4: ADD-13. For SAT Math the step was compared by form of question, since a template repeats its forms.
 
 **SAT Math, further.** The quadratics of the border, garden and height forms were compared by their coefficients, also mirrored, with those of all mocks and references, and the given lines of the systems by slope and intercept. No match in batch 1; in batch 2 this found ADD-11, and in batch 3 there was none. For batch 2 all mock questions of the two skills were read as well.
 
 **Cybersecurity.** Each of the 15 rows was read beside every mock question of its topic (155 units in 11 topics, 191 pairs) and compared by decisive step, situation and answer. All 400 mock units were searched for the new deciding ideas.
 
-**Read.** Every row in full, beside its three nearest reference units and its three nearest mock units, all pairs over a threshold, and the pairs with a shared step. These are 1,597 pairs in batch 1 (an earlier version of this report said 1,598, which was an adding error) 420 in batch 2 and 35 in batch 3, together 2,052:
+**Read.** Every row in full, beside its three nearest reference units and its three nearest mock units, all pairs over a threshold, and the pairs with a shared step. These are 1,597 pairs in batch 1 (an earlier version of this report said 1,598, which was an adding error), 420 in batch 2, 35 in batch 3 and 17 in batch 4, together 2,069:
 
 | Batch and program | Reference | Mock | Over a threshold |
 | --- | ---: | ---: | --- |
@@ -75,6 +76,7 @@ The downloads of the first audit were used again, after each file was hashed and
 | 2, SAT Math | 12 | 10 | 4 reference pairs (1 row) |
 | 2, Cybersecurity | 45 | 232 | 3 reference pairs (1 row), 7 mock pairs (4 rows) |
 | 3, BC and SAT Math, 3 rows | 18 | 17 | 13 reference pairs (2 rows), 10 mock pairs (2 rows) |
+| 4, BC, 1 row | 8 | 9 | 8 reference pairs, 8 mock pairs |
 
 ## 4. Classes
 
@@ -82,11 +84,11 @@ The downloads of the first audit were used again, after each file was hashed and
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | none | 41 | 21 | 1 | 34 | 1 | 2 | 2 | 102 |
 | theme only | 78 | 40 | 2 | 31 | 0 | 9 | 2 | 162 |
-| pattern | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
+| pattern | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | near-copy | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
-| mock spoiler | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| mock spoiler | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
 
-Of the 25 added rows, 19 are `theme only` and 6 are `none`. Before the changes, batch 1 had 96 `none`, 136 `theme only`, 2 `pattern` and 6 `mock spoiler`. After batch 2 there were 102 `none`, 160 `theme only` and 3 `mock spoiler`.
+Of the 25 added rows, 19 are `theme only` and 6 are `none`. Before the changes, batch 1 had 96 `none`, 136 `theme only`, 2 `pattern` and 6 `mock spoiler`. After batch 2 there were 102 `none`, 160 `theme only` and 3 `mock spoiler`, and after batch 3 there were 102, 162 and 1 `pattern`.
 
 `pattern` and `mock spoiler` were given by reading. The split of the rest follows the rule of the first audit: `theme only` if a pair is over a threshold or the nearest mock question tests the same skill, otherwise `none`. `bc-u8-arc-length-s11` is `theme only` by reading (see ADD-08). For Cybersecurity it follows `cy.md`: over a threshold, a nearest pair at 0.255 or more, or listed in section 8.
 
@@ -96,18 +98,18 @@ Of the 25 added rows, 19 are `theme only` and 6 are `none`. Before the changes, 
 | --- | --- | --- |
 | BC, run | 8: `bc-u8-volume-cross-section-s11`, `bc-u8-motion-integral-s09`, 2025 BC question 3 | 16: `bc-u5-graph-connections-s22` and `-s24`, `bc-2-mcq-b-q10` and `bc-3-mcq-a-q21` |
 | BC, cosine | 0.60: `bc-u8-area/sheet/more-2`, sample question 10, p. 206 | 0.77: `bc-u10-alternating/sheet/worked-1`, `bc-4-mcq-a-q17` |
-| BC, 3-shingles | 0.14: `bc-u3-higher-order/sheet/worked-1`, 2025 BC question 5 (a) | 0.27: `bc-u5-graph-connections-s24`, `bc-3-mcq-a-q21` |
+| BC, 3-shingles | 0.14: `bc-u3-higher-order/sheet/worked-1`, 2025 BC question 5 (a) | 0.23: `bc-u5-graph-connections-s24`, `bc-2-mcq-b-q10` |
 | BC, formula with numbers | 0.51: `bc-u5-mvt-s36`, 2026 AB question 6 | 1.00: `bc-u5-evt-critical/sheet/more-2`, `bc-2-mcq-a-q13` |
 | SAT Math, run | 7: `sat-m-am-01-t2h-040`, test 9, module 2, question 7 | 14: `sat-m-a-04-t2h-026`, `-030`, `-039` and others, `sat-1-m2-lower-q21` |
 | SAT Math, cosine | 0.59: `sat-m-a-04-t2h-010`, test 7, module 1, question 12 | 0.64: `sat-m-am-02-t2m-003`, `sat-1-m2-upper-q05` |
 | Cybersecurity, run | 5: `cy-3-4-s09`, statement 3.4.D.3, p. 80 | 6: `cy-5-6-s26`, `exam-4-frq-S4`; `cy-3-4-s09`, `exam-2-q54` |
 | Cybersecurity, cosine | 0.37: `cy-3-4-s09`, sample question 4, p. 151 | 0.30: `cy-2-4-s44`, `exam-3-q10` |
 
-These pairs are all `theme only`. The finding of `-s24` is with a reference question. The long runs are standard task wording. Six of the eight finding pairs of batch 1 and two of the three of batch 2 are below every threshold of section 3, so words alone would have missed them.
+These pairs are all `theme only`. The finding of `-s24` is with another mock question, `bc-1-mcq-a-q05`. The long runs are standard task wording. Six of the eight finding pairs of batch 1 and two of the three of batch 2 are below every threshold of section 3, so words alone would have missed them.
 
 ## 6. Findings
 
-Paths: `trainer/content/bc/<skill>/items.yaml` or `sheet.yaml`, with the line of the question. The texts of ADD-01 to ADD-11 are those of batches 1 and 2 and are no longer in the bank.
+Paths: `trainer/content/bc/<skill>/items.yaml` or `sheet.yaml`, with the line of the question. The texts of ADD-01 to ADD-12 are those of batches 1 to 3 and are no longer in the bank.
 
 ### Batch 1, mock spoilers (all gone)
 
@@ -148,9 +150,14 @@ Paths: `trainer/content/bc/<skill>/items.yaml` or `sheet.yaml`, with the line of
 **ADD-11 · moderate** · `sat-m-am-03-s02` (`trainer/content/sat-math/sat-m-am-03/items.yaml`:61) and `sat-4-m2-upper-q07`. The mock asks for the positive x with x² = 2x + 15, which is 5. Our system is y = x² − 15 and y = 2x, which is the same equation in two parts. Our feedback says that (5, 10) and (−3, −6) are its solutions, so both roots of the mock are given. Ours never writes the mock's equation and asks for a point that is not a solution. This is the equation of SAT-MATH-04. Found by comparing coefficients; run 0, cosine 0.13, below every threshold.
 **Now:** gone. The system is y = x² − 18 and y = −3x, so x² + 3x − 18 = 0 with the roots 3 and −6. No mock and no reference question has this equation.
 
-### Batch 3, reference
+### Batch 3, reference (gone)
 
 **ADD-12 · pattern, moderate** · `bc-u5-graph-connections-s24` (`items.yaml`:1294, text of batch 3). Source: 2026 BC free response, question 4, p. 7. Both show a smooth graph of f′ that has a zero at −2, makes a hump over the positive axis with its top near 1 (at 1.2 in ours), comes down to touch the axis at 3, and rises again to the right end of the graph at 4. In both, the touch at 3 is a place where f does not turn. Differences: at −2 ours crosses downward and the source upward, ours has one more zero at 0, the left ends and the heights differ, and the source gives no graphs to choose from and asks other questions. Found by looking at the page; run 7 and cosine 0.22 with part B, over the run threshold through standard task wording only.
+**Now:** gone. f′ now crosses upward at −3 and downward at 0 and touches 0 from below at 2. After a shift by 1 the upward crossing and the touch still fall on those of the source, but ours goes below the axis between them and touches from the other side. But the new graph is that of a mock question: see ADD-13.
+
+### Batch 4, mock spoiler
+
+**ADD-13 · moderate** · `bc-u5-graph-connections-s24` (`items.yaml`:1294, text of batch 4) and `bc-1-mcq-a-q05`. In both, f′ crosses upward, then downward 3 further on, then touches 0 from below 2 further on: at −3, 0 and 2 in ours, at 0, 3 and 5 in the mock. The windows nearly agree too, [−3.5, 2.8] and [−1, 6]. Moved by 3, our f′ is the mock's f′ times 3.6e^((x − 3)/4), which is never 0, so all signs are the same. The mock asks where f has a relative maximum; the answer is its middle zero, 3. Our explanation says "from positive to negative at 0, so f has … a high point at 0", and settles the other two zeros as well: a low point, and a level place without a turn. These are two of the mock's three wrong options and the whole of its solution apart from the third, the top of f′. Ours does not give the number 3, and it asks for the graph of f instead of a value. Found by the zeros of f′; run 7, cosine 0.20, over the run threshold through standard task wording only.
 
 ### The old matches of the texts replaced in #660
 
@@ -191,7 +198,7 @@ Each of the 18 lines was compared with all 543 reference units and with the ques
 | `bc-u8-arc-length/sheet/more-1` | 2024 BC question 5 (b), p. 9 | what the length integral means |
 | `bc-u5-concavity-s18` | sample free response 2D, p. 213 | a power of x times f, second derivative test at a point |
 
-Batches 2 and 3. These pairs are all `theme only`:
+Batches 2 to 4. These pairs are all `theme only`:
 
 | Ours | Compared with | What is shared |
 | --- | --- | --- |
@@ -205,12 +212,13 @@ Batches 2 and 3. These pairs are all `theme only`:
 | `bc-u2-definition-s06` | `bc-3-mcq-a-q12` | the definition of the derivative; another point and another task |
 | `bc-u10-alternating/sheet/worked-1` | `bc-1-mcq-a-q10` | sizes that rise first and then decrease; another series |
 | `sat-m-am-03-s02` (batch 3) | `sat-1-m1-q08` | y = x² less a number with y a multiple of x; other equations and solutions |
-| `bc-u5-graph-connections-s24` (batch 3) | `bc-1-mcq-a-q05`, `bc-4-mcq-a-q18`, `bc-5-mcq-b-q06` | f′ touches 0 without a change of sign; a crossing at −2, but in the other direction; other zeros |
+| `bc-u5-graph-connections-s24` (batch 4) | `bc-5-mcq-b-q06`; 2026 BC question 4, p. 7 | two of the three places on the graph of f′ after a shift by 1; the third place, or the sign between them, differs |
+| `bc-u5-graph-connections-s24` (batch 4) | `bc-4-mcq-a-q18`, `bc-3-mcq-a-q21`, `bc-2-mcq-b-q10` | which graph could be f; f′ touches 0 without a change of sign; other distances between the zeros, or another function |
 
 ## 9. Not covered, limits and state of the repository
 
 - The free-response questions of 2022 and 2023 could not be fetched in the first audit and were not looked for again.
 - Reference figures were compared by eye, not by data.
-- `strong`, `moderate` and `weak` are judgments. Another reader might place ADD-12 and the rest of ADD-08 differently, and `cy-2-2-s16`, `cy-2-1/sheet/more-4` and `cy-1-3/sheet/more-4` in section 8.
+- `strong`, `moderate` and `weak` are judgments. Another reader might place ADD-12, ADD-13 and the rest of ADD-08 differently, and `cy-2-2-s16`, `cy-2-1/sheet/more-4` and `cy-1-3/sheet/more-4` in section 8.
 - Cybersecurity variants and texts outside the 15 rows were not compared again.
-- After the work, `git diff --stat 6355d1c270f4b10ea539e2e7b97d4aaa34d9d717` shows only `audits/trainer/added.md` and `audits/trainer/added-items.csv`. Scripts and extracted texts stay in `<scratch>`.
+- After the work, `git diff --stat affb7acf3a67fb3be5b0f0f3f264ebdf5724a25e` shows only `audits/trainer/added.md` and `audits/trainer/added-items.csv`. Scripts and extracted texts stay in `<scratch>`.
