@@ -110,3 +110,473 @@ items:
     tex: \int_{0}^{1} \frac{dx}{(1+x)^{2}} = 1 - \frac{1}{2} = \frac{1}{2}
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: machine, hook: 'bc.u6_sum_limit:s04'}
+- id: bc-u6-sum-limit-s05
+  rev: 1
+  difficulty: easy
+  est_seconds: 60
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: figure
+    src: figures/ramp.svg
+    sha256: 03e49d64f83f5c9457cabb7d2c5d5d877e6b462dbd12133b6cc9095ca91e56a6
+    alt: Graph of f made of straight segments, x from 0 to 4.
+    long_description: 'The graph of f runs straight from each point to the next: (0, 1), (2, 5), (4, 5).'
+    caption: The graph of f.
+  - type: paragraph
+    text: The graph of \(f\) is shown.
+  - type: paragraph
+    text: What is \(\lim_{n\to\infty}\sum_{k=1}^{n} f\left(\frac{4k}{n}\right)\frac{4}{n}\)?
+  answer:
+    kind: numeric
+    accept:
+    - '16'
+    tolerance: null
+    entry: plain
+    unit: null
+    near:
+    - value: '20'
+      trap: width
+      feedback: This is \(4 \cdot f(4)\), one rectangle of the whole width. As \(n\) grows the sum fills the area under the graph.
+    - value: '5'
+      trap: width
+      feedback: This is \(f(4)\). The sum adds areas, each of width \(\frac{4}{n}\).
+  explanation:
+  - type: paragraph
+    text: The limit is \(\int_{0}^{4} f(x)\,dx\), which is \(6 + 10 = 16\) by areas.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: machine
+    hook: bc.u6_sum_limit:s05
+- id: bc-u6-sum-limit-s07
+  rev: 1
+  difficulty: easy
+  est_seconds: 60
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: paragraph
+    text: \(f\) is continuous on \([a, b]\), and \(L_{n}\) and \(R_{n}\) are its left and right sums with \(n\) equal subintervals.
+  - type: paragraph
+    text: Which statement explains why \(R_{n} - L_{n}\) approaches 0?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - type: paragraph
+        text: \(R_{n} - L_{n} = \left(f(b) - f(a)\right)\frac{b - a}{n}\), and the last factor approaches 0.
+      feedback: All the values between the ends cancel.
+    - id: b
+      correct: false
+      trap: width
+      content:
+      - type: paragraph
+        text: For large \(n\) each left value equals the right value of the same subinterval.
+      feedback: The two values come close and are not equal, and closeness of each term alone says nothing about n of them.
+    - id: c
+      correct: false
+      trap: wrong-limits
+      content:
+      - type: paragraph
+        text: \(L_{n}\) is always below the integral and \(R_{n}\) always above it, so they close in on it.
+      feedback: That holds for an increasing function only.
+    - id: d
+      correct: false
+      trap: width
+      content:
+      - type: paragraph
+        text: The width \(\frac{b - a}{n}\) approaches 0, so \(L_{n}\) and \(R_{n}\) each approach 0.
+      feedback: Each sum has more and more terms, and it approaches the integral.
+  explanation:
+  - type: paragraph
+    text: \(R_{n}\) and \(L_{n}\) share every term but the two at the ends.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: blind
+- id: bc-u6-sum-limit-s08
+  rev: 1
+  difficulty: medium
+  est_seconds: 100
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: paragraph
+    text: \(f'\) is continuous, and \(f\) takes these values.
+  - type: table
+    columns:
+    - \(x\)
+    - \(1\)
+    - \(3\)
+    rows:
+    - - \(f(x)\)
+      - \(4\)
+      - \(9\)
+  - type: paragraph
+    text: What is \(\lim_{n\to\infty}\sum_{k=1}^{n} f'\left(1 + \frac{2k}{n}\right)\frac{6}{n}\)?
+  answer:
+    kind: numeric
+    accept:
+    - '15'
+    tolerance: null
+    entry: plain
+    unit: null
+    near:
+    - value: '5'
+      trap: width
+      feedback: This is \(\int_{1}^{3} f'\). The widths in the sum are \(\frac{6}{n}\), three times the step \(\frac{2}{n}\).
+    - value: '30'
+      trap: width
+      feedback: This multiplies by 6. The step inside is \(\frac{2}{n}\), so the factor is \(\frac{6}{2} = 3\).
+  explanation:
+  - type: paragraph
+    text: The limit is \(3\int_{1}^{3} f'(x)\,dx = 3\left(9 - 4\right) = 15\).
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: machine
+    hook: bc.u6_sum_limit:s08
+- id: bc-u6-sum-limit-s09
+  rev: 1
+  difficulty: medium
+  est_seconds: 80
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: paragraph
+    text: What is \(\lim_{n\to\infty}\frac{1}{n}\sum_{k=1}^{n}\sin\left(\frac{\pi k}{n}\right)\)? Give a decimal to three places.
+  answer:
+    kind: numeric
+    accept:
+    - '0.637'
+    tolerance: '0.001'
+    entry: plain
+    unit: null
+    near:
+    - value: '2'
+      trap: width
+      feedback: This is \(\int_{0}^{\pi} \sin x\,dx\). The width here is \(\frac{1}{n}\), not \(\frac{\pi}{n}\).
+    - value: '0.318'
+      trap: wrong-limits
+      feedback: '\(\int_{0}^{1} \sin \pi x\,dx = \frac{2}{\pi}\), not \(\frac{1}{\pi}\): the cosine changes from 1 to \(-1\).'
+  explanation:
+  - type: paragraph
+    text: The limit is \(\int_{0}^{1} \sin \pi x\,dx = \frac{2}{\pi} \approx 0.637\).
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: machine
+    hook: bc.u6_sum_limit:s09
+- id: bc-u6-sum-limit-s10
+  rev: 1
+  difficulty: easy
+  est_seconds: 60
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: figure
+    src: figures/above-the-curve.svg
+    sha256: ec11d10938384500a0c3ce5e9e187d4a7c7f53289575effcf1fd1b2c6d3316c4
+    alt: The square from 0 to 1 with a curve, a horizontal line and a shaded region.
+    long_description: The shaded region lies above the curve y = x² and below the line y = 1, from x = 0 to where they meet at x = 1.
+    caption: A region.
+  - type: paragraph
+    text: The figure shows a shaded region.
+  - type: paragraph
+    text: Which limit is its area?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - type: math-inline
+        tex: \lim_{n\to\infty}\sum_{k=1}^{n}\left(1 - \left(\frac{k}{n}\right)^{2}\right)\frac{1}{n}
+      feedback: Each rectangle reaches from the curve up to the line.
+    - id: b
+      correct: false
+      trap: inside-shift
+      content:
+      - type: math-inline
+        tex: \lim_{n\to\infty}\sum_{k=1}^{n}\left(\frac{k}{n}\right)^{2}\frac{1}{n}
+      feedback: This is the area under the curve, which is not shaded.
+    - id: c
+      correct: false
+      trap: inside-shift
+      content:
+      - type: math-inline
+        tex: \lim_{n\to\infty}\sum_{k=1}^{n}\left(1 - \frac{k}{n}\right)^{2}\frac{1}{n}
+      feedback: The height is \(1 - x^{2}\), not \((1 - x)^{2}\).
+    - id: d
+      correct: false
+      trap: width
+      content:
+      - type: math-inline
+        tex: \lim_{n\to\infty}\sum_{k=1}^{n}\left(1 - \left(\frac{k}{n}\right)^{2}\right)
+      feedback: Each rectangle needs its width, \(\frac{1}{n}\).
+  explanation:
+  - type: paragraph
+    text: The heights are \(1 - x^{2}\) on \([0, 1]\).
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: machine
+    hook: bc.u6_sum_limit:s10
+- id: bc-u6-sum-limit-s11
+  rev: 1
+  difficulty: medium
+  est_seconds: 90
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: paragraph
+    text: What is \(\lim_{n\to\infty}\sum_{k=1}^{n}\sqrt{4 - \left(\frac{2k}{n}\right)^{2}}\cdot\frac{2}{n}\)? Give a decimal to three places.
+  answer:
+    kind: numeric
+    accept:
+    - '3.142'
+    tolerance: '0.001'
+    entry: plain
+    unit: null
+    near:
+    - value: '6.283'
+      trap: wrong-limits
+      feedback: This is half of the disk. The interval from 0 to 2 holds a quarter of it.
+    - value: '4'
+      trap: width
+      feedback: This is the square of side 2. The graph is an arc of a circle below it.
+    - value: '1.571'
+      trap: width
+      feedback: The factor \(\frac{2}{n}\) is the width \(dx\), so the limit is the integral itself, not half of it.
+  explanation:
+  - type: paragraph
+    text: 'The limit is \(\int_{0}^{2} \sqrt{4 - x^{2}}\,dx\), a quarter of a disk of radius 2: \(\pi \approx 3.142\).'
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: machine
+    hook: bc.u6_sum_limit:s11
+- id: bc-u6-sum-limit-s12
+  rev: 1
+  difficulty: hard
+  est_seconds: 110
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: paragraph
+    text: What is \(\lim_{n\to\infty}\sum_{k=1}^{n}\frac{1}{n + 3k}\)? Give a decimal to three places.
+  answer:
+    kind: numeric
+    accept:
+    - '0.462'
+    tolerance: '0.001'
+    entry: plain
+    unit: null
+    near:
+    - value: '1.386'
+      trap: width
+      feedback: This is \(\ln 4\). With the width \(\frac{1}{n}\) the integrand is \(\frac{1}{1 + 3x}\), whose antiderivative has the factor \(\frac{1}{3}\).
+    - value: '0.693'
+      trap: inside-shift
+      feedback: This is \(\ln 2\), the limit for \(\frac{1}{n + k}\). The 3 stays with \(\frac{k}{n}\).
+  explanation:
+  - type: paragraph
+    text: The sum is \(\sum \frac{1}{1 + 3k/n} \cdot \frac{1}{n}\), which approaches \(\int_{0}^{1} \frac{dx}{1 + 3x} = \frac{\ln 4}{3} \approx 0.462\).
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: machine
+    hook: bc.u6_sum_limit:s12
+- id: bc-u6-sum-limit-s13
+  rev: 1
+  difficulty: medium
+  est_seconds: 90
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: figure
+    src: figures/hill.svg
+    sha256: e5f0447e87273b88b6e9d3300d92c972166f5b457b69687db065e7aa82d795d1
+    alt: Graph of f made of straight segments, x from 0 to 6.
+    long_description: 'The graph of f runs straight from each point to the next: (0, 0), (2, 4), (4, 4), (6, 0).'
+    caption: The graph of f.
+  - type: paragraph
+    text: The figure shows \(y = f(x)\), which is made of three straight pieces.
+  - type: paragraph
+    text: What is \(\lim_{n\to\infty}\sum_{k=1}^{n} f\left(\frac{6k}{n}\right)\frac{2}{n}\)? Give a decimal to three places.
+  answer:
+    kind: numeric
+    accept:
+    - '5.333'
+    tolerance: '0.001'
+    entry: plain
+    unit: null
+    near:
+    - value: '16'
+      trap: width
+      feedback: This is \(\int_{0}^{6} f\). The factor \(\frac{2}{n}\) is a third of the step \(\frac{6}{n}\).
+    - value: '48'
+      trap: width
+      feedback: This multiplies the integral by 3. It is divided by 3.
+    - value: '32'
+      trap: width
+      feedback: This multiplies the integral by 2. The step is \(\frac{6}{n}\), so the factor is \(\frac{2}{6}\).
+  explanation:
+  - type: paragraph
+    text: The limit is \(\frac{1}{3}\int_{0}^{6} f(x)\,dx = \frac{16}{3}\).
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: machine
+    hook: bc.u6_sum_limit:s13
+- id: bc-u6-sum-limit-s14
+  rev: 1
+  difficulty: hard
+  est_seconds: 120
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: paragraph
+    text: What is \(\lim_{n\to\infty}\sum_{k=1}^{n}\frac{k}{n^{2}}\,e^{k^{2}/n^{2}}\)? Give a decimal to three places.
+  answer:
+    kind: numeric
+    accept:
+    - '0.859'
+    tolerance: '0.001'
+    entry: plain
+    unit: null
+    near:
+    - value: '1.718'
+      trap: width
+      feedback: This is \(e - 1\). The integrand is \(x e^{x^{2}}\), and its antiderivative is \(\frac{1}{2}e^{x^{2}}\).
+    - value: '1'
+      trap: inside-shift
+      feedback: This is \(\int_{0}^{1} x e^{x}\,dx\). The exponent is \(x^{2}\).
+  explanation:
+  - type: paragraph
+    text: With \(x = \frac{k}{n}\) the limit is \(\int_{0}^{1} x e^{x^{2}}\,dx = \frac{e - 1}{2} \approx 0.859\).
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: machine
+    hook: bc.u6_sum_limit:s14
+- id: bc-u6-sum-limit-s15
+  rev: 1
+  difficulty: hard
+  est_seconds: 100
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: paragraph
+    text: For \(\lim_{n\to\infty}\sum_{k=1}^{n}\left(1 + \frac{k}{n}\right)\frac{1}{n}\), Ana writes \(\int_{1}^{2} x\,dx\) and Ben writes \(\int_{0}^{1} (1 + x)\,dx\).
+  - type: paragraph
+    text: Which statement is right?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - type: paragraph
+        text: 'Both: \(x\) stands for \(1 + \frac{k}{n}\) in one and for \(\frac{k}{n}\) in the other, and the heights and widths agree.'
+      feedback: The same rectangles are described from two origins.
+    - id: b
+      correct: false
+      trap: inside-shift
+      content:
+      - type: paragraph
+        text: 'Only Ana: \(x\) has to stand for everything inside the parentheses.'
+      feedback: The choice of \(x\) is free, as long as the limits and the integrand follow it.
+    - id: c
+      correct: false
+      trap: wrong-limits
+      content:
+      - type: paragraph
+        text: 'Only Ben: \(\frac{k}{n}\) runs from 0 to 1, so the limits have to be 0 and 1.'
+      feedback: Ana's \(x\) is \(1 + \frac{k}{n}\), which runs from 1 to 2.
+    - id: d
+      correct: false
+      trap: wrong-limits
+      content:
+      - type: paragraph
+        text: Both, since any two integrals over intervals of width 1 are equal.
+      feedback: \(\int_{0}^{1} x\,dx\) and \(\int_{1}^{2} x\,dx\) differ.
+  explanation:
+  - type: paragraph
+    text: Both integrals equal \(\frac{3}{2}\), and each is the limit of the same sums.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: blind
+- id: bc-u6-sum-limit-s16
+  rev: 1
+  difficulty: hard
+  est_seconds: 100
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: paragraph
+    text: For a number \(b > 0\), \(\lim_{n\to\infty}\sum_{k=1}^{n}\frac{2bk}{n}\cdot\frac{b}{n} = 9\).
+  - type: paragraph
+    text: What is \(b\)?
+  answer:
+    kind: numeric
+    accept:
+    - '3'
+    tolerance: null
+    entry: plain
+    unit: null
+    near:
+    - value: '4.243'
+      trap: wrong-limits
+      feedback: This takes the limit to be \(\frac{b^{2}}{2}\). The heights are \(2x\), so the integral is \(b^{2}\).
+    - value: '4.5'
+      trap: width
+      feedback: This solves \(2b = 9\). The width \(\frac{b}{n}\) brings in a second \(b\).
+  explanation:
+  - type: paragraph
+    text: The sum approaches \(\int_{0}^{b} 2x\,dx = b^{2}\), so \(b = 3\).
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: machine
+    hook: bc.u6_sum_limit:s16

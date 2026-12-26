@@ -13,6 +13,7 @@ printed terms for growing n, extrapolates, and integrates the printed integrals.
 
 from __future__ import annotations
 
+import hashlib
 import re
 from collections.abc import Callable
 from fractions import Fraction
@@ -31,6 +32,8 @@ from apcy.trainer.template import (
     plain_text,
 )
 from apcy.trainer.templates.bc._shared import work
+from apcy.trainer.templates.bc import _deep as deep
+from apcy.trainer.templates.bc._u6 import _CONTENT
 from apcy.trainer.templates.bc._u6 import (
     apart,
     by_level,
@@ -51,6 +54,7 @@ INSIDE = "inside-shift"
 WHICH_INTEGRAL = "Which integral is equal to this limit?"
 WHICH_SUM = "Which limit of sums is equal to this integral?"
 VALUE = "What is the value of this limit?"
+from apcy.trainer.templates.bc._u6 import graph_area, read_graph
 
 
 def _f(kind: str, p: str) -> str:
@@ -604,6 +608,118 @@ def _hidden_width(q) -> mpmath.mpf:
     return _settled(lambda n: sum(mpmath.mpf(n) / (n + k) ** 2 for k in range(1, last * n + 1)))
 
 
+
+def _sum_limit(term) -> mpmath.mpf:
+    """The limit of ``term(n)`` by Richardson's method on its values for growing ``n``."""
+    row = [term(100 * 2**j) for j in range(6)]
+    for order in range(1, len(row)):
+        row = [(2**order * b - a) / (2**order - 1) for a, b in zip(row, row[1:])]
+    return row[0]
+
+
+def _summand(q) -> str:
+    return deep.tex(q)[-1]
+
+
+def _area_of_the_graph(q) -> mpmath.mpf:
+    """The printed sum itself, with f read from the figure, for growing n."""
+    f, xs = read_graph(SKILL, q.stem[0])
+    reach, width = map(
+        int,
+        re.search(r"f\\left\(\\frac\{(\d+)k\}\{n\}\\right\)\\frac\{(\d+)\}\{n\}", _summand(q)).groups(),
+    )
+    whole = graph_area(f, xs, 0, reach) * width / reach
+    n = 3000
+    near = sum(f(mpmath.mpf(reach) * k / n) for k in range(1, n + 1)) * width / n
+    if abs(near - whole) > mpmath.mpf(20) / n:
+        raise ValueError("the sum does not approach the area")
+    return whole
+
+
+def _derivative_sum(q) -> mpmath.mpf:
+    values = deep.table(q)["f(x)"]
+    start, reach, width = map(
+        int,
+        re.search(
+            r"f'\\left\((\d+) \+ \\frac\{(\d+)k\}\{n\}\\right\)\\frac\{(\d+)\}\{n\}", _summand(q)
+        ).groups(),
+    )
+    change = values[start + reach] - values[start]
+    return change * mpmath.mpf(width) / reach
+
+
+def _sine_average(q) -> mpmath.mpf:
+    if _summand(q) != r"\lim_{n\to\infty}\frac{1}{n}\sum_{k=1}^{n}\sin\left(\frac{\pi k}{n}\right)":
+        raise ValueError("another sum")
+    return _sum_limit(lambda n: sum(mpmath.sin(mpmath.pi * k / n) for k in range(1, n + 1)) / n)
+
+
+def _area_of_the_region(q) -> str:
+    """The shaded area from the drawn polygon, against each option's sum."""
+    block = q.stem[0]
+    raw = (_CONTENT / SKILL / block["src"]).read_bytes()
+    if hashlib.sha256(raw).hexdigest() != block["sha256"]:
+        raise ValueError("the figure is not the one printed")
+    points = [
+        tuple(map(float, pair.split(",")))
+        for pair in re.search(r'class="shade" points="([^"]+)"', raw.decode())[1].split()
+    ]
+    size = abs(sum(a * d - c * b for (a, b), (c, d) in zip(points, points[1:] + points[:1]))) / 2
+    across = max(x for x, _ in points) - min(x for x, _ in points)
+    share = size / across**2
+
+    def same(text):
+        body = text.split(r"\sum_{k=1}^{n}", 1)[1]
+        width = r"\frac{1}{n}"
+        weighted = body.endswith(width)
+        term = body.removesuffix(width).replace(r"\frac{k}{n}", "x")
+        f = deep.function(term)
+        value = sum(f(mpmath.mpf(k) / 2000) for k in range(1, 2001)) / (2000 if weighted else 1)
+        return abs(value - share) < 0.002
+
+    return deep.pick(q, same)
+
+
+def _quarter_disk(q) -> mpmath.mpf:
+    radius, reach, width = map(
+        int,
+        re.search(
+            r"\\sqrt\{(\d+) - \\left\(\\frac\{(\d+)k\}\{n\}\\right\)\^\{2\}\}\\cdot\\frac\{(\d+)\}\{n\}",
+            _summand(q),
+        ).groups(),
+    )
+    return mpmath.quad(lambda x: mpmath.sqrt(radius - x**2), [0, reach]) * width / reach
+
+
+def _over_n_plus(q) -> mpmath.mpf:
+    (step,) = re.search(r"\\frac\{1\}\{n \+ (\d+)k\}", _summand(q)).groups()
+    return _sum_limit(lambda n: mpmath.fsum(mpmath.mpf(1) / (n + int(step) * k) for k in range(1, n + 1)))
+
+
+def _third_of_the_graph(q) -> mpmath.mpf:
+    return mpmath.nint(_area_of_the_graph(q) * 1000) / 1000
+
+
+def _exponential_sum(q) -> mpmath.mpf:
+    if _summand(q) != r"\lim_{n\to\infty}\sum_{k=1}^{n}\frac{k}{n^{2}}\,e^{k^{2}/n^{2}}":
+        raise ValueError("another sum")
+    term = lambda n: mpmath.fsum(
+        mpmath.mpf(k) / n**2 * mpmath.exp((mpmath.mpf(k) / n) ** 2) for k in range(1, n + 1)
+    )
+    return _sum_limit(term)
+
+
+def _upper_end(q) -> mpmath.mpf:
+    (scale,) = deep.shown(q, r"\\frac\{(\d+)bk\}\{n\}\\cdot\\frac\{b\}\{n\}")
+    (value,) = deep.shown(q, r"\\frac\{b\}\{n\} = (\d+)\\\)")
+
+    def gap(b):
+        n = 100000
+        return int(scale) * b * b * (n + 1) / (2 * mpmath.mpf(n)) - int(value)
+
+    return mpmath.nint(mpmath.findroot(gap, 2) * 1000) / 1000
+
+
 CHECKS = {
     "s01": when_asked(
         "Which sum adds the areas of the rectangles whose heights are the values of "
@@ -617,4 +733,40 @@ CHECKS = {
     ),
     "s03": _left_sum,
     "s04": _hidden_width,
+    "s05": when_asked(
+        r"What is \(\lim_{n\to\infty}\sum_{k=1}^{n} f\left(\frac{4k}{n}\right)\frac{4}{n}\)?",
+        _area_of_the_graph,
+    ),
+    "s08": when_asked(
+        r"What is \(\lim_{n\to\infty}\sum_{k=1}^{n} f'\left(1 + \frac{2k}{n}\right)"
+        r"\frac{6}{n}\)?",
+        _derivative_sum,
+    ),
+    "s09": when_asked(
+        r"What is \(\lim_{n\to\infty}\frac{1}{n}\sum_{k=1}^{n}\sin\left(\frac{\pi k}{n}\right)\)? "
+        "Give a decimal to three places.",
+        _sine_average,
+    ),
+    "s10": when_asked("Which limit is its area?", _area_of_the_region),
+    "s11": when_asked(
+        r"What is \(\lim_{n\to\infty}\sum_{k=1}^{n}\sqrt{4 - \left(\frac{2k}{n}\right)^{2}}"
+        r"\cdot\frac{2}{n}\)? Give a decimal to three places.",
+        _quarter_disk,
+    ),
+    "s12": when_asked(
+        r"What is \(\lim_{n\to\infty}\sum_{k=1}^{n}\frac{1}{n + 3k}\)? Give a decimal to three "
+        "places.",
+        _over_n_plus,
+    ),
+    "s13": when_asked(
+        r"What is \(\lim_{n\to\infty}\sum_{k=1}^{n} f\left(\frac{6k}{n}\right)\frac{2}{n}\)? "
+        "Give a decimal to three places.",
+        _third_of_the_graph,
+    ),
+    "s14": when_asked(
+        r"What is \(\lim_{n\to\infty}\sum_{k=1}^{n}\frac{k}{n^{2}}\,e^{k^{2}/n^{2}}\)? Give a "
+        "decimal to three places.",
+        _exponential_sum,
+    ),
+    "s16": when_asked(r"What is \(b\)?", _upper_end),
 }
