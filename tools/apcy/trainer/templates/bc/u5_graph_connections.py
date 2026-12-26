@@ -383,17 +383,38 @@ def _read(q: Printed, shift: int = 0):
     match(re.escape(plain_text([paragraph(TABLE)])), plain_text(q.stem[:1]))
     points = corner_table(q)
 
-    def segment(x):
-        for (x0, v0), (x1, v1) in zip(points, points[1:]):
-            if x0 <= x <= x1:
-                return x0, v0, mpmath.mpf(v1 - v0) / (x1 - x0)
-        raise ValueError("outside the table")
+    def segments(x):
+        """(x0, f'(x0), slope) of the one segment over x, or of both at a corner."""
+        found = [
+            (x0, v0, mpmath.mpf(v1 - v0) / (x1 - x0))
+            for (x0, v0), (x1, v1) in zip(points, points[1:])
+            if x0 <= x <= x1
+        ]
+        if not found:
+            raise ValueError("outside the table")
+        return found
 
     def first(x):
-        x0, v0, slope = segment(x)
+        x0, v0, slope = segments(x)[0]
         return v0 + slope * (x - x0) - shift
 
-    return first, lambda x: segment(x)[2]
+    def second(x):
+        """The slope of f'. At a corner there is none, but a sign both sides share still tells
+        the concavity; 0 where they do not share one."""
+        slopes = {slope for _, _, slope in segments(x)}
+        if len(slopes) == 1:
+            return slopes.pop()
+        if all(s > 0 for s in slopes) or all(s < 0 for s in slopes):
+            return min(slopes, key=abs)
+        return 0
+
+    def exact(x):
+        if len({slope for _, _, slope in segments(x)}) > 1:
+            raise ValueError("f'' does not exist at a corner")
+        return segments(x)[0][2]
+
+    second.exact = exact
+    return first, second
 
 
 def _shift(q: Printed) -> int:
@@ -426,7 +447,7 @@ def solve(q: Printed):
         return chosen
     if found := re.fullmatch(r"What is the value of \\\(f''\((\d)\)\\\)\?", last):
         _, second = _read(q)
-        return mpmath.mpf(second(int(found[1])))
+        return mpmath.mpf(second.exact(int(found[1])))
     if found := re.fullmatch(
         r"Which gives all the intervals on which \\\((f|g)\\\) is (increasing|decreasing) and "
         r"the graph of \\\(\1\\\) is concave (up|down)\?",

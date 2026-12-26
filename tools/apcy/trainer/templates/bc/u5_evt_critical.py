@@ -420,6 +420,10 @@ def _points(q: Printed) -> list[str]:
         return True
 
     derivative = function(formula)
+    # an even root of a negative number has no real value: such a stem contradicts its domain
+    for x in grid(-12, 12, 48):
+        if within(x) and abs(mpmath.im(derivative(x))) > mpmath.mpf("1e-9"):
+            raise ValueError("f' is not real on the domain")
 
     def critical(x: int) -> bool:
         try:
@@ -433,7 +437,8 @@ def _points(q: Printed) -> list[str]:
         values = {int(match(r"x = (-?\d+)", tex)[1]) for tex in formulas(content)}
         listed[identifier] = values
         every |= values
-    truth = {x for x in every if critical(x)}
+    # every whole number that could be one, listed or not
+    truth = {x for x in every | set(range(-30, 31)) if critical(x)}
     return [identifier for identifier, values in listed.items() if values == truth]
 
 
