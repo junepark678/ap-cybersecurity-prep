@@ -156,3 +156,42 @@ reviews:
   agrees: true
   note: 'level: medium; substitute u=x^2+1 and evaluate the resulting reciprocal-square tail.'
   ruling: null
+- item: bc-u6-improper-s12
+  rev: 1
+  hash: d1e23426c4a815a1996c42999103536736659cb75df2334387c45ff191f071e2
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium; each one-sided integral must converge, while integral_0^infinity x dx diverges;
+    C gives only symmetric principal-value cancellation.'
+  ruling: null
+- item: bc-u6-improper-s16
+  rev: 1
+  hash: 53481a9abdc4c8c71a82e8caf1f705a0dd86d60ae2a798d3c36cfe56bca8b4c2
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: hard; an antiderivative is -1/(1-e^-x), which tends to -infinity as the lower endpoint
+    a tends to 0+.'
+  ruling: null
+- item: bc-u6-improper-s06
+  rev: 1
+  hash: 692bd09ad5813630863890919b59026a190971f6ffb66bfb7d013bdd93261b15
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: easy; 1/x tends to zero but its tail integral is ln(b), which grows without bound; no
+    ambiguity.'
+  ruling: null
+- item: bc-u6-improper-s08
+  rev: 1
+  hash: 24ca90390643a258a5b7732e1a01a5466ca8e14e8b6bb5125d69545916e9695f
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium; partial integrals equal 1-cos(b), which has no limit as b grows; no ambiguity.'
+  ruling: null

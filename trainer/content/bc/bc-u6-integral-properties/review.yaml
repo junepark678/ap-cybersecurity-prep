@@ -103,3 +103,23 @@ reviews:
   agrees: true
   note: 'level: medium; reversing bounds gives -10-2k=2, so k=-6.'
   ruling: null
+- item: bc-u6-integral-properties-s08
+  rev: 1
+  hash: ff77971878a831918341b015836b958f73ed15bb3c3c85defb30455026cdcf94
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium; 1 <= sqrt(1+x^4) <= sqrt(2) < 1.5 throughout a width-1 interval, so integrating
+    preserves the bounds; D is wrong because an integral is not generally bounded by endpoint values.'
+  ruling: null
+- item: bc-u6-integral-properties-s11
+  rev: 1
+  hash: 46a474cb693ff7bb2dc1dc83287eb62b2707935a813d8077c44f017b35f1f1b2
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: easy; x^3 is odd and cos(x) is even, so the product is odd and symmetric halves cancel;
+    no ambiguity.'
+  ruling: null

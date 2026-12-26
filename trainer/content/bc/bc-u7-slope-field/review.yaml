@@ -1,0 +1,33 @@
+schema_version: 1
+skill: bc-u7-slope-field
+reviews:
+- item: bc-u7-slope-field-s25
+  rev: 1
+  hash: 3fc633768b5e815784871f70cf5d016ef8e6b19f0a0f6ba13dd2211e21b7f9c8
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium; at a fixed x-column, slopes vary with y, which rules out F=g(x); row variation
+    alone would not.'
+  ruling: null
+- item: bc-u7-slope-field-s26
+  rev: 1
+  hash: a80f59d4833712d9a768fad736f1cc3b14d2cbb80a108152f6d0b320ef4d3101
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium; x²+y²+1 is always positive, so a solution has no horizontal tangent and cannot
+    have a relative maximum.'
+  ruling: null
+- item: bc-u7-slope-field-s38
+  rev: 1
+  hash: 2b3121e38ea93c3c1c4eb8801b3d22c3ade6e7a15c0e4efc0d183e7affaa3811
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium; y=2 is an equilibrium solution and uniqueness prevents the solution starting at
+    1 from crossing it.'
+  ruling: null
