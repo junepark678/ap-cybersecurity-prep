@@ -1,0 +1,169 @@
+schema_version: 1
+skill: bc-u8-motion-integral
+reviews:
+- item: bc-u8-motion-integral-t1e-017
+  rev: 1
+  hash: 718251f096b2ba322fc6005f349a869e064e95130602938511ff4c5dfb6fe03b
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: easy; average value is the integral divided by interval length 3.'
+  ruling: null
+- item: bc-u8-motion-integral-t1e-034
+  rev: 1
+  hash: 7f12ff129220e1d2be0b22292943058660317f8e304449bcb859bce48d8c0b65
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: true
+  note: 'level: easy; displacement is the signed integral of velocity.'
+  ruling: null
+- item: bc-u8-motion-integral-t1e-020
+  rev: 1
+  hash: e4717b3c881f6408c76b6306e7603c0ef33a8dc298fb8ed435b763baffb65277
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium; distance between endpoint positions is the absolute net displacement, given by
+    the absolute value of the integral.'
+  ruling: null
+- item: bc-u8-motion-integral-t1e-008
+  rev: 1
+  hash: 87f94a4850138adf867ccda4cf38b320708b0ae9a2ca45e44f91ac5f4da49b0a
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: easy; total distance integrates the speed, the absolute value of velocity.'
+  ruling: null
+- item: bc-u8-motion-integral-t1h-028
+  rev: 1
+  hash: ba81dbf33d5007b6e7551b070c24dc21b2c26ac82c6519502a6597ad68c1f04d
+  author: sonnet-5.6
+  solver: luna
+  given: '12'
+  agrees: true
+  note: 'level: medium; integrate to get x(t)-x(0)=t-t^2/2; the largest absolute endpoint/critical value
+    on [0,6] is 12.'
+  ruling: null
+- item: bc-u8-motion-integral-t1h-025
+  rev: 1
+  hash: 79a7e3ed7a3bf4592ba46eceb3352d42dfedb01057e497dc295aee7435c9d28f
+  author: sonnet-5.6
+  solver: luna
+  given: 110/3
+  agrees: true
+  note: 'level: medium; x(t)-x(0)=t^3/3-t, so compare t=0,1,5 and the greatest absolute value is 110/3.'
+  ruling: null
+- item: bc-u8-motion-integral-t1h-003
+  rev: 1
+  hash: ef26873ee46b9b3ad0ff899c2e1029e8f5584014fe0f4f62af02fb30956f764e
+  author: sonnet-5.6
+  solver: luna
+  given: '17'
+  agrees: true
+  note: 'level: hard; v=-3t^2+15t-18 changes sign at 2 and 3, giving segment distances 14, 1/2, and 5/2.'
+  ruling: null
+- item: bc-u8-motion-integral-t1h-011
+  rev: 1
+  hash: 3bacda8b52b9bc07bc7d361cb574d4223f0373d7449d904346d997b21b8c7a5e
+  author: sonnet-5.6
+  solver: luna
+  given: 28/3
+  agrees: true
+  note: 'level: hard; v=-t^2+4t-3 changes sign at 1 and 3, giving distances 4/3, 4/3, and 20/3.'
+  ruling: null
+- item: bc-u8-motion-integral-t1m-022
+  rev: 1
+  hash: 5dfec07cb236b9decce8722ad5d3fd33831576cf762efade09c73aa87c6f1487
+  author: sonnet-5.6
+  solver: luna
+  given: '53'
+  agrees: true
+  note: 'level: medium; integrate acceleration for v=6t^2+2t-4, then integrate from 0 to 3 and add x(0)=2.'
+  ruling: null
+- item: bc-u8-motion-integral-t1m-027
+  rev: 1
+  hash: 1a9ef79bc541ac0734e39f1f36b03eb805e7f2c0fe571229174030a135f6361a
+  author: sonnet-5.6
+  solver: luna
+  given: 129/2
+  agrees: true
+  note: 'level: hard; v=-3(t-4)(t+1) changes sign at 4, so distance is displacement 0 to 4 plus the reversed
+    displacement 4 to 5.'
+  ruling: null
+- item: bc-u8-motion-integral-t1m-014
+  rev: 1
+  hash: be56709694f7756ff11b180039695e7d638a70cd2833b65ba9cdb18c6f333866
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: true
+  note: 'level: medium; integrate acceleration and use v(0)=-2 to get v=3 sin(t)-2, then displacement
+    is its signed integral.'
+  ruling: null
+- item: bc-u8-motion-integral-t1m-025
+  rev: 1
+  hash: b6f12796fc60ae678797886cb3814285226a7bab98651bfe08358d82b306d5d5
+  author: sonnet-5.6
+  solver: luna
+  given: d
+  agrees: false
+  note: 'level: medium; integrate acceleration with the initial velocity to get v=3t^2-48; distance integrates
+    its absolute value.'
+  ruling:
+    by: opus-5.6
+    verdict: keep
+    why: The question asks for the distance between the two positions, which is the size of the displacement,
+      72. The solver gave the total distance traveled.
+- item: bc-u8-motion-integral-t1m-002
+  rev: 1
+  hash: 18fddded908c33c54f443fb439b5ac29f0abfad043d77a169de1a4b898ea92bb
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: true
+  note: 'level: easy; add the signed velocity integral from 1 to 7 to the known position x(1)=-5.'
+  ruling: null
+- item: bc-u8-motion-integral-t1m-036
+  rev: 1
+  hash: cd4ecbdd70509d1427ceff85ddf47c524b57df118062041b98bd05b63916ebef
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium; v=e^t-5 from the acceleration and initial velocity, and total distance integrates
+    |v|.'
+  ruling: null
+- item: bc-u8-motion-integral-t1e-039
+  rev: 1
+  hash: 1e59a85258049fdbd6a64ece7ca72ff6a5a251b271332eb53a7439357c3d4108
+  author: sonnet-5.6
+  solver: luna
+  given: '8'
+  agrees: true
+  note: 'level: medium; add the velocity integral from 0 to 1, which is 1-3+1=-1, to x(0)=9; same initial-position
+    accumulation task as t1h-028.'
+  ruling: null
+- item: bc-u8-motion-integral-t1m-010
+  rev: 1
+  hash: 753f0394674b78e64599d4b6395a0ab936fa26b94235614327e9d896662830bf
+  author: sonnet-5.6
+  solver: luna
+  given: 37/3
+  agrees: true
+  note: 'level: medium; velocity changes sign at 1; the negative first segment has distance 5/3 and the
+    later segment has distance 32/3, totaling 37/3 (12.333); same task as t1m-027.'
+  ruling: null
+- item: bc-u8-motion-integral-s02
+  rev: 1
+  hash: 1eb0cbde5617890041d9702341d6f1020909355025da08fe5b2f87688bf4afd3
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: easy; integrating |v| adds the magnitudes of all signed motion and therefore gives total
+    distance.'
+  ruling: null

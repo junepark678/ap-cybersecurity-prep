@@ -1,0 +1,112 @@
+schema_version: 1
+skill: bc-u8-volume-revolution
+reviews:
+- item: bc-u8-volume-revolution-t1e-028
+  rev: 1
+  hash: edbbd5b948e00cc1cb5756f1fbc77ddb9f0b2f0ab78f84750025bd1023ee402d
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium; horizontal washers have outer radius 2 and inner radius y/4, giving π∫₀⁸(2²-(y/4)²)dy.'
+  ruling: null
+- item: bc-u8-volume-revolution-t1h-021
+  rev: 1
+  hash: 270159b0812d546a4c36db8d0b79585b207151c53604e7beea27b4b36631b002
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: true
+  note: 'level: medium; the axis is above both curves, so vertical washers use radii 10-x³ and 10-4x;
+    compare the lower and upper curve for outer versus inner.'
+  ruling: null
+- item: bc-u8-volume-revolution-t1m-023
+  rev: 1
+  hash: 5a7defab8b089f067d4c579de3d204ddfeebc80193f1190a36283a1006dacc0e
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: true
+  note: 'level: medium; vertical washers about y=2 use outer radius 2-x³/4 and inner radius 2-x; the crossings
+    are x=0 and 2.'
+  ruling: null
+- item: bc-u8-volume-revolution-t2e-029
+  rev: 1
+  hash: 831b879312e67d0a0ca40283182f74ace449ef1a83eaa10c38895b0a53b66c41
+  author: sonnet-5.6
+  solver: luna
+  given: 32/5
+  agrees: true
+  note: 'level: easy; at height y the disk radius from the y-axis is y², so k=∫₀²(y²)²dy.'
+  ruling: null
+- item: bc-u8-volume-revolution-t2e-037
+  rev: 1
+  hash: d564a2c5e11b14a2ef5e5ab2b66a750ccadcd61823bb1cc2e4e16315c6e0a70e
+  author: sonnet-5.6
+  solver: luna
+  given: 896/15
+  agrees: true
+  note: 'level: medium; the x-axis disk radius is x²+4, so integrate its square from 0 to 2; same x-axis
+    washer idea as t2m-029 with a different region.'
+  ruling: null
+- item: bc-u8-volume-revolution-t2h-031
+  rev: 1
+  hash: 4e29dc51855bb78d03236dafc359ed92fb0c57214c1b25d48c3014e392861a22
+  author: sonnet-5.6
+  solver: luna
+  given: 74/15
+  agrees: false
+  note: 'level: medium; between x=0 and 3 the outer radius is 2-x²/9 and inner radius 2-x/3, measured
+    down from y=2.'
+  ruling:
+    by: opus-5.6
+    verdict: keep
+    why: The solver sets up the same integral. It equals 0.6 - 5 + 6 = 1.6, not 74/15.
+- item: bc-u8-volume-revolution-t2h-007
+  rev: 1
+  hash: 26c7f69bf53f3a762065438c3fc73fedf0008215a10364dc5432132fbc93ecb2
+  author: sonnet-5.6
+  solver: luna
+  given: 104/15
+  agrees: true
+  note: 'level: medium; use shells with radius x+1 and height √x-x/2 on 0≤x≤4 because the axis is vertical
+    at x=-1.'
+  ruling: null
+- item: bc-u8-volume-revolution-t2m-029
+  rev: 1
+  hash: 543cd2ca8049a390edabbf55da319c7dfca7ee2b08982de74e0b4c68fff0cda8
+  author: sonnet-5.6
+  solver: luna
+  given: 128/5
+  agrees: true
+  note: 'level: easy; x-axis washers have outer radius 4 and inner radius x² on 0≤x≤2; same x-axis washer
+    idea as t2e-037 with another region.'
+  ruling: null
+- item: bc-u8-volume-revolution-t2m-039
+  rev: 1
+  hash: fb4b193e8486d7f1c862adcde16ec368dd1cb82504654d1ce1068acce22cc59a
+  author: sonnet-5.6
+  solver: luna
+  given: 2048/15
+  agrees: true
+  note: 'level: medium; y-axis shells run from x=0 to 8 with radius x and height x-x³/64.'
+  ruling: null
+- item: bc-u8-volume-revolution-s04
+  rev: 1
+  hash: 3194cc52fdd634fbbca682675cdf5f901c433d70d10e2480681338dbaa5ab26a
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium; revolving the first-quadrant region about the x-axis gives washer radii 4 and
+    x² on 0≤x≤2, hence π(16−x⁴).'
+  ruling: null
+- item: bc-u8-volume-revolution-s08
+  rev: 1
+  hash: a0ccf0e41e577220b24163835db95baf02026df6a379707aed10a9219ee7ccf8
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium; the radius must be √x to make cross-sectional area πx, matching the stated integral.'
+  ruling: null

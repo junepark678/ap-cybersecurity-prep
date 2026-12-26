@@ -1,0 +1,224 @@
+schema_version: 1
+skill: bc-u8-average-value
+reviews:
+- item: bc-u8-average-value-t1e-016
+  rev: 1
+  hash: 6ed37a9011e3cbfcbca69978faaff57dba9d473c2a206e3955dbbfc05467d7a1
+  author: sonnet-5.6
+  solver: luna
+  given: '4'
+  agrees: true
+  note: 'level: easy; integrate and divide by interval length 3.'
+  ruling: null
+- item: bc-u8-average-value-t1e-021
+  rev: 1
+  hash: 4b112280cdda3c54a1c1495f25628560e8f56bc1010754524301c15353501844
+  author: sonnet-5.6
+  solver: luna
+  given: '24'
+  agrees: true
+  note: 'level: easy; integral over length 6 is 144, then divide by 6.'
+  ruling: null
+- item: bc-u8-average-value-t1h-035
+  rev: 1
+  hash: 53c1edf8e101d9846593917d20f5cf769ce5df04a6135ad26895962ea7af76d1
+  author: sonnet-5.6
+  solver: luna
+  given: '4'
+  agrees: true
+  note: 'level: hard; equating averages gives b^2+b/2-18=0, with positive root 4.'
+  ruling: null
+- item: bc-u8-average-value-t1h-026
+  rev: 1
+  hash: 4fa15e553a97e08410ec582145f93bf79f0e78f7fbc8babc7ba6bb8b218c9cc9
+  author: sonnet-5.6
+  solver: luna
+  given: '4'
+  agrees: true
+  note: 'level: medium; average is -160; solving f(c)=-160 gives c=4 in the requested interval.'
+  ruling: null
+- item: bc-u8-average-value-t1m-016
+  rev: 1
+  hash: 9ad50dec2e102d03532b535ed321e509b75613730db2641fa89a9a902534093c
+  author: sonnet-5.6
+  solver: luna
+  given: '4'
+  agrees: true
+  note: 'level: easy; average is b^2+3, so b=4.'
+  ruling: null
+- item: bc-u8-average-value-t1m-019
+  rev: 1
+  hash: d7e5a9f3cba7cdb584a2bf1d83f1d4e33cc098c1b1ddfa558bb3cfa6e9af20cc
+  author: sonnet-5.6
+  solver: luna
+  given: '12'
+  agrees: true
+  note: 'level: easy; linear average is 11-b, so b=12.'
+  ruling: null
+- item: bc-u8-average-value-t1m-039
+  rev: 1
+  hash: 0a909e7329f629523b113621bf2139d451855d989743235e5d427367150f031a
+  author: sonnet-5.6
+  solver: luna
+  given: '-24'
+  agrees: true
+  note: 'level: easy; integral f=-36, then add 2 times the interval length.'
+  ruling: null
+- item: bc-u8-average-value-t1m-012
+  rev: 1
+  hash: 102b936bd191c616c090f51d1a485182e9795efaf1b24697c9a5cba47bf1497a
+  author: sonnet-5.6
+  solver: luna
+  given: '12'
+  agrees: true
+  note: 'level: easy; integral f=42, then subtract 5 times length 6.'
+  ruling: null
+- item: bc-u8-average-value-t1m-036
+  rev: 1
+  hash: c2b5852a98049e6b841b32a5219adf53319b71723eafaa50152285159c8a647a
+  author: sonnet-5.6
+  solver: luna
+  given: '40'
+  agrees: true
+  note: 'level: easy; integral f=20, then add 4 times length 5.'
+  ruling: null
+- item: bc-u8-average-value-t1m-040
+  rev: 1
+  hash: bbe125f33036db294e477c16effcaf5c6e0317f2782a916ef7253791c51ad8ea
+  author: sonnet-5.6
+  solver: luna
+  given: '-24'
+  agrees: true
+  note: 'level: easy; integral f=-4, then subtract 5 times length 4.'
+  ruling: null
+- item: bc-u8-average-value-t1m-030
+  rev: 1
+  hash: 6abaa97f55943cc4e4771e66bf7eb72b8ce70950dcb18c27bba3767c7cfcd459
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: true
+  note: 'level: medium; average rate of change of f'' is [f''(6)-f''(3)]/3.'
+  ruling: null
+- item: bc-u8-average-value-t1m-032
+  rev: 1
+  hash: 2a2925a8a5fccd9727839d820c8cc66c81464f3f0be90e268bcc434ff39e9547
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: true
+  note: 'level: easy; average rate of change is [f(5)-f(3)]/2.'
+  ruling: null
+- item: bc-u8-average-value-t1m-029
+  rev: 1
+  hash: 29106b494b8cc9e69e9268ef28ebb8613f9b0cfab7d658d4f13915febb70852e
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: false
+  note: 'also defensible: d. level: medium; average f'' equals [f(4)-f(2)]/2; C and D are equivalent.'
+  ruling:
+    by: opus-5.6
+    verdict: keep
+    why: The two options are not equal. The key is (2048 - 64)/2 = 992, the change in f over the length.
+      The other is (2560 - 160)/2 = 1200, the change in f' over the length.
+- item: bc-u8-average-value-t1m-007
+  rev: 1
+  hash: d7d78b079305a4660da3d0d5485f62a4f8fd0474d564392dad691902475484f0
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: easy; average value is half the integral over an interval of length 2.'
+  ruling: null
+- item: bc-u8-average-value-t1m-008
+  rev: 1
+  hash: b0b8271c88ae549ef8bbdce4452b64ffa11fc3ad04f203b3cdb71e4ab588d8be
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: true
+  note: 'level: easy; change in f'' is f''(6)-f''(2).'
+  ruling: null
+- item: bc-u8-average-value-t1m-015
+  rev: 1
+  hash: dbcdb0d52b2be5cf53445a2e0bc5f0f90344a0409a7b2e7f4f4a38cc17caa130
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: easy; change is f(6)-f(4), with no averaging factor.'
+  ruling: null
+- item: bc-u8-average-value-t1m-027
+  rev: 1
+  hash: a7c273ff05225bc0d2f884e7f42ff17e283566a5527441611551b6f3d24d804d
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: false
+  note: 'also defensible: b. level: medium; FTC gives f(4)-f(2); A and D are equivalent.'
+  ruling:
+    by: opus-5.6
+    verdict: keep
+    why: The solver marks the key, 768 - 48 = 720, and calls a second option equal to it. The other options
+      are 360, 672 and 336.
+- item: bc-u8-average-value-t1e-027
+  rev: 1
+  hash: 5eb471df5952af5e90dff58aab60aef08b665109f1a3d3e50802709bb68c1c9c
+  author: sonnet-5.6
+  solver: luna
+  given: d
+  agrees: true
+  note: 'level: easy; average rate of change is (f(6)-f(3))/3=(1296-81)/3=405; evaluating the listed expressions
+    selects A.'
+  ruling: null
+- item: bc-u8-average-value-t1e-003
+  rev: 1
+  hash: c57783ed8746109479f4693c447550b0acbec9768e5ff7210c152e5ea2e8325a
+  author: sonnet-5.6
+  solver: luna
+  given: d
+  agrees: true
+  note: 'level: medium; average value is integral divided by width 4, namely (216-8)/12=52/3; numerical
+    evaluation of the options selects C.'
+  ruling: null
+- item: bc-u8-average-value-t1e-032
+  rev: 1
+  hash: ecaa2017597c65aabc3a38123474b268e66571200cdc40b111d196db5d295ac5
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: easy; change means endpoint difference f(5)-f(1)=25-1=24, which matches C when the choices
+    are evaluated.'
+  ruling: null
+- item: bc-u8-average-value-t1m-009
+  rev: 1
+  hash: 1fcdb09c499fdc66bb11e61be7e5f07ceb39231e96693a5508db5762a9d888b1
+  author: sonnet-5.6
+  solver: luna
+  given: '3'
+  agrees: true
+  note: 'level: medium; average of x-6 on [0,b] is b/2-6, which equals -9/2 at b=3; same setup as t1m-035
+    with changed constants.'
+  ruling: null
+- item: bc-u8-average-value-s01
+  rev: 1
+  hash: c719226af1f3108cb485aea951f01eb6e921e4ba99ff0c6f42cb440b0791b43f
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: easy; the integral divided by interval length is the average temperature over the full
+    10 minutes; endpoint values need not have that mean.'
+  ruling: null
+- item: bc-u8-average-value-s06
+  rev: 1
+  hash: 72b08b54e11fb71a0bd16febe84a58f63dadbf222b3a9aa6cb86c4d2c5843ea1
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium; continuity and strict increase put the interval average strictly between endpoint
+    values; the average need not be at the midpoint.'
+  ruling: null
