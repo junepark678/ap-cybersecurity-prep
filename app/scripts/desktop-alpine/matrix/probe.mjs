@@ -33,12 +33,11 @@ const APPIMAGE = env.APPIMAGE_FILE;
 const KIT = env.KIT ?? '/kit';
 const OUT = env.OUT ?? '/out';
 const SESSION = env.SESSION_KIND ?? 'x11';   // x11 | wayland
-const RENDERER = env.PRACTICE_EXAM_RENDERER ?? '';
 const TITLE = 'Practice Exam';
 const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 const now = () => Number(process.hrtime.bigint() / 1000000n);
 
-const result = { distro: env.DISTRO, session: SESSION, renderer: RENDERER || 'default', checks: {}, timings: {}, notes: [] };
+const result = { distro: env.DISTRO, session: SESSION, checks: {}, timings: {}, notes: [] };
 const check = (name, pass, detail) => {
   result.checks[name] = { pass: Boolean(pass), ...(detail === undefined ? {} : { detail }) };
   console.log(`${pass ? 'ok  ' : 'FAIL'} ${name}${detail === undefined ? '' : ' ' + JSON.stringify(detail)}`);
@@ -255,11 +254,6 @@ async function userLaunch() {
       ['practice-exam', 'WebKitNetworkPr', 'WebKitWebProces'].every((name) => audit.processes.includes(name)), audit.processes);
     check('processes: no host library or executable code is mapped', audit.foreignCode.length === 0 && audit.mappedFiles > 100,
       { mappedFiles: audit.mappedFiles, foreign: audit.foreignCode });
-    result.llvmpipeThreads = processes.map((proc) => {
-      let count = 0;
-      try { for (const task of readdirSync(`/proc/${proc.pid}/task`)) if (readFileSync(`/proc/${proc.pid}/task/${task}/comm`, 'utf8').includes('llvmpipe')) count += 1; } catch { /* gone */ }
-      return `${proc.comm}:${count}`;
-    });
     const environ = readFileSync(`/proc/${processes.find((p) => p.comm === 'practice-exam').pid}/environ`, 'latin1').split('\0');
     check('environment: no LD_LIBRARY_PATH or LD_PRELOAD is exported', !environ.some((line) => /^LD_(LIBRARY_PATH|PRELOAD)=/.test(line)));
 

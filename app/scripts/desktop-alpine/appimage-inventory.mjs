@@ -10,6 +10,8 @@ import { reviewedPackages } from './apk-policy.mjs';
 export const docDir = 'usr/share/doc/practice-exam';
 export const nativePath = 'usr/bin/practice-exam';
 export const target = 'x86_64-alpine-linux-musl';
+// The libraries build.sh writes itself in place of ones the app never runs.
+const standIn = /^usr\/lib\/libgallium-[0-9.]+\.so$/;
 
 export async function appImageInventory({ installed, bundle, report, lock, rust, runtime, runtimePolicy }) {
   const table = await readRegular(join(report, 'alpine-packages.tsv'));
@@ -81,7 +83,7 @@ export async function appImageInventory({ installed, bundle, report, lock, rust,
     const owner = owners.get(name);
     let component;
     if (owner === 'built' && name === nativePath) component = shell;
-    else if (owner === 'built' && built.has(name)) component = firstParty.name;
+    else if (owner === 'built' && (built.has(name) || standIn.test(name))) component = firstParty.name;
     else if (packages.has(owner)) component = 'library:apk:' + owner + '@' + packages.get(owner).version;
     assert.ok(component, 'unreviewed ELF: ' + name);
     assert.ok(!binaries.has(entry.hash) || binaries.get(entry.hash) === component, 'conflicting ELF owners: ' + name);

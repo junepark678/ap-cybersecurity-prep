@@ -13,6 +13,8 @@ _PACKAGE = "Practice_Exam-release-x86_64.AppImage"
 _RUNTIME_SHA = "617aa77314d57c8b8e4fae9c3f0b35af7b30d5529cb69e98f64f92510ed98a46"
 _SHELL = {"name": "practice-exam", "version": "0.1.0"}
 _SHELL_ID = f"cargo:{_SHELL['name']}@{_SHELL['version']}"
+# The libraries build.sh writes itself in place of ones the app never runs.
+_STAND_IN = re.compile(r"usr/lib/libgallium-[0-9.]+\.so")
 _NOTICES = "THIRD-PARTY-LICENSES.txt"
 _DOC = "usr/share/doc/practice-exam/"
 _APK_LOCK = Path(__file__).resolve().parents[2] / "app/scripts/desktop-alpine/apk.lock"
@@ -776,6 +778,8 @@ def _alpine(
                 "AppRun": "library:apcy-launcher",
                 "usr/lib/libapcy-relocate.so": "library:apcy-launcher",
             }.get(path)
+            if _STAND_IN.fullmatch(path):
+                expected = "library:apcy-launcher"
         else:
             expected = f"library:apk:{owner}@{packages[owner][0]}"
         _require(component == expected, f"wrong binary owner for {path}")

@@ -78,7 +78,8 @@ the known RUNPATH entries. The SPDX gate and locked Rust notice gate run
 before sealing the AppDir. Tests, the test driver and build tools remain
 outside the AppImage.
 
-CPU painting disables compositing and DMA-BUF. Setting
-`PRACTICE_EXAM_RENDERER=gl` selects bundled Mesa software compositing.
+CPU painting disables compositing and DMA-BUF. WebKit still links EGL and GL,
+which link Mesa's driver and LLVM, 236 MB that nothing runs: the build ships a
+stand-in for `libgallium` in their place, and the web view offers no WebGL.
 The [ADR amendment](../../../docs/decisions/0002-tauri-desktop-shell.md#amendment-2026-12-20-linux-only-alpine-appimage)
 records the runtime trade-offs and remaining release trials.

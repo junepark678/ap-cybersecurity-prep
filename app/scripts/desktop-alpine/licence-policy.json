@@ -9,16 +9,13 @@
     "MPL-2.0", "MPL-1.1"
   ],
   "exceptions": {
-    "GCC-exception-3.1": ["GPL-3.0-or-later"],
-    "LLVM-exception": ["Apache-2.0"]
+    "GCC-exception-3.1": ["GPL-3.0-or-later"]
   },
   "packages": {
     "libgcc": { "declared": "GPL-2.0-or-later AND LGPL-2.1-or-later", "applied": "GPL-3.0-or-later WITH GCC-exception-3.1", "basis": "GCC runtime library; Alpine's field is for the whole gcc source" },
     "libstdc++": { "declared": "GPL-2.0-or-later AND LGPL-2.1-or-later", "applied": "GPL-3.0-or-later WITH GCC-exception-3.1", "basis": "GCC runtime library" },
     "libatomic": { "declared": "GPL-2.0-or-later AND LGPL-2.1-or-later", "applied": "GPL-3.0-or-later WITH GCC-exception-3.1", "basis": "GCC runtime library" },
-    "llvm23-libs": { "declared": "Apache-2.0", "applied": "Apache-2.0 WITH LLVM-exception", "basis": "LLVM's licence; Alpine omits the exception" },
     "eudev-libs": { "declared": "GPL-2.0-or-later", "applied": "LGPL-2.1-or-later", "basis": "only libudev.so.1 is shipped; libudev is LGPL-2.1-or-later, the GPL parts are the daemon and tools" },
-    "libelf": { "declared": "GPL-3.0-or-later AND ( GPL-2.0-or-later OR LGPL-3.0-or-later )", "applied": "LGPL-3.0-or-later", "basis": "only libelf.so.1 is shipped; elfutils libraries are GPL-2.0-or-later OR LGPL-3.0-or-later, GPL-3.0-or-later covers the tools" },
     "libgcrypt": { "declared": "LGPL-2.1-or-later AND GPL-2.0-or-later", "applied": "LGPL-2.1-or-later", "basis": "only libgcrypt.so.20 is shipped; the GPL part is the tools and manual" },
     "libgpg-error": { "declared": "GPL-2.0-or-later AND LGPL-2.1-or-later", "applied": "LGPL-2.1-or-later", "basis": "only libgpg-error.so.0 is shipped; the GPL part is the tools" },
     "gst-plugins-base": { "declared": "GPL-2.0-or-later AND LGPL-2.0-or-later", "applied": "LGPL-2.0-or-later", "basis": "only the helper libraries WebKit links are shipped, no plugin and no tool" },

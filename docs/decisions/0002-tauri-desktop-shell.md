@@ -549,3 +549,9 @@ The user asked on 2026-12-25 for "an Android app" and to "make progress able to 
 - **Storage (section 4).** Mock attempts stay in `localStorage` under the rules above. The Trainer's log is files under `trainer/` in the app data directory, appended with `fsync` by our own commands, because an answer must survive a kill once the page shows it as saved. Section 4 (b) kept that door open. Neither store reads the other's data.
 - **Two instances.** Without a session bus two instances can run (section 4). They share one private log. `append` with an expected size detects the other's write, and the log then reads it before trying again (0010 section 3.6).
 - **Still no network.** No account, telemetry, remote scoring or update check. The app writes files into a folder; moving them between devices is another program's work.
+
+## Amendment (proposed) 2026-12-26: no Mesa driver in the AppImage
+
+- **D6, graphics.** CPU painting is the only mode; `PRACTICE_EXAM_RENDERER` is removed. The web view offers no WebGL.
+- **D13, size.** Alpine's `libEGL` and `libGL` link Mesa's driver (`libgallium`), which links LLVM. The build compiles a library with the driver's name and symbols, each returning 0, and ships it instead, so LLVM and SPIRV-Tools are not shipped either. No Alpine package is rebuilt or changed. The AppImage goes from 171 MB to 100 MB (at 128 KiB blocks).
+- **What would break.** Anything that needs a GL context ends the web process. WebGL is turned off for that reason. The launch matrix passes on X11 and on Plasma Wayland.

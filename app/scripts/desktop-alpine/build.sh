@@ -69,6 +69,21 @@ closure() {
   done
 }
 root() { ship "$1" "$2"; closure "$1"; }
+# stand_in LIB [gcc flags]: instead of a library the linker wants and the app
+# never runs, ship one with its name and symbols whose functions return 0.
+# It is put in place first, so closure() does not follow what LIB itself needs.
+stand_in() {
+  lib=$1; name=${lib##*/}; shift
+  readelf -W --dyn-syms "$lib" | awk '$7 != "UND" && ($5 == "GLOBAL" || $5 == "WEAK") {
+    split($8, v, "@")
+    if ($4 == "FUNC") print "long " v[1] "(void) { return 0; }"
+    else if ($4 == "TLS") print "__thread char " v[1] "[" $3 "];"
+    else if ($4 == "OBJECT" && $7 != "ABS") print "char " v[1] "[" $3 "];"
+  }' > "$WORK/stand-in.c"
+  gcc -Os -shared -fPIC -fno-builtin -Wl,-soname,"$name" "$@" -o "$A/usr/lib/$name" "$WORK/stand-in.c"
+  strip "$A/usr/lib/$name"
+  printf 'usr/lib/%s\tbuilt\n' "$name" >> "$R/files.tsv"
+}
 
 say "loader, launcher, shim"
 ship /lib/ld-musl-x86_64.so.1 lib/ld-musl-x86_64.so.1
@@ -82,6 +97,11 @@ gcc -Os -static-pie -Wall -Wextra -Werror -DPROGRAM="\"$PROGRAM\"" -DICU_VERSION
 gcc -Os -shared -fPIC -Wall -Wextra -Werror -o "$A/usr/lib/libapcy-relocate.so" /spike/relocate.c
 strip "$A/AppRun" "$A/usr/lib/libapcy-relocate.so"
 printf 'AppRun\tbuilt\nusr/lib/libapcy-relocate.so\tbuilt\netc/ld-musl-x86_64.path\tbuilt\n' >> "$R/files.tsv"
+
+say "stand-ins"
+# libgstgl makes WebKit link libEGL and libGL, and Alpine's link Mesa's driver,
+# which links LLVM: 236 MB that a page painted on the CPU never runs.
+stand_in /usr/lib/libgallium-*.so -Wl,--default-symver
 
 say "program, WebKit helpers and modules"
 root "$BIN" usr/bin/$PROGRAM
@@ -108,14 +128,8 @@ root /usr/lib/gtk-3.0/3.0.0/printbackends/libprintbackend-file.so usr/lib/gtk-3.
 # No GIO module is shipped: the app has no network, proxy or dconf use.
 mkdir -p "$A/usr/lib/gio/modules" "$A/usr/lib/gstreamer-1.0"
 
-# Mesa: libwebkit2gtk needs libgstgl, which needs libEGL and libGL, which on
-# Alpine link libgallium and LLVM directly. They are already in the closure;
-# add the two modules Mesa opens by path so the gl renderer works too.
+# WebKit opens these by name; no Mesa driver is behind them (see "stand-ins").
 for n in libEGL.so.1 libGLESv2.so.2 libgbm.so.1; do root "/usr/lib/$n" "usr/lib/$n"; done
-root "$(readlink -f /usr/lib/dri/swrast_dri.so)" usr/lib/dri/swrast_dri.so
-for f in /usr/lib/gbm/*.so; do root "$f" "${f#/}"; done
-# Mesa's option defaults, so the host's /usr/share/drirc.d is never read.
-ship /usr/share/drirc.d/00-mesa-defaults.conf usr/share/drirc.d/00-mesa-defaults.conf
 
 say "data"
 ship "/usr/share/icu/$ICU/$(ls /usr/share/icu/$ICU | grep '\.dat$' | head -1)" \
@@ -187,12 +201,12 @@ if "$A/lib/ld-musl-x86_64.so.1" --library-path "$A/usr/lib" "$WORK/ctl" 2> "$R/n
   echo "negative control failed: $ctl was loaded from the host" >&2; exit 1
 fi
 cat "$R/negative-control.txt"
-# 3. RPATH/RUNPATH: Alpine's bytes are shipped unmodified, so the two known
-#    entries stay. They are searched only after --library-path, and check 1
+# 3. RPATH/RUNPATH: Alpine's bytes are shipped unmodified, so the known
+#    entry stays. It is searched only after --library-path, and check 1
 #    proves nothing is left for them to find. Anything new fails the build.
 scanelf -qRF '%r#F %F' "$A" | sed "s|$A/||" | awk '$1 != "-" && $1 != ""' | sort > "$R/runpath.txt"
 cat "$R/runpath.txt"
-printf '%s\n' '/usr/lib usr/lib/libsqlite3.so.0' '/usr/lib/llvm23 usr/lib/libLLVM.so.23.1' | sort | cmp - "$R/runpath.txt"
+printf '%s\n' '/usr/lib usr/lib/libsqlite3.so.0' | cmp - "$R/runpath.txt"
 scanelf -qRF '%i#F' "$A" | sort | uniq -c
 file "$A/AppRun"
 # 4. Every file taken from a package is byte-identical to what apk installed
