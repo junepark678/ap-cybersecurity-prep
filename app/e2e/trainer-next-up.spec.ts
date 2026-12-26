@@ -314,6 +314,69 @@ test('the first page of a new learner leads into it', async ({ page, appUrl }) =
   // What nobody has touched is still there, and is not the first page again.
   await page.goto(address(appUrl, 'phone'));
   await question(page);
+  await expect(notice(page), 'who began with it is not told that it is on').not.toContainText(nextText.news);
+  await expect(notice(page)).not.toContainText(programNames.bc);
+});
+
+for (const [host, width, height] of [['phone', 360, 640], ['phone', 412, 915], ['desk', 1440, 900]] as const) {
+  test(`the first page has the switch, also after a look at the first question: ${host} ${width}x${height}`, async ({ page, appUrl, shot }) => {
+    await page.setViewportSize({ width, height });
+    await device(page, { files: [], kept: host === 'desk' ? { 'apcy:opens-in-trainer': '1' } : {} });
+    await page.goto(address(appUrl, host));
+    if (host === 'desk') {
+      await expect(page.getByText(goalsText.lead)).toBeVisible();
+      await expect(move(page)).not.toBeChecked();
+      await expect(move(page)).toHaveAccessibleDescription(nextText.about);
+      await move(page).focus();
+      await page.keyboard.press('Space');
+      await expect(move(page)).toBeFocused();
+    }
+    await expect(page.getByText(nextText.lead)).toBeVisible();
+    await expect(move(page)).toBeChecked();
+    await expectFits(page);
+    await shot(`next-up-first-page-${width}x${height}`, 'viewport');
+    await button(page, `${nextText.start} ${nextText.startHolds}`).click();
+    await question(page);
+
+    await move(page).click();
+    await expect(page.getByText(goalsText.lead)).toBeVisible();
+    await expect(move(page)).not.toBeChecked();
+    await expect(move(page)).toBeInViewport({ ratio: 1 });
+    await expectFits(page);
+    await shot(`next-up-first-page-off-${width}x${height}`, 'viewport');
+    await move(page).click();
+    await expect(move(page)).toBeChecked();
+    await button(page, `${nextText.start} ${nextText.startHolds}`).click();
+    await question(page);
+    expect(await own(page, 'set_start')).toHaveLength(0);
+  });
+}
+
+test('with nothing left of the chosen skills it says so and leads to the grid', async ({ page, appUrl, shot }) => {
+  test.setTimeout(60_000);
+  await page.setViewportSize({ width: 412, height: 915 });
+  await device(page, { kept: about('sat-rw-i-01') });
+  await page.goto(address(appUrl, 'phone'));
+  const dry = page.getByText(nextText.noneLeft);
+  // Its three questions are flagged one after the other.
+  for (let n = 0; n < 3; n++) {
+    await question(page);
+    await enter(page);
+    await check(page);
+    await button(page, setText.flag).click();
+    await page.getByRole('button', { name: setText.flagReasons.unclear }).or(page.getByRole('radio', { name: setText.flagReasons.unclear })).first().click();
+    await page.waitForTimeout(SETTLED);
+    await primary(page).click();
+    await expect(verdict(page)).toHaveCount(0);
+  }
+  await expect(dry).toBeVisible();
+  await shot('next-up-nothing-left-412x915', 'viewport');
+  await expect(button(page, startText.openSettings)).toHaveCount(0);
+  await button(page, chooseText.title).click();
+  await expect(title(page)).toHaveText(chooseText.title);
+  await button(page, chooseText.all).click();
+  await page.goBack();
+  await question(page);
 });
 
 test('twenty questions are of the chosen program, after a restart and on the other device too', async ({ page, context, appUrl }) => {

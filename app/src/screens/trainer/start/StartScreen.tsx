@@ -1,4 +1,4 @@
-import type { ComponentChildren } from 'preact';
+import type { ComponentChildren, Ref } from 'preact';
 import { useLayoutEffect, useRef } from 'preact/hooks';
 import { useRadioFocus } from '../../../components/focus';
 import { classes } from '../../../components/state';
@@ -38,6 +38,11 @@ export interface StartScreenProps {
 
 const LISTED = 5;
 const ABOUT = 'next-up-about';
+/** The switch of Next up in the row of the heading, and under it what it does while it is off. */
+export const switchHead = (on: boolean, onSwitch: (on: boolean) => void, move?: Ref<HTMLInputElement>) => ({
+  trailing: <NextSwitch on={on} switchRef={move} about={on ? undefined : ABOUT} onChange={onSwitch} />,
+  under: on ? null : <p class="TrainerStart__about" id={ABOUT}>{nextText.about}</p>,
+});
 const LENGTH_GROUP = 'trainer-set-length';
 
 export function SetButton({ words, onClick }: { words: ActionWords; onClick: () => void }) {
@@ -69,11 +74,8 @@ export function StartScreen({ state, index, open, now, minutes, choice = EVERYTH
   const move = useRef<HTMLInputElement>(null);
   useLayoutEffect(() => { if (switched) move.current?.focus({ preventScroll: true }); }, []);
 
+  const head = onSwitch ? switchHead(false, onSwitch, move) : {};
   // Nothing to tap yet: Continue would come up where Start had just been.
-  const head = onSwitch ? {
-    trailing: <NextSwitch on={false} switchRef={move} about={ABOUT} onChange={onSwitch} />,
-    under: <p class="TrainerStart__about" id={ABOUT}>{nextText.about}</p>,
-  } : {};
   if (open === undefined) return <Page title={trainerText.area} class="TrainerStart" {...head} notice={notice} />;
   return <Page title={trainerText.area} class="TrainerStart" {...head} notice={notice} action={<>
     {open ? <div class="SetBlock SetBlock--main" aria-busy={resuming}>

@@ -210,7 +210,6 @@ export function TrainerHost({ onHome, byItself = false, saveFile, mocks, open = 
       : backend === 'failed' ? message(trainerText.openFailed, <Button variant="primary" onClick={attempt}>{trainerText.tryAgain}</Button>)
       : place === 'start' || place === 'set' || isSheetPlace(place) ? !index || !backend.sets ? message(trainerText.noQuestions)
         : place === 'start' ? <>
-          {nextOn && backend.device ? <Awake device={backend.device} /> : null}
           <Start key={place} backend={backend} index={index} items={items!} sets={backend.sets} nav={nav} mocks={mocks} asked={asked.current} quiet={!arrived.current} />
         </>
         : <>
@@ -456,21 +455,23 @@ function Start({ backend, index, items, sets, nav, mocks, asked, quiet }: {
       mocks={finished.filter(attempt => !used.has(attempt)).length} notice={notice}
       // What the page asks about has its answer once goals have arrived, also when it is their arrival that closes the page.
       onSave={async change => { if (!hasPrefs(log.lines())) await log.append(change); }}
-      nextUp={on}
+      nextUp={on} onSwitch={next ? to => { void turn(to); } : undefined}
       onStart={save => go(on ? async () => {
         try {
           await save();
           await next!.up.open(nextSet(fold(log.lines(), index), index, log.lines(), choices));
+          // Who begins with it need not be told later that it is on.
+          next!.device.news();
           setVersion(value => value + 1);
         } catch { setFailed('changeFailed'); }
       } : () => begin(async () => { await save(); await sets.retry(); return sets.start(nextSet(fold(log.lines(), index), index, log.lines(), choices, chosen === null ? {} : { minutes: chosen })); }))}
       onPlacement={(program, save) => go(() => begin(async () => { await save(); return program ? openPlacement(backend, program) : true; }, program ? 'set' : 'placement'))}
       onOpen={place => place === 'join' ? join() : nav.go(place)} />;
   }
-  if (on) return <NextUpPage nextUp={next!.up} index={index} pack={backend.pack} items={items} choice={nextSet(state, index, log.lines(), choices)} words={choiceWords(choice, index)}
+  if (on) return <>{backend.device ? <Awake device={backend.device} /> : null}<NextUpPage nextUp={next!.up} index={index} pack={backend.pack} items={items} choice={nextSet(state, index, log.lines(), choices)} words={choiceWords(choice, index)}
     notice={<>{stays ? <Notice>{nextText.unsavedSwitch}</Notice> : null}{notice}</>}
     news={news ? <Notice icon="check" action={nextText.newsOff} onAction={() => { void turn(false); }}>{nextText.news}</Notice> : added} today={() => todayWords(log.lines(), clock())} empty={emptyWords(state, index)} switched={switched.current} quiet={quiet} onChoose={() => nav.go('choose')} onFlag={log.append.bind(log)} onTrap={(skill, trap) => nav.go(`trap/${skill}/${trap}`)}
-    onSwitchOff={() => { void turn(false); }} onOther={() => go(resume)} onSettings={() => nav.go('settings')} />;
+    onSwitchOff={() => { void turn(false); }} onOther={() => go(resume)} onSettings={() => nav.go('settings')} /></>;
   return <StartScreen state={state} index={index} open={open} now={now} minutes={minutes} notice={notice} resuming={resuming}
     choice={choice} choiceWords={choiceWords(choice, index)} onChoose={() => nav.go('choose')} switched={switched.current} onSwitch={next ? () => { void turn(true); } : undefined}
     onMinutes={choose} onStart={() => go(start)} onContinue={() => go(resume)} onSettings={() => nav.go('settings')} />;

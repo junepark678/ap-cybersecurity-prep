@@ -314,6 +314,7 @@ come first.
 | This question could not be loaded. Your progress is safe. | Press **Try again**. If it stays, press **Another question**, or **Leave** and start a new set. |
 | This question is not in this version of the app. | Press **Next**: another question comes. The missing one came from a pack that is gone, or from another version. |
 | The pack with your last question has not loaded yet. This is another question. | Nothing. Go on with this one. |
+| Nothing is left of the skills you chose. | You have flagged their last question. Press **Choose skills** and choose others, or **All skills**. |
 | Next up stays on until your answer is saved. | Free some space, then press **Try again**. After that, move the switch. |
 | This question is not in this version of the app. Leave, and start a new set. | Do that. The question came from a pack that is gone, or from another version. |
 | Your sets now include …, more often until it has caught up. | At first up to two questions in three come from this program, also when skills of another are due. Keep it, or press **Turn it off**. **Settings** switches it on again. |

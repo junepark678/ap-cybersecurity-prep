@@ -32,6 +32,8 @@ export const nextText = {
   today: '{count} today, {right} right',
   todayCount: '{count} today',
 
+  /** In place of a question, when the choice has none left. */
+  noneLeft: 'Nothing is left of the skills you chose.',
   packMissing: 'The pack with your last question has not loaded yet. This is another question.',
   missing: 'This question is not in this version of the app.',
   unsavedSwitch: 'Next up stays on until your answer is saved.',

@@ -1,6 +1,7 @@
 import type { ComponentChildren } from 'preact';
 import { useLayoutEffect, useRef, useState } from 'preact/hooks';
 import { fill, trainerText } from '../../../text/trainer';
+import { chooseText } from '../../../text/trainer-choose';
 import { nextText } from '../../../text/trainer-next';
 import { setText } from '../../../text/trainer-set';
 import { startText } from '../../../text/trainer-start';
@@ -9,6 +10,7 @@ import type { OpenSet, TrainerIndex } from '../../../trainer/types';
 import { Button, Notice, Page } from '../layout';
 import { useLate, useSetView } from '../set/hooks';
 import { SetScreen, type SetScreenProps } from '../set/SetScreen';
+import { isEverything } from '../start/next';
 import { ChoiceButton, NextSwitch } from './NextBar';
 import { PiecePage } from './PiecePage';
 
@@ -78,9 +80,11 @@ export function NextUpPage({ nextUp, index, pack, items, choice: given, words: n
     {other ? <Notice icon="check" action={startText.resume} onAction={onOther}>{otherWords(other, index)}</Notice> : null}
   </>;
   if (piece) return <PiecePage key={piece.skill} nextUp={nextUp} piece={piece} index={index} pack={pack} quiet={quiet && opened.current === null} bar={bar} notice={said} />;
+  // The choice ran dry, and not the bank: the way out is another choice.
+  const dry = !!onChoose && !isEverything(choice);
   if (!asks) return <Page title={trainerText.area} bar={bar} class="TrainerNext" notice={said}
-    action={ready ? <Button variant="primary" onClick={onSettings}>{startText.openSettings}</Button> : null}>
-    {ready ? <p>{empty}</p> : loading ? <p>{setText.loading}</p> : null}
+    action={ready ? <Button variant="primary" onClick={dry ? onChoose : onSettings}>{dry ? chooseText.title : startText.openSettings}</Button> : null}>
+    {ready ? <p>{dry ? nextText.noneLeft : empty}</p> : loading ? <p>{setText.loading}</p> : null}
   </Page>;
   return <SetScreen sets={nextUp.sets} index={index} pack={pack} items={items} onFlag={onFlag} onTrap={onTrap} onEnd={() => {}} onLeave={() => {}} intercept={() => () => {}}
     flow={{ quiet: quiet && question === opened.current, bar, notice: said, coming: nextUp.coming, reads: () => nextUp.piece() !== null, today, onPass: () => { void nextUp.pass(); } }} />;
