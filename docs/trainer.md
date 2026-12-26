@@ -338,7 +338,7 @@ questions or what you have reset.
   **Level** is the one asked most. **All answers** counts every answer, old ones
   too, and those of mock exams.
 
-The page of a skill has these numbers for the skill alone. It does not say
+The page of a skill has its levels, its time and its mistakes. It does not say
 whether you got better at it: one skill gets only a few new questions in 4
 weeks.
 
