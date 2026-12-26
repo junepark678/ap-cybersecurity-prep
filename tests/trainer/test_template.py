@@ -613,6 +613,51 @@ def test_the_cache_returns_the_same_items(tmp_path):
     assert canonical_json(variants("cy-5-4", cache=cache)) == canonical_json(first)
 
 
+@pytest.mark.parametrize(
+    "damage",
+    [
+        lambda whole: b"",
+        lambda whole: whole[: len(whole) // 2],
+        lambda whole: whole.replace(b"Evaluate.", b"Evaluate!"),
+        lambda whole: b"0" * 64 + whole[64:],  # says it is the result of something else
+    ],
+    ids=["empty", "cut short", "altered", "misnamed"],
+)
+def test_a_damaged_kept_file_is_proved_again(tmp_path, damage):
+    root, cache = module(tmp_path), tmp_path / "cache"
+    first = variants("bc-u2-basic-rules", root=root, cache=cache, processes=1)
+    (stored,) = cache.iterdir()
+    whole = stored.read_bytes()
+    stored.write_bytes(damage(whole))
+    again = variants("bc-u2-basic-rules", root=root, cache=cache, processes=1)
+    assert canonical_json(again) == canonical_json(first) and stored.read_bytes() == whole
+
+
+def test_another_package_version_is_not_answered_from_the_cache(tmp_path, monkeypatch):
+    root, cache = module(tmp_path), tmp_path / "cache"
+    lock = tmp_path / "uv.lock"
+    monkeypatch.setattr(engine, "LOCKFILE", lock)
+    for version in ("1.0", "1.1"):
+        lock.write_text(f'name = "mpmath"\nversion = "{version}"\n')
+        variants("bc-u2-basic-rules", root=root, cache=cache, processes=1)
+    assert len(list(cache.iterdir())) == 2
+
+
+def test_a_template_may_not_read_what_the_name_of_its_proof_leaves_out(tmp_path):
+    peek = """
+    def solve(q, honest=solve):
+        from apcy.trainer import template
+        open(template.ROOT / "pyproject.toml").close()
+        return honest(q)
+
+    TEMPLATES = [Template("t1", 1, ("easy",), draw, solve)]
+    """
+    cache = tmp_path / "cache"
+    built = engine.build(root=module(tmp_path, peek), cache=cache, processes=1)
+    assert "reads pyproject.toml, which the name of its proof leaves out" in str(built.failures[-1])
+    assert not list(cache.glob("*.proof"))
+
+
 def test_a_build_waits_for_one_that_is_filling_the_same_cache(tmp_path):
     root, cache, done = module(tmp_path), tmp_path / "cache", []
     second = threading.Thread(
