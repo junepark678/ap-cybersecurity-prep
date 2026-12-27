@@ -1,16 +1,19 @@
 #!/usr/bin/env bash
-# Proves that Trainer progress syncs between a phone and a desktop through Syncthing (#540), and runs the release
-# acceptance's steps on the same two apps (#559).
-# Usage: ANDROID_SERIAL=emulator-5554 tools/trainer-sync-proof.sh BUILDS SYNCTHING_APK [STEP...]
-#   BUILDS         a folder with app-x86_64-dev.apk and Practice_Exam-dev-x86_64.AppImage, and, to time the folder
-#                  as shipped, one signed trainer-*-x86_64.apk. The steps update and no-network also need
-#                  Practice_Exam-release-x86_64.AppImage, and update the previous release in BUILDS/previous:
-#                  a signed trainer-*-x86_64.apk, its Practice_Exam-release-x86_64.AppImage and, where its
-#                  WebKit is another one, the smoke kit of its build as previous/kit
-#   SYNCTHING_APK  Syncthing-Fork 2.2.0.2 for x86_64, from its GitHub release (docs/verification/trainer-sync.md)
-#   STEP           offline concurrent kill-apps kill-syncthing reboot folder-deleted reinstall copy clock revoke
-#                  conflict saf-time two-weeks update no-network; all of them without one
-# APCY_SYNC_WORK is where a run keeps its logs and screenshots. The app and Syncthing-Fork on the emulator are removed.
+# Proves that Trainer progress is the same on a phone and a desktop that share a folder (#540, #713), and runs the
+# steps of the release acceptance that need both (#559).
+# Usage: ANDROID_SERIAL=emulator-5554 tools/trainer-sync-proof.sh [OPTION...] APK APPIMAGE BANK [STEP...]
+#   APK, APPIMAGE  the two builds, for x86_64
+#   BANK           the folder of the compiled question bank that both hold (index.js and packs/)
+#   STEP           offline concurrent kill-apps folder-deleted reinstall clock revoke two-weeks, and with --syncthing
+#                  kill-syncthing reboot copy conflict saf-time, and with a release AppImage no-network and update; all
+#                  that the options allow without one
+#   --release               both are the signed release builds, not development ones
+#   --kit DIR               the smoke kit of the AppImage's build (the desktop cache's out/kit without it)
+#   --syncthing APK         a real Syncthing on both sides: Syncthing-Fork 2.2.0.2 for x86_64, from its GitHub release
+#                           (docs/verification/trainer-sync.md). Without it this run copies what changed between two
+#                           plain folders itself.
+#   --previous APPIMAGE DIR the release before, for the step update, and its smoke kit
+# APCY_SYNC_WORK is where a run keeps its logs and screenshots. The app on the emulator is removed.
 set -euo pipefail
 
 ROOT=$(git -C "$(dirname "$0")" rev-parse --show-toplevel)
@@ -24,16 +27,28 @@ ANDROID_HOME=${ANDROID_HOME:-$HOME/Android/Sdk}
 export ANDROID_HOME
 
 die() { echo "trainer-sync-proof: $*" >&2; exit 2; }
-[ $# -ge 2 ] || die "usage: tools/trainer-sync-proof.sh BUILDS SYNCTHING_APK [STEP...]"
-BUILDS=$(realpath "$1")
-SYNCTHING_APK=$(realpath "$2")
-shift 2
+RELEASE='' SYNCTHING_APK='' OLD='' OLD_KIT=''
+while [[ "${1:-}" == --* ]]; do
+  case $1 in
+    --release) RELEASE=1; shift ;;
+    --kit) KIT=$2; shift 2 ;;
+    --syncthing) SYNCTHING_APK=$(realpath "$2"); shift 2 ;;
+    --previous) OLD=$(realpath "$2"); OLD_KIT=$(realpath "$3"); shift 3 ;;
+    *) die "no option $1" ;;
+  esac
+done
+[ $# -ge 3 ] || die "usage: tools/trainer-sync-proof.sh [OPTION...] APK APPIMAGE BANK [STEP...]"
+APK=$(realpath "$1") APPIMAGE=$(realpath "$2") BANK=$(realpath "$3")
+shift 3
 [[ "${ANDROID_SERIAL:-}" =~ ^emulator-[0-9]+$ ]] || die "set ANDROID_SERIAL to an apcy_ emulator"
-for tool in node podman syncthing sha256sum flock timeout; do command -v "$tool" >/dev/null || die "$tool is missing"; done
-for file in "$BUILDS/app-x86_64-dev.apk" "$BUILDS/Practice_Exam-dev-x86_64.AppImage" "$KIT/webdriver" "$ANDROID_HOME/platform-tools/adb"; do
+for tool in node podman sha256sum flock timeout; do command -v "$tool" >/dev/null || die "$tool is missing"; done
+for file in "$APK" "$APPIMAGE" "$BANK/index.js" "$KIT/webdriver" "$ANDROID_HOME/platform-tools/adb" ${OLD:+"$OLD" "$OLD_KIT/webdriver"}; do
   [ -e "$file" ] || die "$file is missing"
 done
-echo "$APK_SHA  $SYNCTHING_APK" | sha256sum -c --quiet - || die "that is not the Syncthing-Fork this was written for"
+if [ -n "$SYNCTHING_APK" ]; then
+  command -v syncthing >/dev/null || die "syncthing is missing"
+  echo "$APK_SHA  $SYNCTHING_APK" | sha256sum -c --quiet - || die "that is not the Syncthing-Fork this was written for"
+fi
 podman image exists "$IMAGE" || die "no image $IMAGE: build it with tools/desktop-linux.sh"
 [ -d "$ROOT/app/node_modules/esbuild" ] || die "run pnpm install --frozen-lockfile in app/"
 
@@ -42,45 +57,30 @@ podman image exists "$IMAGE" || die "no image $IMAGE: build it with tools/deskto
 mkdir -p "$WORK" "$(dirname "$LOCK")"
 RUN=$(mktemp -d "$(realpath "$WORK")/run.XXXXXXXX")
 trap 'rm -rf "$RUN/scratch"' EXIT
-mkdir -p "$RUN/scratch/appimage" "$RUN/out"
+mkdir -p "$RUN/scratch" "$RUN/out"
 # The AppImage unpacks itself where it has no network and sees nothing else.
 unpack() {
   mkdir -p "$2"
   podman run --rm --pull=never --network=none -v "$1:/in.AppImage:ro" -v "$2:/work" -w /work "$IMAGE" /in.AppImage --appimage-extract >/dev/null
 }
-unpack "$BUILDS/Practice_Exam-dev-x86_64.AppImage" "$RUN/scratch/appimage"
-one_apk() {
-  local found=("$1"/trainer-*-x86_64.apk)
-  [ -e "${found[0]}" ] || return 0
-  [ ${#found[@]} -eq 1 ] || die "more than one release APK in $1"
-  echo "${found[0]}"
-}
-FILES=(app-x86_64-dev.apk Practice_Exam-dev-x86_64.AppImage)
+unpack "$APPIMAGE" "$RUN/scratch/appimage"
+APPDIR=$RUN/scratch/appimage/squashfs-root
+FILES=("$APK" "$APPIMAGE")
 MORE=()
-RELEASE=$(one_apk "$BUILDS")
-[ -z "$RELEASE" ] || { FILES+=("${RELEASE#"$BUILDS/"}"); MORE+=(--release-apk "$RELEASE"); }
-if [ -e "$BUILDS/Practice_Exam-release-x86_64.AppImage" ]; then
-  unpack "$BUILDS/Practice_Exam-release-x86_64.AppImage" "$RUN/scratch/release"
-  FILES+=(Practice_Exam-release-x86_64.AppImage)
-  MORE+=(--release-appdir "$RUN/scratch/release/squashfs-root")
+[ -z "$RELEASE" ] || MORE+=(--release --release-apk "$APK" --release-appdir "$APPDIR")
+[ -z "$SYNCTHING_APK" ] || MORE+=(--syncthing-apk "$SYNCTHING_APK")
+if [ -n "$OLD" ]; then
+  unpack "$OLD" "$RUN/scratch/previous"
+  FILES+=("$OLD")
+  MORE+=(--previous-appdir "$RUN/scratch/previous/squashfs-root" --previous-kit "$OLD_KIT")
 fi
-OLD=$BUILDS/previous
-if [ -e "$OLD/Practice_Exam-release-x86_64.AppImage" ]; then
-  OLD_APK=$(one_apk "$OLD")
-  [ -n "$OLD_APK" ] || die "no signed APK in $OLD"
-  unpack "$OLD/Practice_Exam-release-x86_64.AppImage" "$RUN/scratch/previous"
-  OLD_KIT=$KIT
-  [ ! -d "$OLD/kit" ] || OLD_KIT=$OLD/kit
-  FILES+=(previous/Practice_Exam-release-x86_64.AppImage "${OLD_APK#"$BUILDS/"}")
-  MORE+=(--previous-appdir "$RUN/scratch/previous/squashfs-root" --previous-apk "$OLD_APK" --previous-kit "$OLD_KIT")
-fi
-( cd "$BUILDS" && sha256sum "${FILES[@]}" ) | tee "$RUN/out/builds.sha256"
+sha256sum "${FILES[@]}" | sed 's| .*/|  |' | tee "$RUN/out/builds.sha256"
 echo "logs and screenshots: $RUN/out"
 
 exec 8>"$LOCK"
 flock 8
-node "$ROOT/app/desktop-smoke/trainer-sync.mjs" --apk "$BUILDS/app-x86_64-dev.apk" --appdir "$RUN/scratch/appimage/squashfs-root" \
-  "${MORE[@]}" --kit "$KIT" --image "$IMAGE" --syncthing-apk "$SYNCTHING_APK" --scratch "$RUN/scratch" --out "$RUN/out" "$@" 8>&- &
+node "$ROOT/app/desktop-smoke/trainer-sync.mjs" --apk "$APK" --appdir "$APPDIR" --bank "$BANK" \
+  "${MORE[@]}" --kit "$KIT" --image "$IMAGE" --scratch "$RUN/scratch" --out "$RUN/out" "$@" 8>&- &
 NODE=$!
 # A signal to this script is passed on, and the lock and the scratch directory stay until the run has cleaned up.
 trap 'kill -TERM "$NODE" 2>/dev/null || true' HUP INT TERM
