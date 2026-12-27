@@ -38,7 +38,9 @@ html.Phone body { overflow-x: clip; background: none; }
 
 .PhoneDoc {
   box-sizing: border-box;
-  padding: 4px calc(20px + var(--phone-inset-right, 0px)) calc(24px + var(--phone-inset-bottom, 0px)) calc(20px + var(--phone-inset-left, 0px));
+  /* The edge of every page of the phone: the native ones have it in dp. */
+  --phone-edge: 16px;
+  padding: 4px calc(var(--phone-edge) + var(--phone-inset-right, 0px)) calc(24px + var(--phone-inset-bottom, 0px)) calc(var(--phone-edge) + var(--phone-inset-left, 0px));
   color: var(--md-on-surface);
   font: 400 16px/24px var(--font-ui);
   overflow-wrap: anywhere;
