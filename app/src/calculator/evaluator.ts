@@ -71,7 +71,7 @@ export function* evaluateRow(row: AnalyzedRow, ctx: EvalContext): Generator<void
     if (parsed.kind === 'parametric' || parsed.kind === 'polar' || parsed.kind === 'sequence') {
       spend(ctx, parsed.span);
       yield;
-      const what = parsed.kind === 'parametric' ? 'a path' : parsed.kind === 'polar' ? 'a path' : 'a sequence';
+      const what = parsed.kind === 'sequence' ? 'a sequence' : 'a path';
       throw new CalcFailure('syntax', parsed.span, `${what} has no single value`);
     }
     // `+ 0` turns -0 into 0 so identical input always yields an identical (and printable) value.
@@ -138,6 +138,8 @@ type Task =
   /** The operand values of piece `index`'s condition are on the value stack: its value, or the next piece. */
   | { readonly kind: 'select'; readonly node: PiecewiseNode; readonly index: number; readonly scope: Scope };
 
+const visiting = (node: Node, scope: Scope): Task => ({ kind: 'visit', node, scope });
+
 /**
  * Evaluates a syntax tree, one bounded step at a time. Every task popped from the stack is its own step and
  * is followed by a yield, so callers can pause between any two: visiting a node (which also spends one unit of
@@ -157,7 +159,7 @@ type Task =
  * point (see `calculus`); how many of those can be active at once is bounded, so recursion stays shallow.
  */
 function* evaluateNode(root: Node, rootScope: Scope, ctx: EvalContext): Generator<void, number> {
-  const tasks: Task[] = [{ kind: 'visit', node: root, scope: rootScope }];
+  const tasks: Task[] = [visiting(root, rootScope)];
   const values: number[] = [];
   try {
     for (let task = tasks.pop(); task; task = tasks.pop()) {
@@ -203,10 +205,10 @@ function visit(node: Node, scope: Scope, tasks: Task[], values: number[], ctx: E
       return;
     case 'unary':
     case 'factorial':
-      tasks.push({ kind: 'apply', node, scope }, { kind: 'visit', node: node.operand, scope });
+      tasks.push({ kind: 'apply', node, scope }, visiting(node.operand, scope));
       return;
     case 'binary':
-      tasks.push({ kind: 'apply', node, scope }, { kind: 'visit', node: node.right, scope }, { kind: 'visit', node: node.left, scope });
+      tasks.push({ kind: 'apply', node, scope }, visiting(node.right, scope), visiting(node.left, scope));
       return;
     case 'piecewise':
       tasks.push({ kind: 'piece', node, index: 0, scope });
@@ -216,7 +218,7 @@ function visit(node: Node, scope: Scope, tasks: Task[], values: number[], ctx: E
       // The expression of a calculus call is not an operand: it is evaluated at each sample point instead. The same holds for the
       // term of a sum, and its index is a name, not a value.
       const firstOperand = isCalculus(node) ? 1 : isSum(node) ? 2 : 0;
-      for (let index = node.args.length - 1; index >= firstOperand; index -= 1) tasks.push({ kind: 'visit', node: node.args[index]!, scope });
+      for (let index = node.args.length - 1; index >= firstOperand; index -= 1) tasks.push(visiting(node.args[index]!, scope));
       return;
     }
   }
@@ -264,7 +266,7 @@ function* apply(node: Node, scope: Scope, tasks: Task[], values: number[], ctx: 
       const binding = ctx.bindingFor(node.name);
       if (binding?.kind === 'error') throw inherited(node.name, binding.failure, node.span);
       if (binding?.kind !== 'function') throw new CalcFailure('unknownName', node.nameSpan, `Unknown function '${node.name}'.`);
-      tasks.push({ kind: 'leave', call: node }, { kind: 'visit', node: binding.body, scope: { name: binding.parameter, value: args[0]!, parent: null } });
+      tasks.push({ kind: 'leave', call: node }, visiting(binding.body, { name: binding.parameter, value: args[0]!, parent: null }));
       return;
     }
     default:
@@ -296,12 +298,12 @@ function startPiece(node: PiecewiseNode, index: number, scope: Scope, tasks: Tas
   const piece = node.pieces[index];
   if (!piece) throw new CalcFailure('invalidDomain', node.span, 'no piece applies');
   if (!piece.condition) {
-    tasks.push({ kind: 'visit', node: piece.value, scope });
+    tasks.push(visiting(piece.value, scope));
     return;
   }
   tasks.push({ kind: 'select', node, index, scope });
   for (let operand = piece.condition.operands.length - 1; operand >= 0; operand -= 1) {
-    tasks.push({ kind: 'visit', node: piece.condition.operands[operand]!, scope });
+    tasks.push(visiting(piece.condition.operands[operand]!, scope));
   }
 }
 
@@ -309,8 +311,14 @@ function selectPiece(node: PiecewiseNode, index: number, scope: Scope, tasks: Ta
   const piece = node.pieces[index]!;
   const condition = piece.condition!;
   const operands = values.splice(values.length - condition.operands.length);
-  if (chainHolds(condition, operands)) tasks.push({ kind: 'visit', node: piece.value, scope });
+  if (chainHolds(condition, operands)) tasks.push(visiting(piece.value, scope));
   else tasks.push({ kind: 'piece', node, index: index + 1, scope });
+}
+
+/** One more expression inside another that is worked out again and again; `depth` goes back down when it is done. */
+function nest(node: CallNode, ctx: EvalContext): void {
+  if (ctx.nesting.depth >= LIMITS.maxCalculusDepth) throw new CalcFailure('limitExceeded', node.span, `at most ${LIMITS.maxCalculusDepth} deep`);
+  ctx.nesting.depth += 1;
 }
 
 /**
@@ -323,18 +331,15 @@ function* summation(node: CallNode, from: number, to: number, scope: Scope, ctx:
   const bound = (value: number, argument: number): void => {
     const span = node.args[argument]!.span;
     if (!Number.isInteger(value)) throw new CalcFailure('invalidDomain', span, 'whole bounds');
-    if (Math.abs(value) > LIMITS.maxIndex) throw new CalcFailure('limitExceeded', span, `bound too large`);
+    if (Math.abs(value) > LIMITS.maxIndex) throw new CalcFailure('limitExceeded', span, 'bound too large');
   };
   bound(from, 2);
   bound(to, 3);
   if (to - from + 1 > LIMITS.maxSumTerms) {
     throw new CalcFailure('limitExceeded', node.span, `at most ${LIMITS.maxSumTerms} terms`);
   }
-  if (ctx.nesting.depth >= LIMITS.maxCalculusDepth) {
-    throw new CalcFailure('limitExceeded', node.span, `at most ${LIMITS.maxCalculusDepth} deep`);
-  }
   const index = (node.args[1] as NameNode).name;
-  ctx.nesting.depth += 1;
+  nest(node, ctx);
   try {
     let total = 0;
     let error = 0;
@@ -359,10 +364,7 @@ function* summation(node: CallNode, from: number, to: number, scope: Scope, ctx:
  * active at once is bounded (`LIMITS.maxCalculusDepth`); beyond that the call fails with `limitExceeded`.
  */
 function* calculus(node: CallNode, operands: readonly number[], scope: Scope, ctx: EvalContext): Generator<void, number> {
-  if (ctx.nesting.depth >= LIMITS.maxCalculusDepth) {
-    throw new CalcFailure('limitExceeded', node.span, `at most ${LIMITS.maxCalculusDepth} deep`);
-  }
-  ctx.nesting.depth += 1;
+  nest(node, ctx);
   try {
     const sample: Sample = x => evaluateNode(node.args[0]!, { name: boundBy(node)!, value: x, parent: scope }, ctx);
     if (node.name === 'derivative') {

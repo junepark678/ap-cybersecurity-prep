@@ -22,14 +22,13 @@ const BP = { additive: 10, multiplicative: 20, prefix: 25, power: 30, postfix: 4
 
 interface Infix { readonly op: '+' | '-' | '*' | '/' | '^'; readonly left: number; readonly right: number; readonly implicit: boolean }
 
+const infix = (op: Infix['op'], left: number, right = left + 1, implicit = false): Infix => ({ op, left, right, implicit });
+
 const INFIX: Partial<Record<TokenKind, Infix>> = {
-  '+': { op: '+', left: BP.additive, right: BP.additive + 1, implicit: false },
-  '-': { op: '-', left: BP.additive, right: BP.additive + 1, implicit: false },
-  '*': { op: '*', left: BP.multiplicative, right: BP.multiplicative + 1, implicit: false },
-  '/': { op: '/', left: BP.multiplicative, right: BP.multiplicative + 1, implicit: false },
-  '^': { op: '^', left: BP.power, right: BP.power, implicit: false }
+  '+': infix('+', BP.additive), '-': infix('-', BP.additive), '*': infix('*', BP.multiplicative), '/': infix('/', BP.multiplicative),
+  '^': infix('^', BP.power, BP.power)
 };
-const IMPLICIT_MULTIPLICATION: Infix = { op: '*', left: BP.multiplicative, right: BP.multiplicative + 1, implicit: true };
+const IMPLICIT_MULTIPLICATION = infix('*', BP.multiplicative, undefined, true);
 
 /** Tokens that compare two expressions (#376). They bind looser than every arithmetic operator: `2x + 1 < y` compares a sum. */
 const COMPARISON: ReadonlySet<TokenKind> = new Set<TokenKind>(['<', '<=', '>', '>=', '=']);
@@ -58,6 +57,9 @@ export function parseRow(text: string, names?: Names): ParseOutcome {
   }
 }
 
+/** From the start of one part to the end of another. */
+const across = (first: { readonly span: Span }, last: { readonly span: Span }): Span => ({ start: first.span.start, end: last.span.end });
+
 /** Three digits with nothing between them and the comma before. */
 const THOUSAND = /^\d{3}(?:\.\d*)?$/;
 
@@ -81,7 +83,7 @@ function joinThousands(tokens: readonly Token[], names: Names, pair: boolean): r
     else if (token.kind === ',' && !parted[parted.length - 1] && before?.kind === 'number' && /^\d{1,3}(?:,\d{3})*$/.test(before.text)
       && next && THOUSAND.test(next.text) && before.span.end === token.span.start && token.span.end === next.span.start) {
       const text = `${before.text},${next.text}`;
-      joined[joined.length - 1] = { kind: 'number', text, span: { start: before.span.start, end: next.span.end }, value: Number(text.replace(/,/g, '')) };
+      joined[joined.length - 1] = { kind: 'number', text, span: across(before, next), value: Number(text.replace(/,/g, '')) };
       index += 1;
       continue;
     }
@@ -161,8 +163,7 @@ class RowParser {
           return { kind: 'polar', radius: expression, range, span: { start: head.nameSpan.start, end: (range ?? expression).span.end } };
         }
       }
-      const leftover = this.peek();
-      if (leftover.kind !== 'end') throw this.unexpected(leftover);
+      this.finished();
       return { ...head, expression };
     }
     const comparison = this.parseComparison(0);
@@ -170,8 +171,7 @@ class RowParser {
     if (comparison.ops.length > 1 && second?.kind === '=' && (first!.text === 'x' || first!.text === 'y')) {
       throw this.unexpected({ kind: comparison.ops[1]!, text: comparison.ops[1]!, span: comparison.opSpans[1]! });
     }
-    const leftover = this.peek();
-    if (leftover.kind !== 'end') throw this.unexpected(leftover);
+    this.finished();
     return comparison.ops.length ? { kind: 'relation', comparison } : { kind: 'expression', expression: comparison.operands[0]! };
   }
 
@@ -205,20 +205,18 @@ class RowParser {
     }
     const end = this.expect(')');
     const range = this.parseRange();
-    return { kind: 'parametric', x, y, range, span: { start: open.span.start, end: (range ?? { span: end.span }).span.end } };
+    return { kind: 'parametric', x, y, range, span: across(open, range ?? end) };
   }
 
   /** An optional `: <comparison>` after a path's expressions: the range of its parameter, read by the one grammar of comparisons. */
   private parseRange(): Comparison | null {
     if (this.peek().kind !== ':') {
-      const leftover = this.peek();
-      if (leftover.kind !== 'end') throw this.unexpected(leftover);
+      this.finished();
       return null;
     }
-    this.position += 1;
+    this.take();
     const range = this.parseComparison(0);
-    const leftover = this.peek();
-    if (leftover.kind !== 'end') throw this.unexpected(leftover);
+    this.finished();
     if (!range.ops.length) throw new CalcFailure('syntax', range.span, 'range expected');
     return range;
   }
@@ -234,12 +232,12 @@ class RowParser {
     const ops: ComparisonOp[] = [];
     const opSpans: Span[] = [];
     for (let token = this.peek(); COMPARISON.has(token.kind); token = this.peek()) {
-      this.position += 1;
+      this.take();
       ops.push(token.kind as ComparisonOp);
       opSpans.push(token.span);
       operands.push(this.parseExpression(0, depth));
     }
-    return { operands, ops, opSpans, span: { start: operands[0]!.span.start, end: operands[operands.length - 1]!.span.end } };
+    return { operands, ops, opSpans, span: across(operands[0]!, operands[operands.length - 1]!) };
   }
 
   /**
@@ -300,26 +298,23 @@ class RowParser {
     for (;;) {
       const token = this.peek();
       if (token.kind === '!') {
-        this.position += 1;
-        left = this.make({ type: 'factorial', operand: left, span: { start: left.span.start, end: token.span.end } });
+        this.take();
+        left = this.make({ type: 'factorial', operand: left, span: across(left, token) });
         continue;
       }
       if (token.kind === '%') {
         const last = this.tokens[this.position - 1]!.kind;
         if (last !== 'number' && last !== ')') throw this.unexpected(token);
-        this.position += 1;
+        this.take();
         const hundred = this.make<Node>({ type: 'number', value: 100, span: token.span });
-        left = this.make({ type: 'binary', op: '/', left, right: hundred, implicit: false, span: { start: left.span.start, end: token.span.end } });
+        left = this.make({ type: 'binary', op: '/', left, right: hundred, implicit: false, span: across(left, token) });
         continue;
       }
-      const infix = INFIX[token.kind] ?? (STARTS_OPERAND.has(token.kind) ? IMPLICIT_MULTIPLICATION : undefined);
-      if (!infix || infix.left < minimum) return left;
-      if (!infix.implicit) this.position += 1;
-      const right = this.parseExpression(infix.right, this.enter(depth, token));
-      left = this.make({
-        type: 'binary', op: infix.op, left, right, implicit: infix.implicit,
-        span: { start: left.span.start, end: right.span.end }
-      });
+      const next = INFIX[token.kind] ?? (STARTS_OPERAND.has(token.kind) ? IMPLICIT_MULTIPLICATION : undefined);
+      if (!next || next.left < minimum) return left;
+      if (!next.implicit) this.take();
+      const right = this.parseExpression(next.right, this.enter(depth, token));
+      left = this.make({ type: 'binary', op: next.op, left, right, implicit: next.implicit, span: across(left, right) });
     }
   }
 
@@ -337,7 +332,7 @@ class RowParser {
         const inner = this.parseExpression(0, this.enter(depth, token));
         const close = this.expect(')');
         // The group has no node of its own; the inner node's span widens to include the parentheses.
-        return { ...inner, span: { start: token.span.start, end: close.span.end } };
+        return { ...inner, span: across(token, close) };
       }
       case '{':
         return this.parsePiecewise(token, depth);
@@ -345,7 +340,7 @@ class RowParser {
       case '-': {
         // Never looser than the surrounding operator, so `2^-3*4` is `(2^-3)*4`.
         const operand = this.parseExpression(Math.max(BP.prefix, minimum), this.enter(depth, token));
-        return this.make({ type: 'unary', op: token.kind, operand, span: { start: token.span.start, end: operand.span.end } });
+        return this.make({ type: 'unary', op: token.kind, operand, span: across(token, operand) });
       }
       default:
         throw this.unexpected(token);
@@ -354,28 +349,28 @@ class RowParser {
 
   /** `log_2(x)`, `log_b(x)`, `log_(1/2)(x)`: the base is one number, one name or a group. */
   private parseLogarithm(name: Token, depth: number): Node {
-    this.position += 1;
+    this.take();
     const token = this.peek();
     if (token.kind !== 'number' && token.kind !== 'name' && token.kind !== '(') throw this.unexpected(token);
-    this.position += 1;
+    this.take();
     let base: Node;
     if (token.kind === '(') {
       const group = this.parseExpression(0, this.enter(depth, token));
-      base = { ...group, span: { start: token.span.start, end: this.expect(')').span.end } };
+      base = { ...group, span: across(token, this.expect(')')) };
     } else base = this.make(token.kind === 'number' ? { type: 'number', value: token.value!, span: token.span, literal: token.text } : { type: 'name', name: token.text, span: token.span });
     const open = this.expect('(');
     const x = this.parseExpression(0, this.enter(depth, open));
     const close = this.expect(')');
-    return this.make<CallNode>({ type: 'call', name: LOG_BASE, nameSpan: name.span, args: [x, base], span: { start: name.span.start, end: close.span.end } });
+    return this.make<CallNode>({ type: 'call', name: LOG_BASE, nameSpan: name.span, args: [x, base], span: across(name, close) });
   }
 
   /** `f'(2)`, `f''(x)`: the derivative of a row's function there. */
   private parsePrimes(name: Token, depth: number): Node {
     const first = this.peek();
     let primes = 0;
-    for (; this.peek().kind === "'"; primes += 1) this.position += 1;
+    for (; this.peek().kind === "'"; primes += 1) this.take();
     if (BUILTINS.has(name.text) || !isCall(name.text, this.names)) throw this.unexpected(first);
-    if (this.peek().kind !== '(') throw this.unexpected(this.peek(), "Expected '('");
+    if (this.peek().kind !== '(') throw this.unexpected(this.peek(), '(');
     const call = this.parseCall(name, depth) as CallNode;
     if (call.args.length !== 1) return call;
     const { span, nameSpan } = call;
@@ -398,12 +393,12 @@ class RowParser {
         const nowhere = name.text === 'derivative' && args.length === 1 && (this.peek().kind === ',' || this.peek().kind === ')');
         args.push(nowhere ? this.itself(this.peek()) : this.parseExpression(0, inner));
         if (this.peek().kind !== ',') break;
-        this.position += 1;
+        this.take();
       }
     }
     const close = this.expect(')');
-    if (calculus && args.length) return this.calculusCall(name, args, { start: name.span.start, end: close.span.end });
-    const call = this.make<CallNode>({ type: 'call', name: name.text, nameSpan: name.span, args, span: { start: name.span.start, end: close.span.end } });
+    if (calculus && args.length) return this.calculusCall(name, args, across(name, close));
+    const call = this.make<CallNode>({ type: 'call', name: name.text, nameSpan: name.span, args, span: across(name, close) });
     if (INDEXED_CALLS.includes(call.name)) this.checkIndexedCall(call);
     return call;
   }
@@ -465,7 +460,7 @@ class RowParser {
       const first = this.parseComparison(inner);
       let piece: Piece;
       if (this.peek().kind === ':') {
-        this.position += 1;
+        this.take();
         const value = this.parseExpression(0, inner);
         piece = { condition: first, value, span: { start, end: value.span.end } };
       } else if (first.ops.length === 0) {
@@ -478,10 +473,10 @@ class RowParser {
       if (piece.condition === null) {
         throw new CalcFailure('syntax', this.peek().span, 'the piece without a condition is the last');
       }
-      this.position += 1;
+      this.take();
     }
     const close = this.expect('}');
-    return this.make({ type: 'piecewise', pieces, span: { start: open.span.start, end: close.span.end } });
+    return this.make({ type: 'piecewise', pieces, span: across(open, close) });
   }
 
   private make<T extends Node>(node: T): T {
@@ -500,6 +495,11 @@ class RowParser {
     return depth + 1;
   }
 
+  /** Nothing is left of the row. */
+  private finished(): void {
+    if (this.peek().kind !== 'end') throw this.unexpected(this.peek());
+  }
+
   private peek(): Token {
     return this.tokens[this.position]!;
   }
@@ -513,14 +513,12 @@ class RowParser {
 
   private expect(kind: TokenKind): Token {
     const token = this.peek();
-    if (token.kind !== kind) throw this.unexpected(token, `Expected '${kind}'`);
+    if (token.kind !== kind) throw this.unexpected(token, kind);
     return this.take();
   }
 
-  private unexpected(token: Token, prefix = 'Unexpected'): CalcFailure {
+  private unexpected(token: Token, expected?: string): CalcFailure {
     const found = token.kind === 'end' ? 'the end of the row' : `'${token.text}'`;
-    const hint = COMPARISON.has(token.kind) ? ' (a row can hold one definition, written name=... or f(x)=..., or compare two sides, as in y<2x+1)' : '';
-    const message = prefix === 'Unexpected' ? `Unexpected ${found}${hint}.` : `${prefix} but found ${found}.`;
-    return new CalcFailure('syntax', token.span, message);
+    return new CalcFailure('syntax', token.span, expected ? `Expected '${expected}' but found ${found}.` : `Unexpected ${found}.`);
   }
 }
