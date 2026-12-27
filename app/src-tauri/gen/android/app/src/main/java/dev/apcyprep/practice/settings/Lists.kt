@@ -147,8 +147,8 @@ fun FlagsPage(shell: Shell) {
 }
 
 /**
- * Reset: everything, or one skill. Each asks first and says what stops counting: a reset reaches every device and
- * cannot be taken back.
+ * Reset: everything, or one skill. Each asks first and says what stops counting: a reset reaches every device that is
+ * synced with and cannot be taken back.
  */
 @Composable
 fun ResetPage(shell: Shell) {
@@ -180,7 +180,10 @@ fun ResetPage(shell: Shell) {
     onDismissRequest = { asking = null },
     title = { Text(if (skill == null) stringResource(R.string.reset_ask_all) else stringResource(R.string.reset_ask, skill.title)) },
     text = {
-      val will = stringResource(if (skill == null) R.string.reset_will_all else R.string.reset_will_skill, standingWords(answers, mocks))
+      // Other devices are named only while there is a folder that reaches them.
+      val synced = shell.parts.settings?.sync?.state != "off"
+      val words = if (skill == null) { if (synced) R.string.reset_will_all else R.string.reset_here_all } else if (synced) R.string.reset_will_skill else R.string.reset_here_skill
+      val will = stringResource(words, standingWords(answers, mocks))
       Text(if (mocks > 0) "$will ${stringResource(R.string.reset_mocks)}" else will)
     },
     confirmButton = {

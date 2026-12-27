@@ -12,7 +12,7 @@
     <string name="change_more">More right</string>
     <string name="change_fewer">Fewer right</string>
     <string name="change_same">No clear change</string>
-    <string name="change_numbers">%1$d%% → %2$d%%, same skills and levels</string>
+    <string name="change_numbers">%1$d%% → %2$d%%</string>
     <string name="weakest">Weakest</string>
     <string name="n_of">%1$d of %2$d</string>
     <string name="none_yet">Too few answers</string>
@@ -25,14 +25,14 @@
     <string name="mistake_count">%1$d of %2$d times · %3$s</string>
     <string name="mistakes_incomplete">Some questions did not open</string>
     <string name="days_practised">Days practiced</string>
-    <string name="of_days">of %1$d days</string>
+    <string name="of_days">of %1$d</string>
     <plurals name="questions_when">
         <item quantity="one">question · %1$d min · %2$s</item>
         <item quantity="other">questions · %1$d min · %2$s</item>
     </plurals>
     <!-- Only read aloud. -->
     <string name="said_week">%1$s, %2$d%%, %3$d of %4$d</string>
-    <string name="said_change">%1$s. %3$d%% in the last %4$d days, %2$d%% before, same skills and levels</string>
+    <string name="said_change">%1$s. %3$d%% in the last %4$d days, %2$d%% before</string>
     <string name="said_right">%1$d of %2$d right</string>
     <plurals name="said_seconds">
         <item quantity="one">%1$d second</item>

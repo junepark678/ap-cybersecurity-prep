@@ -50,10 +50,10 @@
         <item quantity="one">%2$s: %1$d record still to come</item>
         <item quantity="other">%2$s: %1$d records still to come</item>
     </plurals>
-    <string name="sync_lacks_from">Records of %1$s, written again within a day</string>
+    <string name="sync_lacks_from">%1$s: records still to come</string>
     <plurals name="sync_lacks_many">
-        <item quantity="one">Records of %1$d device, written again within a day</item>
-        <item quantity="other">Records of %1$d devices, written again within a day</item>
+        <item quantity="one">%1$d device: records still to come</item>
+        <item quantity="other">%1$d devices: records still to come</item>
     </plurals>
     <string name="sync_unsynced_do">Share the folder with your other device in Syncthing.</string>
     <string name="sync_newer_means">Its new records are kept, not counted here.</string>
@@ -65,8 +65,7 @@
     <string name="sync_clock_fault">This phone’s clock looks wrong. Review dates may be off.</string>
     <string name="sync_read_only_fault">The app can read the folder but may not change it. Check the folder’s permissions.</string>
     <string name="sync_no_space_fault">The storage is full. Free some space on this phone.</string>
-    <string name="sync_io_fault">The system reported an error with the storage or the folder. It is tried again.</string>
-    <string name="sync_safe">Your progress is saved on this phone meanwhile.</string>
+    <string name="sync_io_fault">The system reported an error with the storage or the folder.</string>
     <string name="sync_not_imported">What this phone already had is safe, and the new files stay in the folder.</string>
     <string name="allow_again">Allow again</string>
     <string name="choose_folder">Choose folder</string>
@@ -154,6 +153,9 @@
     <string name="reset_ask">Reset %1$s?</string>
     <string name="reset_will_all">%1$s will stop counting, here and on every device you sync with. Every skill becomes new.</string>
     <string name="reset_will_skill">%1$s will stop counting, here and on every device you sync with. The skill becomes new.</string>
+    <!-- The same while nothing is synced. -->
+    <string name="reset_here_all">%1$s will stop counting. Every skill becomes new.</string>
+    <string name="reset_here_skill">%1$s will stop counting. The skill becomes new.</string>
     <string name="reset_mocks">Questions from mock exams cannot be added again.</string>
     <string name="reset">Reset</string>
 
