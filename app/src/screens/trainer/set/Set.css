@@ -21,6 +21,7 @@
   @media (max-width: 379px) {
     .TrainerSet .TrainerPage__header, .TrainerSet .TrainerPage__trailing { column-gap: 8px; }
     .TrainerSet__reason { max-width: 4.375rem; text-align: right; }
+    .TrainerSet .TrainerPage__trailing .TrainerButton { padding: 7px 14px; }
   }
   .TrainerSet .TrainerPage__body { padding: 14px 0 var(--trainer-space-3); }
   /* A question from a pack says so, quietly, over its stem. */
