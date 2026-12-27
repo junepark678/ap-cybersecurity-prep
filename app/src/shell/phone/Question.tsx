@@ -244,9 +244,10 @@ function Asked({ name, view, ending, moved, sets, nextUp, items, onPage, restore
       {answer.kind === 'choice' ? <div class="PhoneChoices" role="radiogroup" aria-label={setText.choices} aria-readonly={locked ? 'true' : undefined}>
         {order.map(option => {
           const chosen = option.id === selected, mark = given === undefined ? null : option.correct ? 'right' : chosen ? 'wrong' : null;
-          const scope = `${item.id}-option-${option.id}`;
+          const scope = `${item.id}-option-${option.id}`, said = mark && chosen ? feedback : null;
           return <div key={option.id} class={`PhoneChoice${chosen ? ' PhoneChoice--chosen' : ''}${mark ? ` PhoneChoice--${mark}` : ''}`} data-option={option.id} onClick={() => choose(option.id)}>
-            <div class="PhoneChoice__answer" role="radio" aria-checked={chosen} tabIndex={0} aria-labelledby={`${scope}--text`} aria-describedby={mark ? `${scope}--said` : undefined}
+            <div class="PhoneChoice__answer" role="radio" aria-checked={chosen} tabIndex={0} aria-labelledby={`${scope}--text`}
+              aria-describedby={mark ? said ? `${scope}--said ${scope}--feedback` : `${scope}--said` : undefined}
               onKeyDown={event => { if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); if (!event.repeat) choose(option.id); } }}>
               <span class="PhoneChoice__mark" aria-hidden="true">{mark === 'right' ? <Icon icon="check" /> : mark === 'wrong' ? <Icon icon="close" /> : null}</span>
               <div class="PhoneChoice__text" id={`${scope}--text`}><Content item={item} id={`option-${option.id}`} blocks={option.content} /></div>
@@ -254,10 +255,9 @@ function Asked({ name, view, ending, moved, sets, nextUp, items, onPage, restore
             {/* A tap on the button is a tap on its answer: one that follows the choosing at once is the same slip. */}
             {chosen && !locked ? <button type="button" class="PhoneButton PhoneChoice__check" onClick={event => { event.stopPropagation(); choose(option.id); }}>{setText.check}</button>
               : option.id === gone && !locked ? <span class="PhoneButton PhoneChoice__check PhoneChoice__check--gone" aria-hidden="true">{setText.check}</span> : null}
-            {mark ? <div class="PhoneChoice__said" id={`${scope}--said`}>
-              <span class="PhoneDoc__hidden">{mark === 'wrong' ? setText.wrong : chosen ? setText.right : setText.rightChoice}</span>
-              {chosen && feedback ? <Sentence item={item} id="feedback" words={feedback} /> : null}
-            </div> : null}
+            {/* What a screen reader is told takes no room: a card with nothing more to say ends under its answer. */}
+            {mark ? <span class="PhoneDoc__hidden" id={`${scope}--said`}>{mark === 'wrong' ? setText.wrong : chosen ? setText.right : setText.rightChoice}</span> : null}
+            {said ? <div class="PhoneChoice__said" id={`${scope}--feedback`}><Sentence item={item} id="feedback" words={said} /></div> : null}
           </div>;
         })}
       </div> : <form class={`PhoneEntry${given === undefined ? '' : ok ? ' PhoneEntry--right' : ' PhoneEntry--wrong'}`} noValidate onSubmit={event => { event.preventDefault(); check(); }}>
