@@ -185,6 +185,12 @@ function Asked({ name, view, ending, moved, sets, nextUp, index, items, onPage, 
   // The calculator (#718), where the exam this question trains for gives one: over the paper, or over the question.
   const tool = !!item && !!program && calculatorFor(program, item);
   const [calculating, setCalculating] = useState(false);
+  useEffect(() => {
+    if (!locked) return;
+    setLayer(null);
+    setCalculating(false);
+    field.current?.blur();
+  }, [locked]);
   const writing = layer === 'paper', beside = useBeside();
   const left = useRef(0);
   useLayoutEffect(() => {
