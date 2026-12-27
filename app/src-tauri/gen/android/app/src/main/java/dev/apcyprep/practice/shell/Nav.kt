@@ -7,6 +7,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateListOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
+import androidx.compose.runtime.snapshots.Snapshot
 import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.withContext
 import kotlinx.serialization.SerialName
@@ -71,6 +72,13 @@ sealed interface Place {
   data object Onboarding : Place {
     override val page get() = "onboarding"
   }
+
+  /** What the set that finds the level found. */
+  @Serializable
+  @SerialName("level")
+  data object Level : Place {
+    override val page get() = "level"
+  }
 }
 
 /** How one place gives way to another: a page comes over the one below, goes back off it, or a tab takes a tab's place. */
@@ -89,14 +97,19 @@ private const val PEEK = 0.3f
 class Navigator(saved: String?, private val tell: (Place) -> Int) {
   private val stack = mutableStateListOf<Place>().apply {
     val kept = saved?.let { runCatching { wire.decodeFromString(ListSerializer(Place.serializer()), it) }.getOrNull() }
-    addAll(kept?.takeIf { it.firstOrNull()?.tab == true } ?: listOf(Place.Practice))
+    addAll(kept?.takeIf { it.firstOrNull()?.tab == true || it == listOf(Place.Onboarding) } ?: listOf(Place.Practice))
   }
 
   val top: Place get() = stack.last()
-  val canGoBack: Boolean get() = stack.size > 1 || top != Place.Practice
+  val canGoBack: Boolean get() = below != null
 
   /** The place Back leads to. Null: Back leaves the app. */
-  val below: Place? get() = if (stack.size > 1) stack[stack.size - 2] else if (top != Place.Practice) Place.Practice else null
+  val below: Place?
+    get() = when {
+      stack.size > 1 -> stack[stack.size - 2]
+      top == Place.Practice || top == Place.Onboarding -> null
+      else -> Place.Practice
+    }
 
   /** The place on screen, or the one a move began at. */
   var shown by mutableStateOf(top)
@@ -128,6 +141,16 @@ class Navigator(saved: String?, private val tell: (Place) -> Int) {
     if (place.document) awaited = place to serial else arrive(place)
   }
 
+  /** Opens a page in the place of this one: Back then leads to `under`, which is what is below this one if nothing is said. */
+  fun replace(place: Place, under: List<Place> = stack.dropLast(1)) {
+    if (awaited != null || place == top) return
+    instead = under
+    go(place)
+  }
+
+  /** The stack that the page on its way comes over, where that is not this one. */
+  private var instead: List<Place>? = null
+
   /** The document of the awaited place is there, or was waited for long enough. */
   fun admit() {
     val (place) = awaited ?: return
@@ -140,14 +163,21 @@ class Navigator(saved: String?, private val tell: (Place) -> Int) {
 
   private fun arrive(place: Place) {
     reached = if (place.tab) Move.TAB else Move.PUSH
-    if (place.tab) stack.clear()
-    stack += place
+    val under = instead ?: stack.toList()
+    instead = null
+    // In one go: whoever reads the stack never finds it empty.
+    Snapshot.withMutableSnapshot {
+      stack.clear()
+      if (!place.tab) stack += under
+      stack += place
+    }
   }
 
   /** One step back. False when there is none, and the system then puts the app away. */
   fun back(): Boolean {
     val to = below ?: return false
     awaited = null
+    instead = null
     reached = if (top.tab) Move.TAB else Move.POP
     if (stack.size > 1) stack.removeAt(stack.size - 1) else stack[0] = to
     serial = tell(to)

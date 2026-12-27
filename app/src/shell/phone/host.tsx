@@ -134,7 +134,7 @@ export function mountPhone(element: HTMLElement, shell: PhoneShell, open: () => 
     const known = learner();
     if (!known) return {};
     const parts: Sent = {
-      onboarding: beginning || isNewcomer(known) ? onboardingPart(known, backend!.sync ?? null) : null,
+      onboarding: beginning || isNewcomer(known) ? onboardingPart(known, backend!.sync ?? null, beginning) : null,
       question: questionNow(known),
     };
     if (ready) parts.practice = practicePart(known, { next: nextSkill(known), open: !!levelNow() || !!openSet(), length: nextOn() ? 0 : minutesOf(known.state) });
@@ -294,6 +294,7 @@ export function mountPhone(element: HTMLElement, shell: PhoneShell, open: () => 
   async function begin(intent: Extract<Intent, { type: 'begin' }>) {
     if (beginning) return;
     beginning = true;
+    publish();
     const retry = () => { void begin(intent); };
     const failed = (kind: 'save' | 'start') => {
       beginning = false;

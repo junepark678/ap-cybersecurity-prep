@@ -40,7 +40,7 @@ class ContractTest {
     val parts = Parts()
     parts.take(fixture("snapshot.json"))
     val sent = strict.parseToJsonElement(fixture("snapshot.json")).jsonObject.getValue("parts").jsonObject
-    assertEquals(setOf("practice", "question", "skills", "skill", "progress", "settings", "onboarding", "document"), sent.keys)
+    assertEquals(setOf("practice", "question", "skills", "skill", "progress", "settings", "onboarding", "level", "document"), sent.keys)
     fun <T> whole(name: String, serializer: kotlinx.serialization.KSerializer<T>, read: T?) {
       assertNotNull(name, read)
       // Read strictly, and written again, it is what was sent: nothing was passed over or filled in.
@@ -54,6 +54,7 @@ class ContractTest {
     whole("progress", ProgressPart.serializer(), parts.progress)
     whole("settings", SettingsPart.serializer(), parts.settings)
     whole("onboarding", OnboardingPart.serializer(), parts.onboarding)
+    whole("level", LevelPart.serializer(), parts.level)
     whole("document", DocumentPart.serializer(), parts.document)
   }
 
@@ -91,6 +92,9 @@ class ContractTest {
       Intent.Program("bc", false),
       Intent.Exam("sat-rw", "2027-03-13"),
       Intent.Exam("sat-math", null),
+      Intent.Placement("sat-math"),
+      Intent.Placement(null),
+      Intent.Folder("choose"),
       Intent.Begin(listOf("sat-rw", "sat-math"), listOf(Intent.ExamDate("sat-rw", "2027-03-13")), true),
     )
     val written = wire.encodeToJsonElement(ListSerializer(Intent.serializer()), sent)
@@ -102,7 +106,7 @@ class ContractTest {
     val read = strict.decodeFromString(ListSerializer(Signal.serializer()), fixture("signals.json"))
     assertEquals(
       listOf(
-        Signal.Haptic("choose"), Signal.Haptic("right"), Signal.Haptic("wrong"), Signal.Drawn, Signal.Leave,
+        Signal.Haptic("choose"), Signal.Haptic("right"), Signal.Haptic("wrong"), Signal.Drawn, Signal.Leave, Signal.Begun, Signal.Placed,
         Signal.Fault("open"), Signal.Fault("start"), Signal.Fault("save"),
       ),
       read,
@@ -122,5 +126,20 @@ class ContractTest {
     assertEquals(true, again.back())
     assertEquals(Place.Practice, again.top)
     assertEquals(false, again.back())
+  }
+
+  @Test
+  fun `the first run gives way to its question, over Practice, and the question to what was found`() {
+    val nav = Navigator(null) { 1 }
+    nav.open(listOf(Place.Onboarding))
+    assertEquals(false, nav.canGoBack)
+    assertEquals(Place.Onboarding, Navigator(nav.save()) { 1 }.top)
+    nav.replace(Place.Question, under = listOf(Place.Practice))
+    nav.admit()
+    assertEquals(Place.Question to Place.Practice, nav.top to nav.below)
+    nav.replace(Place.Level)
+    assertEquals(Place.Level to Place.Practice, nav.top to nav.below)
+    nav.back()
+    assertEquals(false, nav.canGoBack)
   }
 }

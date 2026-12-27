@@ -1348,8 +1348,9 @@
     }
    ],
    "placement": 12,
+   "beginning": false,
    "join": {
-    "state": "holds",
+    "state": "off",
     "devices": [
      {
       "name": "desk",

@@ -5,6 +5,7 @@ import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -31,7 +32,10 @@ fun QuestionPage(shell: Shell) {
   // The name stays while one question gives way to the next, or to the page before.
   var title by remember { mutableStateOf("") }
   if (part != null) title = part.skill.title
-  DocumentPage(shell, title, actions = { if (part != null) Menu(shell, part) })
+  DocumentPage(shell, title, actions = {
+    part?.count?.let { Text(stringResource(R.string.count, it.n, it.of), style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.onSurfaceVariant) }
+    if (part != null) Menu(shell, part)
+  })
 }
 
 @Composable

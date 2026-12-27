@@ -55,7 +55,7 @@ function snapshot(): Snapshot {
       skill: skillPart(known, met),
       progress: progressPart(known),
       settings: settingsPart(known, null, '0.1.0'),
-      onboarding: { ...onboardingPart(known, null), join: { state: 'holds', devices: [{ name: 'desk', answers: 512 }], title: null, words: null } },
+      onboarding: { ...onboardingPart(known, null), join: { state: 'off', devices: [{ name: 'desk', answers: 512 }], title: null, words: null } },
       level: levelPart(placed()),
       document: { serial: 4 },
     },

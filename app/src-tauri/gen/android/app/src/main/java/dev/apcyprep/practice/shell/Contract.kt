@@ -63,7 +63,11 @@ data class QuestionPart(
   val flagged: Boolean,
   val sheet: Boolean,
   val unsaved: Boolean,
-)
+  val count: Count?,
+) {
+  @Serializable
+  data class Count(val n: Int, val of: Int)
+}
 
 @Serializable
 data class SkillsPart(val programs: List<ProgramRef>, val units: List<Unit>, val chosen: List<String>) {
@@ -110,7 +114,35 @@ data class SettingsPart(val programs: List<Program>, val sync: Sync, val version
 }
 
 @Serializable
-data class OnboardingPart(val programs: List<ProgramRef>, val placement: Int)
+data class OnboardingPart(val programs: List<Program>, val placement: Int, val beginning: Boolean, val join: Join?) {
+  @Serializable
+  data class Program(val id: String, val title: String, val questions: Int)
+
+  @Serializable
+  data class Join(val state: State, val devices: List<Device>, val title: String?, val words: String?)
+
+  @Serializable
+  enum class State {
+    @SerialName("off") OFF,
+    @SerialName("busy") BUSY,
+    @SerialName("holds") HOLDS,
+    @SerialName("wrong") WRONG,
+    @SerialName("empty") EMPTY,
+    @SerialName("fault") FAULT,
+  }
+
+  @Serializable
+  data class Device(val name: String, val answers: Int)
+}
+
+@Serializable
+data class LevelPart(val programs: List<Program>) {
+  @Serializable
+  data class Program(val id: String, val title: String, val units: List<Unit>)
+
+  @Serializable
+  data class Unit(val id: String, val title: String, val answers: List<Boolean>)
+}
 
 @Serializable
 data class DocumentPart(val serial: Int)
@@ -129,6 +161,16 @@ sealed interface Signal {
   @Serializable
   @SerialName("leave")
   data object Leave : Signal
+
+  /** The first run is over, and its question is there. */
+  @Serializable
+  @SerialName("begun")
+  data object Begun : Signal
+
+  /** The set that finds the level is over. */
+  @Serializable
+  @SerialName("placed")
+  data object Placed : Signal
 
   /** What a tap could not do: `open` the learner's record, `start` a set, `save` an answer. */
   @Serializable
@@ -183,6 +225,16 @@ sealed interface Intent {
   @Serializable
   @SerialName("exam")
   data class Exam(val program: String, val date: String?) : Intent
+
+  /** Finds the level in this program, or in those that are on. Then go to `Place.Question`. */
+  @Serializable
+  @SerialName("placement")
+  data class Placement(val program: String?) : Intent
+
+  /** The synced folder: `choose` it, `accept` what it holds, or `stop`. */
+  @Serializable
+  @SerialName("folder")
+  data class Folder(val act: String) : Intent
 
   @Serializable
   @SerialName("begin")

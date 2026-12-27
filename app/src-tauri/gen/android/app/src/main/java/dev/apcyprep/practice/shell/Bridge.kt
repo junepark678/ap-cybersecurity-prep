@@ -28,6 +28,7 @@ class Parts {
   var progress by mutableStateOf<ProgressPart?>(null)
   var settings by mutableStateOf<SettingsPart?>(null)
   var onboarding by mutableStateOf<OnboardingPart?>(null)
+  var level by mutableStateOf<LevelPart?>(null)
   var document by mutableStateOf<DocumentPart?>(null)
 
   /** Whether the engine has said anything yet. */
@@ -54,6 +55,7 @@ class Parts {
     read("progress", ProgressPart.serializer()) { progress = it }
     read("settings", SettingsPart.serializer()) { settings = it }
     read("onboarding", OnboardingPart.serializer()) { onboarding = it }
+    read("level", LevelPart.serializer()) { level = it }
     read("document", DocumentPart.serializer()) { document = it }
     heard = true
   }

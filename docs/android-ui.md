@@ -7,8 +7,8 @@ draws one thing, the **document** of a page, which is the text of a question or
 of a sheet. Desktop and browser are as they were.
 
 State of the seams: **the bridge, the window and the file layout stand and are
-pushed.** Practice and Question are real. Skills, Skill, Progress, Settings and
-the first run are stubs with their data already arriving.
+pushed.** Practice, Question, the first run and the page of the level are real.
+Skills, Skill, Progress and Settings are stubs with their data already arriving.
 
 ## Where things are
 
@@ -18,6 +18,7 @@ the first run are stubs with their data already arriving.
 | The contract, phone side | `shell/Contract.kt` |
 | What each page is told (pure functions) | `app/src/shell/phone/parts.ts` |
 | The engine under the screens | `app/src/shell/phone/host.tsx` |
+| What the first run and the level are told | `app/src/shell/phone/first-run.ts` |
 | The document of a question, and its stylesheet | `app/src/shell/phone/Question.tsx`, `phone.css` |
 | Fixtures both sides read | `app/src/shell/phone/fixtures/` |
 | The window, the web view, navigation | `shell/Shell.kt`, `shell/Nav.kt`, `shell/Bridge.kt` |
@@ -32,7 +33,7 @@ file must be added to `PROJECT_FILES` in `app/scripts/check-android-config.mjs`.
 ## How a page gets its data
 
 The engine sends a **snapshot**, cut in parts: `practice`, `question`, `skills`,
-`skill`, `progress`, `settings`, `onboarding`, `document`. A message holds only
+`skill`, `progress`, `settings`, `onboarding`, `level`, `document`. A message holds only
 the parts that changed. A part that is left out stays, and `null` takes it away.
 
 A page reads its part from `shell.parts`, which is Compose state:
@@ -73,7 +74,7 @@ shell.send(Intent.Practise(program = null, skills = listOf(id)))
 ```
 
 `Intent` in `Contract.kt` lists them: `at`, `look`, `length`, `start`, `retry`,
-`practise`, `pass`, `flag`, `program`, `exam`, `begin`. The shell sends `at`
+`practise`, `pass`, `flag`, `program`, `exam`, `placement`, `folder`, `begin`. The shell sends `at`
 and `look` itself. The engine reads an intent in `readIntent` (`contract.ts`),
 which turns away anything it does not know, and acts on it in `act`
 (`host.tsx`). An intent sent before the engine is up waits for it.
@@ -84,9 +85,32 @@ document's page is over: the shell goes back) and `fault` (something could not
 be opened, started or saved: the shell shows a snackbar with "Try again", which
 sends `retry`). A page does not handle signals.
 
-`begin` saves the programs and dates of the first run. Its `placement` is read
-and starts nothing yet: that is for the first run's author
-(`openPlacement` in `app/src/shell/trainer-host.tsx` is how the desktop does it).
+## The first run, and finding the level
+
+`onboarding` is there until something was answered, here or on another device,
+or a question of Next up waits, or goals have come from another device. The
+shell opens the first run while it is there and goes to Practice when it goes
+away (`Shell.direct`), so progress that arrives ends it by itself. What is
+chosen in it is kept on the phone (`onboarding/FirstRun.kt`) and written to the
+record only by `begin`, which saves it, puts the first question on its page and
+then sends the signal `begun`. Until then the page stays, with
+`onboarding.beginning`; a `fault` leaves the learner where they were.
+
+`placement` finds the level, from Settings or anywhere else:
+
+```kotlin
+shell.send(Intent.Placement(program = "sat-math"))  // null: all that are on share the 12 questions
+shell.nav.go(Place.Question)
+```
+
+The set goes on after a restart and from Start on Practice, whatever the length
+there is, until its last question or until something else is chosen with
+`practise`. `question.count` says how far it is. At its end the signal `placed`
+puts `Place.Level` in the place of the question, which draws `level`: the last
+such set of the record, by unit.
+
+`folder` drives the synced folder: `choose`, `accept`, `stop`, as the buttons of
+the page of sync do.
 
 ## Navigation
 
@@ -100,7 +124,8 @@ shell.nav.back()
 A new page is a new `Place` in `Nav.kt` with its `page` name (also in `PAGES`
 in `contract.ts`), and one line in `Page` in `MainActivity.kt`. Back, the
 predictive Back gesture and the moves between pages are the shell's. The stack
-survives the system closing the app.
+survives the system closing the app. `shell.nav.replace(place)` opens a page in
+the place of this one.
 
 Use the frames in `ui/Pages.kt`: `TabPage` (the three tabs with the navigation
 bar), `SubPage` (a page with Back), `DocumentPage` (a bar and the document).
@@ -164,6 +189,8 @@ The screens without the engine, on the snapshot of the fixtures:
 ```sh
 adb shell am start -n dev.apcyprep.practice/.MainActivity --ez fixture true
 ```
+
+With `--es page onboarding` or `--es page level` it opens at that page.
 
 The pages then show the parts of `fixtures/snapshot.json` and stay as they are:
 what the engine sends is not taken. Intents still reach the engine, so Start

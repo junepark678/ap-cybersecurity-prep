@@ -73,6 +73,7 @@ export const PROJECT_FILES = [
   `${MAIN}/res/values-v31/colors.xml`,
   `${MAIN}/res/values/colors.xml`,
   `${MAIN}/res/values/strings.xml`,
+  `${MAIN}/res/values/strings_onboarding.xml`,
   `${MAIN}/res/values/themes.xml`,
   `${MAIN}/res/xml/data_extraction_rules.xml`,
   'build.gradle.kts',

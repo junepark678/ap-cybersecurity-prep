@@ -46,10 +46,10 @@ export function joinPart(sync: Pick<SyncSetup, 'view' | 'platform' | 'log'>, now
   return { ...none, state: pass.passedAt === null ? 'busy' : 'empty' };
 }
 
-export function onboardingPart({ index, now }: Learner, sync: SyncSetup | null): OnboardingPart {
+export function onboardingPart({ index, now }: Learner, sync: SyncSetup | null, beginning = false): OnboardingPart {
   return {
     programs: programsWithQuestions(index).map(id => ({ ...programRef(id), questions: placementLength(index, id) })),
-    placement: PLACEMENT_QUESTIONS, join: sync && joinPart(sync, now),
+    placement: PLACEMENT_QUESTIONS, beginning, join: sync && joinPart(sync, now),
   };
 }
 

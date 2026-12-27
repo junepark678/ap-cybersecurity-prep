@@ -108,6 +108,8 @@ export interface OnboardingPart {
   programs: (ProgramRef & { questions: number })[];
   /** How many questions find the level at most, over all programs that are chosen. */
   placement: number;
+  /** The first question is being put on its page: `begun` or a `fault` follows. */
+  beginning: boolean;
   /** The synced folder, which brings the progress of a computer. Null where this build has none. */
   join: Join | null;
 }
