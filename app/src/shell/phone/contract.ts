@@ -17,7 +17,7 @@ export const LENGTHS = [0, 5, 10, 20] as const;
 export type Length = typeof LENGTHS[number];
 
 /** The pages of the phone. The native side owns where the learner is, and says so with `at`. */
-export const PAGES = ['practice', 'skills', 'progress', 'question', 'skill', 'settings', 'onboarding'] as const;
+export const PAGES = ['practice', 'skills', 'progress', 'question', 'skill', 'sheet', 'settings', 'onboarding'] as const;
 export type PhonePage = typeof PAGES[number];
 
 export interface ProgramRef { id: Program; title: string }
@@ -53,16 +53,25 @@ export interface QuestionPart {
   sheet: boolean;
   /** The answer on screen is not saved yet, and leaving would lose it. */
   unsaved: boolean;
+  /** The trap that the wrong answer on screen ran into, where the sheet names it: "Read about it" then opens the sheet there. */
+  trap?: string | null;
+  /**
+   * The clock of a focus session, or null where there is none. `left`: the milliseconds left when this was sent, from
+   * which the phone counts down while it `runs`. `shown`: the learner wants to see it.
+   */
+  clock?: { left: number; runs: boolean; shown: boolean } | null;
 }
 
 export interface SkillsPart {
   /** The programs in use, for the chips. */
   programs: ProgramRef[];
-  /** The skills by unit, in the order of the curriculum. */
-  units: { id: string; title: string; program: Program; skills: SkillRef[] }[];
+  /** The skills by unit, in the order of the curriculum. A unit that the bank only numbers is named by what it is about. */
+  units: { id: string; title: string; program: Program; skills: SkillTile[] }[];
   /** What is practised now. Empty: everything. */
   chosen: string[];
 }
+/** A skill on the grid. `due`: it is due now. `star`: the learner starred it. `askable`: it has a question, and can be chosen. */
+export interface SkillTile extends SkillRef { due: boolean; star: boolean; askable: boolean }
 
 /** The skill that is open. */
 export interface SkillPart extends SkillRef {
@@ -78,6 +87,14 @@ export interface SkillPart extends SkillRef {
   sheet: boolean;
   /** Whether it has a question to ask. */
   askable: boolean;
+  /** The unit it belongs to. */
+  unit: string;
+  /** It is due now. */
+  due: boolean;
+  /** The learner starred it. */
+  star: boolean;
+  /** The lengths of a focus session on it, in minutes. Empty where it has no sheet or no question. */
+  focus: number[];
 }
 
 export interface ProgressView {
@@ -108,7 +125,12 @@ export interface OnboardingPart {
 }
 
 /** Which place the document in the web view is drawn for: the `serial` of that `at`. The phone shows the document then. */
-export interface DocumentPart { serial: number }
+export interface DocumentPart {
+  serial: number;
+  /** For a sheet: its skill and its title, which the bar of its page shows. Null for a question. */
+  skill: string | null;
+  title: string | null;
+}
 
 export interface Parts {
   practice: PracticePart;
@@ -136,7 +158,9 @@ export type Signal =
   /** The page of the document has nothing left to show, as when a set is over. The phone goes back. */
   | { type: 'leave' }
   /** What a tap could not do: open the learner's record, start a set, save an answer. The phone says so, with "Try again", which sends `retry`. */
-  | { type: 'fault'; kind: 'open' | 'start' | 'save' };
+  | { type: 'fault'; kind: 'open' | 'start' | 'save' }
+  /** The document leads on to another page, as a sheet does to its quick checks. The phone opens it over the one on screen. */
+  | { type: 'open'; page: 'question' };
 
 // ---- Intents: phone to engine -------------------------------------------------------------------------------------
 
@@ -153,16 +177,24 @@ export interface Look {
 }
 
 export type Intent =
-  /** Where the learner is now. `serial` counts up, and `document.serial` answers it. `skill`: the one that is open. */
-  | { type: 'at'; page: PhonePage; skill: string | null; serial: number }
+  /** Where the learner is now. `serial` counts up, and `document.serial` answers it. `skill`: the one that is open. `trap`: the trap a sheet opens at. */
+  | { type: 'at'; page: PhonePage; skill: string | null; serial: number; trap?: string | null }
   | ({ type: 'look' } & Look)
   | { type: 'length'; length: Length }
   /** Start on Practice: the next question, or the open set. The phone then goes to `question`. */
   | { type: 'start' }
   /** "Try again" after a `fault`. */
   | { type: 'retry' }
-  /** Practise these skills, or this program, from now on. Neither: everything that is on. */
-  | { type: 'practise'; program: Program | null; skills: string[] }
+  /** Practise these skills, or this program, from now on. Neither: everything that is on. `now`: begin at once, in place of a set left open. */
+  | { type: 'practise'; program: Program | null; skills: string[]; now?: boolean }
+  /** Star a skill, or take the star away. */
+  | { type: 'star'; skill: string; on: boolean }
+  /** A set on this one skill, begun on its page. It changes nothing about what is practised otherwise. The phone then goes to `question`. */
+  | { type: 'drill'; skill: string }
+  /** A focus session on this skill, of so many minutes. The phone then goes to `question`. */
+  | { type: 'focus'; skill: string; minutes: number }
+  /** Show the clock of the focus session, or put it away. */
+  | { type: 'clock'; shown: boolean }
   /** "I don't know." */
   | { type: 'pass' }
   | { type: 'flag'; reason: typeof FLAG_REASONS[number]; on: boolean }
@@ -185,9 +217,9 @@ export function readIntent(message: string): Intent | null {
   const given = read as Record<string, unknown>;
   switch (given.type) {
     case 'at': {
-      const { page, skill = null, serial } = given;
-      return (PAGES as readonly unknown[]).includes(page) && (skill === null || isText(skill)) && Number.isSafeInteger(serial)
-        ? { type: 'at', page: page as PhonePage, skill, serial: serial as number } : null;
+      const { page, skill = null, serial, trap = null } = given;
+      return (PAGES as readonly unknown[]).includes(page) && (skill === null || isText(skill)) && Number.isSafeInteger(serial) && (trap === null || isText(trap))
+        ? { type: 'at', page: page as PhonePage, skill, serial: serial as number, trap } : null;
     }
     case 'look': {
       const { dark, colors, insets } = given as Partial<Look>;
@@ -199,9 +231,14 @@ export function readIntent(message: string): Intent | null {
     case 'length': return (LENGTHS as readonly unknown[]).includes(given.length) ? { type: 'length', length: given.length as Length } : null;
     case 'start': case 'retry': case 'pass': return { type: given.type };
     case 'practise': {
-      const { program = null, skills } = given;
-      return (program === null || isProgram(program)) && Array.isArray(skills) && skills.every(isText) ? { type: 'practise', program, skills } : null;
+      const { program = null, skills, now = false } = given;
+      return (program === null || isProgram(program)) && Array.isArray(skills) && skills.every(isText) && typeof now === 'boolean'
+        ? { type: 'practise', program, skills, now } : null;
     }
+    case 'star': return isText(given.skill) && typeof given.on === 'boolean' ? { type: 'star', skill: given.skill, on: given.on } : null;
+    case 'drill': return isText(given.skill) ? { type: 'drill', skill: given.skill } : null;
+    case 'focus': return isText(given.skill) && isSize(given.minutes) && given.minutes > 0 ? { type: 'focus', skill: given.skill, minutes: given.minutes } : null;
+    case 'clock': return typeof given.shown === 'boolean' ? { type: 'clock', shown: given.shown } : null;
     case 'flag': return (FLAG_REASONS as readonly unknown[]).includes(given.reason) && typeof given.on === 'boolean'
       ? { type: 'flag', reason: given.reason as typeof FLAG_REASONS[number], on: given.on } : null;
     case 'program': return isProgram(given.program) && typeof given.on === 'boolean' ? { type: 'program', program: given.program, on: given.on } : null;

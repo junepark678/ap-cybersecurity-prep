@@ -2,8 +2,9 @@
 // keeps the Trainer running under them, tells them what to show (`contract.ts`), does what they ask, and draws the one
 // thing the web view still shows: the document of a question or a sheet. docs/android-ui.md says how a page uses it.
 import { render } from 'preact';
-import { choiceNote, createItems, emptyWords, isNew, keepChoice, nextSet, type Items } from '../../screens/trainer';
+import { choiceNote, createItems, createSheetMemory, emptyWords, isNew, keepChoice, nextSet, type Items } from '../../screens/trainer';
 import type { NewPrefs } from '../../trainer/prefs';
+import { checksNow } from '../../trainer/focus';
 import type { Resumable, SetController } from '../../trainer/set';
 import type { LearnerState, TrainerIndex } from '../../trainer/types';
 import type { TrainerBackend } from '../trainer-host';
@@ -14,6 +15,8 @@ import {
 } from './contract';
 import { onboardingPart, practicePart, progressPart, questionPart, settingsPart, skillPart, skillRef, skillsPart, type Learner } from './parts';
 import { QuestionDocument, type Shown } from './Question';
+import { FocusDocument, isFocus, SheetDocument } from './Sheet';
+import { choiceFor, clockOf, drill, focus, quickChecks, trapOf } from './skills';
 import './phone.css';
 
 /** Where the backend was given no note of its own. */
@@ -21,7 +24,9 @@ const OWN_NOTE = choiceNote();
 /** The length that stands where the goals hold one the phone does not offer. */
 const USUAL_MINUTES = 5;
 
-interface At { page: PhonePage; skill: string | null; serial: number }
+interface At { page: PhonePage; skill: string | null; serial: number; trap?: string | null }
+/** How long a sheet stays in the web view after its page was left for one without a document: while that page moves away. */
+const LEAVING_MS = 450;
 type Sent = { [Name in keyof Parts]?: Parts[Name] | null };
 
 /** The minutes of a set, as one of the lengths on Practice. */
@@ -59,6 +64,17 @@ export function mountPhone(element: HTMLElement, shell: PhoneShell, open: () => 
   const sent = new Map<string, string>();
   /** What the document does for the menu of its page. */
   const actions: { pass: (() => void) | null } = { pass: null };
+  // ---- The sheet and the sets of a skill's page (#708) ----
+  /** How the sheets were left, for as long as the app is open. */
+  const memory = createSheetMemory();
+  /** The `serial` whose sheet is all there. */
+  let readFor = -1;
+  /** The sheet on screen was opened over a question, whose set it belongs to. */
+  let inSet = false;
+  /** The sheet whose page was just left, which stays in the web view while that page moves away. */
+  let leaving: { sheet: At; timer: ReturnType<typeof setTimeout> } | null = null;
+  /** The set of a skill's page that gave way to Next up, or is over: the question page is Next up's again. */
+  let past: string | null = null;
 
   const signal = (what: Signal) => shell.signal(JSON.stringify(what));
   function fail(kind: Extract<Signal, { type: 'fault' }>['kind'], retry: () => void) {
@@ -76,11 +92,16 @@ export function mountPhone(element: HTMLElement, shell: PhoneShell, open: () => 
     return { index, state: folded.state, lines: backend.log.lines(), now: backend.clock() };
   }
   const nextOn = (): boolean => !!backend?.next?.device.on();
+  /** A set that was begun on its own, as a skill's page, a sheet and a focus session do. Until it is over the question page shows it, also where Next up is on. */
+  const apart = (): boolean => {
+    const view = backend?.sets?.view();
+    return !!view && view.phase !== 'idle' && view.plan.mode !== 'quick' && view.plan.set !== past;
+  };
   /** The set that the question page drives: Next up's, or a set of so many minutes. */
-  const running = (): SetController | null => backend && (nextOn() ? backend.next!.up.sets : backend.sets);
+  const running = (): SetController | null => backend && (nextOn() && !apart() ? backend.next!.up.sets : backend.sets);
   const choiceOf = ({ state, index, lines }: Learner) => nextSet(state, index, lines, backend!.choice ?? OWN_NOTE, { minutes: minutesOf(state) });
-  /** The set left open that Start goes on with. A focus session has no page here: a new set takes its place. */
-  const openSet = (): Resumable | null => !nextOn() && resumable && resumable.plan.mode !== 'focus' ? resumable : null;
+  /** The set left open that Start goes on with. */
+  const openSet = (): Resumable | null => nextOn() ? null : resumable;
 
   /** The skill that Start begins with. */
   function nextSkill(known: Learner): string | null {
@@ -97,13 +118,18 @@ export function mountPhone(element: HTMLElement, shell: PhoneShell, open: () => 
   }
 
   function questionNow(known: Learner): QuestionPart | null {
-    const view = running()?.view();
-    if (view?.phase === 'question' || view?.phase === 'checked') return questionPart(known, {
+    const sets = running(), view = sets?.view();
+    if (!sets || !view) return null;
+    const clock = clockOf(sets, view, timed());
+    if (view.phase === 'question' || view.phase === 'checked') return questionPart(known, {
       pick: view.pick, canPass: view.phase === 'question' && !!shown?.loaded, canFlag: !!shown?.loaded,
-      unsaved: view.phase === 'checked' && view.saved === 'failed',
+      unsaved: view.phase === 'checked' && view.saved === 'failed', trap: trapOf(items?.items, view), clock,
     });
-    if (view?.phase !== 'reading') return null;
-    return { skill: skillRef(known, view.skill), canPass: false, canFlag: false, flagged: false, sheet: known.index.sheets.some(sheet => sheet.skill === view.skill), unsaved: false };
+    // What is read in a focus session is the sheet itself. The stages after its questions have no skill of their own.
+    const skill = view.phase === 'reading' ? view.skill : view.phase === 'spare' || view.phase === 'timeup' ? view.plan.skills[0] : null;
+    if (!skill) return null;
+    const sheet = !isFocus(view) && known.index.sheets.some(listed => listed.skill === skill);
+    return { skill: skillRef(known, skill), canPass: false, canFlag: false, flagged: false, sheet, unsaved: false, trap: null, clock };
   }
 
   // ---- What the phone is told -------------------------------------------------------------------------------------------
@@ -121,12 +147,14 @@ export function mountPhone(element: HTMLElement, shell: PhoneShell, open: () => 
     if (at.page === 'skill' && at.skill) parts.skill = skillPart(known, at.skill);
     if (at.page === 'progress') parts.progress = progressPart(known);
     if (at.page === 'settings') parts.settings = settingsPart(known, backend!.sync?.view() ?? null, appVersion);
-    if (drawnFor === at.serial) parts.document = { serial: at.serial };
+    if (drawnFor === at.serial) parts.document = at.page === 'sheet' && at.skill
+      ? { serial: at.serial, skill: at.skill, title: known.index.sheets.find(sheet => sheet.skill === at.skill)?.title ?? skillRef(known, at.skill).title }
+      : { serial: at.serial, skill: null, title: null };
     return parts;
   }
 
-  /** Whether the document of the page is all there. A page without one has nothing to wait for. */
-  const settled = (): boolean => at.page === 'question' ? !!shown?.settled : true;
+  /** Whether the document of the page is all there. A page without one has nothing to wait for. A set that is being begun is waited for. */
+  const settled = (): boolean => at.page === 'question' ? !!shown?.settled && !starting : at.page === 'sheet' ? readFor === at.serial : true;
 
   function flush() {
     queued = false;
@@ -168,18 +196,25 @@ export function mountPhone(element: HTMLElement, shell: PhoneShell, open: () => 
     const known = learner(), sets = running();
     if (!known || !sets) return render(null, element);
     if (items?.of !== known.index) items = { of: known.index, items: createItems(known.index, backend!.pack) };
-    // The sheet of a skill is its page's author's to draw. Until then the page stands empty.
-    if (at.page === 'skill') return render(<div class="PhoneDoc PhoneDoc--skill" />, element);
+    const { pack, log, clock: time } = backend!, onRead = ({ skill, rev }: { skill: string; rev: number }, ms: number) => log.append({ type: 'sheet', skill, rev, ms });
+    const sheet = at.page === 'sheet' ? at : leaving?.sheet;
+    if (sheet?.skill) return render(<SheetDocument key={sheet.serial} skill={sheet.skill} trap={sheet.trap ?? null} inSet={inSet} index={known.index} pack={pack} memory={memory} clock={time}
+      checks={(of, asOf) => checksNow(of, known.state, known.index, asOf, resumable)} onChecks={of => begin((now, engine) => quickChecks(now, engine, of, time), true)} onRead={onRead}
+      onShown={now => { readFor = now ? sheet.serial : -1; publish(); }} />, element);
     // One for each way of asking: what a question remembers of itself does not pass to the other.
-    const way = nextOn() ? 'next' : 'set', onPage = at.page === 'question';
-    render(<QuestionDocument key={way} sets={sets} nextUp={nextOn() ? backend!.next!.up : null} index={known.index} items={items.items} pack={backend!.pack}
+    const lone = !nextOn() || apart(), way = lone ? 'set' : 'next', onPage = at.page === 'question';
+    const question = <QuestionDocument key={way} sets={sets} nextUp={lone ? null : backend!.next!.up} index={known.index} items={items.items} pack={pack}
       onPage={onPage} ready={ready} empty={emptyWords(known.state, known.index)} restore={scrolled} actions={actions}
-      onShown={now => { shown = now; publish(); }} onSignal={signal} onLeave={() => signal({ type: 'leave' })} />, element);
+      onShown={now => { shown = now; publish(); }} onSignal={signal} onLeave={() => signal({ type: 'leave' })} />;
+    render(isFocus(sets.view()) ? <FocusDocument sets={sets} index={known.index} pack={pack} memory={memory} clock={time} onRead={onRead}
+      onShown={now => { shown = now; publish(); }}>{question}</FocusDocument> : question, element);
   }
 
+  /** Whether the time of the set on the question page runs: on that page, and on a sheet that is read over it. */
+  const timed = (): boolean => !document.hidden && (at.page === 'question' || (at.page === 'sheet' && inSet));
   /** The clock of a question runs while its page is on screen. */
   function clock() {
-    void running()?.setHidden(document.hidden || at.page !== 'question');
+    void running()?.setHidden(!timed());
   }
 
   // ---- What the phone asks for ------------------------------------------------------------------------------------------
@@ -206,6 +241,9 @@ export function mountPhone(element: HTMLElement, shell: PhoneShell, open: () => 
     try {
       const { next, sets } = backend;
       if (nextOn()) {
+        // A set of a skill's page that was left open gives way: Next up ends it with its first answer.
+        const left = sets.view();
+        if (left.phase !== 'idle') past = left.plan.set;
         await next!.up.open(choiceOf(known));
         // Who begins with it need not be told later that it is on.
         next!.device.news();
@@ -213,7 +251,7 @@ export function mountPhone(element: HTMLElement, shell: PhoneShell, open: () => 
         // An answer that could not be saved is tried once more first: no set starts over it.
         await sets.retry();
         const left = await sets.resumable();
-        const begun = left && left.plan.mode !== 'focus' ? await sets.resume() || sets.view().phase === 'ended' : await sets.start(choiceOf(known));
+        const begun = left ? await sets.resume() || sets.view().phase === 'ended' : await sets.start(choiceOf(known));
         if (!begun) throw new Error('no set was started');
       }
     } catch {
@@ -224,6 +262,33 @@ export function mountPhone(element: HTMLElement, shell: PhoneShell, open: () => 
       clock();
       publish();
     }
+  }
+
+  /**
+   * Begins a set of its own for the question page: on one skill, a focus session, the quick checks of a sheet. The
+   * phone goes to the question itself, or, with `open`, is sent there once the set is begun.
+   */
+  async function begin(work: (known: Learner, sets: SetController) => Promise<boolean>, open = false) {
+    const known = learner();
+    if (!known || !backend?.sets || starting) return;
+    starting = true;
+    try {
+      if (!await work(known, backend.sets)) throw new Error('no set was started');
+      if (open) signal({ type: 'open', page: 'question' });
+    } catch {
+      fail('start', () => { void begin(work, open); });
+      if (!open) signal({ type: 'leave' });
+    } finally {
+      starting = false;
+      clock();
+      publish();
+    }
+  }
+
+  /** Begins with what the grid has just chosen, in place of a set that was left open. */
+  function practiseNow() {
+    if (nextOn()) return void start();
+    void begin((known, sets) => sets.retry().then(() => sets.start(choiceOf(known))));
   }
 
   async function setLength(length: Length) {
@@ -261,9 +326,15 @@ export function mountPhone(element: HTMLElement, shell: PhoneShell, open: () => 
   function arrive(to: At) {
     const from = at;
     at = to;
-    // The question keeps its place while a sheet is read over it.
-    if (to.page === 'skill' && from.page !== 'skill') scrolled = shown && { key: shown.key, top: window.scrollY };
-    else if (to.page !== 'skill' && from.page === 'skill') window.scrollTo(0, 0);
+    if (leaving) clearTimeout(leaving.timer);
+    leaving = null;
+    if (to.page === 'sheet' && from.page !== 'sheet') {
+      inSet = from.page === 'question';
+      // The question keeps its place while a sheet is read over it.
+      scrolled = shown && { key: shown.key, top: window.scrollY };
+    } else if (to.page === 'question' && from.page === 'sheet') window.scrollTo(0, 0);
+    // Under a page without a document the sheet stays until that page has covered it.
+    else if (from.page === 'sheet' && to.page !== 'sheet') leaving = { sheet: from, timer: setTimeout(() => { leaving = null; window.scrollTo(0, 0); publish(); }, LEAVING_MS) };
     // Back on Practice: what was answered has changed what comes next.
     if (to.page === 'practice' && from.page !== 'practice') void prepare();
     clock();
@@ -286,8 +357,12 @@ export function mountPhone(element: HTMLElement, shell: PhoneShell, open: () => 
       case 'pass': return actions.pass?.();
       case 'flag': return flag(intent);
       case 'practise':
-        keepChoice(backend!.choice ?? OWN_NOTE, known.lines, known.now, { program: intent.program, skills: intent.skills });
-        return void prepare();
+        keepChoice(backend!.choice ?? OWN_NOTE, known.lines, known.now, choiceFor(known, intent.program, intent.skills));
+        return intent.now ? practiseNow() : void prepare();
+      case 'star': return savePrefs({ type: 'prefs', stars: { [intent.skill]: intent.on } });
+      case 'drill': return void begin((now, sets) => drill(now, sets, intent.skill));
+      case 'focus': return void begin((now, sets) => focus(now, sets, backend!.pack, intent.skill, intent.minutes));
+      case 'clock': return void backend!.sets?.showClock(intent.shown).then(publish);
       case 'program': return savePrefs({ type: 'prefs', programs: { [intent.program]: { on: intent.on } } });
       case 'exam': return savePrefs({ type: 'prefs', programs: { [intent.program]: { exam: intent.date } } });
       // Finding the level is the first run's to begin: this keeps what was chosen.
@@ -318,9 +393,13 @@ export function mountPhone(element: HTMLElement, shell: PhoneShell, open: () => 
       opened.next?.up.sets.subscribe(publish);
       opened.sets?.subscribe(() => {
         const view = opened.sets!.view();
-        // A set of so many minutes is over: its page has nothing left to show. What only a focus session shows ends here.
-        if (!nextOn() && at.page === 'question' && view.phase === 'ended' && view.saved === 'saved') signal({ type: 'leave' });
-        else if (!nextOn() && (view.phase === 'reading' || view.phase === 'spare' || view.phase === 'timeup')) void opened.sets!.end();
+        // A set of so many minutes is over, or one of a skill's page: its page has nothing left to show. Next up goes on by itself.
+        if (view.phase === 'ended' && view.saved === 'saved' && view.plan.set !== past && (!nextOn() || view.plan.mode !== 'quick')) {
+          past = view.plan.set;
+          if (at.page === 'question') signal({ type: 'leave' });
+          // Next up is on again, and has its next question ready.
+          if (nextOn()) void prepare();
+        }
         publish();
       });
       void prepare().then(() => { for (const intent of waiting.splice(0)) act(intent); });

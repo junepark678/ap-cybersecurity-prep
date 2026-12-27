@@ -25,6 +25,12 @@ object Icons {
       "M12.8 15.5a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7z",
   )
   val Next = icon("m9 6 6 6-6 6-1.4-1.4 4.6-4.6-4.6-4.6z", mirrored = true)
+  val Star = icon("M12 2.6 14.5 9.1 21.5 9.5 16.1 13.9 17.9 20.7 12 16.9 6.1 20.7 7.9 13.9 2.5 9.5 9.5 9.1z")
+  val StarOutline = icon(
+    "M12 2.6 14.5 9.1 21.5 9.5 16.1 13.9 17.9 20.7 12 16.9 6.1 20.7 7.9 13.9 2.5 9.5 9.5 9.1z" +
+      "M12 6 13.8 10.1 18.3 10.6 14.9 13.6 15.9 17.9 12 15.7 8.1 17.9 9.1 13.6 5.7 10.6 10.2 10.1z",
+  )
+  val Clock = icon("M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm0 2a8 8 0 1 1 0 16 8 8 0 0 1 0-16zm-1 3h2v4.6l3.2 3.2-1.4 1.4L11 12.4z")
 
   private fun icon(path: String, mirrored: Boolean = false): ImageVector =
     ImageVector.Builder(defaultWidth = 24.dp, defaultHeight = 24.dp, viewportWidth = 24f, viewportHeight = 24f, autoMirror = mirrored)

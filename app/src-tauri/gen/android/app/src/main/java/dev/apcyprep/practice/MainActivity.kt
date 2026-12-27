@@ -26,6 +26,7 @@ import dev.apcyprep.practice.settings.SettingsPage
 import dev.apcyprep.practice.shell.PhoneApp
 import dev.apcyprep.practice.shell.Place
 import dev.apcyprep.practice.shell.Shell
+import dev.apcyprep.practice.skill.SheetPage
 import dev.apcyprep.practice.skill.SkillPage
 import dev.apcyprep.practice.skills.SkillsPage
 import dev.apcyprep.practice.ui.lookOf
@@ -41,7 +42,8 @@ private fun Page(shell: Shell, place: Place) {
     Place.Skills -> SkillsPage(shell)
     Place.Progress -> ProgressPage(shell)
     Place.Question -> QuestionPage(shell)
-    is Place.Skill -> SkillPage(shell)
+    is Place.Skill -> SkillPage(shell, place)
+    is Place.Sheet -> SheetPage(shell, place)
     Place.Settings -> SettingsPage(shell)
     Place.Onboarding -> OnboardingPage(shell)
   }

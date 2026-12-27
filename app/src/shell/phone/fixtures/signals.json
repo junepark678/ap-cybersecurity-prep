@@ -6,5 +6,6 @@
  {"type": "leave"},
  {"type": "fault", "kind": "open"},
  {"type": "fault", "kind": "start"},
- {"type": "fault", "kind": "save"}
+ {"type": "fault", "kind": "save"},
+ {"type": "open", "page": "question"}
 ]

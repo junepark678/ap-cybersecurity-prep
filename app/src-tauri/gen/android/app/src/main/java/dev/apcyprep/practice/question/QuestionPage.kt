@@ -17,6 +17,7 @@ import dev.apcyprep.practice.shell.Intent
 import dev.apcyprep.practice.shell.Place
 import dev.apcyprep.practice.shell.QuestionPart
 import dev.apcyprep.practice.shell.Shell
+import dev.apcyprep.practice.skill.FocusClock
 import dev.apcyprep.practice.ui.DocumentPage
 import dev.apcyprep.practice.ui.Icons
 
@@ -31,7 +32,11 @@ fun QuestionPage(shell: Shell) {
   // The name stays while one question gives way to the next, or to the page before.
   var title by remember { mutableStateOf("") }
   if (part != null) title = part.skill.title
-  DocumentPage(shell, title, actions = { if (part != null) Menu(shell, part) })
+  DocumentPage(shell, title, actions = {
+    // A focus session shows its time here (#708).
+    part?.clock?.let { FocusClock(shell, it) }
+    if (part != null) Menu(shell, part)
+  })
 }
 
 @Composable
@@ -63,7 +68,7 @@ private fun Menu(shell: Shell, part: QuestionPart) {
         }) else DropdownMenuItem(text = { Text(stringResource(R.string.flag)) }, enabled = part.canFlag, onClick = { flagging = true })
         DropdownMenuItem(text = { Text(stringResource(R.string.read_about)) }, enabled = part.sheet, onClick = {
           close()
-          shell.nav.go(Place.Skill(part.skill.id))
+          shell.nav.go(Place.Sheet(part.skill.id, part.trap))
         })
       }
     }

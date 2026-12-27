@@ -80,12 +80,17 @@ class ContractTest {
     val sent: List<Intent> = listOf(
       Intent.At("question", null, 3),
       Intent.At("skill", "sat-rw-boundaries", 4),
+      Intent.At("sheet", "sat-rw-boundaries", 5, "comma-splice"),
       Intent.Look(true, mapOf("primary" to "#ffb5a0", "surface" to "#1a110f"), Insets(0f, 0f, 24f, 0f)),
       Intent.Length(10),
       Intent.Start,
       Intent.Retry,
       Intent.Practise(null, listOf("sat-rw-boundaries", "sat-rw-transitions")),
-      Intent.Practise("sat-math", emptyList()),
+      Intent.Practise("sat-math", emptyList(), now = true),
+      Intent.Star("sat-rw-boundaries", true),
+      Intent.Drill("sat-rw-boundaries"),
+      Intent.Focus("sat-rw-boundaries", 25),
+      Intent.Clock(false),
       Intent.Pass,
       Intent.Flag("unclear", true),
       Intent.Program("bc", false),
@@ -103,7 +108,7 @@ class ContractTest {
     assertEquals(
       listOf(
         Signal.Haptic("choose"), Signal.Haptic("right"), Signal.Haptic("wrong"), Signal.Drawn, Signal.Leave,
-        Signal.Fault("open"), Signal.Fault("start"), Signal.Fault("save"),
+        Signal.Fault("open"), Signal.Fault("start"), Signal.Fault("save"), Signal.Open("question"),
       ),
       read,
     )

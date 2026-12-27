@@ -63,12 +63,22 @@ data class QuestionPart(
   val flagged: Boolean,
   val sheet: Boolean,
   val unsaved: Boolean,
-)
+  val trap: String? = null,
+  val clock: Clock? = null,
+) {
+  /** The clock of a focus session: the milliseconds left when it was sent, which go down while it `runs`. */
+  @Serializable
+  data class Clock(val left: Long, val runs: Boolean, val shown: Boolean)
+}
 
 @Serializable
 data class SkillsPart(val programs: List<ProgramRef>, val units: List<Unit>, val chosen: List<String>) {
   @Serializable
-  data class Unit(val id: String, val title: String, val program: String, val skills: List<SkillRef>)
+  data class Unit(val id: String, val title: String, val program: String, val skills: List<Tile>)
+
+  /** A skill on the grid: whether it is due, starred, and can be chosen. */
+  @Serializable
+  data class Tile(val id: String, val title: String, val band: Band, val due: Boolean, val star: Boolean, val askable: Boolean)
 }
 
 @Serializable
@@ -83,6 +93,10 @@ data class SkillPart(
   val dueAt: Long?,
   val sheet: Boolean,
   val askable: Boolean,
+  val unit: String,
+  val due: Boolean,
+  val star: Boolean,
+  val focus: List<Int>,
 )
 
 @Serializable
@@ -113,7 +127,7 @@ data class SettingsPart(val programs: List<Program>, val sync: Sync, val version
 data class OnboardingPart(val programs: List<ProgramRef>, val placement: Int)
 
 @Serializable
-data class DocumentPart(val serial: Int)
+data class DocumentPart(val serial: Int, val skill: String? = null, val title: String? = null)
 
 /** What happens once and is no state. */
 @Serializable
@@ -134,6 +148,11 @@ sealed interface Signal {
   @Serializable
   @SerialName("fault")
   data class Fault(val kind: String) : Signal
+
+  /** The document leads on to another page, which the phone opens over the one on screen. */
+  @Serializable
+  @SerialName("open")
+  data class Open(val page: String) : Signal
 }
 
 // ---- Intents: phone to engine -------------------------------------------------------------------------------------
@@ -145,7 +164,7 @@ data class Insets(val top: Float, val right: Float, val bottom: Float, val left:
 sealed interface Intent {
   @Serializable
   @SerialName("at")
-  data class At(val page: String, val skill: String?, val serial: Int) : Intent
+  data class At(val page: String, val skill: String?, val serial: Int, val trap: String? = null) : Intent
 
   @Serializable
   @SerialName("look")
@@ -166,7 +185,25 @@ sealed interface Intent {
 
   @Serializable
   @SerialName("practise")
-  data class Practise(val program: String?, val skills: List<String>) : Intent
+  data class Practise(val program: String?, val skills: List<String>, val now: Boolean = false) : Intent
+
+  @Serializable
+  @SerialName("star")
+  data class Star(val skill: String, val on: Boolean) : Intent
+
+  /** A set on one skill, begun on its page. */
+  @Serializable
+  @SerialName("drill")
+  data class Drill(val skill: String) : Intent
+
+  @Serializable
+  @SerialName("focus")
+  data class Focus(val skill: String, val minutes: Int) : Intent
+
+  /** Shows the clock of a focus session, or puts it away. */
+  @Serializable
+  @SerialName("clock")
+  data class Clock(val shown: Boolean) : Intent
 
   @Serializable
   @SerialName("pass")

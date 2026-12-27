@@ -38,3 +38,9 @@ export { readHistory } from './skills/history';
 export { hasQuestions } from './skills/model';
 export { placementLength } from './welcome/placement';
 export type { SyncView } from './sync/setup';
+// For the phone's sheet page and focus session (#708, `shell/phone/Sheet.tsx`, `shell/phone/skills.ts`).
+export { NoSheet, SheetBody } from './sheets/SheetBody';
+export { ExampleList, MoreExamples } from './sheets/MoreExamples';
+export { openSheet, type OpenSheet } from './sheets/memory';
+export { loadSheet } from './sheets/view';
+export { choiceOf } from './start/choice';

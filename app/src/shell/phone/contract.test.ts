@@ -46,7 +46,7 @@ function snapshot(): Snapshot {
       progress: progressPart(known),
       settings: settingsPart(known, null, '0.1.0'),
       onboarding: onboardingPart(known),
-      document: { serial: 4 },
+      document: { serial: 4, skill: null, title: null },
     },
   };
 }
@@ -82,7 +82,7 @@ it('keeps to a length the phone offers', () => {
 
 it('reads every intent as the phone writes it', () => {
   const written = read('intents.json') as Intent[];
-  expect(new Set(written.map(({ type }) => type))).toEqual(new Set(['at', 'look', 'length', 'start', 'retry', 'practise', 'pass', 'flag', 'program', 'exam', 'begin']));
+  expect(new Set(written.map(({ type }) => type))).toEqual(new Set(['at', 'look', 'length', 'start', 'retry', 'practise', 'star', 'drill', 'focus', 'clock', 'pass', 'flag', 'program', 'exam', 'begin']));
   for (const intent of written) expect(readIntent(JSON.stringify(intent))).toEqual(intent);
 });
 
@@ -92,6 +92,8 @@ it.each([
   '{"type":"look","dark":true,"colors":{"primary":"red"},"insets":{"top":0,"right":0,"bottom":0,"left":0}}',
   '{"type":"look","dark":true,"colors":{},"insets":{"top":0,"right":0,"bottom":-1,"left":0}}',
   '{"type":"length","length":2}', '{"type":"practise","program":"art","skills":[]}', '{"type":"practise","program":null,"skills":[1]}',
+  '{"type":"at","page":"sheet","skill":"a","serial":1,"trap":7}', '{"type":"practise","program":null,"skills":[],"now":1}',
+  '{"type":"star","skill":"a"}', '{"type":"drill"}', '{"type":"focus","skill":"a","minutes":0}', '{"type":"clock","shown":"no"}',
   '{"type":"flag","reason":"boring","on":true}', '{"type":"program","program":"cy","on":"yes"}', '{"type":"exam","program":"cy","date":"13 March"}',
   '{"type":"begin","programs":["cy"],"exams":[{"program":"cy","date":"soon"}],"placement":true}',
 ])('acts on nothing it does not know: %s', message => {
@@ -100,7 +102,7 @@ it.each([
 
 it('names in the fixtures every signal the engine sends', () => {
   const sent = read('signals.json') as Signal[];
-  expect(new Set(sent.map(({ type }) => type))).toEqual(new Set(['haptic', 'drawn', 'leave', 'fault']));
+  expect(new Set(sent.map(({ type }) => type))).toEqual(new Set(['haptic', 'drawn', 'leave', 'fault', 'open']));
   expect(sent.flatMap(signal => signal.type === 'haptic' ? [signal.kind] : [])).toEqual(['choose', 'right', 'wrong']);
   expect(sent.flatMap(signal => signal.type === 'fault' ? [signal.kind] : [])).toEqual(['open', 'start', 'save']);
 });
