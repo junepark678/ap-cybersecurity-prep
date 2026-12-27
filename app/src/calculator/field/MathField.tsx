@@ -216,7 +216,7 @@ export function MathField(props: MathFieldProps) {
   };
   const onPaste = (event: ClipboardEvent) => { event.preventDefault(); paste(event.clipboardData?.getData('text/plain') ?? ''); };
   const onFocus = () => { active.current = true; redraw(); latest.current.onFocus?.(); };
-  const onBlur = () => { active.current = false; finger.current = false; dragging.current = null; model.leave(); scroller.current!.scrollLeft = 0; redraw(); latest.current.onBlur?.(); };
+  const onBlur = () => { active.current = false; finger.current = false; dragging.current = null; model.leave(); if (scroller.current) scroller.current.scrollLeft = 0; redraw(); latest.current.onBlur?.(); };
 
   // What lies over the drawing -------------------------------------------------------------------------------------------
 
