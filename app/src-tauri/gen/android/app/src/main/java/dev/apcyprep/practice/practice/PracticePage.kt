@@ -4,6 +4,7 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -12,6 +13,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.text.TextAutoSize
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonGroupDefaults
@@ -35,6 +37,7 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import dev.apcyprep.practice.R
 import dev.apcyprep.practice.shell.Intent
 import dev.apcyprep.practice.shell.LENGTHS
@@ -87,7 +90,7 @@ private fun Next(part: PracticePart, onStart: () -> Unit) {
     }
     StrengthMark(next.band, size = 40.dp, tint = colours.onPrimaryContainer)
     Column(Modifier.weight(1f)) {
-      Text(next.title, color = colours.onPrimaryContainer, style = MaterialTheme.typography.titleMedium, maxLines = 2, overflow = TextOverflow.Ellipsis)
+      Text(next.title, color = colours.onPrimaryContainer, style = MaterialTheme.typography.titleMedium, maxLines = 3, overflow = TextOverflow.Ellipsis)
       Text(next.program.title, color = colours.onPrimaryContainer, style = MaterialTheme.typography.bodyMedium)
     }
     Button(onClick = onStart) { Text(stringResource(if (part.open) R.string.resume else R.string.start)) }
@@ -108,7 +111,14 @@ private fun Lengths(chosen: Int, onChoose: (Int) -> Unit) {
           LENGTHS.lastIndex -> ButtonGroupDefaults.connectedTrailingButtonShapes()
           else -> ButtonGroupDefaults.connectedMiddleButtonShapes()
         },
-      ) { Text(if (length == NEXT_UP) stringResource(R.string.next_up) else stringResource(R.string.minutes, length), maxLines = 1) }
+        // Narrow at the sides, and the words smaller before they are cut: with large type "5 min" still has to fit.
+        contentPadding = PaddingValues(horizontal = 6.dp),
+      ) {
+        Text(
+          if (length == NEXT_UP) stringResource(R.string.next_up) else stringResource(R.string.minutes, length), maxLines = 1, softWrap = false,
+          autoSize = TextAutoSize.StepBased(minFontSize = 9.sp, maxFontSize = MaterialTheme.typography.labelLarge.fontSize, stepSize = 1.sp),
+        )
+      }
     }
   }
 }
