@@ -211,6 +211,19 @@ for the arrow and a `BackHandler` for the button and the gesture, as
   on Practice. Which set the question page shows is one note (`onPage`),
   set by whatever puts a set there: Start, a skill's page, a sheet's quick
   checks, and the app that comes back.
+- Seen again on Practice, the engine looks once more at what Start begins
+  (`prepare`): a set that was left for half a day is over by then, and the
+  card names the set that Start begins and not the one that was open. That
+  holds for the set that finds the level too. A set of a skill's page that
+  waits under the question of Next up ends after half a day with the answer
+  that Next up gets: the page stays with that answer, and no page of what
+  the old set came to takes its place (`ended`). After the last answer of
+  the set that finds the level the card names what Next up asks next, and a
+  Start that finds nothing to ask (every program off) leaves the question
+  page also while that set is open.
+- The question of Next up that another choice had put in the place of the
+  running set's comes back after a restart (`next-up.ts`, `noted`): the one
+  that was on screen, with its time, and not another of that choice.
 - After the renderer of the web view is gone, crashed or taken by the system
   for its memory: Wry's client does not answer that, which would end the app,
   so `EngineClient` stands in front of it (`MainActivity.setContentView`).

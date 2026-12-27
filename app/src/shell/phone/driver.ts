@@ -3,6 +3,7 @@
 import { readdirSync, readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { runInNewContext } from 'node:vm';
+import { render } from 'preact';
 import { afterEach, beforeEach, expect, vi } from 'vitest';
 import { fakeDeviceHost, fakePrivateStore, fakeSyncFolder } from '../../trainer/fakes';
 import type { TrainerIndex, TrainerItem, TrainerPack } from '../../trainer/types';
@@ -37,24 +38,37 @@ export type Device = ReturnType<typeof device>;
 export const time = { now: 0 };
 /** How far the clock that tells a slip from a tap is ahead of the real one. */
 let later = 0;
+/** Whether the app is out of sight. */
+let out = false;
+/** Ends each app that a test has started and not closed: none of them hears what happens to the app of the next test. */
+const running = new Set<() => void>();
 /** Long enough for what the engine does in turn to be done. */
 export const settle = (ms = 15) => new Promise(done => { setTimeout(done, ms); });
 
 /**
  * The app started on `native` with `page` on screen, as the phone starts it. `restored`: the system had closed it there.
- * `sheet`: the skill of the sheet it starts on, and whether that lies over the question page.
+ * `place`: the skill of the page or sheet it starts on, and whether the question page lies under that.
  */
-export async function phone(native: Device = device(), page: PhonePage = 'onboarding', restored = false, sheet: { skill: string; over: boolean } | null = null) {
-  const backend = await openBackend(loader, native, localStorage);
+export async function phone(native: Device = device(), page: PhonePage = 'onboarding', restored = false, place: { skill: string; over: boolean } | null = null) {
+  // What the app has of the phone's storage ends with the app: nothing it still had in hand is written after that.
+  let closed = false;
+  const store = new Proxy(native.store, {
+    get: (files, name: keyof Device['store']) => typeof files[name] !== 'function' ? files[name]
+      : (...sent: unknown[]) => closed ? new Promise(() => {}) : (files[name] as (...sent: unknown[]) => unknown)(...sent),
+  });
+  const backend = await openBackend(loader, { ...native, store }, localStorage);
   const parts: Told = {}, signals: Signal[] = [];
   const root = document.body.appendChild(document.createElement('div'));
-  let serial = 1, under = !!sheet?.over;
+  let serial = 1, under = !!place?.over;
+  const listens = vi.spyOn(document, 'addEventListener');
   mountPhone(root, {
     // As `Bridge.kt` says it: where the phone stands, and then what waited.
-    hello: () => JSON.stringify([{ type: 'at', page, skill: sheet?.skill ?? null, serial, over: under }, ...restored ? [{ type: 'restored' }] : []].map(intent => JSON.stringify(intent))),
+    hello: () => JSON.stringify([{ type: 'at', page, skill: place?.skill ?? null, serial, over: under }, ...restored ? [{ type: 'restored' }] : []].map(intent => JSON.stringify(intent))),
     snapshot: message => { Object.assign(parts, (JSON.parse(message) as Snapshot).parts); },
     signal: message => { signals.push(JSON.parse(message) as Signal); },
   }, async () => backend);
+  const listeners = listens.mock.calls.filter(([type]) => type === 'visibilitychange').map(([, listener]) => listener);
+  listens.mockRestore();
   const send = (intent: Intent) => { window.phoneEngine!.receive(JSON.stringify(intent)); };
   let last = page;
   /**
@@ -81,7 +95,21 @@ export async function phone(native: Device = device(), page: PhonePage = 'onboar
     later += 1_000;
     root.querySelector<HTMLElement>(selector)!.click();
   };
-  return { native, backend, parts, signals, root, send, at, log, slow, tap, sets: backend.sets!, up: backend.next!.up.sets };
+  /** The app goes out of sight, or is seen again. */
+  const hide = (is: boolean) => {
+    out = is;
+    document.dispatchEvent(new Event('visibilitychange'));
+  };
+  /** The system ends the app: nothing of it listens or draws any more. Its storage stays. */
+  const close = () => {
+    closed = true;
+    running.delete(close);
+    for (const listener of listeners) document.removeEventListener('visibilitychange', listener);
+    render(null, root);
+    root.remove();
+  };
+  running.add(close);
+  return { native, backend, parts, signals, root, send, at, log, slow, tap, hide, close, sets: backend.sets!, up: backend.next!.up.sets };
 }
 export type Phone = Awaited<ReturnType<typeof phone>>;
 
@@ -117,7 +145,7 @@ export const asked = (view: ReturnType<Phone['sets']['view']>) => view.phase ===
 /** Before and after each test of the file that calls it: a phone of its own, the same in every run. */
 export function eachTest() {
   beforeEach(setUp);
-  afterEach(() => { vi.restoreAllMocks(); vi.unstubAllGlobals(); document.body.replaceChildren(); });
+  afterEach(() => { for (const close of [...running]) close(); vi.restoreAllMocks(); vi.unstubAllGlobals(); document.body.replaceChildren(); });
 }
 
 function setUp() {
@@ -127,6 +155,8 @@ function setUp() {
   const real = performance.now.bind(performance);
   later = 0;
   vi.spyOn(performance, 'now').mockImplementation(() => real() + later);
+  out = false;
+  vi.spyOn(document, 'hidden', 'get').mockImplementation(() => out);
   // The ids of sets decide between questions that are equally good to ask: the same ones in every run.
   let seed = 706;
   vi.spyOn(crypto, 'getRandomValues').mockImplementation(bytes => {

@@ -362,26 +362,35 @@ export function createNextUp(deps: SetDeps, note: Note, reading?: Note): { engin
     if (open && ours(open.plan)) {
       const seen = feedback(open, draft);
       if (seen) return set({ kind: 'feedback', view: seen });
-      if (await engine.resume()) return turned();
+      // Its question may have given way to another choice before the app closed: the one that had come is put back.
+      if (await engine.resume()) return gaveWay() && noted(note) ? undefined : turned();
     }
     // Too long ago for its set to go on. The question does.
     if (!open && before && ours(before.plan) && draft?.set === before.plan.set && draft.item !== null && !before.done.some(({ item }) => item === draft.item)) {
       const { item, rev, skill, why, given, spent = 0 } = draft;
       if (askable({ item, rev, skill, why })) return propose(begins([], { item, rev, skill, why }), given ?? '', spent);
     }
-    if (note && (note.text || same(note.plan, choice)) && askable(note.pick) && !((learner().seen.get(note.pick.item)?.t ?? 0) > note.at)
-      && !begunAs(note.plan.set)) {
-      settled = note.plan.set;
-      const before = Object.entries(typeof note.looked === 'object' && note.looked ? note.looked : {}).filter(([, ms]) => Number.isFinite(ms));
-      looked = { set: settled, ms: Object.fromEntries(before) };
-      return propose({ plan: note.plan, pick: note.pick }, note.text, note.seen);
-    }
-    propose(begins([]));
+    if (!noted(note)) propose(begins([]));
   }
+  /** Puts back the question that was kept when the app closed, where it is still one to ask. False where it is not. */
+  function noted(note: ReturnType<typeof kept>): boolean {
+    if (!note || !(note.text || same(note.plan, choice)) || !askable(note.pick) || (learner().seen.get(note.pick.item)?.t ?? 0) > note.at
+      || begunAs(note.plan.set)) return false;
+    settled = note.plan.set;
+    const before = Object.entries(typeof note.looked === 'object' && note.looked ? note.looked : {}).filter(([, ms]) => Number.isFinite(ms));
+    looked = { set: settled, ms: Object.fromEntries(before) };
+    propose({ plan: note.plan, pick: note.pick }, note.text, note.seen);
+    return true;
+  }
+  /** Whether the question of the running set gives way: the choice has changed since the set began, and nothing was entered for it. */
+  const gaveWay = (): boolean => {
+    const now = running();
+    return now?.phase === 'question' && !now.text && !same(now.plan, choice);
+  };
   /** The choice may have changed since the running set began. A question that nothing was entered for gives way at once. */
   function turned() {
     const now = running();
-    if (now?.phase === 'question' && !now.text && !same(now.plan, choice)) propose(begins(doneIn(now.plan)));
+    if (now && gaveWay()) propose(begins(doneIn(now.plan)));
   }
 
   /** The set that was running as `now` comes back into view. */

@@ -257,7 +257,9 @@ export function mountPhone(element: HTMLElement, shell: PhoneShell, open: () => 
     }
     // The set that finds the level, or the one that is open and is gone on with.
     const open = way === 'open' ? openNow(known) : null;
-    return from(sets, first) ?? (open && open === resumable ? resumable.coming?.skill : null) ?? open?.plan.skills[0] ?? first();
+    // After the last answer of the set that finds the level comes the question of Next up, where that is on.
+    const after = way === 'level' && nextOn() ? () => from(next!.up.sets, () => null) ?? first() : first;
+    return from(sets, after) ?? (open && open === resumable ? resumable.coming?.skill : null) ?? open?.plan.skills[0] ?? first();
   }
 
   function questionNow(known: Learner): QuestionPart | null {
@@ -290,13 +292,15 @@ export function mountPhone(element: HTMLElement, shell: PhoneShell, open: () => 
   /**
    * The set on the question page is over, and its end is kept: once for each set, the page gives way to what it came
    * to, or is left with nothing to show. Next up goes on by itself, and what it asked is no set to the learner. A set
-   * that ends while another is being begun gives way to that one.
+   * that ends while another is being begun gives way to that one. So does one that was left open under the question of
+   * Next up and ends out of sight, as after half a day with the first answer that Next up gets: the page stays with that
+   * question and its answer.
    */
   function ended(known: Learner | null, view: Extract<SetView, { phase: 'ended' }>) {
-    const { plan, answers } = view;
-    summed = { set: plan.set, part: known && answers.length && plan.mode !== 'placement' ? summaryPart(known, backend!.fold, view) : null };
+    const { plan, answers } = view, here = plan.set === onPage || !nextOn();
+    summed = { set: plan.set, part: here && known && answers.length && plan.mode !== 'placement' ? summaryPart(known, backend!.fold, view) : null };
     show(null);
-    if (at.page === 'question' && !starting) signal({ type: summed.part ? 'ended' : 'leave' });
+    if (here && at.page === 'question' && !starting) signal({ type: summed.part ? 'ended' : 'leave' });
     // Next up is on again, and has its next question ready.
     if (nextOn()) void prepare();
   }
@@ -437,6 +441,8 @@ export function mountPhone(element: HTMLElement, shell: PhoneShell, open: () => 
       const { next, sets } = backend;
       try {
         await resumePlacement(known);
+        // Out of sight for half a day, the set that finds the level is over as any set that was left: the look ends it.
+        if (placing) await sets.resumable();
         if (placing) { /* It goes on before anything else. */ }
         else if (!nextOn()) {
           if (!looked) await putBack(known);
@@ -543,7 +549,7 @@ export function mountPhone(element: HTMLElement, shell: PhoneShell, open: () => 
       if (!blank) await ask(known, other);
       // Nothing to ask: the page that Start led to is left, and Practice says so.
       const now = learner();
-      if (now && !questionNow(now) && !placing) signal({ type: 'leave' });
+      if (now && !questionNow(now) && (blank || !placing)) signal({ type: 'leave' });
     }, () => { void start(other, true); }, again);
   }
 
@@ -809,7 +815,12 @@ export function mountPhone(element: HTMLElement, shell: PhoneShell, open: () => 
   }
 
   window.phoneEngine = { receive };
-  document.addEventListener('visibilitychange', () => { clock(); publish(); });
+  document.addEventListener('visibilitychange', () => {
+    clock();
+    publish();
+    // Seen again on Practice: after half a day the set that was left is over, and Practice names what Start begins now.
+    if (!document.hidden && at.page === 'practice' && ready) void prepare();
+  });
   for (const message of JSON.parse(shell.hello()) as string[]) receive(message);
   attempt();
   // The fonts of the questions, once the first page is drawn, which they would hold up, and before a question is opened.
