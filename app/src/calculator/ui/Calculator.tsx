@@ -448,9 +448,8 @@ export function Calculator({ store, look = 'exam', dark = false, ownKeyboard = l
     onOfferAll(id) { offer(id, (reading.offers.get(id) ?? []).map(one => one.name)); },
     onLines(id, lines) {
       // Each line that was pasted after the first is a row of its own, and the caret ends in the last.
-      let after = id;
-      for (const text of lines) after = store.insert(after, text) ?? after;
-      if (after !== id) focusItem(after);
+      const last = store.insertLines(id, lines);
+      if (last !== null) focusItem(last);
     },
     onFraction(id) { store.toggleFraction(id); },
     onSlide(id, text) { store.edit(id, text); },

@@ -828,9 +828,15 @@ test.describe('calculator workspace', () => {
     await shot('look8-used-letter', 'viewport');
   });
 
-  test('has "Zoom to fit" in the menu (S6)', async ({ page, appUrl }) => {
+  test('has "Zoom to fit" in the menu, which brings the curves and where they cross into view (S6)', async ({ page, appUrl, shot }) => {
     await open(page, appUrl, { query: '&look=exam', seed: seedOf(['y=1200*1.05^x', 'y=3000']) });
     await box(page, 1).focus();
+    const canvas = graph(page).locator('canvas');
+    const view = async () => JSON.parse((await canvas.getAttribute('data-view'))!) as { xMin: number; xMax: number; yMin: number; yMax: number };
+    // The two cross where 1.05^x is 2.5, far outside the view the graph opens with.
+    const crossing = Math.log(2.5) / Math.log(1.05);
+    const holds = (now: Awaited<ReturnType<typeof view>>, x: number, y: number) => now.xMin < x && x < now.xMax && now.yMin < y && y < now.yMax;
+    expect(holds(await view(), crossing, 3000)).toBe(false);
     await part(page.locator('.WkBar'), 'menu').click();
     const zoom = part(page, 'zoom');
     await expect(zoom).toHaveText(words.zoomFit);
@@ -838,6 +844,15 @@ test.describe('calculator workspace', () => {
     // The menu is put away and the caret is in its row again.
     await expect(zoom).toHaveCount(0);
     await expect(box(page, 1)).toBeFocused();
+    await expect.poll(async () => holds(await view(), crossing, 3000)).toBe(true);
+    // Both curves are seen on each side of the crossing, and it is not at the picture's edge.
+    const now = await view();
+    for (const x of [crossing - (crossing - now.xMin) / 4, crossing + (now.xMax - crossing) / 4]) expect(holds(now, x, 1200 * 1.05 ** x), String(x)).toBe(true);
+    for (const share of [(crossing - now.xMin) / (now.xMax - now.xMin), (3000 - now.yMin) / (now.yMax - now.yMin)]) {
+      expect(share).toBeGreaterThan(0.05);
+      expect(share).toBeLessThan(0.95);
+    }
+    await shot('s6-zoom-to-fit', 'viewport');
     // Without a graph there is nothing to fit.
     await open(page, appUrl, { query: '&look=exam&rule=scientific', seed: seedOf(['1+1']) });
     await part(page.locator('.WkBar'), 'menu').click();
@@ -858,6 +873,11 @@ test.describe('calculator workspace', () => {
     await expect(box(page, 3)).toBeFocused();
     await expect(result(page, 3)).toHaveAttribute('data-value', '6');
     await expect(line(page, 1)).toHaveAttribute('data-curve', '');
+    // One Ctrl+Z takes the whole page back, and the next brings it again.
+    await page.keyboard.press('Control+z');
+    await expect.poll(() => texts(page)).toEqual(['', '7*8']);
+    await page.keyboard.press('Control+Shift+z');
+    await expect.poll(() => texts(page)).toEqual(['y=x^2', 'a=3', '2*a', '7*8']);
     // One line is typed into the row as it was before.
     await box(page, 4).focus();
     await page.keyboard.press('End');

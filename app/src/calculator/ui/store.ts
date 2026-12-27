@@ -118,7 +118,7 @@ export class CalculatorStore {
    * Adds a row after the row or table `after` (or at the end) and returns its id, or null when the calculator is full.
    * The row takes the colour the fewest rows have.
    */
-  insert(after: string | null = null, text = ''): string | null {
+  insert(after: string | null = null, text = '', newStep = true): string | null {
     if (!this.canInsert) return null;
     const sheet = this.sheet;
     const id = nextExpressionId(this.allIds());
@@ -128,8 +128,23 @@ export class CalculatorStore {
     const colour = freeColour(sheet, sheet.items.map(item => item.id));
     const colours = colour === defaultColour(id) ? sheet.colours : { ...sheet.colours, [id]: colour };
     const expressions = orderedRows([...this.current.expressions, { ...blankExpression(id), text }], items);
-    this.commit(withSheet(this.current, { ...sheet, items, colours }, expressions), id);
+    this.commit(withSheet(this.current, { ...sheet, items, colours }, expressions), id, newStep);
     return id;
+  }
+
+  /**
+   * Adds a row for each of `texts` after row `after`: the lines of a pasted page after its first, which the field has just
+   * put into that row. The whole paste is one undo step. Returns the last row added, or null when the calculator is full.
+   */
+  insertLines(after: string, texts: readonly string[]): string | null {
+    let joined = this.burst?.id === after && this.now() - this.burst.at < TYPING_BURST_MS && this.past.length > 0;
+    let last: string | null = null;
+    for (const text of texts) {
+      const id = this.insert(last ?? after, text, !joined);
+      if (id === null) break;
+      [last, joined] = [id, true];
+    }
+    return last;
   }
 
   /**
