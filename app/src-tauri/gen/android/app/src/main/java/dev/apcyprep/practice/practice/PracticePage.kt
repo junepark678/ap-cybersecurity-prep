@@ -29,6 +29,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
@@ -93,20 +94,26 @@ fun PracticePage(shell: Shell) {
 private fun Next(part: PracticePart, onStart: () -> Unit) {
   val colours = MaterialTheme.colorScheme
   val next = part.next
-  Row(
+  // With large type the button stands under the name, which then has the width of the card and is not cut.
+  val under = LocalConfiguration.current.fontScale > 1.3f
+  val start: @Composable () -> Unit = { Button(onClick = onStart) { Text(stringResource(if (part.open) R.string.resume else R.string.start)) } }
+  Column(
     Modifier.fillMaxWidth().clip(RoundedCornerShape(28.dp)).background(colours.primaryContainer).padding(horizontal = 16.dp, vertical = 20.dp),
-    verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(14.dp),
+    verticalArrangement = Arrangement.spacedBy(12.dp), horizontalAlignment = Alignment.End,
   ) {
-    if (next == null) {
-      Text(stringResource(R.string.nothing_to_ask), Modifier.weight(1f), color = colours.onPrimaryContainer, style = MaterialTheme.typography.titleMedium)
-      return@Row
+    Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(14.dp)) {
+      if (next == null) {
+        Text(stringResource(R.string.nothing_to_ask), Modifier.weight(1f), color = colours.onPrimaryContainer, style = MaterialTheme.typography.titleMedium)
+        return@Row
+      }
+      StrengthMark(next.band, size = 40.dp, tint = colours.onPrimaryContainer)
+      Column(Modifier.weight(1f)) {
+        Text(next.title, color = colours.onPrimaryContainer, style = MaterialTheme.typography.titleMedium, maxLines = 3, overflow = TextOverflow.Ellipsis)
+        Text(next.program.title, color = colours.onPrimaryContainer, style = MaterialTheme.typography.bodyMedium)
+      }
+      if (!under) start()
     }
-    StrengthMark(next.band, size = 40.dp, tint = colours.onPrimaryContainer)
-    Column(Modifier.weight(1f)) {
-      Text(next.title, color = colours.onPrimaryContainer, style = MaterialTheme.typography.titleMedium, maxLines = 3, overflow = TextOverflow.Ellipsis)
-      Text(next.program.title, color = colours.onPrimaryContainer, style = MaterialTheme.typography.bodyMedium)
-    }
-    Button(onClick = onStart) { Text(stringResource(if (part.open) R.string.resume else R.string.start)) }
+    if (under && next != null) start()
   }
 }
 
@@ -164,7 +171,12 @@ private fun Week(part: PracticePart) {
           Modifier.size(32.dp).clip(if (today) RoundedCornerShape(12.dp) else CircleShape).background(if (answered) colours.primary else colours.surfaceContainerHigh),
           contentAlignment = Alignment.Center,
         ) {
-          if (today && part.today.answers > 0) Text(part.today.answers.toString(), color = colours.onPrimary, style = MaterialTheme.typography.labelLarge)
+          // Smaller before it is cut: three figures at the largest type still say how many.
+          if (today && part.today.answers > 0) Text(
+            part.today.answers.toString(), Modifier.padding(horizontal = 2.dp), color = colours.onPrimary, style = MaterialTheme.typography.labelLarge,
+            maxLines = 1, softWrap = false,
+            autoSize = TextAutoSize.StepBased(minFontSize = 5.sp, maxFontSize = MaterialTheme.typography.labelLarge.fontSize, stepSize = 1.sp),
+          )
           else if (answered) Icon(Icons.Check, null, Modifier.size(16.dp), tint = colours.onPrimary)
         }
         Text(
