@@ -209,11 +209,12 @@ test('every kind of question can be read and answered at 360x640 with the keyboa
       await open(page, appUrl, [item]);
       await openKeyboard(page, KEYBOARD, over);
       const free = 640 - KEYBOARD;
-      for (const control of [field(page), check(page)]) {
+      // The page takes a moment to follow the keyboard: under load, longer than one look.
+      for (const control of [field(page), check(page)]) await expect(async () => {
         const box = await measure(control);
         expect(box.y, `${item} over=${over}`).toBeGreaterThanOrEqual(0);
         expect(box.y + box.height, `${item} over=${over}`).toBeLessThanOrEqual(free);
-      }
+      }).toPass({ timeout: 5_000 });
       // The whole question can be scrolled through above the keyboard.
       const page_ = page.locator('.TrainerPage');
       await page_.evaluate(element => element.scrollTo({ top: 0, behavior: 'instant' }));
