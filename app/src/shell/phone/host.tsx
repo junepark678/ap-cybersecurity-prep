@@ -402,15 +402,20 @@ export function mountPhone(element: HTMLElement, shell: PhoneShell, open: () => 
     if (goes && (!(other || passedBy(known, left)) || entered(sets))) return;
     if (!await sets.start(choiceOf(known))) throw new Error('no set was started');
   }
-  /** Runs `work`, which puts a question on its page. One at a time. */
-  async function starts(work: () => Promise<void>, again: () => void) {
+  /** The phone has gone back from the question page after a set did not start: "Try again" leads to the question it begins. */
+  function lead() {
+    if (at.page !== 'question') signal({ type: 'open', page: 'question' });
+  }
+  /** Runs `work`, which puts a question on its page. One at a time. `again`: it is tried again, and the phone may be elsewhere. */
+  async function starts(work: () => Promise<void>, retry: () => void, again = false) {
     if (starting) return;
     starting = true;
     publish();
     try {
       await work();
+      if (again) lead();
     } catch {
-      fail('start', again);
+      fail('start', retry);
       signal({ type: 'leave' });
     } finally {
       starting = false;
@@ -418,9 +423,9 @@ export function mountPhone(element: HTMLElement, shell: PhoneShell, open: () => 
       publish();
     }
   }
-  async function start(other = false) {
+  async function start(other = false, again = false) {
     const known = learner();
-    if (known && backend?.sets) await starts(() => ask(known, other), () => { void start(other); });
+    if (known && backend?.sets) await starts(() => ask(known, other), () => { void start(other, true); }, again);
   }
 
   // ---- Finding the level (#707) ------------------------------------------------------------------------------------------
@@ -432,8 +437,8 @@ export function mountPhone(element: HTMLElement, shell: PhoneShell, open: () => 
     placing = false;
     throw new Error('no set was started');
   }
-  async function placement(program: Program | null) {
-    if (backend?.sets) await starts(() => askLevel(program), () => { void placement(program); });
+  async function placement(program: Program | null, again = false) {
+    if (backend?.sets) await starts(() => askLevel(program), () => { void placement(program, true); }, again);
   }
   /** One that was left open goes on when the app comes back to it. */
   async function resumePlacement({ state }: Learner) {
@@ -486,7 +491,8 @@ export function mountPhone(element: HTMLElement, shell: PhoneShell, open: () => 
 
   /**
    * Begins a set of its own for the question page: on one skill, a focus session, the quick checks of a sheet. The
-   * phone goes to the question itself, or, with `open`, is sent there once the set is begun.
+   * phone goes to the question itself, or, with `open`, is sent there once the set is begun. So it is when the set is
+   * tried again, unless the phone is still on the question page.
    */
   async function beginOwn(work: (known: Learner, sets: SetController) => Promise<boolean>, open = false) {
     const known = learner();
@@ -497,9 +503,9 @@ export function mountPhone(element: HTMLElement, shell: PhoneShell, open: () => 
       if (!await work(known, backend.sets)) throw new Error('no set was started');
       // It took the place of the set that finds the level, if that was open.
       placing = false;
-      if (open) signal({ type: 'open', page: 'question' });
+      if (open) lead();
     } catch {
-      fail('start', () => { void beginOwn(work, open); });
+      fail('start', () => { void beginOwn(work, true); });
       if (!open) signal({ type: 'leave' });
     } finally {
       starting = false;

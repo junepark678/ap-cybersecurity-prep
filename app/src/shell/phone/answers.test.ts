@@ -511,3 +511,52 @@ describe('what Start goes on with', () => {
     expect(app.log('set_end')).toMatchObject([{ set: first.plan.set, reason: 'left' }]);
   });
 });
+
+describe('"Try again" after a set did not start', () => {
+  it('goes to the question that it begins, from the page the phone went back to', async () => {
+    const app = await begun();
+    app.at('practice');
+    await settle();
+    app.send({ type: 'length', length: 5 });
+    await vi.waitFor(() => { expect(app.parts.practice!.length).toBe(5); });
+    app.native.store.fail('append', 'no-space');
+    app.send({ type: 'start' });
+    app.at('question');
+    await vi.waitFor(() => { expect(app.signals).toContainEqual({ type: 'fault', kind: 'start' }); });
+    expect(app.signals).toContainEqual({ type: 'leave' });
+    app.at('practice');
+    await settle();
+    app.native.store.fail('append', null);
+    app.send({ type: 'retry' });
+    await vi.waitFor(() => { expect(app.sets.view().phase).toBe('question'); });
+    await vi.waitFor(() => { expect(app.signals).toContainEqual({ type: 'open', page: 'question' }); });
+  });
+
+  it('goes to the question of a skill\'s set as well, and opens no page over the question page', async () => {
+    const app = await begun();
+    app.at('practice');
+    app.at('skills');
+    app.at('skill', SKILL);
+    await settle();
+    app.native.store.fail('append', 'no-space');
+    app.send({ type: 'drill', skill: SKILL });
+    app.at('question');
+    await vi.waitFor(() => { expect(app.signals).toContainEqual({ type: 'fault', kind: 'start' }); });
+    app.native.store.fail('append', null);
+    // The phone has not left the question page yet when the tap comes.
+    app.send({ type: 'retry' });
+    await vi.waitFor(() => { expect(app.sets.view()).toMatchObject({ phase: 'question', plan: { mode: 'skill' } }); });
+    await settle();
+    expect(app.signals.map(({ type }) => type)).not.toContain('open');
+    app.at('skill', SKILL);
+    app.native.store.fail('append', 'no-space');
+    app.send({ type: 'focus', skill: SKILL, minutes: 15 });
+    app.at('question');
+    await vi.waitFor(() => { expect(app.signals.filter(({ type }) => type === 'fault')).toHaveLength(2); });
+    app.at('skill', SKILL);
+    app.native.store.fail('append', null);
+    app.send({ type: 'retry' });
+    await vi.waitFor(() => { expect(app.signals).toContainEqual({ type: 'open', page: 'question' }); });
+    expect(app.sets.view()).toMatchObject({ plan: { mode: 'focus' } });
+  });
+});
