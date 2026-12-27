@@ -9,6 +9,8 @@ it.each([
   ['f(x) = sqrt(x)', 'f of x equals the square root of x, end root'],
   ['sin(x+1)', 'sine of, open paren x plus 1 close paren'],
   ['asin(x)', 'inverse sine of x'],
+  ['asec(x)', 'inverse secant of x'],
+  ['integral(csc(x), 1, infinity)', 'the integral from 1 to infinity of cosecant of x d x, end integral'],
   ['2pi r', '2 pi r'],
   ['a_1 <= abs(A)', 'a sub 1 is less than or equal to the absolute value of capital A, end absolute value'],
   ['1/()', 'the fraction 1, over blank, end fraction'],

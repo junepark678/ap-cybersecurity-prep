@@ -2,6 +2,8 @@ import { describe, expect, it } from 'vitest';
 import { print } from './field/print';
 import { read } from './field/read';
 import { rowNames } from './names';
+import { compileFunction } from './plot/compile';
+import { finish } from './scheduler';
 import { withoutThousands } from './parser';
 import { evaluateRows } from './index';
 import { letterOf, type Box } from './field/tree';
@@ -63,4 +65,46 @@ describe('a list of numbers (S4)', () => {
     ['stdev(1e9 + 1, 1e9 + 2, 1e9 + 3)', 1]])('%s is %d', (text, value) => { expect(last(text)).toBeCloseTo(value, 12); });
   it('has a mean of something, and a spread of two', () => { expect(['mean()', 'median()', 'stdev(3)', 'stdev()'].map(text => last(text))).toEqual(['arity', 'arity', 'arity', 'arity']); });
   it('leaves the names to a row that wants them', () => { expect(last('mean = 86.6', 'mean + 1')).toBeCloseTo(87.6, 12); });
+});
+
+describe('sec, csc and cot (N2)', () => {
+  it.each<[string, number]>([
+    ['sec(pi/3)', 2], ['csc(1)', 1.1883951057781212], ['cot(pi/4)', 1], ['sec(0)', 1], ['csc(-pi/2)', -1], ['sec(1)^2 - tan(1)^2', 1], ['derivative(sec(x), 1)', Math.tan(1) / Math.cos(1)],
+    ['integral(sec(x)^2, 0, pi/4)', 1], ['2sec(1)cot(1)', 2 / Math.sin(1)], ['asec(2)', Math.PI / 3], ['acsc(-2)', -Math.PI / 6], ['acot(1)', Math.PI / 4], ['acot(-1)', 3 * Math.PI / 4], ['acot(0)', Math.PI / 2]
+  ])('%s is %d', (text, value) => { expect(last(text)).toBeCloseTo(value, 9); });
+  it('is exact in degrees, and has no value at a pole in either unit', () => {
+    const degrees = (text: string) => { const { result } = evaluateRows([{ id: 'a', text }], 'degrees')[0]!; return isValue(result) ? result.value : (result as { code: string }).code; };
+    expect(degrees('sec(60)')).toBeCloseTo(2, 14);
+    expect([degrees('csc(90)'), degrees('cot(90)'), degrees('sec(180)')]).toEqual([1, 0, -1]);
+    for (const text of ['sec(90)', 'sec(270)', 'csc(0)', 'csc(180)', 'cot(-360)']) expect(degrees(text)).toBe('invalidDomain');
+    for (const text of ['sec(pi/2)', 'sec(-3pi/2)', 'csc(0)', 'csc(pi)', 'csc(2pi)', 'cot(0)', 'cot(-pi)', 'asec(0.5)', 'acsc(0)']) expect(last(text)).toBe('invalidDomain');
+    expect(last('csc(1e-9)')).toBeCloseTo(1e9, 0);
+  });
+  it('still lets a row give one of the names a value', () => { expect(last('sec = 30', '2 sec')).toBe(60); });
+  it('has a bound on its rounding, so that the graph finds its points', () => {
+    for (const text of ['sec(x)-2', 'csc(x)', 'cot(x)', 'asec(x+2)', 'acsc(x+2)']) {
+      const fn = compileFunction({ id: 'a', text }, 0, 'radians');
+      const bound = fn.ok ? finish(fn.rounding!(0.7, { remaining: 1000 })) : null;
+      expect(bound).toBeGreaterThan(0);
+      expect(bound).toBeLessThan(1e-13);
+    }
+  });
+});
+
+describe('infinity (K3)', () => {
+  it.each<[string, number]>([
+    ['integral(1/x^2, 1, infinity)', 1], ['integral(x e^(-x), 0, inf)', 1], ['integral(e^(-x^2), -infinity, infinity)', Math.sqrt(Math.PI)], ['integral(1/(1 + x^2), -infinity, 0)', Math.PI / 2],
+    ['integral(1/(1 + x^2), -infinity, infinity)', Math.PI], ['integral(e^(-t), infinity, 0)', -1], ['integral(1/(x^2 - 1), 2, infinity)', Math.log(3) / 2], ['integral(1/(sqrt(x)(1 + x)), 0, infinity)', Math.PI],
+    ['integral(e^(-(x - 100)^2/450)/(15sqrt(2pi)), -infinity, infinity)', 1], ['integral(ln(x)/x^2, 1, infinity)', 1]
+  ])('%s is %d', (text, value) => { expect(Math.abs(last(text) as number / value - 1)).toBeLessThan(1e-11); });
+  it('gives a function of its lower bound', () => { expect(last('g(x) = integral(e^(-t), x, infinity)', 'g(2)')).toBeCloseTo(Math.exp(-2), 11); });
+  it.each([
+    'integral(1/x, 1, infinity)', 'integral(1/sqrt(x), 1, infinity)', 'integral(sin(x), 0, infinity)', 'integral(cos(x), -infinity, infinity)', 'integral(x, -infinity, infinity)', 'integral(x/(1 + x^2), -infinity, infinity)',
+    'integral(1/x^2, 0, infinity)', 'integral(1/x^2, -1, infinity)', 'integral(1/x, 0, infinity)', 'integral(1/x^3, -infinity, infinity)', 'integral(1, 0, infinity)', 'integral(e^x, 0, infinity)', 'integral(1/(x ln(x)), 2, infinity)',
+    'integral(1/x^0.999, 1, infinity)', 'integral(ln(x)/x, 1, infinity)', 'integral(sqrt(x^2 + 1) - x, 0, infinity)', 'integral(ln(1 + 1/x), 1, infinity)', 'integral(pi/2 - atan(x), 0, infinity)', 'integral(1/x + 1/x^2, 1, infinity)',
+    'integral(e^(-x) + 10^(-9)/(1 + x), 0, infinity)', 'integral(1/(x - 2)^2, 0, infinity)', 'integral(sec(x)^2, 0, infinity)', 'integral(tan(x), 0, infinity)', 'integral(sin(1/x), 1, infinity)', 'integral(e^(-(x - 2000)^2), 0, infinity)',
+    'integral(1/x^2, infinity, infinity)', 'infinity', '1/infinity', 'e^(-infinity)', 'atan(infinity)', 'infinity - infinity', 'integral(1/x^2, 1, 2infinity)', 'derivative(x, infinity)', 'sum(1/k^2, k, 1, infinity)', '-inf', 'abs(-infinity)'
+  ])('%s has no value', text => { expect(typeof last(text)).toBe('string'); });
+  it('does not call a function undefined that is only too large far out', () => { expect(last('integral(x/e^x, 0, infinity)')).toBe('notConverged'); });
+  it('is no name for a row', () => { expect([last('inf = 3'), last('a = infinity')]).toEqual(['syntax', 'unknownName']); });
 });

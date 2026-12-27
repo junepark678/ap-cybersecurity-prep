@@ -1,7 +1,7 @@
 import { calculatorFieldText as own } from '../../text/calculator-field';
 import { fillMath, mathFunctions, mathSpeech, mathWords } from '../../text/math';
 import { isCall, NO_NAMES, type Names } from '../names';
-import { INVERSE, isFunction, letterOf, nameOf, tokens, type Atom, type Box, type Row, type Token } from './tree';
+import { INVERSE, isFunction, letterOf, nameOf, SIGN_NAMES, tokens, type Atom, type Box, type Row, type Token } from './tree';
 
 const SIGNS: Readonly<Record<string, string>> = { '*': '⋅', '-': '−' };
 const sign = (c: string): string => mathWords[SIGNS[c] ?? c] ?? c;
@@ -12,7 +12,7 @@ const functionName = (name: string): string => {
   const inverse = INVERSES.get(name);
   return inverse ? fillMath(own.inverse, { name: mathFunctions[inverse]! }) : mathFunctions[name] ?? name;
 };
-const wordName = (name: string): string => (name === 'pi' ? mathWords['π']! : name === 'theta' ? mathWords['θ']! : functionName(name));
+const wordName = (name: string): string => (SIGN_NAMES[name] ? mathWords[SIGN_NAMES[name]]! : functionName(name));
 /** One number or name needs no word that says where it ends. */
 const simple = (row: Row): boolean => tokens(row).length === 1 && row.every(atom => atom.t === 'char' || atom.t === 'word');
 
