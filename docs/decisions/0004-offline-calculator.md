@@ -260,6 +260,18 @@ On expiry or loss of calculator access, hide the calculator and cancel active wo
   window narrower than 1280 px the open sheet makes a docked panel float at the band's right (`crowded`): it has no
   Dock, the band keeps its full width, and the docked place is kept for when the sheet closes.
 
+**Amendment (#717, 2026-12-27): the workspace made again.** The calculator is one list of rows with the graph beside or above it (`ui/Calculator.tsx`, over the field of #715 and the graph of #716). The old interface stays in the app until #719 takes it out. What gives way, and why:
+
+- **Native inputs (section 1).** A row is the field of #715, which draws what is typed as mathematics. The stored text is the same language, so nothing that was stored reads differently. A table's cells and a slider's ends are still native inputs.
+- **Modes (#377).** There is no Scientific/Graphing switch. A row with a number shows it at its right end, a row in x is drawn, and the graph is there only while something can be drawn. A part whose policy has no graphing has no graph. `mode` stays in the stored shape and is carried as it was: the plan session refuses a state whose mode a policy does not allow. A mode is a question that had to be answered before anything could be typed.
+- **History.** The rows are what was typed, so the list of past results is gone.
+- **The fit's prediction (section 8).** A fitted curve is a function of its own (`f`, or the first of `g h p q u v w` that no row uses) that any row can call, so `f(10)` replaces the prediction field. `prediction` is stored empty.
+- **A slider's step.** The step follows the ends (a hundredth of their distance, rounded down to 1, 2 or 5 of a power of ten). A stored step is still used.
+- **Digits (section 8).** Every number a person reads has at most 10 digits, without zeros at its end, with a power of ten at 1e10 and above and below 1e-6; r² has 4. Coefficients are still computed and drawn in full.
+- **The keypad.** On a desktop it is closed until the menu opens it. Where the calculator stands with its own keys (the phone's look), they are the keyboard and the system's never comes up (`inputmode="none"`).
+- **No version 2 of the stored shape (section 5).** The plan session accepts exactly `{v:1, angle, mode, expressions, viewport, tables}` (`validCalculator`), and an older app resets what it does not know, so a second version would lose a sitting's rows on either side. Everything new is a tagged entry of `tables`, after the first: each table as a `paired-data` entry with an `id`, `fit` and `visible`, and one `workspace` entry `{order, colours, values, fractions, split, keypad}`, each part left out when it says nothing. The rows keep their order in `expressions`; `order` only places the tables among them. An older app opens such a state, shows the rows and the first table, and writes the other entries back untouched.
+- **Size (section 1, C4).** Not settled here. The old interface alone is 261,641 B of the 262,144 allowed. With the names of #715 and the store's new methods the app is at 273,285 B while the old interface is the one mounted, and the new calculator alone measures about 299,000 B (engine 45,322, plot 81,864, graph 41,560, field 46,181, workspace 81,442, fit 3,010), before its words. #719 has to decide it.
+
 ## 6. Pinned fixtures and ownership
 
 **Ruling.** `app/src/calculator/corpus.json` is the single JSON source for future Vitest and Python tests. Each record has `{id, op, input, expected, tolerance, derivation}`. The independent pytest oracle in `tests/test_calculator_corpus.py` uses only Python standard-library `decimal` and test-local numerical routines; Python is not shipped to users.

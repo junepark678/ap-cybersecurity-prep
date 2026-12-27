@@ -219,6 +219,17 @@ test.describe('calculator workspace', () => {
     await expect(box(page, 3)).toBeFocused();
     await page.keyboard.press('ArrowUp');
     await expect(box(page, 2)).toBeFocused();
+
+    // A click under the rows goes on writing in a new row, and in that row again while it is empty.
+    const under = (await page.locator('.Wk__list').boundingBox())!;
+    await page.mouse.click(under.x + under.width / 2, under.y + under.height - 30);
+    await expect(page.locator('.WkRow')).toHaveCount(4);
+    await expect(box(page, 4)).toBeFocused();
+    await graph(page).click({ position: { x: 20, y: 20 } });
+    await expect(box(page, 4)).not.toBeFocused();
+    await page.mouse.click(under.x + under.width / 2, under.y + under.height - 30);
+    await expect(page.locator('.WkRow')).toHaveCount(4);
+    await expect(box(page, 4)).toBeFocused();
   });
 
   test('marks an unfinished row quietly, and says a few words once it is left', async ({ page, appUrl }) => {

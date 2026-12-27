@@ -254,6 +254,9 @@ export function Calculator({ store, look = 'exam', dark = false, ownKeyboard = l
     if (top < holder.scrollTop) holder.scrollTop = Math.floor(top);
     else if (top + box.height > holder.scrollTop + holder.clientHeight) holder.scrollTop = Math.ceil(top + box.height - holder.clientHeight);
   }, [caret, rowsHeight, items.length]);
+  // The curve of the row that is written in is the chosen one, from the moment it is a curve.
+  const writtenCurve = focused !== null && reading.curves.has(focused) ? focused : null;
+  useEffect(() => { if (writtenCurve) setChosen(writtenCurve); }, [writtenCurve]);
   const focusItem = (id: string, place: Parameters<MathFieldHandle['focus']>[0] = 'end') => { wanted.current = { id, place }; setCaret(id); };
 
   useEffect(() => {
@@ -360,7 +363,6 @@ export function Calculator({ store, look = 'exam', dark = false, ownKeyboard = l
       setQuiet(true);
       const field = fields.current.get(id);
       typing.current = field ? { press: key => field.press(key) } : null;
-      if (reading.curves.has(id)) setChosen(id);
     },
     onBlur(id) { setFocused(now => (now === id ? null : now)); store.checkpoint(); },
     onDot(id) {
@@ -631,6 +633,16 @@ export function Calculator({ store, look = 'exam', dark = false, ownKeyboard = l
           <button type="button" class="WkTool" aria-label={wt('remove')} onClick={() => store.dismissNotice()}><Icon icon="close" /></button>
         </p> : null}
         <ol class="Wk__list" ref={list} aria-label={wt('rows')} onPointerDown={rowTouch}
+          // A click under the rows goes on writing there: in the last row while it is empty, or in a new one.
+          onMouseDown={event => { if (event.target === event.currentTarget) event.preventDefault(); }}
+          onClick={event => {
+            if (event.target !== event.currentTarget) return;
+            const last = items[items.length - 1];
+            const empty = last?.kind === 'row' && store.state.expressions.find(row => row.id === last.id)?.text.trim() === '';
+            if (empty) { fields.current.get(last!.id)?.focus('end'); return; }
+            const id = store.insert(null);
+            if (id) focusItem(id);
+          }}
           onContextMenu={event => {
             const line = (event.target as Element).closest<HTMLElement>('.WkRow');
             if (!line) return;
