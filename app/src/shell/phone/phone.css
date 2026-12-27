@@ -134,6 +134,41 @@ html.Phone body { overflow-x: clip; background: none; }
 .PhoneSteps__why .Blocks { --type-reading: 14px; --line-stem: 20px; color: var(--md-on-surface-variant); }
 
 /*
+ * What the exam's renderers draw (`render/`), as a phone shows it. Their own styles are the desktop's and stay as
+ * they are: what differs here is under `.Phone`. `finish.ts` marks what the renderers do not mark themselves.
+ */
+/*
+ * Something wider than the page scrolls sideways in its own box, and fades out at the side where it goes on, as a row
+ * of the system does: a table, code, a log, a formula. Nothing is cut at a border and so looks whole.
+ */
+.Phone :is(.Blocks__scroll, .Math__scroll, .Math__inline, .Flow__label, .PlanFigure__scroll)[data-overflow] { --phone-fade: 28px; box-shadow: none; }
+.Phone :is(.Blocks__scroll, .Math__scroll, .Math__inline, .Flow__label, .PlanFigure__scroll)[data-overflow="end"] {
+  -webkit-mask-image: linear-gradient(to left, transparent, #000 var(--phone-fade)); mask-image: linear-gradient(to left, transparent, #000 var(--phone-fade));
+}
+.Phone :is(.Blocks__scroll, .Math__scroll, .Math__inline, .Flow__label, .PlanFigure__scroll)[data-overflow="start"] {
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 var(--phone-fade)); mask-image: linear-gradient(to right, transparent, #000 var(--phone-fade));
+}
+.Phone :is(.Blocks__scroll, .Math__scroll, .Math__inline, .Flow__label, .PlanFigure__scroll)[data-overflow="start end"] {
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 var(--phone-fade), #000 calc(100% - var(--phone-fade)), transparent);
+  mask-image: linear-gradient(to right, transparent, #000 var(--phone-fade), #000 calc(100% - var(--phone-fade)), transparent);
+}
+/* Row numbers stay at the left while their rows move: they do not fade, and what passes under them shows that there is more. */
+.Phone :is(.Log__rows, .Table__scroll--numbered)[data-overflow="start"] { -webkit-mask-image: none; mask-image: none; }
+.Phone :is(.Log__rows, .Table__scroll--numbered)[data-overflow="start end"] {
+  -webkit-mask-image: linear-gradient(to left, transparent, #000 var(--phone-fade)); mask-image: linear-gradient(to left, transparent, #000 var(--phone-fade));
+}
+/*
+ * A table takes the page's width before it scrolls: its cells stand closer, and where that is not enough the words of
+ * its cells go on in the next line (`finish.ts` marks the table and the cells that hold words). Numbers, formulas and
+ * code stay whole, so a table of many numbers still scrolls. Code and logs are a size smaller, which shows three more
+ * characters of a line and no more: most lines are longer than any readable size could fit.
+ */
+.Phone .Blocks { --cell-pad-x: 6px; --type-code: 13px; --line-code: 20px; }
+.Phone .Table__scroll[data-wrap] .Table__table { width: auto; }
+.Phone .Table__scroll[data-wrap] [data-prose] { white-space: normal; }
+.Phone :is(.Code, .Log__rows, .Table__scroll, .Message) { border-radius: 12px; }
+
+/*
  * A sheet (#708): the desktop's own parts (`screens/trainer/sheets`), in the phone's colours and in the sizes of a
  * question. Their sentences that only explain the page are not shown. Their buttons are the document's own.
  */

@@ -13,6 +13,7 @@ import { skillsText } from '../../text/trainer-skills';
 import { MORE_MINUTES, type ChecksNow } from '../../trainer/focus';
 import type { SetController, SetView } from '../../trainer/set';
 import type { TrainerIndex, TrainerPack, TrainerSheet } from '../../trainer/types';
+import { useFinish } from './finish';
 import type { Shown } from './Question';
 
 type ReadPack = (skill: string) => Promise<TrainerPack>;
@@ -86,6 +87,7 @@ export function SheetDocument({ skill, trap, inSet, index, pack, memory, clock, 
   const root = useRef<HTMLDivElement>(null);
   const kept = openSheet(memory, skill);
   useOpened(root);
+  useFinish(root);
   usePlace(root, kept, trap, !!sheet);
   useLayoutEffect(() => { onShown(sheet !== undefined || failed); }, [sheet !== undefined, failed]);
   return <div class="PhoneDoc PhoneDoc--sheet" ref={root}>
@@ -183,6 +185,7 @@ function Reading({ view: { plan, skill, checks, more }, index, pack, memory, clo
     return open.session === plan.set ? open : Object.assign(open, { session: plan.set, scroll: 0 });
   });
   useOpened(root);
+  useFinish(root);
   usePlace(root, kept, null, !!sheet);
   useLayoutEffect(() => { onShown({ key: `read ${skill}`, loaded: false, settled: sheet !== undefined || failed }); }, [sheet !== undefined, failed]);
   const next = checks > 1 ? fill(sheetText.goToChecks, { count: checks }) : checks ? sheetText.goToCheck : more ? sheetText.goToSheet : sheetText.goToQuestions;
@@ -199,6 +202,7 @@ function Spares({ view: { skills }, index, pack, memory, onShown, onEnd }: {
   const root = useRef<HTMLDivElement>(null);
   const [loaded, setLoaded] = useState(0);
   useOpened(root);
+  useFinish(root);
   useLayoutEffect(() => { onShown({ key: 'spare', loaded: false, settled: loaded >= skills.length }); }, [loaded >= skills.length]);
   useLayoutEffect(() => { window.scrollTo(0, 0); }, []);
   return <div class="PhoneDoc PhoneDoc--sheet PhoneDoc--in" ref={root}>

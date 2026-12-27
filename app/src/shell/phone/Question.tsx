@@ -16,6 +16,7 @@ import type { NextUp, Piece } from '../../trainer/next-up';
 import type { SetController, SetView } from '../../trainer/set';
 import type { TrainerIndex, TrainerPack } from '../../trainer/types';
 import type { Signal } from './contract';
+import { useFinish } from './finish';
 
 /** What the document says of itself, for the native page around it. */
 export interface Shown {
@@ -226,6 +227,7 @@ function Asked({ name, view, ending, moved, sets, nextUp, items, onPage, restore
   };
   actions.asked = () => here() ? { item: pick.item, rev: pick.rev } : null;
   useSwipe(goOn);
+  useFinish(page);
 
   const given = shown && view.phase === 'checked' ? view.given : undefined, ok = view.phase === 'checked' && view.ok;
   const grade = given !== undefined && item ? gradeAnswer(item.answer, given) : null;
@@ -313,9 +315,11 @@ function Reading({ name, piece, nextUp, index, pack, moved, onShown }: {
   useSwipe(goOn);
   useLayoutEffect(() => { onShown({ key: name, loaded: false, settled: sheet !== undefined || failed }); }, [sheet !== undefined, failed]);
   useLayoutEffect(() => { window.scrollTo(0, 0); }, []);
+  const page = useRef<HTMLDivElement>(null);
+  useFinish(page);
   const owner: Owner = { id: `sheet-${skill}`, skill }, what = sheet && shortest(sheet, kind);
   const idea = what && 'idea' in what ? what.idea : null, example = what && 'example' in what ? what.example : null;
-  return <div class={`PhoneDoc${moved ? ' PhoneDoc--in' : ''}`}>
+  return <div ref={page} class={`PhoneDoc${moved ? ' PhoneDoc--in' : ''}`}>
     <p class="PhoneDoc__kicker">{nextText.toRead}</p>
     {!what ? null : idea ? <section aria-label={sheetText.keyIdea}><Content item={owner} id="idea" blocks={idea} /></section>
       : example ? <section aria-label={sheetText.example}>
