@@ -174,16 +174,29 @@ export function mountPhone(element: HTMLElement, shell: PhoneShell, open: () => 
   /** The learner has not begun: nothing was answered, and no question waits that was only looked at. */
   const isNewcomer = (known: Learner): boolean => isFresh(known, backend!.log.dev) && !(nextOn() && backend!.next!.up.waiting());
   const choiceOf = ({ state, index, lines }: Learner) => nextSet(state, index, lines, backend!.choice ?? OWN_NOTE, { minutes: minutesOf(state) });
+  /** When the set that was last asked about began, as its first record says. */
+  let began: { set: string; t: number } | null = null;
+  function beganAt({ lines }: Learner, set: string): number {
+    if (began?.set === set) return began.t;
+    for (let at = lines.length - 1; at >= 0; at -= 1) {
+      if (lines[at].type !== 'set_start' || !lines[at].raw.includes(set)) continue;
+      began = { set, t: lines[at].t };
+      return began.t;
+    }
+    // Its first record is not there yet: nothing was chosen since.
+    return Infinity;
+  }
   /**
    * Something else was chosen to practise than the set left open asks for: Start begins with that, and does not go on
    * with the set. It is read from what is kept, so that it holds after the app was started again. A set of Start is
    * told by what it practises and for how long. A set of a skill's page or a focus session practises nothing that is
-   * chosen, and gives way to what was chosen after its last record: skills, a program, or a length (`setLength`).
+   * chosen, and gives way to what was chosen since it began: skills, a program, or a length (`setLength`). Not since
+   * its last record: the answer to what was entered in it, which Start goes on with first, does not undo the choice.
    */
-  function passedBy(known: Learner, { plan, lastT }: OpenSet): boolean {
+  function passedBy(known: Learner, { plan }: OpenSet): boolean {
     const { program, skills, minutes } = choiceOf(known);
     if (plan.mode === 'quick') return plan.minutes !== minutes || plan.program !== program || plan.skills.length !== skills.length || !plan.skills.every(skill => skills.includes(skill));
-    return (chosenAt(backend!.choice ?? OWN_NOTE) ?? 0) > lastT;
+    return (chosenAt(backend!.choice ?? OWN_NOTE) ?? 0) > beganAt(known, plan.set);
   }
   /** The set that is open on this device as Start finds it: the one that is running, or else the one that `prepare` found kept. */
   function openNow({ state }: Learner): OpenSet | null {

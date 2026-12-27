@@ -510,6 +510,44 @@ describe('what Start goes on with', () => {
     expect(app.log('set_end')).toMatchObject([{ set: first.plan.set, reason: 'left' }]);
   });
 
+  it.each(['length', 'program'] as const)('begins what was chosen over an entry once that entry has its answer: a %s', async how => {
+    const app = await drilling();
+    const first = asked(app.sets.view());
+    time.now += 1_000;
+    app.tap('[data-option="a"]');
+    await settle();
+    app.at('skill', SKILL);
+    app.at('skills');
+    app.at('practice');
+    await settle();
+    time.now += 2_000;
+    app.send({ type: 'length', length: 10 });
+    await settle();
+    time.now += 2_000;
+    // The entry is not left: Start goes on with its set first, whatever was chosen.
+    app.send(how === 'program' ? { type: 'start-in', program: 'sat-rw' } : { type: 'start' });
+    app.at('question');
+    await settle();
+    expect(app.sets.view()).toMatchObject({ phase: 'question', plan: first.plan, text: 'a' });
+    time.now += 5_000;
+    app.tap('button.PhoneChoice__check');
+    await settle();
+    expect(app.log('answer')).toMatchObject([{ item: first.pick.item, set: first.plan.set }]);
+    // The answer is later than the choice, and does not undo it.
+    app.at('practice');
+    await settle();
+    time.now += 2_000;
+    expect(app.parts.practice).toMatchObject({ length: 10, open: false });
+    if (how === 'program') expect(app.parts.practice?.choice).toMatchObject({ program: { id: 'sat-rw' } });
+    const named = app.parts.practice!.next!.id;
+    app.send({ type: 'start' });
+    app.at('question');
+    await settle();
+    expect(app.sets.view()).toMatchObject({ phase: 'question', plan: { mode: 'quick', minutes: 10, program: how === 'program' ? 'sat-rw' : null }, n: 1, pick: { skill: named } });
+    expect(app.log('set_start').map(({ mode, minutes }) => [mode, minutes])).toEqual([['skill', 5], ['quick', 10]]);
+    expect(app.log('set_end')).toMatchObject([{ set: first.plan.set, reason: 'left' }]);
+  });
+
   it('begins with what was chosen since the open set was left, also after the app was started again', async () => {
     const before = await begun();
     before.at('practice');

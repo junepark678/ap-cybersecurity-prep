@@ -115,7 +115,10 @@ set of a skill's page or a focus session is open. Where the length is in
 minutes it is the set that is open (`practice.open`: the button says
 Continue), unless something else was chosen since: skills, a program, or
 another length. Whatever was chosen, a question that holds what was entered,
-or an answer that is not saved, keeps its set, and Practice names its skill.
+or an answer that is not saved, keeps its set, and Practice names its skill;
+once that entry has its answer, the Start after begins what was chosen. A
+set of a skill's page or a focus session gives way to what was chosen since
+it began, whatever it has recorded since.
 With every program off Practice names nothing, and `start` opens no question.
 A length in minutes that is chosen over a question of Next up with nothing
 entered begins a set of its own, and `summary` counts that set alone.
