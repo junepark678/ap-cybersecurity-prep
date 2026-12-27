@@ -36,7 +36,7 @@ export function AnswerPage({ entry, index, now, openItem, onBack }: {
     <div class="AnswerPage__about">
       <p class="AnswerPage__verdict"><Verdict ok={entry.ok} /><span>{dayName(entry.t, now)}</span></p>
       {answer.item.startsWith('x-') ? <p class="TrainerSet__extra">{packsText.extra}</p> : null}
-      {entry.voided || item === null ? <p>{entry.voided ? skillsText.voided : entry.counts ? `${skillsText.gone} ${skillsText.stillCounts}` : skillsText.gone}</p>
+      {entry.voided || item === null ? <p>{entry.voided ? skillsText.withdrawn : skillsText.gone}</p>
         : failed ? null : typeof item === 'string' ? <p>{skillsText.opening}</p>
         : item.rev !== answer.rev ? <p>{skillsText.changed}</p> : null}
     </div>

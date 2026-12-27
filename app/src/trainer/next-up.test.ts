@@ -22,7 +22,7 @@ function device(index = syntheticIndex()) {
   const records = () => log.lines().map(line => JSON.parse(line.raw) as TrainerEvent);
   const of = <T extends TrainerEvent['type']>(type: T) => records().filter((r): r is Extract<TrainerEvent, { type: T }> => r.type === type);
   const open = async (choice = all, pieces = false) => { const made = start(pieces); await made.nextUp.open(choice); await made.nextUp.sets.setHidden(false); return made; };
-  return { log, store, index, deps, start, open, records, of, wait: (ms: number) => { now += ms; }, note: () => note };
+  return { log, store, index, deps, start, open, records, of, wait: (ms: number) => { now += ms; }, note: () => note, keepRead: (text: string) => { read = text; } };
 }
 function at<P extends SetView['phase']>(sets: SetController, phase: P): Extract<SetView, { phase: P }> {
   expect(sets.view()).toMatchObject({ phase });
@@ -319,6 +319,123 @@ describe('the choice', () => {
     expect(of('set_start')).toHaveLength(2);
   });
 
+  it('keeps the time that a question was looked at when another choice asks the same question', async () => {
+    const { open, of, wait, index } = device();
+    const { nextUp } = await open(), { sets } = nextUp;
+    const { pick } = at(sets, 'question'), { program } = index.skills.find(({ id }) => id === pick.skill)!;
+    wait(26_384);
+    // Away on another page, where its program is chosen: none of that time is the question's.
+    await sets.setHidden(true);
+    wait(937);
+    await nextUp.open({ ...all, program });
+    await sets.setHidden(false);
+    expect(at(sets, 'question')).toMatchObject({ pick, plan: { program }, n: 1 });
+    wait(27_140);
+    await sets.type('c');
+    wait(1_301);
+    await sets.check(wrong);
+    expect(of('answer')).toMatchObject([{ item: pick.item, ms: 26_384 + 27_140 + 1_301 }]);
+    expect(of('set_start')).toMatchObject([{ program }]);
+  });
+
+  it('counts the time of another question from when it took the place of the one before', async () => {
+    const { open, of, wait, index } = device();
+    const { nextUp } = await open(), { sets } = nextUp;
+    const { pick } = at(sets, 'question'), other = index.skills.find(({ id }) => id === pick.skill)!.program === 'sat-rw' ? 'cy' : 'sat-rw';
+    wait(26_384);
+    await nextUp.open({ ...all, program: other });
+    expect(at(sets, 'question').pick.item).not.toBe(pick.item);
+    wait(5_000);
+    await sets.check(wrong);
+    expect(of('answer')).toMatchObject([{ ms: 5_000 }]);
+  });
+
+  it.each([false, true])('gives a question that gave way to another choice its time again when it comes back (the app killed in between: %s)', async killed => {
+    const { open, start, of, wait, index } = device();
+    let { nextUp } = await open();
+    const { pick, plan } = at(nextUp.sets, 'question'), other: SetChoice = { ...all, program: index.skills.find(({ id }) => id === pick.skill)!.program === 'sat-rw' ? 'cy' : 'sat-rw' };
+    wait(10_000);
+    await nextUp.open(other);
+    const second = at(nextUp.sets, 'question');
+    expect(second.pick.item).not.toBe(pick.item);
+    wait(4_000);
+    if (killed) {
+      // It comes back to the question that was on screen, for the set that is still to begin.
+      await nextUp.sets.setHidden(true);
+      wait(HOUR);
+      ({ nextUp } = start());
+      await nextUp.open(other);
+      await nextUp.sets.setHidden(false);
+      expect(at(nextUp.sets, 'question')).toMatchObject({ pick: second.pick, plan: { set: plan.set } });
+      wait(1_000);
+    }
+    await nextUp.open(all);
+    expect(at(nextUp.sets, 'question')).toMatchObject({ pick, plan: { set: plan.set } });
+    wait(3_000);
+    await nextUp.open(other);
+    wait(2_000);
+    await nextUp.sets.check(wrong);
+    await nextUp.sets.next();
+    // The other one is answered with its own time, and with the set begun the first has no time of before.
+    expect(of('answer')).toMatchObject([{ item: second.pick.item, ms: killed ? 7_000 : 6_000 }]);
+    await nextUp.open(all);
+    const { sets } = nextUp;
+    if (sets.view().phase === 'question' && at(sets, 'question').pick.item === pick.item) {
+      wait(1_500);
+      await sets.check(wrong);
+      expect(of('answer')[1]).toMatchObject({ item: pick.item, ms: 1_500 });
+    }
+  });
+
+  it('comes back after a restart to the question that another choice had put in the place of the running set\'s', async () => {
+    const { open, start, of, wait, index } = device();
+    let { nextUp } = await open();
+    await nextUp.sets.check(wrong);
+    await nextUp.sets.next();
+    const { pick: running, plan } = at(nextUp.sets, 'question');
+    const other: SetChoice = { ...all, program: index.skills.find(({ id }) => id === running.skill)!.program === 'sat-rw' ? 'cy' : 'sat-rw' };
+    await nextUp.open(other);
+    const { pick } = at(nextUp.sets, 'question');
+    expect(pick.item).not.toBe(running.item);
+    wait(9_000);
+    await nextUp.sets.setHidden(true);
+    wait(HOUR);
+    ({ nextUp } = start());
+    await nextUp.open(other);
+    await nextUp.sets.setHidden(false);
+    // The one that was on screen, with the time it was looked at, and not another of that choice.
+    expect(at(nextUp.sets, 'question')).toMatchObject({ pick, n: 1 });
+    wait(2_000);
+    await nextUp.sets.check(wrong);
+    expect(of('answer')[1]).toMatchObject({ item: pick.item, ms: 11_000 });
+    expect(of('set_end')).toMatchObject([{ set: plan.set }]);
+  });
+
+  it.each([false, true])('adds up the time of a question over the times it came back before its answer (the app killed in between: %s)', async killed => {
+    const { open, start, of, wait, index } = device();
+    let { nextUp } = await open();
+    const { pick } = at(nextUp.sets, 'question'), other: SetChoice = { ...all, program: index.skills.find(({ id }) => id === pick.skill)!.program === 'sat-rw' ? 'cy' : 'sat-rw' };
+    wait(10_000);
+    await nextUp.open(other);
+    wait(4_000);
+    if (killed) {
+      await nextUp.sets.setHidden(true);
+      wait(HOUR);
+      ({ nextUp } = start());
+      await nextUp.open(other);
+      await nextUp.sets.setHidden(false);
+    }
+    await nextUp.open(all);
+    wait(3_000);
+    await nextUp.open(other);
+    wait(1_000);
+    await nextUp.open(all);
+    expect(at(nextUp.sets, 'question').pick).toEqual(pick);
+    wait(2_000);
+    await nextUp.sets.check(wrong);
+    expect(of('answer')).toMatchObject([{ item: pick.item, ms: 15_000 }]);
+  });
+
   it('changes the question of a set that has not begun, unless something was entered that cannot be saved yet', async () => {
     const { open, log, records } = device();
     const { nextUp } = await open({ ...all, program: 'cy' }), { sets } = nextUp;
@@ -565,13 +682,31 @@ describe('something short to read', () => {
     wait(20 * HOUR);
   };
   const opened = async (world: ReturnType<typeof device>, choice = all) => (await world.open(choice, true)).nextUp;
+  /** Misses until an answer calls for something to read, which the second miss in a row on a skill does. Returns that skill. */
+  const missed = async ({ sets, piece }: NextUp): Promise<string> => {
+    for (let k = 0; k < 60; k += 1) {
+      await sets.check(wrong);
+      const now = piece();
+      if (now) return now.skill;
+      await sets.next();
+    }
+    throw new Error('nothing came to read');
+  };
 
-  it('comes after the first miss of a new skill, once, and then a question on that skill', async () => {
+  it('does not come after the first miss of a new skill: its explanation has just been read', async () => {
     const world = withSheets(), nextUp = await opened(world), { sets } = nextUp;
-    const { skill } = at(sets, 'question').pick;
     await sets.check(wrong);
+    expect(nextUp.piece()).toBeNull();
+    await sets.next();
+    at(sets, 'question');
+  });
+
+  it('comes after the second miss in a row on a skill, once, and then a question on that skill', async () => {
+    const world = withSheets(), nextUp = await opened(world), { sets } = nextUp;
+    const skill = await missed(nextUp);
     const lines = world.records().length;
-    expect(nextUp.piece()).toEqual({ skill, kind: 'idea' });
+    expect(nextUp.piece()).toEqual({ skill, kind: 'example' });
+    expect(world.of('answer').filter(answer => answer.skill === skill).map(({ ok }) => ok)).toEqual([false, false]);
     const next = nextUp.coming();
     expect(next!.skill).toBe(skill);
     await sets.next();
@@ -583,7 +718,7 @@ describe('something short to read', () => {
     await sets.check(wrong);
     expect(nextUp.piece(), 'once for a skill in a sitting').toBeNull();
     expect(world.of('set_start')).toHaveLength(1);
-    expect(world.of('answer').map(({ skill }) => skill)).toEqual([skill, skill]);
+    expect(world.of('answer').slice(-2).map(({ skill }) => skill)).toEqual([skill, skill]);
   });
 
   it('is not there after a right answer', async () => {
@@ -607,19 +742,18 @@ describe('something short to read', () => {
 
   it('is passed over with one press, for the question that would have come without it', async () => {
     const world = withSheets(), nextUp = await opened(world), { sets } = nextUp;
-    const { skill } = at(sets, 'question').pick;
-    await sets.check(wrong);
+    const skill = await missed(nextUp), before = world.of('answer').length;
     await sets.next();
     at(sets, 'reading');
     await nextUp.pass();
     expect(at(sets, 'question').pick.skill).not.toBe(skill);
     await sets.check(right);
-    expect(world.of('answer')).toHaveLength(2);
+    expect(world.of('answer')).toHaveLength(before + 1);
   });
 
   it('is there again after a kill, and so is what comes after it', async () => {
-    const world = withSheets(), nextUp = await opened(world), { skill } = at(nextUp.sets, 'question').pick;
-    await nextUp.sets.check(wrong);
+    const world = withSheets(), nextUp = await opened(world);
+    const skill = await missed(nextUp), before = world.of('answer').length;
     await nextUp.sets.next();
     const next = nextUp.coming();
     world.wait(HOUR);
@@ -629,12 +763,24 @@ describe('something short to read', () => {
     await cold.sets.next();
     expect(at(cold.sets, 'question').pick.skill).toBe(next!.skill);
     // The set was over while the app was away: it goes on in another.
-    expect(world.of('answer')).toHaveLength(1);
+    expect(world.of('answer')).toHaveLength(before);
+  });
+
+  it('passes over the key idea that an older app had on screen when it was closed: that kind is shown no more', async () => {
+    const world = withSheets(), nextUp = await opened(world), { skill } = at(nextUp.sets, 'question').pick;
+    await nextUp.sets.check(wrong);
+    const { set, n } = world.of('answer')[0];
+    world.keepRead(JSON.stringify({ on: { skill, kind: 'idea', of: `${set} ${n}` }, had: {} }));
+    const cold = await opened(world);
+    expect(at(cold.sets, 'checked').pick.skill, 'the answer it stood over').toBe(skill);
+    expect(cold.piece()).toBeNull();
+    await cold.sets.next();
+    at(cold.sets, 'question');
   });
 
   it('comes in a new sitting again, and gives way to another choice and to the switch', async () => {
     const world = withSheets(), nextUp = await opened(world, reading), { sets } = nextUp;
-    await sets.check(wrong);
+    await missed(nextUp);
     await sets.next();
     at(sets, 'reading');
     await nextUp.open({ ...all, program: 'cy' });

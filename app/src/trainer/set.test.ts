@@ -187,7 +187,7 @@ describe('a set', () => {
     const { open, of } = device();
     const set = open();
     await set.start(quick);
-    expect(await set.start({ ...quick, mode: 'placement' })).toBe(false);
+    expect(await set.start({ ...quick, mode: 'skill', skills: ['none'] })).toBe(false);
     expect([of('set_start').length, of('set_end').length]).toEqual([1, 0]);
   });
 
@@ -200,6 +200,25 @@ describe('a set', () => {
     await set.start(quick);
     const [first, second] = of('set_start');
     expect(of('set_end')).toMatchObject([{ set: first.set, reason: 'left' }, { set: second.set, reason: 'left' }]);
+  });
+});
+
+describe('an answer', () => {
+  it('is for the question that was on screen when it was given, and for none of a set that began meanwhile', async () => {
+    const { open, of } = device();
+    const set = open();
+    await set.start(quick);
+    const first = at(set, 'question');
+    // On a slow disk the taps come while the new set still waits for its first record: one call follows the other at once.
+    const started = set.start(quick), checked = set.check(answer), passed = set.dontKnow('choice');
+    expect(await started).toBe(true);
+    await Promise.all([checked, passed]);
+    const second = at(set, 'question');
+    expect(second.plan.set).not.toBe(first.plan.set);
+    expect(of('answer')).toEqual([]);
+    // The question of the new set takes its own answer.
+    await set.check(answer);
+    expect(of('answer')).toMatchObject([{ set: second.plan.set, item: second.pick.item, n: 1 }]);
   });
 });
 

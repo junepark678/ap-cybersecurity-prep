@@ -34,7 +34,7 @@ export function ResetPage({ index, history, prepare, onBack }: {
   }
   function confirm() {
     setAsking(null);
-    save(prepare(asking!), fill(about.answers + about.mocks === 1 ? goalsText.resetDoneOne : goalsText.resetDone, { what: standingWords(about) }));
+    save(prepare(asking!), fill(goalsText.resetDone, { what: standingWords(about) }));
   }
 
   return <SubPage title={goalsText.reset} class="GoalsPage" onBack={onBack}
@@ -42,10 +42,6 @@ export function ResetPage({ index, history, prepare, onBack }: {
     <span ref={root} hidden />
     <p role="status" class="GoalsPage__done">{done}</p>
     {all.answers + all.mocks ? <>
-      <div class="GoalsPage__about">
-        <p>{goalsText.resetLead}</p>
-        <p class="GoalsPage__quiet">{goalsText.resetKeeps}{all.mocks ? ` ${goalsText.resetMocks}` : ''}</p>
-      </div>
       <section aria-labelledby="reset-all">
         <h2 id="reset-all">{goalsText.everything}</h2>
         <p class="GoalsPage__quiet">{standingWords(all)}</p>
@@ -63,8 +59,7 @@ export function ResetPage({ index, history, prepare, onBack }: {
     {asking === null ? null : <Dialog class="TrainerAsk ResetAsk" title={asking === 'all' ? goalsText.resetAskAll : fill(goalsText.resetAsk, { skill: name })}
       closeLabel={goalsText.resetNo} onClose={() => setAsking(null)}
       actions={<><Button onClick={confirm}>{goalsText.resetYes}</Button><Button focusFirst onClick={() => setAsking(null)}>{goalsText.resetNo}</Button></>}>
-      <p>{fill(asking === 'all' ? goalsText.resetWill : goalsText.resetWillSkill, { what: standingWords(about) })}</p>
-      <p>{goalsText.resetKeeps}{about.mocks ? ` ${goalsText.resetMocks}` : ''}</p>
+      <p>{fill(goalsText.resetWill, { what: standingWords(about) })}</p>
     </Dialog>}
   </SubPage>;
 }

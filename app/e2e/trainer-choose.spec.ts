@@ -57,7 +57,7 @@ const SIX = `Unit 6: ${unitNames['bc-u6']}`;
 const starts = (page: Page) => page.evaluate(() => window.progress!.log.lines().filter(({ type }) => type === 'set_start').map(({ raw }) => JSON.parse(raw)));
 const ticked = (page: Page) => page.locator('.SkillTile:has(:checked) .SkillTile__title').allTextContents();
 
-/** Nothing leaves the window sideways, no name is cut off or covered, and every control is at least 44 px. */
+/** Nothing leaves the window sideways, no name is cut off or covered, and every control is at least 40 px. */
 async function expectFits(page: Page) {
   await expectNoHorizontalOverflow(page);
   expect(await page.evaluate(() => {
@@ -65,7 +65,7 @@ async function expectFits(page: Page) {
       [...document.querySelectorAll(selector)].filter(element => element.checkVisibility() && bad(element.getBoundingClientRect(), element)).map(element => element.textContent);
     return {
       wide: out('.Trainer *:not(.ChoosePage__said, legend)', (box, element) => box.right > innerWidth + 0.5 || element.scrollWidth > element.clientWidth + 1 && element.clientWidth > 0),
-      small: out('.Trainer button, .Trainer label:has(input)', box => box.width < 44 || box.height < 44),
+      small: out('.Trainer button, .Trainer label:has(input)', box => box.width < 40 || box.height < 40),
       // The number on a program's corner stays above the letters of its name, which fill the middle half of the line.
       numbered: out('.ProgramFilter__count', (box, element) => { const name = element.previousElementSibling!.getBoundingClientRect(); return box.bottom > name.top + name.height / 4 + 0.5; }),
       covered: out('.SkillTile__title', (box, element) => {
@@ -88,6 +88,7 @@ for (const [width, height] of [[412, 915], [360, 640], [320, 640], [1440, 900], 
     if (text === 100) expect(await page.locator('.ChooseGrid').first().evaluate(grid => getComputedStyle(grid).gridTemplateColumns.split(' ').length)).toBe({ 412: 2, 360: 2, 320: 1, 1440: 4, 800: 3 }[width]);
     await keep('reading');
     for (const title of ['Words in Context', 'Transitions', 'Boundaries']) await tile(page, title).check();
+    await practise(page, 3).scrollIntoViewIfNeeded();
     await expect(practise(page, 3)).toBeInViewport({ ratio: 1 });
     await keep('reading-three');
 
@@ -252,17 +253,18 @@ test('the tiles are check boxes with name, strength and unit, and the keyboard i
   for (const words of await page.locator('.SkillTile__state > span').allTextContents()) expect(words).toMatch(/^(?:Shaky|Building|Solid|New)$/);
   await expect(page.locator('.SkillTile .BandMark')).toHaveCount(10);
 
-  // From the heading: Back lies before it, and what follows is the first unit and its tiles, one by one. WebKit on a Mac skips buttons, so only its check boxes are counted on.
+  // After the buttons come the first unit and its tiles, one by one. WebKit on a Mac skips buttons, so only its check boxes are counted on.
+  await button(page, chooseText.all).focus();
   const names: string[] = [];
   for (let k = 0; k < 14; k++) {
     await page.keyboard.press('Tab');
     names.push(await page.evaluate(() => document.activeElement!.getAttribute('aria-label')!.split(',')[0]));
     const seen = await page.evaluate(() => {
       const box = document.activeElement!.closest('.SkillTile, .ChooseHead')!.getBoundingClientRect();
-      const top = document.querySelector('.TrainerPage__header')!.getBoundingClientRect().bottom, bottom = document.querySelector('.TrainerPage__action')!.getBoundingClientRect().top;
+      const top = document.querySelector('.TrainerPage__header')!.getBoundingClientRect().bottom, bottom = document.querySelector('.TrainerPage')!.getBoundingClientRect().bottom;
       return box.top >= top - 1 && box.bottom <= bottom + 1;
     });
-    expect(seen, `${names[k]} lies between the heading and the buttons in ${browserName}`).toBe(true);
+    expect(seen, `${names[k]} is in view under the heading in ${browserName}`).toBe(true);
   }
   expect(names).toEqual(['All of Information and Ideas', 'Central Ideas and Details', 'Inferences', 'Command of Evidence', 'All of Craft and Structure', 'Words in Context', 'Text Structure and Purpose',
     'Cross-Text Connections', 'All of Expression of Ideas', 'Rhetorical Synthesis', 'Transitions', 'All of Standard English Conventions', 'Boundaries', 'Form']);

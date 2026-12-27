@@ -24,3 +24,32 @@ export { nextSwitch, questionNote, readNote, type NextSwitch } from './next/devi
 export { NextUpPage } from './next/NextUpPage';
 export { todayWords } from './next/today';
 export { ADDED_PROGRAM, addedUnasked, emptyWords, outlook, startWords } from './start/plan';
+// For the phone app (#706, `shell/phone/`): its own page of a question, and what it tells the native screens to show.
+export { Content, Sentence, type Owner } from './set/Content';
+export { useEarly, useLate, useSetView } from './set/hooks';
+export { choiceLetter, numberProblem, optionOrder } from './set/question';
+export { afterChoice, afterStrike, strikeKeys, strikeMode, strikes, useStrikeKeys, useStrikeMode } from './set/strike';
+export { useItem } from './set/SetScreen';
+export { shortest } from './next/piece';
+export { useSheet } from './sheets/view';
+export { choosable, chooseAgain, chosenAt, chosenSkills, keepChoice, type Choice } from './start/choice';
+export { activityWeeks } from './activity/activity';
+export { FEW, inSeconds, numbersOf, percent, shareOf, SLOW, TEST_SECONDS, weakestOf, windowStart } from './activity/numbers';
+export { ProgressPage } from './activity/ProgressPage';
+export { findTraps, type TrapCount } from './activity/traps';
+export { isoDay, midnight, shiftDay } from './skills/days';
+export { readHistory, type History } from './skills/history';
+export { hasQuestions } from './skills/model';
+export { placementLength } from './welcome/placement';
+export type { Review, SyncView } from './sync/setup';
+// For the phone's Settings and Sync (#710, `shell/phone/settings.tsx`): what the desktop's pages say, in the shapes they read.
+export { resetEvent, standing, total } from './goals/reset';
+export { messages } from './sync/messages';
+export { holdings, listed } from './sync/setup';
+export type { ListedPack } from './sync/packs';
+// For the phone's sheet page and focus session (#708, `shell/phone/Sheet.tsx`, `shell/phone/skills.ts`).
+export { NoSheet, SheetBody } from './sheets/SheetBody';
+export { ExampleList, MoreExamples } from './sheets/MoreExamples';
+export { openSheet, type OpenSheet } from './sheets/memory';
+export { loadSheet } from './sheets/view';
+export { choiceOf } from './start/choice';

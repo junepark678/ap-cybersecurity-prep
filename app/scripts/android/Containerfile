@@ -20,9 +20,19 @@ RUN set -eu; \
     cp /tmp/debs.sha256 /etc/apcy/debs.sha256; \
     apt-get clean; rm -rf /var/lib/apt/lists/* /tmp/debs.sha256
 
+# Two platforms: Tauri's own module is compiled against 36, the app against 37.2, which Compose asks for (#706).
+# Gradle reads a platform with a minor version only from a package.xml, which the archive does not hold.
 RUN set -eu; \
     sdk=/opt/android-sdk; mkdir -p "$sdk/platforms" "$sdk/build-tools" "$sdk/ndk" /tmp/x; \
     unzip -q /dl/platform-36_r02.zip -d "$sdk/platforms"; \
+    unzip -q /dl/platform-37.2_r02.zip -d "$sdk/platforms"; \
+    printf '%s' '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' \
+      '<ns2:repository xmlns:ns2="http://schemas.android.com/repository/android/common/02" xmlns:ns6="http://schemas.android.com/sdk/android/repo/repository2/04">' \
+      '<localPackage path="platforms;android-37.2" obsolete="false">' \
+      '<type-details xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="ns6:platformDetailsType">' \
+      '<api-level>37.2</api-level><codename></codename><extension-level>24</extension-level><base-extension>true</base-extension><layoutlib api="15"/>' \
+      '</type-details><revision><major>2</major></revision><display-name>Android SDK Platform 37.2</display-name>' \
+      '</localPackage></ns2:repository>' > "$sdk/platforms/android-37.2/package.xml"; \
     unzip -q /dl/build-tools_r36_linux.zip -d /tmp/x; mv /tmp/x/* "$sdk/build-tools/36.0.0"; \
     unzip -q /dl/platform-tools_r37.0.3-linux.zip -d "$sdk"; \
     unzip -q /dl/android-ndk-r29-beta3-linux.zip -d /tmp/x; mv /tmp/x/android-ndk-* "$sdk/ndk/29.0.13846066"; \

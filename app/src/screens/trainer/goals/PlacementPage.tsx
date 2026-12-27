@@ -18,8 +18,7 @@ export function PlacementPage({ index, programs, open, history, now, notice, onS
 }) {
   return <SubPage title={goalsText.placement} class="GoalsPage" onBack={onBack} notice={notice}>
     {/* Nothing to tap yet, as on Start. It is the same page, so that its heading keeps focus. */}
-    {open === undefined ? null : <><p>{programs.length ? goalsText.placementLead : goalsText.placementNone}</p>
-    {programs.length ? <p class="GoalsPage__quiet">{goalsText.placementCounts}</p> : null}
+    {open === undefined ? null : <>{programs.length ? null : <p>{goalsText.placementNone}</p>}
     {programs.map(program => {
       const running = open?.plan.mode === 'placement' && open.plan.program === program ? open : null;
       const last = lastPlacement(history, program), of = placementLength(index, program);

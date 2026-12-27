@@ -19,7 +19,10 @@ import { checkApkLicences } from '../licences.mjs';
 import { checkText, checkWebFile, decodeText, walk } from '../check-no-python-files.mjs';
 import { binaryType, checkRuntime, inspectBinary } from '../native-binary.mjs';
 
-const ENTRIES = /^(?:AndroidManifest\.xml|resources\.arsc|classes\d*\.dex|lib\/(?:arm64-v8a|x86_64)\/libpractice_exam_lib\.so|assets\/(?:tauri\.conf\.json|dexopt\/baseline\.profm?)|res\/.+|META-INF\/.+|DebugProbesKt\.bin|kotlin-tooling-metadata\.json|kotlin\/[\w/]+\.kotlin_builtins)$/;
+// The app's own library, and the one of Compose (androidx.graphics:graphics-path), which reads the outline of a
+// shape where the system cannot (before Android 14).
+const LIBRARIES = ['libandroidx.graphics.path.so', 'libpractice_exam_lib.so'];
+const ENTRIES = /^(?:AndroidManifest\.xml|resources\.arsc|classes\d*\.dex|lib\/(?:arm64-v8a|x86_64)\/lib(?:practice_exam_lib|androidx\.graphics\.path)\.so|assets\/(?:tauri\.conf\.json|dexopt\/baseline\.profm?)|res\/.+|META-INF\/.+|DebugProbesKt\.bin|kotlin-tooling-metadata\.json|kotlin\/[\w/]+\.kotlin_builtins)$/;
 
 function refuseExamData(name, content) {
   if (content.includes('exam_hash')) throw new Error(`exam data in ${name}`);
@@ -54,8 +57,9 @@ async function scanApk(apk) {
       }
       refuseExamData(`${apk}: ${name}`, bytes);
     });
-    if (libraries.length !== 1) throw new Error(`${apk}: expected one native library, found ${libraries.length}`);
-    return `${apk}: ${Object.keys(entries).length} entries, no Python, no exam_hash in the unzipped bytes; ${libraries[0]}`;
+    const found = libraries.map(line => line.split(' ')[0].split('/').pop()).sort();
+    if (found.join(' ') !== LIBRARIES.join(' ')) throw new Error(`${apk}: expected the native libraries ${LIBRARIES.join(' and ')}, found ${found.join(' ') || 'none'}`);
+    return `${apk}: ${Object.keys(entries).length} entries, no Python, no exam_hash in the unzipped bytes; ${libraries.sort().join('; ')}`;
   } finally {
     await rm(root, { recursive: true, force: true });
   }

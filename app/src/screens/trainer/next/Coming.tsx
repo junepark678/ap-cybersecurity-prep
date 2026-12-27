@@ -1,8 +1,5 @@
-import { fill } from '../../../text/trainer';
-import { nextText } from '../../../text/trainer-next';
-
-/** What the button that goes on says: the skill that comes, and in small why, or that it is something to read. */
-export const Coming = ({ skill, why }: { skill: string; why: string }) => <span class="Coming">
-  <span>{fill(nextText.coming, { skill })}</span>{' '}
+/** What comes, beside the button that goes on: the skill, and in small why, or that it is something to read. The button's name says it too. */
+export const Coming = ({ skill, why }: { skill: string; why: string }) => <p class="Coming" aria-hidden="true">
+  <span>{skill}</span>{' '}
   {why ? <span class="Coming__why">{why}</span> : null}
-</span>;
+</p>;

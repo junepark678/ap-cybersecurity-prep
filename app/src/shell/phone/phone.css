@@ -1,0 +1,325 @@
+/*
+ * The document of the phone app (#706): what the web view shows under a native bar. Everything is under `.Phone`,
+ * which only `host.tsx` sets, so no other page is touched. The colours are the phone's: `--md-<role>` comes with
+ * the `look` intent, in light and dark, and the tokens that the content is drawn with are led back to them here.
+ * Sizes are in px: the phone sets the web view's text zoom to the system's font size, which scales every one of them.
+ * It is outside the layers, so that it stands over the styles of the desktop's pages.
+ */
+html.Phone {
+  --colour-page: var(--md-surface);
+  --colour-ink: var(--md-on-surface);
+  --colour-chip: var(--md-surface-container-highest);
+  --colour-bar: var(--md-surface-container);
+  --colour-rule: var(--md-outline-variant);
+  --colour-divider: var(--md-outline-variant);
+  --colour-gutter: var(--md-on-surface-variant);
+  --colour-accent: var(--md-primary);
+  --colour-focus: var(--md-primary);
+  --colour-danger: var(--md-error);
+  --font-ui: system-ui, "Roboto", "Noto Sans Math", sans-serif;
+  color-scheme: light;
+  background: var(--md-surface);
+  /* The page itself scrolls: the fling, the stretch at its ends and the scrollbar are the system's. */
+  overflow-y: auto;
+  /* A swipe across goes on to the next question. */
+  touch-action: pan-y;
+  -webkit-tap-highlight-color: transparent;
+}
+html.Phone--dark {
+  --colour-highlight-yellow: color-mix(in srgb, #fae698 32%, var(--md-surface));
+  --colour-highlight-blue: color-mix(in srgb, #c2e2f9 32%, var(--md-surface));
+  --colour-highlight-pink: color-mix(in srgb, #f8c9dc 32%, var(--md-surface));
+  --colour-highlight-editing: color-mix(in srgb, #fbcb38 40%, var(--md-surface));
+  color-scheme: dark;
+}
+/* Nothing reaches past the sides of the page, not even the next question on its way in: a page that is wider than
+   the screen for a moment can be pulled about under the finger, and comes to rest away from its top. */
+html.Phone body { overflow-x: clip; background: none; }
+
+.PhoneDoc {
+  box-sizing: border-box;
+  /* The edge of every page of the phone: the native ones have it in dp. */
+  --phone-edge: 16px;
+  /* The circle of a choice's letter. It grows with the letter: the phone's text size enlarges letters alone. */
+  --phone-letter: calc(28px * var(--phone-zoom, 1));
+  padding: 4px calc(var(--phone-edge) + var(--phone-inset-right, 0px)) calc(24px + var(--phone-inset-bottom, 0px)) calc(var(--phone-edge) + var(--phone-inset-left, 0px));
+  color: var(--md-on-surface);
+  font: 400 16px/24px var(--font-ui);
+  overflow-wrap: anywhere;
+}
+/* The next question comes from where a swipe would go. One that was pulled in by a finger comes with the page that
+   leaves, whose picture lies over the window until it is gone (`swipe.ts`). */
+.PhoneDoc--in { animation: PhoneDocIn 240ms cubic-bezier(0.05, 0.7, 0.1, 1) both; }
+@keyframes PhoneDocIn { from { opacity: 0; transform: translateX(40px); } }
+.PhoneGhost { position: fixed; inset: 0; z-index: 1; overflow: hidden; pointer-events: none; }
+/* Not the paragraphs of a question's own text: their gaps are the content's (Blocks.css), in a layer under this file. */
+.PhoneDoc p:where(:not(.Blocks *)) { margin: 0; }
+.PhoneDoc .Blocks { --type-reading: 16px; --line-stem: 24px; font-family: var(--font-ui); }
+.PhoneDoc__passage { margin-bottom: 20px; padding-bottom: 20px; border-bottom: 1px solid var(--md-outline-variant); }
+/* What is read before the question is in the reading face, at the size of the question: its letters are wide, and a
+   size larger it stood over the question that is asked about it. */
+.PhoneDoc__passage .Blocks { --type-reading: 16px; --line-stem: 26px; font-family: var(--font-reading); }
+.PhoneDoc__stem { margin-bottom: 14px; }
+.PhoneDoc__note { padding-top: 20px; color: var(--md-on-surface-variant); }
+.PhoneDoc__kicker { margin-bottom: 12px !important; color: var(--md-on-surface-variant); font-size: 14px; font-weight: 500; line-height: 20px; }
+.PhoneDoc__explanation { margin-top: 20px; }
+.PhoneDoc__end { display: flex; justify-content: flex-end; gap: 8px; margin-top: 20px; }
+.PhoneDoc__hidden, .PhoneDoc__announcer { position: absolute; width: 1px; height: 1px; margin: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/*
+ * An answer: a tap chooses it, and "Check" then stands inside it: beside the words where both fit on the row, and else
+ * under them. The words ask for their full width first, so they never break anew when the button comes.
+ */
+.PhoneChoices { display: grid; gap: 6px; }
+.PhoneChoice {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 4px 8px; box-sizing: border-box;
+  min-height: 56px; padding: 8px 8px 8px 12px; border-radius: 18px;
+  background: var(--md-surface-container-high);
+  cursor: pointer; user-select: none;
+  transition: background-color 150ms, border-radius 200ms;
+}
+.PhoneChoice .Blocks { color: inherit; }
+.PhoneChoice__answer { position: relative; flex: 1 1 auto; min-width: 0; display: grid; grid-template-columns: var(--phone-letter) minmax(0, 1fr); gap: 12px; align-items: center; padding: 4px 8px 4px 0; border-radius: 12px; outline-offset: 4px; }
+/* A, B, C or D in its circle, in the middle of the choice's height: a formula or a figure alone stands beside it so. */
+.PhoneChoice__mark {
+  display: grid; place-items: center; box-sizing: border-box; width: var(--phone-letter); height: var(--phone-letter);
+  border: 2px solid var(--md-outline); border-radius: 50%; color: var(--md-on-surface); font: 500 14px/1 var(--font-ui);
+  transition: background-color 150ms, border-color 150ms, color 150ms;
+}
+.PhoneChoice__mark .Icon { width: calc(16px * var(--phone-zoom, 1)); height: calc(16px * var(--phone-zoom, 1)); stroke-width: 3; }
+/* The words keep the colour of the page: the system's own colour for this container is dimmer than that in the dark. */
+.PhoneChoice--chosen { border-radius: 28px; background: var(--md-secondary-container); color: var(--md-on-surface); }
+.PhoneChoice--chosen .PhoneChoice__mark { border-color: var(--md-primary); background: var(--md-primary); color: var(--md-on-primary); }
+/* Right and wrong have their own colours, and always a tick or a cross. */
+.PhoneChoice--right { background: var(--md-right-container); color: var(--md-on-right-container); cursor: default; }
+.PhoneChoice--wrong { background: var(--md-error-container); color: var(--md-on-error-container); cursor: default; }
+.PhoneChoice--right .PhoneChoice__mark, .PhoneEntry--right .PhoneChoice__mark { border: 0; background: var(--md-right); color: var(--md-surface); }
+.PhoneChoice--wrong .PhoneChoice__mark, .PhoneEntry--wrong .PhoneChoice__mark { border: 0; background: var(--md-error); color: var(--md-surface); }
+/*
+ * A choice that is struck out (#714) is fainter and still to be read. Its words are struck line by line, as words are,
+ * and its letter is left alone. One that holds a formula, a table or a figure has no line over it, which would lie on
+ * a minus sign or on the bar of a fraction: there the circle of its letter is crossed, and nothing else. With
+ * Strikeout on, each choice has its button at its end, 40 px to the finger, and "Check" stands under the words: the
+ * button's room is always there, so the words break the same before and after a choice is made.
+ */
+.PhoneChoice--struck .PhoneChoice__answer { opacity: 0.6; }
+.PhoneChoice--struck .PhoneChoice__text:not(:has(.Math, math, table, figure, img, svg, pre)) { text-decoration: line-through; text-decoration-thickness: max(1.5px, 0.08em); }
+.PhoneChoice--struck .PhoneChoice__answer:has(.PhoneChoice__text :is(.Math, math, table, figure, img, svg, pre)) .PhoneChoice__mark { position: relative; }
+.PhoneChoice--struck .PhoneChoice__answer:has(.PhoneChoice__text :is(.Math, math, table, figure, img, svg, pre)) .PhoneChoice__mark::after {
+  content: ""; position: absolute; top: calc(50% - 1px); left: -4px; right: -4px; height: 2px; border-radius: 1px;
+  background: currentColor; transform: rotate(-45deg); pointer-events: none;
+}
+.PhoneChoices--strike .PhoneChoice { display: grid; grid-template-columns: minmax(0, 1fr) auto; justify-content: stretch; }
+.PhoneChoices--strike .PhoneChoice__check, .PhoneChoices--strike .PhoneChoice__said { grid-column: 1 / -1; }
+.PhoneChoices--strike .PhoneChoice__check { justify-self: end; }
+.PhoneChoice__strike {
+  grid-area: 1 / 2; display: grid; place-items: center; min-width: 40px; min-height: 40px; padding: 4px; border-radius: 999px;
+  color: var(--md-on-surface-variant); font: 500 14px/20px var(--font-ui);
+}
+.PhoneChoice__strike .Icon { width: calc(20px * var(--phone-zoom, 1)); height: calc(20px * var(--phone-zoom, 1)); }
+.PhoneChoice__strike--undo { padding: 4px 8px; color: var(--md-primary); }
+.PhoneChoice__strike:active { background: color-mix(in srgb, var(--md-on-surface) 10%, transparent); }
+/* The button of the answer that was chosen before keeps its room for a moment: nothing moves under a second tap. */
+.PhoneChoice__check--gone { visibility: hidden; }
+.PhoneChoice__said { flex: 0 0 100%; }
+.PhoneChoice__said .Blocks { --type-reading: 14px; --line-stem: 20px; padding: 2px 8px 6px calc(var(--phone-letter) + 12px); }
+
+.PhoneButton {
+  position: relative; flex: none; min-height: 40px; padding: 0 20px; border-radius: 20px;
+  background: var(--md-primary); color: var(--md-on-primary);
+  font: 500 14px/20px var(--font-ui); text-align: center;
+  transition: border-radius 180ms;
+}
+/* As tall to the finger as any control. */
+.PhoneButton::after { content: ""; position: absolute; inset: -4px 0; }
+.PhoneButton:active { border-radius: 10px; }
+.PhoneButton--text { padding: 0 12px; background: none; color: var(--md-primary); }
+.PhoneButton[aria-disabled="true"], .PhoneButton[data-idle] {
+  background: color-mix(in srgb, var(--md-on-surface) 12%, transparent); color: color-mix(in srgb, var(--md-on-surface) 38%, transparent);
+}
+
+/* A number or a few words, typed, with "Check" beside them. */
+.PhoneEntry__line {
+  display: flex; align-items: center; gap: 12px; min-height: 56px; padding: 8px 8px 8px 16px; border-radius: 28px;
+  background: var(--md-surface-container-high);
+}
+.PhoneEntry__line:focus-within { box-shadow: inset 0 0 0 2px var(--md-primary); }
+.PhoneEntry__field { flex: 1; min-width: 0; height: 40px; padding: 0; border: 0; background: none; color: inherit; font: 400 18px/24px var(--font-ui); }
+.Phone .PhoneEntry__field:focus { outline: none; }
+.PhoneEntry__field::placeholder { color: var(--md-on-surface-variant); opacity: 1; }
+.PhoneEntry__unit { color: var(--md-on-surface-variant); }
+.PhoneEntry--right .PhoneEntry__line { background: var(--md-right-container); color: var(--md-on-right-container); }
+.PhoneEntry--wrong .PhoneEntry__line { background: var(--md-error-container); color: var(--md-on-error-container); }
+.PhoneEntry__help { margin: 6px 16px 0 !important; color: var(--md-on-surface-variant); font-size: 14px; line-height: 20px; }
+.PhoneEntry__help:empty { display: none; }
+.PhoneEntry__said .Blocks { --type-reading: 14px; --line-stem: 20px; margin: 6px 16px 0; }
+
+.PhoneNotice {
+  display: flex; align-items: center; gap: 8px; margin-top: 16px; padding: 8px 8px 8px 16px; border-radius: 16px;
+  background: var(--md-error-container); color: var(--md-on-error-container); font-size: 14px; line-height: 20px;
+}
+.PhoneNotice p { flex: 1; }
+.PhoneNotice .PhoneButton { color: inherit; }
+
+.PhoneSteps { display: grid; gap: 12px; margin: 12px 0; padding-left: 24px; }
+.PhoneSteps__why .Blocks { --type-reading: 14px; --line-stem: 20px; color: var(--md-on-surface-variant); }
+
+/*
+ * What the exam's renderers draw (`render/`), as a phone shows it. Their own styles are the desktop's and stay as
+ * they are: what differs here is under `.Phone`. `finish.ts` marks what the renderers do not mark themselves.
+ */
+/*
+ * Something wider than the page scrolls sideways in its own box, and fades out at the side where it goes on, as a row
+ * of the system does: a table, code, a log, a formula. Nothing is cut at a border and so looks whole.
+ */
+.Phone :is(.Blocks__scroll, .Math__scroll, .Math__inline, .Flow__label, .PlanFigure__scroll)[data-overflow] { --phone-fade: 28px; box-shadow: none; }
+.Phone :is(.Blocks__scroll, .Math__scroll, .Math__inline, .Flow__label, .PlanFigure__scroll)[data-overflow="end"] {
+  -webkit-mask-image: linear-gradient(to left, transparent, #000 var(--phone-fade)); mask-image: linear-gradient(to left, transparent, #000 var(--phone-fade));
+}
+.Phone :is(.Blocks__scroll, .Math__scroll, .Math__inline, .Flow__label, .PlanFigure__scroll)[data-overflow="start"] {
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 var(--phone-fade)); mask-image: linear-gradient(to right, transparent, #000 var(--phone-fade));
+}
+.Phone :is(.Blocks__scroll, .Math__scroll, .Math__inline, .Flow__label, .PlanFigure__scroll)[data-overflow="start end"] {
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 var(--phone-fade), #000 calc(100% - var(--phone-fade)), transparent);
+  mask-image: linear-gradient(to right, transparent, #000 var(--phone-fade), #000 calc(100% - var(--phone-fade)), transparent);
+}
+/* Row numbers stay at the left while their rows move: they do not fade, and what passes under them shows that there is more. */
+.Phone :is(.Log__rows, .Table__scroll--numbered)[data-overflow="start"] { -webkit-mask-image: none; mask-image: none; }
+.Phone :is(.Log__rows, .Table__scroll--numbered)[data-overflow="start end"] {
+  -webkit-mask-image: linear-gradient(to left, transparent, #000 var(--phone-fade)); mask-image: linear-gradient(to left, transparent, #000 var(--phone-fade));
+}
+/*
+ * A table takes the page's width before it scrolls: its cells stand closer, and where that is not enough the words of
+ * its cells go on in the next line (`finish.ts` marks the table and the cells that hold words). Numbers, formulas and
+ * code stay whole, so a table of many numbers still scrolls. Code and logs are a size smaller, which shows three more
+ * characters of a line and no more: most lines are longer than any readable size could fit.
+ */
+.Phone .Blocks { --cell-pad-x: 6px; --type-code: 13px; --line-code: 20px; }
+.Phone .Table__scroll[data-wrap] .Table__table { width: auto; }
+.Phone .Table__scroll[data-wrap] [data-prose] { white-space: normal; }
+.Phone :is(.Code, .Log__rows, .Table__scroll, .Message) { border-radius: 12px; }
+
+/*
+ * A formula at arm's length. The engine sets the parts of a fraction in a line, and every exponent, index and limit,
+ * at six tenths of the formula's size, and what stands inside those at a half: 10 px and 8 px on a phone. Here the top
+ * and bottom of a fraction in a line are 13 px, an exponent, index or limit 12 px, and nothing inside them is under
+ * 11 px; the line grows as it must. A fraction on a line of its own keeps its full size, as one written to be large
+ * does. What stands deeper is sized from these by the engine, as before.
+ */
+.Phone .Math { --phone-math-part: 13px; --phone-math-least: 11px; }
+.Phone .Math :where(msub, msup, msubsup, munder, munderover, mover:not([accent]), mroot) > :not(:first-child) { font-size: max(0.71em, var(--phone-math-least)); }
+.Phone .Math--display mfrac > * { font-size: inherit; }
+.Phone .Math--inline mfrac > *, .Phone .Math :where(mtable) mfrac > * { font-size: max(0.76em, var(--phone-math-part)); }
+.Phone .Math mfrac mfrac > *,
+.Phone .Math :where(msub, msup, msubsup, munder, munderover, mover:not([accent]), mroot) > mfrac:where(:not(:first-child)) > *,
+.Phone .Math :where(msub, msup, msubsup, munder, munderover, mover:not([accent]), mroot) > :where(:not(:first-child)) mfrac > * {
+  font-size: max(0.76em, var(--phone-math-least));
+}
+.Phone .Math mfrac[displaystyle="false"] > * { font-size: max(0.76em, var(--phone-math-least)); }
+.Phone .Math mfrac[displaystyle="true"] > * { font-size: inherit; }
+/* Words inside a formula are in the formula's face: the reading face beside it is another weight and another width. */
+.Phone .Math mtext { font-family: inherit; }
+/*
+ * The rows of a function given in pieces stand apart, and the brace stands off them. The phone's text size enlarges
+ * letters and no length in em, so the room between them is multiplied by it (`finish.ts` tells the page how much).
+ */
+.Phone .Math .Math__table--cases > mtr > mtd { padding-top: calc(0.35em * var(--phone-zoom, 1)); padding-bottom: calc(0.35em * var(--phone-zoom, 1)); }
+.Phone .Math .Math__table--cases > mtr > mtd:first-child { padding-left: calc(0.3em * var(--phone-zoom, 1)); }
+.Phone .Math .Math__table--cases > mtr > mtd + mtd { padding-left: calc(1.25em * var(--phone-zoom, 1)); }
+
+/*
+ * A figure begins at the edge of the text and stands on the page's own ground: its white is the page's colour, and in
+ * the dark it is drawn light on dark, with every hue as it was, so that a curve the question calls red is red.
+ * Every figure of the bank is a drawing of ours: lines, curves, shaded regions. The page gives the ground that the
+ * drawing is mixed with, also while it moves under a finger.
+ */
+.PhoneDoc { background: var(--md-surface); }
+.Phone .PlanFigure__scroll { padding: 0; }
+.Phone :is(.PlanFigure__image, .Figure__image) { mix-blend-mode: multiply; }
+.Phone--dark :is(.PlanFigure__image, .Figure__image) { filter: invert(1) hue-rotate(180deg); mix-blend-mode: screen; }
+/* The caption is small text under the drawing, not a heading. One that only repeats the question (`finish.ts`) is for a screen reader, as the description is. */
+.Phone :is(.PlanFigure__caption, .Figure .Blocks__caption) { margin-top: 8px; color: var(--md-on-surface-variant); font: 400 14px/20px var(--font-ui); }
+.Phone :is(.PlanFigure__caption[data-echo], .PlanFigure__description) { position: absolute; width: 1px; height: 1px; margin: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/*
+ * A sheet (#708): the desktop's own parts (`screens/trainer/sheets`), in the phone's colours and in the sizes of a
+ * question. Their sentences that only explain the page are not shown. Their buttons are the document's own.
+ */
+.PhoneDoc--sheet { padding-top: 8px; }
+.PhoneDoc--sheet .Sheet, .PhoneDoc--sheet .Sheet__examples { display: grid; gap: 28px; min-width: 0; }
+.PhoneDoc--sheet section { min-width: 0; }
+.PhoneDoc--sheet :is(h2, h3) { margin: 0 0 8px; color: var(--md-on-surface-variant); font: 500 14px/20px var(--font-ui); }
+.PhoneDoc--sheet .PhoneDoc__title { margin: 12px 0 4px; color: var(--md-on-surface); font: 400 22px/28px var(--font-ui); }
+.PhoneDoc__count { color: var(--md-on-surface-variant); }
+.PhoneDoc--sheet .Sheet__word { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.PhoneDoc--sheet .Sheet__end { height: 1px; margin-top: -28px; }
+.PhoneDoc--sheet .Sheet__state { display: grid; justify-items: start; gap: 12px; padding-top: 20px; color: var(--md-on-surface-variant); }
+.PhoneDoc--sheet :is(.SheetExample__try, .Sheet__more > p) { display: none; }
+
+/* The example is set off as what is to be worked on. Its steps come one by one under it. */
+.PhoneDoc--sheet .SheetExample__prompt { padding: 12px 16px; border: 0; border-radius: 16px; background: var(--md-surface-container-low); }
+.PhoneDoc--sheet .SheetSteps { display: grid; margin: 0; padding: 0; list-style: none; }
+.PhoneDoc--sheet .SheetSteps li { display: grid; grid-template-columns: 24px minmax(0, 1fr); gap: 2px 12px; margin-top: 16px; outline: none; }
+.PhoneDoc--sheet .SheetSteps__n {
+  display: grid; place-items: center; width: 24px; height: 24px; border-radius: 12px;
+  background: var(--md-secondary-container); color: var(--md-on-secondary-container); font: 500 12px/16px var(--font-ui);
+}
+.PhoneDoc--sheet .SheetSteps__why { grid-column: 2; }
+.PhoneDoc--sheet :is(.SheetSteps__why, .SheetTrap__wrong) :is(.Blocks, .PlanBlocks) { --type-reading: 14px; --line-stem: 20px; color: var(--md-on-surface-variant); }
+.PhoneDoc--sheet .SheetExample__foot { margin-top: 16px; }
+.PhoneDoc--sheet .SheetExample__buttons { display: flex; flex-wrap: wrap; gap: 8px; }
+.PhoneDoc--sheet .SheetExample__answer { padding: 12px 16px; border: 0; border-radius: 16px; background: var(--md-secondary-container); color: var(--md-on-secondary-container); }
+.PhoneDoc--sheet .SheetExample__answer h3 { margin-bottom: 2px; color: inherit; }
+.PhoneDoc--sheet .SheetExample__answer :is(.Blocks, .PlanBlocks) { color: inherit; }
+.PhoneDoc--sheet .SheetExample__answer + .TrainerButton { margin-top: 12px; }
+
+/* The desktop's button, as the document's: the first of a row is the one to tap, the others are quiet. */
+.PhoneDoc--sheet .TrainerButton {
+  position: relative; display: inline-flex; align-items: center; justify-content: center; min-height: 40px; padding: 0 20px; border: 0; border-radius: 20px;
+  background: var(--md-secondary-container); color: var(--md-on-secondary-container); font: 500 14px/20px var(--font-ui);
+  transition: border-radius 180ms;
+}
+.PhoneDoc--sheet .TrainerButton::after { content: ""; position: absolute; inset: -4px 0; }
+.PhoneDoc--sheet .TrainerButton:active { border-radius: 10px; }
+.PhoneDoc--sheet .TrainerButton + .TrainerButton { padding: 0 12px; background: none; color: var(--md-primary); }
+
+/* A trap and what to do instead: a cross and a tick, in the colours of wrong and right. */
+.PhoneDoc--sheet .Sheet__traps ul { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.PhoneDoc--sheet .SheetTrap { display: grid; gap: 6px; margin: 0; padding: 12px 16px; border: 0; border-radius: 16px; background: var(--md-surface-container-low); outline: none; scroll-margin: 80px; }
+.PhoneDoc--sheet .SheetTrap > div { position: relative; display: grid; grid-template-columns: 20px minmax(0, 1fr); gap: 12px; }
+.PhoneDoc--sheet .SheetTrap .Icon { width: 20px; height: 20px; margin-top: 2px; stroke-width: 2.5; color: var(--md-error); }
+.PhoneDoc--sheet .SheetTrap__right .Icon { color: var(--md-right); }
+/* The one that the answer ran into stands out by its colour. What says so is for a screen reader. */
+.PhoneDoc--sheet .SheetTrap--yours { background: var(--md-error-container); color: var(--md-on-error-container); }
+.PhoneDoc--sheet .SheetTrap--yours :is(.Blocks, .PlanBlocks) { color: inherit; }
+.PhoneDoc--sheet .SheetTrap__yours { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+
+/* The further examples: rows that open where they stand. */
+.PhoneDoc--sheet .Sheet__end + .Sheet__more { margin-top: -12px; }
+.PhoneDoc--sheet .Sheet > .PhoneDoc__end { margin-top: 0; }
+.PhoneDoc--sheet :is(.Sheet__more h2, .SheetMore h3) { margin: 0; color: var(--md-on-surface); font: inherit; }
+.PhoneDoc--sheet .SheetMore__open { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 56px; padding: 8px 0; color: inherit; font: 400 16px/24px var(--font-ui); text-align: left; }
+.PhoneDoc--sheet .SheetMore__open > :first-child { flex: 1 1 0; min-width: 0; }
+.PhoneDoc--sheet .SheetMore__open .Icon { flex: none; width: 24px; height: 24px; color: var(--md-on-surface-variant); }
+.PhoneDoc--sheet .TrainerList { margin: 0; padding: 0; list-style: none; }
+.PhoneDoc--sheet .TrainerList > li { display: block; padding: 0; border-top: 1px solid var(--md-outline-variant); }
+.PhoneDoc--sheet .TrainerList__state { flex: none; color: var(--md-on-surface-variant); font-size: 14px; line-height: 20px; }
+.PhoneDoc--sheet .SheetMore > div { padding: 4px 0 20px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .PhoneDoc--sheet .TrainerButton { transition: none; }
+  .PhoneDoc--in { animation: none; }
+  .PhoneChoice, .PhoneChoice__mark, .PhoneButton { transition: none; }
+}
+
+/* Something to read from Settings (#710): how sync is set up, or the text of a licence. */
+.PhoneRead { padding-top: 8px; }
+.PhoneRead h2 { margin: 24px 0 8px; color: var(--md-on-surface); font: 500 16px/24px var(--font-ui); }
+.PhoneRead h2:first-child { margin-top: 8px; }
+.PhoneRead p + p { margin-top: 12px; }
+.PhoneRead ol { margin: 12px 0 0; padding-left: 24px; }
+.PhoneRead li + li { margin-top: 12px; }
+.PhoneRead code { padding: 1px 4px; border-radius: 4px; background: var(--md-surface-container-high); font: inherit; font-weight: 500; }
+.PhoneRead__lead { color: var(--md-on-surface-variant); font-size: 14px; line-height: 20px; }
+/* A licence keeps its line ends and its indents. A line that is too long for the phone goes on below: nothing is read sideways. */
+.PhoneRead pre { margin: 16px 0 0; padding: 12px; border-radius: 12px; background: var(--md-surface-container-low); font: 400 12px/18px "Roboto Mono", monospace; overflow-wrap: anywhere; white-space: pre-wrap; }

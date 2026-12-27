@@ -18,6 +18,12 @@ export function countWords(count: Count): string {
   return share === null ? fill(numbersText.count, { ...count }) : fill(numbersText.shareCount, { share: percent(share), ...count });
 }
 
+/** A count of now and one of before, as the dot and the ring that `PeriodKey` names. The two names are there to hear. */
+export const NowBefore = ({ now, before }: { now: Count; before: Count | null }) => <span class="Level__words">
+  <span><i class="Level__key" aria-hidden="true" /><span class="Hidden">{numbersText.now}{' '}</span>{countWords(now)}</span>{' '}
+  {before ? <span class="Level__before"><i class="Level__key Level__key--before" aria-hidden="true" /><span class="Hidden">{numbersText.before}{' '}</span>{countWords(before)}</span> : null}
+</span>;
+
 /** Easy, Medium and Hard apart: a full dot for now and a ring for before, and both in words. */
 export function Levels({ levels, compared }: { levels: Numbers['levels']; compared: boolean }) {
   return <ul class="Levels">
@@ -30,10 +36,7 @@ export function Levels({ levels, compared }: { levels: Numbers['levels']; compar
           {was === null ? null : <span class="Level__mark Level__mark--before" style={{ '--at': String(was) }} />}
           {at === null ? null : <span class="Level__mark" style={{ '--at': String(at) }} />}
         </span>}
-        <span class="Level__words">
-          <span><i class="Level__key" aria-hidden="true" /><b>{numbersText.now}</b> {countWords(now)}</span>{' '}
-          {compared ? <span class="Level__before"><i class="Level__key Level__key--before" aria-hidden="true" />{numbersText.before} {countWords(before)}</span> : null}
-        </span>
+        <NowBefore now={now} before={compared ? before : null} />
       </li>;
     })}
   </ul>;
@@ -42,20 +45,25 @@ export function Levels({ levels, compared }: { levels: Numbers['levels']; compar
 /** The name of a day inside a sentence. */
 const dayWord = (t: number, now: number): string => daysBetween(t, now) < 2 ? dayName(t, now).toLowerCase() : dayName(t, now);
 
-/** Which days the two periods are. */
-export function periodWords({ now: from, before }: Periods, now: number): string {
-  if (before === null) return numbersText.period;
+/** The days of the two periods, or null on the first day, when there is nothing before it. */
+export function periodWords({ now: from, before }: Periods, now: number): Pair<string> | null {
+  if (before === null) return null;
   const last = shiftDay(from, -1), day = (t: number) => dayWord(t, now);
-  return fill(numbersText.periods, {
+  return {
     now: daysBetween(from, now) ? fill(numbersText.since, { day: day(from) }) : day(from),
     before: daysBetween(before, last) ? fill(numbersText.range, { from: day(before), to: day(last) }) : day(last),
-  });
+  };
 }
 
-export function changeWords({ change: { verdict, now, before }, total, again, periods }: Numbers): string {
-  if (periods.before === null) return numbersText.firstDay;
-  if (verdict === 'few') return `${fill(numbersText.answered, { now: total.now.total, before: total.before.total })} ${again > total.now.total ? numbersText.fewNew : numbersText.fewHelp}`;
-  return fill(numbersText.like, { now: percent(now), before: percent(before) });
+/** What the dot and the ring stand for: the days, and where like can be set against like, the share of each. */
+export function PeriodKey({ numbers: { periods, change }, now }: { numbers: Numbers; now: number }) {
+  const words = periodWords(periods, now);
+  if (!words) return null;
+  const part = (name: string, share: number, days: string) => <>{name}{change.verdict === 'few' ? null : <>{' '}<b>{fill(numbersText.share, { share: percent(share) })}</b></>}{' · '}{days}</>;
+  return <p class="Level__words Quiet">
+    <span><i class="Level__key" aria-hidden="true" />{part(numbersText.now, change.now, words.now)}</span>{' '}
+    <span><i class="Level__key Level__key--before" aria-hidden="true" />{part(numbersText.before, change.before, words.before)}</span>
+  </p>;
 }
 
 const seconds = (count: number): string => fill(numbersText.seconds, { seconds: count });
@@ -63,16 +71,16 @@ const seconds = (count: number): string => fill(numbersText.seconds, { seconds: 
 /** Middle times as bars on one scale, each with a line where the time of its own test ends. */
 export function Times({ times, name }: { times: Numbers['times']; name: (program: Program) => string | null }) {
   const most = 1.1 * Math.max(...times.map(({ program, now: { ms } }) => Math.max(TEST_SECONDS[program], inSeconds(ms ?? 0))));
-  return <>{times.map(time => <Time key={time.program} {...time} most={most} name={name(time.program)} />)}</>;
+  return <ul class="Times">{times.map(time => <Time key={time.program} {...time} most={most} name={name(time.program)} />)}</ul>;
 }
 
 function Time({ program, now, before, most, name }: { program: Program; most: number; name: string | null } & Pair<Middle>) {
   const gives = TEST_SECONDS[program];
-  return <div class="Time">
+  return <li class="Time">
     <p class="Time__name">{name ? <span>{name}</span> : null}{now.ms === null ? <span>{numbersText.timeFew}</span> : <b>{seconds(inSeconds(now.ms))}</b>}</p>
     {now.ms === null ? null : <span class="Time__line" aria-hidden="true" style={{ '--part': String(inSeconds(now.ms) / most), '--test': String(gives / most) }} />}
-    <p class="Quiet">{fill(numbersText.gives, { seconds: gives })}{' '}{before.ms === null ? null : fill(numbersText.timeBefore, { seconds: inSeconds(before.ms) })}</p>
-  </div>;
+    <p class="Quiet">{fill(numbersText.gives, { seconds: gives })}{before.ms === null ? null : ` · ${fill(numbersText.timeBefore, { seconds: inSeconds(before.ms) })}`}</p>
+  </li>;
 }
 
 interface Found { traps: TrapCount[]; failed: boolean }
@@ -105,7 +113,7 @@ export function Mistakes({ result, index, now, onSheet }: { result: Found | null
   return <>
     {result.traps.length ? <ul class="Mistakes">{result.traps.map(({ skill, trap, words, fell, chances, last }) => <li key={`${skill} ${trap}`}>
       <Sentence item={{ id: `mistake-${skill}`, skill }} id={trap} words={words} />
-      <p class="Quiet">{fill(daysBetween(last, now) < 2 ? numbersText.fellRecent : numbersText.fell, { fell, chances, day: dayWord(last, now) })}</p>
+      <p class="Quiet">{fill(numbersText.fell, { fell, chances, day: dayWord(last, now) })}</p>
       {onSheet ? <button type="button" class="NumbersLink" onClick={() => onSheet(skill)}>{fill(numbersText.sheet, { skill: titleOf(index, skill) })}</button> : null}
     </li>)}</ul> : result.failed ? null : <p>{numbersText.mistakesNone}</p>}
     {result.failed ? <p>{numbersText.mistakesFailed}</p> : null}

@@ -1,0 +1,168 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Settings and the pages under it (#710). Names of programs, skills, devices and packs come from the engine. -->
+    <string name="programs">Programs</string>
+    <string name="display">Display</string>
+    <string name="about">About</string>
+    <string name="off">Off</string>
+    <string name="exam_date">Exam date</string>
+    <string name="no_exam_date">No exam date</string>
+    <string name="exam_on">Exam %1$s</string>
+    <string name="exam_passed">Exam %1$s, passed</string>
+    <string name="remove">Remove</string>
+    <string name="find_level">Find my level</string>
+    <plurals name="questions">
+        <item quantity="one">%1$d question</item>
+        <item quantity="other">%1$d questions</item>
+    </plurals>
+    <string name="done_of">%1$d of %2$d</string>
+    <string name="starred_skills">Starred skills</string>
+    <string name="flagged_questions">Flagged questions</string>
+    <string name="theme">Theme</string>
+    <string name="theme_system">System</string>
+    <string name="theme_light">Light</string>
+    <string name="theme_dark">Dark</string>
+    <string name="wallpaper_colours">Wallpaper colors</string>
+    <string name="sync">Sync</string>
+    <string name="packs">Question packs</string>
+    <string name="reset_progress">Reset progress</string>
+    <string name="licences">Licenses</string>
+    <string name="version">Version</string>
+
+    <!-- Sync: each state in one line. -->
+    <string name="sync_checking">Checking…</string>
+    <string name="sync_ready">Up to date</string>
+    <string name="sync_lacks">Folder not complete yet</string>
+    <string name="sync_unsynced">Not in Syncthing yet</string>
+    <string name="sync_waiting">Saving…</string>
+    <string name="sync_gap">Some progress missing</string>
+    <string name="sync_review">Not finished</string>
+    <string name="sync_missing">Folder not found</string>
+    <string name="sync_no_access">No access</string>
+    <string name="sync_unwritten">Could not write</string>
+    <string name="sync_own_storage">Could not save</string>
+    <string name="sync_newer">Newer app elsewhere</string>
+    <string name="sync_clock">Check the clock</string>
+    <string name="sync_unsaved">Not saved</string>
+    <!-- What a state is about. -->
+    <string name="sync_ready_from">%1$s answered %2$s</string>
+    <plurals name="sync_gap_from">
+        <item quantity="one">%2$s: %1$d record still to come</item>
+        <item quantity="other">%2$s: %1$d records still to come</item>
+    </plurals>
+    <string name="sync_lacks_from">%1$s: records still to come</string>
+    <plurals name="sync_lacks_many">
+        <item quantity="one">%1$d device: records still to come</item>
+        <item quantity="other">%1$d devices: records still to come</item>
+    </plurals>
+    <string name="sync_unsynced_do">Share the folder with your other device in Syncthing.</string>
+    <string name="sync_newer_means">Its new records are kept, not counted here.</string>
+    <!-- Faults: what happened, and what to do. -->
+    <string name="sync_unsaved_fault">Your last answer or change is not saved yet. Keep the app open.</string>
+    <string name="sync_missing_fault">The sync folder is not there. Your progress is safe on this phone.</string>
+    <string name="sync_withdrawn_fault">Android withdrew access to the folder, or the folder was deleted. Your progress is safe on this phone.</string>
+    <string name="sync_denied_fault">This app may not open the sync folder. Your progress is safe on this phone.</string>
+    <string name="sync_clock_fault">This phone’s clock looks wrong. Review dates may be off.</string>
+    <string name="sync_read_only_fault">The app can read the folder but may not change it. Check the folder’s permissions.</string>
+    <string name="sync_no_space_fault">The storage is full. Free some space on this phone.</string>
+    <string name="sync_io_fault">The system reported an error with the storage or the folder.</string>
+    <string name="sync_not_imported">What this phone already had is safe, and the new files stay in the folder.</string>
+    <string name="allow_again">Allow again</string>
+    <string name="choose_folder">Choose folder</string>
+    <!-- Sync: the folder. -->
+    <string name="folder">Folder</string>
+    <string name="choosing">Choosing…</string>
+    <string name="how_to_set_up">How to set it up</string>
+    <string name="location">Location</string>
+    <string name="last_check">Last check</string>
+    <string name="not_yet">Not yet</string>
+    <string name="on_this_device">On this device</string>
+    <plurals name="answers">
+        <item quantity="one">%1$,d answer</item>
+        <item quantity="other">%1$,d answers</item>
+    </plurals>
+    <string name="devices">Devices</string>
+    <string name="this_device">This device</string>
+    <string name="unnamed_device">Unnamed device</string>
+    <string name="last_answer">Last answer %1$s</string>
+    <string name="no_answers">No answers yet</string>
+    <string name="no_other_device">No other device yet</string>
+    <string name="device_name">Name of this device</string>
+    <string name="write_again">Write everything again</string>
+    <string name="writing">Writing…</string>
+    <string name="written">Everything is in the folder</string>
+    <string name="not_written">Not everything was written</string>
+    <string name="stop_syncing">Stop syncing</string>
+    <string name="stopping">Stopping…</string>
+    <string name="stop_ask">Stop syncing?</string>
+    <string name="stop_means">Your progress stays on this phone, and the files stay in the folder.</string>
+    <string name="stop">Stop</string>
+    <string name="choose_failed">The folder chooser did not open</string>
+    <string name="stop_failed">Syncing was not stopped</string>
+    <string name="rename_failed">The name was not saved</string>
+    <!-- Sync: a folder that was chosen and is not in use yet. -->
+    <string name="in_this_folder">In this folder</string>
+    <string name="review_holds">It already holds progress. If you use it, that progress is added to yours.</string>
+    <string name="review_empty">It holds files from another device, but no answers yet. If you use it, new ones are added to yours.</string>
+    <string name="review_inside">This folder is inside the sync folder. Choose the one that holds v1.</string>
+    <string name="review_above">The sync folder is inside this one. Choose %1$s instead.</string>
+    <string name="review_own">This folder is Syncthing’s own. Choose %1$s instead.</string>
+    <string name="review_unreadable">This folder cannot be read. Nothing in it was used or changed.</string>
+    <string name="use_folder">Use this folder</string>
+    <string name="choose_another">Choose another</string>
+    <string name="do_not_sync">Do not sync</string>
+
+    <!-- Question packs. -->
+    <string name="packs_none">No packs</string>
+    <string name="packs_loaded">Loaded</string>
+    <string name="packs_refused">Not loaded</string>
+    <string name="packs_arriving">Arriving</string>
+    <plurals name="packs_row_loaded">
+        <item quantity="one">%1$d loaded</item>
+        <item quantity="other">%1$d loaded</item>
+    </plurals>
+    <plurals name="packs_row_refused">
+        <item quantity="one">%1$d not loaded</item>
+        <item quantity="other">%1$d not loaded</item>
+    </plurals>
+    <plurals name="packs_row_arriving">
+        <item quantity="one">%1$d arriving</item>
+        <item quantity="other">%1$d arriving</item>
+    </plurals>
+    <string name="pack_file">%1$s.json</string>
+    <string name="pack_waits">Not complete yet. The app waits ten minutes for the rest.</string>
+    <string name="pack_too_big">It is larger than 1 MB.</string>
+    <string name="pack_over_count">Only 20 packs load at once. Remove one to make room.</string>
+    <string name="pack_cut_short">It is cut short or not valid JSON. Copy it again.</string>
+    <string name="pack_unreadable">The file could not be read from the folder.</string>
+
+    <!-- Stars and flags. -->
+    <string name="flagged_on">%1$s · %2$s</string>
+    <string name="flags_none">No flagged questions</string>
+
+    <!-- Reset. -->
+    <string name="everything">Everything</string>
+    <string name="one_skill">One skill</string>
+    <string name="reset_none">Nothing counts yet</string>
+    <plurals name="mock_questions">
+        <item quantity="one">%1$,d question from a mock exam</item>
+        <item quantity="other">%1$,d questions from mock exams</item>
+    </plurals>
+    <string name="and">%1$s and %2$s</string>
+    <string name="reset_ask_all">Reset everything?</string>
+    <string name="reset_ask">Reset %1$s?</string>
+    <string name="reset_will_all">%1$s will stop counting, here and on every device you sync with. Every skill becomes new.</string>
+    <string name="reset_will_skill">%1$s will stop counting, here and on every device you sync with. The skill becomes new.</string>
+    <!-- The same while nothing is synced. -->
+    <string name="reset_here_all">%1$s will stop counting. Every skill becomes new.</string>
+    <string name="reset_here_skill">%1$s will stop counting. The skill becomes new.</string>
+    <string name="reset_mocks">Questions from mock exams cannot be added again.</string>
+    <string name="reset">Reset</string>
+
+    <!-- Licences. -->
+    <string name="licences_web">Web libraries</string>
+    <string name="licences_fonts">Fonts</string>
+    <string name="licences_rust">Rust libraries</string>
+    <string name="licences_java">Android libraries</string>
+    <string name="licences_failed">The licenses did not open</string>
+</resources>

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <dimen name="widget_radius">@android:dimen/system_app_widget_background_radius</dimen>
+    <color name="shortcut_ground">@android:color/system_accent1_100</color>
+    <color name="shortcut_glyph">@android:color/system_accent1_700</color>
+</resources>

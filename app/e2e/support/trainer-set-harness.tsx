@@ -2,6 +2,7 @@ import { createTrainerPackLoader } from '../../src/content/trainer-packs';
 import { render } from 'preact';
 import type { NativeError } from '../../src/native/types';
 import { TrainerHost } from '../../src/shell/trainer-host';
+import { TrainerStrikeKeys } from '../../src/shell/trainer-keys';
 import { createTrainerNav } from '../../src/shell/trainer-nav';
 import { nativeFailure } from '../../src/trainer/fakes';
 import { openEventLog } from '../../src/trainer/log';
@@ -22,7 +23,8 @@ window.trainerSet = set;
 const wait = (ms: number) => ms ? new Promise(done => { setTimeout(done, ms); }) : Promise.resolve();
 
 const nav = createTrainerNav();
-render(<TrainerHost nav={nav} open={async () => {
+// The exam's keys for striking out are bound beside the Trainer, as the exam's window does (`root.tsx`).
+render(<><TrainerStrikeKeys /><TrainerHost nav={nav} open={async () => {
   const stored = webPrivateStore(localStorage);
   const store: typeof stored = {
     ...stored,
@@ -46,4 +48,4 @@ render(<TrainerHost nav={nav} open={async () => {
     return { ...pack, items: pack.items.filter(({ id }) => id !== set.packLacks) };
   };
   return { index, sets, pack, log, fold: foldLearner, clock: Date.now };
-}} />, document.getElementById('app')!);
+}} /></>, document.getElementById('app')!);

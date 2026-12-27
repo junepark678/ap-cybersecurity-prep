@@ -13,16 +13,17 @@ export const trainerText = {
   settings: 'Settings',
   tryAgain: 'Try again',
 
-  opening: 'Opening your progress…',
+  opening: 'Opening…',
   openFailed: 'Your progress could not be opened. Nothing was deleted.',
   noQuestions: 'This copy of the app has no Trainer questions.',
 
-  // On the exam Home.
+  /** On the exam Home. */
   homeOpen: 'Open the Trainer',
-  homeLead: 'Short sets on the skills that need work.',
 } as const;
 
 export const programNames = { cy: 'Cybersecurity', bc: 'Calculus BC', 'sat-rw': 'Reading and Writing', 'sat-math': 'Math' } as const;
+/** Where there is room for ten letters, as under a shortcut of the phone's launcher. */
+export const programShortNames = { cy: 'Cyber', bc: 'Calculus', 'sat-rw': 'Reading', 'sat-math': 'Math' } as const;
 
 /** Fills the `{name}` places of a sentence. */
 export const fill = (sentence: string, values: Record<string, string | number>): string =>

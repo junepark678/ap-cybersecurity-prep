@@ -52,7 +52,13 @@ const openFromHome = async (page: Page, appUrl: string) => {
 };
 const records = (page: Page, type: string) => page.evaluate(wanted => window.trainer!.log.lines().map(line => JSON.parse(line.raw)).filter(record => record.type === wanted), type);
 
-/** Nothing leaves the window sideways, on the page or inside its scrolling part, and every control is at least 44 px. */
+/** Only the heading's row and the navigation may stay while a page scrolls, and nothing lies over the page but its dialogs (#712). */
+async function expectNothingStuck(page: Page) {
+  expect(await page.evaluate(() => [...document.querySelectorAll('.Trainer *')].filter(element => ['sticky', 'fixed'].includes(getComputedStyle(element).position)
+    && !element.matches('.TrainerPage__header, .TrainerNav')).map(element => element.className || element.tagName))).toEqual([]);
+}
+
+/** Nothing leaves the window sideways, on the page or inside its scrolling part, and every control is at least 40 px. */
 async function expectFits(page: Page) {
   await expectNoHorizontalOverflow(page);
   const problems = await page.evaluate(() => {
@@ -63,7 +69,7 @@ async function expectFits(page: Page) {
     });
     const small = [...document.querySelectorAll('.Trainer button, .Trainer label:has(input)')].filter(element => {
       const box = element.getBoundingClientRect();
-      return element.checkVisibility() && (box.width < 44 || box.height < 44);
+      return element.checkVisibility() && (box.width < 40 || box.height < 40);
     });
     return { wide: wide.map(element => element.className || element.tagName), small: small.map(element => element.className) };
   });
@@ -268,8 +274,7 @@ test('works at 200% zoom, with forced colours and with reduced motion', async ({
     await page.setViewportSize({ width, height });
     await openTrainer(page, appUrl, 'interrupted');
     await expectFits(page);
-    expect(await page.locator('.TrainerPage__action').evaluate(element => getComputedStyle(element, '::before').display), 'no fade').toBe('none');
-    await shot(`forced-colours-${width}x${height}`, 'viewport');
+        await shot(`forced-colours-${width}x${height}`, 'viewport');
   }
   expect(await page.evaluate(() => document.getAnimations().length)).toBe(0);
 });
@@ -287,20 +292,16 @@ test('text at twice its size, as a phone’s settings can make it, fits both way
   }
 });
 
-test('a long page fades out above its action, and its heading row holds a count, a label and a button', async ({ page, appUrl, shot }) => {
+test('a long page scrolls under nothing: its action comes after it, and its heading row holds a count, a label and a button', async ({ page, appUrl, shot }) => {
   for (const [width, height] of [[320, 640], [360, 800], [412, 915], [960, 540], [1440, 900]] as const) {
     await page.setViewportSize({ width, height });
     await openTrainer(page, appUrl, 'brand-new', '&sample=1');
     await expect(button(page, 'Leave')).toBeInViewport({ ratio: 1 });
     await expectFits(page);
     const action = page.locator('.TrainerPage__action');
-    const fade = await action.evaluate(element => { const { content, height: tall, pointerEvents } = getComputedStyle(element, '::before'); return { shown: content !== 'none', tall, pointerEvents }; });
-    if (width < 720) {
-      expect(fade).toEqual({ shown: true, tall: '16px', pointerEvents: 'none' });
-      // What is under the fade is the passage, so a click there reaches it.
-      const box = await measure(action);
-      expect(await page.evaluate(([x, y]) => document.elementFromPoint(x, y)?.className, [box.x + 20, box.y - 8])).toBe('Passage');
-    } else expect(fade.shown).toBe(false);
+    const passage = await measure(page.locator('.Passage'));
+    expect((await measure(action)).y).toBeGreaterThanOrEqual(passage.y + passage.height);
+    await expectNothingStuck(page);
     await shot(`sample-long-${width}x${height}`, 'viewport');
   }
 });

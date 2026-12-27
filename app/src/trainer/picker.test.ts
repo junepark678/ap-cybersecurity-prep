@@ -428,8 +428,39 @@ describe('placement', () => {
     const picks = play(foldLearner(log.lines(), full), full, 5, placement('sat-rw'));
     expect(groupOf(picks[4].skill)).toBe('sat-rw-e');
   });
-  it('asks nothing without a program', () => {
-    expect(ask(fakeLearner(full), full, { mode: 'placement' })).toBeNull();
+  const programOf = (skill: string) => full.skills.find(entry => entry.id === skill)!.program;
+  const using = (...on: Program[]) => {
+    const state = fakeLearner(full);
+    for (const id of ['cy', 'bc', 'sat-rw', 'sat-math'] as const) state.prefs.programs[id] = { on: on.includes(id), exam: null };
+    return state;
+  };
+
+  it.each([[['sat-rw', 'sat-math']], [['cy', 'bc', 'sat-math']], [['cy', 'bc', 'sat-rw', 'sat-math']]] as [Program[]][])('without a program shares the 12 among those that are on: %j', on => {
+    const picks = play(using(...on), full, 30, { mode: 'placement' }, i => i % 2 === 0);
+    expect(picks).toHaveLength(12);
+    for (const program of on) {
+      const units = new Set(full.skills.filter(skill => skill.program === program).map(skill => skill.group)), share = 12 / on.length;
+      const asked = picks.filter(pick => programOf(pick.skill) === program).map(pick => groupOf(pick.skill));
+      expect(asked).toHaveLength(share);
+      expect(new Set(asked).size, 'as many units as it can').toBe(Math.min(share, units.size));
+    }
+    // One program after the other, so that stopping early leaves none out.
+    expect(new Set(picks.slice(0, on.length).map(pick => programOf(pick.skill)))).toEqual(new Set(on));
+  });
+  it('spreads a share that is too small for every unit over the whole program', () => {
+    const units = [...new Set(full.skills.filter(skill => skill.program === 'bc').map(skill => skill.group))];
+    const asked = play(using('cy', 'bc', 'sat-rw', 'sat-math'), full, 30, { mode: 'placement' }).filter(pick => programOf(pick.skill) === 'bc').map(pick => units.indexOf(groupOf(pick.skill)));
+    expect(asked).toEqual([1, 5, 8]);
+  });
+  it('gives the share of a program with nothing left to the others', () => {
+    const [first] = full.skills.filter(skill => skill.program === 'sat-rw');
+    const small = { ...full, pools: Object.fromEntries(Object.entries(full.pools).filter(([skill]) => programOf(skill) !== 'sat-rw' || skill === first.id)) };
+    const picks = play(using('sat-rw', 'sat-math'), small, 30, { mode: 'placement' });
+    expect(picks.filter(pick => programOf(pick.skill) === 'sat-rw')).toHaveLength(3);
+    expect(picks).toHaveLength(12);
+  });
+  it('asks nothing with no program on', () => {
+    expect(ask(using(), full, { mode: 'placement' })).toBeNull();
   });
 });
 

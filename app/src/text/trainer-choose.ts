@@ -8,13 +8,13 @@ export const chooseText = {
   whole: 'All',
   allOf: 'All of {name}',
 
-  goAll: 'Practise all skills',
-  goOne: 'Practise 1 skill',
-  go: 'Practise {count} skills',
+  goAll: 'Practice all skills',
+  goOne: 'Practice 1 skill',
+  go: 'Practice {count} skills',
 
   search: 'Find a skill',
   found: '{count} found',
-  noMatch: 'No skill matches “{query}”.',
+  noMatch: 'None found',
 
   /** What a program's filter button is called while some of its skills are chosen. The button shows the number alone. */
   chosenIn: '{program}, {count} chosen',

@@ -38,7 +38,6 @@ export function Export({ onExport }: { onExport: () => void }) {
   const [sent, setSent] = useState(false);
   return <section class="ActivityExport" aria-labelledby="activity-export">
     <h2 id="activity-export">{skillsText.exportTitle}</h2>
-    <p>{skillsText.exportAbout}</p>
     <Button onClick={() => { onExport(); setSent(true); }}>{skillsText.exportAction}</Button>
     <p role="status">{sent ? skillsText.exportSent : null}</p>
   </section>;

@@ -30,8 +30,11 @@ export interface NextUp {
   close(): Promise<'set' | 'start' | 'failed'>;
 }
 
-/** Something short to read about a skill that was just missed: its idea at the first miss of a new skill, an example at the second in a row. */
-export interface Piece { skill: string; kind: 'idea' | 'example' }
+/**
+ * Something short to read about a skill that was just missed: an example, at the second miss in a row. The first miss
+ * brings nothing: its explanation has just been read, and the sheet is one tap away.
+ */
+export interface Piece { skill: string; kind: 'example' }
 /** A sitting ends with a pause this long. A skill has one piece in a sitting. */
 const SITTING_MS = 12 * 60 * 60 * 1000;
 
@@ -131,7 +134,8 @@ export function createNextUp(deps: SetDeps, note: Note, reading?: Note): { engin
     if (pieces) return pieces;
     try {
       const { on, had } = JSON.parse(reading?.read() ?? 'null') as Read;
-      pieces = { on: on && typeof on.skill === 'string' && typeof on.of === 'string' ? on : null, had: typeof had === 'object' && had ? had : {} };
+      // A piece of a kind that is no longer shown, as the key idea of a first miss was, is passed over.
+      pieces = { on: on && typeof on.skill === 'string' && typeof on.of === 'string' && on.kind === 'example' ? on : null, had: typeof had === 'object' && had ? had : {} };
     } catch { pieces = { on: null, had: {} }; }
     return pieces;
   }
@@ -185,11 +189,21 @@ export function createNextUp(deps: SetDeps, note: Note, reading?: Note): { engin
     try { await work(); } finally { held = null; last = null; show(); }
   }
 
+  /**
+   * How long each question that was proposed for the set `set` was looked at before it gave way to another, by item and
+   * revision. One that comes back for that set, as after a choice that was changed and changed back or that asks the
+   * same question, has that time again: the time of its answer is all the time it was on screen.
+   */
+  let looked: { set: string; ms: Record<string, number> } | null = null;
+  const lookedAs = ({ item, rev }: Pick): string => `${item} ${rev}`;
+  const seenNow = ({ seen, since }: Extract<Cover, { kind: 'question' }>): number => seen + (since === null ? 0 : clock() - since);
+
   /** The question on screen is written down, so that a killed app comes back to it. */
-  function keep({ plan, pick, text, seen, since }: Extract<Cover, { kind: 'question' }>) {
-    note.write(JSON.stringify({ plan, pick, text, seen: seen + (since === null ? 0 : clock() - since), at: clock() }));
+  function keep(now: Extract<Cover, { kind: 'question' }>) {
+    const { plan, pick, text } = now;
+    note.write(JSON.stringify({ plan, pick, text, seen: seenNow(now), at: clock(), ...looked?.set === plan.set && { looked: looked.ms } }));
   }
-  function kept(): { plan: SetPlan; pick: Pick; text: string; seen: number; at: number } | null {
+  function kept(): { plan: SetPlan; pick: Pick; text: string; seen: number; at: number; looked?: Record<string, number> } | null {
     try {
       const value = JSON.parse(note.read() ?? 'null') as ReturnType<typeof kept>;
       return value && typeof value.plan.set === 'string' && Array.isArray(value.plan.skills) && typeof value.pick.item === 'string'
@@ -222,9 +236,14 @@ export function createNextUp(deps: SetDeps, note: Note, reading?: Note): { engin
     return pick && { plan, pick: nextPick(asking(learner(), pick), bankOf(pick), plan, [], now) ?? pick };
   }
   function propose(next: { plan: SetPlan; pick: Pick } | null, text = '', seen = 0) {
+    if (cover?.kind === 'question') {
+      if (looked?.set !== cover.plan.set) looked = { set: cover.plan.set, ms: {} };
+      looked.ms[lookedAs(cover.pick)] = seenNow(cover);
+    }
     if (next) {
       levelOf(next.pick);
       void engine.setHidden(true);
+      if (looked?.set === next.plan.set) seen = Math.max(seen, looked.ms[lookedAs(next.pick)] ?? 0);
     }
     set(next && { kind: 'question', ...next, from: clock(), text, seen, since: away ? null : clock(), answer: null, saving: false });
     if (!next) note.write(null);
@@ -233,7 +252,7 @@ export function createNextUp(deps: SetDeps, note: Note, reading?: Note): { engin
     const open = learner().openSets.get(log.dev);
     return open?.plan.set === plan.set ? open.done : [];
   };
-  /** The piece that this answer calls for: the first miss of a skill never asked before, or the second in a row in this sitting. */
+  /** The piece that this answer calls for: it is the second miss in a row on its skill in this sitting. */
   function pieceAfter(now: Checked): Piece | null {
     const { skill } = now.pick, had = read().had[skill];
     if (!reading || now.ok || !deps.index.sheets.some(sheet => sheet.skill === skill) || (had !== undefined && Math.abs(clock() - had) < SITTING_MS)) return null;
@@ -244,7 +263,7 @@ export function createNextUp(deps: SetDeps, note: Note, reading?: Note): { engin
       if (answer.skill === skill) before.push(answer);
     }
     const [, one] = before;
-    return !one ? { skill, kind: 'idea' } : !one.ok && clock() - one.t < SITTING_MS ? { skill, kind: 'example' } : null;
+    return one && !one.ok && clock() - one.t < SITTING_MS ? { skill, kind: 'example' } : null;
   }
   /** What follows the answer on screen, found once for it: neither sync nor the clock changes it under the eye. */
   function upcoming(): Coming | null {
@@ -347,24 +366,35 @@ export function createNextUp(deps: SetDeps, note: Note, reading?: Note): { engin
     if (open && ours(open.plan)) {
       const seen = feedback(open, draft);
       if (seen) return set({ kind: 'feedback', view: seen });
-      if (await engine.resume()) return turned();
+      // Its question may have given way to another choice before the app closed: the one that had come is put back.
+      if (await engine.resume()) return gaveWay() && noted(note) ? undefined : turned();
     }
     // Too long ago for its set to go on. The question does.
     if (!open && before && ours(before.plan) && draft?.set === before.plan.set && draft.item !== null && !before.done.some(({ item }) => item === draft.item)) {
       const { item, rev, skill, why, given, spent = 0 } = draft;
       if (askable({ item, rev, skill, why })) return propose(begins([], { item, rev, skill, why }), given ?? '', spent);
     }
-    if (note && (note.text || same(note.plan, choice)) && askable(note.pick) && !((learner().seen.get(note.pick.item)?.t ?? 0) > note.at)
-      && !begunAs(note.plan.set)) {
-      settled = note.plan.set;
-      return propose({ plan: note.plan, pick: note.pick }, note.text, note.seen);
-    }
-    propose(begins([]));
+    if (!noted(note)) propose(begins([]));
   }
+  /** Puts back the question that was kept when the app closed, where it is still one to ask. False where it is not. */
+  function noted(note: ReturnType<typeof kept>): boolean {
+    if (!note || !(note.text || same(note.plan, choice)) || !askable(note.pick) || (learner().seen.get(note.pick.item)?.t ?? 0) > note.at
+      || begunAs(note.plan.set)) return false;
+    settled = note.plan.set;
+    const before = Object.entries(typeof note.looked === 'object' && note.looked ? note.looked : {}).filter(([, ms]) => Number.isFinite(ms));
+    looked = { set: settled, ms: Object.fromEntries(before) };
+    propose({ plan: note.plan, pick: note.pick }, note.text, note.seen);
+    return true;
+  }
+  /** Whether the question of the running set gives way: the choice has changed since the set began, and nothing was entered for it. */
+  const gaveWay = (): boolean => {
+    const now = running();
+    return now?.phase === 'question' && !now.text && !same(now.plan, choice);
+  };
   /** The choice may have changed since the running set began. A question that nothing was entered for gives way at once. */
   function turned() {
     const now = running();
-    if (now?.phase === 'question' && !now.text && !same(now.plan, choice)) propose(begins(doneIn(now.plan)));
+    if (now && gaveWay()) propose(begins(doneIn(now.plan)));
   }
 
   /** The set that was running as `now` comes back into view. */

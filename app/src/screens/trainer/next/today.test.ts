@@ -23,9 +23,9 @@ describe('what is read of a sheet', () => {
   const sheet = (worked: number, ...more: [number, 'easy' | 'hard'][]) =>
     ({ key_idea: words(50), worked: [example(worked)], more: more.map(([length, level]) => example(length, level)) }) as unknown as TrainerSheet;
 
-  it('is the key idea, or the shortest easy example where that fits a screen', () => {
-    expect(shortest(sheet(100), 'idea')).toEqual({ idea: words(50) });
-    expect(shortest(sheet(300, [200, 'easy'], [90, 'hard']), 'example')).toMatchObject({ example: { prompt: words(200) } });
-    expect(shortest(sheet(900, [800, 'easy']), 'example')).toEqual({ idea: words(50) });
+  it('is the shortest easy example, or the key idea where no example fits a screen', () => {
+    expect(shortest(sheet(100))).toMatchObject({ example: { prompt: words(100) } });
+    expect(shortest(sheet(300, [200, 'easy'], [90, 'hard']))).toMatchObject({ example: { prompt: words(200) } });
+    expect(shortest(sheet(900, [800, 'easy']))).toEqual({ idea: words(50) });
   });
 });

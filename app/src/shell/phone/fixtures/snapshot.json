@@ -1,0 +1,2460 @@
+{
+ "v": 1,
+ "parts": {
+  "practice": {
+   "next": {
+    "id": "bc-u3-implicit",
+    "title": "Implicit differentiation",
+    "band": "shaky",
+    "program": {
+     "id": "bc",
+     "title": "Calculus BC"
+    }
+   },
+   "open": false,
+   "length": 0,
+   "choice": {
+    "program": {
+     "id": "sat-rw",
+     "title": "Reading and Writing"
+    },
+    "skills": 0
+   },
+   "today": {
+    "answers": 16,
+    "right": 9
+   },
+   "week": [
+    false,
+    false,
+    true,
+    true,
+    true,
+    false,
+    false
+   ],
+   "weekday": 4,
+   "programs": [
+    {
+     "id": "sat-rw",
+     "title": "Reading and Writing",
+     "short": "Reading",
+     "due": 2
+    },
+    {
+     "id": "sat-math",
+     "title": "Math",
+     "short": "Math",
+     "due": 1
+    },
+    {
+     "id": "bc",
+     "title": "Calculus BC",
+     "short": "Calculus",
+     "due": 1
+    },
+    {
+     "id": "cy",
+     "title": "Cybersecurity",
+     "short": "Cyber",
+     "due": 1
+    }
+   ],
+   "dates": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    1798244530065,
+    1798264130082,
+    1798272529507,
+    1800147232618
+   ]
+  },
+  "question": {
+   "skill": {
+    "id": "bc-u3-implicit",
+    "title": "Implicit differentiation",
+    "band": "shaky"
+   },
+   "canPass": true,
+   "canFlag": true,
+   "flagged": false,
+   "sheet": true,
+   "unsaved": false,
+   "own": false,
+   "count": {
+    "n": 3,
+    "of": 12
+   },
+   "trap": null,
+   "clock": null,
+   "strikeout": false
+  },
+  "summary": {
+   "answers": 3,
+   "right": 2,
+   "skills": [
+    {
+     "id": "bc-u3-implicit",
+     "title": "Implicit differentiation",
+     "band": "shaky",
+     "before": "new",
+     "answers": 3,
+     "right": 2
+    }
+   ]
+  },
+  "skills": {
+   "programs": [
+    {
+     "id": "sat-rw",
+     "title": "Reading and Writing"
+    },
+    {
+     "id": "sat-math",
+     "title": "Math"
+    },
+    {
+     "id": "bc",
+     "title": "Calculus BC"
+    },
+    {
+     "id": "cy",
+     "title": "Cybersecurity"
+    }
+   ],
+   "units": [
+    {
+     "id": "sat-rw-i",
+     "title": "Information and Ideas",
+     "program": "sat-rw",
+     "skills": [
+      {
+       "id": "sat-rw-i-01",
+       "title": "Central Ideas and Details",
+       "band": "new",
+       "due": true,
+       "star": false,
+       "askable": true
+      },
+      {
+       "id": "sat-rw-i-02",
+       "title": "Inferences",
+       "band": "new",
+       "due": false,
+       "star": false,
+       "askable": false
+      },
+      {
+       "id": "sat-rw-i-03",
+       "title": "Command of Evidence",
+       "band": "new",
+       "due": true,
+       "star": false,
+       "askable": false
+      }
+     ]
+    },
+    {
+     "id": "sat-rw-c",
+     "title": "Craft and Structure",
+     "program": "sat-rw",
+     "skills": [
+      {
+       "id": "sat-rw-c-01",
+       "title": "Words in Context",
+       "band": "solid",
+       "due": false,
+       "star": false,
+       "askable": true
+      },
+      {
+       "id": "sat-rw-c-02",
+       "title": "Text Structure and Purpose",
+       "band": "shaky",
+       "due": true,
+       "star": false,
+       "askable": false
+      },
+      {
+       "id": "sat-rw-c-03",
+       "title": "Cross-Text Connections",
+       "band": "building",
+       "due": true,
+       "star": false,
+       "askable": true
+      }
+     ]
+    },
+    {
+     "id": "sat-rw-e",
+     "title": "Expression of Ideas",
+     "program": "sat-rw",
+     "skills": [
+      {
+       "id": "sat-rw-e-01",
+       "title": "Rhetorical Synthesis",
+       "band": "building",
+       "due": true,
+       "star": false,
+       "askable": false
+      },
+      {
+       "id": "sat-rw-e-02",
+       "title": "Transitions",
+       "band": "new",
+       "due": true,
+       "star": false,
+       "askable": false
+      }
+     ]
+    },
+    {
+     "id": "sat-rw-s",
+     "title": "Standard English Conventions",
+     "program": "sat-rw",
+     "skills": [
+      {
+       "id": "sat-rw-s-01",
+       "title": "Boundaries",
+       "band": "new",
+       "due": true,
+       "star": false,
+       "askable": false
+      },
+      {
+       "id": "sat-rw-s-02",
+       "title": "Form, Structure, and Sense",
+       "band": "new",
+       "due": false,
+       "star": false,
+       "askable": false
+      }
+     ]
+    },
+    {
+     "id": "sat-m-a",
+     "title": "Algebra",
+     "program": "sat-math",
+     "skills": [
+      {
+       "id": "sat-m-a-01",
+       "title": "Linear equations in one variable",
+       "band": "building",
+       "due": false,
+       "star": false,
+       "askable": true
+      },
+      {
+       "id": "sat-m-a-02",
+       "title": "Linear functions",
+       "band": "building",
+       "due": true,
+       "star": false,
+       "askable": true
+      },
+      {
+       "id": "sat-m-a-03",
+       "title": "Linear equations in two variables",
+       "band": "solid",
+       "due": false,
+       "star": false,
+       "askable": false
+      },
+      {
+       "id": "sat-m-a-04",
+       "title": "Systems of two linear equations in two variables",
+       "band": "solid",
+       "due": true,
+       "star": false,
+       "askable": false
+      },
+      {
+       "id": "sat-m-a-05",
+       "title": "Linear inequalities in one or two variables",
+       "band": "solid",
+       "due": true,
+       "star": false,
+       "askable": false
+      }
+     ]
+    },
+    {
+     "id": "sat-m-am",
+     "title": "Advanced Math",
+     "program": "sat-math",
+     "skills": [
+      {
+       "id": "sat-m-am-01",
+       "title": "Nonlinear functions",
+       "band": "new",
+       "due": false,
+       "star": false,
+       "askable": true
+      },
+      {
+       "id": "sat-m-am-02",
+       "title": "Nonlinear equations in one variable",
+       "band": "solid",
+       "due": false,
+       "star": false,
+       "askable": false
+      },
+      {
+       "id": "sat-m-am-03",
+       "title": "Systems of equations in two variables",
+       "band": "new",
+       "due": false,
+       "star": false,
+       "askable": false
+      },
+      {
+       "id": "sat-m-am-04",
+       "title": "Equivalent expressions",
+       "band": "solid",
+       "due": true,
+       "star": false,
+       "askable": false
+      }
+     ]
+    },
+    {
+     "id": "sat-m-pda",
+     "title": "Problem-Solving and Data Analysis",
+     "program": "sat-math",
+     "skills": [
+      {
+       "id": "sat-m-pda-01",
+       "title": "Ratios, rates, proportional relationships, and units",
+       "band": "new",
+       "due": false,
+       "star": false,
+       "askable": false
+      },
+      {
+       "id": "sat-m-pda-02",
+       "title": "Percentages",
+       "band": "solid",
+       "due": true,
+       "star": false,
+       "askable": false
+      },
+      {
+       "id": "sat-m-pda-03",
+       "title": "One-variable data (distributions and measures of center and spread)",
+       "band": "building",
+       "due": true,
+       "star": false,
+       "askable": false
+      },
+      {
+       "id": "sat-m-pda-04",
+       "title": "Two-variable data (models and scatterplots)",
+       "band": "shaky",
+       "due": true,
+       "star": false,
+       "askable": false
+      },
+      {
+       "id": "sat-m-pda-05",
+       "title": "Probability and conditional probability",
+       "band": "building",
+       "due": true,
+       "star": false,
+       "askable": false
+      },
+      {
+       "id": "sat-m-pda-06",
+       "title": "Inference from sample statistics and margin of error",
+       "band": "solid",
+       "due": true,
+       "star": false,
+       "askable": false
+      },
+      {
+       "id": "sat-m-pda-07",
+       "title": "Evaluating statistical claims (observational studies and experiments)",
+       "band": "solid",
+       "due": false,
+       "star": false,
+       "askable": false
+      }
+     ]
+    },
+    {
+     "id": "sat-m-gt",
+     "title": "Geometry and Trigonometry",
+     "program": "sat-math",
+     "skills": [
+      {
+       "id": "sat-m-gt-01",
+       "title": "Area and volume",
+       "band": "new",
+       "due": false,
+       "star": false,
+       "askable": false
+      },
+      {
+       "id": "sat-m-gt-02",
+       "title": "Lines, angles, and triangles",
+       "band": "shaky",
+       "due": true,
+       "star": false,
+       "askable": false
+      },
+      {
+       "id": "sat-m-gt-03",
+       "title": "Right triangles and trigonometry",
+       "band": "new",
+       "due": false,
+       "star": false,
+       "askable": false
+      },
+      {
+       "id": "sat-m-gt-04",
+       "title": "Circles",
+       "band": "building",
+       "due": true,
+       "star": true,
+       "askable": false
+      }
+     ]
+    },
+    {
+     "id": "bc-u1",
+     "title": "Unit 1: Limits and continuity",
+     "program": "bc",
+     "skills": [
+      {
+       "id": "bc-u1-limit-algebraic",
+       "title": "Limits of algebraic expressions",
+       "band": "building",
+       "due": false,
+       "star": false,
+       "askable": false
+      },
+      {
+       "id": "bc-u1-continuity",
+       "title": "Continuity at a point and on an interval",
+       "band": "shaky",
+       "due": true,
+       "star": false,
+       "askable": false
+      },
+      {
+       "id": "bc-u1-ivt",
+       "title": "Intermediate Value Theorem",
+       "band": "new",
+       "due": false,
+       "star": false,
+       "askable": false
+      },
+      {
+       "id": "bc-u1-limit-graph-table",
+       "title": "Limits read from a graph or a table",
+       "band": "shaky",
+       "due": true,
+       "star": false,
+       "askable": false
+      },
+      {
+       "id": "bc-u1-asymptotes",
+       "title": "Limits at infinity and asymptotes",
+       "band": "new",
+       "due": false,
+       "star": false,
+       "askable": false
+      },
+      {
+       "id": "bc-u1-squeeze",
+       "title": "Squeeze theorem and standard trigonometric limits",
+       "band": "shaky",
+       "due": false,
+       "star": false,
+       "askable": false
+      }
+     ]
+    },
+    {
+     "id": "bc-u2",
+     "title": "Unit 2: Differentiation",
+     "program": "bc",
+     "skills": [
+      {
+       "id": "bc-u2-product-quotient",
+       "title": "Product and quotient rules",
+       "band": "solid",
+       "due": false,
+       "star": false,
+       "askable": false
+      },
+      {
+       "id": "bc-u2-definition",
+       "title": "Derivative as a limit of difference quotients",
+       "band": "new",
+       "due": false,
+       "star": false,
+       "askable": false
+      },
+      {
+       "id": "bc-u2-average-vs-instant",
+       "title": "Average and instantaneous rate of change",
+       "band": "solid",
+       "due": false,
+       "star": false,
+       "askable": false
+      },
+      {
+       "id": "bc-u2-basic-rules",
+       "title": "Power, sum and exponential rules",
+       "band": "building",
+       "due": true,
+       "star": false,
+       "askable": false
+      },
+      {
+       "id": "bc-u2-differentiability",
+       "title": "Differentiability and continuity",
+       "band": "new",
+       "due": true,
+       "star": false,
+       "askable": false
+      },
+      {
+       "id": "bc-u2-tangent-line",
+       "title": "Tangent line equations",
+       "band": "building",
+       "due": true,
+       "star": false,
+       "askable": false
+      }
+     ]
+    },
+    {
+     "id": "bc-u3",
+     "title": "Unit 3: Composite and implicit differentiation",
+     "program": "bc",
+     "skills": [
+      {
+       "id": "bc-u3-chain",
+       "title": "Chain rule",
+       "band": "solid",
+       "due": false,
+       "star": false,
+       "askable": true
+      },
+      {
+       "id": "bc-u3-implicit",
+       "title": "Implicit differentiation",
+       "band": "shaky",
+       "due": false,
+       "star": false,
+       "askable": true
+      },
+      {
+       "id": "bc-u3-inverse",
+       "title": "Derivatives of inverse functions",
+       "band": "shaky",
+       "due": true,
+       "star": false,
+       "askable": false
+      },
+      {
+       "id": "bc-u3-inverse-trig",
+       "title": "Derivatives of inverse trigonometric functions",
+       "band": "building",
+       "due": true,
+       "star": false,
+       "askable": false
+      },
+      {
+       "id": "bc-u3-higher-order",
+       "title": "Higher-order derivatives",
+       "band": "building",
+       "due": true,
+       "star": false,
+       "askable": false
+      },
+      {
+       "id": "bc-u3-rule-selection",
+       "title": "Choosing among differentiation rules",
+       "band": "new",
+       "due": true,
+       "star": false,
+       "askable": false
+      }
+     ]
+    },
+    {
+     "id": "bc-u4",
+     "title": "Unit 4: Contextual differentiation",
+     "program": "bc",
+     "skills": [
+      {
+       "id": "bc-u4-lhospital",
+       "title": "Indeterminate forms and L'Hospital's rule",
+       "band": "building",
+       "due": true,
+       "star": false,
+       "askable": false
+      },
+      {
+       "id": "bc-u4-related-rates",
+       "title": "Related rates",
+       "band": "new",
+       "due": false,
+       "star": false,
+       "askable": false
+      },
+      {
+       "id": "bc-u4-rate-meaning",
+       "title": "Meaning of a derivative in context",
+       "band": "solid",
+       "due": true,
+       "star": false,
+       "askable": false
+      },
+      {
+       "id": "bc-u4-linearization",
+       "title": "Local linearization and tangent-line estimates",
+       "band": "solid",
+       "due": true,
+       "star": false,
+       "askable": false
+      },
+      {
+       "id": "bc-u4-rectilinear-motion",
+       "title": "Position, velocity and acceleration on a line",
+       "band": "solid",
+       "due": false,
+       "star": false,
+       "askable": false
+      }
+     ]
+    },
+    {
+     "id": "bc-u5",
+     "title": "Unit 5: Analytical applications of differentiation",
+     "program": "bc",
+     "skills": [
+      {
+       "id": "bc-u5-graph-connections",
+       "title": "Connecting the graphs of f, f prime and f double prime",
+       "band": "solid",
+       "due": true,
+       "star": false,
+       "askable": false
+      },
+      {
+       "id": "bc-u5-concavity",
+       "title": "Concavity and inflection points",
+       "band": "solid",
+       "due": true,
+       "star": false,
+       "askable": false
+      },
+      {
+       "id": "bc-u5-mvt",
+       "title": "Mean Value Theorem",
+       "band": "shaky",
+       "due": true,
+       "star": false,
+       "askable": false
+      },
+      {
+       "id": "bc-u5-first-derivative",
+       "title": "First derivative test and monotonicity",
+       "band": "shaky",
+       "due": true,
+       "star": false,
+       "askable": false
+      },
+      {
+       "id": "bc-u5-evt-critical",
+       "title": "Extreme Value Theorem and critical points",
+       "band": "new",
+       "due": false,
+       "star": false,
+       "askable": false
+      },
+      {
+       "id": "bc-u5-optimization",
+       "title": "Optimization",
+       "band": "new",
+       "due": true,
+       "star": false,
+       "askable": false
+      },
+      {
+       "id": "bc-u5-implicit-behavior",
+       "title": "Behavior of implicitly defined curves",
+       "band": "solid",
+       "due": true,
+       "star": false,
+       "askable": false
+      }
+     ]
+    },
+    {
+     "id": "bc-u6",
+     "title": "Unit 6: Integration and accumulation",
+     "program": "bc",
+     "skills": [
+      {
+       "id": "bc-u6-ftc-evaluate",
+       "title": "Fundamental Theorem and definite integral evaluation",
+       "band": "building",
+       "due": true,
+       "star": false,
+       "askable": true
+      },
+      {
+       "id": "bc-u6-substitution",
+       "title": "Substitution",
+       "band": "building",
+       "due": true,
+       "star": false,
+       "askable": false
+      },
+      {
+       "id": "bc-u6-parts",
+       "title": "Integration by parts",
+       "band": "new",
+       "due": false,
+       "star": false,
+       "askable": false
+      },
+      {
+       "id": "bc-u6-improper",
+       "title": "Improper integrals",
+       "band": "new",
+       "due": false,
+       "star": false,
+       "askable": false
+      },
+      {
+       "id": "bc-u6-integral-properties",
+       "title": "Properties of definite integrals",
+       "band": "new",
+       "due": true,
+       "star": false,
+       "askable": false
+      },
+      {
+       "id": "bc-u6-riemann",
+       "title": "Riemann and trapezoidal sums",
+       "band": "new",
+       "due": false,
+       "star": false,
+       "askable": false
+      },
+      {
+       "id": "bc-u6-accumulation-function",
+       "title": "Accumulation functions",
+       "band": "shaky",
+       "due": true,
+       "star": false,
+       "askable": false
+      },
+      {
+       "id": "bc-u6-sum-limit",
+       "title": "Definite integral as a limit of sums",
+       "band": "shaky",
+       "due": true,
+       "star": false,
+       "askable": false
+      },
+      {
+       "id": "bc-u6-partial-fractions",
+       "title": "Partial fractions",
+       "band": "new",
+       "due": true,
+       "star": false,
+       "askable": false
+      },
+      {
+       "id": "bc-u6-algebraic-prep",
+       "title": "Algebraic preparation before integrating",
+       "band": "building",
+       "due": false,
+       "star": false,
+       "askable": false
+      }
+     ]
+    },
+    {
+     "id": "bc-u7",
+     "title": "Unit 7: Differential equations",
+     "program": "bc",
+     "skills": [
+      {
+       "id": "bc-u7-slope-field",
+       "title": "Slope fields",
+       "band": "solid",
+       "due": false,
+       "star": false,
+       "askable": false
+      },
+      {
+       "id": "bc-u7-separable",
+       "title": "Separable differential equations",
+       "band": "shaky",
+       "due": true,
+       "star": false,
+       "askable": false
+      },
+      {
+       "id": "bc-u7-logistic",
+       "title": "Logistic models",
+       "band": "shaky",
+       "due": true,
+       "star": false,
+       "askable": false
+      },
+      {
+       "id": "bc-u7-euler",
+       "title": "Euler's method",
+       "band": "new",
+       "due": false,
+       "star": false,
+       "askable": false
+      },
+      {
+       "id": "bc-u7-model-verify",
+       "title": "Verifying a solution of a differential equation",
+       "band": "new",
+       "due": true,
+       "star": false,
+       "askable": false
+      },
+      {
+       "id": "bc-u7-exponential-model",
+       "title": "Exponential growth and decay models",
+       "band": "new",
+       "due": true,
+       "star": false,
+       "askable": false
+      }
+     ]
+    },
+    {
+     "id": "bc-u8",
+     "title": "Unit 8: Applications of integration",
+     "program": "bc",
+     "skills": [
+      {
+       "id": "bc-u8-average-value",
+       "title": "Average value of a function",
+       "band": "shaky",
+       "due": true,
+       "star": false,
+       "askable": false
+      },
+      {
+       "id": "bc-u8-area",
+       "title": "Area between curves",
+       "band": "shaky",
+       "due": true,
+       "star": false,
+       "askable": false
+      },
+      {
+       "id": "bc-u8-volume-revolution",
+       "title": "Volumes of revolution",
+       "band": "shaky",
+       "due": true,
+       "star": false,
+       "askable": false
+      },
+      {
+       "id": "bc-u8-motion-integral",
+       "title": "Motion from velocity by integration",
+       "band": "new",
+       "due": false,
+       "star": false,
+       "askable": false
+      },
+      {
+       "id": "bc-u8-volume-cross-section",
+       "title": "Volumes by cross sections",
+       "band": "shaky",
+       "due": true,
+       "star": false,
+       "askable": false
+      },
+      {
+       "id": "bc-u8-arc-length",
+       "title": "Arc length of a smooth planar curve",
+       "band": "solid",
+       "due": false,
+       "star": false,
+       "askable": false
+      },
+      {
+       "id": "bc-u8-net-change",
+       "title": "Net change and accumulated amount",
+       "band": "new",
+       "due": false,
+       "star": false,
+       "askable": false
+      }
+     ]
+    },
+    {
+     "id": "bc-u9",
+     "title": "Unit 9: Parametric, vector and polar functions",
+     "program": "bc",
+     "skills": [
+      {
+       "id": "bc-u9-parametric-derivative",
+       "title": "Derivatives of parametric curves",
+       "band": "shaky",
+       "due": true,
+       "star": false,
+       "askable": false
+      },
+      {
+       "id": "bc-u9-vector-calculus",
+       "title": "Vector-valued functions",
+       "band": "building",
+       "due": true,
+       "star": false,
+       "askable": false
+      },
+      {
+       "id": "bc-u9-polar-derivative",
+       "title": "Slopes of polar curves",
+       "band": "building",
+       "due": true,
+       "star": false,
+       "askable": false
+      },
+      {
+       "id": "bc-u9-planar-motion",
+       "title": "Planar motion (velocity, speed and distance)",
+       "band": "solid",
+       "due": true,
+       "star": false,
+       "askable": false
+      },
+      {
+       "id": "bc-u9-polar-area",
+       "title": "Area enclosed by a polar curve",
+       "band": "new",
+       "due": true,
+       "star": false,
+       "askable": false
+      },
+      {
+       "id": "bc-u9-parametric-second",
+       "title": "Second derivatives of parametric curves",
+       "band": "building",
+       "due": false,
+       "star": false,
+       "askable": false
+      },
+      {
+       "id": "bc-u9-parametric-arc-length",
+       "title": "Arc length of a parametric curve",
+       "band": "shaky",
+       "due": true,
+       "star": false,
+       "askable": false
+      },
+      {
+       "id": "bc-u9-polar-area-between",
+       "title": "Area between polar curves",
+       "band": "solid",
+       "due": false,
+       "star": false,
+       "askable": false
+      }
+     ]
+    },
+    {
+     "id": "bc-u10",
+     "title": "Unit 10: Infinite sequences and series",
+     "program": "bc",
+     "skills": [
+      {
+       "id": "bc-u10-geometric",
+       "title": "Geometric series",
+       "band": "new",
+       "due": true,
+       "star": false,
+       "askable": false
+      },
+      {
+       "id": "bc-u10-alternating",
+       "title": "Alternating series test",
+       "band": "shaky",
+       "due": true,
+       "star": false,
+       "askable": false
+      },
+      {
+       "id": "bc-u10-interval",
+       "title": "Radius and interval of convergence",
+       "band": "solid",
+       "due": true,
+       "star": false,
+       "askable": false
+      },
+      {
+       "id": "bc-u10-comparison",
+       "title": "Comparison tests",
+       "band": "solid",
+       "due": true,
+       "star": false,
+       "askable": false
+      },
+      {
+       "id": "bc-u10-taylor-series",
+       "title": "Taylor and Maclaurin series",
+       "band": "new",
+       "due": false,
+       "star": false,
+       "askable": false
+      },
+      {
+       "id": "bc-u10-series-operations",
+       "title": "Series by substitution, differentiation and integration",
+       "band": "shaky",
+       "due": true,
+       "star": false,
+       "askable": false
+      },
+      {
+       "id": "bc-u10-taylor-polynomial",
+       "title": "Taylor polynomials and approximation",
+       "band": "shaky",
+       "due": true,
+       "star": false,
+       "askable": false
+      },
+      {
+       "id": "bc-u10-series-basics",
+       "title": "Sequences, partial sums and the divergence test",
+       "band": "new",
+       "due": false,
+       "star": false,
+       "askable": false
+      },
+      {
+       "id": "bc-u10-integral-p",
+       "title": "Integral test and p-series",
+       "band": "building",
+       "due": true,
+       "star": false,
+       "askable": false
+      },
+      {
+       "id": "bc-u10-ratio",
+       "title": "Ratio test",
+       "band": "building",
+       "due": true,
+       "star": false,
+       "askable": false
+      },
+      {
+       "id": "bc-u10-absolute-conditional",
+       "title": "Absolute and conditional convergence",
+       "band": "building",
+       "due": false,
+       "star": false,
+       "askable": false
+      },
+      {
+       "id": "bc-u10-alt-error",
+       "title": "Alternating series error bound",
+       "band": "new",
+       "due": true,
+       "star": false,
+       "askable": false
+      },
+      {
+       "id": "bc-u10-lagrange",
+       "title": "Lagrange error bound",
+       "band": "solid",
+       "due": true,
+       "star": false,
+       "askable": false
+      }
+     ]
+    },
+    {
+     "id": "cy-u1",
+     "title": "Introduction to Security",
+     "program": "cy",
+     "skills": [
+      {
+       "id": "cy-1-1",
+       "title": "Understanding Social Engineering",
+       "band": "new",
+       "due": false,
+       "star": false,
+       "askable": true
+      },
+      {
+       "id": "cy-1-2",
+       "title": "Suspicious Website Logins",
+       "band": "new",
+       "due": false,
+       "star": false,
+       "askable": true
+      },
+      {
+       "id": "cy-1-3",
+       "title": "Best Practices for Public Networks",
+       "band": "building",
+       "due": true,
+       "star": false,
+       "askable": false
+      },
+      {
+       "id": "cy-1-4",
+       "title": "AI-Based Cybersecurity Attacks",
+       "band": "solid",
+       "due": true,
+       "star": true,
+       "askable": false
+      },
+      {
+       "id": "cy-1-5",
+       "title": "Leveraging AI in Cyber Defense",
+       "band": "new",
+       "due": false,
+       "star": false,
+       "askable": false
+      }
+     ]
+    },
+    {
+     "id": "cy-u2",
+     "title": "Securing Spaces",
+     "program": "cy",
+     "skills": [
+      {
+       "id": "cy-2-1",
+       "title": "Cyber Foundations",
+       "band": "building",
+       "due": false,
+       "star": false,
+       "askable": false
+      },
+      {
+       "id": "cy-2-2",
+       "title": "Physical Vulnerabilities and Attacks",
+       "band": "shaky",
+       "due": true,
+       "star": false,
+       "askable": false
+      },
+      {
+       "id": "cy-2-3",
+       "title": "Protecting Physical Spaces",
+       "band": "building",
+       "due": true,
+       "star": false,
+       "askable": false
+      },
+      {
+       "id": "cy-2-4",
+       "title": "Detecting Physical Attacks",
+       "band": "building",
+       "due": true,
+       "star": false,
+       "askable": false
+      }
+     ]
+    },
+    {
+     "id": "cy-u3",
+     "title": "Securing Networks",
+     "program": "cy",
+     "skills": [
+      {
+       "id": "cy-3-1",
+       "title": "Network Vulnerabilities and Attacks",
+       "band": "building",
+       "due": true,
+       "star": false,
+       "askable": false
+      },
+      {
+       "id": "cy-3-2",
+       "title": "Protecting Networks: Managerial Controls and Wireless Security",
+       "band": "solid",
+       "due": false,
+       "star": false,
+       "askable": false
+      },
+      {
+       "id": "cy-3-3",
+       "title": "Protecting Networks: Segmentation",
+       "band": "new",
+       "due": false,
+       "star": false,
+       "askable": false
+      },
+      {
+       "id": "cy-3-4",
+       "title": "Protecting Networks: Firewalls",
+       "band": "new",
+       "due": true,
+       "star": false,
+       "askable": true
+      },
+      {
+       "id": "cy-3-5",
+       "title": "Detecting Network Attacks",
+       "band": "new",
+       "due": false,
+       "star": false,
+       "askable": false
+      }
+     ]
+    },
+    {
+     "id": "cy-u4",
+     "title": "Securing Devices",
+     "program": "cy",
+     "skills": [
+      {
+       "id": "cy-4-1",
+       "title": "Device Vulnerabilities and Attacks",
+       "band": "new",
+       "due": true,
+       "star": false,
+       "askable": false
+      },
+      {
+       "id": "cy-4-2",
+       "title": "Authentication",
+       "band": "new",
+       "due": false,
+       "star": false,
+       "askable": false
+      },
+      {
+       "id": "cy-4-3",
+       "title": "Protecting Devices",
+       "band": "building",
+       "due": true,
+       "star": false,
+       "askable": false
+      },
+      {
+       "id": "cy-4-4",
+       "title": "Detecting Attacks on Devices",
+       "band": "new",
+       "due": false,
+       "star": false,
+       "askable": false
+      }
+     ]
+    },
+    {
+     "id": "cy-u5",
+     "title": "Securing Applications and Data",
+     "program": "cy",
+     "skills": [
+      {
+       "id": "cy-5-1",
+       "title": "Application and Data Vulnerabilities and Attacks",
+       "band": "new",
+       "due": true,
+       "star": false,
+       "askable": false
+      },
+      {
+       "id": "cy-5-2",
+       "title": "Protecting Applications and Data: Managerial Controls and Access Controls",
+       "band": "solid",
+       "due": true,
+       "star": false,
+       "askable": false
+      },
+      {
+       "id": "cy-5-3",
+       "title": "Protecting Stored Data with Cryptography",
+       "band": "building",
+       "due": true,
+       "star": false,
+       "askable": false
+      },
+      {
+       "id": "cy-5-4",
+       "title": "Asymmetric Cryptography",
+       "band": "new",
+       "due": true,
+       "star": false,
+       "askable": false
+      },
+      {
+       "id": "cy-5-5",
+       "title": "Protecting Applications",
+       "band": "new",
+       "due": false,
+       "star": false,
+       "askable": false
+      },
+      {
+       "id": "cy-5-6",
+       "title": "Detecting Attacks on Data and Applications",
+       "band": "new",
+       "due": true,
+       "star": false,
+       "askable": false
+      }
+     ]
+    }
+   ],
+   "chosen": [
+    "bc-u3-implicit"
+   ]
+  },
+  "skill": {
+   "id": "bc-u3-implicit",
+   "title": "Implicit differentiation",
+   "band": "shaky",
+   "program": {
+    "id": "bc",
+    "title": "Calculus BC"
+   },
+   "answers": 3,
+   "right": 1,
+   "last": [
+    false,
+    false,
+    true
+   ],
+   "dueAt": 1798264130082,
+   "sheet": true,
+   "askable": true,
+   "unit": "Unit 3: Composite and implicit differentiation",
+   "due": false,
+   "star": false,
+   "focus": [
+    15,
+    25,
+    45
+   ],
+   "open": false
+  },
+  "progress": {
+   "programs": [
+    {
+     "id": "sat-rw",
+     "title": "Reading and Writing"
+    },
+    {
+     "id": "sat-math",
+     "title": "Math"
+    },
+    {
+     "id": "bc",
+     "title": "Calculus BC"
+    },
+    {
+     "id": "cy",
+     "title": "Cybersecurity"
+    }
+   ],
+   "enough": 5,
+   "views": [
+    {
+     "program": null,
+     "weeks": [
+      {
+       "from": "2026-11-02",
+       "right": 27,
+       "answers": 46,
+       "percent": 59
+      },
+      {
+       "from": "2026-11-09",
+       "right": 16,
+       "answers": 24,
+       "percent": 67
+      },
+      {
+       "from": "2026-11-16",
+       "right": 33,
+       "answers": 58,
+       "percent": 57
+      },
+      {
+       "from": "2026-11-23",
+       "right": 21,
+       "answers": 30,
+       "percent": 70
+      },
+      {
+       "from": "2026-11-30",
+       "right": 26,
+       "answers": 36,
+       "percent": 72
+      },
+      {
+       "from": "2026-12-07",
+       "right": 27,
+       "answers": 44,
+       "percent": 61
+      },
+      {
+       "from": "2026-12-14",
+       "right": 37,
+       "answers": 51,
+       "percent": 73
+      },
+      {
+       "from": "2026-12-21",
+       "right": 17,
+       "answers": 26,
+       "percent": 65
+      }
+     ],
+     "change": {
+      "verdict": "same",
+      "now": 67,
+      "before": 62,
+      "days": 28
+     },
+     "weakest": [
+      {
+       "id": "bc-u5-mvt",
+       "title": "Mean Value Theorem",
+       "band": "shaky",
+       "right": 0,
+       "answers": 3,
+       "askable": false
+      },
+      {
+       "id": "bc-u1-limit-graph-table",
+       "title": "Limits read from a graph or a table",
+       "band": "shaky",
+       "right": 1,
+       "answers": 6,
+       "askable": false
+      },
+      {
+       "id": "bc-u6-sum-limit",
+       "title": "Definite integral as a limit of sums",
+       "band": "shaky",
+       "right": 1,
+       "answers": 3,
+       "askable": false
+      },
+      {
+       "id": "bc-u8-volume-revolution",
+       "title": "Volumes of revolution",
+       "band": "shaky",
+       "right": 1,
+       "answers": 3,
+       "askable": false
+      }
+     ],
+     "pace": [
+      {
+       "id": "sat-rw",
+       "title": "Reading and Writing",
+       "answers": 9,
+       "exam": 71,
+       "seconds": 95,
+       "before": 87,
+       "slow": [
+        {
+         "id": "sat-rw-c-01",
+         "title": "Words in Context",
+         "seconds": 102
+        }
+       ]
+      },
+      {
+       "id": "sat-math",
+       "title": "Math",
+       "answers": 36,
+       "exam": 95,
+       "seconds": 95,
+       "before": 75,
+       "slow": [
+        {
+         "id": "sat-m-pda-02",
+         "title": "Percentages",
+         "seconds": 127
+        },
+        {
+         "id": "sat-m-gt-04",
+         "title": "Circles",
+         "seconds": 123
+        },
+        {
+         "id": "sat-m-a-03",
+         "title": "Linear equations in two variables",
+         "seconds": 96
+        }
+       ]
+      },
+      {
+       "id": "bc",
+       "title": "Calculus BC",
+       "answers": 94,
+       "exam": 128,
+       "seconds": 93,
+       "before": 89,
+       "slow": []
+      },
+      {
+       "id": "cy",
+       "title": "Cybersecurity",
+       "answers": 26,
+       "exam": 80,
+       "seconds": 107,
+       "before": 81,
+       "slow": [
+        {
+         "id": "cy-3-2",
+         "title": "Protecting Networks: Managerial Controls and Wireless Security",
+         "seconds": 118
+        }
+       ]
+      }
+     ],
+     "mistakes": [
+      {
+       "id": "bc-u3-chain",
+       "title": "Chain rule",
+       "trap": "outer-only",
+       "words": "Leave out du/dx after the outer derivative.",
+       "times": 4,
+       "chances": 9
+      },
+      {
+       "id": "sat-rw-c-01",
+       "title": "Words in Context",
+       "trap": "comma-splice",
+       "words": "Join two sentences with a comma alone.",
+       "times": 2,
+       "chances": 7
+      }
+     ],
+     "incomplete": false
+    },
+    {
+     "program": "sat-rw",
+     "weeks": [
+      {
+       "from": "2026-11-02",
+       "right": 2,
+       "answers": 4,
+       "percent": null
+      },
+      {
+       "from": "2026-11-09",
+       "right": 3,
+       "answers": 3,
+       "percent": null
+      },
+      {
+       "from": "2026-11-16",
+       "right": 0,
+       "answers": 2,
+       "percent": null
+      },
+      {
+       "from": "2026-11-23",
+       "right": 2,
+       "answers": 2,
+       "percent": null
+      },
+      {
+       "from": "2026-11-30",
+       "right": 1,
+       "answers": 3,
+       "percent": null
+      },
+      {
+       "from": "2026-12-07",
+       "right": 1,
+       "answers": 1,
+       "percent": null
+      },
+      {
+       "from": "2026-12-14",
+       "right": 3,
+       "answers": 3,
+       "percent": null
+      },
+      {
+       "from": "2026-12-21",
+       "right": 1,
+       "answers": 2,
+       "percent": null
+      }
+     ],
+     "change": null,
+     "weakest": [
+      {
+       "id": "sat-rw-c-02",
+       "title": "Text Structure and Purpose",
+       "band": "shaky",
+       "right": 1,
+       "answers": 4,
+       "askable": false
+      },
+      {
+       "id": "sat-rw-e-01",
+       "title": "Rhetorical Synthesis",
+       "band": "building",
+       "right": 3,
+       "answers": 6,
+       "askable": false
+      },
+      {
+       "id": "sat-rw-c-03",
+       "title": "Cross-Text Connections",
+       "band": "building",
+       "right": 2,
+       "answers": 3,
+       "askable": true
+      }
+     ],
+     "pace": [
+      {
+       "id": "sat-rw",
+       "title": "Reading and Writing",
+       "answers": 9,
+       "exam": 71,
+       "seconds": 95,
+       "before": 87,
+       "slow": [
+        {
+         "id": "sat-rw-c-01",
+         "title": "Words in Context",
+         "seconds": 102
+        }
+       ]
+      }
+     ],
+     "mistakes": [],
+     "incomplete": false
+    },
+    {
+     "program": "sat-math",
+     "weeks": [
+      {
+       "from": "2026-11-02",
+       "right": 6,
+       "answers": 7,
+       "percent": 86
+      },
+      {
+       "from": "2026-11-09",
+       "right": 4,
+       "answers": 4,
+       "percent": null
+      },
+      {
+       "from": "2026-11-16",
+       "right": 5,
+       "answers": 9,
+       "percent": 56
+      },
+      {
+       "from": "2026-11-23",
+       "right": 2,
+       "answers": 2,
+       "percent": null
+      },
+      {
+       "from": "2026-11-30",
+       "right": 6,
+       "answers": 8,
+       "percent": 75
+      },
+      {
+       "from": "2026-12-07",
+       "right": 9,
+       "answers": 12,
+       "percent": 75
+      },
+      {
+       "from": "2026-12-14",
+       "right": 6,
+       "answers": 10,
+       "percent": 60
+      },
+      {
+       "from": "2026-12-21",
+       "right": 5,
+       "answers": 6,
+       "percent": 83
+      }
+     ],
+     "change": null,
+     "weakest": [
+      {
+       "id": "sat-m-gt-02",
+       "title": "Lines, angles, and triangles",
+       "band": "shaky",
+       "right": 2,
+       "answers": 6,
+       "askable": false
+      },
+      {
+       "id": "sat-m-pda-04",
+       "title": "Two-variable data (models and scatterplots)",
+       "band": "shaky",
+       "right": 1,
+       "answers": 3,
+       "askable": false
+      },
+      {
+       "id": "sat-m-a-01",
+       "title": "Linear equations in one variable",
+       "band": "building",
+       "right": 1,
+       "answers": 3,
+       "askable": true
+      },
+      {
+       "id": "sat-m-pda-03",
+       "title": "One-variable data (distributions and measures of center and spread)",
+       "band": "building",
+       "right": 2,
+       "answers": 4,
+       "askable": false
+      }
+     ],
+     "pace": [
+      {
+       "id": "sat-math",
+       "title": "Math",
+       "answers": 36,
+       "exam": 95,
+       "seconds": 95,
+       "before": 75,
+       "slow": [
+        {
+         "id": "sat-m-pda-02",
+         "title": "Percentages",
+         "seconds": 127
+        },
+        {
+         "id": "sat-m-gt-04",
+         "title": "Circles",
+         "seconds": 123
+        },
+        {
+         "id": "sat-m-a-03",
+         "title": "Linear equations in two variables",
+         "seconds": 96
+        }
+       ]
+      }
+     ],
+     "mistakes": [],
+     "incomplete": false
+    },
+    {
+     "program": "bc",
+     "weeks": [
+      {
+       "from": "2026-11-02",
+       "right": 15,
+       "answers": 28,
+       "percent": 54
+      },
+      {
+       "from": "2026-11-09",
+       "right": 7,
+       "answers": 13,
+       "percent": 54
+      },
+      {
+       "from": "2026-11-16",
+       "right": 25,
+       "answers": 41,
+       "percent": 61
+      },
+      {
+       "from": "2026-11-23",
+       "right": 12,
+       "answers": 19,
+       "percent": 63
+      },
+      {
+       "from": "2026-11-30",
+       "right": 15,
+       "answers": 21,
+       "percent": 71
+      },
+      {
+       "from": "2026-12-07",
+       "right": 11,
+       "answers": 22,
+       "percent": 50
+      },
+      {
+       "from": "2026-12-14",
+       "right": 20,
+       "answers": 29,
+       "percent": 69
+      },
+      {
+       "from": "2026-12-21",
+       "right": 10,
+       "answers": 15,
+       "percent": 67
+      }
+     ],
+     "change": null,
+     "weakest": [
+      {
+       "id": "bc-u5-mvt",
+       "title": "Mean Value Theorem",
+       "band": "shaky",
+       "right": 0,
+       "answers": 3,
+       "askable": false
+      },
+      {
+       "id": "bc-u1-limit-graph-table",
+       "title": "Limits read from a graph or a table",
+       "band": "shaky",
+       "right": 1,
+       "answers": 6,
+       "askable": false
+      },
+      {
+       "id": "bc-u6-sum-limit",
+       "title": "Definite integral as a limit of sums",
+       "band": "shaky",
+       "right": 1,
+       "answers": 3,
+       "askable": false
+      },
+      {
+       "id": "bc-u8-volume-revolution",
+       "title": "Volumes of revolution",
+       "band": "shaky",
+       "right": 1,
+       "answers": 3,
+       "askable": false
+      }
+     ],
+     "pace": [
+      {
+       "id": "bc",
+       "title": "Calculus BC",
+       "answers": 94,
+       "exam": 128,
+       "seconds": 93,
+       "before": 89,
+       "slow": []
+      }
+     ],
+     "mistakes": null,
+     "incomplete": false
+    },
+    {
+     "program": "cy",
+     "weeks": [
+      {
+       "from": "2026-11-02",
+       "right": 4,
+       "answers": 7,
+       "percent": 57
+      },
+      {
+       "from": "2026-11-09",
+       "right": 2,
+       "answers": 4,
+       "percent": null
+      },
+      {
+       "from": "2026-11-16",
+       "right": 3,
+       "answers": 6,
+       "percent": 50
+      },
+      {
+       "from": "2026-11-23",
+       "right": 5,
+       "answers": 7,
+       "percent": 71
+      },
+      {
+       "from": "2026-11-30",
+       "right": 4,
+       "answers": 4,
+       "percent": null
+      },
+      {
+       "from": "2026-12-07",
+       "right": 6,
+       "answers": 9,
+       "percent": 67
+      },
+      {
+       "from": "2026-12-14",
+       "right": 8,
+       "answers": 9,
+       "percent": 89
+      },
+      {
+       "from": "2026-12-21",
+       "right": 1,
+       "answers": 3,
+       "percent": null
+      }
+     ],
+     "change": null,
+     "weakest": [
+      {
+       "id": "cy-2-2",
+       "title": "Physical Vulnerabilities and Attacks",
+       "band": "shaky",
+       "right": 3,
+       "answers": 7,
+       "askable": false
+      },
+      {
+       "id": "cy-3-1",
+       "title": "Network Vulnerabilities and Attacks",
+       "band": "building",
+       "right": 2,
+       "answers": 3,
+       "askable": false
+      },
+      {
+       "id": "cy-5-3",
+       "title": "Protecting Stored Data with Cryptography",
+       "band": "building",
+       "right": 2,
+       "answers": 4,
+       "askable": false
+      },
+      {
+       "id": "cy-2-1",
+       "title": "Cyber Foundations",
+       "band": "building",
+       "right": 3,
+       "answers": 6,
+       "askable": false
+      }
+     ],
+     "pace": [
+      {
+       "id": "cy",
+       "title": "Cybersecurity",
+       "answers": 26,
+       "exam": 80,
+       "seconds": 107,
+       "before": 81,
+       "slow": [
+        {
+         "id": "cy-3-2",
+         "title": "Protecting Networks: Managerial Controls and Wireless Security",
+         "seconds": 118
+        }
+       ]
+      }
+     ],
+     "mistakes": [],
+     "incomplete": false
+    }
+   ],
+   "days": [
+    {
+     "day": "2026-11-02",
+     "questions": 0,
+     "minutes": 0
+    },
+    {
+     "day": "2026-11-03",
+     "questions": 0,
+     "minutes": 0
+    },
+    {
+     "day": "2026-11-04",
+     "questions": 0,
+     "minutes": 0
+    },
+    {
+     "day": "2026-11-05",
+     "questions": 15,
+     "minutes": 24
+    },
+    {
+     "day": "2026-11-06",
+     "questions": 0,
+     "minutes": 0
+    },
+    {
+     "day": "2026-11-07",
+     "questions": 8,
+     "minutes": 18
+    },
+    {
+     "day": "2026-11-08",
+     "questions": 23,
+     "minutes": 35
+    },
+    {
+     "day": "2026-11-09",
+     "questions": 0,
+     "minutes": 0
+    },
+    {
+     "day": "2026-11-10",
+     "questions": 8,
+     "minutes": 11
+    },
+    {
+     "day": "2026-11-11",
+     "questions": 0,
+     "minutes": 0
+    },
+    {
+     "day": "2026-11-12",
+     "questions": 0,
+     "minutes": 0
+    },
+    {
+     "day": "2026-11-13",
+     "questions": 16,
+     "minutes": 20
+    },
+    {
+     "day": "2026-11-14",
+     "questions": 0,
+     "minutes": 0
+    },
+    {
+     "day": "2026-11-15",
+     "questions": 0,
+     "minutes": 0
+    },
+    {
+     "day": "2026-11-16",
+     "questions": 0,
+     "minutes": 0
+    },
+    {
+     "day": "2026-11-17",
+     "questions": 0,
+     "minutes": 0
+    },
+    {
+     "day": "2026-11-18",
+     "questions": 16,
+     "minutes": 23
+    },
+    {
+     "day": "2026-11-19",
+     "questions": 8,
+     "minutes": 19
+    },
+    {
+     "day": "2026-11-20",
+     "questions": 16,
+     "minutes": 20
+    },
+    {
+     "day": "2026-11-21",
+     "questions": 16,
+     "minutes": 21
+    },
+    {
+     "day": "2026-11-22",
+     "questions": 8,
+     "minutes": 9
+    },
+    {
+     "day": "2026-11-23",
+     "questions": 0,
+     "minutes": 0
+    },
+    {
+     "day": "2026-11-24",
+     "questions": 0,
+     "minutes": 0
+    },
+    {
+     "day": "2026-11-25",
+     "questions": 8,
+     "minutes": 9
+    },
+    {
+     "day": "2026-11-26",
+     "questions": 0,
+     "minutes": 0
+    },
+    {
+     "day": "2026-11-27",
+     "questions": 16,
+     "minutes": 26
+    },
+    {
+     "day": "2026-11-28",
+     "questions": 0,
+     "minutes": 0
+    },
+    {
+     "day": "2026-11-29",
+     "questions": 8,
+     "minutes": 16
+    },
+    {
+     "day": "2026-11-30",
+     "questions": 8,
+     "minutes": 10
+    },
+    {
+     "day": "2026-12-01",
+     "questions": 8,
+     "minutes": 12
+    },
+    {
+     "day": "2026-12-02",
+     "questions": 8,
+     "minutes": 15
+    },
+    {
+     "day": "2026-12-03",
+     "questions": 0,
+     "minutes": 0
+    },
+    {
+     "day": "2026-12-04",
+     "questions": 8,
+     "minutes": 11
+    },
+    {
+     "day": "2026-12-05",
+     "questions": 0,
+     "minutes": 0
+    },
+    {
+     "day": "2026-12-06",
+     "questions": 8,
+     "minutes": 11
+    },
+    {
+     "day": "2026-12-07",
+     "questions": 8,
+     "minutes": 12
+    },
+    {
+     "day": "2026-12-08",
+     "questions": 0,
+     "minutes": 0
+    },
+    {
+     "day": "2026-12-09",
+     "questions": 8,
+     "minutes": 14
+    },
+    {
+     "day": "2026-12-10",
+     "questions": 8,
+     "minutes": 12
+    },
+    {
+     "day": "2026-12-11",
+     "questions": 8,
+     "minutes": 16
+    },
+    {
+     "day": "2026-12-12",
+     "questions": 16,
+     "minutes": 25
+    },
+    {
+     "day": "2026-12-13",
+     "questions": 0,
+     "minutes": 0
+    },
+    {
+     "day": "2026-12-14",
+     "questions": 8,
+     "minutes": 16
+    },
+    {
+     "day": "2026-12-15",
+     "questions": 8,
+     "minutes": 12
+    },
+    {
+     "day": "2026-12-16",
+     "questions": 24,
+     "minutes": 34
+    },
+    {
+     "day": "2026-12-17",
+     "questions": 0,
+     "minutes": 0
+    },
+    {
+     "day": "2026-12-18",
+     "questions": 8,
+     "minutes": 12
+    },
+    {
+     "day": "2026-12-19",
+     "questions": 8,
+     "minutes": 14
+    },
+    {
+     "day": "2026-12-20",
+     "questions": 0,
+     "minutes": 0
+    },
+    {
+     "day": "2026-12-21",
+     "questions": 0,
+     "minutes": 0
+    },
+    {
+     "day": "2026-12-22",
+     "questions": 0,
+     "minutes": 0
+    },
+    {
+     "day": "2026-12-23",
+     "questions": 8,
+     "minutes": 10
+    },
+    {
+     "day": "2026-12-24",
+     "questions": 7,
+     "minutes": 10
+    },
+    {
+     "day": "2026-12-25",
+     "questions": 16,
+     "minutes": 25
+    }
+   ]
+  },
+  "settings": {
+   "programs": [
+    {
+     "id": "sat-rw",
+     "title": "Reading and Writing",
+     "on": true,
+     "exam": null
+    },
+    {
+     "id": "sat-math",
+     "title": "Math",
+     "on": true,
+     "exam": null
+    },
+    {
+     "id": "bc",
+     "title": "Calculus BC",
+     "on": true,
+     "exam": null
+    },
+    {
+     "id": "cy",
+     "title": "Cybersecurity",
+     "on": true,
+     "exam": null
+    }
+   ],
+   "today": "2026-12-25",
+   "placement": [
+    {
+     "id": "sat-rw",
+     "title": "Reading and Writing",
+     "questions": 6,
+     "done": null
+    },
+    {
+     "id": "sat-math",
+     "title": "Math",
+     "questions": 6,
+     "done": null
+    },
+    {
+     "id": "bc",
+     "title": "Calculus BC",
+     "questions": 6,
+     "done": null
+    },
+    {
+     "id": "cy",
+     "title": "Cybersecurity",
+     "questions": 6,
+     "done": null
+    }
+   ],
+   "sync": {
+    "state": "on",
+    "at": 1798189080000,
+    "lines": [
+     {
+      "state": "ready",
+      "attention": false,
+      "name": "Laptop",
+      "at": 1798117200000
+     }
+    ],
+    "busy": null,
+    "failed": null,
+    "review": null,
+    "label": "Documents/apcy-sync",
+    "answers": 400,
+    "devices": [
+     {
+      "name": "Phone",
+      "own": true,
+      "lastAnswer": 1798177902877
+     },
+     {
+      "name": "Laptop",
+      "own": false,
+      "lastAnswer": 1798117200000
+     }
+    ],
+    "wrote": null
+   },
+   "packs": [],
+   "stars": 2,
+   "flags": 0,
+   "version": "0.1.0"
+  },
+  "onboarding": {
+   "programs": [
+    {
+     "id": "sat-rw",
+     "title": "Reading and Writing",
+     "questions": 6
+    },
+    {
+     "id": "sat-math",
+     "title": "Math",
+     "questions": 6
+    },
+    {
+     "id": "bc",
+     "title": "Calculus BC",
+     "questions": 6
+    },
+    {
+     "id": "cy",
+     "title": "Cybersecurity",
+     "questions": 6
+    }
+   ],
+   "placement": 12,
+   "beginning": false,
+   "join": {
+    "state": "off",
+    "devices": [
+     {
+      "name": "desk",
+      "answers": 512
+     }
+    ],
+    "title": null,
+    "words": null
+   }
+  },
+  "level": {
+   "programs": [
+    {
+     "id": "sat-rw",
+     "title": "Reading and Writing",
+     "units": [
+      {
+       "id": "sat-rw-i",
+       "title": "Information and Ideas",
+       "answers": [
+        false
+       ]
+      },
+      {
+       "id": "sat-rw-c",
+       "title": "Craft and Structure",
+       "answers": [
+        true
+       ]
+      }
+     ]
+    },
+    {
+     "id": "sat-math",
+     "title": "Math",
+     "units": [
+      {
+       "id": "sat-m-a",
+       "title": "Algebra",
+       "answers": [
+        true
+       ]
+      },
+      {
+       "id": "sat-m-am",
+       "title": "Advanced Math",
+       "answers": [
+        false
+       ]
+      }
+     ]
+    },
+    {
+     "id": "bc",
+     "title": "Calculus BC",
+     "units": [
+      {
+       "id": "bc-u3",
+       "title": "Unit 3: Composite and implicit differentiation",
+       "answers": [
+        true
+       ]
+      },
+      {
+       "id": "bc-u6",
+       "title": "Unit 6: Integration and accumulation",
+       "answers": [
+        true
+       ]
+      }
+     ]
+    },
+    {
+     "id": "cy",
+     "title": "Cybersecurity",
+     "units": [
+      {
+       "id": "cy-u1",
+       "title": "Introduction to Security",
+       "answers": [
+        true
+       ]
+      },
+      {
+       "id": "cy-u3",
+       "title": "Securing Networks",
+       "answers": [
+        false
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "document": {
+   "serial": 4,
+   "skill": null,
+   "title": null
+  }
+ }
+}

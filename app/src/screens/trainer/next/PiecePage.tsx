@@ -17,7 +17,7 @@ import { shortest } from './piece';
 export function PiecePage({ nextUp, piece, index, pack, quiet, bar, notice }: {
   nextUp: NextUp; piece: Piece; index: TrainerIndex; pack: SetScreenProps['pack']; quiet: boolean; bar: ComponentChildren; notice: ComponentChildren;
 }) {
-  const { skill, kind } = piece, loaded = useSheet(index, pack, skill), { sheet } = loaded;
+  const { skill } = piece, loaded = useSheet(index, pack, skill), { sheet } = loaded;
   const title = index.skills.find(({ id }) => id === skill)?.title ?? '';
   const body = useRef<HTMLDivElement>(null), early = useEarly(true);
   useSetClock(nextUp.sets);
@@ -34,11 +34,8 @@ export function PiecePage({ nextUp, piece, index, pack, quiet, bar, notice }: {
     return () => document.removeEventListener('keydown', listen);
   }, []);
 
-  const owner: Owner = { id: `sheet-${skill}`, skill }, what = sheet && shortest(sheet, kind);
-  return <Page title={title} bar={bar} notice={notice} class="TrainerSet TrainerSet--next" action={<div class="TrainerSet__buttons">
-    <Button onClick={() => { if (!early()) void nextUp.pass(); }}>{nextText.skip}</Button>
-    <button type="button" class="TrainerButton TrainerButton--primary" onClick={goOn}><span class="Coming"><span>{nextText.ask}</span>{' '}<span class="Coming__why">{nextText.onIt}</span></span></button>
-  </div>}>
+  const owner: Owner = { id: `sheet-${skill}`, skill }, what = sheet && shortest(sheet);
+  return <Page title={title} bar={bar} class="TrainerSet TrainerSet--next">
     <div ref={body} class="NextPiece">
       <p class="NextPiece__what"><Icon icon="sheets" />{nextText.toRead}</p>
       {!what ? <NoSheet {...loaded} /> : 'idea' in what ? <section aria-labelledby="piece">
@@ -55,5 +52,10 @@ export function PiecePage({ nextUp, piece, index, pack, quiet, bar, notice }: {
         <div class="SheetExample__answer NextPiece__answer"><h3>{sheetText.answer}</h3><Content item={owner} id="answer" blocks={what.example.answer} /></div>
       </section>}
     </div>
+    <div class="TrainerSet__buttons">
+      <Button variant="primary" onClick={goOn}>{nextText.ask}</Button>
+      <Button onClick={() => { if (!early()) void nextUp.pass(); }}>{nextText.skip}</Button>
+    </div>
+    <div class="TrainerSet__notices" role="status">{notice}</div>
   </Page>;
 }

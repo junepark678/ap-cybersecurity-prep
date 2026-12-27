@@ -1,19 +1,20 @@
-// Proof that progress syncs between a phone and a desktop through a real Syncthing (#540): the development AppImage in a
-// container, the development APK and Syncthing-Fork on an emulator, and throwaway Syncthing nodes on loopback. Each step
-// starts from new installations and an empty folder, so any one of them can run alone. Run it through
-// tools/trainer-sync-proof.sh, which checks what it needs. Answers are synthetic: the script presses the app's own
-// buttons, so every record is written by the app.
+// Proof that progress syncs between a phone and a desktop (#540, #713): the AppImage in a container, the APK on an
+// emulator, and between them either a real Syncthing on both sides (throwaway nodes on loopback, and Syncthing-Fork on
+// the emulator) or, without --syncthing-apk, a carrier: a plain folder on each side, and this script copies over
+// whatever changed, whole files at a time, as Syncthing would. Each step starts from new installations and an empty
+// folder, so any one of them can run alone. Run it through tools/trainer-sync-proof.sh, which checks what it needs.
+// Answers are synthetic: the script presses the app's own buttons, so every record is written by the app.
 //
-//   node desktop-smoke/trainer-sync.mjs --apk <dev APK> [--release-apk <signed APK>] --appdir <extracted dev AppImage>
-//     --kit <smoke kit>
-//     --syncthing-apk <file> --scratch <dir, deleted> --out <dir, kept> [--image <name>] [STEP...]
-//     [--release-appdir <extracted release AppImage>]
-//     [--previous-apk <APK> --previous-appdir <extracted AppImage> --previous-kit <smoke kit>]
+//   node desktop-smoke/trainer-sync.mjs --apk <APK> --appdir <extracted AppImage> --kit <smoke kit> [--release]
+//     --bank <folder of the compiled bank that both builds hold> --scratch <dir, deleted> --out <dir, kept>
+//     [--syncthing-apk <file>] [--image <name>] [--release-apk <signed APK>] [--release-appdir <extracted release AppImage>]
+//     [--previous-appdir <extracted AppImage> --previous-kit <smoke kit>] [STEP...]
+//   --release: --apk and --appdir are the release builds
 
 import assert from 'node:assert/strict';
 import { execFile, execFileSync, spawn } from 'node:child_process';
 import { createHash, randomBytes, randomUUID } from 'node:crypto';
-import { chmodSync, cpSync, existsSync, mkdirSync, openSync, readFileSync, readdirSync, rmSync, statSync, writeFileSync } from 'node:fs';
+import { chmodSync, cpSync, existsSync, mkdirSync, openSync, readFileSync, readdirSync, renameSync, rmSync, writeFileSync } from 'node:fs';
 import { request } from 'node:https';
 import { createConnection } from 'node:net';
 import { loadavg } from 'node:os';
@@ -23,8 +24,10 @@ import { isDeepStrictEqual, parseArgs, promisify } from 'node:util';
 
 import * as esbuild from 'esbuild';
 
+import { openApp } from '../e2e-android/app.mjs';
 import { openDevice, PACKAGE, sleep } from '../e2e-android/device.mjs';
-import { connect } from '../scripts/android/folder-cases.mjs';
+import { like, text } from '../e2e-android/words.mjs';
+import { openBank } from '../e2e-android/year.mjs';
 import { freePort } from './driver.mjs';
 import { processesWithToken } from './procfs.mjs';
 import { appFoldersIn, assertIsolated, createProfile, DEV_IDENTIFIER, isInside, realDataRoot, RELEASE_IDENTIFIER } from './profile.mjs';
@@ -35,10 +38,10 @@ import { WebDriverClient } from './webdriver.mjs';
 const run = promisify(execFile);
 const { values: options, positionals: wanted } = parseArgs({
   allowPositionals: true,
-  options: Object.fromEntries(['apk', 'release-apk', 'appdir', 'kit', 'release-appdir', 'previous-apk', 'previous-appdir', 'previous-kit', 'syncthing-apk', 'scratch', 'out', 'image'].map(name => [name, { type: 'string' }])),
+  options: { release: { type: 'boolean' }, ...Object.fromEntries(['apk', 'release-apk', 'appdir', 'kit', 'bank', 'release-appdir', 'previous-appdir', 'previous-kit', 'syncthing-apk', 'scratch', 'out', 'image'].map(name => [name, { type: 'string' }])) },
 });
 const serial = process.env.ANDROID_SERIAL;
-for (const name of ['apk', 'appdir', 'kit', 'syncthing-apk', 'scratch', 'out']) assert.ok(options[name], `--${name} is needed`);
+for (const name of ['apk', 'appdir', 'kit', 'bank', 'scratch', 'out']) assert.ok(options[name], `--${name} is needed`);
 const scratch = resolve(options.scratch), out = resolve(options.out), image = options.image ?? 'localhost/apcy-matrix-fedora45:1';
 for (const dir of [scratch, out]) mkdirSync(dir, { recursive: true });
 const tmpWas = process.env.TMPDIR;
@@ -96,43 +99,14 @@ function counts({ lines, records, answers }) {
 const skillsOf = (log, index) => [...engine.foldLearner(log.records, index).skills.values()]
   .map(({ skill, n, strength, step, dueAt }) => ({ skill, n, strength, step, dueAt }));
 
-// ---- The page, the same on both sides: its controls are in trainer-controls.mjs ------------------------------------
+// ---- What both sides are told and asked ------------------------------------------------------------------------------
 
-/** What a device can be told and asked through its page. */
-class Page {
-  go(name) {
-    return this.page(async name => {
-      find(NAMES.openTrainer)?.click();
-      await wait(200);
-      // A set has no tabs and is left first. A question of Next up has them, and no Leave.
-      find(NAMES.leave)?.click();
-      await wait(200);
-      if (name === 'sync') {
-        if (heading() === 'Sync' || heading() === 'Use this folder?') return;
-        await press(/^Settings$/);
-        await press(/^Sync/, '.SettingsRow button');
-        await until(() => heading() === 'Sync' || heading() === 'Use this folder?', 'the Sync page');
-      } else await press(new RegExp(`^${name}$`));
-      await wait(200);
-    }, name);
-  }
+/** One device. The desktop is driven through its page (trainer-controls.mjs), the phone by touch (e2e-android/app.mjs). */
+class Side {
   /** `count` answers through the app's own buttons; every fourth is "I don't know". The last verdict stays on screen. */
   async answer(count, turn = 0) {
     await this.go('Start');
-    for (let done = 0; done < count; done += 20) {
-      await this.page(async (some, from) => {
-        for (let k = from; k < from + some; k += 1) {
-          if (k % 4 === 3) { await atQuestion(); await press(/^I don.t know$/); }
-          else { await enter(k); await press(/^Check$/); }
-          await until(explained, 'the verdict');
-        }
-      }, Math.min(20, count - done), turn + done);
-    }
-  }
-  /** What the Sync page says, or null away from it. */
-  says() {
-    return this.page(() => heading() !== 'Sync' && heading() !== 'Use this folder?' ? null
-      : [heading(), document.querySelector('.TrainerPage__notice')?.innerText, ...[...document.querySelectorAll('.TrainerSync__state p, .TrainerSync__quiet')].map(p => p.textContent)].filter(Boolean).join(' / '));
+    for (let done = 0; done < count; done += 20) await this.answerSome(Math.min(20, count - done), turn + done);
   }
   async waitSays(words, what, within = 90_000) {
     await this.go('sync');
@@ -148,23 +122,10 @@ class Page {
       return globalThis.APCY_DATA['trainer/index'];
     });
   }
-  /** The button that opens the chooser. A folder in use has none: syncing is stopped first. */
-  pressChoose(button) {
-    return this.page(async words => {
-      await wait(500);
-      if (!find(new RegExp(words))) await press(/^Stop syncing$/);
-      await press(new RegExp(words));
-    }, button.source);
-  }
-  async useReview() {
-    await until(() => this.page(() => !!document.querySelector('.TrainerSync__facts') || heading() === 'Use this folder?'), 'the folder to be looked at', 60_000);
-    return this.page(async () => {
-      if (heading() !== 'Use this folder?') return null;
-      const shown = document.querySelector('.TrainerPage__body').innerText;
-      await press(/^Use this folder$/);
-      await until(() => document.querySelector('.TrainerSync__facts'), 'the folder to be used');
-      return shown;
-    });
+  /** What the Sync page counts on this device, once that is `held`. */
+  async counts(held) {
+    await this.go('sync');
+    return until(async () => { const text = await this.counted(); return text && Number(text.replace(/\D/g, '')) === held && text; }, `${this.name}'s Sync page to count ${held} answers`, 90_000, 500);
   }
 }
 
@@ -230,19 +191,25 @@ async function rebootEmulator() {
   return 'the emulator process died during adb reboot and was started again on the same disk, without a snapshot: a power-off and start';
 }
 
-class Phone extends Page {
+class Phone extends Side {
   name = 'the phone';
-  /** In the app's private folder, as root, which this emulator allows. So a release build can be tested too. */
-  own = command => sh(`su 0 sh -c ${quoted(`cd /data/data/${PACKAGE} && ${command}`)}`);
-  async page(body, ...args) {
+  app = openApp(device, { bank: openBank(resolve(options.bank)), serial });
+  own = device.own;
+  /** Runs `body` in the phone's web view, which shows the document alone. Only to look, or to call the engine. */
+  page(body, ...args) {
     goOn();
-    const page = await within(connect(serial), 60_000, 'the devtools socket of the Trainer on the phone');
-    try { return await within(page.evaluate(inPage(body, args)), 240_000, 'the Trainer\'s page on the phone'); } finally { page.close(); }
+    return within(this.app.evaluate(inPage(body, args)), 240_000, 'the Trainer\'s page on the phone');
   }
-  install(apk = options.apk) {
-    try { adb(['uninstall', PACKAGE]); } catch { /* not installed */ }
-    adb(['install', resolve(apk)]);
+  install(apk = options.apk) { this.app.forget(); device.install(apk); }
+  go(name) { goOn(); return this.app.go({ Start: 'Practice', sync: 'Sync' }[name] ?? name); }
+  async launch() {
+    this.app.forget();
+    device.launch();
+    await until(async () => { if (device.front() !== PACKAGE) device.launch(); return !['elsewhere', 'nothing yet'].includes(this.app.place(await this.app.nodes())); }, 'the Trainer on the phone', 60_000, 500);
+    // A new learner: the same programs as the desktop has.
+    if (this.app.place(await this.app.nodes()) === 'first run') await this.app.firstRun({ programs: ['Reading and Writing', 'Math', 'Calculus BC', 'Cybersecurity'] });
   }
+  async relaunch() { await sleep(1000); await this.launch(); }
   async killNow() {
     const pid = device.pid();
     this.own(`kill -9 ${pid}`);
@@ -250,32 +217,93 @@ class Phone extends Page {
   }
   /** A finger on Check, and the kill `delay` ms after it, both from one shell on the phone. */
   async killAfterCheck(delay) {
-    const { box: [left, top, right, bottom] } = await device.find('Check');
     const pid = device.pid();
-    sh(`input tap ${(left + right) >> 1} ${(top + bottom) >> 1}; sleep ${(delay / 1000).toFixed(3)}; su 0 kill -9 ${pid}`);
+    await this.app.check(`sleep ${(delay / 1000).toFixed(3)}; su 0 kill -9 ${pid}`);
     await until(() => device.pid() !== pid, 'the app to be gone');
   }
-  async relaunch() { await sleep(1000); await this.launch(); }
-  async launch() {
-    device.launch();
-    await until(async () => { try { return await this.page(() => !!heading()); } catch { return false; } }, 'the Trainer on the phone', 60_000, 500);
+
+  // ---- The question
+  async answerSome(count, from) {
+    for (let k = from; k < from + count; k += 1) {
+      goOn();
+      if (k % 4 === 3) await this.app.answer('unknown');
+      else { await this.enter(k); await this.checkNow(); }
+    }
   }
+  async respond(kinds) { for (const kind of kinds) { goOn(); await this.app.answer(kind); } }
+  /** Chooses or types an answer and leaves it unchecked. */
+  async enter(turn) {
+    const seen = await this.app.toQuestion(), wanted = seen.options.length ? seen.options[turn % seen.options.length].id : String(turn % 9 + 1);
+    await this.app.enter(wanted, seen);
+    return until(() => { const given = this.draft()?.given; return given === wanted && given; }, 'the entry in the draft');
+  }
+  async checkNow() { await this.app.check(); await this.app.verdict(); }
+  resume() { return this.app.toQuestion(); }
+  /** Next up as the length, or a set of five minutes. */
+  async nextUp(on) {
+    // Before its first answer the phone keeps Next up: a choice of minutes then brought the first run back (#713), which
+    // e2e-android/phone.mjs checks as `first-run`.
+    if (!on && !this.log().answers.length) return true;
+    await this.app.length(on ? 'Next up' : 5);
+    return on;
+  }
+  /** Three skills of the grid: a long press selects, further taps add, and the bar's button begins with them. */
+  async choose3(picks) {
+    await this.go('Skills');
+    for (let left = Math.floor(picks[0] * 6); left; left -= 1) { sh('input swipe 540 1700 540 900 300'); await sleep(700); }
+    const tiles = (await this.app.nodes()).filter(({ words, said, box }) => said.startsWith(`${words}, `) && box[1] > 350 && box[3] < 1950);
+    assert.ok(tiles.length > 3, 'tiles of the grid are in view');
+    const chosen = [...new Set(picks.map(pick => Math.floor(pick * tiles.length)))].map(k => tiles[k]);
+    const [[x, y]] = chosen.map(({ box: [l, t, r, b] }) => [(l + r) >> 1, (t + b) >> 1]);
+    sh(`input swipe ${x} ${y} ${x} ${y} 900`);
+    await device.find(text.clear_selection);
+    for (const tile of chosen.slice(1)) { device.touch(tile); await sleep(500); }
+    // The first tab has the same word.
+    device.touch((await this.app.nodes()).filter(({ words }) => words === text.practise).sort((a, b) => a.box[1] - b.box[1])[0]);
+    await sleep(1200);
+    return { by: 'the grid', skills: chosen.map(({ words }) => words) };
+  }
+  /** By the chip on Practice, which is gone where a set of everything has begun on the desktop since. */
+  async chooseAll() {
+    const chip = (await this.go('Start')).find(({ words }) => /^\d+ skills?$/.test(words));
+    if (chip) { device.touch(chip); await sleep(600); }
+  }
+
+  // ---- What its pages say
+  /** The words of the Sync page over its rows, or null away from it. */
+  async says() {
+    const all = await this.app.words(), end = all.findIndex(words => like('folder', 'choose_folder', 'in_this_folder').test(words));
+    return all.includes(text.sync) || all.includes(text.run_folder) ? all.slice(0, end < 0 ? undefined : end).filter(words => words !== text.back).join(' / ') : null;
+  }
+  async counted() { const all = await this.app.words(), at = all.indexOf(text.on_this_device); return at < 0 ? null : all[at + 1]; }
+  async devices() {
+    await this.go('sync');
+    await this.app.reveal(text.write_again);
+    const all = await this.app.words();
+    return all.slice(all.indexOf(text.devices) + 1, all.indexOf(text.write_again));
+  }
+  /** Every skill with its strength, and whether it is due. */
+  async skillRows() { return Object.fromEntries(Object.entries(await this.app.skills()).map(([title, said]) => [title, said.replace(`, ${text.starred}`, '')])); }
+  async progressWords() { await this.go('Progress'); await sleep(1500); return (await this.app.words()).join(' '); }
+
   log() {
     const dev = JSON.parse(this.own('cat trainer/device.json')).dev;
     return logOf(dev, this.own('cat trainer/own/*.jsonl trainer/seen/*.jsonl 2>/dev/null || true'));
   }
-  draft() { return JSON.parse(this.own('cat trainer/draft.json')); }
-  /** Through the system's folder picker, which is reset first so that it opens at the top. */
-  async choose(button = /^Choose folder$/) {
+  draft() { return this.app.draft(); }
+  /** Through the system's folder picker. A folder in use has no button: syncing is stopped first. */
+  async choose(button = like('choose_folder')) {
     await this.go('sync');
-    sh('pm clear com.android.documentsui');
-    await this.pressChoose(button);
-    await until(() => device.front() !== PACKAGE, 'the folder picker');
-    for (const name of ['Documents', 'apcy-sync']) { await device.tap(name); await sleep(800); }
-    await device.tap(/^use this folder$/i);
-    await device.tap(/^allow$/i);
-    await until(() => device.front() === PACKAGE, 'the app');
+    if (!(await this.app.words()).some(words => button.test(words))) { await this.app.press(text.stop_syncing); await device.tap(text.stop); }
+    await this.app.chooseFolder(['Documents', 'apcy-sync'], button);
     return this.useReview();
+  }
+  async useReview() {
+    const all = await until(async () => { const all = await this.app.words(); return (all.includes(text.on_this_device) || all.includes(text.use_folder)) && all; }, 'the folder to be looked at', 60_000, 500);
+    if (!all.includes(text.use_folder)) return null;
+    await this.app.press(text.use_folder);
+    await device.find(text.on_this_device);
+    return all.join(' / ');
   }
   shot(name) { return device.shot(name); }
   /** The path and hash of every file of the shared folder, without Syncthing's own marker and versions. */
@@ -285,12 +313,8 @@ class Phone extends Page {
   }
   everyName() { return sh(`cd ${ON_PHONE} 2>/dev/null && find . -mindepth 1 || true`).split('\n').filter(Boolean).map(name => name.slice(2)).sort(); }
   text(path) { return adb(['exec-out', `cat ${quoted(`${ON_PHONE}/${path}`)}`]); }
-  write(path, text) {
-    sh(`mkdir -p ${quoted(dirname(`${ON_PHONE}/${path}`))}`);
-    const file = join(scratch, 'to-phone');
-    writeFileSync(file, text);
-    adb(['push', file, `${ON_PHONE}/${path}`]);
-  }
+  /** Whole at once: made elsewhere, and moved to its name. */
+  write(path, text) { device.putFile(`${ON_PHONE}/${path}`, text); }
 }
 
 // ---- Syncthing ------------------------------------------------------------------------------------------------------
@@ -323,10 +347,10 @@ class Node extends Syncthing {
     this.dir = join(scratch, `node-${name}`);
     this.home = join(this.dir, 'home');
     this.data = join(this.dir, 'apcy-sync');
+    mkdirSync(this.data, { recursive: true });
   }
   env = () => ({ PATH: process.env.PATH, HOME: join(this.dir, 'fakehome'), STNOUPGRADE: '1' });
   async init() {
-    mkdirSync(this.data, { recursive: true });
     execFileSync('syncthing', ['generate', `--home=${this.home}`, '--no-port-probing'], { env: this.env(), stdio: 'ignore' });
     this.id = execFileSync('syncthing', ['device-id', `--home=${this.home}`], { env: this.env(), encoding: 'utf8' }).trim();
     [this.gui, this.port] = [await freePort(), await freePort()];
@@ -374,9 +398,11 @@ class Node extends Syncthing {
   }
   everyName() { return existsSync(this.data) ? readdirSync(this.data, { recursive: true }).map(String).sort() : []; }
   text(path) { return readFileSync(join(this.data, path), 'utf8'); }
+  /** Whole at once: made elsewhere, and moved to its name. */
   write(path, text) {
     mkdirSync(dirname(join(this.data, path)), { recursive: true });
-    writeFileSync(join(this.data, path), text);
+    writeFileSync(join(this.dir, 'arriving'), text);
+    renameSync(join(this.dir, 'arriving'), join(this.data, path));
   }
 }
 
@@ -447,8 +473,8 @@ const SHIFT_CLOCK = `(ms => {
  * has no network but its own loopback, and WebDriver is spoken to from inside it. `shift`: how far the page's clock is
  * from the computer's, or null. `release`: the release build, in a throwaway home under its own identifier.
  */
-class Desktop extends Page {
-  constructor(node, from = null, { appdir = options.appdir, kit = options.kit, isolated = false, shift = null, release = false } = {}) {
+class Desktop extends Side {
+  constructor(node, from = null, { appdir = options.appdir, kit = options.kit, isolated = false, shift = null, release = !!options.release } = {}) {
     super();
     Object.assign(this, { node, appdir: resolve(appdir), kit: resolve(kit), isolated, shift, release });
     this.name = `desktop ${node.name}`;
@@ -552,7 +578,7 @@ class Desktop extends Page {
     return (await run('podman', ['exec', '-e', `DISPLAY=${this.display}`, this.container, 'xdotool', ...args], { timeout: 30_000 })).stdout;
   }
   /** Through the GTK folder chooser, with real key events. */
-  async choose(button = /^Choose folder$/) {
+  async choose(button = like('choose_folder')) {
     await this.go('sync');
     await this.pressChoose(button);
     const window = (await this.xdotool('search', '--sync', '--onlyvisible', '--name', '^Choose the sync folder$')).split('\n')[0];
@@ -565,16 +591,255 @@ class Desktop extends Page {
     assert.equal((await this.page(() => window.__TAURI_INTERNALS__.invoke('trainer_folder_status'))).label, '/sync-root/apcy-sync', 'the folder itself is chosen');
     return review;
   }
+  /** The button that opens the chooser. A folder in use has none: syncing is stopped first. */
+  pressChoose(button) {
+    return this.page(async words => {
+      await wait(500);
+      if (!find(new RegExp(words))) await press(/^Stop syncing$/);
+      await press(new RegExp(words));
+    }, button.source);
+  }
+  async useReview() {
+    await until(() => this.page(() => !!document.querySelector('.TrainerSync__facts') || heading() === 'Use this folder?'), 'the folder to be looked at', 60_000);
+    return this.page(async () => {
+      if (heading() !== 'Use this folder?') return null;
+      const shown = document.querySelector('.TrainerPage__body').innerText;
+      await press(/^Use this folder$/);
+      await until(() => document.querySelector('.TrainerSync__facts'), 'the folder to be used');
+      return shown;
+    });
+  }
+  go(name) {
+    return this.page(async name => {
+      find(NAMES.openTrainer)?.click();
+      await wait(200);
+      // A set has no tabs and is left first. A question of Next up has them, and no Leave.
+      find(NAMES.leave)?.click();
+      await wait(200);
+      if (name === 'sync') {
+        if (heading() === 'Sync' || heading() === 'Use this folder?') return;
+        await press(/^Settings$/);
+        await press(/^Sync/, '.SettingsRow button');
+        await until(() => heading() === 'Sync' || heading() === 'Use this folder?', 'the Sync page');
+      } else await press(new RegExp(`^${name}$`));
+      await wait(200);
+    }, name);
+  }
+
+  // ---- The question
+  answerSome(count, from) {
+    return this.page(async (some, from) => {
+      for (let k = from; k < from + some; k += 1) {
+        if (k % 4 === 3) { await atQuestion(); await press(NAMES.dontKnow); }
+        else { await enter(k); await press(NAMES.check); }
+        await until(explained, 'the verdict');
+      }
+    }, count, from);
+  }
+  /** Answers of these kinds. `fresh`: with a new set where one could be gone on with. */
+  respond(kinds, fresh = false) { return this.page(async (kinds, fresh) => { for (const [k, kind] of kinds.entries()) await respond(kind, fresh && k === 0); }, kinds, fresh); }
+  enter(turn) { return this.page(async turn => enter(turn), turn); }
+  checkNow() { return this.page(async () => { await press(NAMES.check); await until(explained, 'the verdict'); }); }
+  resume() { return this.page(async () => { await press(NAMES.resume); await until(() => asking() || explained(), 'the set to go on'); }); }
+  /** Moves the Next up switch. */
+  async nextUp(on) {
+    await this.go('Start');
+    return this.page(async on => {
+      await wait(300);
+      const found = await until(nextUpSwitch, 'the Next up switch');
+      if (found.checked !== on) { found.click(); await wait(800); }
+      return nextUpSwitch()?.checked ?? on;
+    }, on);
+  }
+  async program(name, on) {
+    await this.go('Settings');
+    return this.page(async (name, on) => {
+      const found = await until(() => find(new RegExp(`^${name}$`), 'input[role="switch"]'), name);
+      if (found.checked !== on) { found.click(); await wait(800); }
+    }, name, on);
+  }
+  /** Three skills of the page that chooses, and a set of them. */
+  async choose3(picks) {
+    await this.go('Skills');
+    return this.page(async picks => {
+      await press(NAMES.choose);
+      await press(NAMES.allSkills);
+      await wait(300);
+      const tiles = [...document.querySelectorAll('input[type="checkbox"]')].filter(box => /, (Shaky|Building|Solid|New)/.test(label(box)));
+      const chosen = [...new Set(picks.map(pick => Math.floor(pick * tiles.length)))].map(k => tiles[k]);
+      for (const box of chosen) { box.click(); await wait(100); }
+      await press(NAMES.practiseChosen);
+      await wait(800);
+      return { by: 'the grid', skills: chosen.map(box => label(box).split(', ').slice(0, -1).join(', ')) };
+    }, picks);
+  }
+  async chooseAll() {
+    await this.go('Skills');
+    return this.page(async () => { await press(NAMES.choose); await press(NAMES.allSkills); await wait(300); await press(/^Back$/); });
+  }
+
+  // ---- What its pages say
+  /** What the Sync page says, or null away from it. */
+  says() {
+    return this.page(() => heading() !== 'Sync' && heading() !== 'Use this folder?' ? null
+      : [heading(), document.querySelector('.TrainerPage__notice')?.innerText, ...[...document.querySelectorAll('.TrainerSync__state p, .TrainerSync__quiet')].map(p => p.textContent)].filter(Boolean).join(' / '));
+  }
+  counted() {
+    return this.page(() => [...document.querySelectorAll('.TrainerSync__facts li')].find(row => row.firstElementChild.textContent === 'On this device')?.lastElementChild.textContent ?? null);
+  }
+  async devices() {
+    await this.go('sync');
+    return this.page(() => [...document.querySelectorAll('#trainer-sync-devices ~ ul li')].map(li => li.innerText.replace(/\s+/g, ' ')));
+  }
+  /** Every skill with its strength, and whether it is due, in the words of the phone's grid. */
+  async skillRows() {
+    await this.go('Skills');
+    return this.page(async () => {
+      await wait(1000);
+      return Object.fromEntries([...document.querySelectorAll('.SkillRow')].map(row => {
+        const words = name => row.querySelector(`.SkillRow__${name}`)?.textContent;
+        return [words('title'), [words('band'), words('due') === 'Due' ? 'Due' : null].filter(Boolean).join(', ')];
+      }).sort(([a], [b]) => a < b ? -1 : 1));
+    });
+  }
+  async progressWords() {
+    await this.go('Progress');
+    return this.page(async () => {
+      // Parts of it wait for questions to load.
+      let text = '';
+      for (let again = 0, same = 0; again < 120 && same < 2; again += 1) {
+        await wait(700);
+        const now = document.querySelector('.TrainerPage__body').innerText.replace(/\s+/g, ' ').trim();
+        same = now && now === text && !now.includes('Looking…') ? same + 1 : 0;
+        text = now;
+      }
+      return text;
+    });
+  }
   async shot(name) { writeFileSync(join(out, 'shots', `${name}.png`), await this.client.screenshot()); }
+}
+
+// ---- What carries files between the two -----------------------------------------------------------------------------
+
+/** Syncthing on both sides. `part` and `join` end and begin the connection: by a pause, or by stopping one side's. */
+class BySyncthing {
+  name = 'Syncthing';
+  async init() {
+    await nodeA.init();
+    await fork.install();
+  }
+  async fresh() {
+    // A step that failed may have left Syncthing on the phone stopped.
+    fork.open();
+    await fork.connect();
+    await nodeA.unshare();
+    await fork.unshare();
+    newFolders();
+    await nodeA.device(fork.id, 'phone', 'dynamic');
+    await fork.device(nodeA.id, 'desktop', `tcp://10.0.2.2:${nodeA.port}`);
+    await this.share();
+    await nodeA.resume();
+    await connected();
+  }
+  async share() {
+    await nodeA.share(nodeA.data, [fork.id], { versioning: { type: 'simple', params: { keep: '5' } } });
+    await fork.share('/storage/emulated/0/Documents/apcy-sync', [nodeA.id]);
+  }
+  /** After the folder was deleted. Syncthing does not make it again by itself: it is added anew, as on its screens. */
+  async again() {
+    const errors = async one => (await one.api('GET', `/rest/db/status?folder=${FOLDER}`)).error || null;
+    await nodeA.scan();
+    await fork.scan();
+    await sleep(3000);
+    note('Syncthing says', { desktop: await errors(nodeA), phone: await errors(fork) });
+    await nodeA.unshare();
+    await fork.unshare();
+    newFolders();
+    await this.share();
+    await connected();
+  }
+  async part(where) {
+    if (where === 'phone') return fork.stop();
+    if (where === 'desktop') return nodeA.kill();
+    await nodeA.pause();
+    await until(async () => !(await nodeA.api('GET', '/rest/system/connections')).connections[fork.id]?.connected, 'the two Syncthing to part');
+  }
+  async join(where) {
+    if (where === 'phone') { fork.open(); await fork.connect(); return phone.launch(); }
+    if (where === 'desktop') return nodeA.start();
+    await nodeA.resume();
+    await connected();
+  }
+  scan() { return nodeA.scan(); }
+  async state() {
+    const state = async one => ({ folder: await one.api('GET', `/rest/db/status?folder=${FOLDER}`).then(({ state, error, globalFiles, localFiles, needFiles }) => ({ state, error, globalFiles, localFiles, needFiles }), String), peers: await one.api('GET', '/rest/system/connections').then(({ connections }) => Object.values(connections).map(peer => peer.connected), String) });
+    return { desktop: await state(nodeA), phone: await state(fork) };
+  }
+  end() { return nodeA?.kill(); }
+}
+
+/** A plain folder on each side, and this script between them. A file goes over whole when it changed on one side since the last time. */
+class ByHand {
+  name = 'a carrier between two plain folders';
+  /** What both sides held when a path was last looked at. */
+  held = new Map();
+  apart = true;
+  carried = { toPhone: 0, toDesktop: 0 };
+  trouble = null;
+  async init() { this.work = this.carry(); }
+  async fresh() {
+    await this.part();
+    this.held.clear();
+    newFolders();
+    this.apart = false;
+  }
+  async again() { newFolders(); this.held.clear(); }
+  /** Waits for what is under way. */
+  async part() { this.apart = true; await until(() => !this.busy, 'the carrier to rest', 60_000, 50); }
+  async join() { this.apart = false; }
+  async scan() {}
+  state() { return { carried: this.carried, apart: this.apart, trouble: this.trouble && String(this.trouble) }; }
+  async carry() {
+    while (!this.over) {
+      await sleep(2000);
+      if (this.apart) continue;
+      this.busy = true;
+      try { await this.once(); } catch (error) { this.trouble = error; } finally { this.busy = false; }
+    }
+  }
+  async once() {
+    // Without its folder on one side nothing is carried, as Syncthing stops there too.
+    if (!existsSync(nodeA.data) || !sh(`ls -d ${ON_PHONE} 2>/dev/null || true`).trim()) return;
+    const here = nodeA.files(), there = phone.files();
+    for (const path of new Set([...Object.keys(here), ...Object.keys(there)])) {
+      if (here[path] === there[path]) { this.held.set(path, here[path]); continue; }
+      const was = this.held.get(path), [from, to, way] = there[path] === was ? [nodeA, phone, 'toPhone'] : here[path] === was ? [phone, nodeA, 'toDesktop'] : [];
+      // Each device writes files of its own alone, so this is a fault of the app or of a step.
+      if (!from) throw new Error(`${path} changed on both sides`);
+      const text = from.text(path.slice(2));
+      to.write(path.slice(2), text);
+      this.held.set(path, createHash('sha256').update(text).digest('hex'));
+      this.carried[way] += 1;
+      // Its writes to the phone hold everything else up.
+      await sleep(0);
+    }
+  }
+  async end() { this.over = true; await this.work; }
 }
 
 // ---- A pair of new installations ------------------------------------------------------------------------------------
 
-const phone = new Phone(), fork = new Fork();
-let nodeA, desktop;
+const phone = new Phone(), fork = new Fork(), nodeA = new Node('a');
+const link = options['syncthing-apk'] ? new BySyncthing() : new ByHand();
+let desktop;
 const extras = [];
+function newFolders() {
+  rmSync(nodeA.data, { recursive: true, force: true });
+  mkdirSync(nodeA.data, { recursive: true });
+  sh(`rm -rf ${ON_PHONE}; mkdir -p ${ON_PHONE}`);
+}
 
-/** New installations on both sides, an empty folder shared by the two Syncthing, and the folder chosen in both apps. */
+/** New installations on both sides, an empty folder shared by the two, and the folder chosen in both apps. */
 async function fresh({ choose = true, desktop: setup = {} } = {}) {
   for (const one of [desktop, ...extras.splice(0)]) {
     await one?.stop();
@@ -583,42 +848,19 @@ async function fresh({ choose = true, desktop: setup = {} } = {}) {
   }
   sh(`am force-stop ${PACKAGE}`);
   phone.install();
-  // A step that failed may have left Syncthing on the phone stopped.
-  fork.open();
-  await fork.connect();
-  await nodeA.unshare();
-  await fork.unshare();
-  rmSync(nodeA.data, { recursive: true, force: true });
-  mkdirSync(nodeA.data, { recursive: true });
-  sh(`rm -rf ${ON_PHONE}; mkdir -p ${ON_PHONE}`);
-  await nodeA.device(fork.id, 'phone', 'dynamic');
-  await fork.device(nodeA.id, 'desktop', `tcp://10.0.2.2:${nodeA.port}`);
-  await nodeA.share(nodeA.data, [fork.id], { versioning: { type: 'simple', params: { keep: '5' } } });
-  await fork.share('/storage/emulated/0/Documents/apcy-sync', [nodeA.id]);
-  await nodeA.resume();
-  await connected();
+  await link.fresh();
   desktop = new Desktop(nodeA, null, setup);
   await desktop.start();
   await phone.launch();
   if (!choose) return;
   await phone.choose();
   await desktop.choose();
-  // The steps drive timed sets. Where a build opens with Next up on, it is switched off first; two-weeks moves it itself.
-  for (const side of [phone, desktop]) {
-    await side.go('Start');
-    await side.page(async () => { await wait(300); const moved = nextUpSwitch(); if (moved?.checked) { moved.click(); await wait(800); } });
-  }
+  // The steps drive timed sets; two-days and two-weeks move Next up themselves.
+  for (const side of [phone, desktop]) await side.nextUp(false);
 }
 
 const connected = () => until(async () => (await nodeA.api('GET', '/rest/system/connections')).connections[fork.id]?.connected, 'the two Syncthing to connect', 90_000, 500);
-async function disconnect() {
-  await nodeA.pause();
-  await until(async () => !(await nodeA.api('GET', '/rest/system/connections')).connections[fork.id]?.connected, 'the two Syncthing to part');
-}
-async function reconnect() {
-  await nodeA.resume();
-  await connected();
-}
+const disconnect = () => link.part(), reconnect = () => link.join();
 
 /** Until both private logs hold the same records and both folders the same files. A pass of each app runs each minute. */
 async function converge(sides = [desktop, phone], within = 240_000) {
@@ -631,8 +873,7 @@ async function converge(sides = [desktop, phone], within = 240_000) {
     return logs.every(log => isDeepStrictEqual(idsOf(log.records), idsOf(logs[0].records)))
       && files.every(one => isDeepStrictEqual(one, files[0]) && !Object.keys(one).some(name => name.includes('.syncthing.')));
   }, 'the logs and folders to agree', within, 2000).catch(async error => {
-    const state = async one => ({ folder: await one.api('GET', `/rest/db/status?folder=${FOLDER}`).then(({ state, error, globalFiles, localFiles, needFiles }) => ({ state, error, globalFiles, localFiles, needFiles }), String), peers: await one.api('GET', '/rest/system/connections').then(({ connections }) => Object.values(connections).map(peer => peer.connected), String) });
-    const what = { logs: logs.map(counts), files: files.map(one => Object.fromEntries(Object.entries(one).map(([name, hash]) => [name, hash.slice(0, 8)]))), desktop: await state(nodeA), phone: await state(fork) };
+    const what = { logs: logs.map(counts), files: files.map(one => Object.fromEntries(Object.entries(one).map(([name, hash]) => [name, hash.slice(0, 8)]))), link: await link.state() };
     throw new Error(`${error.message}: ${JSON.stringify(what)}`);
   });
   return (Date.now() - start) / 1000;
@@ -679,10 +920,10 @@ const conflictCopies = folder => folder.everyName().filter(name => name.includes
 
 /** Kills the app with a chosen entry, `delay` ms after Check, or once the verdict shows. Returns whether it was saved. */
 async function killAround(side, delay, turn) {
-  const entry = await side.page(async turn => enter(turn), turn);
+  const entry = await side.enter(turn);
   const before = ownAnswers(side);
   if (delay === 'verdict') {
-    await side.page(async () => { await press(/^Check$/); await until(explained, 'the verdict'); });
+    await side.checkNow();
     await side.killNow();
   } else await side.killAfterCheck(delay);
   const after = ownAnswers(side);
@@ -692,7 +933,7 @@ async function killAround(side, delay, turn) {
   if (!saved) assert.equal(side.draft().given, entry, 'the entry of the unchecked question is kept');
   await side.relaunch();
   await side.go('Start');
-  await side.page(async () => { await press(NAMES.resume); await until(() => asking() || explained(), 'the set to go on'); });
+  await side.resume();
   assert.deepEqual(ownAnswers(side), after, `${side.name}, ${delay}: the same answers after the next start`);
   return saved;
 }
@@ -759,26 +1000,17 @@ const steps = {
     await compare();
     // The Skills rows show a band and "Due", which could match without any merge: the count of the Sync page cannot.
     for (const [name, side] of [['desktop', desktop], ['phone', phone]]) {
-      await side.go('sync');
       const held = side.log().lines.filter(({ type }) => type === 'answer').length;
       assert.equal(held, 400);
-      const shown = await until(async () => {
-        const text = await side.page(() => [...document.querySelectorAll('.TrainerSync__facts li')]
-          .find(row => row.firstElementChild.textContent === 'On this device')?.lastElementChild.textContent ?? null);
-        return text && Number(text.replace(/\D/g, '')) === held && text;
-      }, `${side.name}'s Sync page to count ${held} answers`, 30_000, 500);
-      note(`${name}'s Sync page, On this device`, shown);
+      note(`${name}'s Sync page, On this device`, await side.counts(held));
     }
     const rows = {};
-    for (const [name, side] of [['desktop', desktop], ['phone', phone]]) {
-      await side.go('Skills');
-      rows[name] = await side.page(async () => { await wait(1000); return [...document.querySelectorAll('.TrainerList li')].map(row => row.innerText.replace(/\s+/g, ' ').trim()); });
-    }
+    for (const [name, side] of [['desktop', desktop], ['phone', phone]]) rows[name] = await side.skillRows();
     await phone.shot('offline-phone-skills');
     await desktop.shot('offline-desktop-skills');
-    assert.ok(rows.phone.length && rows.desktop.length, 'the Skills pages list skills');
+    assert.ok(Object.keys(rows.desktop).length, 'the Skills pages list skills');
     assert.deepEqual(rows.phone, rows.desktop, 'the Skills pages show the same');
-    note('Skills rows equal on both screens', rows.phone.length);
+    note('skills equal on both screens', Object.keys(rows.phone).length);
   },
 
   /** Both sides answering at the same time, connected: no lost or doubled answer. */
@@ -872,7 +1104,7 @@ const steps = {
     await fresh();
     await phone.answer(5);
     await converge();
-    const entry = await phone.page(async () => enter(2));
+    const entry = await phone.enter(2);
     await sleep(1500);
     const before = ownAnswers(phone);
     note('how the emulator was rebooted', await rebootEmulator());
@@ -890,13 +1122,11 @@ const steps = {
     await until(async () => { try { sh('wm dismiss-keyguard'); await phone.launch(); return true; } catch { return false; } }, 'the Trainer after the reboot', 120_000, 3000);
     assert.deepEqual(ownAnswers(phone), before, 'every checked answer, and no other');
     await phone.go('Start');
-    await phone.page(async () => press(/^Continue, /));
-    await phone.page(async () => atQuestion());
-    const back = await phone.page(() => document.querySelector('.TrainerEntry__field')?.value ?? document.querySelector('.TrainerChoice--selected')?.dataset.option ?? null);
+    const seen = await phone.resume(), back = seen.options.length ? seen.options.find(({ chosen }) => chosen)?.id : seen.typed;
     assert.equal(back, entry, 'the unchecked entry is back');
     note('checked answers before and after the reboot', [before.length, ownAnswers(phone).length]);
     await phone.shot('reboot-question-back');
-    await phone.page(async () => { await press(/^Check$/); await until(explained, 'the verdict'); });
+    await phone.checkNow();
     await reconnect();
     await converge();
     await compare();
@@ -914,26 +1144,14 @@ const steps = {
       await side.shot(`deleted-${name}`);
     }
     await Promise.all([desktop.answer(3, 5), phone.answer(3, 6)]);
-    const errors = async one => (await one.api('GET', `/rest/db/status?folder=${FOLDER}`)).error || null;
-    await nodeA.scan();
-    await fork.scan();
-    await sleep(3000);
-    note('Syncthing says', { desktop: await errors(nodeA), phone: await errors(fork) });
-    // Syncthing does not make a deleted folder again by itself: it is added anew, as on its screens.
-    await nodeA.unshare();
-    await fork.unshare();
-    mkdirSync(nodeA.data, { recursive: true });
-    sh(`mkdir -p ${ON_PHONE}`);
-    await nodeA.share(nodeA.data, [fork.id], { versioning: { type: 'simple', params: { keep: '5' } } });
-    await fork.share('/storage/emulated/0/Documents/apcy-sync', [nodeA.id]);
-    await connected();
+    await link.again();
     await sleep(65_000);
     for (const [name, side] of [['desktop', desktop], ['phone', phone]]) {
       await side.go('sync');
       note(`${name} says a minute after the folder is back, not yet chosen`, await side.says());
     }
     await desktop.choose(/^Choose folder$/);
-    await phone.choose(/^(Choose folder|Allow again)$/);
+    await phone.choose(like('choose_folder', 'allow_again'));
     await converge();
     const ids = [...ownAnswers(desktop), ...ownAnswers(phone)];
     assert.equal(ids.length, 30);
@@ -1005,7 +1223,7 @@ const steps = {
     note('conflict copies', [...new Set([nodeA, nodeB].flatMap(conflictCopies))].map(name => name.replace(/[0-9a-f]{16}/g, '<dev>')));
     await compare([desktop, second, phone]);
     for (const [name, side] of [['original', desktop], ['copy', second], ['phone', phone]]) { await side.go('sync'); note(`${name} says`, await side.says()); }
-    note('devices listed on the phone', await phone.page(() => [...document.querySelectorAll('#trainer-sync-devices ~ ul li')].map(li => li.innerText.replace(/\s+/g, ' '))));
+    note('devices listed on the phone', await phone.devices());
     await phone.shot('copy-phone');
     await second.shot('copy-second-desktop');
   },
@@ -1033,11 +1251,6 @@ const steps = {
       await converge();
       set(0);
       await phone.relaunch();
-      await phone.go('Start');
-      const start = await phone.page(async () => { await wait(1500); return document.querySelector('.TrainerPage__notice')?.innerText; });
-      assert.match(start, /clock looks wrong/);
-      note('phone says on Start once set right', start);
-      await phone.shot('clock-phone-start');
       note('phone says on Sync', await phone.waitSays(/clock looks wrong/, 'the clock message'));
       await phone.shot('clock-phone-sync');
       await desktop.go('sync');
@@ -1070,7 +1283,7 @@ const steps = {
     await phone.shot('revoke-phone');
     await phone.answer(2, 4);
     await phone.go('sync');
-    await phone.choose(/^(Allow again|Choose folder)$/);
+    await phone.choose(like('choose_folder', 'allow_again'));
     await converge();
     note('phone says after allowing again', await phone.says());
     const modes = (dir, folders, files) => {
@@ -1091,7 +1304,7 @@ const steps = {
         note(`desktop says with ${what}`, await desktop.waitSays(words, what));
         await desktop.shot(`revoke-desktop-${what.replace(' ', '-')}`);
       } finally { back(); }
-      await nodeA.scan();
+      await link.scan();
       await converge();
       note(`desktop says after ${what} ends`, await desktop.says());
     }
@@ -1128,7 +1341,7 @@ const steps = {
     for (const [name, side] of [['desktop', desktop], ['phone', phone]]) {
       await side.go('sync');
       note(`${name} says`, await side.says());
-      note(`devices listed on the ${name}`, await side.page(() => [...document.querySelectorAll('#trainer-sync-devices ~ ul li')].map(li => li.innerText.replace(/\s+/g, ' '))));
+      note(`devices listed on the ${name}`, await side.devices());
       await side.shot(`conflict-${name}`);
     }
   },
@@ -1203,18 +1416,22 @@ const steps = {
 };
 
 Object.assign(steps, releaseSteps({
-  options, sdk, image, zone, phone, fork, device, adb, sh, note, until, sleep, fresh, converge, compare, noneLostOrDoubled, ownAnswers, counts, run, spawn, Desktop,
+  options, sdk, image, zone, phone, link, nodeA, device, adb, sh, note, until, sleep, fresh, converge, compare, noneLostOrDoubled, ownAnswers, counts, run, spawn, Desktop,
   get desktop() { return desktop; },
   set desktop(one) { desktop = one; },
-  get nodeA() { return nodeA; },
   current: () => current,
 }));
 
 // ---- Run and clean up -----------------------------------------------------------------------------------------------
 
-// Without the builds they need, the release steps are left out of a run of all steps, and fail when asked for.
-const names = wanted.length ? wanted : Object.keys(steps).filter(name => (name !== 'update' || options['previous-apk']) && (name !== 'no-network' || options['release-appdir']));
-for (const name of names) assert.ok(steps[name], `no step ${name}: ${Object.keys(steps).join(' ')}`);
+// two-days is the short form of two-weeks. Without the builds they need, the release steps are left out of a run of all steps, and fail when asked for.
+const NEEDS_SYNCTHING = ['kill-syncthing', 'reboot', 'copy', 'conflict', 'saf-time'];
+const names = wanted.length ? wanted : Object.keys(steps).filter(name => name !== 'two-days' && (name !== 'update' || options['previous-appdir']) && (name !== 'no-network' || options['release-appdir'])
+  && (options['syncthing-apk'] || !NEEDS_SYNCTHING.includes(name)));
+for (const name of names) {
+  assert.ok(steps[name], `no step ${name}: ${Object.keys(steps).join(' ')}`);
+  assert.ok(options['syncthing-apk'] || !NEEDS_SYNCTHING.includes(name), `${name} needs --syncthing-apk`);
+}
 
 const realBefore = appFoldersIn(realDataRoot());
 const clockWas = sh('settings get global auto_time').trim();
@@ -1224,7 +1441,8 @@ async function cleanUp() {
   const attempt = async work => { try { await work(); } catch (error) { problems.push(String(error.message)); } };
   for (const one of [desktop, ...extras]) await attempt(async () => { await one?.stop(); if (one?.node !== nodeA) await one?.node.kill(); });
   for (const name of containers) await attempt(() => run('podman', ['rm', '-f', '-t', '3', name]));
-  await attempt(() => nodeA?.kill());
+  await attempt(() => link.end());
+  await attempt(() => phone.app.close());
   await attempt(() => sh(`cmd alarm set-time ${Date.now()}; settings put global auto_time ${clockWas}`));
   for (const name of [PACKAGE, FORK]) await attempt(() => sh(`pm uninstall ${name} || true`));
   await attempt(() => sh(`rm -rf ${ON_PHONE}; cmd deviceidle whitelist -${FORK} || true`));
@@ -1254,12 +1472,12 @@ let failed = 0;
 try {
   report.environment = {
     android: sh('getprop ro.build.version.release').trim(), api: sh('getprop ro.build.version.sdk').trim(), avd: adb(['emu', 'avd', 'name']).split('\n')[0].trim(),
-    webview: /versionName=(\S+)/.exec(sh('dumpsys package com.android.webview'))?.[1], syncthing: execFileSync('syncthing', ['--version'], { encoding: 'utf8' }).split(' ').slice(0, 2).join(' '),
+    webview: /versionName=(\S+)/.exec(sh('dumpsys package com.android.webview'))?.[1], link: link.name,
+    ...(options['syncthing-apk'] ? { syncthing: execFileSync('syncthing', ['--version'], { encoding: 'utf8' }).split(' ').slice(0, 2).join(' ') } : {}),
     zone, load: loadavg().map(value => +value.toFixed(1)),
   };
   console.log(JSON.stringify(report.environment));
-  nodeA = await new Node('a').init();
-  await fork.install();
+  await link.init();
   for (const name of names) {
     if (stopping) break;
     current = report.steps[name] = {};

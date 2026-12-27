@@ -2,13 +2,14 @@
 # Android APK pipeline (#541): builds unsigned arm64 and x86_64 APKs in a pinned
 # Debian container under rootless Podman, boots one on an emulator, and signs and
 # delivers the release.
-# Usage: tools/android.sh image|fetch|build|dev|install|smoke|keygen|sign|publish
+# Usage: tools/android.sh image|fetch|build|dev|unit|install|smoke|keygen|sign|publish
 #   image    download and verify the pinned tools, build the container
 #   fetch    one-time dependency fetch: a full build with network access
 #   build    the same build with no network; APKs land in $APCY_ANDROID_CACHE/out
 #   dev      for work on an emulator: an x86_64 debug APK, with no network, that
 #            builds on what the last `dev` run left and is installed on
 #            $ANDROID_SERIAL when that is set
+#   unit     the JVM tests of the native screens, on the source copy of `dev`
 #   install  sign with a local debug key and install on the emulator $ANDROID_SERIAL
 #   smoke    install, start, and check the page, Back and the log
 #   keygen   make the release key and put it in the desktop keyring (#544)
@@ -123,20 +124,30 @@ sign_and_install() {
   fi
 }
 
-step_dev() {
-  local dev=$CACHE/dev
+# The kept copy of `dev` follows the checkout: what git no longer tracks goes, the
+# rest is copied with its times, so that only changed files are compiled again. In
+# place: a replaced file would change its folder's time, and cargo watches some.
+sync_dev() {
+  local dev=$1
   exec 9>"$CACHE/.lock"
   flock 9
   mkdir -p "$dev"/{src,out}
-  # The kept copy follows the checkout: what git no longer tracks goes, the rest
-  # is copied with its times, so that only changed files are compiled again. In
-  # place: a replaced file would change its folder's time, and cargo watches some.
   git -C "$ROOT" ls-files -z -- app | LC_ALL=C sort -z > "$dev/files.new"
   if [ -f "$dev/files" ]; then
     LC_ALL=C comm -z -23 "$dev/files" "$dev/files.new" | (cd "$dev/src" && xargs -0 -r rm -f --)
   fi
   mv "$dev/files.new" "$dev/files"
   tar -C "$ROOT" --null -T "$dev/files" -cf - | tar -C "$dev/src" --overwrite -xf -
+}
+
+step_unit() {
+  sync_dev "$CACHE/dev"
+  podman run --rm --pull=never --network=none -v "$CACHE/dev/src:/work" -v "$CACHE/deps:/cache" "$TAG" sh /work/app/scripts/android/unit.sh
+}
+
+step_dev() {
+  local dev=$CACHE/dev
+  sync_dev "$dev"
   # The page is part of the Rust library: files that did not change keep their times.
   write_licences "$dev/src" 1
   build_page "$dev/page" "$dev/src/licences.json"
@@ -159,11 +170,11 @@ step_install() {
   sign_and_install "$CACHE/out/app-$arch-release-unsigned.apk" "$CACHE/out/app-$arch-debug-signed.apk"
 }
 
-# Waits for TEXT on screen, the web page's text included.
+# Waits for text on screen that matches PATTERN, the document's text included.
 wait_for() {
   local i
   for i in $(seq 30); do
-    if adb exec-out uiautomator dump /dev/tty 2>/dev/null | grep -qF "$1"; then return 0; fi
+    if adb exec-out uiautomator dump /dev/tty 2>/dev/null | grep -qE "$1"; then return 0; fi
     sleep 1
   done
   echo "did not appear on screen: $1" >&2
@@ -172,7 +183,8 @@ wait_for() {
 
 start_app() {
   adb shell am start -W -n "$PACKAGE/.MainActivity"
-  wait_for "Start 5 minutes"
+  # The first run, or the first tab of a learner who has begun.
+  wait_for "What are you studying for|text=\"Practice\""
 }
 
 step_smoke() {
@@ -198,7 +210,7 @@ step_smoke() {
 }
 
 case ${1:-} in
-  image | fetch | build | dev | install | smoke) "step_$1" ;;
+  image | fetch | build | dev | unit | install | smoke) "step_$1" ;;
   keygen | sign | publish) exec "$HERE/sign.sh" "$@" ;;
-  *) echo "usage: tools/android.sh image|fetch|build|dev|install|smoke|keygen|sign|publish" >&2; exit 2 ;;
+  *) echo "usage: tools/android.sh image|fetch|build|dev|unit|install|smoke|keygen|sign|publish" >&2; exit 2 ;;
 esac

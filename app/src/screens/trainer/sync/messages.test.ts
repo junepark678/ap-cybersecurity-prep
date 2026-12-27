@@ -28,13 +28,13 @@ describe('what Sync says (#536)', () => {
       messages(view({ pass: { ...ready, devices, ...change }, ...more }), 'linux', NOW).map(({ state, words, attention, action }) => ({ state, words, attention, action }));
     expect(said({ lacking: ['a'] })).toEqual([{
       state: 'lacks', attention: false, action: undefined,
-      words: 'The folder does not have everything from Phone yet. That device puts it there itself, or this one does within a day.'
+      words: 'The folder does not have everything from Phone yet.'
     }]);
     expect(said({ lacking: ['b'] })[0].words).toContain('everything from another device yet');
     expect(said({ lacking: ['a', 'b'] })).toMatchObject([{ state: 'lacksMany', attention: false, words: expect.stringContaining('from 2 other devices yet') }]);
     // What is wrong, or still on its way, is said instead.
     expect(said({ lacking: ['a'], error: 'io' }).map(({ state }) => state)).toEqual(['unwritten']);
     expect(said({ lacking: ['a'] }, { waiting: true }).map(({ state }) => state)).toEqual(['waiting']);
-    expect(said({ lacking: [] }).map(({ state }) => state)).toEqual(['readyFrom']);
+    expect(said({ lacking: [] }).map(({ state }) => state)).toEqual(['ready']);
   });
 });

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Material's filled button, 40dp high in a touch area of 48dp. -->
+<inset xmlns:android="http://schemas.android.com/apk/res/android"
+    android:insetTop="4dp"
+    android:insetBottom="4dp">
+    <ripple android:color="?attr/colorControlHighlight">
+        <item>
+            <shape>
+                <solid android:color="?attr/colorPrimary" />
+                <corners android:radius="20dp" />
+            </shape>
+        </item>
+    </ripple>
+</inset>

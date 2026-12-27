@@ -1,6 +1,6 @@
 import type { ComponentChildren } from 'preact';
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'preact/hooks';
-import { Dialog } from '../../../components';
+import { Dialog, IconButton } from '../../../components';
 import { fill, trainerText } from '../../../text/trainer';
 import { goalsText } from '../../../text/trainer-goals';
 import { comingText, nextText } from '../../../text/trainer-next';
@@ -17,6 +17,7 @@ import { Content } from './Content';
 import { Flag, type FlagRecord } from './Flag';
 import { useEarly, reveal, revealEntry, useKeyboardRoom, useLate, useLeaveGuard, useScrollStop, useSetClock, useSetView } from './hooks';
 import { createItems, numberProblem, optionOrder, shortcut, type Items } from './question';
+import { afterChoice, afterStrike, strikeKeys, strikeMode, strikes, useStrikeMode, type StrikePress } from './strike';
 import './Set.css';
 
 export interface SetScreenProps {
@@ -47,6 +48,7 @@ export interface Flow {
   /** The app opened with this question on screen, and nobody came to the page: its heading takes no focus. */
   quiet?: boolean;
   bar: ComponentChildren;
+  /** What there is to say besides. It stands under the buttons, where it moves nothing of the question. */
   notice?: ComponentChildren;
   /** With the answer on screen saved: the question that `next` brings, or null when there is none. */
   coming: () => Pick | null;
@@ -105,7 +107,7 @@ export function SetScreen({ sets, index, pack, onFlag, onEnd, onLeave, intercept
 const seen = new WeakMap<Pick, TrainerItem>();
 
 /** The question of `pick`, or null while its pack loads or when that failed. `missing`: the pack is here and does not hold it. */
-function useItem(items: Items, pick: Pick): { item: TrainerItem | null; failed: boolean; missing: boolean; retry: () => void } {
+export function useItem(items: Items, pick: Pick): { item: TrainerItem | null; failed: boolean; missing: boolean; retry: () => void } {
   const [attempt, setAttempt] = useState(0);
   const [failed, setFailed] = useState(false);
   const [, setLoaded] = useState(0);
@@ -158,6 +160,24 @@ function Question({ view, title, sets, items, skill, keys, ending, onFlag, onLea
   const order = item ? optionOrder(plan.set, item) : [];
   const selected = order.find(({ id }) => id === entry)?.id ?? null;
   const answered = item?.answer.kind === 'choice' ? selected !== null : entry.trim() !== '';
+  // What the learner has struck out of this question (#714). It is kept beside the page, for when the page comes back.
+  const name = `${plan.set} ${n} ${pick.item}`;
+  const [struck, setStruck] = useState(() => strikes.of(name));
+  const striking = useStrikeMode();
+  const keep = (next: readonly string[]) => { strikes.keep(name, next); setStruck(next); };
+
+  // The exam's keys for striking out (UI-KEY-08, UI-KEY-09): the mode, and a choice by its place on the screen.
+  const onStrikeKey = useRef<(press: StrikePress) => void>(() => {});
+  onStrikeKey.current = press => {
+    if (press === 'mode') return strikeMode.set(!striking);
+    const option = order[press];
+    if (!option) return;
+    // DEC-36: an eliminate shortcut turns the mode on before acting.
+    if (!striking) strikeMode.set(true);
+    strike(option.id, !struck.includes(option.id));
+  };
+  const takesKeys = keys && order.length > 0 && !locked;
+  useEffect(() => (takesKeys ? strikeKeys.take(name, press => onStrikeKey.current(press)) : undefined), [takesKeys, name]);
 
   useKeyboardRoom(body);
   useScrollStop(passage, item);
@@ -180,7 +200,17 @@ function Question({ view, title, sets, items, skill, keys, ending, onFlag, onLea
   function choose(option: string) {
     if (locked) return;
     setProblem(null);
+    // A struck choice that is chosen is brought back.
+    if (struck.includes(option)) keep(afterChoice({ selected, struck }, option).struck);
     void sets.type(option);
+  }
+  /** Strikes a choice out, or brings it back. Struck, the chosen one is no longer chosen. */
+  function strike(option: string, on: boolean) {
+    if (locked) return;
+    const next = afterStrike({ selected, struck }, option, on);
+    keep(next.struck);
+    setProblem(null);
+    if (next.selected !== selected) void sets.type('');
   }
   function check() {
     if (!item || locked) return;
@@ -218,14 +248,15 @@ function Question({ view, title, sets, items, skill, keys, ending, onFlag, onLea
     const target = event.target instanceof Element ? event.target : null;
     if (target?.closest('input, textarea, select')) return;
     const key = shortcut(event);
-    const option = order[Number(key) - 1];
+    // A to D, or 1 to 4, by the place on the screen.
+    const option = order[/^[a-z]$/.test(key) ? key.charCodeAt(0) - 97 : Number(key) - 1];
     if (key === 'enter') {
       if (target?.closest('button, summary, a')) return;
       goOn();
     } else if (option && !locked) {
       choose(option.id);
       body.current?.querySelector<HTMLElement>(`[data-option="${option.id}"]`)?.focus();
-    } else if (key === 'd') dontKnow();
+    } else if (key === 'n') dontKnow();
     else if (key === 'f' && item) setFlagging(open => !open);
     else return;
     event.preventDefault();
@@ -240,22 +271,10 @@ function Question({ view, title, sets, items, skill, keys, ending, onFlag, onLea
   const grade = verdict && item ? gradeAnswer(item.answer, verdict.given) : null;
   const trap = grade && grade.status !== 'not-a-number' ? grade.trap : null;
   const finish = view.phase === 'checked' && view.last;
+  const why = !next ? '' : flow!.reads() ? comingText.read : comingText[next.pick.why];
 
-  return <Page title={title} bar={flow?.bar} notice={flow?.notice} class={`TrainerSet${flow ? ' TrainerSet--next' : ''}${item?.passage ? ' TrainerSet--split' : ''}`}
-    trailing={<>{flow || (corner && pick.why === 'chosen') ? null : <span class="TrainerSet__reason">{reasonText[pick.why]}</span>}{corner ?? (flow ? null : <Button onClick={onLeave}>{setText.leave}</Button>)}</>}
-    action={<>
-      <div role="alert">{unsaved ? <Notice action={trainerText.tryAgain} onAction={() => { void sets.retry(); }}>{setText.unsaved}</Notice> : null}</div>
-      {item?.answer.kind === 'choice' ? <p class="TrainerSet__problem" role="status">{problem?.words}</p> : null}
-      <div class="TrainerSet__buttons">
-        {flow && failed ? <Button onClick={flow.onPass}>{nextText.another}</Button> : shown || failed || missing ? null : <button type="button" class="TrainerButton TrainerButton--quiet" aria-keyshortcuts="D" aria-disabled={!item || saving || undefined} onClick={dontKnow}>{setText.dontKnow}</button>}
-        <button ref={primary} type="button" class="TrainerButton TrainerButton--primary" aria-disabled={unsaved || saving || (!item && !failed && !missing) || undefined}
-          data-idle={item && !locked && !answered ? '' : undefined}
-          onKeyDown={event => { if (event.repeat) event.preventDefault(); }} onClick={goOn}>
-          {missing ? flow ? setText.next : setText.leave : failed ? trainerText.tryAgain : saving ? setText.saving : !shown ? setText.check : next ? <Coming skill={next.skill} why={flow!.reads() ? comingText.read : comingText[next.pick.why]} /> : finish && !flow ? setText.finish : setText.next}
-        </button>
-      </div>
-      {item ? <p class="TrainerSet__keys">{item.answer.kind === 'choice' ? setText.keys : setText.keysTyped}</p> : null}
-    </>}>
+  return <Page title={title} bar={flow?.bar} class={`TrainerSet${flow ? ' TrainerSet--next' : ''}${item?.passage ? ' TrainerSet--split' : ''}`}
+    trailing={<>{flow || (corner && pick.why === 'chosen') ? null : <span class="TrainerSet__reason">{reasonText[pick.why]}</span>}{corner ?? (flow ? null : <Button onClick={onLeave}>{setText.leave}</Button>)}</>}>
     {item?.passage ? <section class="TrainerPassage" ref={passage} aria-label={setText.passage}><Content item={item} id="passage" blocks={item.passage} /></section> : null}
     <div class="TrainerQuestion" ref={body}>
       <p class="TrainerSet__announcer" role="status">{verdict ? verdictWord(verdict.given, verdict.ok) : loading ? setText.loading : ''}</p>
@@ -264,7 +283,7 @@ function Question({ view, title, sets, items, skill, keys, ending, onFlag, onLea
         {pick.item.startsWith('x-') ? <p class="TrainerSet__extra">{packsText.extra}</p> : null}
         <Content item={item} id="stem" blocks={item.stem} />
         {item.answer.kind === 'choice'
-          ? <Choices item={item} order={order} selected={selected} locked={locked} verdict={verdict} onChoose={choose} />
+          ? <Choices item={item} order={order} selected={selected} locked={locked} verdict={verdict} onChoose={choose} struck={struck} strikeMode={striking} onStrike={strike} />
           : <Entry item={item} answer={item.answer} value={entry} locked={locked} problem={problem?.words ?? null} fieldRef={field} onEnter={goOn}
               onType={text => { setProblem(null); void sets.type(text); }} />}
         {verdict && (item.answer.kind !== 'choice' || verdict.given === null) ? <Verdict item={item} {...verdict} /> : null}
@@ -274,8 +293,23 @@ function Question({ view, title, sets, items, skill, keys, ending, onFlag, onLea
           <p class="TrainerExplanation__skill">{flow ? flow.today() : fill(setText.skill, { skill })}</p>
           {trap && onTrap ? <Button onClick={() => onTrap(pick.skill, trap)}>{setText.trap}</Button> : null}
         </section> : null}
-        <Flag pick={pick} open={flagging} onOpen={setFlagging} onFlag={onFlag} />
       </> : null}
+      {/* One button in one place, so that the focus stays on it from Check to Next. */}
+      <div class="TrainerSet__buttons">
+        <button ref={primary} type="button" class="TrainerButton TrainerButton--primary" aria-label={next && shown ? [fill(nextText.coming, { skill: next.skill }), why].filter(Boolean).join(', ') : undefined}
+          aria-keyshortcuts="Enter" aria-disabled={unsaved || saving || (!item && !failed && !missing) || undefined} data-idle={item && !locked && !answered ? '' : undefined}
+          onKeyDown={event => { if (event.repeat) event.preventDefault(); }} onClick={goOn}>
+          {missing ? flow ? setText.next : setText.leave : failed ? trainerText.tryAgain : saving ? setText.saving : !shown ? setText.check : finish && !flow ? setText.finish : setText.next}
+        </button>
+        {flow && failed ? <Button onClick={flow.onPass}>{nextText.another}</Button> : shown || failed || missing ? null : <button type="button" class="TrainerButton TrainerButton--quiet" aria-keyshortcuts="N" aria-disabled={!item || saving || undefined} onClick={dontKnow}>{setText.dontKnow}</button>}
+        {/* The exam's switch for its row buttons, at the end of the row, under them. It is there while there is something to strike. */}
+        {order.length && !locked && !failed && !missing ? <IconButton icon="eliminator" variant="toggle" size="eliminator" pressed={striking} label={setText.strikeout} onClick={() => strikeMode.set(!striking)} /> : null}
+        {item?.answer.kind === 'choice' ? <p class="TrainerSet__problem" role="status">{problem?.words}</p> : null}
+        {next && shown && !saving ? <Coming skill={next.skill} why={why} /> : null}
+      </div>
+      <div class="TrainerSet__notices" role="alert">{unsaved ? <Notice action={trainerText.tryAgain} onAction={() => { void sets.retry(); }}>{setText.unsaved}</Notice> : null}</div>
+      {flow ? <div class="TrainerSet__notices" role="status">{flow.notice}</div> : null}
+      {item ? <Flag pick={pick} open={flagging} onOpen={setFlagging} onFlag={onFlag} /> : null}
     </div>
   </Page>;
 }

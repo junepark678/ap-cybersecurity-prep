@@ -14,7 +14,7 @@ export function StarsPage({ index, programs, stars, notice, onStar, onBack }: {
   for (const program of programs) for (const skill of index.skills.filter(each => each.program === program).sort((a, b) => a.order - b.order))
     units.set(skill.group, [...units.get(skill.group) ?? [], skill]);
   return <SubPage title={goalsText.stars} class="GoalsPage" onBack={onBack} notice={notice}>
-    <p>{programs.length ? goalsText.starsLead : goalsText.placementNone}</p>
+    {programs.length ? null : <p>{goalsText.placementNone}</p>}
     {[...units].map(([group, skills]) => <section key={group} aria-labelledby={`stars-${group}`}>
       <h2 id={`stars-${group}`}>{skills[0].group_title}{programs.length > 1 ? <span class="GoalsPage__program">{programNames[skills[0].program]}</span> : null}</h2>
       <ul class="TrainerList">{skills.map(({ id, title }) => {

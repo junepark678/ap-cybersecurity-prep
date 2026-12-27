@@ -100,7 +100,7 @@ test('every drawing is also there in words, and tells now from before without co
   const drawings = page.locator('.Level__line, .Time__line, .Level__key');
   expect(await drawings.evaluateAll(all => all.every(element => element.getAttribute('aria-hidden') === 'true'))).toBe(true);
   for (const [k, name] of Object.values(levelNames).entries()) await expect(page.getByRole('listitem').filter({ hasText: new RegExp(`^${name}.*Now \\d+%, \\d+ of \\d+.*Before \\d+%, \\d+ of \\d+`) }), `row ${k}`).toHaveCount(1);
-  await expect(page.locator('.Numbers__time')).toContainText(/\d+ seconds\s*The test gives about \d+ seconds\./);
+  await expect(page.locator('.Numbers__time')).toContainText(/\d+ s\s*Test \d+ s/);
   // A full dot and a ring.
   const isFull = (selector: string) => page.locator(selector).first().evaluate(element => { const { backgroundColor, borderColor } = getComputedStyle(element); return backgroundColor === borderColor; });
   expect([await isFull('.Level__mark:not(.Level__mark--before)'), await isFull('.Level__mark--before')]).toEqual([true, false]);
@@ -120,16 +120,16 @@ test('each answer leads on: to a set, a skill, a sheet and back', async ({ page,
   await page.getByRole('button', { name: trainerText.progress, exact: true }).click();
   await expect(heading(page, trainerText.progress)).toBeFocused();
   const mistakes = page.getByRole('region', { name: numbersText.mistakes });
-  await expect(mistakes).toContainText(fill(numbersText.fellRecent, { fell: 6, chances: 7, day: 'today' }));
+  await expect(mistakes).toContainText(fill(numbersText.fell, { fell: 6, chances: 7, day: 'today' }));
   await mistakes.getByRole('button', { name: fill(numbersText.sheet, { skill: 'Chain rule' }) }).click();
   await expect(page.locator('.SheetPage')).toBeVisible();
   await page.goBack();
-  await expect(mistakes).toContainText(fill(numbersText.fellRecent, { fell: 6, chances: 7, day: 'today' }));
+  await expect(mistakes).toContainText(fill(numbersText.fell, { fell: 6, chances: 7, day: 'today' }));
 
   const open = page.getByRole('region', { name: numbersText.skills }).getByRole('button', { name: 'Chain rule' });
   await open.click();
   await expect(heading(page, 'Chain rule')).toBeFocused();
-  await expect(page.locator('.SkillPage__numbers')).toContainText(fill(numbersText.fellRecent, { fell: 6, chances: 7, day: 'today' }));
+  await expect(page.locator('.SkillPage__numbers')).toContainText(fill(numbersText.fell, { fell: 6, chances: 7, day: 'today' }));
   await page.goBack();
   await expect(open).toBeFocused();
   await expect(open).toBeInViewport({ ratio: 1 });
@@ -183,25 +183,26 @@ test('the table is sorted by its columns, and the program is the one chosen on S
   expect(shares.length).toBeGreaterThan(0);
 });
 
-test('does not ask for new questions where most that come were seen before', async ({ page, appUrl }) => {
+test('from a few answers it says how many days it looks at, and claims nothing', async ({ page, appUrl }) => {
   await openHarness(page, appUrl);
   await go(page, 'progress');
   const item = (k: number) => `cy-1-1-s0${k + 1}`;
   await receive(page, answers(NOW, 'cy-1-1', item, ['a', 'a', 'b', 'a', 'a', 'b'], 1));
   await receive(page, answers(NOW, 'cy-1-1', k => `cy-1-2-s0${k + 1}`, ['a', 'b', 'a', 'a', 'a']));
   const better = page.locator('.Numbers__better');
-  await expect(better).toContainText(`${fill(numbersText.answered, { now: 5, before: 6 })} ${numbersText.fewHelp}`);
-  // On the second day the periods are one day each.
-  await expect(better).toContainText('Now is today. Before is yesterday.');
+  await expect(better).toContainText(numbersText.few);
+  // On the second day the periods are one day each, without a share.
+  await expect(better).toContainText('Now · today');
+  await expect(better).toContainText('Before · yesterday');
   await receive(page, answers(NOW + 1000, 'cy-1-1', item, ['a', 'a', 'b', 'a', 'a', 'b']).map((event, k) => ({ ...event, set: `ff${String(k).padStart(30, '0')}` })));
-  await expect(better).toContainText(`${fill(numbersText.answered, { now: 5, before: 6 })} ${numbersText.fewNew}`);
+  await expect(better).toContainText(numbersText.few);
 });
 
 test('the bars of time have one scale, each with the time of its own test', async ({ page, appUrl }) => {
   await openHarness(page, appUrl, STATES.year);
   await go(page, 'progress');
   const bars = await page.locator('.Numbers__time .Time').evaluateAll(all => all.map(bar => {
-    const style = (bar.querySelector('.Time__line') as HTMLElement).style, [took, gives] = bar.textContent!.match(/\d+(?= seconds)/g)!.map(Number);
+    const style = (bar.querySelector('.Time__line') as HTMLElement).style, [took, gives] = bar.textContent!.match(/\d+(?= s)/g)!.map(Number);
     return [took / Number(style.getPropertyValue('--part')), gives / Number(style.getPropertyValue('--test'))];
   }));
   expect(bars.length).toBe(4);

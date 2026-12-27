@@ -9,7 +9,7 @@ import { explain, type Explanation } from '../../../trainer/explain';
 import type { AnswerEvent, Line, TrainerIndex } from '../../../trainer/types';
 import { summarise } from '../summary/summary';
 import { isVoid, readHistory, setOf, type Answered, type History } from './history';
-import { arrange, dueWords, hasQuestions, pullingGroup, whyWords } from './model';
+import { arrange, dueWords, hasQuestions, whyWords } from './model';
 
 const registry: Record<string, unknown> = {};
 runInNewContext(readFileSync(resolve(import.meta.dirname, '../../../../e2e/fixtures/trainer/compiled/index.js'), 'utf8'), { self: { APCY_DATA: registry } });
@@ -106,38 +106,16 @@ describe('the list', () => {
   it('says what explain() says', () => {
     for (const { id } of index.skills) {
       const why = explain(state, id, NOW), words = whyWords(why, NOW).join(' ');
-      if (!why.n) expect(words).toBe('You have not answered a question on this skill yet.');
-      else if (why.band === 'new') expect(words).toMatch(`It has ${why.n} answer`);
-      else expect(words).toMatch(`Based on ${why.n} answers: ${why.n - why.misses} right and ${why.misses} wrong`);
-      expect(words.includes('due now')).toBe(!!why.due);
+      if (!why.n) expect(words).toBe('No answers yet');
+      else expect(words).toMatch(`${why.n - why.misses} right, ${why.misses} wrong`);
+      expect(words.includes('Due now')).toBe(!!why.due);
       expect(dueWords(state.skills.get(id)!, NOW) === 'Due').toBe(!!why.due);
     }
-  });
-
-  it('tells a due miss from a break that is over', () => {
-    const due = (step: number, intervalDays: number) => whyWords({ n: 4, misses: 1, band: 'building', step, intervalDays, dueAt: NOW - 1, due: 'schedule' } as Explanation, NOW)[1];
-    expect(due(0, 0)).toBe('It is due now because the last answer was wrong.');
-    expect(due(1, 1)).toBe('It is due now because its break of 1 day is over.');
-    expect(due(2, 3)).toBe('It is due now because its break of 3 days is over.');
   });
 
   it('names the day of the next review', () => {
     const known = state.skills.get('bc-u3-chain')!, noon = new Date(2026, 11, 25, 12).getTime();
     expect([0, 1, 2].map(days => dueWords({ ...known, step: 6, dueAt: noon + 3_600_000 + days * DAY }, noon))).toEqual(['Today', 'Tomorrow', 'In 2 days']);
-  });
-
-  it('names the group only when its other answers explain what the right and wrong do not add up to', () => {
-    const write = lineWriter(), own = (['x-own-001', 'x-own-002', 'x-own-003'] as const).map((item): Given => [item, 'bc-u3-chain', item === 'x-own-001']);
-    const [other] = index.skills.filter(({ id, group }) => id !== 'bc-u3-chain' && group === index.skills.find(skill => skill.id === 'bc-u3-chain')!.group);
-    const words = (given: Given[]) => {
-      const learner = foldLearner(answered(write, given), index), why = explain(learner, 'bc-u3-chain', NOW);
-      return whyWords(why, NOW, pullingGroup(index, learner, why))[0];
-    };
-    // One of three right. The rest of the group is strong and lifts it, or is as weak.
-    expect(words([...own, ...[4, 5, 6, 7, 8, 9].map((k): Given => [`x-own-${100 + k}`, other.id, true])])).toMatch(/^Based on 3 answers: 1 right and 2 wrong, .* and other answers in Unit 3 counting a little\.$/);
-    expect(words([...own, ...[4, 5, 6, 7, 8, 9].map((k): Given => [`x-own-${100 + k}`, other.id, false])])).not.toContain('Unit 3');
-    // The latest are right, which lifts it by itself.
-    expect(words([1, 2, 3, 4, 5, 6].map((k): Given => [`x-own-20${k}`, 'bc-u3-chain', k > 4]))).not.toContain('Unit 3');
   });
 
   it('knows a skill without questions', () => {
@@ -153,11 +131,10 @@ describe('the end of a set', () => {
     const write = lineWriter();
     const before = answered(write, [['x-fxtrainer-020', 'bc-u3-chain', true], ['x-fxtrainer-022', 'bc-u3-chain', true], ['x-fxtrainer-021', 'bc-u3-chain', true], ['x-fxtrainer-014', 'cy-3-4', false], ['x-fxtrainer-017', 'cy-3-4', false]], { set: 'b'.repeat(32), at: NOW - 2 * DAY });
     const set = answered(write, [['x-fxtrainer-020', 'bc-u3-chain', false], ['x-fxtrainer-014', 'cy-3-4', true], ['x-fxtrainer-046', 'sat-m-a-01', true]]);
-    const { moves, stillNew, answers } = run([...before, ...set]);
+    const { moves, answers } = run([...before, ...set]);
     expect(answers.map(({ ok }) => ok)).toEqual([false, true, true]);
     expect(moves.map(({ skill, up }) => [skill, up])).toEqual(expect.arrayContaining([['bc-u3-chain', false], ['cy-3-4', null]]));
     expect(moves).toHaveLength(2);
-    expect(stillNew).toBe(true);
     // Later answers, on this device or another, do not change what the set did.
     const later = answered(write, [['x-fxtrainer-022', 'bc-u3-chain', true]], { set: 'c'.repeat(32), at: NOW, dev: PHONE });
     expect(run([...before, ...set, ...later]).moves).toEqual(moves);
@@ -189,6 +166,6 @@ describe('the end of a set', () => {
   });
 
   it('is empty for a set without answers', () => {
-    expect(run([])).toEqual({ answers: [], moves: [], stillNew: false });
+    expect(run([])).toEqual({ answers: [], moves: [] });
   });
 });

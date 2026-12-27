@@ -47,7 +47,7 @@ async function setup(page: Page) {
 async function begin(page: Page, minutes = 15) {
   await setup(page);
   if (minutes !== 15) await page.getByRole('radio', { name: `${minutes} min` }).check({ force: true });
-  await button(page, new RegExp(`^${fill(sheetText.start, { minutes })}`)).click();
+  await button(page, new RegExp(`^${fill(sheetText.startNamed, { minutes })}`)).click();
   await expect(title(page, SHEET)).toBeFocused();
   await expect(page.locator('.Sheet')).toBeVisible();
 }
@@ -330,6 +330,7 @@ test('a second tap on Next does not choose for the learner, when the time is up 
   /** Two taps on the same spot, faster than anyone reads. */
   const tapTwice = async () => {
     await settle(page);
+    await primary(page).scrollIntoViewIfNeeded();
     const { x, y, width, height } = (await primary(page).boundingBox())!;
     await page.mouse.dblclick(x + width / 2, y + height / 2, { delay: 40 });
     await settle(page);

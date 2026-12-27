@@ -15,15 +15,23 @@ import { fileURLToPath } from 'node:url';
 import { isDeepStrictEqual } from 'node:util';
 
 const PACKAGE = 'dev.apcyprep.practice';
-const SDK = { compileSdk: 36, minSdk: 26, targetSdk: 36 };
-/** androidx.core defines and uses this for its own broadcasts; it is private to this package. */
-const PERMISSIONS = [`${PACKAGE}.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION`];
+// Compiled against Android 17 with its second quarterly release (37.2), which Compose asks for (#706). It still targets 36.
+const SDK = { compileSdk: 37, minSdk: 26, targetSdk: 36 };
+/** How app/build.gradle.kts names that platform: a level with a minor part is no plain number there. */
+const COMPILE_SDK = 'compileSdk { version = release(37) { minorApiLevel = 2 } }';
+/** For the daily reminder (#711): to notify, which the system asks the learner about, and to set it again after a restart. */
+const ASKED = ['android.permission.POST_NOTIFICATIONS', 'android.permission.RECEIVE_BOOT_COMPLETED'];
+/** androidx.core defines and uses the last one for its own broadcasts; it is private to this package. */
+const PERMISSIONS = [...ASKED, `${PACKAGE}.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION`];
 /** Everything another app or the system can see or start: [element, name, exported, permission]. */
 const COMPONENTS = [
   ['activity', `${PACKAGE}.MainActivity`, true, null],
   ['provider', 'androidx.startup.InitializationProvider', false, null],
   // From androidx.profileinstaller; only the shell may send to it (DUMP).
   ['receiver', 'androidx.profileinstaller.ProfileInstallReceiver', true, 'android.permission.DUMP'],
+  // The widget and the reminder (#711). Only the system sends to them, which needs no export.
+  ['receiver', `${PACKAGE}.outside.NextUpWidget`, false, null],
+  ['receiver', `${PACKAGE}.outside.ReminderReceiver`, false, null],
 ];
 
 const OVERLAY = {
@@ -60,13 +68,32 @@ export const PROJECT_FILES = [
   'app/.gitignore',
   'app/build.gradle.kts',
   `${MAIN}/AndroidManifest.xml`,
+  // What of our own package is compiled when the app is installed, so that its first pages do not start interpreted.
+  `${MAIN}/baseline-prof.txt`,
   `${MAIN}/java/dev/apcyprep/practice/FolderPlugin.kt`,
   `${MAIN}/java/dev/apcyprep/practice/MainActivity.kt`,
   `${MAIN}/res/drawable/ic_launcher_foreground.xml`,
   `${MAIN}/res/drawable/ic_launcher_monochrome.xml`,
+  // The widget, the shortcuts and the reminder (#711).
+  ...['ic_grid', 'ic_play', 'ic_reminder', 'mark_building', 'mark_new', 'mark_shaky', 'mark_solid', 'shortcut_skills', 'shortcut_start',
+    'widget_background', 'widget_button'].map(name => `${MAIN}/res/drawable/${name}.xml`),
+  `${MAIN}/res/layout/widget_card.xml`,
+  `${MAIN}/res/layout/widget_row.xml`,
+  `${MAIN}/res/values-night-v31/outside.xml`,
+  `${MAIN}/res/values-v31/outside.xml`,
+  `${MAIN}/res/values/outside.xml`,
+  `${MAIN}/res/values/strings_outside.xml`,
+  `${MAIN}/res/xml/next_up_widget.xml`,
   `${MAIN}/res/mipmap-anydpi-v26/ic_launcher.xml`,
+  `${MAIN}/res/values-night-v31/colors.xml`,
+  `${MAIN}/res/values-night/colors.xml`,
+  `${MAIN}/res/values-v31/colors.xml`,
   `${MAIN}/res/values/colors.xml`,
   `${MAIN}/res/values/strings.xml`,
+  `${MAIN}/res/values/strings_onboarding.xml`,
+  `${MAIN}/res/values/strings_progress.xml`,
+  `${MAIN}/res/values/strings_settings.xml`,
+  `${MAIN}/res/values/strings_skills.xml`,
   `${MAIN}/res/values/themes.xml`,
   `${MAIN}/res/xml/data_extraction_rules.xml`,
   'build.gradle.kts',
@@ -78,6 +105,12 @@ export const PROJECT_FILES = [
   'gradlew',
   'settings.gradle',
 ];
+
+/**
+ * The native screens (#706): Kotlin in the app's package, a file or a package for each page, and their tests. They are
+ * not listed one by one, so that a page can be added without a change here.
+ */
+const SCREEN_SOURCE = /^app\/src\/(?:main|test)\/java\/dev\/apcyprep\/practice\/[a-z]+\/[A-Za-z]+\.kt$/;
 
 /** Build output that the .gitignore files under gen/android leave untracked. */
 function isBuildOutput(path, isDirectory) {
@@ -110,7 +143,7 @@ function checkProject(dir, errors) {
   if (!existsSync(dir)) return void errors.push('gen/android: missing');
   const found = [...projectFiles(dir)].sort();
   for (const path of found) {
-    if (!PROJECT_FILES.includes(path)) errors.push(`gen/android/${path}: unexpected file`);
+    if (!PROJECT_FILES.includes(path) && !SCREEN_SOURCE.test(path)) errors.push(`gen/android/${path}: unexpected file`);
     const bytes = readFileSync(join(dir, path));
     if (RASTER_NAME.test(path) || RASTER_MAGIC.test(bytes.subarray(0, 12).toString('hex'))) {
       errors.push(`gen/android/${path}: raster image (the launcher icon is a vector drawable)`);
@@ -120,12 +153,15 @@ function checkProject(dir, errors) {
 
   const text = path => (found.includes(path) ? read(join(dir, path)) : '');
   const gradle = text('app/build.gradle.kts');
-  for (const [key, value] of Object.entries({ ...SDK, ndkVersion: '"29.0.13846066"' })) {
+  const compiled = gradle.replace(/\s+/g, ' ').split('compileSdk').slice(1).map(rest => `compileSdk${rest}`.slice(0, COMPILE_SDK.length));
+  if (!isDeepStrictEqual(compiled, [COMPILE_SDK])) errors.push(`app/build.gradle.kts: must hold ${COMPILE_SDK}, once`);
+  for (const [key, value] of Object.entries({ minSdk: SDK.minSdk, targetSdk: SDK.targetSdk, ndkVersion: '"29.0.13846066"' })) {
     const values = [...gradle.matchAll(new RegExp(`^\\s*${key}\\s*=\\s*(\\S+)\\s*$`, 'gm'))].map(match => match[1]);
     if (!isDeepStrictEqual(values, [String(value)])) errors.push(`app/build.gradle.kts: ${key} must be ${value}`);
   }
   const manifest = text(`${MAIN}/AndroidManifest.xml`);
-  if (/<uses-permission/.test(manifest)) errors.push('AndroidManifest.xml: the app asks for no permission');
+  const asked = [...manifest.matchAll(/<uses-permission\b[^>]*?(?:android:name="([^"]*)"[^>]*)?>/g)].map(match => match[1]);
+  if (!isDeepStrictEqual(asked, ASKED)) errors.push(`AndroidManifest.xml: must ask for ${ASKED.join(' and ')}, and for no other permission`);
   for (const setting of ['android:allowBackup="false"', 'android:usesCleartextTraffic="false"']) {
     if (!manifest.includes(setting)) errors.push(`AndroidManifest.xml: needs ${setting}`);
   }

@@ -30,16 +30,17 @@ export const refusalText = {
 
 export const packsText = {
   title: 'Question packs',
-  lead: 'A pack adds questions written for you. Put its file in the folder named `packs`, inside your sync folder.',
+  /** Where they go. */
+  folder: 'Folder',
+  folderName: '`packs` in the sync folder',
   /** To the Sync page, while the folder is off. */
   setUp: 'Set up sync',
   /** To the Sync page, for any other trouble with the folder. */
   openSync: 'Open Sync',
-  none: 'No packs yet.',
+  none: 'No packs',
   loaded: 'Loaded',
   refused: 'Not loaded',
   arriving: 'Still arriving',
-  arrivingText: 'It is not complete yet. The app waits ten minutes for the rest.',
   questions: '{count} questions',
   oneQuestion: '1 question',
   /** Settings' row. */

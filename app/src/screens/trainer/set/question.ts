@@ -20,6 +20,9 @@ export function optionOrder(set: string, item: TrainerItem): Choice[] {
   return options.sort((a, b) => rank.get(a.id)! - rank.get(b.id)!);
 }
 
+/** The letter of the choice at a place on the screen, the first being A. The ids of the options stay out of sight. */
+export const choiceLetter = (index: number): string => String.fromCharCode(65 + index);
+
 const packOf = (index: TrainerIndex, skill: string) => index.packs.find(({ skills }) => skills.includes(skill))?.id;
 
 /** Finds a question that was asked before, as it is now. Null when this copy of the app does not hold it. */

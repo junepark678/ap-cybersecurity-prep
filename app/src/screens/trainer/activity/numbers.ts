@@ -1,6 +1,6 @@
 // The numbers of Progress and of a skill's page: what is counted, and what may be said about it (ADR 0010, C48).
 // Everything here comes from the two periods of `periodsOf`, so every number on the page is about the same weeks.
-import type { Band, Difficulty, Program, TrainerIndex } from '../../../trainer/types';
+import type { Band, Difficulty, Program, SkillState, TrainerIndex } from '../../../trainer/types';
 import { daysBetween, midnight, shiftDay } from '../skills/days';
 import type { Answered, History } from '../skills/history';
 
@@ -16,6 +16,9 @@ const VAGUE = 0.12;
 /** A question that took this long was left lying: `ms` stops there. */
 const LAID_ASIDE = 300_000;
 const BREAK_DAYS = 7;
+/** How many weak skills are named, and how many that take longer than the test gives. */
+const WEAK = 4;
+export const SLOW = 3;
 export const LEVELS: readonly Difficulty[] = ['e', 'm', 'h'];
 /** The seconds a test gives for one question: the length of a part of it by its number of questions. For Calculus, the part without a calculator. */
 export const TEST_SECONDS: Record<Program, number> = { cy: 80, bc: 128, 'sat-rw': 71, 'sat-math': 95 };
@@ -36,6 +39,7 @@ export interface Numbers {
   /** Answers of the later period to questions that were seen before. */
   again: number;
   change: Change;
+  /** The middle time of each program. With too few answers in the later period `now` is of both periods, and `before` is empty. */
   times: ({ program: Program } & Pair<Middle>)[];
   /** Skills that take longer than the test gives, the furthest over it first. */
   slow: { skill: string; ms: number; total: number; seconds: number }[];
@@ -119,6 +123,10 @@ function afterBreak(answers: readonly Answered[], before: History['before']): An
   });
 }
 
+/** The skills to work on, the weakest first: those with a strength that is not solid, and a wrong answer. A New one is not weak. */
+export const weakestOf = <T extends Pick<SkillState, 'band' | 'misses' | 'strength'>>(skills: readonly T[]): T[] =>
+  skills.filter(({ band, misses }) => misses && (band === 'shaky' || band === 'building')).sort((a, b) => a.strength - b.strength).slice(0, WEAK);
+
 /** The numbers of the skills that `inside` takes, or null when none of them has an answer in the last eight weeks. */
 export function numbersOf(history: History, index: TrainerIndex, inside: (skill: string) => boolean, now: number): Numbers | null {
   const programs = new Map(index.skills.map(({ id, program }) => [id, program]));
@@ -139,6 +147,12 @@ export function numbersOf(history: History, index: TrainerIndex, inside: (skill:
     for (const answer of fresh) { const name = key(answer), held = groups.get(name); if (held) held.push(answer); else groups.set(name, [answer]); }
     return groups;
   };
+  // While the later period has too few answers to tell a time, as on a new day, it is told from both: the days before
+  // are shown, and not set against themselves.
+  const timesOf = (answers: readonly Answered[]): Pair<Middle> => {
+    const halves = both(split(answers), middleOf);
+    return halves.now.ms === null ? { now: middleOf(answers), before: { ms: null, total: 0 } } : halves;
+  };
   const byLevel = of(({ d }) => d), byProgram = of(({ skill }) => programs.get(skill)!), bySkill = of(({ skill }) => skill);
   const asked = new Set(counted.filter(({ t }) => t >= start).map(({ skill }) => skill));
   const skills = index.skills.filter(({ id }) => asked.has(id)).map(({ id: skill }): SkillNumbers => {
@@ -152,7 +166,7 @@ export function numbersOf(history: History, index: TrainerIndex, inside: (skill:
     total: both(halves, countOf),
     again: counted.filter(({ first, t }) => !first && t >= periods.now).length,
     change: changeOf(halves, programs),
-    times: [...new Set(index.skills.map(({ program }) => program))].filter(program => byProgram.has(program)).map(program => ({ program, ...both(split(byProgram.get(program)!), middleOf) })),
+    times: [...new Set(index.skills.map(({ program }) => program))].filter(program => byProgram.has(program)).map(program => ({ program, ...timesOf(byProgram.get(program)!) })),
     slow: skills.flatMap(({ skill, time: { ms, total } }) => {
       const seconds = TEST_SECONDS[programs.get(skill)!];
       // By the whole seconds that the page shows: 71.4 against 71 would read "71 seconds, not 71".

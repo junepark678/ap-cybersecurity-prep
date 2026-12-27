@@ -99,7 +99,7 @@ Fourteen days, the last of them today, so no record is dated in the future. The 
 Of the runs:
 
 - No physical phone was used: the emulator only. The app was not tried on the user's own phone.
-- The fortnight ran on development builds, because a release build of the phone app cannot be driven by a script at this speed. A development build normally holds a sample bank of 64 questions; the one that counts here was built with the release's bank.
+- The fortnight ran on development builds, because we thought that a release build of the phone app could not be driven by a script at this speed. On an emulator of the kind userdebug it can (#713). A development build normally holds a sample bank of 64 questions; the one that counts here was built with the release's bank.
 - On the desktop, times taken outside the page, such as a file's modification time, stayed real during the fortnight.
 - The desktop app has a listening socket and a connection on 127.0.0.1 while the script drives it. They belong to the automation. Under `strace`, a start without it and a set of answers made no internet socket, connection or send.
 - The sockets were sampled at intervals, which can miss a very short connection. The phone app has no permission to open one, and the desktop container has no network but loopback.

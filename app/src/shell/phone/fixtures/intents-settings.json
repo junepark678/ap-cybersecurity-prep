@@ -1,0 +1,18 @@
+[
+ {"type": "at", "page": "sync", "skill": null, "serial": 5, "trap": null, "over": false},
+ {"type": "at", "page": "read", "skill": null, "serial": 6, "trap": null, "over": false},
+ {"type": "placement", "program": "sat-rw"},
+ {"type": "sync", "act": "choose"},
+ {"type": "sync", "act": "accept"},
+ {"type": "sync", "act": "stop"},
+ {"type": "sync", "act": "write"},
+ {"type": "sync", "act": "retry"},
+ {"type": "rename", "name": "Pocket"},
+ {"type": "star", "skill": "sat-rw-boundaries", "on": true},
+ {"type": "unflag", "item": "x-fxtrainer-001"},
+ {"type": "reset", "scope": "all"},
+ {"type": "reset", "scope": "sat-rw-boundaries"},
+ {"type": "read", "what": "sync"},
+ {"type": "read", "what": "rust/12"},
+ {"type": "read", "what": "licences"}
+]

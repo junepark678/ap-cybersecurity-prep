@@ -7,7 +7,7 @@ import { setText } from '../../../text/trainer-set';
 import { startText } from '../../../text/trainer-start';
 import type { NextUp, SetChoice } from '../../../trainer/next-up';
 import type { OpenSet, TrainerIndex } from '../../../trainer/types';
-import { Button, Notice, Page } from '../layout';
+import { Button, Page } from '../layout';
 import { useLate, useSetView } from '../set/hooks';
 import { SetScreen, type SetScreenProps } from '../set/SetScreen';
 import { isEverything } from '../start/next';
@@ -23,7 +23,7 @@ export interface NextUpPageProps {
   choice: SetChoice;
   words: string;
   notice?: ComponentChildren;
-  /** What needs no attention. It stands over the first question of a visit only. */
+  /** What needs no attention. It stands under the first question of a visit only. */
   news?: ComponentChildren;
   /** "12 today, 9 right". */
   today: () => string;
@@ -46,7 +46,7 @@ const otherWords = ({ plan }: OpenSet, index: TrainerIndex): string => plan.mode
   : plan.mode === 'placement' ? nextText.other.placement
   // "Practise these 4" on Progress: no one skill names it.
   : plan.skills.length > 1 ? fill(nextText.other.skills, { count: plan.skills.length })
-  : fill(nextText.other.skill, { skill: index.skills.find(({ id }) => id === plan.skills[0])?.title ?? '' });
+  : index.skills.find(({ id }) => id === plan.skills[0])?.title ?? '';
 
 /** Start with Next up on: the next question itself, and after each answer the one after it. */
 export function NextUpPage({ nextUp, index, pack, items, choice: given, words: name, notice, news, today, empty, switched, quiet, onFlag, onTrap, onChoose, onSwitchOff, onOther, onSettings }: NextUpPageProps) {
@@ -79,7 +79,7 @@ export function NextUpPage({ nextUp, index, pack, items, choice: given, words: n
   const said = <>
     {notice}
     {question === opened.current ? news : null}
-    {other ? <Notice icon="check" action={startText.resume} onAction={onOther}>{otherWords(other, index)}</Notice> : null}
+    {other ? <Button onClick={onOther}>{fill(nextText.goOn, { what: otherWords(other, index) })}</Button> : null}
   </>;
   if (piece) return <PiecePage key={piece.skill} nextUp={nextUp} piece={piece} index={index} pack={pack} quiet={quiet && opened.current === null} bar={bar} notice={said} />;
   // The choice ran dry, and not the bank: the way out is another choice.

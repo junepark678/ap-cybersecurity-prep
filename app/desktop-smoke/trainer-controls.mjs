@@ -1,6 +1,7 @@
-// The controls that the two-device proof presses, by role and accessible name, in one place: a screen that changes is
-// taken care of here. The words are the app's own (app/src/text/). Some belong to pages that not every build has, such
-// as the Next up switch and the grid of skills; the functions below say what they found.
+// The controls of the desktop's Trainer that the two-device proof presses, by role and accessible name, in one place: a
+// screen that changes is taken care of here. The words are the app's own (app/src/text/), and where they changed also those
+// of 0.1.0-29971768, which learners have. The phone's pages are native
+// and are driven by e2e-android/app.mjs.
 
 export const NAMES = {
   openTrainer: /^Open the Trainer$/,
@@ -8,7 +9,7 @@ export const NAMES = {
   leave: /^Leave$/,
   check: /^Check$/,
   dontKnow: /^I don.t know$/,
-  goOn: /^(Next|Finish)$|^Next up: /,
+  goOn: /^(Next|Finish)$|^Next(?: up)?: /,
   skip: /^Skip/,
   resume: /^Continue, /,
   startTimed: /^Start \d+ minutes/,
@@ -18,14 +19,10 @@ export const NAMES = {
   nextUp: /^Next up$/,
   choose: /^What is asked: |^Choose skills$/,
   allSkills: /^All skills$/,
-  practiseChosen: /^Practise (all skills|\d+ skills?)$/,
-  practiseOne: /^Practise this skill$/,
-  activity: /^(Activity|Progress)$/,
-  showAll: /^Show all \d+$/,
-  exportTitle: /^Your answers as a file$/,
+  practiseChosen: /^Practi[cs]e (all skills|\d+ skills?)$/,
 };
 
-/** Runs in the page of either app, before the body that uses it. */
+/** Runs in the page, before the body that uses it. The phone's web view has it too, for what is no control. */
 export const PAGE = `
 const NAMES = {${Object.entries(NAMES).map(([name, words]) => `${name}: ${words}`).join(', ')}};
 const wait = ms => new Promise(done => setTimeout(done, ms));

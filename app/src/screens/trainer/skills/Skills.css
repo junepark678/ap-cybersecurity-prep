@@ -18,9 +18,9 @@
 
   /* The list. */
   .SkillsPage__about { display: grid; justify-items: start; gap: var(--trainer-space-2); }
-  .ProgramFilter { display: flex; flex-wrap: wrap; gap: 8px; min-width: 0; max-width: var(--trainer-measure); margin: 0; padding: 0; border: 0; }
+  .ProgramFilter { display: flex; flex-wrap: wrap; gap: 8px; min-width: 0; margin: 0; padding: 0; border: 0; }
   .ProgramFilter legend { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
-  .ProgramFilter__option { position: relative; display: flex; align-items: center; justify-content: center; min-width: var(--trainer-touch); min-height: var(--trainer-touch); padding: 0 14px;
+  .ProgramFilter__option { position: relative; display: flex; align-items: center; justify-content: center; min-width: var(--trainer-touch); min-height: var(--trainer-touch); padding: 0 12px;
     border: 1px solid var(--trainer-edge-ink); border-radius: var(--trainer-radius-small); cursor: pointer; }
   .ProgramFilter__option input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: inherit; }
   .ProgramFilter__option:has(:checked) { border-color: var(--colour-accent); background: var(--trainer-soft); font-weight: var(--weight-medium); }
@@ -56,6 +56,7 @@
   .SkillPage__place { color: var(--trainer-ink-quiet); }
   .SkillPage__band { display: flex; align-items: center; gap: 10px; font-size: var(--trainer-lead); font-weight: var(--weight-medium); line-height: var(--trainer-lead-line); }
   .SkillPage__band .BandMark { width: 24px; height: 24px; }
+  .SkillPage__buttons { display: flex; flex-wrap: wrap; gap: 12px; }
   .SkillPage__answers { max-width: var(--trainer-measure); padding-top: var(--trainer-space-3); }
   .SkillPage__answers h2 { margin-bottom: var(--trainer-space-1); }
   .SkillPage__earlier { padding-top: 11px; border-top: 1px solid var(--trainer-rule); color: var(--trainer-ink-quiet); }
@@ -85,16 +86,7 @@
     .ProgramFilter__option:not(:has(:checked)):hover { background: var(--trainer-quiet); }
   }
 
-  /* As on Start: away from the thumb, the action comes before what may be a long list. `useWide` moves it there. */
-  @media (min-width: 720px), (max-height: 480px) {
-    .SkillPage .TrainerPage__body { display: contents; }
-    .SkillPage__state { padding: var(--trainer-space-2) 0 var(--trainer-space-3); }
-    .SkillPage .TrainerPage__action { padding: 0; }
-  }
   @media (min-width: 720px) {
-    /* All five on one line of the measure. */
-    .ProgramFilter { gap: 6px; }
-    .ProgramFilter__option { padding: 0 8px; }
     .SkillRow { grid-template-columns: 20px minmax(0, 1fr) 4.5rem 5.5rem; min-height: var(--trainer-touch); }
     .SkillRow .BandMark, .SkillRow__title, .SkillRow__band, .SkillRow__band:last-child, .SkillRow__due { grid-row: 1; align-self: center; }
     .SkillRow__band { text-align: left; }
@@ -105,23 +97,20 @@
     .TrainerSub .TrainerPage__header > .TrainerCorner { margin: 0 -12px 0 -48px; }
   }
   @media (min-width: 1200px) and (min-height: 481px) {
-    .SkillsPage .TrainerPage__header { max-width: calc(18rem + 64px + 38rem); }
-    .SkillsPage .TrainerPage__body { display: grid; grid-template-columns: 18rem minmax(0, 38rem); column-gap: 64px; }
+    .SkillsPage .TrainerPage__header { max-width: calc(20rem + 64px + 38rem); }
+    .SkillsPage .TrainerPage__body { display: grid; grid-template-columns: 20rem minmax(0, 38rem); column-gap: 64px; }
     .SkillsPage__about { align-content: start; }
-    .SkillsPage .ProgramFilter { flex-direction: column; gap: 8px; width: 100%; }
-    .SkillsPage .ProgramFilter__option { justify-content: flex-start; padding: 0 14px; }
     .SkillsPage .BandCounts { flex-direction: column; }
     .SkillsPage section { max-width: none; }
     .SkillsPage section:first-child { padding-top: 0; }
 
-    .SkillPage { display: grid; grid-template: auto auto auto auto 1fr / minmax(0, 27rem) minmax(0, 27rem); column-gap: 64px; align-items: start; }
-    .SkillPage :is(.TrainerPage__header, .TrainerPage__notice) { grid-column: 1 / -1; }
+    .SkillPage .TrainerPage__body { display: grid; grid-template: auto 1fr / minmax(0, 27rem) minmax(0, 27rem); column-gap: 64px; }
     /* The star belongs to the name, not to the answers it would stand over. */
     .SkillPage .TrainerPage__header { flex-wrap: nowrap; }
     .Trainer .SkillPage .TrainerPage__title { flex: 0 1 auto; }
     .SkillPage .TrainerPage__trailing { margin-left: 0; }
-    .SkillPage__state, .SkillPage .TrainerPage__action, .SkillPage__numbers { grid-column: 1; }
-    .SkillPage__answers { grid-area: 3 / 2 / 6 / 3; padding-top: var(--trainer-space-2); }
+    .SkillPage__state, .SkillPage__numbers { grid-column: 1; }
+    .SkillPage__answers { grid-area: 1 / 2 / 3 / 3; padding-top: 0; }
   }
 
   @media (forced-colors: active) {

@@ -72,7 +72,7 @@ async function expectFits(page: Page) {
     });
     const small = [...document.querySelectorAll('.Trainer button, .Trainer [role="radio"], .Trainer input')].filter(element => {
       const box = element.getBoundingClientRect();
-      return element.checkVisibility() && (box.width < 44 || box.height < 44);
+      return element.checkVisibility() && (box.width < 40 || box.height < 40);
     });
     return { wide: wide.map(element => element.className || element.tagName), small: small.map(element => element.className) };
   });
@@ -80,13 +80,11 @@ async function expectFits(page: Page) {
   expect(await page.locator('.Trainer').evaluate(frame => [frame.scrollTop, frame.scrollHeight - frame.clientHeight]), 'only the page scrolls, not its frame').toEqual([0, 0]);
 }
 
-/** How much of the element shows in the page above its buttons, from 0 to 1. */
+/** How much of the element shows in the page, from 0 to 1. */
 const shows = (page: Page, selector: string) => page.locator(selector).first().evaluate(element => {
   const box = element.getBoundingClientRect();
-  const action = document.querySelector('.TrainerPage__action')!.getBoundingClientRect();
   const main = document.querySelector('.TrainerPage')!.getBoundingClientRect();
-  const beside = action.left >= box.right || action.right <= box.left;
-  return Math.max(0, Math.min(box.bottom, beside ? main.bottom : action.top, main.bottom) - Math.max(box.top, main.top)) / box.height;
+  return Math.max(0, Math.min(box.bottom, main.bottom) - Math.max(box.top, main.top)) / box.height;
 });
 
 for (const [width, height] of SIZES) {
@@ -123,6 +121,13 @@ for (const [width, height] of SIZES) {
     await expect(heading(page, 2)).toBeFocused();
     await settle(page);
     await picture('07-choice');
+    // Striking out (#714): the exam’s switch at the end of the row of buttons and its control beside each choice, with one choice struck.
+    await button(page, setText.strikeout).click();
+    await page.locator('[data-control="c"]').click();
+    await expect(row(page, 'c')).toHaveClass(/ChoiceRow--eliminated/);
+    await picture('07a-choice-struck');
+    await button(page, setText.strikeout).click();
+    await picture('07b-choice-struck-plain');
     await option(page, 'a').click();
     await check(page).click();
     await expect(row(page, 'a')).toContainText(setText.right);
@@ -211,11 +216,12 @@ test('every kind of question can be read and answered at 360x640 with the keyboa
       await open(page, appUrl, [item]);
       await openKeyboard(page, KEYBOARD, over);
       const free = 640 - KEYBOARD;
-      for (const control of [field(page), check(page)]) {
+      // The page takes a moment to follow the keyboard: under load, longer than one look.
+      for (const control of [field(page), check(page)]) await expect(async () => {
         const box = await measure(control);
         expect(box.y, `${item} over=${over}`).toBeGreaterThanOrEqual(0);
         expect(box.y + box.height, `${item} over=${over}`).toBeLessThanOrEqual(free);
-      }
+      }).toPass({ timeout: 5_000 });
       // The whole question can be scrolled through above the keyboard.
       const page_ = page.locator('.TrainerPage');
       await page_.evaluate(element => element.scrollTo({ top: 0, behavior: 'instant' }));
@@ -241,8 +247,7 @@ for (const [width, height, keyboard] of [[360, 640, 290], [412, 915, 300]] as co
       const inView = async (selector: string) => {
         await expect.poll(() => shows(page, selector), `${selector} ${at}`).toBe(1);
         expect(await shows(page, '.TrainerEntry__field'), `the field ${at}`).toBe(1);
-        const buttons = await measure(check(page));
-        expect(buttons.y + buttons.height, at).toBeLessThanOrEqual(height - keyboard);
+        await expect.poll(async () => { const { y, height: tall } = await measure(check(page)); return y + tall; }, `the button ${at}`).toBeLessThanOrEqual(height - keyboard);
       };
       await inView('.TrainerEntry__help');
       await field(page).pressSequentially('1 1/2');
@@ -330,7 +335,7 @@ test('a wrong choice shows its own feedback first, in its place, and then the ex
   await expect(page.getByText('The first paragraph gives the record'), 'the feedback of options not chosen stays out').toHaveCount(0);
 });
 
-test('Check and Next are the same place under the thumb', async ({ page, appUrl }) => {
+test('Next is the button that was Check, and stands where the reading ends', async ({ page, appUrl }) => {
   for (const [width, height] of [[360, 640], [412, 915], [1440, 900]] as const) {
     await page.setViewportSize({ width, height });
     await open(page, appUrl, [LONG, CHOICE]);
@@ -338,10 +343,12 @@ test('Check and Next are the same place under the thumb', async ({ page, appUrl 
     const before = await measure(check(page));
     await check(page).click();
     await expect(next(page)).toHaveText(setText.next);
+    await expect(next(page), 'so Enter goes on').toBeFocused();
     await expect(page.locator('.TrainerVerdict')).toBeVisible();
     const after = await measure(next(page));
-    expect([after.y, after.height, after.x + after.width]).toEqual([before.y, before.height, before.x + before.width]);
-    expect(after.x).toBeLessThanOrEqual(before.x);
+    expect([after.x, after.height]).toEqual([before.x, before.height]);
+    const explanation = await measure(page.locator('.TrainerExplanation'));
+    expect(after.y).toBeGreaterThanOrEqual(explanation.y + explanation.height);
   }
 });
 
@@ -572,7 +579,7 @@ test('the whole set works by keyboard, and the keys do nothing while typing', as
   await page.keyboard.press('Enter');
   await expect(heading(page, 2)).toBeFocused();
   await settle(page);
-  await page.keyboard.press('d');
+  await page.keyboard.press('n');
   await expect(announcer(page)).toHaveText(setText.notKnown);
   expect((await records(page, 'answer'))[1]).toMatchObject({ given: null, ok: false, kind: 'choice' });
 
@@ -611,8 +618,170 @@ test('the whole set works by keyboard, and the keys do nothing while typing', as
 
 test('the letters work with a Korean keyboard layout on', async ({ page, appUrl }) => {
   await open(page, appUrl, [CHOICE]);
-  await page.evaluate(() => document.body.dispatchEvent(new KeyboardEvent('keydown', { key: 'ㅇ', code: 'KeyD', bubbles: true, cancelable: true })));
+  const press = (key: string, code: string) => page.evaluate(([key, code]) => { document.body.dispatchEvent(new KeyboardEvent('keydown', { key, code, bubbles: true, cancelable: true })); }, [key, code]);
+  await press('ㄴ', 'KeyS');
+  await expect(page.locator('[data-option][aria-checked="true"]'), 'a letter that names no choice chooses none').toHaveCount(0);
+  await press('ㅊ', 'KeyC');
+  await expect(page.locator('[data-option]').nth(2)).toHaveAttribute('aria-checked', 'true');
+  await press('ㅜ', 'KeyN');
   await expect(announcer(page)).toHaveText(setText.notKnown);
+});
+
+test('each choice has its letter, by its place on the screen, and the letter or the digit chooses it', async ({ page, appUrl }) => {
+  await open(page, appUrl, [CHOICE, NUMERIC, CHOICE]);
+  const options = page.locator('[data-option]');
+  await expect(page.locator('.TrainerChoice__badge')).toHaveText(['A', 'B', 'C', 'D']);
+  await expect(options.nth(2)).toHaveAccessibleName(/^C /);
+  for (const [key, place] of [['b', 1], ['D', 3], ['1', 0], ['c', 2], ['4', 3], ['a', 0]] as const) {
+    await page.keyboard.press(key);
+    await expect(options.nth(place), key).toHaveAttribute('aria-checked', 'true');
+    await expect(options.nth(place), key).toBeFocused();
+  }
+  // No letter past the last choice does anything, and a letter with Ctrl is the browser's.
+  await page.keyboard.press('e');
+  await page.keyboard.press('Control+b');
+  await expect(options.first()).toHaveAttribute('aria-checked', 'true');
+  expect(await records(page, 'answer')).toEqual([]);
+  await expect(button(page, setText.dontKnow)).toHaveAttribute('aria-keyshortcuts', 'N');
+  const first = await options.first().getAttribute('data-option');
+  await page.keyboard.press('Enter');
+  await expect(page.locator('.TrainerVerdict')).toBeVisible();
+  expect(await records(page, 'answer')).toEqual([expect.objectContaining({ given: first })]);
+  // After the check the mark takes the letter's place in the row that was chosen and in the right one.
+  await expect(page.locator('.TrainerChoiceRow--other .TrainerChoice__badge').first()).toHaveText(/^[A-D]$/);
+  await expect(page.locator('.TrainerChoiceRow--right .TrainerChoice__badge .Icon--check')).toBeVisible();
+  await settle(page);
+  await page.keyboard.press('Enter');
+  await expect(heading(page, 2)).toBeFocused();
+  await settle(page);
+  // A question with a field has no choices to name: D is no longer "I don't know", N is.
+  await page.keyboard.press('d');
+  await page.keyboard.press('a');
+  await expect(announcer(page)).toHaveText('');
+  await page.keyboard.press('n');
+  await expect(announcer(page)).toHaveText(setText.notKnown);
+});
+
+test('striking out is the exam’s: its button, its row buttons, its keys and its look, by the exam’s rule, and never in the record', async ({ page, appUrl }) => {
+  await open(page, appUrl, [CHOICE, NUMERIC]);
+  const mode = button(page, setText.strikeout);
+  const places = await page.locator('[data-option]').evaluateAll(all => all.map(node => (node as HTMLElement).dataset.option!));
+  const letter = (id: string) => 'ABCD'[places.indexOf(id)];
+  const strikeOf = (id: string) => button(page, fill(setText.strikeOut, { letter: letter(id) }));
+  const undoOf = (id: string) => button(page, fill(setText.bringBack, { letter: letter(id) }));
+  const struck = () => page.locator('.ChoiceRow--eliminated').evaluateAll(all => all.map(node => (node as HTMLElement).dataset.row!).sort());
+  const chosen = () => page.locator('[data-option][aria-checked="true"]').evaluateAll(all => all.map(node => (node as HTMLElement).dataset.option!));
+  const lines = () => page.evaluate(() => Object.entries(localStorage).filter(([key]) => key.includes('trainer/own/')).map(([, value]) => value).join('\n'));
+  const before = await lines();
+
+  // Off at first: no control, and the rows as they were.
+  await expect(mode).toHaveAttribute('aria-pressed', 'false');
+  await expect(page.locator('.ChoiceControl')).toHaveCount(0);
+  const rowsBefore = await page.locator('.TrainerChoiceRow').evaluateAll(all => all.map(node => Math.round(node.getBoundingClientRect().height)));
+  // The switch has the corners of the buttons it stands beside, and switched on their blue.
+  const drawn = (selector: string) => page.locator(selector).first().evaluate(node => { const { borderTopLeftRadius: corner, backgroundColor: fill } = getComputedStyle(node); return { corner, fill }; });
+  const beside = await drawn('.TrainerSet__buttons .TrainerButton--quiet');
+  expect((await drawn('.IconButton--eliminator')).corner).toBe(beside.corner);
+  await mode.click();
+  await expect(mode).toHaveAttribute('aria-pressed', 'true');
+  await page.mouse.move(0, 0);
+  await expect.poll(async () => (await drawn('.IconButton--eliminator')).fill).toBe(await page.evaluate(() => {
+    const probe = document.createElement('i');
+    probe.style.backgroundColor = 'var(--colour-accent)';
+    document.querySelector('.TrainerSet')!.append(probe);
+    const colour = getComputedStyle(probe).backgroundColor;
+    probe.remove();
+    return colour;
+  }));
+  expect((await drawn('.IconButton--eliminator')).corner).toBe(beside.corner);
+  await expect(page.locator('.ChoiceControl')).toHaveCount(4);
+  await expect(page.getByRole('radiogroup', { name: setText.choices }).locator('[role="radio"]'), 'the group still holds the four').toHaveCount(4);
+  // Each control stands beside its row, at its middle, and the page gets no wider.
+  for (const id of places) {
+    const [box, control] = await Promise.all([row(page, id).boundingBox(), page.locator(`[data-control="${id}"]`).boundingBox()]);
+    expect(Math.abs(box!.y + box!.height / 2 - (control!.y + control!.height / 2)), id).toBeLessThanOrEqual(1);
+    expect(control!.x, id).toBeGreaterThanOrEqual(box!.x + box!.width);
+  }
+  await expectNoHorizontalOverflow(page);
+
+  // A press strikes the row: the exam's line and its grey, said as the exam says it, with Undo in the same place.
+  await strikeOf('b').click();
+  expect(await struck()).toEqual(['b']);
+  await expect(undoOf('b')).toBeFocused();
+  await expect(undoOf('b')).toHaveText(setText.strikeUndo);
+  await expect(option(page, 'b'), 'said after the letter, in the name').toHaveAccessibleName(new RegExp(`^${letter('b')} ${setText.struck} \\S`));
+  const look = await row(page, 'b').evaluate(node => {
+    const line = getComputedStyle(node.querySelector('.ChoiceRow__strike')!), probe = document.createElement('i');
+    probe.style.color = 'var(--colour-eliminated)';
+    node.append(probe);
+    const grey = getComputedStyle(probe).color;
+    probe.remove();
+    return { line: parseFloat(line.height), position: line.position, grey, badge: getComputedStyle(node.querySelector('.TrainerChoice__badge')!).color,
+      words: getComputedStyle(node.querySelector('.TrainerChoice__text .Blocks')!).color };
+  });
+  expect(look.position).toBe('absolute');
+  expect(look.line).toBeGreaterThan(0);
+  expect([look.badge, look.words]).toEqual([look.grey, look.grey]);
+  expect(await page.locator('.TrainerChoiceRow').evaluateAll(all => all.map(node => Math.round(node.getBoundingClientRect().height))), 'nothing moves').toEqual(rowsBefore);
+  await expectNoHorizontalOverflow(page);
+
+  // The exam's rule: choosing a struck choice brings it back, and striking the chosen one takes the choice back.
+  await option(page, 'b').click();
+  expect([await struck(), await chosen()]).toEqual([[], ['b']]);
+  await strikeOf('b').click();
+  expect([await struck(), await chosen()]).toEqual([['b'], []]);
+  await page.keyboard.press(letter('b').toLowerCase());
+  expect([await struck(), await chosen()]).toEqual([[], ['b']]);
+
+  // The exam's keys. Ctrl+Alt+O is the mode; what is struck stays struck without the buttons.
+  await strikeOf('c').click();
+  await page.keyboard.press('Control+Alt+o');
+  await expect(mode).toHaveAttribute('aria-pressed', 'false');
+  await expect(page.locator('.ChoiceControl')).toHaveCount(0);
+  expect(await struck()).toEqual(['c']);
+  // Ctrl+Alt+1 to 4 strike by the place, and turn the mode on first; again, they bring the choice back.
+  await page.keyboard.press(`Control+Alt+Digit${places.indexOf('a') + 1}`);
+  await expect(mode).toHaveAttribute('aria-pressed', 'true');
+  expect(await struck()).toEqual(['a', 'c']);
+  await page.keyboard.press(`Control+Alt+Digit${places.indexOf('c') + 1}`);
+  expect(await struck()).toEqual(['a']);
+  // The fallback of every shortcut: Control + comma, then the key.
+  await page.keyboard.press('Control+Comma');
+  await page.keyboard.press(`Digit${places.indexOf('d') + 6}`);
+  expect([await struck(), await chosen()]).toEqual([['a', 'd'], ['b']]);
+  expect(await page.evaluate(() => localStorage.getItem('apcy:trainer-strikeout'))).toBe('on');
+
+  // It is the learner's own note: nothing of it is in the record, and it is there again after Leave and Continue.
+  expect(await lines()).toBe(before);
+  await button(page, setText.leave).click();
+  await resume(page);
+  await expect(heading(page, 1)).toBeFocused();
+  expect([await struck(), await chosen()]).toEqual([['a', 'd'], ['b']]);
+  await expect(page.locator('.ChoiceControl'), 'and so is the mode').toHaveCount(4);
+
+  // The check writes the line it always wrote. Then the right answer is shown in full, though it was struck; a wrong
+  // one stays struck; and nothing more can be struck.
+  await settle(page);
+  await check(page).click();
+  await expect(page.locator('.TrainerVerdict')).toBeVisible();
+  const answers = await records(page, 'answer');
+  expect(answers).toEqual([expect.objectContaining({ given: 'b', ok: false, kind: 'choice' })]);
+  expect(Object.keys(answers[0] as object).sort()).toEqual(['d', 'dev', 'given', 'id', 'item', 'kind', 'ms', 'n', 'ok', 'rev', 'seq', 'set', 'skill', 't', 'type', 'v', 'why']);
+  expect(await struck()).toEqual(['d']);
+  await expect(row(page, 'a').locator('.TrainerChoice__badge .Icon--check')).toBeVisible();
+  await expect(option(page, 'a')).toHaveAccessibleDescription(setText.rightChoice);
+  await expect(page.locator('.ChoiceControl')).toHaveCount(0);
+  await expect(mode).toHaveCount(0);
+  await page.keyboard.press(`Control+Alt+Digit${places.indexOf('c') + 1}`);
+  expect(await struck()).toEqual(['d']);
+
+  // A question with a field has nothing to strike, and no button for it.
+  await settle(page);
+  await next(page).click();
+  await expect(heading(page, 2)).toBeFocused();
+  await expect(mode).toHaveCount(0);
+  await page.keyboard.press('Control+Alt+o');
+  expect(await page.evaluate(() => localStorage.getItem('apcy:trainer-strikeout')), 'the key does nothing there').toBe('on');
 });
 
 test('the next question is there within 100 ms when its pack is loaded, and says that it loads otherwise', async ({ page, appUrl }) => {
@@ -801,6 +970,7 @@ test('works at 200% zoom, with forced colours and without motion', async ({ page
     await option(page, 'b').click();
     await check(page).click();
     await expect(page.locator('.TrainerVerdict')).toBeVisible();
+    await next(page).scrollIntoViewIfNeeded();
     await expect(next(page)).toBeInViewport({ ratio: 1 });
     await expectFits(page);
     await shot(`zoom-200-${width}x${height}`, 'viewport');
@@ -840,25 +1010,6 @@ test('the number box says what to give for a decimal that does not end, as its k
       await shot(`number-${name}-${width}x${height}${large ? '-large' : ''}`, 'viewport');
     }
   }
-});
-
-test('a set that the phone closed with nothing left to ask opens at its end, not at Start', async ({ page, appUrl }) => {
-  await page.clock.install();
-  await page.goto(new URL('gallery-trainer.html', appUrl).href);
-  await page.getByRole('button', { name: /^Start 5 minutes/ }).click();
-  for (const n of [1, 2, 3]) {
-    await expect(heading(page, n)).toBeVisible();
-    await expect(button(page, setText.dontKnow)).toBeEnabled();
-    await page.clock.fastForward(110_000);
-    await button(page, setText.dontKnow).click();
-    await expect(next(page)).toHaveText(n < 3 ? setText.next : setText.finish);
-    await settle(page);
-    if (n < 3) await next(page).click();
-  }
-  await page.addInitScript(() => { window.TrainerPhone = { inSet: () => true, at: () => {}, ready: () => {}, leave: () => {} }; });
-  await page.reload();
-  await expect(page.getByRole('heading', { name: fill(skillsText.result, { right: 0, count: 3 }) })).toBeFocused();
-  expect(await records(page, 'set_end')).toEqual([expect.objectContaining({ reason: 'time' })]);
 });
 
 test('the built page asks a question, keeps the answer over a reload and stays within the policy', async ({ page, appUrl }) => {

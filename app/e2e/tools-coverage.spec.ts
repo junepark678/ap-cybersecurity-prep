@@ -33,7 +33,7 @@ test('the three highlight colours and the single reversible underline survive Sa
   const mark = stem.locator('mark');
   // DEC-48 and DEC-49 specify the resting fills and the edge that the underline replaces.
   await checkRequirement('UI-ANN-15', async () => {
-    await expect(swatch).toHaveAccessibleName('Highlight colour: Yellow');
+    await expect(swatch).toHaveAccessibleName('Highlight color: Yellow');
     await expect(underline).toHaveAttribute('aria-pressed', 'false');
     for (const [colour, fill, underlined, previous] of [
       ['Yellow', 'rgb(250, 230, 152)', false, 'Yellow'],

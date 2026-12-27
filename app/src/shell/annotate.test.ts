@@ -169,6 +169,6 @@ describe('the annotate tool in a Section I sitting', () => {
     expect(sheet()).not.toBeNull();
     expect(sheet()!.querySelector('[role="menu"]')).toBeNull();
     expect(document.activeElement).toBe(swatch);
-    expect(swatch.getAttribute('aria-label')).toBe('Highlight colour: Yellow');
+    expect(swatch.getAttribute('aria-label')).toBe('Highlight color: Yellow');
   });
 });

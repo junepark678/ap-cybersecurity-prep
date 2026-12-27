@@ -18,13 +18,14 @@ import { openEventLog } from '../trainer/log';
 import { foldLearner } from '../trainer/model';
 import { createBank, type Bank } from '../trainer/packs';
 import { programsWithQuestions } from '../trainer/picker';
-import { hasPrefs, latestPrefs, type NewPrefs } from '../trainer/prefs';
+import { hasPrefs, type NewPrefs } from '../trainer/prefs';
 import { createNextUp, type NextUp } from '../trainer/next-up';
 import type { Resumable, SetController, Step } from '../trainer/set';
 import { webPrivateStore } from '../trainer/store-web';
 import type { EventLog, FoldLearner, Program, SetPlan, TrainerIndex } from '../trainer/types';
 import { appVersion } from './version';
-import { bindPhone } from './trainer-android';
+import { mountPhone } from './phone/host';
+import { openPlacement } from './placement';
 import { bindBack, createTrainerNav, isDestination, type Place, type TrainerNav } from './trainer-nav';
 
 /** What the Trainer runs on. `pack` reads one skill's questions. */
@@ -314,15 +315,6 @@ async function startSet(sets: SetController, nav: TrainerNav, choice: Omit<SetPl
   nav.go('set');
 }
 
-/** Goes on with the open placement of that program, or begins one. A set with nothing left to ask ends as it is continued. */
-async function openPlacement({ sets, log }: TrainerBackend, program: Program): Promise<boolean> {
-  if (!sets) return false;
-  await sets.retry();
-  const plan = (await sets.resumable())?.plan;
-  if (plan?.mode === 'placement' && plan.program === program) return await sets.resume() || sets.view().phase === 'ended';
-  return sets.start({ mode: 'placement', minutes: latestPrefs(log.lines()).minutes, program, skills: [] });
-}
-
 /** Where the backend was given none. */
 const OWN_NOTE = choiceNote();
 
@@ -347,7 +339,6 @@ function Start({ backend, index, items, sets, nav, mocks, asked, quiet }: {
   const { next } = backend, choices = backend.choice ?? OWN_NOTE;
   const choice = currentChoice(log.lines(), choices, state, index);
   const [on, setOn] = useState(() => !!next?.device.on());
-  const [news, setNews] = useState(() => on && hasProgress(log.lines()) && next!.device.news());
   const [stays, setStays] = useState(false);
   /** Moved just now: the switch comes up again on the other page, and keeps the focus. */
   const switched = useRef(false);
@@ -418,7 +409,6 @@ function Start({ backend, index, items, sets, nav, mocks, asked, quiet }: {
     next!.device.set(to);
     if (left === 'set') return nav.go('set');
     switched.current = true;
-    setNews(false);
     setFailed(null);
     if (!to) setOpen(undefined);
     setOn(to);
@@ -463,8 +453,6 @@ function Start({ backend, index, items, sets, nav, mocks, asked, quiet }: {
         try {
           await save();
           await next!.up.open(nextSet(fold(log.lines(), index), index, log.lines(), choices));
-          // Who begins with it need not be told later that it is on.
-          next!.device.news();
           began.current = true;
           setVersion(value => value + 1);
         } catch { setFailed('changeFailed'); }
@@ -474,38 +462,27 @@ function Start({ backend, index, items, sets, nav, mocks, asked, quiet }: {
   }
   if (on) return <>{backend.device ? <Awake device={backend.device} /> : null}<NextUpPage nextUp={next!.up} index={index} pack={backend.pack} items={items} choice={nextSet(state, index, log.lines(), choices)} words={choiceWords(choice, index)}
     notice={<>{stays ? <Notice>{nextText.unsavedSwitch}</Notice> : null}{notice}</>}
-    news={news ? <Notice icon="check" action={nextText.newsOff} onAction={() => { void turn(false); }}>{nextText.news}</Notice> : added} today={() => todayWords(log.lines(), clock())} empty={emptyWords(state, index)} switched={switched.current} quiet={quiet && !began.current} onChoose={() => nav.go('choose')} onFlag={log.append.bind(log)} onTrap={(skill, trap) => nav.go(`trap/${skill}/${trap}`)}
+    news={added} today={() => todayWords(log.lines(), clock())} empty={emptyWords(state, index)} switched={switched.current} quiet={quiet && !began.current} onChoose={() => nav.go('choose')} onFlag={log.append.bind(log)} onTrap={(skill, trap) => nav.go(`trap/${skill}/${trap}`)}
     onSwitchOff={() => { void turn(false); }} onOther={() => go(resume)} onSettings={() => nav.go('settings')} /></>;
   return <StartScreen state={state} index={index} open={open} now={now} minutes={minutes} notice={notice} resuming={resuming}
     choice={choice} choiceWords={choiceWords(choice, index)} onChoose={() => nav.go('choose')} switched={switched.current} onSwitch={next ? () => { void turn(true); } : undefined}
     onMinutes={choose} onStart={() => go(start)} onContinue={() => go(resume)} onSettings={() => nav.go('settings')} />;
 }
 
-/** Draws the Trainer alone, as the phone app does (#543). */
+/** Draws the Trainer alone, as its own page does (#543). The phone app's screens are native: `phone/host.tsx` runs it there. */
 export function mountTrainer(element: HTMLElement): void {
   // Before anything is drawn: the effect that asks for it runs only after the first paint.
   void openForWindow();
+  // The phone app has native screens (#706): the page then only keeps the Trainer running and shows a document.
+  if (window.PhoneShell) return mountPhone(element, window.PhoneShell, openForWindow);
   const nav = createTrainerNav();
-  const phone = bindPhone(nav);
-  let again = !!phone?.inSet();
   async function open(): Promise<TrainerBackend> {
     const backend = await openForWindow();
-    // The system closed the app during a set, which the learner never left. It is on screen again, question and entry,
-    // unless they have gone to another page while it was waited for. One with nothing left to ask has ended with that,
-    // and the set screen leads to its end, as from Continue.
-    const { sets } = backend;
-    if (again && sets) {
-      const { done, here } = await staying(nav, async () => await sets.resume() || sets.view().phase === 'ended');
-      if (done && here) nav.go('set');
-      else if (done) void sets.setHidden(true);
-    }
-    again = false;
     // Start asks for the set to continue, too, and is drawn after that. So does Next up for its question, which may have
     // to wait for a pack that comes with the first look into the sync folder: the page then says so.
     const { next, index, log, choice } = backend, lines = log.lines(), state = index && backend.fold(lines, index);
-    const asks = !next?.device.on() || !state ? backend.sets?.resumable() : isNew(lines, state) && !next.up.waiting() ? null
-      : Promise.race([next.up.open(nextSet(state, index!, lines, choice ?? OWN_NOTE)), new Promise(done => { setTimeout(done, 1000); })]);
-    if (phone) void Promise.resolve(asks).then(() => requestAnimationFrame(() => requestAnimationFrame(() => phone.ready())));
+    if (!next?.device.on() || !state) void backend.sets?.resumable();
+    else if (!isNew(lines, state) || next.up.waiting()) void next.up.open(nextSet(state, index!, lines, choice ?? OWN_NOTE));
     return backend;
   }
   render(<TrainerHost nav={nav} open={open} />, element);

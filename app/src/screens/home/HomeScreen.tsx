@@ -318,7 +318,6 @@ export function HomeScreen(props: HomeProps) {
       <section class="Home__section Home__trainer" aria-labelledby="home-trainer">
         <div>
           <h2 class="Home__heading" id="home-trainer">{trainerText.area}</h2>
-          <p>{trainerText.homeLead}</p>
         </div>
         <Pill variant="primary" size="nav" disabled={props.busy} buttonRef={props.trainer.buttonRef} onClick={props.trainer.onOpen}>{trainerText.homeOpen}</Pill>
       </section>

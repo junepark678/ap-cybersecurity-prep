@@ -8,8 +8,6 @@ export interface SetSummary {
   /** One answer to each question, in the order asked. */
   answers: Answered[];
   moves: Move[];
-  /** A skill of the set is New after it. */
-  stillNew: boolean;
 }
 
 /** Below this a strength has not moved, whatever the last digits say. */
@@ -21,7 +19,7 @@ const LEAST = 1e-9;
  */
 export function summarise(lines: readonly Line[], index: TrainerIndex, { answers: all }: History, set: string): SetSummary {
   const answers = all.filter(({ answer, repeated }) => answer?.set === set && !repeated).sort((a, b) => a.answer!.n - b.answer!.n);
-  if (!answers.length) return { answers, moves: [], stillNew: false };
+  if (!answers.length) return { answers, moves: [] };
   const own = new Set(all.filter(({ answer }) => answer?.set === set).map(({ id }) => id));
   // Only an answer to a withdrawn question counts for nothing.
   const gave = new Set(answers.filter(({ voided }) => !voided).map(({ skill, ok }) => `${skill} ${ok}`));
@@ -30,11 +28,10 @@ export function summarise(lines: readonly Line[], index: TrainerIndex, { answers
   const before = foldLearner(until.filter(({ id }) => !own.has(id)), index).skills;
 
   const moves: Move[] = [];
-  let stillNew = false;
   for (const skill of new Set(answers.map(answer => answer.skill))) {
     const now = after.get(skill), was = before.get(skill);
     if (!now || !was) continue;
-    if (now.band === 'new') { stillNew = true; continue; }
+    if (now.band === 'new') continue;
     const by = now.strength - was.strength;
     if (was.band !== 'new' && Math.abs(by) < LEAST) continue;
     // The group's rate moves a strength too, and may take it the other way from all the learner did in the set.
@@ -42,5 +39,5 @@ export function summarise(lines: readonly Line[], index: TrainerIndex, { answers
     moves.push({ skill, band: now.band, changed: now.band !== was.band, up: was.band === 'new' ? null : by > 0 });
   }
   // A new word says more than a shift under the old one.
-  return { answers, moves: moves.sort((a, b) => Number(b.changed) - Number(a.changed)), stillNew };
+  return { answers, moves: moves.sort((a, b) => Number(b.changed) - Number(a.changed)) };
 }

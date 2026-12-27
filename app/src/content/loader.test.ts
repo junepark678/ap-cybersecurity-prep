@@ -220,7 +220,7 @@ describe('envelope checks', () => {
   it('refuses a catalogue that miscounts the questions', async () => {
     const error = await attempt(questionsFile, { ...entry, question_count: 99 });
     expect(error.code).toBe('catalogue-count');
-    expect(error.message).toBe('The catalogue lists 99 questions for smp-min, but the exam holds 3.');
+    expect(error.message).toBe('The catalog lists 99 questions for smp-min, but the exam holds 3.');
   });
 
   it('forgets a registration it refused, so a retry reports the real fault and not a duplicate', async () => {

@@ -10,7 +10,6 @@ import android.provider.DocumentsContract.Document
 import android.provider.Settings
 import android.system.ErrnoException
 import android.system.OsConstants
-import android.view.WindowManager
 import android.webkit.MimeTypeMap
 import android.webkit.WebView
 import androidx.activity.result.ActivityResult
@@ -313,9 +312,9 @@ class FolderPlugin(private val activity: Activity) : Plugin(activity) {
   @Command
   fun keepAwake(invoke: Invoke) {
     val on = invoke.parseArgs(AwakeArgs::class.java).on
+    // Not `activity.window`: the plugin keeps the window the app began with, and Android may have made another since.
     activity.runOnUiThread {
-      val flag = WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON
-      if (on) activity.window.addFlags(flag) else activity.window.clearFlags(flag)
+      MainActivity.keepAwake(on)
       invoke.resolve(JSObject())
     }
   }

@@ -1,4 +1,5 @@
 import type { ComponentChildren, Ref } from 'preact';
+import { Icon } from './Icon';
 
 /** Keys that move focus inside the choice group, and the keys that choose the focused choice (DEC-33). */
 export type GroupKey = 'ArrowDown' | 'ArrowRight' | 'ArrowUp' | 'ArrowLeft' | 'Home' | 'End';
@@ -52,6 +53,8 @@ export interface ChoiceBoxProps {
   badge: ComponentChildren;
   checked: boolean;
   struck?: boolean;
+  /** The id of words that belong to the name, between the badge and the content: the Trainer says "Struck out" there. */
+  state?: string;
   describedBy?: string;
   tabIndex: number;
   boxRef?: Ref<HTMLDivElement>;
@@ -62,11 +65,28 @@ export interface ChoiceBoxProps {
 }
 
 /** One answer choice: a radio named by its badge and then its content. Its group is a `radiogroup` of the caller's. */
-export function choiceBox({ block, scope, option, badge, checked, struck = false, describedBy, tabIndex, boxRef, onFocus, onKeyDown, onClick, content }: ChoiceBoxProps) {
+export function choiceBox({ block, scope, option, badge, checked, struck = false, state, describedBy, tabIndex, boxRef, onFocus, onKeyDown, onClick, content }: ChoiceBoxProps) {
   return <div ref={boxRef} class={`${block}${checked ? ` ${block}--selected` : ''}${struck ? ` ${block}--eliminated` : ''}`} role="radio" aria-checked={checked}
-    aria-labelledby={`${scope}--letter ${scope}--text`} aria-describedby={describedBy} tabIndex={tabIndex} data-option={option}
+    aria-labelledby={state ? `${scope}--letter ${state} ${scope}--text` : `${scope}--letter ${scope}--text`} aria-describedby={describedBy} tabIndex={tabIndex} data-option={option}
     onFocus={onFocus} onKeyDown={onKeyDown} onClick={onClick}>
     <span class={`${block}__badge`} id={`${scope}--letter`}>{badge}</span>
     <div class={`${block}__text`} id={`${scope}--text`}>{content}</div>
   </div>;
+}
+
+/**
+ * A row's outer control while elimination mode is on (UI-CHOICE-09, UI-ELM-02, UI-ELM-03): our strike icon button on a
+ * choice that stands, the bold underlined text Undo on a struck one. It is its own Tab stop and Enter or Space activates
+ * it alone, never the choice beside it (DEC-12). It is one button in both states, so focus stays on it when a press
+ * swaps the state, and its name says which choice it acts on. The exam and the Trainer (#714) each give it their own
+ * words: its name on a choice that stands (`strike`) and on a struck one (`restore`), and what a struck one shows (`undo`).
+ */
+export function ChoiceControl<Option extends string>({ option, struck, strike, restore, undo, onEliminate }: {
+  option: Option; struck: boolean; strike: string; restore: string; undo: string; onEliminate: (option: Option, eliminated: boolean) => void;
+}) {
+  return <button type="button" data-control={option}
+    class={struck ? 'TextButton TextButton--underlined ChoiceControl ChoiceControl--undo' : 'IconButton IconButton--plain IconButton--choice ChoiceControl'}
+    aria-label={struck ? restore : strike} onClick={() => onEliminate(option, !struck)}>
+    {struck ? <span class="TextButton__label">{undo}</span> : <Icon icon="strike" class="IconButton__icon" />}
+  </button>;
 }

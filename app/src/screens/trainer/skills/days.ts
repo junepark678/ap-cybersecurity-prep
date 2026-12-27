@@ -1,5 +1,4 @@
 // Days as the learner's own clock and calendar have them. A day is told by its midnight, so one of 23 or 25 hours is one day.
-import { fill } from '../../../text/trainer';
 import { skillsText } from '../../../text/trainer-skills';
 
 const DAY = 86_400_000;
@@ -30,5 +29,3 @@ export function dayName(t: number, now: number): string {
   const date = new Date(t), day = `${date.getDate()} ${MONTHS[date.getMonth()]}`;
   return Math.abs(ago) < 300 ? `${WEEKDAYS[date.getDay()]} ${day}` : `${day} ${date.getFullYear()}`;
 }
-
-export const countDays = (count: number): string => count === 1 ? skillsText.oneDay : fill(skillsText.days, { count });

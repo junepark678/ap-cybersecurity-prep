@@ -116,7 +116,11 @@ function secondWay(lines: Line[], skills: string[]): Numbers | null {
     levels: (['e', 'm', 'h'] as const).map(d => ({ d, ...pair(fresh.filter(({ answer }) => answer.d === d), count) })),
     total: pair(fresh, count), change: change(fresh), again: counted.filter(inNow).length - fresh.filter(inNow).length, kept: pair(kept, count), skills: table,
     times: (['cy', 'bc', 'sat-rw', 'sat-math'] as const).filter(id => fresh.some(({ answer }) => program(answer.skill) === id))
-      .map(id => ({ program: id, ...pair(fresh.filter(({ answer }) => program(answer.skill) === id), middle) })),
+      .map(id => {
+        const of = fresh.filter(({ answer }) => program(answer.skill) === id), halves = pair(of, middle);
+        // A later period with too few answers is told with the one before it.
+        return { program: id, ...halves.now.ms === null ? { now: middle(of), before: { ms: null, total: 0 } } : halves };
+      }),
     slow: table.filter(({ skill, time }) => time.ms !== null && Math.round(time.ms / 1000) > TEST_SECONDS[program(skill)])
       .map(({ skill, time: { ms, total } }) => ({ skill, ms: ms!, total, seconds: TEST_SECONDS[program(skill)] })).sort((a, b) => b.ms / b.seconds - a.ms / a.seconds),
   } as Numbers;
@@ -209,6 +213,16 @@ describe('like is set against like', () => {
 });
 
 describe('the time for a question', () => {
+  it('is that of the days before while the new day has too few answers, and is set against them once it has enough', () => {
+    // The second day, after many answers on the first: the periods are one day each.
+    const first = many(12, 8, 1, { ms: 40_000 });
+    expect(numbers(first).times).toEqual([{ program: 'sat-rw', now: { ms: 40_000, total: 12 }, before: { ms: null, total: 0 } }]);
+    expect(numbers([...first, ...many(4, 4, 0, { ms: 90_000 })]).times).toEqual([{ program: 'sat-rw', now: { ms: 40_000, total: 16 }, before: { ms: null, total: 0 } }]);
+    expect(numbers([...first, ...many(5, 4, 0, { ms: 90_000 })]).times).toEqual([{ program: 'sat-rw', now: { ms: 90_000, total: 5 }, before: { ms: 40_000, total: 12 } }]);
+    // Too few in both together: a count, and no time.
+    expect(numbers([...many(2, 2, 1), ...many(2, 2, 0)]).times).toEqual([{ program: 'sat-rw', now: { ms: null, total: 4 }, before: { ms: null, total: 0 } }]);
+  });
+
   it('is the middle one, so one long wait moves it little', () => {
     expect(middleOf([10, 20, 30, 40, 290].map(s => given(1, true, { ms: s * 1000 }))).ms).toBe(30_000);
     expect(middleOf([10, 20, 30, 40, 50, 290].map(s => given(1, true, { ms: s * 1000 }))).ms).toBe(35_000);

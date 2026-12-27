@@ -135,47 +135,57 @@ list](app/scripts/android/apk-libraries.txt) holds the same names.
 
 | Group | Libraries and versions | Licence | Copyright holders |
 | --- | --- | --- | --- |
-| `androidx.activity` | `activity-ktx` 1.10.1, `activity` 1.10.1 | Apache-2.0 | The Android Open Source Project |
-| `androidx.annotation` | `annotation-experimental` 1.4.1, `annotation-jvm` 1.9.1 | Apache-2.0 | The Android Open Source Project |
+| `androidx.activity` | `activity-compose` 1.13.1, `activity-ktx` 1.13.1, `activity` 1.13.1 | Apache-2.0 | The Android Open Source Project |
+| `androidx.annotation` | `annotation-experimental` 1.4.1, `annotation-jvm` 1.10.0 | Apache-2.0 | The Android Open Source Project |
 | `androidx.appcompat` | `appcompat-resources` 1.7.1, `appcompat` 1.7.1 | Apache-2.0 | The Android Open Source Project |
 | `androidx.arch.core` | `core-common` 2.2.0, `core-runtime` 2.2.0 | Apache-2.0 | The Android Open Source Project |
+| `androidx.autofill` | `autofill` 1.0.0 | Apache-2.0 | The Android Open Source Project |
 | `androidx.cardview` | `cardview` 1.0.0 | Apache-2.0 | The Android Open Source Project |
-| `androidx.collection` | `collection` 1.1.0 | Apache-2.0 | The Android Open Source Project |
+| `androidx.collection` | `collection-jvm` 1.6.0, `collection-ktx` 1.6.0 | Apache-2.0 | The Android Open Source Project |
+| `androidx.compose.animation` | `animation-android` 1.13.1, `animation-core-android` 1.13.1 | Apache-2.0 | The Android Open Source Project |
+| `androidx.compose.foundation` | `foundation-android` 1.13.1, `foundation-layout-android` 1.13.1 | Apache-2.0 | The Android Open Source Project |
+| `androidx.compose.material3` | `material3-android` 1.5.0, `material3-ripple-android` 1.5.0 | Apache-2.0 | The Android Open Source Project |
+| `androidx.compose.material` | `material-ripple-android` 1.13.1 | Apache-2.0 | The Android Open Source Project |
+| `androidx.compose.runtime` | `runtime-android` 1.13.1, `runtime-annotation-android` 1.13.1, `runtime-retain-android` 1.13.1, `runtime-saveable-android` 1.13.1 | Apache-2.0 | The Android Open Source Project |
+| `androidx.compose.ui` | `ui-android` 1.13.1, `ui-geometry-android` 1.13.1, `ui-graphics-android` 1.13.1, `ui-text-android` 1.13.1, `ui-unit-android` 1.13.1, `ui-util-android` 1.13.1 | Apache-2.0 | The Android Open Source Project |
 | `androidx.concurrent` | `concurrent-futures` 1.1.0 | Apache-2.0 | The Android Open Source Project |
 | `androidx.constraintlayout` | `constraintlayout-solver` 2.0.1, `constraintlayout` 2.0.1 | Apache-2.0 | The Android Open Source Project |
 | `androidx.coordinatorlayout` | `coordinatorlayout` 1.1.0 | Apache-2.0 | The Android Open Source Project |
-| `androidx.core` | `core-ktx` 1.13.1, `core-viewtree` 1.0.0, `core` 1.13.1 | Apache-2.0 | The Android Open Source Project |
+| `androidx.core` | `core-ktx` 1.19.0, `core-viewtree` 1.0.0, `core` 1.19.0 | Apache-2.0 | The Android Open Source Project |
 | `androidx.cursoradapter` | `cursoradapter` 1.0.0 | Apache-2.0 | The Android Open Source Project |
-| `androidx.customview` | `customview` 1.1.0 | Apache-2.0 | The Android Open Source Project |
+| `androidx.customview` | `customview-poolingcontainer` 1.0.0, `customview` 1.1.0 | Apache-2.0 | The Android Open Source Project |
 | `androidx.documentfile` | `documentfile` 1.0.0 | Apache-2.0 | The Android Open Source Project |
 | `androidx.drawerlayout` | `drawerlayout` 1.1.1 | Apache-2.0 | The Android Open Source Project |
 | `androidx.dynamicanimation` | `dynamicanimation` 1.0.0 | Apache-2.0 | The Android Open Source Project |
-| `androidx.emoji2` | `emoji2-views-helper` 1.3.0, `emoji2` 1.3.0 | Apache-2.0 | The Android Open Source Project |
+| `androidx.emoji2` | `emoji2-views-helper` 1.7.0, `emoji2` 1.7.0 | Apache-2.0 | The Android Open Source Project |
 | `androidx.fragment` | `fragment` 1.5.4 | Apache-2.0 | The Android Open Source Project |
+| `androidx.graphics` | `graphics-path` 1.1.0, `graphics-shapes-android` 1.0.1 | Apache-2.0 | The Android Open Source Project |
 | `androidx.interpolator` | `interpolator` 1.0.0 | Apache-2.0 | The Android Open Source Project |
 | `androidx.legacy` | `legacy-support-core-utils` 1.0.0 | Apache-2.0 | The Android Open Source Project |
-| `androidx.lifecycle` | `lifecycle-common-jvm` 2.10.0, `lifecycle-livedata-core-ktx` 2.10.0, `lifecycle-livedata-core` 2.10.0, `lifecycle-livedata` 2.10.0, `lifecycle-process` 2.10.0, `lifecycle-runtime-android` 2.10.0, `lifecycle-runtime-ktx-android` 2.10.0, `lifecycle-viewmodel-android` 2.10.0, `lifecycle-viewmodel-ktx` 2.10.0, `lifecycle-viewmodel-savedstate-android` 2.10.0, `lifecycle-viewmodel` 2.10.0 | Apache-2.0 | The Android Open Source Project |
+| `androidx.lifecycle` | `lifecycle-common-java8` 2.10.0, `lifecycle-common-jvm` 2.10.0, `lifecycle-livedata-core-ktx` 2.10.0, `lifecycle-livedata-core` 2.10.0, `lifecycle-livedata` 2.10.0, `lifecycle-process` 2.10.0, `lifecycle-runtime-android` 2.10.0, `lifecycle-runtime-compose-android` 2.10.0, `lifecycle-runtime-ktx-android` 2.10.0, `lifecycle-viewmodel-android` 2.10.0, `lifecycle-viewmodel-ktx` 2.10.0, `lifecycle-viewmodel-savedstate-android` 2.10.0, `lifecycle-viewmodel` 2.10.0 | Apache-2.0 | The Android Open Source Project |
 | `androidx.loader` | `loader` 1.0.0 | Apache-2.0 | The Android Open Source Project |
 | `androidx.localbroadcastmanager` | `localbroadcastmanager` 1.0.0 | Apache-2.0 | The Android Open Source Project |
+| `androidx.navigationevent` | `navigationevent-android` 1.1.0, `navigationevent-compose-android` 1.1.0 | Apache-2.0 | The Android Open Source Project |
 | `androidx.print` | `print` 1.0.0 | Apache-2.0 | The Android Open Source Project |
 | `androidx.profileinstaller` | `profileinstaller` 1.4.0 | Apache-2.0 | The Android Open Source Project |
 | `androidx.recyclerview` | `recyclerview` 1.1.0 | Apache-2.0 | The Android Open Source Project |
 | `androidx.resourceinspection` | `resourceinspection-annotation` 1.0.1 | Apache-2.0 | The Android Open Source Project |
-| `androidx.savedstate` | `savedstate-android` 1.4.0, `savedstate-ktx` 1.4.0 | Apache-2.0 | The Android Open Source Project |
+| `androidx.savedstate` | `savedstate-android` 1.5.0, `savedstate-compose-android` 1.5.0, `savedstate-ktx` 1.5.0 | Apache-2.0 | The Android Open Source Project |
 | `androidx.startup` | `startup-runtime` 1.1.1 | Apache-2.0 | The Android Open Source Project |
-| `androidx.tracing` | `tracing` 1.0.0 | Apache-2.0 | The Android Open Source Project |
+| `androidx.tracing` | `tracing` 1.2.0 | Apache-2.0 | The Android Open Source Project |
 | `androidx.transition` | `transition` 1.5.0 | Apache-2.0 | The Android Open Source Project |
 | `androidx.vectordrawable` | `vectordrawable-animated` 1.1.0, `vectordrawable` 1.1.0 | Apache-2.0 | The Android Open Source Project |
 | `androidx.versionedparcelable` | `versionedparcelable` 1.1.1 | Apache-2.0 | The Android Open Source Project |
 | `androidx.viewpager2` | `viewpager2` 1.0.0 | Apache-2.0 | The Android Open Source Project |
 | `androidx.viewpager` | `viewpager` 1.0.0 | Apache-2.0 | The Android Open Source Project |
 | `androidx.webkit` | `webkit` 1.14.0 | Apache-2.0 | The Android Open Source Project |
+| `androidx.window` | `window-core-android` 1.5.0, `window` 1.5.0 | Apache-2.0 | The Android Open Source Project |
 | `com.fasterxml.jackson.core` | `jackson-annotations` 2.15.3, `jackson-core` 2.15.3, `jackson-databind` 2.15.3 | Apache-2.0 | 2007 onwards Tatu Saloranta and the Jackson contributors |
 | `com.fasterxml.jackson.datatype` | `jackson-datatype-json-org` 2.15.3 | Apache-2.0 | 2007 onwards Tatu Saloranta and the Jackson contributors |
 | `com.google.android.material` | `material` 1.12.0 | Apache-2.0 | The Android Open Source Project |
 | `com.google.errorprone` | `error_prone_annotations` 2.15.0 | Apache-2.0 | The Error Prone Authors |
 | `com.google.guava` | `listenablefuture` 1.0 | Apache-2.0 | The Guava Authors |
-| `org.jetbrains.kotlin` | `kotlin-stdlib` 2.2.10 | Apache-2.0 | JetBrains s.r.o. and Kotlin contributors |
-| `org.jetbrains.kotlinx` | `kotlinx-coroutines-android` 1.9.0, `kotlinx-coroutines-core-jvm` 1.9.0, `kotlinx-serialization-core-jvm` 1.7.3 | Apache-2.0 | JetBrains s.r.o. and contributors |
+| `org.jetbrains.kotlin` | `kotlin-stdlib` 2.2.20 | Apache-2.0 | JetBrains s.r.o. and Kotlin contributors |
+| `org.jetbrains.kotlinx` | `kotlinx-coroutines-android` 1.9.0, `kotlinx-coroutines-core-jvm` 1.9.0, `kotlinx-serialization-core-jvm` 1.9.0, `kotlinx-serialization-json-jvm` 1.9.0 | Apache-2.0 | JetBrains s.r.o. and contributors |
 | `org.jetbrains` | `annotations` 23.0.0 | Apache-2.0 | JetBrains s.r.o. |
 | `org.jspecify` | `jspecify` 1.0.0 | Apache-2.0 | The JSpecify Authors |

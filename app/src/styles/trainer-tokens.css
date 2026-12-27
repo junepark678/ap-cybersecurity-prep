@@ -16,8 +16,8 @@
     --trainer-ink-quiet: #4f5b69;                             /* State words and supporting text */
     --trainer-title: 1.75rem;                                 /* Page heading */
     --trainer-title-line: 2.25rem;                            /* Page heading, line */
-    --trainer-action: 1.5rem;                                 /* Name of the primary action */
-    --trainer-action-line: 2rem;                              /* Name of the primary action, line */
+    --trainer-action: 1.5rem;                                 /* Heading of a page opened from another */
+    --trainer-action-line: 2rem;                              /* Heading of a page opened from another, line */
     --trainer-lead: 1.25rem;                                  /* Section heading and standalone sentence */
     --trainer-lead-line: 1.75rem;                             /* Section heading and standalone sentence, line */
     --trainer-body: 1.0625rem;                                /* Body */
@@ -30,9 +30,9 @@
     --trainer-space-2: 16px;                                  /* Between related things */
     --trainer-space-3: 24px;                                  /* Between groups */
     --trainer-space-4: 40px;                                  /* Before a new part of the page */
-    --trainer-touch: 48px;                                    /* Least height and width of a control */
-    --trainer-radius: 16px;                                   /* The primary action */
-    --trainer-radius-small: 10px;                             /* Quiet buttons, tabs and notices */
+    --trainer-touch: 40px;                                    /* Height of a button, and least height and width of a control */
+    --trainer-radius: 16px;                                   /* A ground of its own, such as a dialog */
+    --trainer-radius-small: 10px;                             /* Buttons, tabs and notices */
     --trainer-measure: 34rem;                                 /* Widest column of text */
     --trainer-inset-top: env(safe-area-inset-top, 0px);       /* Safe area */
     --trainer-inset-right: env(safe-area-inset-right, 0px);   /* Safe area */

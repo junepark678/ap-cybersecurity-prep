@@ -341,7 +341,7 @@ test('quick checks begun again go on where they were, and wait an hour once they
 
   // Answered: nothing to begin, and the way on is the questions of the skill.
   await expect(begin).toHaveCount(0);
-  await expect(page.locator('.Sheet__checks')).toContainText(/They come back at 11:0\d\sAM\. Until then/);
+  await expect(page.locator('.Sheet__checks')).toContainText(/Back at 11:0\d\sAM$/);
   await expect(button(page, skillsText.practise)).toBeVisible();
   await page.clock.fastForward(61 * 60_000);
   await expect(checks(page, 2), 'an hour later they are back, with the sheet still open').toBeVisible();
