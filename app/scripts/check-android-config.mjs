@@ -68,6 +68,8 @@ export const PROJECT_FILES = [
   'app/.gitignore',
   'app/build.gradle.kts',
   `${MAIN}/AndroidManifest.xml`,
+  // What of our own package is compiled when the app is installed, so that its first pages do not start interpreted.
+  `${MAIN}/baseline-prof.txt`,
   `${MAIN}/java/dev/apcyprep/practice/FolderPlugin.kt`,
   `${MAIN}/java/dev/apcyprep/practice/MainActivity.kt`,
   `${MAIN}/res/drawable/ic_launcher_foreground.xml`,

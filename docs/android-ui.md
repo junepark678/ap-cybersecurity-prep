@@ -28,6 +28,7 @@ Skills, a skill's page, its sheet and the focus session (#708, below).
 | Fixtures both sides read | `app/src/shell/phone/fixtures/` |
 | The window, the web view, navigation | `shell/Shell.kt`, `shell/Nav.kt`, `shell/Bridge.kt` |
 | The last `practice` part, kept for a start with no engine | `shell/Last.kt` |
+| What is compiled at install: our own package (the libraries bring their own rules) | `app/src/main/baseline-prof.txt`, beside the manifest |
 | Theme, icons, list row, section title, strength mark, page frames | `ui/` |
 | The widget, the launcher shortcuts, the reminder | `outside/`, and `app/src/shell/phone/outside.ts` |
 | One page each | `practice/`, `question/`, `summary/`, `skills/`, `skill/`, `progress/`, `settings/`, `onboarding/` |
