@@ -113,6 +113,13 @@ fun SkillsPage(shell: Shell) {
   val selected = own ?: part?.chosen?.toSet() ?: emptySet()
   // Taps select: after a long press, until Back. The choice stands when that is over, and a tap opens a skill again.
   var selecting by rememberSaveable { mutableStateOf(false) }
+  // Back takes what was searched for away before it leaves the page, as the system's own search does. The keyboard
+  // has gone with the Back before.
+  val focus = LocalFocusManager.current
+  BackHandler(enabled = query.isNotEmpty()) {
+    query = ""
+    focus.clearFocus()
+  }
   BackHandler(enabled = selecting) { selecting = false }
   val grid = rememberLazyGridState()
 
