@@ -115,7 +115,6 @@ export function paint(ctx: CanvasRenderingContext2D, scene: Scene, dpr: number):
   const xAxis = fitted(frame);
   const yAxis = axisTicks(view.yMin, view.yMax, height, SPACING);
   grid(frame, xAxis, yAxis);
-  numbers(frame, xAxis, yAxis);
   ctx.lineJoin = 'round';
   ctx.lineCap = 'butt';
   for (const row of scene.rows) {
@@ -124,6 +123,12 @@ export function paint(ctx: CanvasRenderingContext2D, scene: Scene, dpr: number):
   }
   // The chosen curve last, over the others.
   for (const row of [...scene.rows].sort((a, b) => Number(a.chosen) - Number(b.chosen))) curve(frame, row);
+  // The numbers over the curves, each in a halo of the page's colour: a curve through the origin leaves its 0 to read.
+  ctx.setLineDash([]);
+  ctx.globalAlpha = 1;
+  numbers(frame, xAxis, yAxis);
+  ctx.lineJoin = 'round';
+  ctx.lineCap = 'butt';
   for (const row of scene.rows) ends(frame, row);
   for (const table of scene.tables) {
     for (const point of table.points) disc(frame, point.x, point.y, table.chosen ? 5 : 4, frame.colourOf(table.colour), true);

@@ -601,7 +601,7 @@ export function Calculator({ store, look = 'exam', dark = false, ownKeyboard = l
   const style = layout ? {
     '--wk-graph-width': `${layout.graph?.width ?? 0}px`, '--wk-graph-height': `${layout.graph?.height ?? 0}px`,
     '--wk-pad-width': `${layout.padWidth}px`, '--wk-key': `${measures.key}px`, '--wk-bar': `${measures.bar}px`, '--wk-row': `${measures.row}px`,
-    '--wk-key-text': String(Math.min(1, KEY_TEXT_MOST / textSize))
+    '--wk-key-text': String(Math.min(1, KEY_TEXT_MOST / textSize)), '--graph-text': String(textSize)
   } : undefined;
   const degrees = state.angle === 'degrees';
   const tableNumber = (id: string) => sheet.tables.findIndex(table => table.id === id) + 1;

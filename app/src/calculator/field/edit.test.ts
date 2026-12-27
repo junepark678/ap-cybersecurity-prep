@@ -52,6 +52,7 @@ describe('typing', () => {
     ['sqrt(x)+1', 'sqrt(x)+1'], ['sqrtx+1', 'sqrt(x+1)'], ['sqrt2→+1', 'sqrt(2)+1'], ['sqrt((x+1)(x-1))', 'sqrt((x+1)(x-1))'], ['y=sqrtx=3', 'y=sqrt(x)=3'], ['(sqrtx)+1', '(sqrt(x))+1'],
     ['abs(x)-2', 'abs(x)-2'], ['|x|-2', 'abs(x)-2'], ['floor(x)', 'floor(x)'], ['nthroot(8,3)+1', 'nthroot(8,3)+1'], ['nthroot3→8→', 'nthroot(8,3)'], ['cbrt(8)+1', 'nthroot(8,3)+1'],
     ['integral(x^2,0,1)+1', 'integral(x^2,0,1)+1'], ['integral0→1→x^2', 'integral(x^2,0,1)'], ['derivative(x^3,2)', 'derivative(x^3,2)'], ['derivativex^3→→2', 'derivative(x^3,2)'],
+    ['integral((x+1)^2/2,a,b)', 'integral((x+1)^2/2,a,b)'], ['integral(1/x,1,2)', 'integral(1/x,1,2)'], ['derivative(sqrt(x)/2,4)', 'derivative(sqrt(x)/2,4)'], ['max(1/2,1/3)', 'max(1/2,1/3)'],
     ['sum(k^2,k,1,10)', 'sum(k^2,k,1,10)'], ['sumk=1→10→k^2', 'sum(k^2,k,1,10)'], ['max(sqrt(4),1)', 'max(sqrt(4),1)'], ['seq(2n+1,n,1,10)', 'seq(2n+1,n,1,10)'],
     // Relations and lists.
     ['y<=2x', 'y<=2x'], ['1<x>=3', '1<x>=3'], ['(cos(t),sin(t)):0<=t<=2pi', '(cos(t),sin(t)):0<=t<=2pi'],

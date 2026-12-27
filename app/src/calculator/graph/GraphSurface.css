@@ -1,7 +1,7 @@
 /*
  * The graph (#716) fills the box it is put in. Page and ink are the colours around it (`--colour-page`, `--colour-ink`:
  * the exam's, or the phone's Material roles); grid, axes and numbers are mixed from the two when the picture is drawn.
- * `font-size` here is the size of the numbers on the picture.
+ * `font-size` here is the size of the numbers on the picture; `--graph-text` is how much larger the reader's text is.
  */
 .GraphSurface {
   position: relative;
@@ -10,7 +10,7 @@
   min-height: 0;
   overflow: hidden;
   font-family: var(--font-ui, sans-serif);
-  font-size: 12px;
+  font-size: calc(12px * var(--graph-text, 1));
   color: var(--colour-ink, #1c1c1c);
   background-color: var(--colour-page, #ffffff);
 }

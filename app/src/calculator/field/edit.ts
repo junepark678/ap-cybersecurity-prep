@@ -238,7 +238,8 @@ function sign(caret: Caret, c: string, just: State['just']): Caret {
 }
 
 function comma(caret: Caret): Caret {
-  let now = climb(caret, script);
+  // Out of a power, a fraction or a root first: none of them holds a comma.
+  let now = climb(caret, atom => atom.t !== 'paren' && atom.t !== 'cases' && !((callOf(atom.t)?.order.length ?? 0) > 1));
   const inside = around(now);
   if (inside?.atom.t === 'paren' && inside.atom.how === 'text' && atEnd(now) && rowAt(now.row, now.place.path.slice(0, -1)).length === 1) {
     // `integral(x^2,`: the parentheses were those of the call.
@@ -246,7 +247,6 @@ function comma(caret: Caret): Caret {
     const next = nextArgument(dissolve(now, row, row.length));
     if (next) return next;
   }
-  now = climb(now, atom => atom.t !== 'paren' && atom.t !== 'cases' && !((callOf(atom.t)?.order.length ?? 0) > 1));
   const next = atEnd(now) ? nextArgument(now) : null;
   if (next) return next;
   now = climb(now, atom => atom.t !== 'paren' && atom.t !== 'cases');

@@ -865,14 +865,17 @@ export class Surface {
   /** Moves the keyboard to the next point along x, or the one before. False when there is none that way (`around`: then on from the other end). */
   private step(by: 1 | -1, around: boolean): boolean {
     const chosen = this.props.chosen;
-    const all = this.sampling.found?.result.points ?? [];
-    const own = chosen === null ? [] : all.filter(point => point.ids.includes(chosen));
-    const list = [...(own.length ? own : all)].sort((a, b) => a.x - b.x || a.y - b.y);
+    const found = this.sampling.found?.result.points ?? [];
+    // The terms of a sequence and the points of a table are walked as the points of a curve are.
+    const all = [...found.map(point => ({ dot: this.dotOf(point), ids: point.ids as readonly string[] })),
+      ...this.dots().filter(dot => /^[st]:/.test(dot.key)).map(dot => ({ dot, ids: [dot.owner] as readonly string[] }))];
+    const own = chosen === null ? [] : all.filter(({ ids }) => ids.includes(chosen));
+    const list = (own.length ? own : all).map(({ dot }) => dot).sort((a, b) => a.x - b.x || a.y - b.y);
     if (!list.length) {
       if (around) this.tell(graphText.surfaceNoPoints);
       return false;
     }
-    const at = list.findIndex(point => `p:${point.key}` === this.keyed);
+    const at = list.findIndex(dot => dot.key === this.keyed);
     let next = at < 0 ? (by === 1 ? 0 : around ? list.length - 1 : -1) : at + by;
     if (next < 0 || next >= list.length) {
       if (!around) {
@@ -884,8 +887,7 @@ export class Surface {
       }
       next = (next + list.length) % list.length;
     }
-    const point = list[next]!;
-    const dot = this.dotOf(point);
+    const point = list[next]!, dot = point;
     this.viewKeyed = false;
     if (this.keyed) this.labels.delete(this.keyed);
     this.keyed = dot.key;

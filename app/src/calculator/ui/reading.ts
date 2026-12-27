@@ -141,7 +141,7 @@ export function readRows(state: CalculatorState, sheet: Sheet, angle: Angle, gra
     const table = sheet.tables.find(candidate => candidate.id === fit.table)!;
     return [
       { kind: 'expression', id: `${fit.id}-name`, text: fit.text!, colour: colourOf(sheet, table.id), visible: false },
-      { kind: 'fit', id: fit.id, text: fit.text!, colour: colourOf(sheet, table.id), visible: table.visible, fit: (fit.result as Extract<FitResult, { status: 'fit' }>).fit }
+      { kind: 'fit', id: fit.id, text: `${fit.name}(x)`, colour: colourOf(sheet, table.id), visible: table.visible, fit: (fit.result as Extract<FitResult, { status: 'fit' }>).fit }
     ];
   });
   const graphRows = [...typed, ...fitted];
