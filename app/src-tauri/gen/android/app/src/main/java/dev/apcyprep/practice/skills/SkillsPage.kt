@@ -1,8 +1,9 @@
 package dev.apcyprep.practice.skills
 
+import androidx.activity.compose.BackHandler
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.animateColorAsState
-import androidx.compose.animation.core.animateDpAsState
+import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.togetherWith
@@ -37,6 +38,8 @@ import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
+import androidx.compose.material3.InputChip
+import androidx.compose.material3.InputChipDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.SearchBarDefaults
 import androidx.compose.material3.Surface
@@ -51,8 +54,13 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.alpha
-import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.geometry.CornerRadius
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.layout.layout
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalFocusManager
@@ -60,13 +68,16 @@ import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.disabled
 import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.onClick
 import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.lerp
 import dev.apcyprep.practice.R
 import dev.apcyprep.practice.shell.Intent
 import dev.apcyprep.practice.shell.Place
@@ -87,9 +98,10 @@ private const val TILE_DP = 144
 
 /**
  * Skills (#708): every skill of the programs in use as a tile, by unit, with a search field in the bar and the programs
- * as chips. A tap opens a skill. A long press selects it, and the bar then holds the number and Practise: what is
- * selected is what is practised from then on, and closing the selection is all skills again. A unit's name takes the
- * whole unit. Reads `parts.skills`.
+ * as chips. A tap opens a skill. A long press selects it: the bar then holds the number, Practise and a cross, and a
+ * tap selects, until Back. A unit's name takes the whole unit. What is selected is what is practised from then on. It
+ * stays when the selecting is over and when the page is opened again: its tiles keep their colour, and a chip before
+ * the programs holds its number and takes it away, which is all skills again, as the cross is. Reads `parts.skills`.
  */
 @Composable
 fun SkillsPage(shell: Shell) {
@@ -99,6 +111,9 @@ fun SkillsPage(shell: Shell) {
   // What the learner selected on this visit. Until then: what is practised now, as the engine says it.
   var own by remember { mutableStateOf<Set<String>?>(null) }
   val selected = own ?: part?.chosen?.toSet() ?: emptySet()
+  // Taps select: after a long press, until Back. The choice stands when that is over, and a tap opens a skill again.
+  var selecting by rememberSaveable { mutableStateOf(false) }
+  BackHandler(enabled = selecting) { selecting = false }
   val grid = rememberLazyGridState()
 
   /** In the order of the grid, as the engine names them. */
@@ -107,12 +122,13 @@ fun SkillsPage(shell: Shell) {
   /** Keeps the choice at once, so that the page can be left at any time. */
   fun choose(next: Set<String>) {
     own = next
+    selecting = next.isNotEmpty()
     shell.send(Intent.Practise(null, ids(next)))
   }
 
   TabPage(shell, Place.Skills, topBar = {
     Bar(
-      selected.size, raised = grid.canScrollBackward, query = query, onQuery = { query = it }, onClear = { choose(emptySet()) },
+      selected.size, selecting, raised = grid.canScrollBackward, query = query, onQuery = { query = it }, onClear = { choose(emptySet()) },
       onPractise = {
         shell.send(Intent.Practise(null, ids(selected), now = true))
         shell.nav.go(Place.Question)
@@ -127,8 +143,9 @@ fun SkillsPage(shell: Shell) {
       contentPadding = PaddingValues(start = EDGE, end = EDGE, bottom = 24.dp),
       horizontalArrangement = Arrangement.spacedBy(GAP), verticalArrangement = Arrangement.spacedBy(GAP),
     ) {
-      if (part.programs.size > 1) item(key = "programs", span = { GridItemSpan(maxLineSpan) }, contentType = "programs") {
-        Programs(part, program) { program = it }
+      val standing = if (selecting) 0 else selected.size
+      if (part.programs.size > 1 || standing > 0) item(key = "programs", span = { GridItemSpan(maxLineSpan) }, contentType = "programs") {
+        Programs(part, program, standing, onAll = { choose(emptySet()) }) { program = it }
       }
       if (shown.isEmpty()) item(key = "none", span = { GridItemSpan(maxLineSpan) }, contentType = "none") {
         Text(
@@ -139,13 +156,13 @@ fun SkillsPage(shell: Shell) {
       for (unit in shown) {
         val open = unit.skills.filter { it.askable }.map { it.id }
         stickyHeader(key = "unit ${unit.id}", contentType = "unit") {
-          UnitName(unit.title, selecting = selected.isNotEmpty(), whole = open.isNotEmpty() && selected.containsAll(open), enabled = open.isNotEmpty()) {
+          UnitName(unit.title, selecting = selecting, whole = open.isNotEmpty() && selected.containsAll(open), enabled = open.isNotEmpty()) {
             choose(if (selected.containsAll(open)) selected - open.toSet() else selected + open)
           }
         }
         items(unit.skills, key = { it.id }, contentType = { "tile" }) { tile ->
           Tile(
-            tile, on = tile.id in selected, selecting = selected.isNotEmpty(),
+            tile, on = tile.id in selected, selecting = selecting,
             onOpen = { shell.nav.go(Place.Skill(tile.id)) },
             onSelect = { if (tile.askable) choose(if (tile.id in selected) selected - tile.id else selected + tile.id) },
           )
@@ -177,9 +194,8 @@ private fun Modifier.bleed(by: Dp): Modifier = layout { measurable, constraints 
 /** The top bar: the search field, or, while skills are selected, their number with Practise and the way out. */
 @OptIn(ExperimentalMaterial3Api::class, ExperimentalMaterial3ExpressiveApi::class)
 @Composable
-private fun Bar(count: Int, raised: Boolean, query: String, onQuery: (String) -> Unit, onClear: () -> Unit, onPractise: () -> Unit) {
+private fun Bar(count: Int, selecting: Boolean, raised: Boolean, query: String, onQuery: (String) -> Unit, onClear: () -> Unit, onPractise: () -> Unit) {
   val colours = MaterialTheme.colorScheme
-  val selecting = count > 0
   val fill by animateColorAsState(if (selecting || raised) colours.surfaceContainer else colours.surface, label = "bar")
   val comes = MaterialTheme.motionScheme.defaultEffectsSpec<Float>()
   val goes = MaterialTheme.motionScheme.fastEffectsSpec<Float>()
@@ -224,12 +240,25 @@ private fun Search(query: String, onQuery: (String) -> Unit) {
   }
 }
 
-/** The programs in use, one row that scrolls sideways. One of them, or all. */
+/**
+ * The programs in use, one row that scrolls sideways: one of them, or all. Before them, where skills are chosen to be
+ * practised (`standing` of them), a chip with their number, which takes the choice away.
+ */
 @Composable
-private fun Programs(part: SkillsPart, chosen: String?, onChoose: (String?) -> Unit) {
+private fun Programs(part: SkillsPart, chosen: String?, standing: Int, onAll: () -> Unit, onChoose: (String?) -> Unit) {
   Row(Modifier.bleed(EDGE).horizontalScroll(rememberScrollState()).padding(horizontal = EDGE), horizontalArrangement = Arrangement.spacedBy(GAP)) {
-    FilterChip(selected = chosen == null, onClick = { onChoose(null) }, label = { Text(stringResource(R.string.all)) })
-    for (program in part.programs) FilterChip(selected = chosen == program.id, onClick = { onChoose(program.id) }, label = { Text(program.title) })
+    if (standing > 0) {
+      val clear = stringResource(R.string.clear_selection)
+      InputChip(
+        selected = true, onClick = onAll, label = { Text(pluralStringResource(R.plurals.selected, standing, standing)) },
+        trailingIcon = { Icon(Icons.Close, null, Modifier.size(InputChipDefaults.IconSize)) },
+        modifier = Modifier.semantics { onClick(clear, null) },
+      )
+    }
+    if (part.programs.size > 1) {
+      FilterChip(selected = chosen == null, onClick = { onChoose(null) }, label = { Text(stringResource(R.string.all)) })
+      for (program in part.programs) FilterChip(selected = chosen == program.id, onClick = { onChoose(program.id) }, label = { Text(program.title) })
+    }
   }
 }
 
@@ -243,8 +272,12 @@ private fun UnitName(title: String, selecting: Boolean, whole: Boolean, enabled:
   val select = stringResource(R.string.select)
   Row(
     Modifier.fillMaxWidth().background(colours.surface).heightIn(min = 48.dp)
-      .combinedClickable(enabled = enabled, onClickLabel = if (selecting) select else null, onLongClickLabel = select, onLongClick = onSelect, onClick = { if (selecting) onSelect() })
-      .semantics { if (selecting) selected = whole }
+      // A unit without a question to ask is its name alone.
+      .then(
+        if (enabled) Modifier.combinedClickable(onClickLabel = if (selecting) select else null, onLongClickLabel = select, onLongClick = onSelect, onClick = { if (selecting) onSelect() })
+          .semantics { if (selecting) selected = whole }
+        else Modifier,
+      )
       .padding(top = 16.dp, bottom = 4.dp),
     verticalAlignment = Alignment.Bottom, horizontalArrangement = Arrangement.spacedBy(12.dp),
   ) {
@@ -267,22 +300,39 @@ private fun UnitName(title: String, selecting: Boolean, whole: Boolean, enabled:
 @Composable
 private fun Tile(tile: SkillsPart.Tile, on: Boolean, selecting: Boolean, onOpen: () -> Unit, onSelect: () -> Unit) {
   val colours = MaterialTheme.colorScheme
-  val corner by animateDpAsState(if (on) 28.dp else 16.dp, MaterialTheme.motionScheme.fastSpatialSpec(), label = "corner")
-  val fill by animateColorAsState(if (on) colours.primaryContainer else colours.surfaceContainerHigh, MaterialTheme.motionScheme.fastEffectsSpec(), label = "fill")
-  val shape = RoundedCornerShape(corner)
+  // From as it is (0) to selected (1). The corners, the fill and the line follow it where they are drawn, so that
+  // nothing is composed again while it moves, and a tile costs one animation.
+  val chosen = animateFloatAsState(if (on) 1f else 0f, MaterialTheme.motionScheme.fastSpatialSpec(), label = "chosen")
+  val plain = colours.surfaceContainerHigh
+  val filled = colours.primaryContainer
+  val line = colours.primary
   val said = listOfNotNull(
     tile.title, tile.band.words(), if (tile.due) stringResource(R.string.due_now) else null, if (tile.star) stringResource(R.string.starred) else null,
   ).joinToString(", ")
   Column(
-    Modifier.fillMaxWidth().heightIn(min = 84.dp).clip(shape).background(fill)
-      .then(if (on) Modifier.border(2.dp, colours.primary, shape) else Modifier)
+    Modifier.fillMaxWidth().heightIn(min = 84.dp)
+      .graphicsLayer {
+        // While taps select, one that has no question to ask stands back.
+        alpha = if (selecting && !tile.askable) 0.38f else 1f
+        shape = RoundedCornerShape(lerp(16.dp, 28.dp, chosen.value).coerceAtLeast(0.dp))
+        clip = true
+      }
+      .drawBehind {
+        val amount = chosen.value.coerceIn(0f, 1f)
+        drawRect(lerp(plain, filled, amount))
+        if (amount > 0f) {
+          val width = 2.dp.toPx() * amount
+          val corner = (lerp(16.dp, 28.dp, chosen.value).toPx() - width / 2).coerceAtLeast(0f)
+          drawRoundRect(line, Offset(width / 2, width / 2), Size(size.width - width, size.height - width), CornerRadius(corner), Stroke(width))
+        }
+      }
       .combinedClickable(
         onLongClickLabel = if (tile.askable) stringResource(R.string.select) else null,
         onLongClick = if (tile.askable) onSelect else null, onClick = if (selecting) onSelect else onOpen,
       )
-      .semantics { if (selecting) selected = on }
-      // While skills are selected, one that has no question to ask stands back.
-      .alpha(if (selecting && !tile.askable) 0.38f else 1f)
+      // Also where nothing is being selected: one that is chosen to be practised says so. One that cannot be chosen
+      // says that instead.
+      .semantics { if (selecting && !tile.askable) disabled() else if (selecting || on) selected = on }
       .padding(12.dp),
     verticalArrangement = Arrangement.SpaceBetween,
   ) {

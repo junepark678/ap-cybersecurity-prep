@@ -380,23 +380,23 @@ test('a sheet is a page of its own: steps one by one, further examples, its read
   await expect(page.locator('.Sheet__idea')).toBeVisible();
   await expect(page.locator('.SheetExample__try, .Sheet__more > p'), 'no sentence explains the page').toBeHidden();
 
+  // It is read once its steps are shown and its end was on screen.
+  await pass(page, 1);
   await button(page, sheetText.firstStep).click();
   await expect(page.locator('.SheetSteps li')).toHaveCount(1);
   await page.waitForTimeout(SETTLED);
+  expect(await own(page, 'sheet'), 'a step is not shown yet').toEqual([]);
   await page.locator('.SheetExample__buttons .TrainerButton').first().click();
   await expect(page.locator('.SheetSteps li')).toHaveCount(2);
   await expect(page.locator('.SheetExample__answer')).toBeVisible();
-  expect(await own(page, 'sheet'), 'its end was not seen').toEqual([]);
+  await button(page, fill(sheetText.answerChecks, { count: 2 })).scrollIntoViewIfNeeded();
+  await expect.poll(() => own(page, 'sheet')).toEqual([expect.objectContaining({ skill: CHAIN, rev: 1 })]);
+  expect((await own(page, 'sheet'))[0].ms).toBeGreaterThanOrEqual(MINUTE);
 
   await button(page, sheetText.moreExamples).click();
   await page.locator('.SheetMore__open').nth(1).click();
   await expect(page.locator('.SheetMore .SheetExample__prompt')).toBeVisible();
   await expect(page.locator('.SheetMore .SheetExample__prompt'), 'what a tap opened is brought into view').toBeInViewport();
-
-  await pass(page, 1);
-  await button(page, fill(sheetText.answerChecks, { count: 2 })).scrollIntoViewIfNeeded();
-  await expect.poll(() => own(page, 'sheet')).toEqual([expect.objectContaining({ skill: CHAIN, rev: 1 })]);
-  expect((await own(page, 'sheet'))[0].ms).toBeGreaterThanOrEqual(MINUTE);
 
   await button(page, fill(sheetText.answerChecks, { count: 2 })).click();
   await signalled(page, { type: 'open', page: 'question' });
@@ -477,9 +477,12 @@ test('a focus session: the sheet, the quick checks, questions under a clock, and
   await part(page, 'document', document => document.serial === serial);
 
   await pass(page, 1);
+  await button(page, sheetText.allSteps).click();
+  await button(page, fill(sheetText.goToChecks, { count: 2 })).scrollIntoViewIfNeeded();
+  await expect.poll(() => own(page, 'sheet'), 'the sheet of a session is read as any other').toEqual([expect.objectContaining({ skill: CHAIN })]);
+  await page.waitForTimeout(SETTLED);
   await button(page, fill(sheetText.goToChecks, { count: 2 })).click();
   await expect(asked(page)).toBeVisible();
-  await expect.poll(() => own(page, 'sheet')).toEqual([expect.objectContaining({ skill: CHAIN })]);
   const clock = (await part(page, 'question', question => question.canPass)).clock!;
   expect(clock.left).toBeLessThanOrEqual(14 * MINUTE);
   expect(clock.left).toBeGreaterThan(13 * MINUTE);
