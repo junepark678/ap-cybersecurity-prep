@@ -69,6 +69,8 @@ export const workspaceText = {
   offerAll: 'Sliders for all letters',
   sliderFrom: '{name} from',
   sliderTo: '{name} to',
+  pathRange: 'Range: {name} from 0 to {to}',
+  wholeTurn: '2 pi',
   result: 'equals {value}',
   asFraction: 'As a fraction',
   asDecimal: 'As a decimal',
@@ -163,4 +165,4 @@ export function wt(id: WorkspaceTextKey, values: Record<string, string | number>
 }
 
 /** Signs that are drawn, not words: kept here because JSX text comes from a catalogue. */
-export const SIGNS = { equals: '=', minus: '−', times: '×', ten: '10', dash: '–', dots: '…', dot: '·', theta: '\u03b8' } as const;
+export const SIGNS = { equals: '=', minus: '−', times: '×', ten: '10', dash: '–', dots: '…', dot: '·', theta: '\u03b8', zero: '0', atMost: '≤', turn: '2π' } as const;
