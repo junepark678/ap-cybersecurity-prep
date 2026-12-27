@@ -1,5 +1,5 @@
 import { LIMITS } from '../limits';
-import type { CompiledFunction, CompiledRelation, PlottableFunction } from '../plot/compile';
+import type { CompiledFunction, PlottableFunction } from '../plot/compile';
 import { LatestJob, plotJob, type PlotEntry } from '../plot/jobs';
 import { pointsJob, type PointsResult } from '../plot/points';
 import type { SampleSpec } from '../plot/sampler';
@@ -15,13 +15,16 @@ import { viewKey } from './view';
  * - While the view moves, a running job is left to finish and the newest view waits its turn: a job started again at
  *   every frame would never get past its first rows. Changed rows, and the view that came to rest, start at once.
  * - While the view moves, slices are shorter and are run after a frame is drawn, in the time the frame has left.
- * - The points of the curves are looked for when the view rests.
+ * - The points of the curves are looked for when the view rests: the chosen row first, and shown as they are found where
+ *   nothing whole is there to show meanwhile (#720). A search that takes longer than a moment is said on the picture.
  */
 
 /** A slice while the view moves, in milliseconds: half of the engine's own, which is a whole frame at 120 Hz. */
 const MOVING_SLICE_MS = 4;
 /** Kept free at the end of a frame, in milliseconds, for the frame's own drawing to begin on time. */
 const FRAME_ROOM_MS = 3;
+/** A search for points that has run this long, in milliseconds, is said on the picture. */
+const LATE_MS = 400;
 
 /**
  * The scheduler and clock of the graph's jobs. At rest it is the engine's browser scheduler: a message turn a slice.
@@ -95,11 +98,16 @@ export interface Wanted {
   readonly spec: SampleSpec;
   /** True while the view moves: `spec` is then wider than the view, and no points are looked for. */
   readonly moving: boolean;
+  /** The row whose points are looked for first. */
+  readonly chosen?: string | null;
 }
 
 const keyOf = (wanted: Wanted): string => `${wanted.signature}|${viewKey(wanted.spec.view)}|${wanted.spec.columns}|${wanted.spec.height}|${wanted.moving ? 1 : 0}`;
 
-export interface Found { readonly result: PointsResult; readonly signature: string }
+/** `whole`: the search came to its end; false while it still hands over what it has. */
+export interface Found { readonly result: PointsResult; readonly signature: string; readonly whole: boolean }
+
+const unfinished = (found: Found | null): boolean => !found?.whole || found.result.notes.some(note => note.kind === 'unfinished');
 
 export class Sampling {
   /** The newest sampling of every row that has one, by row id. */
@@ -108,12 +116,17 @@ export class Sampling {
   found: Found | null = null;
   /** True from a request until its rows and points are in. */
   busy = false;
+  /** The points have been looked for longer than a moment. */
+  late = false;
 
   private readonly plot: LatestJob;
   private readonly points: LatestJob;
   private running: Wanted | null = null;
   private waiting: Wanted | null = null;
   private done = '';
+  /** The rows as they were last plotted, and what was asked then: a search can begin again from them. */
+  private plotted: { readonly wanted: Wanted; readonly entries: PlotEntry[] } | null = null;
+  private timer: ReturnType<typeof setTimeout> | undefined;
 
   constructor(options: { readonly schedule: Scheduler; readonly now: Clock }, private readonly onChange: () => void) {
     this.plot = new LatestJob(options);
@@ -125,7 +138,12 @@ export class Sampling {
     if (this.running) {
       if (keyOf(this.running) === key) { this.waiting = null; return; }
       if (this.running.moving && wanted.moving && this.running.signature === wanted.signature) { this.waiting = wanted; return; }
-    } else if (this.done === key) return;
+    } else if (this.done === key) {
+      // Another row is chosen: a search that is not whole begins again, with that row first.
+      const { plotted } = this;
+      if (plotted && !wanted.moving && (wanted.chosen ?? null) !== (plotted.wanted.chosen ?? null) && unfinished(this.found)) this.search(wanted, plotted.entries);
+      return;
+    }
     this.start(wanted);
   }
 
@@ -135,12 +153,19 @@ export class Sampling {
     this.running = null;
     this.waiting = null;
     this.done = '';
+    this.rest();
+  }
+
+  private rest(): void {
+    clearTimeout(this.timer);
     this.busy = false;
+    this.late = false;
   }
 
   private start(wanted: Wanted): void {
     this.plot.cancel();
     this.points.cancel();
+    this.rest();
     this.waiting = null;
     this.running = wanted;
     this.busy = true;
@@ -153,28 +178,52 @@ export class Sampling {
     this.plot.start(plotJob(wanted.rows, wanted.spec, entry => {
       this.entries.set(entry.id, entry);
       this.onChange();
-    }), entries => {
+    }, wanted.moving), entries => {
       this.running = null;
       this.done = keyOf(wanted);
       const next = this.waiting;
       if (next) { this.start(next); return; }
       if (wanted.moving) { this.busy = false; this.onChange(); return; }
-      const functions = wanted.rows.filter((row): row is PlottableFunction => row.ok);
-      const relations = wanted.rows.flatMap(row => (!row.ok && row.relation ? [row.relation] : [])) as CompiledRelation[];
-      this.points.start(pointsJob(functions, entries, wanted.spec, relations), result => {
-        this.found = { result, signature: wanted.signature };
-        this.busy = false;
-        this.onChange();
-      });
+      this.search(wanted, entries);
+    });
+  }
+
+  private search(wanted: Wanted, entries: PlotEntry[]): void {
+    this.points.cancel();
+    this.rest();
+    this.plotted = { wanted, entries };
+    this.busy = true;
+    this.timer = setTimeout(() => {
+      this.late = this.busy;
+      if (this.late) this.onChange();
+    }, LATE_MS);
+    const { rows, signature } = wanted;
+    // What is found is shown as it comes, unless the points of an earlier view are whole and stay until these are.
+    const stream = unfinished(this.found);
+    this.points.start(pointsJob(
+      rows.filter((row): row is PlottableFunction => row.ok), entries, wanted.spec, rows.flatMap(row => (!row.ok && row.relation ? [row.relation] : [])),
+      {
+        chosen: wanted.chosen, paths: rows.flatMap(row => (!row.ok && row.path ? [row.path] : [])),
+        each: result => {
+          if (!stream) return;
+          this.found = { result, signature, whole: false };
+          this.onChange();
+        }
+      }
+    ), result => {
+      this.found = { result, signature, whole: true };
+      this.rest();
       this.onChange();
     });
+    this.onChange();
   }
 }
 
 /** Runs one job at a time; one asked for meanwhile waits, and only the newest waits. For the value under a moving finger. */
 export class Turns {
+  /** A job is under way. */
+  running = false;
   private readonly job: LatestJob;
-  private running = false;
   private next: (() => void) | null = null;
 
   constructor(options: { readonly schedule: Scheduler; readonly now: Clock }) { this.job = new LatestJob(options); }

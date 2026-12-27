@@ -97,7 +97,13 @@ function run(record: CorpusRecord) {
   const entries = finish(plotJob(compiled, spec));
   const functions = compiled.filter((fn): fn is PlottableFunction => fn.ok);
   const relations = compiled.flatMap(fn => (!fn.ok && fn.relation ? [fn.relation] : [] as CompiledRelation[]));
-  const points = finish(pointsJob(functions, entries, spec, relations));
+  const all = finish(pointsJob(functions, entries, spec, relations));
+  // The corpus is of the kinds of #376: the y-intercepts and the top, bottom, left and right of a closed border (#720) have
+  // their own tests (points.meet.test.ts).
+  const points = {
+    ...all, points: all.points.filter(point => !point.kinds.some(kind => kind === 'intercept' || kind === 'left' || kind === 'right'
+      || ((kind === 'maximum' || kind === 'minimum') && relations.some(relation => relation.id === point.ids[0]))))
+  };
   const overlap = finish(overlapJob(compiled, entries, spec));
   return { spec, compiled, entries, points, overlap };
 }

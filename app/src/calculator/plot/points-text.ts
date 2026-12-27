@@ -11,7 +11,8 @@ import type { Viewport } from './viewport';
 type PointFilter = 'all' | 'roots' | 'intersections' | 'extrema' | 'endpoints';
 
 const KIND_WORD: Record<PointKind, GraphTextId> = {
-  root: 'kindRoot', intersection: 'kindIntersection', maximum: 'kindMaximum', minimum: 'kindMinimum', endpoint: 'kindEndpoint'
+  root: 'kindRoot', intersection: 'kindIntersection', maximum: 'kindMaximum', minimum: 'kindMinimum', endpoint: 'kindEndpoint',
+  intercept: 'kindIntercept', left: 'kindLeft', right: 'kindRight'
 };
 
 /** Whether a point is one the filter shows. A point of several kinds (a root and minimum) shows under each. */
@@ -45,7 +46,6 @@ export function pointNoteText(note: PointNote, labelOf: (id: string) => string, 
   const alongY = 'along' in note && note.along === 'y';
   const resolution = alongY ? (view.yMax - view.yMin) / Math.max(1, rows) : (view.xMax - view.xMin) / Math.max(1, columns);
   const at = (x: number): string => formatAt(x, resolution);
-  if (note.kind === 'pairsLimited') return graphNote('notePairsLimited', { count: note.count });
   const pair = note.ids.length > 1;
   const names: Record<string, string> = pair ? { first: labelOf(note.ids[0]!), second: labelOf(note.ids[1]!) } : { name: labelOf(note.ids[0]!) };
   const line = (single: GraphNoteId, double: GraphNoteId, values: Record<string, string> = {}): string =>
@@ -69,6 +69,5 @@ export function pointNoteText(note: PointNote, labelOf: (id: string) => string, 
     case 'more': return pair ? line('noteMorePair', 'noteMorePair') : graphNote(note.what === 'extrema' ? 'noteMoreExtrema' : 'noteMoreRoots', names);
     case 'rejected': return line('noteRejected', 'noteRejectedPair', { x: at(note.at) });
     case 'unfinished': return line('noteUnfinished', 'noteUnfinishedPair');
-    case 'notSearched': return graphNote('noteNotSearched', names);
   }
 }

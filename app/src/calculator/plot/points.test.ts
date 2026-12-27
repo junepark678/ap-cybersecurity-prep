@@ -5,7 +5,7 @@ import type { Angle } from '../types';
 import { compileAll, type PlotFunction, type PlottableFunction } from './compile';
 import { fitCurve } from './fit-curve';
 import { plotJob } from './jobs';
-import { honestText, pointsJob, POINTS, ulp, type PointsResult } from './points';
+import { honestText, pointsJob, ulp, type PointsResult } from './points';
 import type { Viewport } from './viewport';
 
 /**
@@ -21,6 +21,9 @@ vi.mock('../limits', async importOriginal => {
 });
 
 const VIEW: Viewport = { xMin: -10, xMax: 10, yMin: -10, yMax: 10 };
+
+/** These tests are of the kinds of #349. Where a curve crosses the y axis (#720) is left out here and has its own tests (points.meet.test.ts). */
+const asBefore = (result: PointsResult): PointsResult => ({ ...result, points: result.points.filter(point => !point.kinds.includes('intercept')) });
 
 function run(rows: readonly (string | PlotFunction)[], view: Viewport = VIEW, angle: Angle = 'radians', columns = 800): PointsResult & { yields: number; spent: number } {
   const inputs = rows.map((row, index) => (typeof row === 'string' ? { id: `r${index + 1}`, text: row } : row));
@@ -44,7 +47,7 @@ function run(rows: readonly (string | PlotFunction)[], view: Viewport = VIEW, an
   let yields = 0;
   let found = job.next();
   while (!found.done) { yields += 1; found = job.next(); }
-  return { ...found.value, yields, spent };
+  return { ...asBefore(found.value), yields, spent };
 }
 
 /** As `run`, over the default view, at a plot `columns` wide and `height` tall. */
@@ -57,7 +60,7 @@ function runSized(rows: readonly string[], columns: number, height: number): Poi
   const job = pointsJob(compiled.filter((fn): fn is PlottableFunction => fn.ok), drawn.value, spec);
   let found = job.next();
   while (!found.done) found = job.next();
-  return found.value;
+  return asBefore(found.value);
 }
 
 /** As `runSized`, with a fitted curve (#375) for each of `fits` after the rows, as the graph draws them: `fit1`, `fit2`, ... */
@@ -75,7 +78,7 @@ function runFitted(rows: readonly string[], fits: readonly { rows: readonly Data
   const job = pointsJob(compiled, drawn.value, spec);
   let found = job.next();
   while (!found.done) found = job.next();
-  return found.value;
+  return asBefore(found.value);
 }
 
 const roots = (result: PointsResult, id = 'r1') => result.points.filter(point => point.kinds.includes('root') && point.ids[0] === id).map(point => point.x);
@@ -258,12 +261,14 @@ describe('what is said in words', () => {
     expect(result.notes).toEqual([]);
   });
 
-  it('pairs the first eight drawn functions and says the rest were not paired', () => {
-    const rows = Array.from({ length: 9 }, (_, index) => `x-${index}`);
+  it('pairs every drawn function, however many there are (#720)', () => {
+    const rows = [...Array.from({ length: 9 }, (_, index) => `x-${index}`), '8-x'];
     const result = run(rows);
-    expect(result.notes).toContainEqual({ kind: 'pairsLimited', count: POINTS.pairFunctions });
-    // Parallel lines never meet; each has its root at its own integer.
-    expect(result.points.map(point => point.x)).toEqual([0, 1, 2, 3, 4, 5, 6, 7, 8]);
+    expect(result.notes).toEqual([]);
+    // Parallel lines never meet; each has its root at its own integer, and the tenth row crosses every one of them.
+    expect(roots(result, 'r10')).toEqual([8]);
+    expect(result.points.filter(point => point.kinds.includes('intersection')).map(point => [point.ids.join(), point.x, point.y]))
+      .toEqual(Array.from({ length: 9 }, (_, index) => [`r${index + 1},r10`, 4 + index / 2, 4 - index / 2]));
   });
 });
 

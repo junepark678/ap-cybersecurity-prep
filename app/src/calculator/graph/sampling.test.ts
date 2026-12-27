@@ -89,6 +89,56 @@ describe('the sampling of the rows', () => {
   });
 });
 
+describe('a row that takes long (#720)', () => {
+  it('has a first look only while the view moves, and is whole with its points at rest', () => {
+    const time = turns();
+    const sampling = new Sampling(time.options, () => undefined);
+    sampling.want(wanted(['integral(sin(t), 0, x)'], VIEW, true));
+    time.run();
+    expect(sampling.entries.get('r0')!.curve!.growing).toBe(true);
+    expect(sampling.found).toBeNull();
+    sampling.want(wanted(['integral(sin(t), 0, x)']));
+    time.run();
+    expect(sampling.entries.get('r0')!.curve!.growing).toBeFalsy();
+    // 1 - cos(x) is highest at pi.
+    expect(sampling.found!.result.points.some(point => point.kinds.includes('maximum') && Math.abs(point.x - Math.PI) < 1e-5 && point.yText === '2')).toBe(true);
+  });
+});
+
+describe('the order of the search (#720)', () => {
+  const texts = ['x', 'x+1', '2-x', 'x^2-3', '5-x^2', '3x-4'];
+  const chosen = (id: string | null): Wanted => ({ ...wanted(texts), chosen: id });
+
+  it('hands over the points of the chosen row before the search is at its end', () => {
+    const time = turns();
+    // A clock that goes on, so that the search takes many turns.
+    let clock = 0;
+    const sampling = new Sampling({ ...time.options, now: () => (clock += 1) }, () => undefined);
+    sampling.want(chosen('r5'));
+    while (!sampling.found && time.run(1));
+    expect(sampling.found!.whole).toBe(false);
+    expect(sampling.busy).toBe(true);
+    expect(sampling.found!.result.points.length).toBeGreaterThan(0);
+    expect(sampling.found!.result.points.every(point => point.ids.includes('r5'))).toBe(true);
+    time.run();
+    expect(sampling.found!.whole).toBe(true);
+    expect(sampling.busy).toBe(false);
+    // Every pair of the six has its point.
+    expect(sampling.found!.result.points.some(point => point.ids.includes('r0') && point.ids.includes('r2') && Math.abs(point.x - 1) < 1e-9)).toBe(true);
+  });
+
+  it('does not search again for another chosen row when all was found', () => {
+    const time = turns();
+    const sampling = new Sampling(time.options, () => undefined);
+    sampling.want(chosen('r5'));
+    time.run();
+    const found = sampling.found;
+    sampling.want(chosen('r1'));
+    expect(time.run()).toBe(0);
+    expect(sampling.found).toBe(found);
+  });
+});
+
 describe('one job at a time', () => {
   it('runs the newest of those asked for meanwhile and drops the ones between', () => {
     const time = turns();

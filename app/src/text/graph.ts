@@ -8,8 +8,12 @@ export const graphText = {
   surfaceLabel: 'Graph of {rows}. x from {xMin} to {xMax}, y from {yMin} to {yMax}.',
   surfaceLabelEmpty: 'Empty graph. x from {xMin} to {xMax}, y from {yMin} to {yMax}.',
   surfaceView: 'x from {xMin} to {xMax}, y from {yMin} to {yMax}.',
-  surfacePoint: '{what}: ({x}, {y})',
-  surfacePlace: '{row}: ({x}, {y})',
+  surfacePoint: '{what}: {at}',
+  surfacePlace: '{row}: {at}',
+  surfaceAlong: '{name} = {value}  {at}',
+  surfaceUndefined: 'undefined',
+  surfaceSearching: 'Finding points…',
+  surfaceUnfinished: 'Not every point was found',
   surfaceNoPoints: 'No points here.',
   surfaceTooFine: 'Zoom in to see this',
   surfaceTooLong: 'Too long to draw',
@@ -18,6 +22,9 @@ export const graphText = {
   kindMaximum: 'maximum',
   kindMinimum: 'minimum',
   kindEndpoint: 'endpoint',
+  kindIntercept: 'y-intercept',
+  kindLeft: 'leftmost point',
+  kindRight: 'rightmost point',
   kindsJoin: '{first} and {second}',
   pointOne: '{kinds} of {name}',
   pointTwo: '{kinds} of {first} and {second}',
@@ -48,8 +55,6 @@ export const graphNotes = {
   noteRejectedPair: 'A possible intersection of {first} and {second} near {axis} = {x} failed its check, so it is not listed.',
   noteUnfinished: 'Not every point of {name} could be checked in the time allowed. Zoom in for the rest.',
   noteUnfinishedPair: 'Not every intersection of {first} and {second} could be checked in the time allowed. Zoom in for the rest.',
-  notePairsLimited: 'Intersections are looked for among the first {count} graphed rows only.',
-  noteNotSearched: 'Where {first} and {second} meet is not looked for, because neither is a function of x or of y.',
 } as const;
 
 export type GraphTextId = keyof typeof graphText;

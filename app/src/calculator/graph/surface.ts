@@ -1,15 +1,17 @@
 import { graphLine, graphText } from '../../text/graph';
-import type { CompiledFunction, PlottableFunction } from '../plot/compile';
+import type { CompiledFunction, PlottableFunction, PlottablePath } from '../plot/compile';
 import { traceJob, type PlotEntry } from '../plot/jobs';
-import { digitsFor, formatNumber, niceStep, snapToStep } from '../plot/numbers';
+import { clamp, digitsFor, formatNumber, niceStep, snapToStep, tidy } from '../plot/numbers';
 import type { GraphPoint } from '../plot/points';
 import { pointName } from '../plot/points-text';
 import { panByFraction, pxToX, sameViewport, zoomAt, type PlotRect, type Viewport } from '../plot/viewport';
-import { followsX, linesOf, nearestOn, nearestRow, placeAbove } from './hit';
+import { finish } from '../scheduler';
+import { fitJob } from './fit';
+import { followsX, linesOf, nearestOn, nearestRow, placeAbove, type Place } from './hit';
 import { ease, SpeedMeter, throwOf, type Throw } from './motion';
 import { paint, readColour, type DashMemory, type Rgb, type Scene, type SceneDot, type SceneLabel, type SceneNote, type SceneRow, type SceneTable } from './paint';
 import { Pacer, Sampling, Turns } from './sampling';
-import { written } from './ticks';
+import { short, written } from './ticks';
 import type { GraphSurfaceProps } from './types';
 import { homeView, mixView, movedView, nearView, resizedView, stretchedView, viewAround, viewKey, widerView } from './view';
 
@@ -60,6 +62,8 @@ interface Dot {
   readonly owner: string;
   /** What a screen reader hears. */
   readonly say: string;
+  /** A ring: the curve has no value there. */
+  readonly hollow?: boolean;
 }
 
 type Gesture =
@@ -78,6 +82,8 @@ interface Traced {
   readonly text: string;
   /** Under a finger now. */
   readonly lift: boolean;
+  /** The curve has no value there. */
+  readonly hollow?: boolean;
 }
 
 /** A number with the digits that tell two places `resolution` apart, and no more. */
@@ -93,20 +99,12 @@ function readAt(value: number, resolution: number): string {
   return written(formatNumber(roundAt(value, resolution), 15));
 }
 
-/** A coordinate of a dot as people read it: at most five significant digits; a whole number as it is. */
-function short(value: number): string {
-  if (!Number.isFinite(value) || Number.isInteger(value)) return formatNumber(value, 15);
-  const whole = Math.abs(value) >= 1 ? Math.floor(Math.log10(Math.abs(value))) + 1 : 0;
-  return formatNumber(value, Math.max(5, whole));
-}
-
-/** The engine's own text of a coordinate where it is no longer than that. */
-function brief(text: string, value: number): string {
-  const cut = short(value);
-  return written(cut.length < text.length ? cut : text);
-}
+/** The longer of two readings of one number. */
+const longer = (a: string, b: string): string => (a.length < b.length ? b : a);
 
 const pair = (x: string, y: string): string => graphLine('pointCoordinates', { x, y });
+/** The coordinates of a place where the curve has no value. */
+const none = (x: string): string => pair(x, graphText.surfaceUndefined);
 
 export class Surface {
   private props: GraphSurfaceProps;
@@ -116,6 +114,7 @@ export class Surface {
   private readonly pacer: Pacer | null;
   private readonly sampling: Sampling;
   private readonly turns: Turns;
+  private readonly fits: Turns;
   private readonly observer: ResizeObserver | null;
   private readonly queries: MediaQueryList[];
 
@@ -145,6 +144,13 @@ export class Surface {
   private viewKeyed = false;
   /** The point the keyboard is on. */
   private keyed: string | null = null;
+  /** Where Home goes while nothing is in sight at the home view (#720), and the rows and size it was found for. */
+  private away: Viewport | null = null;
+  private awayFor = '';
+  /** Home was asked for and may still have to go on to `away`. */
+  private homing = false;
+  /** The ends of pieces as dots, by their place: read once for the rows as they are. */
+  private readonly ends = new Map<string, Dot | null>();
   private live = '';
   private inks = FALLBACK;
   private family = 'sans-serif';
@@ -162,6 +168,7 @@ export class Surface {
     const clock = { schedule: props.schedule ?? this.pacer!.schedule, now: props.now ?? this.pacer!.now };
     this.sampling = new Sampling(clock, () => this.sampled());
     this.turns = new Turns(clock);
+    this.fits = new Turns(clock);
     canvas.addEventListener('pointerdown', this.down);
     canvas.addEventListener('pointermove', this.move);
     canvas.addEventListener('pointerup', this.up);
@@ -186,6 +193,7 @@ export class Surface {
     clearTimeout(this.wheelTimer);
     this.sampling.stop();
     this.turns.cancel();
+    this.fits.cancel();
     this.pacer?.close();
     this.observer?.disconnect();
     window.removeEventListener('resize', this.remeasure);
@@ -215,12 +223,14 @@ export class Surface {
     if (rowsChanged) {
       // What was read off the old rows is gone; a traced point of a function stays at its x and is read again.
       for (const key of [...this.labels.keys()]) if (!key.startsWith('t:')) this.labels.delete(key);
+      this.ends.clear();
       this.keyed = null;
       if (this.trace && !compiled.some(row => row.id === this.trace!.id)) this.trace = null;
     }
     if (props.active === false) {
       this.sampling.stop();
       this.turns.cancel();
+      this.fits.cancel();
       this.stopMotion();
     } else this.want();
     this.dirty = true;
@@ -230,20 +240,59 @@ export class Surface {
 
   home(): void {
     if (!this.sized) return;
-    const target = this.props.home ?? homeView(this.size);
-    this.glideTo(target, MS.home, true);
+    const target = this.homeTarget();
+    // With nothing in sight at the home view, Home goes on to where the curves are, once that is known.
+    this.homing = !this.props.home && !this.away;
+    this.glideTo(target, MS.home, target !== this.away);
   }
 
   fit(): void {
-    const places: { x: number; y: number }[] = [];
+    this.fitting(view => { if (view) this.glideTo(view, MS.home, false); });
+  }
+
+  /** Looks for the view that shows what the rows have (`fitJob`), from the view as it is. */
+  private fitting(done: (view: Viewport | null) => void): void {
+    if (!this.sized) return;
+    const places: Place[] = [];
     for (const table of this.props.points ?? []) if (table.visible) places.push(...table.points);
-    for (const point of this.sampling.found?.result.points ?? []) places.push(point);
-    for (const row of this.props.rows) {
-      const entry = row.visible ? this.sampling.entries.get(row.id) : undefined;
-      for (const term of entry?.sequence?.terms ?? []) places.push({ x: term.n, y: term.y });
+    for (const entry of this.drawnEntries()) {
+      for (const term of entry.sequence?.terms ?? []) places.push({ x: term.n, y: term.y });
+      for (const piece of entry.path?.segments ?? []) for (let at = 0; at < piece.length; at += 2) places.push({ x: piece[at]!, y: piece[at + 1]! });
     }
-    const target = viewAround(places);
-    if (target && this.sized) this.glideTo(target, MS.home, false);
+    const shown = this.compiled.filter(row => this.props.rows.some(other => other.id === row.id && other.visible));
+    // A function that takes long is not searched beyond the view: the points it has here are shown.
+    const long = new Set(shown.filter(row => row.ok && row.drawn).map(row => row.id));
+    places.push(...(this.sampling.found?.result.points ?? []).filter(point => point.ids.some(id => long.has(id))));
+    this.fits.run(() => fitJob(shown, { view: this.view, columns: Math.max(1, Math.floor(this.size.width)), height: Math.max(1, this.size.height) }, places), view => {
+      done(view);
+      this.mark();
+    });
+    this.mark();
+  }
+
+  /** Whether anything that is drawn is in the view. */
+  private inSight(): boolean {
+    const { view } = this;
+    const within = (x: number, y: number): boolean => x >= view.xMin && x <= view.xMax && y >= view.yMin && y <= view.yMax;
+    return (this.props.points ?? []).some(table => table.visible && table.points.some(point => within(point.x, point.y)))
+      || this.drawnEntries().some(entry => !!entry.relation?.fills.length || !!entry.sequence?.terms.some(term => within(term.n, term.y))
+        || linesOf(entry).some(piece => piece.some((x, at) => at % 2 === 0 && within(x, piece[at + 1]!))));
+  }
+
+  /** At the home view, with every row sampled and none of them in sight (#720): where Home goes instead is looked for. */
+  private lost(): void {
+    const key = `${this.signature}|${this.size.width}|${this.size.height}`;
+    if (this.sampling.busy || this.moving || this.props.home || key === this.awayFor || !nearView(this.view, homeView(this.size), this.size)) return;
+    this.awayFor = key;
+    this.away = null;
+    if (this.inSight()) { this.homing = false; return; }
+    this.fitting(view => {
+      if (key !== this.awayFor) return;
+      this.away = view;
+      if (view && this.homing) this.glideTo(view, MS.home, false);
+      this.homing = false;
+      this.say();
+    });
   }
 
   /** Goes to where all the points of a table are, if none of them is in the view. The view it goes to, or null. */
@@ -309,7 +358,9 @@ export class Surface {
     else if (view) this.view = view;
   }
 
-  private homeTarget(): Viewport { return this.props.home ?? homeView(this.size); }
+  private homeTarget(): Viewport {
+    return this.props.home ?? (this.awayFor.startsWith(`${this.signature}|`) ? this.away : null) ?? homeView(this.size);
+  }
 
   /** Gives the caller the view it should keep: null for the home view. */
   private emit(): void {
@@ -398,7 +449,10 @@ export class Surface {
     if (key === this.sampledFor) return;
     this.sampledFor = key;
     const columns = Math.max(1, Math.floor(this.size.width)), height = Math.max(1, this.size.height);
-    this.sampling.want({ rows: this.compiled, signature: this.signature, spec: { view: this.moving ? widerView(this.view, WIDER) : this.view, columns, height }, moving: this.moving });
+    this.sampling.want({
+      rows: this.compiled, signature: this.signature, spec: { view: this.moving ? widerView(this.view, WIDER) : this.view, columns, height }, moving: this.moving,
+      chosen: this.props.chosen
+    });
     this.mark();
   }
 
@@ -409,12 +463,15 @@ export class Surface {
     this.dirty = true;
     this.ask();
     this.mark();
-    if (!this.sampling.busy) this.say();
+    if (!this.sampling.busy) {
+      this.lost();
+      this.say();
+    }
   }
 
   /** For the browser tests: whether everything is drawn, and which rows have a line or dots on the picture. */
   private mark(): void {
-    this.canvas.dataset.render = this.moving || this.sampling.busy ? 'pending' : 'done';
+    this.canvas.dataset.render = this.moving || this.sampling.busy || this.fits.running ? 'pending' : 'done';
     this.canvas.dataset.drawn = this.drawnEntries().filter(entry => (entry.curve && !entry.curve.coarse) || (entry.relation && !entry.relation.coarse)
       || (entry.path && !entry.path.coarse) || entry.sequence).map(entry => entry.id).join(' ');
   }
@@ -450,7 +507,13 @@ export class Surface {
     if (!ctx || !this.sized) return;
     this.dirty = false;
     if (!this.moving) this.look();
-    paint(ctx, this.scene(), this.dpr);
+    // A label that has no place left among newer ones is gone, and its dot is drawn closed.
+    const gone = paint(ctx, this.scene(), this.dpr);
+    if (!gone.length) return;
+    for (const key of gone) this.labels.delete(key);
+    if (this.keyed && gone.includes(this.keyed)) this.keyed = null;
+    this.dirty = true;
+    this.ask();
   }
 
   /** The colours and the type around the graph, as the styles give them. */
@@ -486,15 +549,19 @@ export class Surface {
       else if (entry.failure?.code === 'budgetExceeded') notes.push({ text: graphText.surfaceTooLong, colour: row.colour });
       else rows.push({ entry, colour: row.colour, chosen: row.id === props.chosen });
     }
+    const { found, late } = this.sampling;
+    const { chosen } = props;
+    if (chosen !== null && late) notes.push({ text: graphText.surfaceSearching, colour: null });
+    else if (chosen !== null && !this.sampling.busy && found?.whole && found.result.notes.some(note => note.kind === 'unfinished' && note.ids.includes(chosen))) notes.push({ text: graphText.surfaceUnfinished, colour: null });
     const tables: SceneTable[] = (props.points ?? []).filter(table => table.visible).map(table => ({ points: table.points, colour: table.colour, chosen: table.id === props.chosen }));
-    const dots: SceneDot[] = this.pointDots().map(dot => ({ x: dot.x, y: dot.y, colour: this.colourOf(dot.owner), open: this.labels.has(dot.key) }));
-    const labels: SceneLabel[] = [...this.labels.values()].map(dot => ({ x: dot.x, y: dot.y, text: dot.text }));
+    const dots: SceneDot[] = [...this.holeDots(), ...this.pointDots()].map(dot => ({ x: dot.x, y: dot.y, colour: this.colourOf(dot.owner), open: this.labels.has(dot.key), hollow: dot.hollow }));
+    const labels: SceneLabel[] = [...this.labels.values()].reverse().map(dot => ({ x: dot.x, y: dot.y, text: dot.text, key: dot.key }));
     const trace = this.trace;
     const contrast = this.queries[0]?.matches ? 'forced' : this.queries[1]?.matches ? 'more' : 'normal';
     return {
       width: this.size.width, height: this.size.height, view: this.view, theme: props.theme, page: this.inks.page, ink: this.inks.ink,
       family: this.family, type: this.type, contrast, angles: this.angleAxis(), rows, tables, dots, labels,
-      trace: trace ? { x: trace.x, y: trace.y, text: trace.text, colour: this.colourOf(trace.id), lift: trace.lift } : null, notes, dashes: this.dashes
+      trace: trace ? { x: trace.x, y: trace.y, text: trace.text, colour: this.colourOf(trace.id), lift: trace.lift, hollow: trace.hollow } : null, notes, dashes: this.dashes
     };
   }
 
@@ -522,32 +589,71 @@ export class Surface {
     return bare(row.text).startsWith(bare(row.label)) ? row.label : row.text;
   };
 
+  /** The path of a parametric or polar row. */
+  private pathOf(id: string): PlottablePath | undefined {
+    const row = this.compiled.find(candidate => candidate.id === id);
+    return row && !row.ok ? row.path : undefined;
+  }
+
+  /** `at` with the value of the row's parameter before it: "θ = 1.047  (1.5, 2.598)". */
+  private along(path: PlottablePath, value: string, at: string): string {
+    const polar = path.parameter === 'theta';
+    return graphLine('surfaceAlong', { name: polar ? 'θ' : 't', value: value + (polar && path.angle === 'degrees' ? '°' : ''), at });
+  }
+
   private dotOf(point: GraphPoint): Dot {
     const chosen = this.props.chosen;
-    const x = brief(point.xText, point.x), y = brief(point.yText, point.y);
-    return {
-      key: `p:${point.key}`, x: point.x, y: point.y, text: pair(x, y), owner: chosen !== null && point.ids.includes(chosen) ? chosen : point.ids[0]!,
-      say: graphLine('surfacePoint', { what: pointName(point, this.labelOf), x, y })
-    };
+    const owner = chosen !== null && point.ids.includes(chosen) ? chosen : point.ids[0]!;
+    const path = this.pathOf(owner), value = point.params?.[point.ids.indexOf(owner)];
+    const at = pair(short(point.x, point.xText), short(point.y, point.yText));
+    const text = path && value ? this.along(path, short(Number(value), value), at) : at;
+    return { key: `p:${point.key}`, x: point.x, y: point.y, text, owner, say: graphLine('surfacePoint', { what: pointName(point, this.labelOf), at: text }) };
   }
 
   private pointDots(): Dot[] { return this.shownPoints().map(point => this.dotOf(point)); }
 
+  private plain(key: string, owner: string, x: number, y: number, text: string, hollow = false): Dot {
+    return { key, x, y, text, owner, hollow, say: graphLine('surfacePlace', { row: this.labelOf(owner), at: text }) };
+  }
+
+  /** The holes that were found on the rows that are shown: rings, each read as undefined. */
+  private holeDots(): Dot[] {
+    return (this.sampling.found?.result.holes ?? []).filter(hole => this.props.rows.some(row => row.id === hole.id && row.visible))
+      .map(hole => this.plain(`h:${hole.id}:${hole.xText}`, hole.id, hole.x, hole.y, none(written(hole.xText)), true));
+  }
+
+  /**
+   * The end of a piece as a dot. A solid one reads the function there. An open one reads undefined where the function has
+   * no value; where another piece gives it one, the ring is not a point to read. The start or end of a path reads its parameter.
+   */
+  private endDot(entry: PlotEntry, mark: { readonly x: number; readonly y: number; readonly closed: boolean; readonly parameter?: number }): Dot | null {
+    const key = `e:${entry.id}:${mark.x}:${mark.y}`;
+    let dot = this.ends.get(key);
+    if (dot !== undefined) return dot;
+    const path = this.pathOf(entry.id);
+    const fn = this.compiled.find((row): row is PlottableFunction => row.ok && row.id === entry.id);
+    const x = tidy(mark.x), value = fn?.valueAt(x);
+    const at = pair(short(x), short(mark.y));
+    if (path) dot = mark.closed ? this.plain(key, entry.id, mark.x, mark.y, this.along(path, short(mark.parameter!), at)) : null;
+    else if (typeof value === 'number') dot = mark.closed ? this.plain(key, entry.id, mark.x, mark.y, pair(short(x), short(value))) : null;
+    else dot = mark.closed ? null : this.plain(key, entry.id, mark.x, mark.y, none(short(x)), true);
+    this.ends.set(key, dot);
+    return dot;
+  }
+
   /** Everything that a tap can open, the points of the curves first. */
   private dots(): Dot[] {
-    const dots = this.pointDots();
-    const xUnit = (this.view.xMax - this.view.xMin) / this.size.width / 10, yUnit = (this.view.yMax - this.view.yMin) / this.size.height / 10;
-    const plain = (key: string, owner: string, x: number, y: number, exact: boolean): Dot => {
-      const text = exact ? pair(written(short(x)), written(short(y))) : pair(written(short(roundAt(x, xUnit))), written(short(roundAt(y, yUnit))));
-      return { key, x, y, text, owner, say: graphLine('surfacePlace', { row: this.labelOf(owner), x: text.slice(1, text.indexOf(',')), y: text.slice(text.indexOf(',') + 2, -1) }) };
-    };
+    const dots = [...this.pointDots(), ...this.holeDots()];
     for (const table of this.props.points ?? []) {
       if (!table.visible) continue;
-      for (const [index, point] of table.points.entries()) dots.push(plain(`t:${table.id}:${index}:${point.x}:${point.y}`, table.id, point.x, point.y, true));
+      for (const [index, point] of table.points.entries()) dots.push(this.plain(`t:${table.id}:${index}:${point.x}:${point.y}`, table.id, point.x, point.y, pair(short(point.x), short(point.y))));
     }
     for (const entry of this.drawnEntries()) {
-      for (const term of entry.sequence?.terms ?? []) dots.push(plain(`s:${entry.id}:${term.n}`, entry.id, term.n, term.y, true));
-      for (const mark of [...(entry.marks?.marks ?? []), ...(entry.path?.ends ?? [])]) dots.push(plain(`e:${entry.id}:${mark.x}:${mark.y}`, entry.id, mark.x, mark.y, false));
+      for (const term of entry.sequence?.terms ?? []) dots.push(this.plain(`s:${entry.id}:${term.n}`, entry.id, term.n, term.y, pair(short(term.n), short(term.y))));
+      for (const mark of [...(entry.marks?.marks ?? []), ...(entry.path?.ends ?? [])]) {
+        const dot = this.endDot(entry, mark);
+        if (dot) dots.push(dot);
+      }
     }
     return dots;
   }
@@ -582,14 +688,28 @@ export class Surface {
     const xUnit = (this.view.xMax - this.view.xMin) / this.size.width, yUnit = (this.view.yMax - this.view.yMin) / this.size.height;
     if (!followsX(entry)) {
       const near = nearestOn(entry, this.view, this.size, px, py);
-      if (near) this.trace = { id, x: near.x, y: near.y, text: pair(readAt(near.x, xUnit), readAt(near.y, yUnit)), lift };
+      if (!near) return;
+      this.trace = { id, x: near.x, y: near.y, text: pair(readAt(near.x, xUnit), readAt(near.y, yUnit)), lift };
+      // On a path: the parameter under the finger, to the step a pixel of the path tells apart, and the path's own point there.
+      const path = this.pathOf(id), shape = entry.path, values = shape?.params[near.piece];
+      const from = values?.[near.at - 1], to = values?.[near.at];
+      if (!path || !shape || from === undefined || to === undefined || !(near.length > 0) || to === from) return;
+      const t = clamp(snapToStep(from + (to - from) * near.share, niceStep(Math.abs(to - from) / near.length, 'down')), shape.range.from, shape.range.to);
+      const point = finish(path.evaluate(t, { remaining: 20_000 }));
+      if (!('code' in point)) this.trace = { id, x: point.x, y: point.y, text: this.along(path, short(t), pair(short(point.x), short(point.y))), lift };
       return;
     }
-    // A point of the curve that is under the finger takes it: the root itself, not a place beside it.
-    const snap = (this.sampling.found?.result.points ?? []).filter(point => point.ids.includes(id))
-      .map(point => ({ point, away: Math.abs((point.x - this.view.xMin) / xUnit - px) })).filter(({ away }) => away <= 8).sort((a, b) => a.away - b.away)[0];
+    // A point of the curve that is under the finger takes it: the root itself, not a place beside it. A hole likewise.
+    const reach = (x: number): number => Math.abs((x - this.view.xMin) / xUnit - px);
+    const result = this.sampling.found?.result;
+    const snap = (result?.points ?? []).filter(point => point.ids.includes(id) && reach(point.x) <= 8).sort((a, b) => reach(a.x) - reach(b.x))[0];
+    const hole = (result?.holes ?? []).find(candidate => candidate.id === id && reach(candidate.x) <= 8);
+    if (hole && !(snap && reach(snap.x) < reach(hole.x))) {
+      this.trace = { id, x: hole.x, y: hole.y, text: none(written(hole.xText)), lift, hollow: true };
+      return;
+    }
     if (snap) {
-      this.trace = { id, x: snap.point.x, y: snap.point.y, text: pair(brief(snap.point.xText, snap.point.x), brief(snap.point.yText, snap.point.y)), lift };
+      this.trace = { id, x: snap.x, y: snap.y, text: pair(short(snap.x, snap.xText), short(snap.y, snap.yText)), lift };
       return;
     }
     const step = niceStep(xUnit, 'down');
@@ -599,17 +719,21 @@ export class Surface {
     this.readExactly(id, place.x, step, yUnit);
   }
 
-  /** The value of the function itself at the traced x replaces the one read off the sampled curve, when it is in. */
+  /**
+   * The value of the function itself at the traced x replaces the one read off the sampled curve, when it is in: with the
+   * digits people read, and more where the zoom tells more apart. Where the function has no value there, the point is a ring
+   * and reads undefined (#720).
+   */
   private readExactly(id: string, x: number, step: number, yUnit: number): void {
     const fn = this.compiled.find((row): row is PlottableFunction => row.ok && row.id === id);
     if (!fn) return;
     const xUnit = (this.view.xMax - this.view.xMin) / this.size.width;
     this.turns.run(() => traceJob(fn, x, step), result => {
       const trace = this.trace;
-      if (!trace || trace.id !== id || trace.x !== x || typeof result.value !== 'number') return;
-      const text = pair(readAt(x, xUnit), readAt(result.value, yUnit));
-      if (text === trace.text) return;
-      this.trace = { ...trace, text };
+      const { value } = result;
+      if (!trace || trace.id !== id || trace.x !== x || (typeof value !== 'number' && value.code === 'budgetExceeded')) return;
+      const at = readAt(x, xUnit);
+      this.trace = typeof value === 'number' ? { ...trace, text: pair(at, longer(short(value), readAt(value, yUnit))) } : { ...trace, text: none(at), hollow: true };
       this.dirty = true;
       this.ask();
     });
@@ -623,7 +747,7 @@ export class Surface {
     if (!entry || !followsX(entry)) return;
     const place = placeAbove(entry, trace.x);
     if (!place || place.x !== trace.x) { this.trace = null; return; }
-    if (place.y === trace.y) return;
+    if (place.y === trace.y || trace.hollow) return;
     const xUnit = (this.view.xMax - this.view.xMin) / this.size.width, yUnit = (this.view.yMax - this.view.yMin) / this.size.height;
     this.trace = { ...trace, y: place.y, text: pair(readAt(place.x, xUnit), readAt(place.y, yUnit)) };
     this.readExactly(trace.id, place.x, niceStep(xUnit, 'down'), yUnit);
@@ -772,7 +896,8 @@ export class Surface {
     }
     this.gesture = { kind: 'none' };
     if (gesture.kind === 'pan') {
-      const thrown = cancelled || this.reduced() ? null : throwOf(this.meter.at(now));
+      // A mouse lets go where it is (#720): a throw is for a finger, and a trackpad has its own in its wheel.
+      const thrown = cancelled || this.reduced() || !pointer.touch ? null : throwOf(this.meter.at(now));
       if (thrown) {
         this.fling = { from: this.view, start: now, thrown };
         this.ask();
@@ -782,7 +907,7 @@ export class Surface {
     } else if (gesture.kind === 'trace') {
       if (this.trace) {
         this.trace = { ...this.trace, lift: false };
-        this.tell(graphLine('surfacePlace', { row: this.labelOf(this.trace.id), x: this.trace.text.slice(1, this.trace.text.indexOf(',')), y: this.trace.text.slice(this.trace.text.indexOf(',') + 2, -1) }));
+        this.tell(graphLine('surfacePlace', { row: this.labelOf(this.trace.id), at: this.trace.text }));
       }
       if (!cancelled && !gesture.moved) this.tap(x, y, now, null, true);
       this.dirty = true;
