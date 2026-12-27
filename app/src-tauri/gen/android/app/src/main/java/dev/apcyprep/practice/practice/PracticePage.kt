@@ -8,6 +8,7 @@ import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
@@ -30,6 +31,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.LocalConfiguration
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
@@ -98,11 +100,15 @@ private fun Next(part: PracticePart, onStart: () -> Unit) {
   // With large type the button stands under the name, which then has the width of the card and is not cut.
   val under = LocalConfiguration.current.fontScale > 1.3f
   val start: @Composable () -> Unit = { Button(onClick = onStart) { Text(stringResource(if (part.open) R.string.resume else R.string.start)) } }
+  // The room of a name of two lines and the program under it, at the size of type that is set, also for a name of one
+  // line: what stands under the card does not move from one skill to the next. A name of three lines is not cut.
+  val type = MaterialTheme.typography
+  val room = with(LocalDensity.current) { type.titleMedium.lineHeight.toDp() * 2 + type.bodyMedium.lineHeight.toDp() }
   Column(
     Modifier.fillMaxWidth().clip(RoundedCornerShape(28.dp)).background(colours.primaryContainer).padding(horizontal = 16.dp, vertical = 20.dp),
     verticalArrangement = Arrangement.spacedBy(12.dp), horizontalAlignment = Alignment.End,
   ) {
-    Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(14.dp)) {
+    Row(Modifier.fillMaxWidth().heightIn(min = room), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(14.dp)) {
       if (next == null) {
         Text(stringResource(R.string.nothing_to_ask), Modifier.weight(1f), color = colours.onPrimaryContainer, style = MaterialTheme.typography.titleMedium)
         return@Row
