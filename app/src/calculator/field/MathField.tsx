@@ -38,6 +38,8 @@ export function MathField(props: MathFieldProps) {
   const active = useRef(false);
   /** The last tap was a finger's: the caret then has a grip to drag it by. */
   const finger = useRef(false);
+  /** A finger came down and its click has not come. WebKit calls that click a mouse's. */
+  const touched = useRef(false);
   const dragging = useRef<{ readonly dx: number; readonly dy: number } | null>(null);
   const places = useRef<Places | null>(null);
   const field = useRef<HTMLDivElement>(null);
@@ -137,7 +139,8 @@ export function MathField(props: MathFieldProps) {
     return nearestPlace(measured(), event.clientX - origin.left, event.clientY - origin.top);
   };
   const onPointerDown = (event: PointerEvent) => {
-    if (event.button !== 0 || event.pointerType === 'touch') return;
+    touched.current = event.pointerType === 'touch';
+    if (event.button !== 0 || touched.current) return;
     finger.current = false;
     input.current!.focus({ preventScroll: true });
     const head = under(event);
@@ -163,7 +166,8 @@ export function MathField(props: MathFieldProps) {
   };
   /** A finger puts the caret where it is lifted, so that it can scroll the line or the page first. */
   const onClick = (event: MouseEvent) => {
-    if ((event as PointerEvent).pointerType !== 'touch') return;
+    if (!touched.current) return;
+    touched.current = false;
     finger.current = true;
     input.current!.focus({ preventScroll: true });
     const at = caretAt(model.state.row, under(event));
@@ -296,7 +300,7 @@ export function MathField(props: MathFieldProps) {
   }, []);
 
   return <div ref={field} class={`MathField${active.current ? ' MathField--active' : ''}`} onPointerDown={onPointerDown} onPointerMove={onPointerMove}
-    onPointerUp={onPointerEnd} onPointerCancel={onPointerEnd} onMouseDown={onMouseDown} onClick={onClick}>
+    onPointerUp={onPointerEnd} onPointerCancel={() => { touched.current = false; onPointerEnd(); }} onMouseDown={onMouseDown} onClick={onClick}>
     <div ref={scroller} class="MathField__line" onScroll={() => { edges(); if (!grip.current!.hidden) over.current(); }}>
       <div ref={sheet} class="MathField__sheet">
         <div ref={chosen} class="MathField__chosen" hidden />

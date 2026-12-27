@@ -28,7 +28,7 @@ test.describe('calculator field', () => {
     await page.keyboard.type('+sqrt5');
     await expect(line(page)).toHaveText('y=x^2/3+sqrt(5)');
     await expect(page.locator('.MathField msqrt')).toHaveCount(1);
-    await expect(box(page)).toHaveValue(/^y equals .*x squared.* plus .*root.* 5$/);
+    await expect(box(page)).toHaveValue('y equals the fraction x squared, over 3, end fraction plus the square root of 5, end root');
     await page.keyboard.press('Backspace');
     await page.keyboard.press('Backspace');
     await expect(page.locator('.MathField msqrt')).toHaveCount(0);
@@ -94,5 +94,18 @@ test.describe('calculator field', () => {
     for (const key of ['^2', '+', 'sqrt', '5']) await page.locator(`[data-key="${key}"]`).click();
     await expect(line(page)).toHaveText('y=(x+1)/(x^2+sqrt(5)-2)');
     await expect(box(page)).toBeFocused();
+  });
+
+  test.describe('with a finger', () => {
+    test.use({ hasTouch: true });
+    test('puts the caret where it is lifted, with a grip', async ({ page, appUrl }) => {
+      await openLab(page, appUrl, ['y = (x+1)/(x-2)'], '&look=phone&keypad');
+      const bottom = await at(page, '2.1:0', 1);
+      await page.touchscreen.tap(bottom.x + 1, bottom.y);
+      await expect(box(page)).toBeFocused();
+      await expect(page.locator('.MathField__grip')).toBeVisible();
+      for (const key of ['^2', '+', 'x']) await page.locator(`[data-key="${key}"]`).tap();
+      await expect(line(page)).toHaveText('y=(x+1)/(x^2+x-2)');
+    });
   });
 });

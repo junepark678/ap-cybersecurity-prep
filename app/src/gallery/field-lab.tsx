@@ -19,6 +19,8 @@ const EXAMPLES = [
 const KEYS = ['7', '8', '9', '/', 'x', '^2', '^', 'sqrt', '4', '5', '6', '*', 'y', '(', ')', 'pi', '1', '2', '3', '-', 'a', 'sin', 'ln', 'e^', '0', '.', '=', '+', 'ArrowLeft', 'ArrowRight', 'Backspace', 'Enter'];
 const FACES: Readonly<Record<string, string>> = { '/': '÷', '*': '×', '-': '−', '^2': 'x²', '^': 'xʸ', sqrt: '√', pi: 'π', 'e^': 'eˣ', ArrowLeft: '←', ArrowRight: '→', Backspace: '⌫', Enter: '↵' };
 
+/** Rows that only a graph can read. */
+const GRAPHED = /^\s*(?:y\s*[<>]|r\s*=)/;
 const LOOKS = { phone: 'phone', exam: 'exam', dark: 'dark', light: 'light' } as const;
 
 interface LabRow { readonly id: number; readonly text: string }
@@ -57,7 +59,7 @@ function Lab() {
         return <div key={row.id} class="FieldLab__row" data-active={active === row.id || undefined}>
           <MathField ref={handle => { if (handle) handles.current.set(row.id, handle); else handles.current.delete(row.id); }}
             text={row.text} label={labText.row.replace('{number}', String(index + 1))} systemKeyboard={!keypad}
-            problem={active !== row.id && isFailure(result) ? result.span : null}
+            problem={active !== row.id && isFailure(result) && result.code === 'syntax' && !GRAPHED.test(row.text) ? result.span : null}
             onText={text => setRows(current => current.map(other => (other.id === row.id ? { ...other, text } : other)))}
             onEnter={() => add(index)}
             onMove={(direction, x) => focus(index + (direction === 'up' ? -1 : 1), { x })}

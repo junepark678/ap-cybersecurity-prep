@@ -25,7 +25,7 @@
 
   .MathField math { font-family: var(--font-symbols), "Noto Serif", serif; font-size: 1.0625em; white-space: nowrap; }
   .MathField :is(msub, msup, msubsup) > :nth-child(n + 2), .MathField mroot > :nth-child(2), .MathField munderover > :nth-child(n + 2) { font-size: max(11px, 0.76 * var(--field-size)); }
-  .MathField mtext { font-family: var(--font-reading); font-size: 0.875em; }
+  .MathField mtext { font-family: var(--font-ui); font-size: 0.875em; }
   .MathField__later { opacity: 0.6; }
   .MathField__soft { opacity: 0.4; }
   .MathField__hole { border-radius: 2px; background: color-mix(in srgb, currentColor 14%, transparent); }
