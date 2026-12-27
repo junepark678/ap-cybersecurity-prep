@@ -192,9 +192,13 @@ html.Phone body { overflow-x: clip; background: none; }
 .Phone .Math mfrac[displaystyle="true"] > * { font-size: inherit; }
 /* Words inside a formula are in the formula's face: the reading face beside it is another weight and another width. */
 .Phone .Math mtext { font-family: inherit; }
-/* The rows of a function given in pieces stand apart, and the brace stands off them. */
-.Phone .Math .Math__table--cases > mtr > mtd { padding-top: 0.35em; padding-bottom: 0.35em; }
-.Phone .Math .Math__table--cases > mtr > mtd:first-child { padding-left: 0.3em; }
+/*
+ * The rows of a function given in pieces stand apart, and the brace stands off them. The phone's text size enlarges
+ * letters and no length in em, so the room between them is multiplied by it (`finish.ts` tells the page how much).
+ */
+.Phone .Math .Math__table--cases > mtr > mtd { padding-top: calc(0.35em * var(--phone-zoom, 1)); padding-bottom: calc(0.35em * var(--phone-zoom, 1)); }
+.Phone .Math .Math__table--cases > mtr > mtd:first-child { padding-left: calc(0.3em * var(--phone-zoom, 1)); }
+.Phone .Math .Math__table--cases > mtr > mtd + mtd { padding-left: calc(1.25em * var(--phone-zoom, 1)); }
 
 /*
  * A figure begins at the edge of the text and stands on the page's own ground: its white is the page's colour, and in

@@ -87,6 +87,22 @@ function fences(page: Element, seen: WeakSet<Element>): void {
   for (const sign of tall) sign.setAttribute(STRETCHY, 'true');
 }
 
+const ZOOM = '--phone-zoom';
+
+/**
+ * How much larger than written the phone sets its letters. Its web view enlarges the letters alone: a length written
+ * in em stays what it is at the size of 1.0. The page is told, for the room that is to grow with the letters.
+ */
+function zoom(page: HTMLElement): void {
+  const probe = document.createElement('span');
+  Object.assign(probe.style, { position: 'absolute', visibility: 'hidden', fontSize: '100px', width: '1em' });
+  document.body.append(probe);
+  const { fontSize, width } = getComputedStyle(probe), by = Math.round(100 * parseFloat(fontSize) / parseFloat(width)) / 100;
+  probe.remove();
+  const told = by > 0 && Number.isFinite(by) && by !== 1 ? String(by) : '';
+  if (page.style.getPropertyValue(ZOOM) !== told) page.style.setProperty(ZOOM, told);
+}
+
 /** The sides of a box at which more of its content waits, as `data-overflow` names them. */
 export function hiddenSides({ scrollLeft, clientWidth, scrollWidth }: { scrollLeft: number; clientWidth: number; scrollWidth: number }): string {
   return [scrollLeft > 1 ? START : '', scrollLeft + clientWidth < scrollWidth - 1 ? END : ''].filter(Boolean).join(' ');
@@ -114,9 +130,11 @@ export function useFinish(root: RefObject<HTMLElement | null>): void {
     if (!page) return undefined;
     const watched = new Map<Element, () => void>(), figures = new WeakSet<Element>(), signs = new WeakSet<Element>();
     const sizes = typeof ResizeObserver === 'undefined' ? null : new ResizeObserver(entries => {
+      zoom(page);
       for (const { target } of entries) (watched.get(target) ?? watched.get(target.parentElement!))?.();
     });
     const pass = () => {
+      zoom(page);
       fences(page, signs);
       for (const box of page.querySelectorAll<HTMLElement>(WIDE)) {
         if (watched.has(box)) continue;
