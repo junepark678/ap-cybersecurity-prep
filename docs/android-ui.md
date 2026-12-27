@@ -70,6 +70,8 @@ Rules that follow from how the parts are sent:
   on one skill or of a focus session, until the next set begins. Next up has no end, and so has none. The set that finds the
   level has `level` and its own page (#707). Each of its skills has the number
   of `answers` and how many were `right`; a tap on the row opens the skill.
+  The row of a set's one skill has no count: it is the count of the set, which
+  stands above it.
 - `practice.choice` says what is practised while that is not everything: one
   program, or a number of skills. `practise` with nothing chosen ends it.
 - Names of programs and skills come in the parts. The phone holds no list of
@@ -135,7 +137,10 @@ program's row on Practice sends it, and so does a program's shortcut (#711).
 ## The first run, and finding the level
 
 `onboarding` is there until something was answered, here or on another device,
-or a question of Next up waits, or goals have come from another device. The
+or what is practised has been said (the `prefs` that `begin` writes, or goals
+that have come from another device), or a question of Next up waits. Once the
+first run is done it does not come again, whatever is chosen before the first
+answer, a length in minutes too, and also after the app was closed. The
 shell opens the first run while it is there and goes to Practice when it goes
 away (`Shell.direct`), so progress that arrives ends it by itself. What is
 chosen in it is kept on the phone (`onboarding/FirstRun.kt`) and written to the
@@ -275,7 +280,27 @@ touches the web view.
 The bar of a document is its own: the name in one size (`titleMedium`) on up
 to two lines. What stands with the name, as the number of a question or the
 time that is left, is the `note`: beside the name, or under it where the
-window is narrow for the size of type (`under` says which).
+window is narrow for the size of type (`under` says which). The card of
+Practice has the name on two lines, and an ellipsis for what is longer.
+
+Pages go edge to edge. Under the three buttons of the system the system draws
+its own ground (`isNavigationBarContrastEnforced`), so that a list or a
+document that scrolls there does not shine through them; with gestures there
+is none, and the page goes on under the line. On its side the phone has the
+camera at one side and, with three buttons, their bar at the other: every bar,
+list and page keeps clear of both (`pageEdges` and `topEdges` in
+`ui/Pages.kt`: the system's bars and the display cutout). A bar or a list that
+a page lays out itself takes `topEdges`, or the padding of its scaffold on all
+four sides. The document has the same from `look` (`insets`).
+
+The screen stays on at a question and at a sheet, which a focus session is
+made of, while the app is in view and in use (#543): the engine asks for it
+(`awake` in `host.tsx`, `holdScreen`), and lets it go on every other page.
+
+Check on an entry that is no number says so under the field, and the field
+keeps the focus and with it the keyboard: a tap on Check does not take the
+focus from it (`Question.tsx`). Once an answer is taken the field lets go, so
+that the keyboard does not cover what is said of it.
 
 A snackbar never lies over the document, where Next and Check are: while one
 is there, the shell lifts the document by as much as what it holds reaches
@@ -444,7 +469,8 @@ engine's side is `app/src/shell/phone/settings.tsx`.
 
 - **One part for all of them.** `settings` is sent while the learner is on any of these pages (`SETTINGS_PAGES`). The
   lists of one page come only on that page: `starred` (Stars), `flagged` (Flags), `reset` (Reset), `licences`
-  (Licenses).
+  (Licenses). A flagged question goes by the name of its skill, one that is made from a template too (its id is the
+  template's with its own number after it), and by its id only when it is gone from the bank.
 - **Sync.** `settings.sync` is what `messages()` of `screens/trainer/sync/` decided, as keys: `lines` holds one
   `SyncLine` per thing it says, in its order, and `SyncPage.kt` words each. The phone decides nothing: which lines
   there are, which need attention and which button goes with a fault are the engine's. `sync` sends an act (`choose`,

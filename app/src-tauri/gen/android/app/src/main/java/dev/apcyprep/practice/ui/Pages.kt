@@ -8,10 +8,16 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.RowScope
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.WindowInsetsSides
+import androidx.compose.foundation.layout.displayCutout
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.only
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.systemBars
+import androidx.compose.foundation.layout.union
 import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.text.TextAutoSize
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -53,6 +59,15 @@ private val TABS = listOf(
 )
 
 /**
+ * What a page keeps clear of at its edges: the bars of the system, and the camera in the display. A phone on its side
+ * has the camera at one side and, with three buttons, their bar at the other: no bar and no list lies under either.
+ */
+val pageEdges: WindowInsets @Composable get() = WindowInsets.systemBars.union(WindowInsets.displayCutout)
+/** The edges of a bar at the top of a page, also of one that a page lays out itself. */
+val topEdges: WindowInsets @Composable get() = pageEdges.only(WindowInsetsSides.Horizontal + WindowInsetsSides.Top)
+private val bottomEdges: WindowInsets @Composable get() = pageEdges.only(WindowInsetsSides.Horizontal + WindowInsetsSides.Bottom)
+
+/**
  * One of the three top pages: its title in the top bar, the navigation bar under it, and `content` between them, which
  * scrolls by itself and takes the padding it is given: put a `verticalScroll` or a lazy list inside. Only the two bars
  * are fixed, and the top bar takes its other colour while content is under it.
@@ -63,8 +78,9 @@ fun TabPage(shell: Shell, at: Place, title: String, actions: @Composable RowScop
   val scroll = TopAppBarDefaults.pinnedScrollBehavior()
   Scaffold(
     modifier = Modifier.fillMaxSize().nestedScroll(scroll.nestedScrollConnection),
-    topBar = { TopAppBar(title = { Text(title) }, actions = actions, scrollBehavior = scroll) },
+    topBar = { TopAppBar(title = { Text(title) }, actions = actions, windowInsets = topEdges, scrollBehavior = scroll) },
     bottomBar = { TabBar(shell, at) },
+    contentWindowInsets = pageEdges,
     content = content,
   )
 }
@@ -72,12 +88,12 @@ fun TabPage(shell: Shell, at: Place, title: String, actions: @Composable RowScop
 /** A top page whose top bar is its own, as a search field is, or the bar of a selection. The navigation bar is the same. */
 @Composable
 fun TabPage(shell: Shell, at: Place, topBar: @Composable () -> Unit, content: @Composable (PaddingValues) -> Unit) {
-  Scaffold(modifier = Modifier.fillMaxSize(), topBar = topBar, bottomBar = { TabBar(shell, at) }, content = content)
+  Scaffold(modifier = Modifier.fillMaxSize(), topBar = topBar, bottomBar = { TabBar(shell, at) }, contentWindowInsets = pageEdges, content = content)
 }
 
 @Composable
 private fun TabBar(shell: Shell, at: Place) {
-  NavigationBar {
+  NavigationBar(windowInsets = bottomEdges) {
     for ((place, name, icon) in TABS) NavigationBarItem(
       selected = place == at, onClick = { shell.nav.go(place) },
       icon = { Icon(icon, contentDescription = null) }, label = { Text(stringResource(name)) },
@@ -124,7 +140,7 @@ private fun DocumentBar(title: String, colour: Color, onBack: () -> Unit, note: 
   val under = note != null && configuration.screenWidthDp / configuration.fontScale < NOTE_BESIDE_DP
   Surface(color = colour, contentColor = colours.onSurface) {
     Row(
-      Modifier.fillMaxWidth().windowInsetsPadding(TopAppBarDefaults.windowInsets).heightIn(min = 64.dp).padding(horizontal = 4.dp),
+      Modifier.fillMaxWidth().windowInsetsPadding(topEdges).heightIn(min = 64.dp).padding(horizontal = 4.dp),
       verticalAlignment = Alignment.CenterVertically,
     ) {
       IconButton(onClick = onBack) { Icon(Icons.Back, stringResource(R.string.back)) }
@@ -153,9 +169,10 @@ fun SubPage(shell: Shell, title: String, actions: @Composable RowScope.() -> Uni
       TopAppBar(
         title = { BarTitle(title) },
         navigationIcon = { IconButton(onClick = { shell.nav.back() }) { Icon(Icons.Back, stringResource(R.string.back)) } },
-        actions = actions, scrollBehavior = scroll,
+        actions = actions, windowInsets = topEdges, scrollBehavior = scroll,
       )
     },
+    contentWindowInsets = pageEdges,
     content = content,
   )
 }

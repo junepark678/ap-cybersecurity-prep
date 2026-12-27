@@ -86,6 +86,7 @@ import dev.apcyprep.practice.shell.SkillsPart
 import dev.apcyprep.practice.ui.Icons
 import dev.apcyprep.practice.ui.StrengthMark
 import dev.apcyprep.practice.ui.TabPage
+import dev.apcyprep.practice.ui.topEdges
 import dev.apcyprep.practice.ui.words
 import java.text.Normalizer
 
@@ -214,7 +215,7 @@ private fun Bar(count: Int, selecting: Boolean, raised: Boolean, query: String, 
   val comes = MaterialTheme.motionScheme.defaultEffectsSpec<Float>()
   val goes = MaterialTheme.motionScheme.fastEffectsSpec<Float>()
   Surface(color = fill) {
-    AnimatedContent(selecting, Modifier.windowInsetsPadding(TopAppBarDefaults.windowInsets), label = "bar", transitionSpec = { fadeIn(comes) togetherWith fadeOut(goes) }) { select ->
+    AnimatedContent(selecting, Modifier.windowInsetsPadding(topEdges), label = "bar", transitionSpec = { fadeIn(comes) togetherWith fadeOut(goes) }) { select ->
       if (select) {
         // The number stays what it was while the bar goes away.
         var shown by remember { mutableStateOf(count) }
