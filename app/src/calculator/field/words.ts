@@ -1,7 +1,7 @@
 import { calculatorFieldText as own } from '../../text/calculator-field';
 import { fillMath, mathFunctions, mathSpeech, mathWords } from '../../text/math';
 import { isCall, NO_NAMES, type Names } from '../names';
-import { INVERSE, isFunction, nameOf, tokens, type Atom, type Box, type Row, type Token } from './tree';
+import { INVERSE, isFunction, letterOf, nameOf, tokens, type Atom, type Box, type Row, type Token } from './tree';
 
 const SIGNS: Readonly<Record<string, string>> = { '*': '⋅', '-': '−' };
 const sign = (c: string): string => mathWords[SIGNS[c] ?? c] ?? c;
@@ -53,6 +53,8 @@ const spelled = (row: Row, token: Token): string => {
 };
 
 function name(atoms: readonly Atom[], names: Names): string {
+  const primes = atoms.filter(atom => atom.t === 'char' && atom.c === "'").length;
+  if (primes) return [name(atoms.slice(0, -primes), names), ...Array.from({ length: primes }, () => mathWords['′']!)].join(' ');
   const last = atoms[atoms.length - 1]!;
   const base = atoms[0]!.t === 'word' ? wordName(atoms[0]!.name) : named(letters(atoms));
   if (last.t !== 'sub') return base;
@@ -67,7 +69,9 @@ function power(base: string, raised: Row, names: Names): string {
   return fillMath(simple(raised) || !raised.length ? mathSpeech.power : mathSpeech.powerEnd, { base, sup: slot(raised, names) });
 }
 
-function box({ t, slots }: Box, names: Names): string {
+function box(atom: Box, names: Names): string {
+  const { t, slots } = atom;
+  const over = (): string => { const letter = letterOf(atom, names); return letter ? wordName(letter) : own.blank; };
   const said = slots.map(row => slot(row, names));
   switch (t) {
     case 'frac': return fillMath(slots.every(simple) ? mathSpeech.simpleFraction : mathSpeech.fraction, { num: said[0]!, den: said[1]! });
@@ -75,8 +79,8 @@ function box({ t, slots }: Box, names: Names): string {
     case 'root': return letters(slots[0]!) === '3' ? fillMath(mathSpeech.cubeRoot, { body: said[1]! }) : fillMath(mathSpeech.root, { index: said[0]!, body: said[1]! });
     case 'abs': return fillMath(mathSpeech.absolute, { body: said[0]! });
     case 'floor': return fillMath(own.floor, { body: said[0]! });
-    case 'integral': return fillMath(own.integral, { integral: fillMath(mathSpeech.integralFromTo, { name: mathWords['∫']!, sub: said[0]!, sup: said[1]! }), body: said[2]! });
-    case 'derivative': return fillMath(own.derivative, { body: said[0]!, at: said[1]! });
+    case 'integral': return fillMath(own.integral, { integral: fillMath(mathSpeech.integralFromTo, { name: mathWords['∫']!, sub: said[0]!, sup: said[1]! }), body: said[2]!, letter: over() });
+    case 'derivative': return slots[1]!.length ? fillMath(own.derivative, { body: said[0]!, letter: over(), at: said[1]! }) : fillMath(own.derivativeOf, { body: said[0]!, letter: over() });
     case 'sum': return fillMath(own.sum, { sum: fillMath(mathSpeech.sumFromTo, { sub: fillMath(own.sumFrom, { index: said[0]!, from: said[1]! }), sup: said[2]! }), body: said[3]! });
     case 'cases': {
       const lines: string[] = [];

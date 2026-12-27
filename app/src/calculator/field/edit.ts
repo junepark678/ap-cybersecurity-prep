@@ -1,7 +1,9 @@
 import { NO_NAMES, type Names } from '../names';
+import { withoutThousands } from '../parser';
+import { print } from './print';
 import { read } from './read';
 import {
-  box, callOf, char, chars, factorStart, isBox, isChar, isEmpty, isFunction, isWord, LETTER, RELATION, STRUCTURES, tokens, word, WORDY,
+  AFTER, box, callOf, char, chars, factorStart, isBox, isChar, isEmpty, isFunction, isWord, LETTER, nameOf, RELATION, STRUCTURES, tokens, word, WORDY,
   type Atom, type Box, type BoxKind, type Row
 } from './tree';
 
@@ -59,6 +61,8 @@ export function rangeOf({ head, anchor }: State): { readonly path: readonly Step
 // Small steps on a caret -------------------------------------------------------------------------------------------------
 
 interface Caret { readonly row: Row; readonly place: Place }
+const caretOf = ({ row, head }: State): Caret => ({ row, place: head });
+const stateOf = ({ row, place }: Caret, more?: Pick<State, 'back' | 'just'>): State => caretAt(row, place, more);
 const here = ({ row, place }: Caret): Row => rowAt(row, place.path);
 const go = (caret: Caret, place: Place): Caret => ({ row: caret.row, place });
 const parent = (place: Place, after: boolean): Place => {
@@ -106,7 +110,7 @@ const atEnd = (caret: Caret): boolean => caret.place.at === here(caret).length;
 const before = (caret: Caret): Atom | undefined => here(caret)[caret.place.at - 1];
 const after = (caret: Caret): Atom | undefined => here(caret)[caret.place.at];
 
-const isOperator = (atom: Atom | undefined): boolean => atom?.t === 'char' && !WORDY.test(atom.c) && atom.c !== '!' && atom.c !== ' ' && atom.c !== '_';
+const isOperator = (atom: Atom | undefined): boolean => atom?.t === 'char' && !WORDY.test(atom.c) && !AFTER.test(atom.c) && atom.c !== ' ' && atom.c !== '_';
 
 /** Leaves the rows for which `leaves` holds, while the caret stands at their end and something is in them. */
 function climb(caret: Caret, leaves: (atom: Box, slot: number) => boolean): Caret {
@@ -126,7 +130,7 @@ const script = (atom: Box): boolean => atom.t === 'pow' || atom.t === 'sub';
 
 /** Other ways to write what a key types. */
 const SAME: Readonly<Record<string, string>> = {
-  '×': '*', '·': '*', '⋅': '*', '∙': '*', '÷': '/', '∕': '/', '−': '-', '–': '-', '≦': '≤', '≧': '≥', '[': '(', ']': ')'
+  '×': '*', '·': '*', '⋅': '*', '∙': '*', '÷': '/', '∕': '/', '−': '-', '–': '-', '—': '-', '‐': '-', '‑': '-', '‒': '-', '―': '-', '﹣': '-', '－': '-', '’': "'", '′': "'", '‘': "'", '％': '%', '≦': '≤', '≧': '≥', '[': '(', ']': ')'
 };
 const NAMED: Readonly<Record<string, string>> = { 'π': 'pi', 'θ': 'theta', 'ϑ': 'theta', '√': 'sqrt', '∛': 'cbrt', '∫': 'integral', '∑': 'sum', 'Σ': 'sum' };
 const RAISED: Readonly<Record<string, string>> = { '⁰': '0', '¹': '1', '²': '2', '³': '3', '⁴': '4', '⁵': '5', '⁶': '6', '⁷': '7', '⁸': '8', '⁹': '9' };
@@ -198,7 +202,7 @@ function close(caret: Caret): { readonly caret: Caret; readonly just?: 'closed' 
   const outer = around(flat);
   if (inside.how === 'text' && outer && !rest.length && here(flat).length === body.length) {
     // `sqrt(x)`, `x^(1/3)`: the parentheses said where the structure ends.
-    if (script(outer.atom) || outer.atom.slots.length === 1 || outer.atom.held || (outer.atom.t === 'root' && outer.slot === 1)) return { caret: leave(flat) };
+    if (script(outer.atom) || outer.atom.slots.length === 1 || outer.atom.held || (outer.atom.t === 'derivative' && outer.slot === 0) || (outer.atom.t === 'root' && outer.slot === 1)) return { caret: leave(flat) };
     return { caret: dissolve(now, [box('paren', [body])], 1), just: outer.atom.t === 'frac' && outer.slot === 1 ? 'closed' : undefined };
   }
   return { caret: dissolve(now, [box('paren', [body]), ...rest], 1) };
@@ -303,17 +307,92 @@ function lower(caret: Caret): Caret {
   return names ? open(now, box('sub', [[]]), 0) : put(now, [char('_')]);
 }
 
+/** The atoms just before the caret as text; a word or a box is a blank. */
+const textBefore = (caret: Caret): string => here(caret).slice(0, caret.place.at).map(atom => (atom.t === 'char' ? atom.c : '\0')).join('');
+
+/** What was typed so far, as the next sign shows it was meant: `int0` is an integral, `sin²x` has an argument, `1,000/` is a number. */
+function meant(state: State, c: string): State | null {
+  const caret = caretOf(state);
+  const text = textBefore(caret);
+  const begins = /^[A-Za-z0-9.|√∛∫∑Σπθ]$/.test(c);
+  if (/(?:^|[^A-Za-z])int$/.test(text) && c !== 'e' && (begins || /^[(_ -]$/.test(c))) {
+    const turned = turn(caret, 'integral', 3);
+    return stateOf(turned.caret, { back: stateOf(caretOf(state)), just: turned.just });
+  }
+  const inside = around(caret);
+  const row = here(caret);
+  const [on, last] = [row[caret.place.at - 2], before(caret)];
+  if (begins && on?.t === 'word' && ((last?.t === 'pow' && isFunction(on.name)) || (last?.t === 'sub' && on.name === 'log')) && after(caret)?.t !== 'paren') {
+    const opened = open(caret, box('paren', [[]], { how: 'auto' }), 0);
+    return stateOf(opened);
+  }
+  const number = /^[0-9.,]$/.test(c) || inside?.atom.t === 'paren' || inside?.atom.t === 'cases' ? null : /(?:^|[^A-Za-z0-9_.,])(\d{1,3}(?:,\d{3})+(?:\.\d*)?)$/.exec(text)?.[1];
+  if (number) {
+    const plain = put(caret, chars(number.replace(/,/g, '')), number.length);
+    return stateOf(plain);
+  }
+  return null;
+}
+
+/**
+ * The two signs of `dt`, or of the bottom of `d/dt`, once the letter is there (#720): they say what an integral is over, and end
+ * it; or they make the fraction a derivative. A `d` that a row gives a value is a factor like any other.
+ */
+function differential(typed: Caret, names: Names): { readonly caret: Caret; readonly just?: 'opened' } | null {
+  if (names.has('d') || !atEnd(typed) || !typed.place.path.length) return null;
+  const row = here(typed);
+  const list = tokens(row, names).filter(({ kind }) => kind !== 'space');
+  const [d, letter] = list.slice(-2);
+  if (!d || !letter || d.kind !== 'name' || nameOf(row, d) !== 'd' || d.to - d.from !== 1) return null;
+  const name = nameOf(row, letter);
+  if (name !== 'theta' && (letter.kind !== 'name' || !LETTER.test(name) || name === 'd' || name === 'e')) return null;
+  const inside = around(typed)!;
+  if (inside.atom.t === 'frac' && inside.slot === 1 && list.length === 2) {
+    const top = inside.atom.slots[0]!;
+    if (!isChar(top[top.length - 1], /^d$/) || tokens(top, names).pop()!.from !== top.length - 1) return null;
+    const next = dissolve(typed, [...top.slice(0, -1), box('derivative', [[], []], { letter: name })], top.length);
+    return { caret: go(next, into({ path: next.place.path, at: 0 }, next.place.at - 1, 0, 0)), just: 'opened' };
+  }
+  const from = isChar(row[d.from - 1], /^ $/) ? d.from - 1 : d.from;
+  if (!from) return null;
+  let now = put(typed, [], row.length - from);
+  for (let outer = around(now); outer; outer = around(now)) {
+    if (!atEnd(now)) return null;
+    if (outer.atom.t === 'integral' && outer.slot === 2) return { caret: leave(changeBox(now, atom => ({ ...atom, letter: name, used: undefined }))) };
+    now = leave(now);
+  }
+  return null;
+}
+
 /** One sign typed at a caret. */
-function typeSign(state: State, c: string): State {
+function typeSign(given: State, c: string, names: Names): State {
+  const state = meant(given, c) ?? given;
+  if (state !== given && c === '_' && state.just) return state;
+  const next = typeOne(state, c, names);
+  return state !== given && next.back ? { ...next, back: bareState(given) } : next;
+}
+
+/** The rest of `dtheta`, or of `d/dtheta`: its `dt` was a differential already. */
+function theta(caret: Caret): { readonly caret: Caret; readonly just?: 'opened' } | null {
+  if (!/(?:^|\0)het$/.test(textBefore(caret))) return null;
+  const cut = put(caret, [], 3);
+  const [last, inside] = [before(cut), around(cut)];
+  if (last?.t === 'integral' && last.letter === 't') return { caret: put(cut, [{ ...last, letter: 'theta' }], 1) };
+  if (last || inside?.atom.t !== 'derivative' || inside.slot !== 0 || inside.atom.letter !== 't') return null;
+  return { caret: changeBox(cut, atom => ({ ...atom, letter: 'theta' })), just: 'opened' };
+}
+
+function typeOne(state: State, c: string, names: Names): State {
   const { just } = state;
-  const caret: Caret = { row: state.row, place: state.head };
-  const bare = caretAt(state.row, state.head);
-  const done = (next: Caret, more?: Pick<State, 'back' | 'just'>) => caretAt(next.row, next.place, more);
+  const caret = caretOf(state);
+  const bare = stateOf(caretOf(state));
+  const done = stateOf;
   const inside = around(caret);
 
   if (NAMED[c]) {
     const turned = turn(caret, NAMED[c], 0);
-    return done(turned.caret, { back: bare, just: turned.just });
+    const over = differential(turned.caret, names);
+    return done((over ?? turned).caret, { back: bare, just: (over ?? turned).just });
   }
   if (RAISED[c]) {
     const raised = put(raise(caret), [char(RAISED[c])]);
@@ -323,12 +402,15 @@ function typeSign(state: State, c: string): State {
   if (LETTER.test(c)) {
     const typed = put(caret, [char(c)]);
     if (inside?.atom.t === 'sub') return done(typed);
+    const said = c === 'a' ? theta(caret) : differential(typed, names);
+    if (said) return done(said.caret, { back: done(typed), just: said.just });
     const run = /[A-Za-z]*$/.exec(here(typed).slice(0, typed.place.at).map(atom => (atom.t === 'char' ? atom.c : ' ')).join(''))![0];
     for (let from = 0; from < run.length; from += 1) {
       const name = run.slice(from);
       if (!turns(name)) continue;
       const turned = turn(typed, name, name.length);
-      return done(turned.caret, { back: done(typed), just: turned.just });
+      const over = differential(turned.caret, names);
+      return done((over ?? turned).caret, { back: done(typed), just: (over ?? turned).just });
     }
     return done(typed);
   }
@@ -380,7 +462,7 @@ function typeSign(state: State, c: string): State {
     case '*':
       if (isChar(before(caret), /^\*$/)) return done(raise(put(caret, [], 1)), { back: bare, just: 'opened' });
       return done(sign(caret, c, just), { back: bare });
-    case '!': return done(put(caret, [char(c)]));
+    case '!': case '%': case "'": return done(put(caret, [char(c)]));
     default:
       return done(isOperator(char(c)) && /^[-+=<>≤≥]$/.test(c) ? sign(caret, c, just) : put(caret, [char(c)]), { back: bare });
   }
@@ -395,61 +477,64 @@ function calls(caret: Caret): boolean {
 }
 
 /** Typing over a selection: some signs take it in, everything else replaces it. */
-function typeOver(state: State, c: string): State {
+function typeOver(state: State, c: string, names: Names): State {
   const { path, from, to } = rangeOf(state);
   const taken = rowAt(state.row, path).slice(from, to);
   const cut: Caret = { row: withRow(state.row, path, splice(rowAt(state.row, path), from, to - from)), place: { path, at: from } };
   const back = bareState(state);
-  const done = (next: Caret, just?: 'opened') => caretAt(next.row, next.place, { back, just });
+  const done = (next: Caret, just?: 'opened') => stateOf(next, { back, just });
   const key = SAME[c] ?? c;
   if (key === '(' || key === ')') return done(put(cut, [box('paren', [taken])]));
   if (key === '|') return done(put(cut, [box('abs', [taken])]));
   const single = taken.length === 1 && taken[0]!.t !== 'frac' ? taken : [box('paren', [taken])];
   if (key === '^') return done(raise(put(cut, taken.every(atom => isChar(atom, /[0-9.]/)) ? taken : single)), 'opened');
   if (key === '/') return done(open(cut, box('frac', [taken.length === 1 && taken[0]!.t === 'paren' ? taken[0]!.slots[0]! : taken, []]), 1), 'opened');
-  const next = key === ' ' ? caretAt(cut.row, cut.place) : typeSign(caretAt(cut.row, cut.place), key);
+  const next = key === ' ' ? stateOf(cut) : typeSign(stateOf(cut), key, names);
   return key === ' ' ? { ...next, back } : next;
 }
 
 /** One character typed on a keyboard. */
-export function typeChar(state: State, c: string): State {
+export function typeChar(state: State, c: string, names: Names = NO_NAMES): State {
   const key = SAME[c] ?? c;
-  return isCaret(state) ? typeSign(state, key) : typeOver(state, key);
+  return isCaret(state) ? typeSign(state, key, names) : typeOver(state, key, names);
 }
 
 /** A whole name put in by one key, around the selection if there is one. */
-function putName(state: State, name: string): State {
-  if (isCaret(state)) {
-    const turned = turn({ row: state.row, place: state.head }, name, 0);
-    return caretAt(turned.caret.row, turned.caret.place, { back: caretAt(state.row, state.head), just: turned.just });
+function putName(given: State, name: string, names: Names): State {
+  if (isCaret(given)) {
+    const state = meant(given, 'x') ?? given;
+    const placed = turn(caretOf(state), name, 0);
+    const turned = differential(placed.caret, names) ?? placed;
+    return stateOf(turned.caret, { back: stateOf(caretOf(given)), just: turned.just });
   }
+  const state = given;
   const { path, from, to } = rangeOf(state);
   const row = rowAt(state.row, path);
   const cut: Caret = { row: withRow(state.row, path, splice(row, from, to - from)), place: { path, at: from } };
   const { caret, just } = turn(cut, name, 0);
   const back = bareState(state);
   const inside = around(caret);
-  if (!just || !inside) return caretAt(caret.row, caret.place, { back });
+  if (!just || !inside) return stateOf(caret, { back });
   const filled = put(toSlot(caret, callOf(inside.atom.t)?.order[0] ?? 0, false), row.slice(from, to));
   const empty = around(filled)!.atom.slots.findIndex(slot => !slot.length);
   const next = empty < 0 ? leave(filled) : toSlot(filled, empty);
-  return caretAt(next.row, next.place, { back });
+  return stateOf(next, { back });
 }
 
 /**
  * One key of a keypad. A name is put in whole, and letters pressed one after the other multiply. A piece such as `^2`
  * is finished when it is typed: the caret stands after it.
  */
-export function pressKey(state: State, key: string): State {
-  if (turns(key)) return putName(state, key);
-  const caret: Caret = { row: state.row, place: state.head };
+export function pressKey(state: State, key: string, names: Names = NO_NAMES): State {
+  if (turns(key)) return putName(state, key, names);
+  const caret = caretOf(state);
   const gap = isCaret(state) && around(caret)?.atom.t !== 'sub' ? apart(here(caret).slice(0, state.head.at), key) : '';
   const parted = gap ? put(caret, [char(gap)]) : caret;
-  let now = gap ? caretAt(parted.row, parted.place) : state;
-  for (const c of key) now = typeChar(now, c);
+  let now = gap ? stateOf(parted) : state;
+  for (const c of key) now = typeChar(now, c, names);
   if (/\^.+$/.test(key)) {
     const out = climb({ row: now.row, place: now.head }, script);
-    now = caretAt(out.row, out.place);
+    now = stateOf(out);
   }
   return gap || key.length > 1 ? { ...now, back: bareState(state) } : now;
 }
@@ -464,13 +549,42 @@ function apart(row: Row, key: string): string {
   return last.kind === 'name' ? ' ' : key.length > 1 ? '*' : '';
 }
 
-/** Text put in from elsewhere, read as the engine reads it. */
+/** Text put in from elsewhere, read as the engine reads it, with what a page or a hand writes for its signs. */
 export function insertText(state: State, text: string, names: Names = NO_NAMES): State {
-  const line = [...text.replace(/\s+/g, ' ').trim()].map(c => (NAMED[c] ? ` ${NAMED[c]} ` : RAISED[c] ? `^${RAISED[c]}` : c === '[' || c === ']' ? c : SAME[c] ?? c)).join('')
-    .replace(/≤/g, '<=').replace(/≥/g, '>=');
+  const line = plainLine(text, names);
   const base = isCaret(state) ? state : remove(state);
-  const next = put({ row: base.row, place: base.head }, read(line, names).row);
-  return caretAt(next.row, next.place, { back: bareState(state) });
+  const next = put(caretOf(base), read(line, names, true).row);
+  return stateOf(next, { back: bareState(state) });
+}
+
+/** The lines of a text from elsewhere that have something in them: each is a row of its own. */
+export const linesOf = (text: string): string[] => text.split(/\r\n|[\n\r\u2028\u2029]/).filter(line => line.trim());
+
+/** One line from elsewhere as the engine's text. */
+export const lineOf = (text: string, names: Names = NO_NAMES): string => print(insertText(caretAt([], START), text, names).row, names).text;
+
+/** Signs that take no room, and those that leave some. */
+const UNSEEN = /[\u00ad\u200b-\u200f\u2060-\u2064\ufeff]/g;
+const WRITTEN: readonly (readonly [RegExp, string])[] = [[/\$/g, ''], [/″/g, "''"], [/\barc(sin|cos|tan)\b/g, 'a$1'], [/\bint(?=\s*\()/g, 'integral']];
+
+function plainLine(text: string, names: Names): string {
+  const clean = WRITTEN.reduce((line, [from, to]) => line.replace(from, to), text.replace(UNSEEN, '')).replace(/\s+/g, ' ').trim();
+  const line = [...clean].map(c => (NAMED[c] ? ` ${NAMED[c]} ` : RAISED[c] ? `^${RAISED[c]}` : c === '[' || c === ']' ? c : c === '∣' || c === '｜' ? '|' : SAME[c] ?? c)).join('')
+    .replace(/≤/g, '<=').replace(/≥/g, '>=');
+  return withoutThousands(bars(line), names);
+}
+
+/** Bars in pairs as `abs(...)`: one opens where an operand can begin, and closes where one has ended. */
+function bars(line: string): string {
+  let out = '';
+  const open: number[] = [];
+  for (const c of line) {
+    if (c !== '|') { out += c; continue; }
+    if (open.length && /[^-+*/^(,=<>{:]\s*$/.test(out.slice(open[open.length - 1]!))) { out += ')'; open.pop(); continue; }
+    out += 'abs(';
+    open.push(out.length);
+  }
+  return open.length ? line : out;
 }
 
 // Taking away ------------------------------------------------------------------------------------------------------------
@@ -484,18 +598,17 @@ export function remove(state: State): State {
 export function backspace(state: State): State {
   if (!isCaret(state)) return remove(state);
   if (state.back) return state.back;
-  const caret: Caret = { row: state.row, place: state.head };
-  const done = (next: Caret) => caretAt(next.row, next.place);
+  const caret = caretOf(state);
   const { at } = state.head;
   if (at > 0) {
     const previous = before(caret)!;
-    if (!isBox(previous)) return done(put(caret, [], 1));
-    if (isEmpty(previous)) return done(put(caret, [], previous.t === 'paren' && functionBefore(here(caret), at - 1) ? 2 : 1));
+    if (!isBox(previous)) return stateOf(put(caret, [], 1));
+    if (isEmpty(previous)) return stateOf(put(caret, [], previous.t === 'paren' && functionBefore(here(caret), at - 1) ? 2 : 1));
     const inside = go(caret, into(state.head, at - 1, previous.slots.length - 1, previous.slots[previous.slots.length - 1]!.length));
-    if (script(previous)) return backspace(done(inside));
-    if (previous.t === 'paren') return done(changeBox(inside, atom => ({ ...atom, soft: true })));
-    if (previous.t === 'cases' && !here(inside).length) return done(go(inside, into(state.head, at - 1, previous.slots.length - 2, previous.slots[previous.slots.length - 2]!.length)));
-    return done(inside);
+    if (script(previous)) return backspace(stateOf(inside));
+    if (previous.t === 'paren') return stateOf(changeBox(inside, atom => ({ ...atom, soft: true })));
+    if (previous.t === 'cases' && !here(inside).length) return stateOf(go(inside, into(state.head, at - 1, previous.slots.length - 2, previous.slots[previous.slots.length - 2]!.length)));
+    return stateOf(inside);
   }
   const outer = around(caret);
   if (!outer) return state;
@@ -503,22 +616,22 @@ export function backspace(state: State): State {
   const place = parent(state.head, false);
   const row = rowAt(state.row, place.path);
   const next = (index: number): State => caretAt(state.row, { path: [...place.path, { at: place.at, slot: index }], at: atom.slots[index]!.length });
-  if (atom.t === 'paren' && isEmpty(atom) && functionBefore(row, place.at)) return done(dissolve(caret, [], 0, 1));
-  if (isEmpty(atom)) return done(dissolve(caret, [], 0));
+  if (atom.t === 'paren' && isEmpty(atom) && functionBefore(row, place.at)) return stateOf(dissolve(caret, [], 0, 1));
+  if (isEmpty(atom)) return stateOf(dissolve(caret, [], 0));
   if (atom.t === 'frac') {
     const [top, bottom] = [atom.slots[0]!, atom.slots[1]!];
-    if (slot === 1) return done(dissolve(caret, [...top, ...bottom], top.length));
-    if (!top.length) return done(dissolve(caret, bottom, 0));
+    if (slot === 1) return stateOf(dissolve(caret, [...top, ...bottom], top.length));
+    if (!top.length) return stateOf(dissolve(caret, bottom, 0));
     const left = caretAt(state.row, place);
     return place.at || place.path.length ? backspace(left) : left;
   }
-  if (atom.slots.length === 1) return done(dissolve(caret, atom.slots[0]!, 0));
+  if (atom.slots.length === 1) return stateOf(dissolve(caret, atom.slots[0]!, 0));
   if (atom.t === 'cases' && slot > 1 && slot % 2 === 0 && !atom.slots[slot]!.length && !atom.slots[slot + 1]!.length) {
     const removed = changeBox(caret, cases => ({ ...cases, slots: splice_(cases.slots, slot) }));
     const to = atom.slots[slot - 1]!.length ? slot - 1 : slot - 2;
-    return done(go(removed, { path: [...place.path, { at: place.at, slot: to }], at: atom.slots[to]!.length }));
+    return stateOf(go(removed, { path: [...place.path, { at: place.at, slot: to }], at: atom.slots[to]!.length }));
   }
-  if (atom.t === 'root' && !atom.slots[0]!.length) return done(dissolve(caret, atom.slots[1]!, 0));
+  if (atom.t === 'root' && !atom.slots[0]!.length) return stateOf(dissolve(caret, atom.slots[1]!, 0));
   if (slot > 0) return next(slot - 1);
   // The whole structure is selected first, so that nothing large goes at one press.
   return { row: state.row, anchor: place, head: { path: place.path, at: place.at + 1 } };
@@ -528,7 +641,7 @@ const functionBefore = (row: Row, at: number): boolean => { const atom = row[at 
 
 export function deleteForward(state: State): State {
   if (!isCaret(state)) return remove(state);
-  const next = after({ row: state.row, place: state.head });
+  const next = after(caretOf(state));
   if (!next) return move(state, 1);
   if (isBox(next) && !isEmpty(next)) return move(state, 1);
   return caretAt(withRow(state.row, state.head.path, splice(rowAt(state.row, state.head.path), state.head.at, 1)), state.head);
@@ -563,7 +676,7 @@ export function move(state: State, direction: -1 | 1): State {
     const whole = holder && here(flat).length === here(caret).length;
     if (whole && (script(holder.atom) || holder.atom.slots.length === 1 || holder.atom.held || (holder.atom.t === 'root' && holder.slot === 1))) {
       const out = leave(flat);
-      return caretAt(out.row, out.place);
+      return stateOf(out);
     }
   }
   const beside = outer.slot + direction;
@@ -572,6 +685,22 @@ export function move(state: State, direction: -1 | 1): State {
     return caretAt(state.row, { path: [...head.path.slice(0, -1), { ...step, slot: beside }], at: direction < 0 ? outer.atom.slots[beside]!.length : 0 });
   }
   return caretAt(state.row, parent(head, direction > 0));
+}
+
+/**
+ * Where Tab and Shift+Tab lead (#720): to the next or the previous row of the structure around the caret that has several, from
+ * its last or its first one to the gap beside it. Null outside every structure: there they leave the field.
+ */
+export function tabbed(state: State, direction: -1 | 1): State | null {
+  const { path } = state.head;
+  if (!path.length) return null;
+  let depth = path.length - 1;
+  while (depth > 0 && boxAt(state.row, path.slice(0, depth + 1)).slots.length === 1) depth -= 1;
+  const step = path[depth]!;
+  const { slots } = boxAt(state.row, path.slice(0, depth + 1));
+  const to = slots[step.slot + direction];
+  return caretAt(state.row, to ? { path: [...path.slice(0, depth), { at: step.at, slot: step.slot + direction }], at: to.length }
+    : { path: path.slice(0, depth), at: step.at + (direction > 0 ? 1 : 0) });
 }
 
 /** The next atom left or right joins the selection; at the end of a row the structure around it does. */

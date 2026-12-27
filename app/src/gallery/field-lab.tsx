@@ -61,6 +61,7 @@ function Lab() {
             problem={active !== row.id && isFailure(result) && results[index]!.kind === 'invalid' ? result.span : null}
             onText={text => setRows(current => current.map(other => (other.id === row.id ? { ...other, text } : other)))}
             onEnter={() => add(index)}
+            onLines={lines => setRows(current => current.flatMap(other => (other.id === row.id ? [other, ...lines.map(text => ({ id: next.current++, text }))] : [other])))}
             onMove={(direction, x) => focus(index + (direction === 'up' ? -1 : 1), { x })}
             onEmptyBackspace={() => { if (rows.length > 1) { focus(index ? index - 1 : 1, 'end'); setRows(rows.filter(other => other !== row)); } }}
             onFocus={() => setActive(row.id)} onBlur={() => setActive(current => (current === row.id ? null : current))} />

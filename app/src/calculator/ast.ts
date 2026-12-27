@@ -25,6 +25,8 @@ export interface CallNode {
   readonly nameSpan: Span;
   readonly args: readonly Node[];
   readonly span: Span;
+  /** Of a derivative or an integral: the letter its expression is a function of, where that is not x (#720). */
+  readonly variable?: string;
 }
 
 /**
@@ -42,6 +44,10 @@ export interface PiecewiseNode { readonly type: 'piecewise'; readonly pieces: re
 
 /** The calls whose second argument names an index that the first argument (the term) uses: `sum(k^2, k, 1, 10)`. */
 export const INDEXED_CALLS: readonly string[] = ['sum', 'seq'];
+
+/** The letter that a derivative or an integral binds in its first argument, or null for any other call. */
+export const boundBy = (node: CallNode): string | null =>
+  (node.name === 'derivative' || node.name === 'integral' ? node.variable ?? 'x' : null);
 
 /** The comparison operators, the only place they are named (#376). `=` compares only where a row is not a definition. */
 export type ComparisonOp = '<' | '<=' | '>' | '>=' | '=';
@@ -90,28 +96,15 @@ export type ParsedRow =
     readonly expression: Node;
   };
 
-/** The names a relation is drawn in: its coordinates. Inside a relation they are never rows (#376). */
+/** The names a relation is drawn in: its coordinates. No row gives them a value: `x = 3` is a line (#376, #720). */
 export const COORDINATES = ['x', 'y'] as const;
-
-/**
- * The relation a row states, for a graph: a `relation` row's comparison, or a definition of `x` or `y` read as the equation it
- * also is (`y = 2x + 1`, `x = 3`). A definition of `y` still defines `y` for other rows; the graph also draws it. Null for any
- * other row.
- */
-export function relationOf(row: ParsedRow): Comparison | null {
-  if (row.kind === 'relation') return row.comparison;
-  if (row.kind !== 'variable' || !(COORDINATES as readonly string[]).includes(row.name)) return null;
-  const name: Node = { type: 'name', name: row.name, span: row.nameSpan };
-  const equals = { start: row.nameSpan.end, end: row.expression.span.start };
-  return { operands: [name, row.expression], ops: ['='], opSpans: [equals], span: { start: row.nameSpan.start, end: row.expression.span.end } };
-}
 
 /** The names of the parameters of a parametric and of a polar row (#363). */
 export const PATH_PARAMETER = { parametric: 't', polar: 'theta' } as const;
 
 /**
  * True when `node` uses the free name `name`: a name no index or calculus variable of its own shadows. Inside `sum` or `seq`
- * the index name is the call's own, and the expression of a derivative or an integral has its own `x`. Syntax only: a user
+ * the index name is the call's own, and the expression of a derivative or an integral has its own letter. Syntax only: a user
  * function's body is not looked into.
  */
 export function mentionsName(node: Node, name: string): boolean {
@@ -124,14 +117,36 @@ export function mentionsName(node: Node, name: string): boolean {
     case 'piecewise':
       return node.pieces.some(piece => mentionsName(piece.value, name) || (piece.condition?.operands.some(operand => mentionsName(operand, name)) ?? false));
     case 'call': {
-      const calculus = node.name === 'derivative' || node.name === 'integral';
+      const bound = boundBy(node);
       const indexed = INDEXED_CALLS.includes(node.name);
       const index = indexed && node.args[1]?.type === 'name' ? node.args[1].name : null;
       return node.args.some((arg, position) => {
         if (indexed && position === 1) return false;
-        if (position === 0 && ((calculus && name === 'x') || (index !== null && index === name))) return false;
+        if (position === 0 && (bound === name || (index !== null && index === name))) return false;
         return mentionsName(arg, name);
       });
     }
   }
+}
+
+/** Adds the names of values in `node` that `known` does not have and nothing inside `node` binds. */
+export function freeNames(node: Node, known: (name: string) => boolean, into: Set<string> = new Set()): Set<string> {
+  switch (node.type) {
+    case 'number': break;
+    case 'name': if (!known(node.name)) into.add(node.name); break;
+    case 'unary':
+    case 'factorial': freeNames(node.operand, known, into); break;
+    case 'binary': freeNames(node.left, known, into); freeNames(node.right, known, into); break;
+    case 'piecewise':
+      for (const { value, condition } of node.pieces) for (const part of [...(condition?.operands ?? []), value]) freeNames(part, known, into);
+      break;
+    case 'call': {
+      const index = INDEXED_CALLS.includes(node.name) && node.args[1]?.type === 'name' ? node.args[1].name : null;
+      const own = index ?? boundBy(node);
+      node.args.forEach((arg, position) => {
+        if (index === null || position !== 1) freeNames(arg, position === 0 && own !== null ? name => name === own || known(name) : known, into);
+      });
+    }
+  }
+  return into;
 }

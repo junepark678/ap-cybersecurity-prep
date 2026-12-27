@@ -34,10 +34,10 @@ describe('a run of letters', () => {
 });
 
 describe('products without a sign', () => {
-  const given = ['x = 3', 'a = 2', 'b = 5', 'c = 7', 'y = 11'];
+  const given = ['u = 3', 'a = 2', 'b = 5', 'c = 7', 'v = 11'];
   it.each([
-    ['xy', 33], ['ab', 10], ['xe^x', 3 * Math.exp(3)], ['2xsin(x)', 6 * Math.sin(3)], ['axb', 30], ['asin(1)', Math.PI / 2], ['a sin(x)', 2 * Math.sin(3)], ['x2', 6], ['ab^2', 50], ['1/ab', 2.5],
-    ['x(x-3)', 0], ['2(x+1)', 8], ['(x+1)(x-2)', 4], ['a(b+c)', 24], ['a(b+c)^2', 288], ['ab(c)', 70], ['2^a(3)', 12], ['pi(2)', 2 * Math.PI], ['e(2)', 2 * Math.E]
+    ['uv', 33], ['ab', 10], ['ue^u', 3 * Math.exp(3)], ['2usin(u)', 6 * Math.sin(3)], ['aub', 30], ['asin(1)', Math.PI / 2], ['a sin(u)', 2 * Math.sin(3)], ['u2', 6], ['ab^2', 50], ['1/ab', 2.5],
+    ['u(u-3)', 0], ['2(u+1)', 8], ['(u+1)(u-2)', 4], ['a(b+c)', 24], ['a(b+c)^2', 288], ['ab(c)', 70], ['2^a(3)', 12], ['pi(2)', 2 * Math.PI], ['e(2)', 2 * Math.E]
   ])('%s', (text, value) => { expect(last(...given, text)).toEqual({ value: expect.closeTo(value, 12) }); });
 
   it('is one name where a row defines it, before or after', () => {
@@ -61,14 +61,19 @@ describe('products without a sign', () => {
     expect(parseRow('f(2) = 4')).toMatchObject({ ok: false, failure: { code: 'syntax' } });
   });
 
-  it('never defines a name of only x and y', () => {
+  it('gives x, y and their products no value', () => {
     for (const text of ['xy = 1', 'xy = x + 2', 'yx = 4', 'xxy = 2']) {
       expect(parseRow(text), text).toMatchObject({ ok: true, row: { kind: 'relation' } });
       const [row] = compileAll(rows(text), 'radians');
       expect(!row!.ok && row!.relation?.form, text).toBe('implicit');
     }
-    expect(namesOf(['xy = 1', 'yx(t) = t', 'ab = 3', 'x = 2', 'xa = 5'])).toEqual(new Map([['ab', 'value'], ['x', 'value'], ['xa', 'value']]));
-    expect(last('xy = 1', 'x = 3', 'y = 4', 'xy')).toEqual({ value: 12 });
+    expect(namesOf(['xy = 1', 'yx(t) = t', 'ab = 3', 'x = 2', 'xa = 5'])).toEqual(new Map([['ab', 'value'], ['xa', 'value']]));
+    expect(namesOf(['x(t) = cos(t)', 'y(t) = sin(t)'])).toEqual(new Map([['x', 'function'], ['y', 'function']]));
+    // `x = 3` is a line, and `x^2` beside it stays the parabola (S9 of #720).
+    expect(last('x = 3', 'x^2')).toMatchObject({ code: 'unknownName' });
+    const [line, parabola, level, sum] = compileAll(rows('x = 3', 'x^2', 'y = 2', 'x + 1'), 'radians');
+    expect(!line!.ok && line!.relation?.form).toBe('x');
+    expect([parabola, level, sum].map(fn => fn!.ok && fn!.valueAt(5))).toEqual([25, 2, 6]);
     expect(parseRow('ab = 3')).toMatchObject({ ok: true, row: { kind: 'variable', name: 'ab' } });
   });
 

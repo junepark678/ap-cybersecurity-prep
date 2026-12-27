@@ -36,18 +36,24 @@ export interface PlotEntry {
  * is left, and what a function does not spend flows on to the ones after it. A costly row early in the list can no longer
  * leave a plain one at the end with nothing (`x^2-3` after `sin(100x)`). A function that needs more than its grant is drawn
  * as far as it goes and says so; one whose samples alone do not fit is reported as too expensive.
+ *
+ * A function with a derivative, an integral or a sum in it is drawn after the others, with steps of its own (#720).
+ * `each` is given its curve while it grows, unless an older one is on the screen: that one stays until the new one has
+ * reached the end. `moving`: only a first look at such a curve is taken, since the view will be another one in a moment.
  */
-export function* plotJob(functions: readonly CompiledFunction[], spec: SampleSpec, each?: (entry: PlotEntry) => void): Generator<void, PlotEntry[]> {
+export function* plotJob(functions: readonly CompiledFunction[], spec: SampleSpec, each?: (entry: PlotEntry) => void, moving = false): Generator<void, PlotEntry[]> {
   const entries: PlotEntry[] = [];
   // `each` hears of every row as it is ready (#716), before the job ends.
   const add = (entry: PlotEntry): void => { entries.push(entry); each?.(entry); };
   let left = LIMITS.plotJobSteps;
-  let toDraw = functions.filter(fn => fn.ok || fn.relation || fn.path || fn.sequence).length;
+  const long = functions.filter((fn): fn is PlottableFunction => fn.ok && !!fn.drawn);
+  let toDraw = functions.filter(fn => fn.ok || fn.relation || fn.path || fn.sequence).length - long.length;
   const failed = (fn: CompiledFunction, failure: Failure): void => {
     add({ id: fn.id, label: fn.label, text: fn.text, curve: null, relation: null, failure, reason: 'failure' });
   };
-  const tooLong = (fn: CompiledFunction): Failure => ({ code: 'budgetExceeded', span: { start: 0, end: fn.text.length }, message: 'The calculation is too long to finish.' });
+  const tooLong = (fn: CompiledFunction): Failure => ({ code: 'budgetExceeded', span: { start: 0, end: fn.text.length }, message: 'too long' });
   for (const fn of functions) {
+    if (fn.ok && fn.drawn) continue;
     const relation = fn.ok ? null : fn.relation;
     const path = fn.ok ? null : fn.path;
     const sequence = fn.ok ? null : fn.sequence;
@@ -85,12 +91,41 @@ export function* plotJob(functions: readonly CompiledFunction[], spec: SampleSpe
     if (!fn.ok) continue;
     const curve = yield* sampleFunction(fn, spec, allowance);
     left -= share - allowance.remaining;
-    const shape = fn.region && !curve.failure ? fromCurveY(curve, fn.region, spec.view) : null;
     // The ends of a piecewise function's pieces are found after the curve, from the steps the curve left (#363).
     const marks = fn.marks && !curve.failure ? yield* fn.marks({ remaining: Math.max(allowance.remaining, 2_000) }) : null;
-    add({ id: fn.id, label: fn.label, text: fn.text, curve: curve.failure ? null : curve, relation: shape, marks, failure: curve.failure, reason: curve.failure ? 'failure' : 'plotted' });
+    add(entryOf(fn, spec, curve, marks));
   }
-  return entries;
+  for (const fn of long) {
+    const broken = yield* fn.definition();
+    if (broken) { failed(fn, broken); continue; }
+    const key = JSON.stringify([fn.label, fn.source, spec]);
+    const older = finished.get(fn.id);
+    let curve = older?.key === key ? older.curve : null;
+    if (!curve) {
+      const known = older !== undefined;
+      const allowance = { remaining: LIMITS.plotLongSteps };
+      const evaluate = fn.drawn!(spec.view.xMax - spec.view.xMin);
+      curve = yield* sampleFunction({ ...fn, evaluate }, spec, allowance, (growing, ended) => { if (each && !moving && (ended || !known)) each(entryOf(fn, spec, growing)); }, moving);
+      if (!moving) keep(fn.id, key, curve);
+    }
+    const marks = fn.marks && !curve.failure ? yield* fn.marks({ remaining: LIMITS.plotFunctionSteps }) : null;
+    add(entryOf(fn, spec, curve, marks));
+  }
+  const order = new Map(functions.map((fn, index) => [fn.id, index]));
+  return long.length ? entries.sort((a, b) => order.get(a.id)! - order.get(b.id)!) : entries;
+}
+
+function entryOf(fn: PlottableFunction, spec: SampleSpec, curve: Curve, marks: PieceMarks | null = null): PlotEntry {
+  const relation = fn.region && !curve.failure ? fromCurveY(curve, fn.region, spec.view) : null;
+  return { id: fn.id, label: fn.label, text: fn.text, curve: curve.failure ? null : curve, relation, marks, failure: curve.failure, reason: curve.failure ? 'failure' : 'plotted' };
+}
+
+/** The last whole curve of each row that takes long, with what it was drawn from: another row that changes does not draw it again. */
+const finished = new Map<string, { readonly key: string; readonly curve: Curve }>();
+function keep(id: string, key: string, curve: Curve): void {
+  finished.delete(id);
+  finished.set(id, { key, curve });
+  if (finished.size > 2 * LIMITS.maxRows) finished.delete(finished.keys().next().value!);
 }
 
 /**

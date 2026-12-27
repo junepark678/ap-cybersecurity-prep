@@ -22,19 +22,19 @@ const code = (text: string): string => {
 
 describe('piecewise rows in the parser and evaluator (#363)', () => {
   it('picks the first piece that applies, and a bare last piece takes the rest', () => {
-    const rows = (x: number) => evaluateRows([{ id: 'a', text: `x = ${x}` }, { id: 'b', text: '{x < 0: -x, x < 5: x^2, 7}' }]).find(row => row.id === 'b')!.result;
+    const rows = (x: number) => evaluateRows([{ id: 'a', text: 'f(x) = {x < 0: -x, x < 5: x^2, 7}' }, { id: 'b', text: `f(${x})` }]).find(row => row.id === 'b')!.result;
     expect(valueOf(rows(-3))).toBe(3);
     expect(valueOf(rows(2))).toBe(4);
     expect(valueOf(rows(9))).toBe(7);
   });
 
   it('has no value where no piece applies', () => {
-    const result = evaluateRows([{ id: 'a', text: 'x = 9' }, { id: 'b', text: '{x < 5: 1}' }])[1]!.result;
+    const result = evaluateRows([{ id: 'a', text: 'f(x) = {x < 5: 1}' }, { id: 'b', text: 'f(9)' }])[1]!.result;
     expect(isFailure(result) && result.code).toBe('invalidDomain');
   });
 
   it('reuses the comparison grammar: chains, and every comparison sign', () => {
-    const at = (x: number, piece: string) => evaluateRows([{ id: 'a', text: `x = ${x}` }, { id: 'b', text: `{${piece}: 1, 0}` }])[1]!.result;
+    const at = (x: number, piece: string) => evaluateRows([{ id: 'a', text: `f(x) = {${piece}: 1, 0}` }, { id: 'b', text: `f(${x})` }])[1]!.result;
     expect(valueOf(at(1, '0 < x < 2'))).toBe(1);
     expect(valueOf(at(0, '0 < x < 2'))).toBe(0);
     expect(valueOf(at(2, '0 <= x <= 2'))).toBe(1);

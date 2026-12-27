@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { relationOf, type Node } from './ast';
+import type { Node } from './ast';
 import { LIMITS } from './limits';
 import { parseRow } from './parser';
 import { tokenize } from './tokenizer';
@@ -117,9 +117,11 @@ describe('comparisons and relations (#376)', () => {
     expect(tree('1 < x <= 3')).toBe('1 < x <= 3');
   });
 
-  it('keeps a row that starts name= a definition, so y = 2x + 1 and x = 3 still define y and x', () => {
-    expect(parseRow('y = 2x + 1')).toMatchObject({ ok: true, row: { kind: 'variable', name: 'y' } });
-    expect(parseRow('x=3')).toMatchObject({ ok: true, row: { kind: 'variable', name: 'x' } });
+  it('takes name= for a definition, but not of x or y: those are lines (#720)', () => {
+    expect(parseRow('y = 2x + 1')).toMatchObject({ ok: true, row: { kind: 'relation', comparison: { ops: ['='] } } });
+    expect(parseRow('a = 2x + 1')).toMatchObject({ ok: true, row: { kind: 'variable', name: 'a' } });
+    expect(parseRow('x(t) = cos(t)')).toMatchObject({ ok: true, row: { kind: 'function', name: 'x' } });
+    expect(parseRow('x=3')).toMatchObject({ ok: true, row: { kind: 'relation', comparison: { ops: ['='] } } });
     expect(parseRow('2x + 1 = y')).toMatchObject({ ok: true, row: { kind: 'relation', comparison: { ops: ['='] } } });
   });
 
@@ -150,11 +152,11 @@ describe('comparisons and relations (#376)', () => {
     expectFailure(failureOf('x => 3'), 'syntax', { start: 3, end: 4 });
   });
 
-  it('reads the relation a definition of x or y also states, and nothing from other rows', () => {
+  it('reads a relation from a row of x or y, and none from other rows', () => {
     const relation = (text: string) => {
       const outcome = parseRow(text);
       if (!outcome.ok) throw new Error(text);
-      return relationOf(outcome.row);
+      return outcome.row.kind === 'relation' ? outcome.row.comparison : null;
     };
     expect(relation('y = x^2')).toMatchObject({ ops: ['='], operands: [{ type: 'name', name: 'y' }, { type: 'binary', op: '^' }] });
     expect(relation('x = 3')).toMatchObject({ ops: ['='], operands: [{ type: 'name', name: 'x' }, { type: 'number', value: 3 }] });
