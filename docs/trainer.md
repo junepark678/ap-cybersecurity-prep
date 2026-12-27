@@ -76,6 +76,13 @@ With a keyboard, **A** to **D** or **1** to **4** choose an answer, **Enter**
 checks and goes on, **N** is **I don’t know** and **F** flags the question. While
 you type an answer, only **Enter** works. A flagged question is not asked again.
 
+You can strike out a choice you have ruled out, as in the exam. On the phone,
+swipe across the choice, and swipe again to bring it back; **Strikeout** in the
+menu gives each choice a button for it. On the computer, the button at the end
+of the row of **Check** gives each choice its button, **Ctrl+Alt+O** does the
+same, and **Ctrl+Alt+1** to **4** strike a choice out or bring it back. Choosing
+a struck choice brings it back. What you strike out is not recorded.
+
 There are two ways to go on, and the switch **Next up** at the top of **Start**
 chooses between them.
 
