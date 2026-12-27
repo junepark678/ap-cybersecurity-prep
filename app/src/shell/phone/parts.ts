@@ -16,8 +16,15 @@ import type {
 export interface Learner { index: TrainerIndex; state: LearnerState; lines: readonly Line[]; now: number }
 
 const programRef = (id: Program): ProgramRef => ({ id, title: programNames[id] });
+/** The order of the programs on the phone, wherever they stand in a row: every part is made with it. */
+const ORDER: readonly Program[] = ['sat-rw', 'sat-math', 'bc', 'cy'];
+/** The programs of this copy of the app that have questions, in the phone's order. */
+export function programsHere(index: TrainerIndex): Program[] {
+  const here = programsWithQuestions(index);
+  return [...ORDER.filter(id => here.includes(id)), ...here.filter(id => !ORDER.includes(id))];
+}
 /** The programs that have questions and are switched on. */
-export const programsInUse = ({ index, state }: Learner): Program[] => programsWithQuestions(index).filter(id => state.prefs.programs[id].on);
+export const programsInUse = ({ index, state }: Learner): Program[] => programsHere(index).filter(id => state.prefs.programs[id].on);
 
 export function skillRef({ index, state }: Learner, id: string): SkillRef {
   return { id, title: index.skills.find(skill => skill.id === id)?.title ?? id, band: state.skills.get(id)?.band ?? 'new' };
@@ -33,7 +40,7 @@ function answersOf(lines: readonly Line[], from: number): { t: number; ok: boole
 }
 
 /** `next`: the skill of what Start begins with, the question that waits or the first of a set. */
-export function practicePart(learner: Learner, { next, open, length }: { next: string | null; open: boolean; length: Length }): PracticePart {
+export function practicePart(learner: Learner, { next, open, length, choice }: { next: string | null; open: boolean; length: Length; choice: Choice }): PracticePart {
   const { index, state, lines, now } = learner;
   const from = monday(now), today = midnight(now), week = answersOf(lines, from);
   const days = Array.from({ length: WEEK_DAYS }, (_, day) => shiftDay(from, day));
@@ -42,6 +49,7 @@ export function practicePart(learner: Learner, { next, open, length }: { next: s
   return {
     next: next && of ? { ...skillRef(learner, next), program: programRef(of.program) } : null,
     open, length,
+    choice: choice.skills.length ? { program: null, skills: choice.skills.length } : choice.program ? { program: programRef(choice.program), skills: 0 } : null,
     today: { answers: todays.length, right: todays.filter(({ ok }) => ok).length },
     week: days.map(day => week.some(({ t }) => midnight(t) === day)),
     weekday: days.indexOf(today),
@@ -68,7 +76,8 @@ export function skillsPart(learner: Learner, choice: Choice): SkillsPart {
   }
   // Everything is no list: a skill that is added later is then part of it.
   const chosen = choice.program || choice.skills.length ? [...chosenSkills(choice, choosable(state, index))] : [];
-  return { programs: used.map(programRef), units: [...units.values()], chosen };
+  // The units of a program stay in the order of its curriculum.
+  return { programs: used.map(programRef), units: used.flatMap(id => [...units.values()].filter(({ program }) => program === id)), chosen };
 }
 
 const LAST = 10;
@@ -115,13 +124,13 @@ export function progressPart(learner: Learner): ProgressPart {
 export function settingsPart({ index, state }: Learner, sync: SyncView | null, version: string): SettingsPart {
   const folder = sync?.pass?.folder ?? 'off';
   return {
-    programs: programsWithQuestions(index).map(id => ({ ...programRef(id), ...state.prefs.programs[id] })),
+    programs: programsHere(index).map(id => ({ ...programRef(id), ...state.prefs.programs[id] })),
     sync: { state: sync?.review ? 'review' : folder === 'off' ? 'off' : sync?.pass?.error ? 'fault' : 'on', at: sync?.pass?.passedAt ?? null },
     version,
   };
 }
 
 export function onboardingPart({ index }: Learner): OnboardingPart {
-  const programs = programsWithQuestions(index);
+  const programs = programsHere(index);
   return { programs: programs.map(programRef), placement: Math.max(...programs.map(program => placementLength(index, program))) };
 }

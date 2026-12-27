@@ -40,7 +40,7 @@ class ContractTest {
     val parts = Parts()
     parts.take(fixture("snapshot.json"))
     val sent = strict.parseToJsonElement(fixture("snapshot.json")).jsonObject.getValue("parts").jsonObject
-    assertEquals(setOf("practice", "question", "skills", "skill", "progress", "settings", "onboarding", "document"), sent.keys)
+    assertEquals(setOf("practice", "question", "summary", "skills", "skill", "progress", "settings", "onboarding", "document"), sent.keys)
     fun <T> whole(name: String, serializer: kotlinx.serialization.KSerializer<T>, read: T?) {
       assertNotNull(name, read)
       // Read strictly, and written again, it is what was sent: nothing was passed over or filled in.
@@ -49,6 +49,7 @@ class ContractTest {
     }
     whole("practice", PracticePart.serializer(), parts.practice)
     whole("question", QuestionPart.serializer(), parts.question)
+    whole("summary", SummaryPart.serializer(), parts.summary)
     whole("skills", SkillsPart.serializer(), parts.skills)
     whole("skill", SkillPart.serializer(), parts.skill)
     whole("progress", ProgressPart.serializer(), parts.progress)
@@ -83,6 +84,7 @@ class ContractTest {
       Intent.Look(true, mapOf("primary" to "#ffb5a0", "surface" to "#1a110f"), Insets(0f, 0f, 24f, 0f)),
       Intent.Length(10),
       Intent.Start,
+      Intent.StartIn("sat-math"),
       Intent.Retry,
       Intent.Practise(null, listOf("sat-rw-boundaries", "sat-rw-transitions")),
       Intent.Practise("sat-math", emptyList()),
@@ -102,7 +104,7 @@ class ContractTest {
     val read = strict.decodeFromString(ListSerializer(Signal.serializer()), fixture("signals.json"))
     assertEquals(
       listOf(
-        Signal.Haptic("choose"), Signal.Haptic("right"), Signal.Haptic("wrong"), Signal.Drawn, Signal.Leave,
+        Signal.Haptic("choose"), Signal.Haptic("right"), Signal.Haptic("wrong"), Signal.Drawn, Signal.Leave, Signal.Ended,
         Signal.Fault("open"), Signal.Fault("start"), Signal.Fault("save"),
       ),
       read,

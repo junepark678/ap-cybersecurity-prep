@@ -4,6 +4,7 @@
  {"type": "haptic", "kind": "wrong"},
  {"type": "drawn"},
  {"type": "leave"},
+ {"type": "ended"},
  {"type": "fault", "kind": "open"},
  {"type": "fault", "kind": "start"},
  {"type": "fault", "kind": "save"}

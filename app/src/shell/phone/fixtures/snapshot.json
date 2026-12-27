@@ -13,6 +13,13 @@
    },
    "open": false,
    "length": 0,
+   "choice": {
+    "program": {
+     "id": "sat-rw",
+     "title": "Reading and Writing"
+    },
+    "skills": 0
+   },
    "today": {
     "answers": 16,
     "right": 9
@@ -29,8 +36,13 @@
    "weekday": 4,
    "programs": [
     {
-     "id": "cy",
-     "title": "Cybersecurity",
+     "id": "sat-rw",
+     "title": "Reading and Writing",
+     "due": 2
+    },
+    {
+     "id": "sat-math",
+     "title": "Math",
      "due": 1
     },
     {
@@ -39,13 +51,8 @@
      "due": 1
     },
     {
-     "id": "sat-rw",
-     "title": "Reading and Writing",
-     "due": 2
-    },
-    {
-     "id": "sat-math",
-     "title": "Math",
+     "id": "cy",
+     "title": "Cybersecurity",
      "due": 1
     }
    ]
@@ -62,16 +69,20 @@
    "sheet": true,
    "unsaved": false
   },
+  "summary": {
+   "answers": 3,
+   "right": 2,
+   "skills": [
+    {
+     "id": "bc-u3-implicit",
+     "title": "Implicit differentiation",
+     "band": "shaky",
+     "before": "new"
+    }
+   ]
+  },
   "skills": {
    "programs": [
-    {
-     "id": "cy",
-     "title": "Cybersecurity"
-    },
-    {
-     "id": "bc",
-     "title": "Calculus BC"
-    },
     {
      "id": "sat-rw",
      "title": "Reading and Writing"
@@ -79,161 +90,220 @@
     {
      "id": "sat-math",
      "title": "Math"
+    },
+    {
+     "id": "bc",
+     "title": "Calculus BC"
+    },
+    {
+     "id": "cy",
+     "title": "Cybersecurity"
     }
    ],
    "units": [
     {
-     "id": "cy-u1",
-     "title": "Introduction to Security",
-     "program": "cy",
+     "id": "sat-rw-i",
+     "title": "Information and Ideas",
+     "program": "sat-rw",
      "skills": [
       {
-       "id": "cy-1-1",
-       "title": "Understanding Social Engineering",
+       "id": "sat-rw-i-01",
+       "title": "Central Ideas and Details",
        "band": "new"
       },
       {
-       "id": "cy-1-2",
-       "title": "Suspicious Website Logins",
+       "id": "sat-rw-i-02",
+       "title": "Inferences",
        "band": "new"
       },
       {
-       "id": "cy-1-3",
-       "title": "Best Practices for Public Networks",
-       "band": "building"
-      },
-      {
-       "id": "cy-1-4",
-       "title": "AI-Based Cybersecurity Attacks",
-       "band": "solid"
-      },
-      {
-       "id": "cy-1-5",
-       "title": "Leveraging AI in Cyber Defense",
+       "id": "sat-rw-i-03",
+       "title": "Command of Evidence",
        "band": "new"
       }
      ]
     },
     {
-     "id": "cy-u2",
-     "title": "Securing Spaces",
-     "program": "cy",
+     "id": "sat-rw-c",
+     "title": "Craft and Structure",
+     "program": "sat-rw",
      "skills": [
       {
-       "id": "cy-2-1",
-       "title": "Cyber Foundations",
-       "band": "building"
+       "id": "sat-rw-c-01",
+       "title": "Words in Context",
+       "band": "solid"
       },
       {
-       "id": "cy-2-2",
-       "title": "Physical Vulnerabilities and Attacks",
+       "id": "sat-rw-c-02",
+       "title": "Text Structure and Purpose",
        "band": "shaky"
       },
       {
-       "id": "cy-2-3",
-       "title": "Protecting Physical Spaces",
-       "band": "building"
-      },
-      {
-       "id": "cy-2-4",
-       "title": "Detecting Physical Attacks",
+       "id": "sat-rw-c-03",
+       "title": "Cross-Text Connections",
        "band": "building"
       }
      ]
     },
     {
-     "id": "cy-u3",
-     "title": "Securing Networks",
-     "program": "cy",
+     "id": "sat-rw-e",
+     "title": "Expression of Ideas",
+     "program": "sat-rw",
      "skills": [
       {
-       "id": "cy-3-1",
-       "title": "Network Vulnerabilities and Attacks",
+       "id": "sat-rw-e-01",
+       "title": "Rhetorical Synthesis",
        "band": "building"
       },
       {
-       "id": "cy-3-2",
-       "title": "Protecting Networks: Managerial Controls and Wireless Security",
+       "id": "sat-rw-e-02",
+       "title": "Transitions",
+       "band": "new"
+      }
+     ]
+    },
+    {
+     "id": "sat-rw-s",
+     "title": "Standard English Conventions",
+     "program": "sat-rw",
+     "skills": [
+      {
+       "id": "sat-rw-s-01",
+       "title": "Boundaries",
+       "band": "new"
+      },
+      {
+       "id": "sat-rw-s-02",
+       "title": "Form, Structure, and Sense",
+       "band": "new"
+      }
+     ]
+    },
+    {
+     "id": "sat-m-a",
+     "title": "Algebra",
+     "program": "sat-math",
+     "skills": [
+      {
+       "id": "sat-m-a-01",
+       "title": "Linear equations in one variable",
+       "band": "building"
+      },
+      {
+       "id": "sat-m-a-02",
+       "title": "Linear functions",
+       "band": "building"
+      },
+      {
+       "id": "sat-m-a-03",
+       "title": "Linear equations in two variables",
        "band": "solid"
       },
       {
-       "id": "cy-3-3",
-       "title": "Protecting Networks: Segmentation",
-       "band": "new"
-      },
-      {
-       "id": "cy-3-4",
-       "title": "Protecting Networks: Firewalls",
-       "band": "new"
-      },
-      {
-       "id": "cy-3-5",
-       "title": "Detecting Network Attacks",
-       "band": "new"
-      }
-     ]
-    },
-    {
-     "id": "cy-u4",
-     "title": "Securing Devices",
-     "program": "cy",
-     "skills": [
-      {
-       "id": "cy-4-1",
-       "title": "Device Vulnerabilities and Attacks",
-       "band": "new"
-      },
-      {
-       "id": "cy-4-2",
-       "title": "Authentication",
-       "band": "new"
-      },
-      {
-       "id": "cy-4-3",
-       "title": "Protecting Devices",
-       "band": "building"
-      },
-      {
-       "id": "cy-4-4",
-       "title": "Detecting Attacks on Devices",
-       "band": "new"
-      }
-     ]
-    },
-    {
-     "id": "cy-u5",
-     "title": "Securing Applications and Data",
-     "program": "cy",
-     "skills": [
-      {
-       "id": "cy-5-1",
-       "title": "Application and Data Vulnerabilities and Attacks",
-       "band": "new"
-      },
-      {
-       "id": "cy-5-2",
-       "title": "Protecting Applications and Data: Managerial Controls and Access Controls",
+       "id": "sat-m-a-04",
+       "title": "Systems of two linear equations in two variables",
        "band": "solid"
       },
       {
-       "id": "cy-5-3",
-       "title": "Protecting Stored Data with Cryptography",
+       "id": "sat-m-a-05",
+       "title": "Linear inequalities in one or two variables",
+       "band": "solid"
+      }
+     ]
+    },
+    {
+     "id": "sat-m-am",
+     "title": "Advanced Math",
+     "program": "sat-math",
+     "skills": [
+      {
+       "id": "sat-m-am-01",
+       "title": "Nonlinear functions",
+       "band": "new"
+      },
+      {
+       "id": "sat-m-am-02",
+       "title": "Nonlinear equations in one variable",
+       "band": "solid"
+      },
+      {
+       "id": "sat-m-am-03",
+       "title": "Systems of equations in two variables",
+       "band": "new"
+      },
+      {
+       "id": "sat-m-am-04",
+       "title": "Equivalent expressions",
+       "band": "solid"
+      }
+     ]
+    },
+    {
+     "id": "sat-m-pda",
+     "title": "Problem-Solving and Data Analysis",
+     "program": "sat-math",
+     "skills": [
+      {
+       "id": "sat-m-pda-01",
+       "title": "Ratios, rates, proportional relationships, and units",
+       "band": "new"
+      },
+      {
+       "id": "sat-m-pda-02",
+       "title": "Percentages",
+       "band": "solid"
+      },
+      {
+       "id": "sat-m-pda-03",
+       "title": "One-variable data (distributions and measures of center and spread)",
        "band": "building"
       },
       {
-       "id": "cy-5-4",
-       "title": "Asymmetric Cryptography",
+       "id": "sat-m-pda-04",
+       "title": "Two-variable data (models and scatterplots)",
+       "band": "shaky"
+      },
+      {
+       "id": "sat-m-pda-05",
+       "title": "Probability and conditional probability",
+       "band": "building"
+      },
+      {
+       "id": "sat-m-pda-06",
+       "title": "Inference from sample statistics and margin of error",
+       "band": "solid"
+      },
+      {
+       "id": "sat-m-pda-07",
+       "title": "Evaluating statistical claims (observational studies and experiments)",
+       "band": "solid"
+      }
+     ]
+    },
+    {
+     "id": "sat-m-gt",
+     "title": "Geometry and Trigonometry",
+     "program": "sat-math",
+     "skills": [
+      {
+       "id": "sat-m-gt-01",
+       "title": "Area and volume",
        "band": "new"
       },
       {
-       "id": "cy-5-5",
-       "title": "Protecting Applications",
+       "id": "sat-m-gt-02",
+       "title": "Lines, angles, and triangles",
+       "band": "shaky"
+      },
+      {
+       "id": "sat-m-gt-03",
+       "title": "Right triangles and trigonometry",
        "band": "new"
       },
       {
-       "id": "cy-5-6",
-       "title": "Detecting Attacks on Data and Applications",
-       "band": "new"
+       "id": "sat-m-gt-04",
+       "title": "Circles",
+       "band": "building"
       }
      ]
     },
@@ -678,208 +748,157 @@
      ]
     },
     {
-     "id": "sat-rw-i",
-     "title": "Information and Ideas",
-     "program": "sat-rw",
+     "id": "cy-u1",
+     "title": "Introduction to Security",
+     "program": "cy",
      "skills": [
       {
-       "id": "sat-rw-i-01",
-       "title": "Central Ideas and Details",
+       "id": "cy-1-1",
+       "title": "Understanding Social Engineering",
        "band": "new"
       },
       {
-       "id": "sat-rw-i-02",
-       "title": "Inferences",
+       "id": "cy-1-2",
+       "title": "Suspicious Website Logins",
        "band": "new"
       },
       {
-       "id": "sat-rw-i-03",
-       "title": "Command of Evidence",
+       "id": "cy-1-3",
+       "title": "Best Practices for Public Networks",
+       "band": "building"
+      },
+      {
+       "id": "cy-1-4",
+       "title": "AI-Based Cybersecurity Attacks",
+       "band": "solid"
+      },
+      {
+       "id": "cy-1-5",
+       "title": "Leveraging AI in Cyber Defense",
        "band": "new"
       }
      ]
     },
     {
-     "id": "sat-rw-c",
-     "title": "Craft and Structure",
-     "program": "sat-rw",
+     "id": "cy-u2",
+     "title": "Securing Spaces",
+     "program": "cy",
      "skills": [
       {
-       "id": "sat-rw-c-01",
-       "title": "Words in Context",
-       "band": "solid"
+       "id": "cy-2-1",
+       "title": "Cyber Foundations",
+       "band": "building"
       },
       {
-       "id": "sat-rw-c-02",
-       "title": "Text Structure and Purpose",
+       "id": "cy-2-2",
+       "title": "Physical Vulnerabilities and Attacks",
        "band": "shaky"
       },
       {
-       "id": "sat-rw-c-03",
-       "title": "Cross-Text Connections",
+       "id": "cy-2-3",
+       "title": "Protecting Physical Spaces",
+       "band": "building"
+      },
+      {
+       "id": "cy-2-4",
+       "title": "Detecting Physical Attacks",
        "band": "building"
       }
      ]
     },
     {
-     "id": "sat-rw-e",
-     "title": "Expression of Ideas",
-     "program": "sat-rw",
+     "id": "cy-u3",
+     "title": "Securing Networks",
+     "program": "cy",
      "skills": [
       {
-       "id": "sat-rw-e-01",
-       "title": "Rhetorical Synthesis",
+       "id": "cy-3-1",
+       "title": "Network Vulnerabilities and Attacks",
        "band": "building"
       },
       {
-       "id": "sat-rw-e-02",
-       "title": "Transitions",
+       "id": "cy-3-2",
+       "title": "Protecting Networks: Managerial Controls and Wireless Security",
+       "band": "solid"
+      },
+      {
+       "id": "cy-3-3",
+       "title": "Protecting Networks: Segmentation",
+       "band": "new"
+      },
+      {
+       "id": "cy-3-4",
+       "title": "Protecting Networks: Firewalls",
+       "band": "new"
+      },
+      {
+       "id": "cy-3-5",
+       "title": "Detecting Network Attacks",
        "band": "new"
       }
      ]
     },
     {
-     "id": "sat-rw-s",
-     "title": "Standard English Conventions",
-     "program": "sat-rw",
+     "id": "cy-u4",
+     "title": "Securing Devices",
+     "program": "cy",
      "skills": [
       {
-       "id": "sat-rw-s-01",
-       "title": "Boundaries",
+       "id": "cy-4-1",
+       "title": "Device Vulnerabilities and Attacks",
        "band": "new"
       },
       {
-       "id": "sat-rw-s-02",
-       "title": "Form, Structure, and Sense",
+       "id": "cy-4-2",
+       "title": "Authentication",
+       "band": "new"
+      },
+      {
+       "id": "cy-4-3",
+       "title": "Protecting Devices",
+       "band": "building"
+      },
+      {
+       "id": "cy-4-4",
+       "title": "Detecting Attacks on Devices",
        "band": "new"
       }
      ]
     },
     {
-     "id": "sat-m-a",
-     "title": "Algebra",
-     "program": "sat-math",
+     "id": "cy-u5",
+     "title": "Securing Applications and Data",
+     "program": "cy",
      "skills": [
       {
-       "id": "sat-m-a-01",
-       "title": "Linear equations in one variable",
-       "band": "building"
-      },
-      {
-       "id": "sat-m-a-02",
-       "title": "Linear functions",
-       "band": "building"
-      },
-      {
-       "id": "sat-m-a-03",
-       "title": "Linear equations in two variables",
-       "band": "solid"
-      },
-      {
-       "id": "sat-m-a-04",
-       "title": "Systems of two linear equations in two variables",
-       "band": "solid"
-      },
-      {
-       "id": "sat-m-a-05",
-       "title": "Linear inequalities in one or two variables",
-       "band": "solid"
-      }
-     ]
-    },
-    {
-     "id": "sat-m-am",
-     "title": "Advanced Math",
-     "program": "sat-math",
-     "skills": [
-      {
-       "id": "sat-m-am-01",
-       "title": "Nonlinear functions",
+       "id": "cy-5-1",
+       "title": "Application and Data Vulnerabilities and Attacks",
        "band": "new"
       },
       {
-       "id": "sat-m-am-02",
-       "title": "Nonlinear equations in one variable",
+       "id": "cy-5-2",
+       "title": "Protecting Applications and Data: Managerial Controls and Access Controls",
        "band": "solid"
       },
       {
-       "id": "sat-m-am-03",
-       "title": "Systems of equations in two variables",
-       "band": "new"
-      },
-      {
-       "id": "sat-m-am-04",
-       "title": "Equivalent expressions",
-       "band": "solid"
-      }
-     ]
-    },
-    {
-     "id": "sat-m-pda",
-     "title": "Problem-Solving and Data Analysis",
-     "program": "sat-math",
-     "skills": [
-      {
-       "id": "sat-m-pda-01",
-       "title": "Ratios, rates, proportional relationships, and units",
-       "band": "new"
-      },
-      {
-       "id": "sat-m-pda-02",
-       "title": "Percentages",
-       "band": "solid"
-      },
-      {
-       "id": "sat-m-pda-03",
-       "title": "One-variable data (distributions and measures of center and spread)",
+       "id": "cy-5-3",
+       "title": "Protecting Stored Data with Cryptography",
        "band": "building"
       },
       {
-       "id": "sat-m-pda-04",
-       "title": "Two-variable data (models and scatterplots)",
-       "band": "shaky"
-      },
-      {
-       "id": "sat-m-pda-05",
-       "title": "Probability and conditional probability",
-       "band": "building"
-      },
-      {
-       "id": "sat-m-pda-06",
-       "title": "Inference from sample statistics and margin of error",
-       "band": "solid"
-      },
-      {
-       "id": "sat-m-pda-07",
-       "title": "Evaluating statistical claims (observational studies and experiments)",
-       "band": "solid"
-      }
-     ]
-    },
-    {
-     "id": "sat-m-gt",
-     "title": "Geometry and Trigonometry",
-     "program": "sat-math",
-     "skills": [
-      {
-       "id": "sat-m-gt-01",
-       "title": "Area and volume",
+       "id": "cy-5-4",
+       "title": "Asymmetric Cryptography",
        "band": "new"
       },
       {
-       "id": "sat-m-gt-02",
-       "title": "Lines, angles, and triangles",
-       "band": "shaky"
-      },
-      {
-       "id": "sat-m-gt-03",
-       "title": "Right triangles and trigonometry",
+       "id": "cy-5-5",
+       "title": "Protecting Applications",
        "band": "new"
       },
       {
-       "id": "sat-m-gt-04",
-       "title": "Circles",
-       "band": "building"
+       "id": "cy-5-6",
+       "title": "Detecting Attacks on Data and Applications",
+       "band": "new"
       }
      ]
     }
@@ -910,20 +929,20 @@
   "progress": {
    "programs": [
     {
-     "id": "cy",
-     "title": "Cybersecurity"
-    },
-    {
-     "id": "bc",
-     "title": "Calculus BC"
-    },
-    {
      "id": "sat-rw",
      "title": "Reading and Writing"
     },
     {
      "id": "sat-math",
      "title": "Math"
+    },
+    {
+     "id": "bc",
+     "title": "Calculus BC"
+    },
+    {
+     "id": "cy",
+     "title": "Cybersecurity"
     }
    ],
    "views": [
@@ -988,18 +1007,6 @@
      ],
      "pace": [
       {
-       "id": "cy",
-       "title": "Cybersecurity",
-       "seconds": 50,
-       "exam": 80
-      },
-      {
-       "id": "bc",
-       "title": "Calculus BC",
-       "seconds": 45,
-       "exam": 128
-      },
-      {
        "id": "sat-rw",
        "title": "Reading and Writing",
        "seconds": 44,
@@ -1010,142 +1017,18 @@
        "title": "Math",
        "seconds": 44,
        "exam": 95
-      }
-     ]
-    },
-    {
-     "program": "cy",
-     "weeks": [
-      {
-       "from": "2026-11-02",
-       "percent": 57
       },
-      {
-       "from": "2026-11-09",
-       "percent": 50
-      },
-      {
-       "from": "2026-11-16",
-       "percent": 50
-      },
-      {
-       "from": "2026-11-23",
-       "percent": 71
-      },
-      {
-       "from": "2026-11-30",
-       "percent": 100
-      },
-      {
-       "from": "2026-12-07",
-       "percent": 67
-      },
-      {
-       "from": "2026-12-14",
-       "percent": 89
-      },
-      {
-       "from": "2026-12-21",
-       "percent": 33
-      }
-     ],
-     "weakest": [
-      {
-       "id": "cy-2-2",
-       "title": "Physical Vulnerabilities and Attacks",
-       "band": "shaky",
-       "right": 3,
-       "answers": 7
-      },
-      {
-       "id": "cy-5-1",
-       "title": "Application and Data Vulnerabilities and Attacks",
-       "band": "new",
-       "right": 1,
-       "answers": 2
-      },
-      {
-       "id": "cy-5-6",
-       "title": "Detecting Attacks on Data and Applications",
-       "band": "new",
-       "right": 1,
-       "answers": 2
-      }
-     ],
-     "pace": [
-      {
-       "id": "cy",
-       "title": "Cybersecurity",
-       "seconds": 50,
-       "exam": 80
-      }
-     ]
-    },
-    {
-     "program": "bc",
-     "weeks": [
-      {
-       "from": "2026-11-02",
-       "percent": 54
-      },
-      {
-       "from": "2026-11-09",
-       "percent": 54
-      },
-      {
-       "from": "2026-11-16",
-       "percent": 61
-      },
-      {
-       "from": "2026-11-23",
-       "percent": 63
-      },
-      {
-       "from": "2026-11-30",
-       "percent": 71
-      },
-      {
-       "from": "2026-12-07",
-       "percent": 50
-      },
-      {
-       "from": "2026-12-14",
-       "percent": 69
-      },
-      {
-       "from": "2026-12-21",
-       "percent": 67
-      }
-     ],
-     "weakest": [
-      {
-       "id": "bc-u6-integral-properties",
-       "title": "Properties of definite integrals",
-       "band": "new",
-       "right": 0,
-       "answers": 2
-      },
-      {
-       "id": "bc-u5-mvt",
-       "title": "Mean Value Theorem",
-       "band": "shaky",
-       "right": 0,
-       "answers": 3
-      },
-      {
-       "id": "bc-u1-limit-graph-table",
-       "title": "Limits read from a graph or a table",
-       "band": "shaky",
-       "right": 1,
-       "answers": 6
-      }
-     ],
-     "pace": [
       {
        "id": "bc",
        "title": "Calculus BC",
        "seconds": 45,
        "exam": 128
+      },
+      {
+       "id": "cy",
+       "title": "Cybersecurity",
+       "seconds": 50,
+       "exam": 80
       }
      ]
     },
@@ -1284,14 +1167,156 @@
        "exam": 95
       }
      ]
+    },
+    {
+     "program": "bc",
+     "weeks": [
+      {
+       "from": "2026-11-02",
+       "percent": 54
+      },
+      {
+       "from": "2026-11-09",
+       "percent": 54
+      },
+      {
+       "from": "2026-11-16",
+       "percent": 61
+      },
+      {
+       "from": "2026-11-23",
+       "percent": 63
+      },
+      {
+       "from": "2026-11-30",
+       "percent": 71
+      },
+      {
+       "from": "2026-12-07",
+       "percent": 50
+      },
+      {
+       "from": "2026-12-14",
+       "percent": 69
+      },
+      {
+       "from": "2026-12-21",
+       "percent": 67
+      }
+     ],
+     "weakest": [
+      {
+       "id": "bc-u6-integral-properties",
+       "title": "Properties of definite integrals",
+       "band": "new",
+       "right": 0,
+       "answers": 2
+      },
+      {
+       "id": "bc-u5-mvt",
+       "title": "Mean Value Theorem",
+       "band": "shaky",
+       "right": 0,
+       "answers": 3
+      },
+      {
+       "id": "bc-u1-limit-graph-table",
+       "title": "Limits read from a graph or a table",
+       "band": "shaky",
+       "right": 1,
+       "answers": 6
+      }
+     ],
+     "pace": [
+      {
+       "id": "bc",
+       "title": "Calculus BC",
+       "seconds": 45,
+       "exam": 128
+      }
+     ]
+    },
+    {
+     "program": "cy",
+     "weeks": [
+      {
+       "from": "2026-11-02",
+       "percent": 57
+      },
+      {
+       "from": "2026-11-09",
+       "percent": 50
+      },
+      {
+       "from": "2026-11-16",
+       "percent": 50
+      },
+      {
+       "from": "2026-11-23",
+       "percent": 71
+      },
+      {
+       "from": "2026-11-30",
+       "percent": 100
+      },
+      {
+       "from": "2026-12-07",
+       "percent": 67
+      },
+      {
+       "from": "2026-12-14",
+       "percent": 89
+      },
+      {
+       "from": "2026-12-21",
+       "percent": 33
+      }
+     ],
+     "weakest": [
+      {
+       "id": "cy-2-2",
+       "title": "Physical Vulnerabilities and Attacks",
+       "band": "shaky",
+       "right": 3,
+       "answers": 7
+      },
+      {
+       "id": "cy-5-1",
+       "title": "Application and Data Vulnerabilities and Attacks",
+       "band": "new",
+       "right": 1,
+       "answers": 2
+      },
+      {
+       "id": "cy-5-6",
+       "title": "Detecting Attacks on Data and Applications",
+       "band": "new",
+       "right": 1,
+       "answers": 2
+      }
+     ],
+     "pace": [
+      {
+       "id": "cy",
+       "title": "Cybersecurity",
+       "seconds": 50,
+       "exam": 80
+      }
+     ]
     }
    ]
   },
   "settings": {
    "programs": [
     {
-     "id": "cy",
-     "title": "Cybersecurity",
+     "id": "sat-rw",
+     "title": "Reading and Writing",
+     "on": true,
+     "exam": null
+    },
+    {
+     "id": "sat-math",
+     "title": "Math",
      "on": true,
      "exam": null
     },
@@ -1302,14 +1327,8 @@
      "exam": null
     },
     {
-     "id": "sat-rw",
-     "title": "Reading and Writing",
-     "on": true,
-     "exam": null
-    },
-    {
-     "id": "sat-math",
-     "title": "Math",
+     "id": "cy",
+     "title": "Cybersecurity",
      "on": true,
      "exam": null
     }
@@ -1323,20 +1342,20 @@
   "onboarding": {
    "programs": [
     {
-     "id": "cy",
-     "title": "Cybersecurity"
-    },
-    {
-     "id": "bc",
-     "title": "Calculus BC"
-    },
-    {
      "id": "sat-rw",
      "title": "Reading and Writing"
     },
     {
      "id": "sat-math",
      "title": "Math"
+    },
+    {
+     "id": "bc",
+     "title": "Calculus BC"
+    },
+    {
+     "id": "cy",
+     "title": "Cybersecurity"
     }
    ],
    "placement": 6
