@@ -11,6 +11,7 @@ import android.os.SystemClock
 import android.view.Choreographer
 import android.view.Gravity
 import android.view.View
+import android.view.WindowManager
 import android.webkit.WebView
 import android.widget.TextView
 import android.window.OnBackInvokedDispatcher
@@ -51,6 +52,7 @@ import dev.apcyprep.practice.skills.SkillsPage
 import dev.apcyprep.practice.summary.SummaryPage
 import dev.apcyprep.practice.ui.Appearance
 import dev.apcyprep.practice.ui.lookOf
+import java.lang.ref.WeakReference
 
 /** With which pages the app starts again after the renderer of the web view was gone, and when that was said. */
 private const val AGAIN = "again"
@@ -94,6 +96,19 @@ private fun Page(shell: Shell, place: Place) {
  * the document of a page that has one. It is made once, by Tauri, and `Shell` keeps it. docs/android-ui.md has the rest.
  */
 class MainActivity : TauriActivity() {
+  companion object {
+    /** The window on screen. Android makes another when it makes the activity again, as after a change of the system's bars. */
+    private var live: WeakReference<MainActivity>? = null
+    /** Whether the engine asked for the screen to stay on (#543). The window that comes after this one keeps to it. */
+    private var awake = false
+
+    /** On the main thread. */
+    fun keepAwake(on: Boolean) {
+      awake = on
+      live?.get()?.held()
+    }
+  }
+
   private lateinit var shell: Shell
 
   /** When this window was made to start the app again after the renderer was gone. Null: it was not. */
@@ -109,6 +124,8 @@ class MainActivity : TauriActivity() {
   }
 
   override fun onCreate(savedInstanceState: Bundle?) {
+    live = WeakReference(this)
+    held()
     bars(dark)
     // Started again after the renderer was gone: on the pages it showed, as after the system has closed the app.
     val since = SystemClock.elapsedRealtime() - intent.getLongExtra(AGAIN_AT, Long.MIN_VALUE / 2)
@@ -138,6 +155,11 @@ class MainActivity : TauriActivity() {
       // A state of Settings or of the sync folder, by its name in `settings.json`.
       intent.getStringExtra("settings")?.let { name -> showSettingsFixture(shell, name, assets.open("settings.json").bufferedReader().use { it.readText() }) }
     }
+  }
+
+  private fun held() {
+    val flag = WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON
+    if (awake) window.addFlags(flag) else window.clearFlags(flag)
   }
 
   override fun onNewIntent(intent: Intent) {

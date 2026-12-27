@@ -296,6 +296,9 @@ four sides. The document has the same from `look` (`insets`).
 The screen stays on at a question and at a sheet, which a focus session is
 made of, while the app is in view and in use (#543): the engine asks for it
 (`awake` in `host.tsx`, `holdScreen`), and lets it go on every other page.
+The wish is kept with the app and not with a window (`MainActivity.keepAwake`):
+Android makes the activity again after some changes of the system, as from
+three buttons to gestures, and the plugin still holds the first one.
 
 Check on an entry that is no number says so under the field, and the field
 keeps the focus and with it the keyboard: a tap on Check does not take the
