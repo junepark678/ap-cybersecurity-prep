@@ -1,29 +1,40 @@
 # Acceptance of the native phone app (#713)
 
-The phone app with native pages (#706 to #712), on the signed release for x86_64, on the emulator (API 37). Synthetic learners only. **Open: the runs on the signed builds.**
+The phone app with native pages (#706 to #712), on the signed release for x86_64, on the emulator (API 37). Synthetic learners only. **It can go to the phone: nothing of a learner is lost by the update, and the desktop release in use today understands all that it writes.** Two small faults are left, named under the results.
 
 ## Builds
 
 | Build | Commit, version code | SHA-256 | Bytes |
 | --- | --- | --- | --- |
-| New release APK, x86_64 | open | open | open |
-| Release before, x86_64 (what the phone has today) | `6f029caab`, 29971768 | `c386f6e0d7bfd679b88b04bc4d2e791a0090a112236dffd2235b46036f7bca26` | 11,787,582 |
-| New release AppImage | open | open | open |
-| Content of both | `65d0057d41a871e7`: 128 packs | | |
+| New release APK, x86_64 (tested) | `90252c12c`, 29973296 | `66b46c51943adc2dca4ccfa80eee37f28baa8f6d6c8b44d2076c4075623774b1` | 13,484,944 |
+| New release APK, arm64 (for the phone) | the same | `e5a0e8f2ba0a20bec97fd44119910cc8cc8b29150517b02d6e5214d10feb40a1` | 12,870,550 |
+| Release before, x86_64 | `6f029caab`, 29971768 | `c386f6e0d7bfd679b88b04bc4d2e791a0090a112236dffd2235b46036f7bca26` | 11,787,582 |
+| Release before, arm64 (what the phone has today) | the same | `711c786e7e00d6b07a3a0c165d9d9a87486e7f36aee5b50c48bee54575547123` | 11,173,185 |
+| Desktop AppImage in use today, not changed by this release | `6f029caab` | `daa9ed465b9511ec3a880ba771c1df9cc8a85b3bd5cd1c24829dfcffd38076bf` | 91,609,592 |
+| Content of all | `65d0057d41a871e7`: 128 packs | | |
+
+All four APKs are signed with the same certificate, which the update needs.
 
 ## Results
 
 | What | Result | Seen |
 | --- | --- | --- |
-| Update over 29971768, Next up on | open | |
-| The same, with sets of 10 minutes | open | |
-| Two days on phone and desktop through a plain folder | open | |
-| No network | open | |
-| Permissions and receivers | open | |
-| Closed at a question and at Practice, and opened again | open | |
-| Cold start, 5 of each | open | |
-| Size of the APK | open | |
-| Every page looked at, in light and dark | open | |
+| Update over 29971768, Next up on | Pass | 4,047 lines with 3,346 answers in 17 files, all there byte for byte. The open question came back with its chosen answer, Next up was still on, the folder was read without being asked for, and Sync said "Up to date". It opens at Practice, with no first run, and at the question from the second start on. |
+| The same, with sets of 10 minutes | Pass | The same numbers; 10 minutes still chosen, and Continue goes on with the open set. |
+| Shortcuts on the icon and the widget, over the update | Pass | Before the app is opened once there are no shortcuts, and a widget says "Trainer" with Start. After the first start the shortcuts are Next up, Reading, Math and Skills, and stay so; the widget names the next skill and what is due, and changes with the first answer. |
+| Two days on the new phone app and today's desktop release, through a plain folder | Pass | 95 equal lines, 80 answers (40 on each), 128 equal skills, "80 answers" and "Up to date" on both Sync pages. The older desktop refused nothing. |
+| No network | Pass | No socket in 42 looks while it was used, none among 8,467 traced calls, and no permission for the network. |
+| Permissions and receivers | Pass | Asked for: notifications, and to hear that the phone has started, both for the reminder. Receivers: the widget, the reminder, and one of AndroidX that only the system's shell may call. |
+| Closed at a question with one choice struck and one chosen, and at Practice, and opened again | Pass | The same page and the chosen answer. The strike is not kept, as decided in #714. |
+| Cold start, 5 of each, the year's record, load 11 to 12 | | First frame: 191 ms before (178 to 203), 382 ms now (318 to 426). The page is there: 1,130 ms before (1,091 to 1,192), 1,019 ms now (967 to 1,089). |
+| Size of the APK for the phone | | 1.7 MB more: 12.9 MB, from 11.2 MB. |
+| The reminder | Pass | Off until it is asked for. It came at 7:00 PM with the next skill, what is due and Start, and Start opened the question. |
+| Every page looked at, in light and dark | Pass | Icons, fonts, the folder picker, the widget and the haptics work in the minified build. No crash and no error of the app in the log. |
+
+### Left in this release
+
+- **The widget can lose its Start button.** When the app was left at an answered question and is opened with Start of the reminder, the button is gone from the widget (2 of 2). The rest of the widget still opens the app. The button comes back when the app is started afresh, or when the phone changes between light and dark. The engine says for about a tenth of a second that there is no next skill; `NextUpWidget.kt` then hides the button, and nothing shows it again, since the launcher draws over the views it has. Start on the widget itself, the icon, its shortcuts and the recent apps do not cause it.
+- **A line flashes by at the first start after the update**, once: "No questions for your programs" stands at the top of the empty page for half a second, before Practice appears. Not at later starts, and not on a new installation.
 
 ### Before the release
 
@@ -36,39 +47,39 @@ On development builds of `te-train-15` (`5d7abc877`, and `3cba60cc6` for the sec
 | Keyboard upright and on its side, Back by the gesture through every kind of page, turning, half a screen, text at 200%, reading order, the folder picker | As it should be |
 | Two weeks by the calendar, 60 answers a device, three days apart on each side | 175 equal lines, 128 equal skills |
 | 400 answers apart and then together, both answering at once, both killed at the moment of an answer | Equal records, no conflict copy |
-| The bars and the camera; the screen staying on; the first run once only | Open: the first run comes back when minutes are chosen before the first answer; the screen is not kept on at a question; on its side, the search field of Skills lies under the camera |
-| Every page looked at in light and dark | Open: Flagged questions names some questions by their id |
+
+The faults found there are mended, and were looked at again on the release: the first run does not come back, the screen stays on at a question and not at Practice, the search field of Skills keeps clear of the camera, and Flagged questions names the skills.
 
 ## What was asked for, and what answers it
 
 The words are the learner's own, about the app before this one. "Words" counts what stands on the screen at first sight, with the same record of a year in both apps.
 
-| Asked for | What answers it | Picture |
-| --- | --- | --- |
-| "the start button shouldn't be fixed" | Start stands in the page under the name of the next skill and scrolls away with it. | [Practice](phone-ui/practice.webp) |
-| "too many fixed buttons" | Only the bar at the top and the three tabs stay where they are. A question has no fixed button: Check appears inside the chosen answer, Next at the end of the explanation, and the rest is in the menu. | [A question](phone-ui/answer.webp), [its menu](phone-ui/menu.webp) |
-| "everything is either too big or too small", "buttons are too big" | Text, buttons, lists and bars have the sizes of Material 3, and follow the system's font size up to 200%. | [Practice](phone-ui/practice.webp), [Settings](phone-ui/settings.webp) |
-| "scrolling feels unnatural" | Native pages scroll as Android's own lists. A question scrolls as the page itself, so the fling, the stretch at the end and the scrollbar are the system's. | None: to be felt on the phone |
-| "native integration is totally nonexistent" | Pages, menus and dialogs are Android's. The colors follow the wallpaper and the dark theme, Back shows the page before while the finger moves, answers can be felt, and there are a widget, shortcuts on the icon and a daily reminder. | [Back](phone-ui/back.webp), [dark](phone-ui/dark.webp) |
-| "too much explanation text", "too much text all in all" | Words at first sight, old and new: Skills 64 and 43, Progress 102 and 63, Settings 45 and 39, counted from pictures. | [Progress](phone-ui/progress.webp) |
-| "onboarding doesn't exist" | Three steps on a first start: what for, when, and where to begin, which can be a set that finds the level or the folder of the computer. The first question comes right after. An update does not show it. | [First run](phone-ui/first-run.webp) |
-| Easy to sit down and solve | With Next up on, the app opens at the question. A tap chooses, a second tap checks, a swipe goes on. | [A question](phone-ui/question.webp), [right](phone-ui/right.webp) |
-| Next up on the go, "I think it could be a toggle" | Next up is the first of the lengths on Practice, beside 5, 10 and 20 minutes. It stays as it was left, also over the update. | [Practice](phone-ui/practice.webp) |
-| Selecting skills on a grid | A long press on a tile begins it, further taps add, and Practice in the bar starts with them. | [Selecting](phone-ui/selecting.webp) |
-| Concrete analytics | Right on the first try by week, weakest skills, time for a question against the exam's pace, repeated mistakes, days practiced. | [Progress](phone-ui/progress.webp) |
+| Asked for | What answers it |
+| --- | --- |
+| "the start button shouldn't be fixed" | Start stands in the page under the name of the next skill and scrolls away with it. |
+| "too many fixed buttons" | Only the bar at the top and the three tabs stay where they are. A question has no fixed button: Check appears inside the chosen answer, Next at the end of the explanation, and the rest is in the menu. |
+| "everything is either too big or too small", "buttons are too big" | Text, buttons, lists and bars have the sizes of Material 3, and follow the system's font size up to 200%. |
+| "scrolling feels unnatural" | Native pages scroll as Android's own lists. A question scrolls as the page itself, so the fling, the stretch at the end and the scrollbar are the system's. |
+| "native integration is totally nonexistent" | Pages, menus and dialogs are Android's. The colors follow the wallpaper and the dark theme, Back shows the page before while the finger moves, answers can be felt, and there are a widget, shortcuts on the icon and a daily reminder. |
+| "too much explanation text", "too much text all in all" | Words at first sight, old and new: Skills 64 and 43, Progress 102 and 63, Settings 45 and 39, counted from pictures. |
+| "onboarding doesn't exist" | Three steps on a first start: what for, when, and where to begin, which can be a set that finds the level or the folder of the computer. The first question comes right after. An update does not show it. |
+| Easy to sit down and solve | With Next up on, the app opens at the question. A tap chooses, a second tap checks, a swipe goes on. |
+| Next up on the go, "I think it could be a toggle" | Next up is the first of the lengths on Practice, beside 5, 10 and 20 minutes. It stays as it was left, also over the update. |
+| Selecting skills on a grid | A long press on a tile begins it, further taps add, and Practice in the bar starts with them. |
+| Concrete analytics | Right on the first try by week, weakest skills, time for a question against the exam's pace, repeated mistakes, days practiced. |
 
 ## How it was run
 
-All of them drive the app that is given to them by touch, and delete its progress on the emulator. The document of a question is looked at through the web view's debugging port, which an emulator of the kind userdebug opens for release builds too, so the signed release itself is tested. `BANK` is the compiled bank of the release; `year.mjs` makes the record of a year from it, 4,043 lines with 3,344 answers in 314 sets, 1.1 MB.
+All of them drive the app that is given to them by touch, and delete its progress on the emulator. The document of a question is looked at through the web view's debugging port, which an emulator of the kind userdebug opens for release builds too, so the signed release itself is tested. `BANK` is the compiled bank of the release; `year.mjs` makes the record of a year from it, about 4,040 lines with 3,340 answers in 314 sets, 1.1 MB.
 
 ```sh
 cd app; export ANDROID_SERIAL=emulator-5556
 node e2e-android/update.mjs OLD.apk NEW.apk BANK OUT               # Next up on, then sets of minutes; 6 minutes
-node e2e-android/kills.mjs NEW.apk BANK OUT Practice 'a question'  # 1 minute
+node e2e-android/kills.mjs NEW.apk BANK OUT Practice 'a question, one choice struck and one chosen'   # 1 minute
 node e2e-android/no-network.mjs NEW.apk BANK OUT                   # 2 minutes
 node e2e-android/cold-start.mjs OLD.apk NEW.apk BANK OUT 1 5       # 1 minute
 node e2e-android/walk.mjs BANK OUT                                 # every page of the installed app, light and dark; 15 minutes
-cd ..; tools/trainer-sync-proof.sh --release --kit KIT NEW.apk NEW.AppImage BANK two-days   # 7 minutes
+cd ..; tools/trainer-sync-proof.sh --release --kit KIT NEW.apk TODAY.AppImage BANK two-days   # 7 minutes
 ```
 
 - **The update** makes the record with the old release: a year of answers, a question left open with an answer chosen, and a folder in use. It then installs the new release over it, compares every line byte for byte, records the first start as a film to see whether a first run flashes by, and looks whether files of another device are read without the folder being asked for again.
@@ -78,5 +89,6 @@ cd ..; tools/trainer-sync-proof.sh --release --kit KIT NEW.apk NEW.AppImage BANK
 
 ## Limits
 
-- An emulator, not a phone. Scrolling, haptics and the widget on the home screen are for the learner's own phone.
+- An emulator, not a phone: how scrolling and haptics feel, and how another launcher shows the widget, is for the learner's own phone. The widget and the reminder were tried by hand, the reminder with the clock of the emulator moved on.
+- The tests ran on the APK for x86_64. The one for the phone is built from the same commit and was not run.
 - Syncthing itself was not run again; how both apps read and write the folder is what the two days test. The steps that need Syncthing are in [trainer-sync.md](trainer-sync.md).

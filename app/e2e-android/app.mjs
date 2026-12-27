@@ -20,7 +20,7 @@ const LOOK = `(() => {
   const page = [...document.querySelectorAll('.PhoneDoc')].find(node => !node.closest('.PhoneGhost')) ?? document.createElement('div');
   const button = where => { const found = page.querySelector(where); return found ? box(found) : null; };
   const field = page.querySelector('.PhoneEntry__field');
-  const options = [...page.querySelectorAll('.PhoneChoice')].map(node => ({ id: node.dataset.option, box: box(node.querySelector('.PhoneChoice__text')), chosen: node.classList.contains('PhoneChoice--chosen') }));
+  const options = [...page.querySelectorAll('.PhoneChoice')].map(node => ({ id: node.dataset.option, box: box(node.querySelector('.PhoneChoice__text')), chosen: node.classList.contains('PhoneChoice--chosen'), struck: node.classList.contains('PhoneChoice--struck') }));
   const first = page.querySelector('.PhoneChoice__text');
   return { item: field ? field.id.replace(/-answer$/, '') : first ? first.id.replace(/-option-[^-]+--text$/, '') : null, options, field: field ? box(field) : null,
     typed: field ? field.value : null, told: !!page.querySelector('section.PhoneDoc__explanation'), reading: !!page.querySelector('.PhoneDoc__kicker'),
@@ -204,6 +204,17 @@ export function openApp(phone, { bank = null, serial = process.env.ANDROID_SERIA
     sh(`input text '${entry.replaceAll("'", "'\\''").replaceAll(' ', '%s')}'`);
     return entry;
   }
+  /** Strikes a choice of the question on screen out, or brings it back, by a swipe across it. */
+  async function strike(entry) {
+    const of = seen => seen.options.find(({ id }) => id === entry), was = of(await look()).struck;
+    await until(async () => {
+      const { box } = of(await look()), { width } = view(), [, y] = middle(box);
+      if (!onScreen(box)) { await scroll(0.25); return false; }
+      sh(`input swipe ${width * 0.3 | 0} ${y} ${width * 0.75 | 0} ${y} 200`);
+      await sleep(500);
+      return of(await look()).struck !== was;
+    }, `the choice ${entry} to be struck`);
+  }
   /** Checks what is entered: a second tap on the chosen answer, or the button beside the field. */
   async function check(then) {
     const seen = await look();
@@ -298,7 +309,7 @@ export function openApp(phone, { bank = null, serial = process.env.ANDROID_SERIA
   }
 
   return {
-    evaluate, nodes, words, draft, place, at, until, reveal, press, go, look, touch, toQuestion, goOn, enter, check, pass, verdict, answer, firstRun, length, chooseFolder, skills, close: drop,
+    evaluate, nodes, words, draft, place, at, until, reveal, press, go, look, touch, toQuestion, goOn, enter, strike, check, pass, verdict, answer, firstRun, length, chooseFolder, skills, close: drop,
     /** After the app was closed or the screen turned: nothing that was measured holds. */
     forget() { drop(); screen = null; menu = null; },
   };
