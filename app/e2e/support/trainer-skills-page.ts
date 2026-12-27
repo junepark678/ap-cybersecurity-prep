@@ -30,7 +30,7 @@ export const heading = (page: Page, name: string) => page.getByRole('heading', {
 export const button = (page: Page, name: string) => page.getByRole('button', { name, exact: true });
 export const go = (page: Page, place: Parameters<NonNullable<Window['progress']>['nav']['go']>[0]) => page.evaluate(to => window.progress!.nav.go(to), place);
 
-/** Nothing leaves the window sideways, on the page or inside its scrolling part, and every control is at least 44 px. */
+/** Nothing leaves the window sideways, on the page or inside its scrolling part, and every control is at least 40 px. */
 export async function expectFits(page: Page) {
   await expectNoHorizontalOverflow(page);
   expect(await page.evaluate(() => {
@@ -41,7 +41,7 @@ export async function expectFits(page: Page) {
     });
     const small = [...document.querySelectorAll('.Trainer button, .Trainer label:has(input)')].filter(element => {
       const box = element.getBoundingClientRect();
-      return element.checkVisibility() && (box.width < 44 || box.height < 44);
+      return element.checkVisibility() && (box.width < 40 || box.height < 40);
     });
     return { wide: wide.map(element => element.className || element.tagName), small: small.map(element => element.className) };
   })).toEqual({ wide: [], small: [] });

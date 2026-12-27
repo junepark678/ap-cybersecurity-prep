@@ -112,11 +112,10 @@ export function reveal(starts: readonly Element[], last: Element, smooth = true)
   page.scrollBy({ top: shift, behavior: still ? 'instant' : 'smooth' });
 }
 
-/** Shows the field down to what is said about it: the correction, or else the line on what can be typed. */
+/** Shows the field down to the buttons under it, with what is said about it in between: the correction, or else the line on what can be typed. */
 export function revealEntry(field: HTMLElement, smooth = true): void {
   const form = field.closest('form');
-  const words = form?.querySelector('.TrainerSet__problem:not(:empty)') ?? form?.querySelector('.TrainerEntry__help');
-  reveal([form ?? field, field], words ?? field, smooth);
+  reveal([form ?? field, field], form?.parentElement?.querySelector('.TrainerSet__buttons') ?? form ?? field, smooth);
 }
 
 /**

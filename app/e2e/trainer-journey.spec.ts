@@ -188,7 +188,7 @@ for (const [host, width, height] of [['browser', 412, 915], ['browser', 1440, 90
       await page.goBack();
       await expect(row(page, title)).toBeFocused();
     }
-    await expect(page.locator('.SkillPage__state')).toContainText('It is due now');
+    await expect(page.locator('.SkillPage__state')).toContainText(skillsText.dueNow);
     await keep('07-skill');
     await page.locator('.AnswerRow', { hasText: skillsText.wrong }).click();
     await review();

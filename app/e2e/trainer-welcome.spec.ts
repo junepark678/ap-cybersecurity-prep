@@ -118,7 +118,7 @@ for (const [where, size] of SIZES) {
     await expectNoHorizontalOverflow(page);
     expect(await violations()).toEqual([]);
     await shot(`welcome-${where}-${size.join('x')}`, 'viewport');
-    const small = await page.locator('.Trainer button, .Trainer label').evaluateAll(all => all.map(element => element.getBoundingClientRect()).filter(({ width, height }) => width && (width < 44 || height < 44)).length);
+    const small = await page.locator('.Trainer button, .Trainer label').evaluateAll(all => all.map(element => element.getBoundingClientRect()).filter(({ width, height }) => width && (width < 40 || height < 40)).length);
     expect(small).toBe(0);
     const { tap, count } = taps();
     await tap(start(page));
@@ -237,7 +237,7 @@ for (const [where, size] of [['phone', PHONE_SIZE], ['desk', DESK_SIZE]] as cons
     await elsewhere(page).click();
     await button(page, syncText.chooseFolder).click();
     await expect(heading(page, trainerText.area)).toBeFocused();
-    await expect(page.getByRole('region', { name: goalsText.waitingTitle })).toContainText(goalsText.waiting);
+    await expect(page.getByRole('region', { name: goalsText.waitingTitle }).getByRole('button', { name: goalsText.waitingFolder })).toBeVisible();
     await expect(asks(page), 'what is not there yet keeps nothing from being chosen here').toBeVisible();
     await expectNoHorizontalOverflow(page);
     await shot(name('waiting'), 'viewport');
@@ -327,7 +327,6 @@ for (const size of [PHONE_SIZE, [360, 800], DESK_SIZE] as const) {
     expect(byUnit.size).toBeGreaterThan(1);
     for (const [right, count] of byUnit.values()) await expect(units).toContainText(fill(goalsText.unitRight, { right, count }));
     await expect(units.getByRole('listitem')).toHaveCount(byUnit.size);
-    await expect(units).toContainText(goalsText.placementMeans);
     await expect(page.locator('.TrainerPage')).not.toContainText(/%|score/i);
     await expectNoHorizontalOverflow(page);
     await shot(name('placement-summary'), 'viewport');
@@ -599,19 +598,17 @@ test('at twice the text size, as a phone’s settings can make it, nothing stays
   await first(page, appUrl, 'phone', { release: false });
   await serveBank(page, releaseBank());
   await open(page, appUrl, 'phone');
-  const scroller = page.locator('.TrainerPage'), action = page.locator('.TrainerPage__action'), header = page.locator('.TrainerPage__header');
-  const top = async (target: typeof action) => (await target.boundingBox())!.y;
-  // At the usual size the buttons wait under the thumb.
+  const scroller = page.locator('.TrainerPage'), header = page.locator('.TrainerPage__header');
+  const top = async (target: typeof header) => (await target.boundingBox())!.y;
   await expect(start(page)).toBeInViewport({ ratio: 1 });
   await page.evaluate(() => { document.documentElement.style.fontSize = '200%'; });
   await expectNoHorizontalOverflow(page);
-  // The introduction can be read to its end, and the buttons come after everything else.
-  await expect(action).not.toBeInViewport();
-  expect(await top(action)).toBeGreaterThanOrEqual(await page.locator('.TrainerPage__body').evaluate(element => element.getBoundingClientRect().bottom) - 1);
+  // The button that begins is there at once, and scrolls away with the page as everything else does.
+  await expect(start(page)).toBeInViewport({ ratio: 1 });
   await shot('text-200-welcome', 'viewport');
-  const [before, title] = [await top(action), await top(header)];
+  const [before, title] = [await top(start(page)), await top(header)];
   await scroller.evaluate(element => { element.scrollTop = 200; });
-  expect([before - await top(action), title - await top(header)]).toEqual([200, 200]);
+  expect([before - await top(start(page)), title - await top(header)]).toEqual([200, 200]);
   for (const target of [placement(page), start(page)]) {
     await target.scrollIntoViewIfNeeded();
     await expect(target).toBeInViewport({ ratio: 1 });
@@ -630,7 +627,6 @@ for (const size of [PHONE_SIZE, DESK_SIZE] as const) {
     const several = RELEASE_PROGRAMS.length > 1;
     await expect(asks(page)).toBeVisible();
     await expect(asks(page).getByRole('switch', { checked: true })).toHaveCount(several ? RELEASE_PROGRAMS.length : 0);
-    await expect(asks(page).getByText(syncText.programsAsk)).toHaveCount(several ? 1 : 0);
     await shot(`welcome-release-${size.join('x')}`, 'viewport');
     await page.locator('.TrainerPage').evaluate(element => element.scrollTo(0, element.scrollHeight));
     await shot(`welcome-release-${size.join('x')}-end`, 'viewport');

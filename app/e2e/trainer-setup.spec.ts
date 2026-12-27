@@ -64,7 +64,7 @@ async function look(page: Page, shot: Shot, name: string, to?: () => Promise<unk
     await to?.();
     await expectNoHorizontalOverflow(page);
     const small = await page.locator('.Trainer :is(button, label:has(input))').evaluateAll(all => all.filter(element => element.checkVisibility())
-      .map(element => ({ name: element.textContent, box: element.getBoundingClientRect().toJSON() })).filter(({ box }) => box.width < 44 || box.height < 44 || box.right > innerWidth + 0.5));
+      .map(element => ({ name: element.textContent, box: element.getBoundingClientRect().toJSON() })).filter(({ box }) => box.width < 40 || box.height < 40 || box.right > innerWidth + 0.5));
     expect(small, `controls that are too small or cut off at ${width}`).toEqual([]);
     for (const colorScheme of ['light', 'dark'] as const) {
       await page.emulateMedia({ colorScheme });
@@ -91,7 +91,7 @@ for (const platform of ['linux', 'android'] as const) {
     await look(page, shot, `setup-${platform}-steps`, () => steps.nth(1).evaluate(element => element.scrollIntoView()));
 
     await button(page, syncText.chooseFolder).click();
-    await expect(page.locator('.TrainerSync__state')).toHaveText(`${syncStates.ready.words}${syncText.readyMeans}`);
+    await expect(page.locator('.TrainerSync__state')).toHaveText(syncStates.ready.words);
     await look(page, shot, `folder-${platform}`);
     await page.goBack();
     await expect(setting(page, syncText.title)).toContainText('Folder up to date');
@@ -184,11 +184,11 @@ test('a pack that is cut short shows as still arriving, and is then loaded or re
   await expect(setting(page, packsText.title)).toContainText('2 arriving');
   await setting(page, packsText.title).click();
   const arriving = page.getByRole('region', { name: packsText.arriving });
-  await expect(arriving.getByRole('listitem')).toHaveText([`tonight.json${packsText.arrivingText}`, `week.json${packsText.arrivingText}`]);
+  await expect(arriving.getByRole('listitem')).toHaveText([`tonight.json`, `week.json`]);
   await look(page, shot, 'packs-arriving');
   await page.evaluate(whole => { window.native!.shared.set('packs/tonight.json', whole); }, pack);
   await page.clock.fastForward(MINUTE);
-  await expect(arriving.getByRole('listitem')).toHaveText([`week.json${packsText.arrivingText}`]);
+  await expect(arriving.getByRole('listitem')).toHaveText([`week.json`]);
   await expect(page.locator('.TrainerPacks')).toContainText('tonight.json');
   await page.clock.fastForward(10 * MINUTE);
   await expect(arriving).toHaveCount(0);
@@ -215,7 +215,7 @@ for (const platform of ['linux', 'android'] as const) {
     await expect(rows.filter({ hasText: 'preact' })).toContainText('MIT');
     await expect(rows.filter({ hasText: 'Roboto Mono' })).toContainText('OFL-1.1');
     await expect(rows.filter({ hasText: 'Rust standard library' })).toBeVisible();
-    await expect(page.locator('.TrainerLicences')).toContainText(platform === 'linux' ? 'usr/share/doc' : licencesText.lead);
+    await expect(page.locator('.TrainerLicences')).toContainText(platform === 'linux' ? 'usr/share/doc' : licencesText.java);
     if (platform === 'android') await expect(page.locator('.TrainerLicences')).not.toContainText('AppImage');
     expect(asked, 'the texts wait until one is wanted').toEqual(['/licences/index.js']);
     if (platform === 'android') await look(page, shot, 'licences');

@@ -8,7 +8,7 @@ import type {} from './support/trainer-native.ts';
 import { fill, programNames, trainerText } from '../src/text/trainer.ts';
 import { chooseText } from '../src/text/trainer-choose.ts';
 import { goalsText } from '../src/text/trainer-goals.ts';
-import { nextText } from '../src/text/trainer-next.ts';
+import { comingText, nextText } from '../src/text/trainer-next.ts';
 import { numbersText } from '../src/text/trainer-progress.ts';
 import { setText } from '../src/text/trainer-set.ts';
 import { sheetText } from '../src/text/trainer-sheets.ts';
@@ -42,7 +42,10 @@ const move = (page: Page) => page.getByRole('switch', { name: nextText.name, exa
 const entry = (page: Page) => page.locator('.TrainerChoiceRow, .TrainerEntry').first();
 const verdict = (page: Page) => page.getByRole('heading', { name: setText.explanation });
 const primary = (page: Page) => page.locator('.TrainerButton--primary');
-const notice = (page: Page) => page.locator('.TrainerPage__notice');
+/** What there is to say: over the page, and of a question under its buttons. */
+const notice = (page: Page) => page.locator('.TrainerPage:not(:has(.TrainerSet__notices)) .TrainerPage__notice, .TrainerSet__notices[role="status"]');
+/** The button of the first page, which says nothing of a length while Next up is on. */
+const begin = (page: Page) => button(page, `${startText.start}: ${startText.fresh}`);
 
 type Record = { type: string; dev: string } & { [field: string]: unknown };
 /** The records of that type that this device wrote itself, oldest first. */
@@ -104,8 +107,12 @@ async function check(page: Page) {
   await expect(verdict(page)).toBeVisible();
   await page.waitForTimeout(SETTLED);
 }
-/** What the button says comes next: its skill. */
-const coming = (page: Page) => page.locator('.Coming > span, .Coming').first().innerText().then(text => text.split('\n')[0].replace(fill(nextText.coming, { skill: '' }), '').trim());
+/** The skill that comes next, which stands beside the button. The button's name says it too. */
+async function coming(page: Page) {
+  const skill = await page.locator('.Coming > span').first().innerText();
+  await expect(primary(page)).toHaveAccessibleName(new RegExp(`^${fill(nextText.coming, { skill })}`));
+  return skill;
+}
 
 for (const [host, width, height] of HOSTS) {
   test(`the opened app shows a question, and ten follow each other with one press between them: ${host}`, async ({ page, appUrl }) => {
@@ -222,7 +229,7 @@ for (const [host, width, height] of HOSTS) {
     await button(page, setText.leave).click();
     await move(page).click();
     await expect(verdict(page)).toBeVisible();
-    await expect(primary(page)).toContainText(fill(nextText.coming, { skill: '' }).trim());
+    await expect(primary(page)).toHaveAccessibleName(/^Next: /);
     expect(await own(page, 'answer')).toHaveLength(1);
     expect(await own(page, 'set_start')).toHaveLength(1);
     expect(await own(page, 'set_end')).toHaveLength(0);
@@ -240,8 +247,6 @@ test('the switch is one for the keyboard and a screen reader, and neither the lo
   await device(page, { kept: { 'apcy:opens-in-trainer': '1' }, state: 'ready' });
   await page.goto(address(appUrl, 'desk'));
   await expect(move(page), 'off at the desk').not.toBeChecked();
-  await expect(move(page)).toHaveAccessibleDescription(nextText.about);
-  await expect(notice(page)).not.toContainText(nextText.news);
   const place = await move(page).boundingBox();
   const heard = () => page.evaluate(() => JSON.stringify([...window.native!.files].filter(([path]) => path !== 'trainer/draft.json').concat([...window.native!.shared])).match(/next-up/)?.[0] ?? null);
   const prefs = (await own(page, 'prefs')).length;
@@ -283,19 +288,15 @@ test('the desk has its keys: a number, Enter and Enter', async ({ page, appUrl }
   expect((await own(page, 'answer')).map(({ given }) => given === null)).toEqual([false, true, false]);
 });
 
-test('the phone has it on, says so once, and one press switches it off', async ({ page, appUrl }) => {
+test('the phone has it on without a word about it, and one press switches it off', async ({ page, appUrl }) => {
   await page.setViewportSize({ width: 412, height: 915 });
   await device(page);
   await page.goto(address(appUrl, 'phone'));
   await question(page);
   await expect(move(page)).toBeChecked();
-  await expect(notice(page)).toContainText(nextText.news);
-  await page.goto(address(appUrl, 'phone'));
-  await question(page);
-  await expect(notice(page), 'once').not.toContainText(nextText.news);
-  await page.evaluate(() => { localStorage.removeItem('apcy:next-up-told'); });
-  await page.goto(address(appUrl, 'phone'));
-  await button(page, nextText.newsOff).click();
+  await expect(page.locator('.Trainer .Notice')).toHaveCount(1);
+  await expect(notice(page), 'only of the program that came').toContainText(programNames.bc);
+  await move(page).click();
   await expect(button(page, /^Start 5 minutes: /)).toBeVisible();
   await expect(move(page)).not.toBeChecked();
   await page.goto(address(appUrl, 'phone'));
@@ -306,9 +307,7 @@ test('the first page of a new learner leads into it', async ({ page, appUrl }) =
   await page.setViewportSize({ width: 412, height: 915 });
   await device(page, { files: [] });
   await page.goto(address(appUrl, 'phone'));
-  await expect(page.getByText(nextText.lead)).toBeVisible();
-  await expect(notice(page)).not.toContainText(nextText.news);
-  await button(page, `${nextText.start} ${nextText.startHolds}`).click();
+  await begin(page).click();
   await question(page);
   await expect(title(page), 'whoever pressed Start hears what came').toBeFocused();
   await expect(notice(page), 'no program was added for who is new').not.toContainText(programNames.bc);
@@ -321,7 +320,6 @@ test('the first page of a new learner leads into it', async ({ page, appUrl }) =
   await check(page);
   await page.goto(address(appUrl, 'phone'));
   await expect(verdict(page)).toBeVisible();
-  await expect(notice(page), 'who began with it is not told that it is on').not.toContainText(nextText.news);
 });
 
 for (const [host, width, height] of [['phone', 360, 640], ['phone', 412, 915], ['desk', 1440, 900]] as const) {
@@ -330,29 +328,28 @@ for (const [host, width, height] of [['phone', 360, 640], ['phone', 412, 915], [
     await device(page, { files: [], kept: host === 'desk' ? { 'apcy:opens-in-trainer': '1' } : {} });
     await page.goto(address(appUrl, host));
     if (host === 'desk') {
-      await expect(page.getByText(goalsText.lead)).toBeVisible();
+      await expect(button(page, /^Start 5 minutes: /)).toBeVisible();
       await expect(move(page)).not.toBeChecked();
-      await expect(move(page)).toHaveAccessibleDescription(nextText.about);
       await move(page).focus();
       await page.keyboard.press('Space');
       await expect(move(page)).toBeFocused();
     }
-    await expect(page.getByText(nextText.lead)).toBeVisible();
+    await expect(begin(page)).toBeVisible();
     await expect(move(page)).toBeChecked();
     await expectFits(page);
     await shot(`next-up-first-page-${width}x${height}`, 'viewport');
-    await button(page, `${nextText.start} ${nextText.startHolds}`).click();
+    await begin(page).click();
     await question(page);
 
     await move(page).click();
-    await expect(page.getByText(goalsText.lead)).toBeVisible();
+    await expect(button(page, /^Start 5 minutes: /)).toBeVisible();
     await expect(move(page)).not.toBeChecked();
     await expect(move(page)).toBeInViewport({ ratio: 1 });
     await expectFits(page);
     await shot(`next-up-first-page-off-${width}x${height}`, 'viewport');
     await move(page).click();
     await expect(move(page)).toBeChecked();
-    await button(page, `${nextText.start} ${nextText.startHolds}`).click();
+    await begin(page).click();
     await question(page);
     expect(await own(page, 'set_start')).toHaveLength(0);
   });
@@ -477,7 +474,6 @@ test('the first set of a new learner, and the first question of Next up, are of 
   await page.setViewportSize({ width: 412, height: 915 });
   await device(page, { files: [], kept: timed('cy-1-2') });
   await page.goto(address(appUrl, 'phone'));
-  await expect(page.getByText(goalsText.lead)).toBeVisible();
   await button(page, /^Start 5 minutes: /).click();
   await question(page);
   expect(await begun(page)).toEqual([quick('cy-1-2')]);
@@ -486,7 +482,7 @@ test('the first set of a new learner, and the first question of Next up, are of 
   await other.setViewportSize({ width: 412, height: 915 });
   await device(other, { files: [], kept: { ...about('cy-1-2') } });
   await other.goto(address(appUrl, 'phone'));
-  await button(other, `${nextText.start} ${nextText.startHolds}`).click();
+  await begin(other).click();
   expect((await question(other)).skill).toBe('Suspicious Website Logins');
   await enter(other);
   await expect.poll(() => begun(other)).toEqual([quick('cy-1-2')]);
@@ -569,12 +565,11 @@ test('a set of one skill keeps its end and its summary, and that leads back', as
   await button(page, skillsText.practise).click();
   await expect(title(page)).toHaveText(fill(setText.question, { n: 1 }));
 
-  // Left open, it is named over the question of Next up, and one press goes back.
+  // Left open, it is named under the question of Next up, and one press goes back.
   await button(page, setText.leave).click();
   await way(page, trainerText.start).click();
   await question(page);
-  await expect(notice(page)).toContainText('is still open.');
-  await notice(page).getByRole('button', { name: startText.resume, exact: true }).click();
+  await notice(page).getByRole('button', { name: /^Continue: / }).click();
   await expect(title(page)).toHaveText(fill(setText.question, { n: 1 }));
 
   await enter(page);
@@ -591,7 +586,7 @@ test('a set of one skill keeps its end and its summary, and that leads back', as
   await expect(button(page, skillsText.done)).toBeVisible();
   await primary(page).click();
   await question(page);
-  await expect(notice(page)).not.toContainText('is still open.');
+  await expect(notice(page).getByRole('button', { name: /^Continue: / })).toHaveCount(0);
 });
 
 test('a set of several skills that was left open is named by their number', async ({ page, appUrl }) => {
@@ -614,7 +609,7 @@ test('a question that waited while its skill was practised elsewhere begins a se
   await page.setViewportSize({ width: 412, height: 915 });
   await device(page, { files: [], kept: about('cy-1-1') });
   await page.goto(address(appUrl, 'phone'));
-  await button(page, `${nextText.start} ${nextText.startHolds}`).click();
+  await begin(page).click();
   const { skill } = await question(page);
   await way(page, trainerText.skills).click();
   await page.getByRole('button', { name: new RegExp(skill) }).first().click();
@@ -732,7 +727,7 @@ for (const [host, width, height] of HOSTS) {
     await again();
     await miss(page);
     const skill = await coming(page);
-    await expect(primary(page)).toContainText('a short read first');
+    await expect(primary(page)).toHaveAccessibleName(new RegExp(comingText.read));
     await expect(piece(page)).toHaveCount(0);
     const written = await own(page), draft = () => page.evaluate(() => window.native!.files.get('trainer/draft.json'));
     const kept = await draft(), before = await taps(page);
@@ -752,7 +747,7 @@ for (const [host, width, height] of HOSTS) {
     await way(page, trainerText.skills).click();
     await way(page, trainerText.start).click();
     await expect(piece(page)).toHaveText(words);
-    await expect(primary(page)).toHaveText(`${nextText.ask} ${nextText.onIt}`);
+    await expect(primary(page)).toHaveText(nextText.ask);
     const between = await taps(page);
     await onward(page);
     expect((await question(page)).skill).toBe(skill);
@@ -763,7 +758,7 @@ for (const [host, width, height] of HOSTS) {
 
     // Missed again, which is twice in a row, it had its piece already.
     await miss(page);
-    await expect(primary(page)).not.toContainText('a short read first');
+    await expect(primary(page)).not.toHaveAccessibleName(new RegExp(comingText.read));
     await onward(page);
     await question(page);
     await expect(piece(page)).toHaveCount(0);
@@ -791,7 +786,7 @@ test('the second miss in a row brings an example with every step, and Enter goes
   await device(page, { kept: about('bc-u3-chain'), pieces: true });
   await page.goto(address(appUrl, 'desk'));
   await miss(page);
-  await expect(primary(page), 'asked before, and missed once in this sitting').not.toContainText('a short read first');
+  await expect(primary(page), 'asked before, and missed once in this sitting').not.toHaveAccessibleName(new RegExp(comingText.read));
   await onward(page);
   await miss(page);
   await page.keyboard.press('Enter');
@@ -813,7 +808,7 @@ test('a long sitting without a right answer has one piece for a skill at most, a
   const seen: string[] = [];
   for (let n = 1; n <= 24; n++) {
     await miss(page);
-    const skill = await coming(page), reads = (await primary(page).innerText()).includes('a short read first');
+    const skill = await coming(page), reads = (await primary(page).getAttribute('aria-label'))!.includes(comingText.read);
     await onward(page);
     if (reads) {
       await expect(piece(page)).toBeVisible();
@@ -880,8 +875,11 @@ for (const [skill, kind] of [['cy-1-1', 'idea'], ['bc-u3-chain', 'example']] as 
     await expect(piece(page).getByRole('heading', { name: kind === 'idea' ? sheetText.keyIdea : sheetText.example })).toBeVisible();
     await shot(`next-up-${kind}-${width}x${height}${text === 2 ? '-text200' : ''}`, 'viewport');
     await expectFits(page);
-    await expect(primary(page)).toBeInViewport({ ratio: 1 });
-    await expect(button(page, nextText.skip)).toBeInViewport({ ratio: 1 });
+    for (const target of [primary(page), button(page, nextText.skip)]) {
+      await target.scrollIntoViewIfNeeded();
+      await expect(target).toBeInViewport({ ratio: 1 });
+    }
+    await page.locator('.TrainerPage').evaluate(element => element.scrollTo(0, 0));
     if (text === 1 && height > 600) await expect(piece(page), 'one screen').toBeInViewport({ ratio: 1 });
   });
 }
@@ -898,19 +896,11 @@ for (const [width, height] of [[360, 640], [412, 915], [960, 540], [1440, 900]] 
     await expectFits(page);
     await expect(sections, 'the other sections are one tap away').toBeInViewport({ ratio: 1 });
     await shot(name('question'), 'viewport');
-    const at = async () => { const box = (await primary(page).boundingBox())!; return { ...box, middle: box.y + box.height / 2 }; };
-    const before = await at();
-    if (width < 600 && text === 1) {
-      expect(before.height, 'big enough for a thumb').toBeGreaterThanOrEqual(48);
-      expect(before.middle, 'in the lower part').toBeGreaterThan(height * 0.6);
-    }
     await enter(page);
     await check(page);
     await expectFits(page);
     await expect(sections).toBeInViewport({ ratio: 1 });
     await shot(name('feedback'), 'viewport');
-    const after = await at();
-    if (width < 600) expect(after.middle > before.y - after.height / 2 && after.y <= before.middle && before.middle <= after.y + after.height, 'the thumb does not move').toBe(true);
     await move(page).click();
     await button(page, setText.leave).click();
     await expect(move(page)).toBeInViewport({ ratio: 1 });

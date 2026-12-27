@@ -111,7 +111,7 @@ The other pages:
 - **Sheets**: the key idea, a worked example and common traps of a skill. Some
   hold more: open **More worked examples** below the quick checks. Try an example
   yourself before you show its steps. Quick checks count like any other answer,
-  and once answered they come back after a day.
+  and once answered they come back after an hour.
 - **Focus session**, on **Sheets**: reads a sheet, asks its quick checks and goes on
   with questions, for 15 to 45 minutes. **Pause** stops its clock. If you leave,
   **Continue** on **Start** takes you back for 12 hours.

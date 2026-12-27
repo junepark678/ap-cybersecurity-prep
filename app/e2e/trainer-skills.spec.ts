@@ -92,7 +92,7 @@ for (const [width, height] of SIZES) {
 
     await openHarness(page, appUrl, 'home');
     await go(page, 'skills');
-    await expect(page.getByText(skillsText.allNew)).toBeVisible();
+    await expect(page.getByRole('group', { name: skillsText.overview })).toBeVisible();
     await keep('skills-new');
     await go(page, 'skill/cy-1-1');
     await keep('skill-new');
@@ -213,15 +213,14 @@ test('an old question opens with the answer given, the feedback and the explanat
   await page.keyboard.press('Escape');
   // Withdrawn as wrong, and gone from the content.
   await missed.nth(4).click();
-  await expect(page.getByText(skillsText.voided)).toBeVisible();
+  await expect(page.getByText(skillsText.withdrawn)).toBeVisible();
   await page.goBack();
   await missed.nth(5).click();
-  await expect(page.getByText(`${skillsText.gone} ${skillsText.stillCounts}`)).toBeVisible();
+  await expect(page.getByText(skillsText.gone)).toBeVisible();
   // Of two answers to one question in a set, as after a crash, only the first counts.
   const [, , second] = await receive(page, setEvents([['cy-3-4-s09', 'cy-3-4', 'choice', 'a', true], ['cy-3-4-s09', 'cy-3-4', 'choice', 'a', true]], 'cd'.repeat(16)));
   await go(page, `answer/${second}`);
   await expect(page.getByText(skillsText.gone)).toBeVisible();
-  await expect(page.getByText(skillsText.stillCounts)).toHaveCount(0);
 
   // The option that was chosen is no longer among the question's.
   const [, lost] = await receive(page, setEvents([['x-fxtrainer-020', 'bc-u3-chain', 'choice', 'e', false]], 'ef'.repeat(16)));
@@ -259,7 +258,6 @@ test('the end of a set tells the skills that moved, and leads on, back or to ano
   const moved = page.getByRole('region', { name: skillsText.moved }).getByRole('button');
   // Chain rule had three right answers and now two misses; Firewalls had two answers and now has a strength.
   await expect(moved).toHaveText([/^Chain rule.*Down to /, /Firewalls.*Now /]);
-  await expect(page.getByText(skillsText.stillNew)).toBeVisible();
   // Done goes to where the set was opened.
   await button(page, skillsText.done).click();
   await expect(heading(page, 'Chain rule')).toBeFocused();

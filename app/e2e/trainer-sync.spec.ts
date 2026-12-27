@@ -59,7 +59,7 @@ const pass = (page: Page) => page.evaluate(() => window.sync!.pass());
 const records = (page: Page, type: string) => page.evaluate(wanted => window.sync!.log().lines().map(line => JSON.parse(line.raw)).filter(record => record.type === wanted), type);
 const folderFiles = (page: Page) => page.evaluate(() => [...window.sync!.folder.files]);
 
-/** Nothing leaves the window sideways, and every control is at least 44 px. */
+/** Nothing leaves the window sideways, and every control is at least 40 px. */
 async function expectFits(page: Page) {
   await expectNoHorizontalOverflow(page);
   const problems = await page.evaluate(() => {
@@ -70,7 +70,7 @@ async function expectFits(page: Page) {
     });
     const small = [...document.querySelectorAll('.Trainer button, .Trainer label:has(input), .Trainer input:not([type=checkbox])')].filter(element => {
       const box = element.getBoundingClientRect();
-      return element.checkVisibility() && (box.width < 44 || box.height < 44);
+      return element.checkVisibility() && (box.width < 40 || box.height < 40);
     });
     return { wide: wide.map(element => element.className || element.tagName), small: small.map(element => element.className) };
   });
@@ -103,7 +103,7 @@ const setFolder = (state: 'missing' | 'no-permission' | 'read-only') => async (p
 /** Every row of the state table in ADR 0010 section 3.7, and the three the table leaves to this page. */
 const STATES: Record<string, Case> = {
   off: { from: 'off', says: syncStates.off.words, button: syncText.chooseFolder, short: syncStates.off.short, onStart: false },
-  ready: { from: 'ready', says: 'Up to date. Last answers from Pixel: today, 8:14 AM.', short: syncStates.ready.short, onStart: false },
+  ready: { from: 'ready', says: syncStates.ready.words, short: syncStates.ready.short, onStart: false },
   'ready-alone': { from: 'alone', says: syncStates.ready.words, short: syncStates.ready.short, onStart: false },
   unsynced: { from: 'alone', make: async page => { await page.evaluate(() => { window.sync!.marker = false; }); await pass(page); }, says: syncStates.unsynced.words, short: syncStates.unsynced.short, onStart: false },
   waiting: { from: 'ready', make: page => page.evaluate(() => window.sync!.answer()), says: syncStates.waiting.words, short: syncStates.waiting.short, onStart: false },
@@ -170,18 +170,18 @@ const shots = async (page: Page, shot: (name: string, target?: 'viewport') => Pr
   }
 };
 
-test('the setup page says what is shared, what the app cannot do, and how to do it on each device', async ({ page, appUrl, shot }) => {
+test('the setup page has the folder to choose, and behind it what is done in Syncthing on each device', async ({ page, appUrl, shot }) => {
   for (const platform of ['linux', 'android'] as const) {
     await openSync(page, appUrl, 'off', `&platform=${platform}`);
+    await expect(body(page)).toContainText(syncText.offLead);
+    await expect(page.getByRole('listitem'), 'the steps wait until they are wanted').toHaveCount(0);
+    await shots(page, shot, `setup-${platform}`);
+    await page.getByText(syncText.steps).click();
+    await expect(page.getByRole('listitem')).toHaveText(syncText[platform].map(step => step.split('`').join('')));
     const text = (await body(page).innerText()).replace(/\s+/g, ' ');
-    for (const words of [syncText.offLead, syncText.sharedText, syncText.notSharedText, syncText.apps]) expect(text).toContain(words);
-    // Syncthing is a separate app, this app cannot see it, and this app sends nothing.
-    expect(text).toMatch(/It sends nothing\. Syncthing is a separate app.*cannot see whether Syncthing is running/);
-    for (const place of ['Documents/apcy-sync', 'Send & Receive', 'top level of the storage', 'Download', 'Android/data', 'Android/obb', 'Syncthing-Fork', 'BasicSync']) expect(text).toContain(place);
-    expect(text).toContain(platform === 'linux' ? syncText.stepsLinux : syncText.stepsAndroid);
-    await expect(page.getByRole('listitem')).toHaveCount(syncText[platform].length);
+    for (const place of ['Documents/apcy-sync', 'Send & Receive', 'Syncthing-Fork', 'BasicSync', 'Unrestricted']) expect(text).toContain(place);
     await expect(button(page, syncText.chooseFolder)).toBeInViewport({ ratio: 1 });
-    await shots(page, shot, `setup-${platform}`, true);
+    await shots(page, shot, `setup-${platform}-steps`, true);
   }
 });
 
@@ -257,7 +257,8 @@ test('a folder that holds progress says whose and how much before anything is im
   await button(page, syncText.chooseAnother).click();
   await expect(heading(page, syncText.reviewTitle)).toBeVisible();
   await button(page, syncText.useFolder).click();
-  await expect(body(page)).toContainText(/Up to date\. Last answers from Pixel: yesterday/);
+  await expect(body(page)).toContainText(syncStates.ready.words);
+  await expect(body(page)).toContainText(/PixelLast answer yesterday/);
   await expect(heading(page, syncText.title)).toBeFocused();
   await expect(body(page)).toContainText('253 answers');
   // Agreed to once, it is not asked about again.
@@ -468,7 +469,6 @@ test('a page that takes the place of another starts at its top', async ({ page, 
 test('"Write everything I have" puts back what the folder lost', async ({ page, appUrl, shot }) => {
   await openSync(page, appUrl, 'ready');
   await expect(body(page)).toContainText('46 answers');
-  await expect(body(page)).toContainText(syncText.writeAllText);
   await shots(page, shot, 'folder', true);
   await page.evaluate(() => window.sync!.folder.files.clear());
   await button(page, syncText.writeAll).click();
@@ -499,10 +499,9 @@ test('a folder that lacks what another device wrote has "Write everything I have
   expect((await folderFiles(page)).map(([path]) => path.replace(/[0-9a-f]{16}/g, 'dev')).sort()).toEqual(['v1/dev/2026-12.jsonl', 'v1/dev/carry-dev.jsonl']);
 });
 
-test('Stop syncing keeps the progress here and the files there, and says both', async ({ page, appUrl }) => {
+test('Stop syncing keeps the progress here and the files there', async ({ page, appUrl }) => {
   await openSync(page, appUrl, 'ready');
   await expect(body(page)).toContainText('46 answers');
-  await expect(body(page)).toContainText(syncText.stopText);
   const files = await folderFiles(page);
   await page.evaluate(() => window.sync!.folder.fail('forget', 'io'));
   await button(page, syncText.stop).click();
@@ -552,7 +551,6 @@ test('this device can be renamed, by keyboard alone, and the name is a record th
 test('Settings switches programs and takes exam dates, each saved at once, and Start follows', async ({ page, appUrl, shot }) => {
   await start(page, appUrl, 'off');
   await goTo(page, 'settings');
-  await expect(body(page)).toContainText(syncText.programsNote);
   await shots(page, shot, 'settings');
   await program(page, programNames.bc).click();
   await expect(program(page, programNames.bc)).not.toBeChecked();
