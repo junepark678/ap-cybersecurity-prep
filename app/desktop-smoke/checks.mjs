@@ -1043,6 +1043,7 @@ if (process.env.APCY_ME17_NATIVE === '1') {
       a.ok(graph.colours.length > 1, `curve colours are painted on the calculator canvas (${graph.colours.length} colours)`);
       const range = graph.label.match(/x from ([−-]?[\d.]+) to ([−-]?[\d.]+), y from ([−-]?[\d.]+) to ([−-]?[\d.]+)/);
       a.ok(range, `graph canvas exposes its axes (${graph.label})`);
+      if (!range) return;
       const [xMin, xMax, yMin, yMax] = range.slice(1).map(value => Number(value.replace('−', '-')));
       const rect = await ctx.drive.elementRect('.CalcPanel canvas.GraphSurface__canvas');
       await ctx.drive.clickAt(rect.x + (-2 - xMin) / (xMax - xMin) * rect.width, rect.y + (yMax - 1) / (yMax - yMin) * rect.height);
