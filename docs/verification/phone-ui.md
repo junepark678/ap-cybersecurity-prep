@@ -1,27 +1,39 @@
 # Acceptance of the native phone app (#713)
 
-The phone app with native pages (#706 to #712), on the signed release for x86_64, on the emulator (API 37). Synthetic learners only. **It can go to the phone: nothing of a learner is lost by the update, and the desktop release in use today understands all that it writes.** Two small faults are left, named under the results.
+The phone app with native pages (#706 to #712), on the signed release for x86_64, on the emulator (API 37). Synthetic learners only. **It can go to the phone: nothing of a learner is lost by the update, and the desktop release in use today understands all that it writes.** The update and the widget were tested on the build that goes out, 29973372. The rest was run on 29973296, the build before it, and not repeated: the two differ only in the two mends named under the results.
 
 ## Builds
 
 | Build | Commit, version code | SHA-256 | Bytes |
 | --- | --- | --- | --- |
-| New release APK, x86_64 (tested) | `90252c12c`, 29973296 | `66b46c51943adc2dca4ccfa80eee37f28baa8f6d6c8b44d2076c4075623774b1` | 13,484,944 |
-| New release APK, arm64 (for the phone) | the same | `e5a0e8f2ba0a20bec97fd44119910cc8cc8b29150517b02d6e5214d10feb40a1` | 12,870,550 |
+| New release APK, arm64 (for the phone) | `1f576958f`, 29973372 | `71dd6cbcaba6d9e8c80a473427d1083cd79da963a42770a39341c1211fc30cd1` | 12,870,550 |
+| New release APK, x86_64 (tested) | the same | `0553957efbdf4fb55c4541a5905fc1fb9cdcec638ba2bfe144dcdf3b49b714df` | 13,484,944 |
+| The build before it, x86_64 (tested, not handed out) | `90252c12c`, 29973296 | `66b46c51943adc2dca4ccfa80eee37f28baa8f6d6c8b44d2076c4075623774b1` | 13,484,944 |
 | Release before, x86_64 | `6f029caab`, 29971768 | `c386f6e0d7bfd679b88b04bc4d2e791a0090a112236dffd2235b46036f7bca26` | 11,787,582 |
 | Release before, arm64 (what the phone has today) | the same | `711c786e7e00d6b07a3a0c165d9d9a87486e7f36aee5b50c48bee54575547123` | 11,173,185 |
 | Desktop AppImage in use today, not changed by this release | `6f029caab` | `daa9ed465b9511ec3a880ba771c1df9cc8a85b3bd5cd1c24829dfcffd38076bf` | 91,609,592 |
 | Content of all | `65d0057d41a871e7`: 128 packs | | |
 
-All four APKs are signed with the same certificate, which the update needs.
+All these APKs are signed with the same certificate, which the update needs.
 
 ## Results
+
+On 29973372:
 
 | What | Result | Seen |
 | --- | --- | --- |
 | Update over 29971768, Next up on | Pass | 4,047 lines with 3,346 answers in 17 files, all there byte for byte. The open question came back with its chosen answer, Next up was still on, the folder was read without being asked for, and Sync said "Up to date". It opens at Practice, with no first run, and at the question from the second start on. |
 | The same, with sets of 10 minutes | Pass | The same numbers; 10 minutes still chosen, and Continue goes on with the open set. |
-| Shortcuts on the icon and the widget, over the update | Pass | Before the app is opened once there are no shortcuts, and a widget says "Trainer" with Start. After the first start the shortcuts are Next up, Reading, Math and Skills, and stay so; the widget names the next skill and what is due, and changes with the first answer. |
+| The film of the first start, both ways | Pass, but see below | "No questions for your programs" is not in it any more. |
+| Shortcuts on the icon, over the update | Pass | None before the app is opened once. After the first start Next up, Reading, Math and Skills, and the same after the first answer. |
+| The widget after Start of the reminder, the app left at an answered question | Pass | Twice in each of its forms, the card, the wide row and the narrow row: Start is there. |
+| The widget with every program off, and one on again | Pass | In each form: "Nothing to ask" with no Start, and Start again with the first program that is on. |
+
+On 29973296, not repeated:
+
+| What | Result | Seen |
+| --- | --- | --- |
+| The widget over the update | Pass | Before the app is opened once it says "Trainer" with Start. After the first start it names the next skill and what is due, and it changes with the first answer. |
 | Two days on the new phone app and today's desktop release, through a plain folder | Pass | 95 equal lines, 80 answers (40 on each), 128 equal skills, "80 answers" and "Up to date" on both Sync pages. The older desktop refused nothing. |
 | No network | Pass | No socket in 42 looks while it was used, none among 8,467 traced calls, and no permission for the network. |
 | Permissions and receivers | Pass | Asked for: notifications, and to hear that the phone has started, both for the reminder. Receivers: the widget, the reminder, and one of AndroidX that only the system's shell may call. |
@@ -31,14 +43,18 @@ All four APKs are signed with the same certificate, which the update needs.
 | The reminder | Pass | Off until it is asked for. It came at 7:00 PM with the next skill, what is due and Start, and Start opened the question. |
 | Every page looked at, in light and dark | Pass | Icons, fonts, the folder picker, the widget and the haptics work in the minified build. No crash and no error of the app in the log. |
 
+### Mended after 29973296
+
+- **The widget could lose its Start button** when the app was left at an answered question and opened with Start of the reminder. The engine says for about a tenth of a second that there is no next skill, and nothing showed the button again.
+- **"No questions for your programs" flashed by** for half a second at the first start after the update.
+
 ### Left in this release
 
-- **The widget can lose its Start button.** When the app was left at an answered question and is opened with Start of the reminder, the button is gone from the widget (2 of 2). The rest of the widget still opens the app. The button comes back when the app is started afresh, or when the phone changes between light and dark. The engine says for about a tenth of a second that there is no next skill; `NextUpWidget.kt` then hides the button, and nothing shows it again, since the launcher draws over the views it has. Start on the widget itself, the icon, its shortcuts and the recent apps do not cause it.
-- **A line flashes by at the first start after the update**, once: "No questions for your programs" stands at the top of the empty page for half a second, before Practice appears. Not at later starts, and not on a new installation.
+- With Next up on, the open question shows faintly behind the status bar for about a third of a second at the first start after the update, before Practice appears. Once only; it was so in 29973296 too. Nothing is lost by it.
 
 ### Before the release
 
-On development builds of `te-train-15` (`5d7abc877`, and `3cba60cc6` for the second row) with the same bank, not repeated on the release:
+On development builds of `te-train-15` (`5d7abc877`, and `3cba60cc6` for the second row) with the same bank, not repeated on the releases:
 
 | What | Result |
 | --- | --- |
@@ -48,7 +64,7 @@ On development builds of `te-train-15` (`5d7abc877`, and `3cba60cc6` for the sec
 | Two weeks by the calendar, 60 answers a device, three days apart on each side | 175 equal lines, 128 equal skills |
 | 400 answers apart and then together, both answering at once, both killed at the moment of an answer | Equal records, no conflict copy |
 
-The faults found there are mended, and were looked at again on the release: the first run does not come back, the screen stays on at a question and not at Practice, the search field of Skills keeps clear of the camera, and Flagged questions names the skills.
+The faults found there are mended, and were looked at again on 29973296: the first run does not come back, the screen stays on at a question and not at Practice, the search field of Skills keeps clear of the camera, and Flagged questions names the skills.
 
 ## What was asked for, and what answers it
 
@@ -89,6 +105,6 @@ cd ..; tools/trainer-sync-proof.sh --release --kit KIT NEW.apk TODAY.AppImage BA
 
 ## Limits
 
-- An emulator, not a phone: how scrolling and haptics feel, and how another launcher shows the widget, is for the learner's own phone. The widget and the reminder were tried by hand, the reminder with the clock of the emulator moved on.
+- An emulator, not a phone: how scrolling and haptics feel, and how another launcher shows the widget, is for the learner's own phone. The reminder was made to come by moving the clock of the emulator on, and the two rows of the widget were had by enlarging the display (480 dpi with text at 130%, and 540 dpi), since one cell of this launcher has room for the card.
 - The tests ran on the APK for x86_64. The one for the phone is built from the same commit and was not run.
 - Syncthing itself was not run again; how both apps read and write the folder is what the two days test. The steps that need Syncthing are in [trainer-sync.md](trainer-sync.md).
