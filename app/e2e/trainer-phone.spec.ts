@@ -430,3 +430,27 @@ test('what is not an intent is turned away', async ({ page, appUrl }) => {
   expect(await own(page, 'prefs')).toHaveLength(0);
   expect((await told(page)).signals.filter(({ type }) => type === 'fault')).toEqual([]);
 });
+
+test('a shortcut starts in its program, and Start goes on after an answered question', async ({ page, appUrl }) => {
+  await phone(page, appUrl);
+  const practice = await part(page, 'practice');
+  expect(practice.dates.filter(date => date <= NOW), 'what is due already').toHaveLength(practice.programs.reduce((sum, { due }) => sum + due, 0));
+  const other = practice.programs.find(({ id }) => id !== practice.next!.program.id)!;
+
+  // Outside the window: the shortcut opens the question page, whatever was on screen.
+  await send(page, at('question'));
+  await send(page, { type: 'start-in', program: other.id });
+  // A skill's id begins with its program's, but for Math, whose skills are "sat-m-…".
+  await part(page, 'question', ({ canPass, skill }) => canPass && skill.id.startsWith(other.id.replace('math', 'm-')));
+  await untilChoice(page);
+  await answer(page);
+  const words = await stem(page), given = (await own(page, 'answer')).length;
+
+  // The widget's Start, with the explanation still on screen.
+  await send(page, at('question'));
+  await send(page, { type: 'start' });
+  await expect(verdict(page)).toHaveCount(0);
+  await expect(asked(page)).toBeVisible();
+  expect(await stem(page)).not.toBe(words);
+  expect(await own(page, 'answer')).toHaveLength(given);
+});

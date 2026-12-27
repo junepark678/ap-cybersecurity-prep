@@ -49,6 +49,7 @@ data class PracticePart(
   val week: List<Boolean>,
   val weekday: Int,
   val programs: List<Due>,
+  val dates: List<Long> = emptyList(),
   val choice: Choice? = null,
 ) {
   /** What is practised where that is not everything: one program, or so many skills. */

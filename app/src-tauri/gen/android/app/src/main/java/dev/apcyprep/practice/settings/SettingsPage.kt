@@ -42,6 +42,7 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import dev.apcyprep.practice.R
+import dev.apcyprep.practice.outside.ReminderRow
 import dev.apcyprep.practice.shell.Intent
 import dev.apcyprep.practice.shell.PackRow
 import dev.apcyprep.practice.shell.Place
@@ -79,7 +80,7 @@ fun SettingsPage(shell: Shell) {
       }
       SettingRow(stringResource(R.string.starred_skills), value = count(part.stars), onClick = { shell.nav.go(Place.Stars) })
       SettingRow(stringResource(R.string.flagged_questions), value = count(part.flags), onClick = { shell.nav.go(Place.Flags) })
-      ReminderSlot(shell)
+      ReminderRow(shell)
 
       Group(stringResource(R.string.display))
       ThemeRow()

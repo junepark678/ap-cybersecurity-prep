@@ -48,6 +48,11 @@ export interface PracticePart {
   weekday: number;
   /** The programs in use, with how many of their skills are due. */
   programs: (ProgramRef & { due: number })[];
+  /**
+   * When each skill in use becomes due, in epoch milliseconds, earliest first. 0: it is due. The widget and the reminder
+   * (#711) count with it what is due by then, while no engine runs.
+   */
+  dates: number[];
 }
 
 export interface QuestionPart {

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- The widget, the shortcuts and the daily reminder (#711). Their other words are those of the pages. -->
+    <string name="reminder">Daily reminder</string>
+    <string name="notifications_off">Notifications are off</string>
+</resources>

@@ -1,6 +1,7 @@
 package dev.apcyprep.practice
 
 import android.content.Context
+import android.content.Intent
 import android.content.res.Configuration
 import android.graphics.Color
 import android.os.Build
@@ -21,6 +22,8 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import dev.apcyprep.practice.onboarding.LevelPage
 import dev.apcyprep.practice.onboarding.OnboardingPage
+import dev.apcyprep.practice.outside.Entry
+import dev.apcyprep.practice.outside.Reminder
 import dev.apcyprep.practice.practice.PracticePage
 import dev.apcyprep.practice.progress.ProgressPage
 import dev.apcyprep.practice.question.QuestionPage
@@ -88,6 +91,7 @@ class MainActivity : TauriActivity() {
     bars(dark)
     // Before Tauri starts: it makes the web view as it does, and the shell takes it.
     shell = Shell(this, savedInstanceState, ::drawn)
+    if (savedInstanceState == null) Entry.of(intent)?.let(shell::enter)
     super.onCreate(savedInstanceState)
     leaveOnBack()
     // An old system WebView would draw nothing, so say why and show no screen that needs it.
@@ -103,6 +107,16 @@ class MainActivity : TauriActivity() {
       // A state of Settings or of the sync folder, by its name in `settings.json`.
       intent.getStringExtra("settings")?.let { name -> showSettingsFixture(shell, name, assets.open("settings.json").bufferedReader().use { it.readText() }) }
     }
+  }
+
+  override fun onNewIntent(intent: Intent) {
+    super.onNewIntent(intent)
+    Entry.of(intent)?.let(shell::enter)
+  }
+
+  override fun onStart() {
+    super.onStart()
+    Reminder.dismiss(this)
   }
 
   /** Edge to edge, with the bars' icons in the colour that shows on the page. */

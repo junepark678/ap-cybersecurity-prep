@@ -57,7 +57,8 @@ const seeds = [
   ['a raster launcher icon', r => put(r, `${project}/app/src/main/res/mipmap-hdpi/ic_launcher.png`, Buffer.from('89504e470d0a1a0a', 'hex')), 'ic_launcher.png: raster image'],
   ['a raster under another name', r => put(r, `${project}/settings.gradle`, Buffer.from('89504e470d0a1a0a', 'hex')), 'settings.gradle: raster image'],
   ['a missing file', r => rmSync(join(r, project, 'gradlew')), 'gradlew: missing'],
-  ['the INTERNET permission', r => edit(r, manifest, '<application', '<uses-permission android:name="android.permission.INTERNET" />\n<application'), 'asks for no permission'],
+  ['the INTERNET permission', r => edit(r, manifest, '<application', '<uses-permission android:name="android.permission.INTERNET" />\n<application'), 'for no other permission'],
+  ['an exact alarm', r => edit(r, manifest, 'android.permission.RECEIVE_BOOT_COMPLETED', 'android.permission.SCHEDULE_EXACT_ALARM'), 'for no other permission'],
   ['backup on', r => edit(r, manifest, 'allowBackup="false"', 'allowBackup="true"'), 'allowBackup'],
   ['cleartext on', r => edit(r, manifest, 'usesCleartextTraffic="false"', 'usesCleartextTraffic="true"'), 'usesCleartextTraffic'],
   ['another target SDK', r => edit(r, gradle, 'targetSdk = 36', 'targetSdk = 37'), 'targetSdk must be 36'],
@@ -82,7 +83,7 @@ for (const [name, seed, expected] of seeds) {
 }
 
 /** The shape of `aapt2 dump xmltree`, with only what the check reads. */
-function dump({ permissions = ['dev.apcyprep.practice.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION'], exported = 'false' } = {}) {
+function dump({ permissions = ['android.permission.POST_NOTIFICATIONS', 'android.permission.RECEIVE_BOOT_COMPLETED', 'dev.apcyprep.practice.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION'], exported = 'false' } = {}) {
   const ns = 'http://schemas.android.com/apk/res/android:';
   const element = (tag, attributes) => [`E: ${tag} (line=1)`, ...Object.entries(attributes).map(([name, value]) =>
     `  A: ${name === 'package' ? name : `${ns}${name}(0x01010003)`}=${/^\d+$|^true$|^false$|^@/.test(value) ? value : `"${value}" (Raw: "${value}")`}`)];
@@ -94,6 +95,8 @@ function dump({ permissions = ['dev.apcyprep.practice.DYNAMIC_RECEIVER_NOT_EXPOR
     ...element('activity', { name: 'dev.apcyprep.practice.MainActivity', exported: 'true' }),
     ...element('provider', { name: 'androidx.startup.InitializationProvider', exported }),
     ...element('receiver', { name: 'androidx.profileinstaller.ProfileInstallReceiver', exported: 'true', permission: 'android.permission.DUMP' }),
+    ...element('receiver', { name: 'dev.apcyprep.practice.outside.NextUpWidget', exported: 'false' }),
+    ...element('receiver', { name: 'dev.apcyprep.practice.outside.ReminderReceiver', exported: 'false' }),
   ].join('\n');
 }
 

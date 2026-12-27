@@ -64,7 +64,7 @@ class Parts {
 }
 
 /** The wire between the native screens and the engine. One for the activity. */
-class Bridge(private val onSignal: (Signal) -> Unit) {
+class Bridge(private val onSignal: (Signal) -> Unit, private val onParts: (Parts) -> Unit) {
   val parts = Parts()
 
   /** A debug build shows the fixture and hears no engine (docs/android-ui.md). */
@@ -111,7 +111,11 @@ class Bridge(private val onSignal: (Signal) -> Unit) {
 
     @JavascriptInterface
     fun snapshot(message: String) {
-      main.post { if (!deaf) parts.take(message) }
+      main.post {
+        if (deaf) return@post
+        parts.take(message)
+        onParts(parts)
+      }
     }
 
     @JavascriptInterface

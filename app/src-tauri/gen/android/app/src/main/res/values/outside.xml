@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- The widget is drawn by the launcher, so it brings its theme along: Material's, with the wallpaper's colours from Android 12. -->
+    <style name="Theme.Outside" parent="Theme.Material3.DynamicColors.DayNight" />
+    <dimen name="widget_radius">24dp</dimen>
+    <!-- The shortcuts' icons, in the colours that launchers give a themed icon. -->
+    <color name="shortcut_ground">@color/launcher_background</color>
+    <color name="shortcut_glyph">#FFFCF9EF</color>
+</resources>

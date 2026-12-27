@@ -24,6 +24,7 @@ data already arriving.
 | Fixtures both sides read | `app/src/shell/phone/fixtures/` |
 | The window, the web view, navigation | `shell/Shell.kt`, `shell/Nav.kt`, `shell/Bridge.kt` |
 | Theme, icons, list row, section title, strength mark, page frames | `ui/` |
+| The widget, the launcher shortcuts, the reminder | `outside/`, and `app/src/shell/phone/outside.ts` |
 | One page each | `practice/`, `question/`, `skills/`, `skill/`, `progress/`, `settings/`, `onboarding/` |
 
 Kotlin paths are under
@@ -74,8 +75,9 @@ or goes away does.
 shell.send(Intent.Practise(program = null, skills = listOf(id)))
 ```
 
-`Intent` in `Contract.kt` lists them: `at`, `look`, `length`, `start`, `retry`,
-`practise`, `pass`, `flag`, `program`, `exam`, `placement`, `begin`, and those of Settings (below). The shell sends `at`
+`Intent` in `Contract.kt` lists them: `at`, `look`, `length`, `start`, `start-in`,
+`retry`, `practise`, `pass`, `flag`, `program`, `exam`, `placement`, `begin`, and
+those of Settings (below). The shell sends `at`
 and `look` itself. The engine reads an intent in `readIntent` (`contract.ts`),
 which turns away anything it does not know, and acts on it in `act`
 (`host.tsx`). An intent sent before the engine is up waits for it.
@@ -158,6 +160,25 @@ there, `var(--md-primary)` and the other roles that `Look.colors()` in
 the wallpaper as they change. Write sizes in px: the web view's text zoom is
 the system's font size. `--phone-inset-bottom` is the height of the system's
 bar that lies over the end of the document.
+
+## Outside the window
+
+The widget, the launcher shortcuts and the daily reminder (#711) show the last
+`practice` part. `Outside.told` keeps it in the app's own storage whenever a
+snapshot arrives, so none of them needs the engine or a web view. What is due
+later comes from `practice.dates`, the times at which the skills become due.
+
+- A tap comes in as an `Entry` (`Outside.kt`), and `Shell.enter` goes to its
+  page with a cold and with a warm app. Start sends `start`, a program's
+  shortcut `start-in`. The engine goes on from an answered question to the next
+  one, and never replaces one that holds something unsaved.
+- The widget (`NextUpWidget.kt`) is drawn after each change of the part, and by
+  one alarm that wakes nothing, when the next skill becomes due.
+- The reminder (`Reminder.kt`) is one inexact alarm. Its receiver, which also
+  hears the restart of the phone, is switched off until the reminder is on.
+  `ReminderRow(shell)` is its row in Settings.
+- The two permissions are the reminder's. `check-android-config.mjs` and
+  `dev.sh` name them, and refuse any other.
 
 ## Shared pieces
 
@@ -252,7 +273,7 @@ engine's side is `app/src/shell/phone/settings.tsx`.
   first run's way (above), and ends on `Place.Level` as there.
 - **Theme.** `ui/Appearance.kt` keeps the mode (system, light, dark) and whether the wallpaper's colours are used, on
   the device, and is read before the first frame. `shell.dark` and the document follow it.
-- **The reminder.** `settings/ReminderSlot.kt` is the row of the daily reminder, empty, for #711.
+- **The reminder.** Its row is `outside/ReminderRow.kt` (#711), drawn with `SettingRow` as the rows around it.
 
 Other intents of these pages: `star`, `unflag`, `reset`; `program` and `exam` are the ones from before.
 
