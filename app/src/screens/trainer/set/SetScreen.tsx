@@ -19,7 +19,7 @@ import { Flag, type FlagRecord } from './Flag';
 import { useEarly, reveal, revealEntry, useKeyboardRoom, useLate, useLeaveGuard, useScrollStop, useSetClock, useSetView } from './hooks';
 import { createItems, numberProblem, optionOrder, shortcut, type Items } from './question';
 import { afterChoice, afterStrike, strikeKeys, strikeMode, strikes, useStrikeMode, type StrikePress } from './strike';
-import { QuestionTool } from './tool';
+import { CALCULATOR_KEY, QuestionTool } from './tool';
 import './Set.css';
 
 export interface SetScreenProps {
@@ -275,7 +275,7 @@ function Question({ view, title, sets, items, skill, program, keys, ending, onFl
       body.current?.querySelector<HTMLElement>(`[data-option="${option.id}"]`)?.focus();
     } else if (key === 'n') dontKnow();
     else if (key === 'f' && item) setFlagging(open => !open);
-    else if (key === 'k' && calculator) calculator.toggle();
+    else if (key === CALCULATOR_KEY && calculator) calculator.toggle();
     else return;
     event.preventDefault();
   };
@@ -293,7 +293,7 @@ function Question({ view, title, sets, items, skill, program, keys, ending, onFl
 
   // Last in the bar: where the question has to move for the panel, nothing else comes under the pointer.
   const calculatorButton = calculator ? <button type="button" class="TrainerSet__tool" ref={calculator.buttonRef} aria-label={setText.calculator}
-    aria-pressed={calculator.open} aria-keyshortcuts="K" onClick={calculator.toggle}><Icon icon="calculator" /></button> : null;
+    aria-pressed={calculator.open} aria-keyshortcuts={CALCULATOR_KEY.toUpperCase()} onClick={calculator.toggle}><Icon icon="calculator" /></button> : null;
   return <Page title={title} bar={flow?.bar} class={`TrainerSet${flow ? ' TrainerSet--next' : ''}${item?.passage ? ' TrainerSet--split' : ''}`}
     trailing={<>{flow || (corner && pick.why === 'chosen') ? null : <span class="TrainerSet__reason">{reasonText[pick.why]}</span>}{corner ?? (flow ? null : <Button onClick={onLeave}>{setText.leave}</Button>)}{calculatorButton}</>}>
     {item?.passage ? <section class="TrainerPassage" ref={passage} aria-label={setText.passage}><Content item={item} id="passage" blocks={item.passage} /></section> : null}

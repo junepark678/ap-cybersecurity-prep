@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { fractionOf, numberText, showNumber } from './numbers';
+import { edgeText, fractionOf, numberText, showNumber } from './numbers';
 
 describe('a number as it is read (#717)', () => {
   it('shows at most ten digits and no zeros at the end', () => {
@@ -40,5 +40,17 @@ describe('a number as it is read (#717)', () => {
     expect(fractionOf(0.3333)).toBeNull();
     expect(fractionOf(1 / 10001)).toBeNull();
     expect(fractionOf(Infinity)).toBeNull();
+  });
+
+  it('writes an edge of the view with four digits at most, and a number that is short as it is whole', () => {
+    expect(edgeText(-9.924812030075188)).toBe('-9.925');
+    expect(edgeText(10)).toBe('10');
+    expect(edgeText(-0.5)).toBe('-0.5');
+    expect(edgeText(12.3456789)).toBe('12.35');
+    // What was typed is read back as it was typed.
+    expect(edgeText(1000.5)).toBe('1000.5');
+    expect(edgeText(0.12345)).toBe('0.12345');
+    expect(edgeText(123456.789)).toBe('123500');
+    expect(edgeText(0)).toBe('0');
   });
 });

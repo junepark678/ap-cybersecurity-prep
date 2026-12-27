@@ -40,6 +40,12 @@ const part = (scope: Page | Locator, name: string) => scope.locator(`[data-part=
 const key = (page: Page, name: string) => page.locator(`.WkKey[data-key="${name}"]`);
 const graph = (page: Page) => page.locator('.Wk__graph');
 
+/** A new row at the end, with the caret in it. */
+async function addRow(page: Page) {
+  await part(page, 'add').click();
+  await page.getByRole('menuitem', { name: words.expression, exact: true }).click();
+}
+
 async function typeRows(page: Page, rows: readonly string[]) {
   await box(page, 1).focus();
   for (const [index, text] of rows.entries()) {
@@ -163,10 +169,11 @@ test.describe('calculator workspace', () => {
     await page.getByRole('menuitemradio', { name: words.linear, exact: true }).click();
     await expect(part(page, 'equation')).toContainText('f(x) = 2x');
     await expect(part(page, 'r2')).toContainText('1');
-    // The fit is a function the rows can ask.
-    await box(page, 1).focus();
+    // The fit is a function the rows can ask. The table stands where the empty row stood, so the row is a new one.
+    await addRow(page);
+    await expect(box(page, 2)).toBeFocused();
     await page.keyboard.type('f(10)');
-    await expect(result(page, 1)).toHaveAttribute('data-value', '20');
+    await expect(result(page, 2)).toHaveAttribute('data-value', '20');
     const state = (await stored(page))!;
     expect(Object.keys(state).sort()).toEqual(STATE_KEYS);
     expect(state.tables[1]).toMatchObject({ kind: 'paired-data', id: 't1', rows: [['1', '2'], ['2', '4'], ['3', '6']], model: 'linear', fit: true });
@@ -197,7 +204,7 @@ test.describe('calculator workspace', () => {
       const home = await view();
       expect(home.yMax).toBeLessThan(52);
       if (motion === 'no-preference') await shot('table-out-of-view', page.locator('.Wk'));
-      await box(page, 1).focus();
+      await addRow(page);
       await expect.poll(async () => holds(await view(), points)).toBe(true);
       await settled();
       // With room around them, x and y each by itself: the scales are not the same any more.
@@ -223,7 +230,7 @@ test.describe('calculator workspace', () => {
       await settled();
       const cell = page.locator('.WkTable__cell').first();
       await cell.focus();
-      await box(page, 1).focus();
+      await box(page, 2).focus();
       await part(page, 'fit').click();
       await page.getByRole('menuitemradio', { name: words.quadratic, exact: true }).click();
       await settled();
@@ -498,5 +505,333 @@ test.describe('calculator workspace', () => {
     await page.getByRole('menuitemradio', { name: words.table, exact: true }).click();
     await expect(line(page, 1).locator('.WkValues')).toBeVisible();
     await expect(line(page, 1).locator('.WkValues__y').first()).toHaveText('4');
+  });
+
+  // The fix round of #719, by the numbers of the review.
+
+  test('has a key in the bar for its own keys, and the derivative and the integral on the page that opens (M9)', async ({ page, appUrl, shot }) => {
+    await open(page, appUrl, { query: '&look=exam' });
+    const toggle = part(page.locator('.WkBar'), 'keypad');
+    await expect(toggle).toHaveAccessibleName(words.keypad);
+    await expect(toggle).toHaveAttribute('aria-pressed', 'false');
+    await shot('m9-keypad-closed', 'viewport');
+    await toggle.click();
+    await expect(toggle).toHaveAttribute('aria-pressed', 'true');
+    await expect(page.locator('.WkPad')).toHaveAttribute('data-page', 'numbers');
+    // The caret stays in the row, and the keys stay there after a restart.
+    await expect(box(page, 1)).toBeFocused();
+    await expect(key(page, 'derivative')).toBeVisible();
+    await expect(key(page, 'integral')).toBeVisible();
+    await shot('m9-keypad-first-page', 'viewport');
+    await key(page, 'derivative').click();
+    await expect(line(page, 1).locator('[data-atom^="derivative"], .MathField mfrac').first()).toBeVisible();
+    expect((await texts(page))![0]).toContain('derivative');
+    await page.keyboard.press('Control+a');
+    await page.keyboard.press('Backspace');
+    await key(page, 'integral').click();
+    expect((await texts(page))![0]).toContain('integral');
+    // Every row of the page has the same number of keys, and none is cut off.
+    const sizes = await page.locator('.WkPad__row').evaluateAll(rows => rows.map(row => [row.children.length, row.scrollWidth <= row.clientWidth]));
+    expect(sizes).toEqual([[9, true], [9, true], [9, true], [9, true]]);
+    // They are on the page of the functions as before, and the menu has no switch for the keys any more.
+    await key(page, 'page-functions').click();
+    await expect(key(page, 'derivative')).toBeVisible();
+    await part(page.locator('.WkBar'), 'menu').click();
+    await expect(page.getByRole('switch')).toHaveCount(0);
+    await page.keyboard.press('Escape');
+    await page.reload();
+    await expect(page.locator('.WkPad')).toBeVisible();
+    await toggle.click();
+    await expect(page.locator('.WkPad')).toHaveCount(0);
+    // A phone has its keys all the time, and eight to a row.
+    await open(page, appUrl, { query: '&look=phone', width: 412, height: 870 });
+    await expect(part(page, 'keypad')).toHaveCount(0);
+    await expect(page.locator('.WkPad__row').first().locator('.WkKey')).toHaveCount(8);
+  });
+
+  test('draws the relative of a key beside the key\'s own sign, never across it (S1)', async ({ page, appUrl, shot }) => {
+    for (const [look, width, height] of [['exam', 960, 540], ['exam', 400, 540], ['phone', 412, 870], ['phone', 360, 640]] as const) {
+      await open(page, appUrl, { query: `&look=${look}`, width, height });
+      if (look === 'exam') await part(page.locator('.WkBar'), 'keypad').click();
+      for (const name of ['numbers', 'functions'] as const) {
+        if (name === 'functions') await key(page, 'page-functions').click();
+        const at = `${look} ${width} ${name}`;
+        const faults = await page.locator('.WkKey').evaluateAll(keys => keys.flatMap(one => {
+          const [own, more, face] = [one.querySelector('.WkKey__face > .WkKey__text'), one.querySelector('.WkKey__more'), one.querySelector('.WkKey__face')!.getBoundingClientRect()];
+          if (!own || !more) return [];
+          const [a, b] = [own.getBoundingClientRect(), more.getBoundingClientRect()];
+          const across = a.left < b.right && b.left < a.right && a.top < b.bottom && b.top < a.bottom;
+          const inside = a.left >= face.left && b.right <= face.right && b.top >= face.top && b.bottom <= face.bottom;
+          return across || !inside ? [(one as HTMLElement).dataset.key] : [];
+        }));
+        expect(faults, at).toEqual([]);
+        expect(await page.locator('.WkKey__more').count(), at).toBeGreaterThan(2);
+        if (width !== 360) await shot(`s1-${look}-${width}-${name}`, page.locator('.WkPad'));
+      }
+    }
+  });
+
+  test('brings a deleted row back with the first Ctrl+Z, whatever was typed before (S7)', async ({ page, appUrl }) => {
+    await open(page, appUrl, { query: '&look=exam' });
+    await typeRows(page, ['y=2x+1', 'y=x^2', '7*8']);
+    await box(page, 2).focus();
+    await part(line(page, 2), 'delete').click();
+    expect(await texts(page)).toEqual(['y=2x+1', '7*8']);
+    await page.keyboard.press('Control+z');
+    expect(await texts(page)).toEqual(['y=2x+1', 'y=x^2', '7*8']);
+    await expect(box(page, 2)).toBeFocused();
+    // Once it is back, undo is the field's own again: it takes what was typed last in this row.
+    await page.keyboard.press('End');
+    await page.keyboard.type('+1');
+    expect(await texts(page)).toEqual(['y=2x+1', 'y=x^2+1', '7*8']);
+    await page.keyboard.press('Control+z');
+    expect((await texts(page))![1]).not.toBe('y=x^2+1');
+    expect(await texts(page)).toHaveLength(3);
+    // A table that went comes back the same way, from a cell of another.
+    await open(page, appUrl, { query: '&look=exam', seed: seedOf(['y=x']) });
+    for (const value of ['1', '2']) {
+      await part(page, 'add').click();
+      await page.getByRole('menuitem', { name: words.table, exact: true }).click();
+      await page.keyboard.type(value);
+    }
+    await expect(page.locator('.WkRow--table')).toHaveCount(2);
+    await part(page.locator('.WkRow--table').nth(1), 'delete').click();
+    await expect(page.locator('.WkRow--table')).toHaveCount(1);
+    await page.keyboard.press('Control+z');
+    await expect(page.locator('.WkRow--table')).toHaveCount(2);
+  });
+
+  test('keeps the row that grows under the caret in sight (S8)', async ({ page, appUrl, shot }) => {
+    await open(page, appUrl, { query: '&look=exam', width: 400, height: 300 });
+    await typeRows(page, ['y=x^2-4x+1', 'y=x-3', '2/3']);
+    await page.keyboard.press('ArrowRight');
+    await page.keyboard.type('+1/6');
+    const inSight = () => page.evaluate(() => {
+      const [list, caret] = [document.querySelector('.Wk__list')!.getBoundingClientRect(), document.querySelector('.WkRow[data-caret]')!.getBoundingClientRect()];
+      return caret.bottom <= list.bottom + 0.5 && (caret.top >= list.top - 0.5 || caret.height > list.height);
+    });
+    await expect.poll(inSight).toBe(true);
+    await shot('s8-growing-row', 'viewport');
+    // And a row that grows by a second line of fractions.
+    await page.keyboard.press('ArrowRight');
+    await page.keyboard.type('+(1/2)/(3/4)');
+    await expect.poll(inSight).toBe(true);
+  });
+
+  test('tells rows past the sixth by their dashes, on the dot as on the graph (S11)', async ({ page, appUrl, shot }) => {
+    await open(page, appUrl, { query: '&look=exam' });
+    await typeRows(page, Array.from({ length: 10 }, (_, index) => `y=x+${index}`));
+    await expect(page.locator('.WkRow[data-curve]')).toHaveCount(10);
+    const dashes = await page.locator('.WkRow').evaluateAll(rows => rows.map(row => row.querySelector('.WkRow__dash path')?.getAttribute('stroke-dasharray') ?? null));
+    expect(dashes.slice(0, 6)).toEqual([null, null, null, null, null, null]);
+    expect(new Set(dashes.slice(6)).size).toBe(4);
+    expect(dashes.slice(6).every(dash => dash !== null && dash !== '')).toBe(true);
+    // The colours come again in their order.
+    const colours = await page.locator('.WkRow__dot').evaluateAll(dots => dots.map(dot => (dot as HTMLElement).style.getPropertyValue('--wk-curve')));
+    expect(colours.slice(6)).toEqual(colours.slice(0, 4));
+    expect(new Set(colours.slice(0, 6)).size).toBe(6);
+    await expect(part(line(page, 7), 'dot').locator('.WkRow__dash')).toBeVisible();
+    await shot('s11-ten-rows', 'viewport');
+    // A hidden curve keeps its piece of line, thin.
+    await part(line(page, 7), 'dot').click();
+    await expect(line(page, 7)).toHaveAttribute('data-hidden', '');
+    expect(await part(line(page, 7), 'dot').locator('.WkRow__dash').evaluate(mark => getComputedStyle(mark).strokeWidth)).toBe('1px');
+  });
+
+  test('shows every row\'s dot in forced colors, a curve\'s as a piece of its line (S15)', async ({ page, appUrl, shot, browserName }) => {
+    test.skip(browserName !== 'chromium', 'only Chromium can be told to force colors');
+    await open(page, appUrl, { query: '&look=exam', seed: seedOf(['y=x', 'y=x+1', '7*8']) });
+    await part(page, 'add').click();
+    await page.getByRole('menuitem', { name: words.table, exact: true }).click();
+    await page.emulateMedia({ forcedColors: 'active' });
+    await expect(page.locator('.WkRow__dash')).toHaveCount(2);
+    const seen = await page.evaluate(() => {
+      const probe = document.body.appendChild(document.createElement('span'));
+      probe.style.color = 'CanvasText';
+      const ink = getComputedStyle(probe).color;
+      probe.remove();
+      const dashes = [...document.querySelectorAll('.WkRow__dash')].map(mark => [getComputedStyle(mark).stroke === ink, mark.querySelector('path')!.getAttribute('stroke-dasharray')]);
+      const marks = [...document.querySelectorAll('.WkRow__dotMark')].map(mark => getComputedStyle(mark).backgroundColor === ink && mark.getBoundingClientRect().width >= 6);
+      return { dashes, marks };
+    });
+    // The first curve is a plain line, the second is dashed; the number's dot and the table's are in ink.
+    expect(seen.dashes[0]).toEqual([true, null]);
+    expect(seen.dashes[1]![0]).toBe(true);
+    expect(seen.dashes[1]![1]).toBeTruthy();
+    expect(seen.marks).toEqual([true, true]);
+    await shot('s15-forced-colors', 'viewport');
+    await page.emulateMedia({ forcedColors: 'none' });
+    await expect(page.locator('.WkRow__dash')).toHaveCount(0);
+  });
+
+  test('gives every letter its slider with one chip, and the slider that is dragged takes the arrows (C7)', async ({ page, appUrl, shot }) => {
+    await open(page, appUrl, { query: '&look=exam', width: 460, height: 600 });
+    await typeRows(page, ['y=ax^2+bx+c']);
+    await expect(line(page, 1).locator('[data-offer]')).toHaveText(['a', 'b', 'c']);
+    const all = part(line(page, 1), 'all');
+    await expect(all).toHaveText(words.all);
+    await expect(all).toHaveAccessibleName(words.offerAll);
+    await shot('c7-chips', 'viewport');
+    await all.click();
+    expect(await texts(page)).toEqual(['y=ax^2+bx+c', 'a = 1', 'b = 1', 'c = 1']);
+    await expect(line(page, 1)).toHaveAttribute('data-curve', '');
+    await expect(box(page, 1)).toBeFocused();
+    await shot('c7-all', 'viewport');
+    const slider = line(page, 3).getByRole('slider');
+    const track = (await slider.boundingBox())!;
+    await page.mouse.move(track.x + track.width / 2, track.y + track.height / 2);
+    await page.mouse.down();
+    await page.mouse.move(track.x + track.width * 0.75, track.y + track.height / 2, { steps: 4 });
+    await page.mouse.up();
+    await expect(slider).toBeFocused();
+    expect(await texts(page)).toEqual(['y=ax^2+bx+c', 'a = 1', 'b = 5', 'c = 1']);
+    await page.keyboard.press('ArrowRight');
+    expect(await texts(page)).toEqual(['y=ax^2+bx+c', 'a = 1', 'b = 5.1', 'c = 1']);
+    // One letter has no need of the chip.
+    await open(page, appUrl, { query: '&look=exam' });
+    await typeRows(page, ['y=kx']);
+    await expect(line(page, 1).locator('[data-offer]')).toHaveText(['k']);
+    await expect(part(page, 'all')).toHaveCount(0);
+  });
+
+  test('puts the first table where the empty row was (C9)', async ({ page, appUrl, shot }) => {
+    await open(page, appUrl, { query: '&look=exam' });
+    await part(page, 'add').click();
+    await page.getByRole('menuitem', { name: words.table, exact: true }).click();
+    await expect(page.locator('.WkRow')).toHaveCount(1);
+    await expect(page.locator('.WkRow--table')).toHaveCount(1);
+    await expect(page.locator('.WkTable__cell').first()).toBeFocused();
+    expect(await texts(page)).toEqual([]);
+    await shot('c9-first-table', 'viewport');
+    // A click under it writes on in a new row.
+    await page.locator('.Wk__list').click({ position: { x: 120, y: 300 } });
+    await expect(box(page, 2)).toBeFocused();
+    await page.keyboard.type('2+3');
+    expect(await texts(page)).toEqual(['2+3']);
+    // A row with something in it stays above the table.
+    await open(page, appUrl, { query: '&look=exam' });
+    await typeRows(page, ['7*8']);
+    await part(page, 'add').click();
+    await page.getByRole('menuitem', { name: words.table, exact: true }).click();
+    await expect(page.locator('.WkRow')).toHaveCount(2);
+    expect(await texts(page)).toEqual(['7*8']);
+  });
+
+  test('shows the edges of the view with the true minus and four digits, and a typed edge as it was typed (C10)', async ({ page, appUrl, shot }) => {
+    const seed = { ...seedOf(['y=x']), viewport: { xMin: -9.924812030075188, xMax: 10.075187969924812, yMin: -1234.5678, yMax: 0.000123456789 } };
+    await open(page, appUrl, { query: '&look=exam', seed });
+    await part(page.locator('.WkBar'), 'menu').click();
+    const edge = (name: string) => page.getByRole('textbox', { name, exact: true });
+    await expect(edge(words.xFrom)).toHaveValue('−9.925');
+    await expect(edge(words.xTo)).toHaveValue('10.08');
+    await expect(edge(words.yFrom)).toHaveValue('−1235');
+    await expect(edge(words.yTo)).toHaveValue('0.0001235');
+    await shot('c10-edges', 'viewport');
+    await edge(words.xFrom).fill('-12.345');
+    await page.keyboard.press('Escape');
+    await part(page.locator('.WkBar'), 'menu').click();
+    await expect(edge(words.xFrom)).toHaveValue('−12.345');
+  });
+
+  test('writes the result in the digits of the formula, and every fraction bar one pixel high (Look 3, 4)', async ({ page, appUrl, shot }) => {
+    await open(page, appUrl, { query: '&look=exam', width: 460, height: 700 });
+    // Two digits above and below every bar, so that no stroke of a digit is as wide as its fraction.
+    await typeRows(page, ['12/35']);
+    await page.keyboard.press('ArrowRight');
+    await page.keyboard.press('Enter');
+    await page.keyboard.type('21/47');
+    await page.keyboard.press('ArrowRight');
+    await page.keyboard.type('+13/64');
+    await page.keyboard.press('ArrowRight');
+    await page.keyboard.press('Enter');
+    await page.keyboard.type('22/71');
+    await page.keyboard.press('ArrowRight');
+    await page.keyboard.press('Enter');
+    await page.keyboard.type('11/(20+13/41)');
+    await page.keyboard.press('Enter');
+    await expect(result(page, 1)).toBeVisible();
+    const faces = await page.evaluate(() => {
+      const look = (selector: string) => { const style = getComputedStyle(document.querySelector(selector)!); return [style.fontFamily, style.fontSize]; };
+      return [look('.MathField math'), look('.WkResult .WkNumber')];
+    });
+    expect(faces[1]).toEqual(faces[0]);
+    await shot('look-digits-and-bars', 'viewport');
+    // Each bar: the rows of the picture of its fraction that are ink from side to side, which no digit is.
+    const fractions = page.locator('.MathField mfrac');
+    await expect(fractions).toHaveCount(6);
+    const { decodePng } = await import('./support/png.ts');
+    for (let index = 0; index < 6; index += 1) {
+      const area = (await fractions.nth(index).boundingBox())!;
+      const clip = { x: Math.floor(area.x) + 2, y: Math.floor(area.y), width: Math.max(2, Math.floor(area.width) - 4), height: Math.ceil(area.height) };
+      const picture = decodePng(await page.screenshot({ clip }));
+      const dark = (x: number, y: number) => { const [r, g, b] = picture.pixel(x, y); return (r + g + b) / 3 < 140; };
+      const bars: number[] = [];
+      for (let y = 0; y < picture.height; y += 1) {
+        let count = 0;
+        for (let x = 0; x < picture.width; x += 1) if (dark(x, y)) count += 1;
+        if (count === picture.width) bars.push(y);
+      }
+      expect(bars, `fraction ${index + 1}`).toHaveLength(1);
+    }
+  });
+
+  test('begins what stands under a formula where the formula begins (Look 5)', async ({ page, appUrl, shot }) => {
+    await open(page, appUrl, { query: '&look=exam', width: 460, height: 700 });
+    await typeRows(page, ['a=2', 'y=ax+b', '5+*', 'k']);
+    await expect(part(line(page, 3), 'words')).toBeVisible();
+    const lefts = await page.evaluate(() => {
+      const inkLeft = (node: Element) => { const range = document.createRange(); range.selectNodeContents(node); return range.getBoundingClientRect().left; };
+      const rows = [...document.querySelectorAll('.WkRow')];
+      const formula = rows.map(row => row.querySelector('.MathField math')!.getBoundingClientRect().left);
+      return {
+        formula,
+        slider: inkLeft(rows[0]!.querySelector('.WkSlider__end')!),
+        chip: rows[1]!.querySelector('.WkChip')!.getBoundingClientRect().left,
+        words: inkLeft(rows[2]!.querySelector('[data-part="words"]')!)
+      };
+    });
+    expect(new Set(lefts.formula.map(left => Math.round(left))).size).toBe(1);
+    for (const name of ['slider', 'chip', 'words'] as const) expect(Math.abs(lefts[name] - lefts.formula[0]!), name).toBeLessThanOrEqual(1);
+    await shot('look-one-left-edge', 'viewport');
+    // A table and what stands under it begin there too.
+    await part(page, 'add').click();
+    await page.getByRole('menuitem', { name: words.table, exact: true }).click();
+    const table = await page.evaluate(() => [document.querySelector('.WkTable')!.getBoundingClientRect().left, document.querySelector('.WkTable__fit .WkChip')!.getBoundingClientRect().left]);
+    for (const left of table) expect(Math.abs(left - lefts.formula[0]!)).toBeLessThanOrEqual(1);
+  });
+
+  test('keeps a letter that no other row uses on one line, and shows its slider once a row uses it (Look 8)', async ({ page, appUrl, shot }) => {
+    await open(page, appUrl, { query: '&look=exam', width: 460, height: 600 });
+    await typeRows(page, ['P=1200', 'a=5', '7*8']);
+    await expect(page.getByRole('slider')).toHaveCount(0);
+    const heights = () => page.locator('.WkRow').evaluateAll(rows => rows.map(row => Math.round(row.getBoundingClientRect().height)));
+    expect(new Set(await heights()).size).toBe(1);
+    // Nor does the row grow while the caret is in it: a slider there would move nothing.
+    await box(page, 2).focus();
+    await expect(page.getByRole('slider')).toHaveCount(0);
+    expect(new Set(await heights()).size).toBe(1);
+    await shot('look8-constants-one-line', 'viewport');
+    await box(page, 3).focus();
+    await page.keyboard.press('Control+a');
+    await page.keyboard.type('y=ax');
+    await expect(line(page, 2).getByRole('slider')).toBeVisible();
+    await expect(line(page, 1).getByRole('slider')).toHaveCount(0);
+    await shot('look8-used-letter', 'viewport');
+  });
+
+  test('has "Zoom to fit" in the menu (S6)', async ({ page, appUrl }) => {
+    await open(page, appUrl, { query: '&look=exam', seed: seedOf(['y=1200*1.05^x', 'y=3000']) });
+    await box(page, 1).focus();
+    await part(page.locator('.WkBar'), 'menu').click();
+    const zoom = part(page, 'zoom');
+    await expect(zoom).toHaveText(words.zoomFit);
+    await zoom.click();
+    // The menu is put away and the caret is in its row again.
+    await expect(zoom).toHaveCount(0);
+    await expect(box(page, 1)).toBeFocused();
+    // Without a graph there is nothing to fit.
+    await open(page, appUrl, { query: '&look=exam&rule=scientific', seed: seedOf(['1+1']) });
+    await part(page.locator('.WkBar'), 'menu').click();
+    await expect(part(page, 'zoom')).toHaveCount(0);
   });
 });

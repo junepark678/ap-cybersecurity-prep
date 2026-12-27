@@ -1,0 +1,13 @@
+<!-- Function: Keypad: shows or hides the calculator's own keys. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="currentColor">
+  <rect x="4.2" y="2" width="3.6" height="3.6" rx="1"/>
+  <rect x="10.2" y="2" width="3.6" height="3.6" rx="1"/>
+  <rect x="16.2" y="2" width="3.6" height="3.6" rx="1"/>
+  <rect x="4.2" y="7.6" width="3.6" height="3.6" rx="1"/>
+  <rect x="10.2" y="7.6" width="3.6" height="3.6" rx="1"/>
+  <rect x="16.2" y="7.6" width="3.6" height="3.6" rx="1"/>
+  <rect x="4.2" y="13.2" width="3.6" height="3.6" rx="1"/>
+  <rect x="10.2" y="13.2" width="3.6" height="3.6" rx="1"/>
+  <rect x="16.2" y="13.2" width="3.6" height="3.6" rx="1"/>
+  <rect x="10.2" y="18.8" width="3.6" height="3.6" rx="1"/>
+</svg>

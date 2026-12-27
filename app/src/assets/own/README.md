@@ -45,6 +45,7 @@ the UI set: it keeps its own colours, and `tauri icon` renders the platform icon
 | `indent.svg` | Indent: moves the current response paragraph one level in. |
 | `italic.svg` | Italic: makes the selected response text italic. |
 | `keyboard.svg` | Shortcuts: opens the list of keyboard shortcuts. |
+| `keypad.svg` | Keypad: shows or hides the calculator's own keys. |
 | `location.svg` | Current question: marks the question that is open, in the question menu and its legend. |
 | `more.svg` | More: opens the menu of further tools and options. |
 | `move.svg` | Move panel: drags a floating panel by its title bar, or moves it with the arrow keys. |

@@ -1,14 +1,16 @@
+import type { ComponentChildren } from 'preact';
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'preact/hooks';
 import { Icon } from '../../components';
 import type { MathFieldHandle } from '../field';
 import type { Model } from '../fit/state';
-import { curveLook, GraphSurface, type GraphHandle, type Viewport } from '../graph';
+import { CURVE_COUNT, curveLook, GraphSurface, type GraphHandle, type Viewport } from '../graph';
 import { sameViewport, viewportProblem } from '../plot/viewport';
 import { wt } from '../../text/calculator-workspace';
 import type { Angle } from '../types';
 import type { Typing } from './Cell';
 import { useEvaluation } from './evaluation';
 import { useHeld } from './held';
+import { typedSign } from './keys';
 import { layoutOf, MEASURES, splitAt, type Layout, type Look } from './layout';
 import { MainMenu } from './MainMenu';
 import { Pad } from './Pad';
@@ -30,7 +32,7 @@ export interface CalculatorProps {
   readonly dark?: boolean;
   /**
    * Our keypad is the keyboard: it is always there and the system's never comes up. So on a phone by default; on a
-   * desktop the keypad is closed until it is asked for in the menu.
+   * desktop the keypad is closed until the key in the bar opens it.
    */
   readonly ownKeyboard?: boolean;
   /** Prefix of every DOM id inside; unique on the page. */
@@ -41,6 +43,22 @@ export interface CalculatorProps {
   readonly active?: boolean;
   /** A tick under the finger, for the phone's haptics: a key going down, and a held key giving its relative. */
   readonly onTick?: (kind: 'key' | 'hold') => void;
+  /** What the host lays in the lower right corner of the rows and the graph, over the keypad: a panel's grip. */
+  readonly corner?: ComponentChildren;
+}
+
+/** Whether every curve needs a second sign beside its colour: more contrast is asked for, or the colours are forced. */
+function useStyled(): boolean {
+  const read = () => typeof matchMedia === 'function' && (matchMedia('(forced-colors: active)').matches || matchMedia('(prefers-contrast: more)').matches);
+  const [styled, setStyled] = useState(read);
+  useEffect(() => {
+    if (typeof matchMedia !== 'function') return;
+    const queries = [matchMedia('(forced-colors: active)'), matchMedia('(prefers-contrast: more)')];
+    const change = () => setStyled(read());
+    for (const query of queries) query.addEventListener('change', change);
+    return () => { for (const query of queries) query.removeEventListener('change', change); };
+  }, []);
+  return styled;
 }
 
 /** Re-renders on every change of the store; ended while the workspace unmounts, as the evaluation is. */
@@ -122,12 +140,14 @@ interface GraphPaneProps {
   readonly flush: { current: (() => void) | null };
   /** Brings the points of a table into the view, if none of them is in it. */
   readonly reach: { current: ((id: string) => void) | null };
+  /** Shows what is drawn. */
+  readonly fit: { current: (() => void) | null };
   /** The learner moved the view. */
   readonly onMoved: () => void;
 }
 
 /** The graph, with its view kept here while it moves, so that a pan redraws the graph and nothing else. */
-function GraphPane({ store, reading, angle, chosen, onChoose, dark, active, flush, reach, onMoved }: GraphPaneProps) {
+function GraphPane({ store, reading, angle, chosen, onChoose, dark, active, flush, reach, fit, onMoved }: GraphPaneProps) {
   const stored = viewOf(store.state.viewport);
   const [view, setView] = useState<Viewport | null>(stored);
   const kept = useRef(JSON.stringify(stored));
@@ -159,7 +179,8 @@ function GraphPane({ store, reading, angle, chosen, onChoose, dark, active, flus
     // Where nothing is animated the graph is there already, and has said so. Where it stays, it may still be on its way.
     if (sent.current === 'now') sent.current = to ?? before;
   };
-  useLayoutEffect(() => () => { reach.current = null; }, []);
+  fit.current = () => handle.current?.fit();
+  useLayoutEffect(() => () => { reach.current = null; fit.current = null; }, []);
   const theme = dark ? 'dark' : 'light';
   return <GraphSurface ref={handle} rows={reading.graphRows} points={reading.graphPoints} angle={angle} view={view} chosen={chosen} onChoose={onChoose}
     theme={theme} active={active}
@@ -204,7 +225,7 @@ const MODELS: readonly Model[] = ['linear', 'quadratic', 'exponential'];
  * Keys: Enter makes the next row, Up and Down go between rows, Backspace in an empty row takes it away, Alt with Up or
  * Down moves the row, Ctrl+Z and Ctrl+Shift+Z (or Ctrl+Y) undo and redo whatever the field left alone.
  */
-export function Calculator({ store, look = 'exam', dark = false, ownKeyboard = look === 'phone', id: idPrefix = 'calc', autoFocus = false, active = true, onTick }: CalculatorProps) {
+export function Calculator({ store, look = 'exam', dark = false, ownKeyboard = look === 'phone', id: idPrefix = 'calc', autoFocus = false, active = true, onTick, corner }: CalculatorProps) {
   useStore(store);
   const { state, sheet } = store;
   const graphAllowed = store.modes.includes('graphing');
@@ -236,12 +257,16 @@ export function Calculator({ store, look = 'exam', dark = false, ownKeyboard = l
   /** Tables begun here whose view the learner has not moved since: their points are brought into it. */
   const begun = useRef(new Set<string>());
   const reach = useRef<((id: string) => void) | null>(null);
+  const fitView = useRef<(() => void) | null>(null);
+  const styled = useStyled();
   const showTable = (id: string) => { if (begun.current.has(id)) reach.current?.(id); };
 
   const items = sheet.items;
   const numberOf = (id: string) => items.findIndex(item => item.id === id) + 1;
   const theme = dark ? 'dark' : 'light';
   const colour = (id: string) => curveLook(colourOf(sheet, id), theme).colour;
+  /** The line style a row's dot shows: one that tells it from another row of its colour, or from every row. */
+  const dashOf = (id: string) => styled || colourOf(sheet, id) >= CURVE_COUNT ? curveLook(colourOf(sheet, id), theme, styled).dash : undefined;
   const keypadOpen = ownKeyboard || sheet.keypad === true;
 
   // The graph is there as soon as something can be drawn, and goes a moment after nothing can.
@@ -264,16 +289,25 @@ export function Calculator({ store, look = 'exam', dark = false, ownKeyboard = l
     if (field) { field.focus(request.place); return; }
     list.current?.querySelector<HTMLInputElement>(`[data-table="${CSS.escape(request.id)}"] [data-cell="0:0"]`)?.focus();
   });
-  // The row with the caret stays in sight: as the caret goes to it, and as the keypad or the graph takes room.
+  // The row with the caret stays in sight: as the caret goes to it, as the keypad or the graph takes room, and as the
+  // row grows under what is typed. What lies in the corner of the rows stays clear of it.
   const rowsHeight = layout?.rows.height;
   useLayoutEffect(() => {
     const holder = list.current;
     const line = caret ? holder?.querySelector<HTMLElement>(`[data-row="${CSS.escape(caret)}"], [data-table="${CSS.escape(caret)}"]`) : null;
     if (!holder || !line || line.dataset.table !== undefined) return;
-    const box = line.getBoundingClientRect();
-    const top = box.top - holder.getBoundingClientRect().top + holder.scrollTop;
-    if (top < holder.scrollTop) holder.scrollTop = Math.floor(top);
-    else if (top + box.height > holder.scrollTop + holder.clientHeight) holder.scrollTop = Math.ceil(top + box.height - holder.clientHeight);
+    const show = () => {
+      const box = line.getBoundingClientRect();
+      const top = box.top - holder.getBoundingClientRect().top + holder.scrollTop;
+      const room = holder.clientHeight - (Number.parseFloat(getComputedStyle(holder).paddingBottom) || 0);
+      if (top < holder.scrollTop || box.height > room) holder.scrollTop = Math.floor(top);
+      else if (top + box.height > holder.scrollTop + room) holder.scrollTop = Math.ceil(top + box.height - room);
+    };
+    show();
+    if (typeof ResizeObserver !== 'function') return;
+    const observer = new ResizeObserver(show);
+    observer.observe(line);
+    return () => observer.disconnect();
   }, [caret, rowsHeight, items.length]);
   // The curve of the row that is written in is the chosen one, from the moment it is a curve.
   const writtenCurve = focused !== null && reading.curves.has(focused) ? focused : null;
@@ -369,6 +403,14 @@ export function Calculator({ store, look = 'exam', dark = false, ownKeyboard = l
     cell?.select();
   }
 
+  /** Gives each of `names` a row with a value, after the row `id` and the sliders already under it. */
+  function offer(id: string, names: readonly string[]) {
+    const now = store.sheet.items;
+    let after = id;
+    for (let at = now.findIndex(item => item.id === id) + 1; at < now.length && reading.sliders.has(now[at]!.id); at += 1) after = now[at]!.id;
+    for (const name of names) after = store.insert(after, `${name} = 1`) ?? after;
+  }
+
   const rowHandlers: RowHandlers = {
     onText(id, text) { store.edit(id, text); typed(); },
     onEnter: enter,
@@ -402,13 +444,8 @@ export function Calculator({ store, look = 'exam', dark = false, ownKeyboard = l
     onDotDown: dotDown,
     onDelete: remove,
     onMenu(id, from) { openAt({ kind: 'row', id, anchor: anchorOf(from) }, from); },
-    onOffer(id, name) {
-      // After the row and the sliders already under it.
-      const now = store.sheet.items;
-      let after = id;
-      for (let at = now.findIndex(item => item.id === id) + 1; at < now.length && reading.sliders.has(now[at]!.id); at += 1) after = now[at]!.id;
-      store.insert(after, `${name} = 1`);
-    },
+    onOffer(id, name) { offer(id, [name]); },
+    onOfferAll(id) { offer(id, (reading.offers.get(id) ?? []).map(one => one.name)); },
     onFraction(id) { store.toggleFraction(id); },
     onSlide(id, text) { store.edit(id, text); },
     onSlideDone() { store.checkpoint(); },
@@ -637,8 +674,21 @@ export function Calculator({ store, look = 'exam', dark = false, ownKeyboard = l
   return <section class="Wk" ref={element => { root.current = element; }} id={idPrefix} aria-label={wt('calculator')} style={style}
     data-look={look} data-theme={theme} data-arrange={layout?.arrangement} data-pad={layout?.pad} data-angle={state.angle}
     data-moving={dragSplit === null ? undefined : ''} data-tight={layout && layout.rows.width < TIGHT_UNDER ? '' : undefined}
+    data-corner={corner ? '' : undefined}
+    // After a row or a table went, the first undo is the one that brings it back, wherever the caret is.
+    onKeyDownCapture={event => {
+      if (!store.removedLast || !(event.ctrlKey || event.metaKey) || event.altKey || event.shiftKey || event.key.toLowerCase() !== 'z') return;
+      event.preventDefault();
+      event.stopPropagation();
+      travel('undo');
+    }}
     onKeyDown={event => {
-      if (event.defaultPrevented || !(event.ctrlKey || event.metaKey) || event.altKey) return;
+      if (event.defaultPrevented) return;
+      // What is typed on a row's own button goes into the row.
+      const line = typedSign(event) && event.target instanceof Element ? event.target.closest<HTMLElement>('.WkRow__dot, .WkRow__tools')?.closest<HTMLElement>('[data-row]') : null;
+      const field = line ? fields.current.get(line.dataset.row!) : undefined;
+      if (field) { event.preventDefault(); field.focus('end'); field.press(event.key); return; }
+      if (!(event.ctrlKey || event.metaKey) || event.altKey) return;
       const key = event.key.toLowerCase();
       if (key !== 'z' && key !== 'y') return;
       event.preventDefault();
@@ -653,6 +703,8 @@ export function Calculator({ store, look = 'exam', dark = false, ownKeyboard = l
           {layout?.arrangement === 'stacked' ? <span class="WkBar__grip" role="separator" tabIndex={0} aria-orientation="horizontal" aria-label={wt('divider')}
             aria-valuenow={Math.round(100 * (layout.graph!.height / Math.max(1, layout.graph!.height + layout.rows.height)))} onKeyDown={dividerKeys} /> : <span class="WkBar__space" />}
           {degrees ? <span class="WkBar__deg" data-part={PART.deg}>{wt('deg')}</span> : null}
+          {ownKeyboard ? null : <button type="button" class="WkTool" data-part={PART.keypad} aria-label={wt('keypad')} aria-pressed={keypadOpen}
+            onMouseDown={keepCaret} onClick={() => store.setKeypad(!keypadOpen)}><Icon icon="keypad" /></button>}
           <button type="button" class="WkTool" data-part={PART.menu} aria-label={wt('menu')} aria-haspopup="dialog"
             onMouseDown={keepCaret} onClick={event => { flushView.current?.(); openAt({ kind: 'main', anchor: anchorOf(event.currentTarget) }, event.currentTarget); }}><Icon icon="more" /></button>
         </div>
@@ -699,7 +751,7 @@ export function Calculator({ store, look = 'exam', dark = false, ownKeyboard = l
             const curve = reading.curves.has(row.id);
             const offers = reading.offers.get(row.id) ?? [];
             const xs = sheet.values[row.id];
-            return <Row key={row.id} row={row} number={index + 1} idPrefix={idPrefix} colour={colour(row.id)} curve={curve}
+            return <Row key={row.id} row={row} number={index + 1} idPrefix={idPrefix} colour={colour(row.id)} dash={curve ? dashOf(row.id) : undefined} curve={curve}
               shown={shownOf(row, output, curve, reading.stated.has(row.id), offers.length > 0)} caret={caret === row.id}
               marked={focused !== row.id || quiet} removable={items.length > 1 || row.text !== ''} kind={output?.kind} asFraction={sheet.fractions.includes(row.id)}
               slider={reading.sliders.get(row.id)} offers={curve ? [] : offers} isFunction={reading.functions.has(row.id)}
@@ -717,15 +769,16 @@ export function Calculator({ store, look = 'exam', dark = false, ownKeyboard = l
           onPointerDown={dividerDown} onKeyDown={dividerKeys} onDblClick={() => store.setSplit(null)} /> : null}
         <section class="Wk__graph" aria-label={wt('graph')}>
           <GraphPane store={store} reading={reading} angle={state.angle} chosen={chosen} onChoose={setChosen} dark={dark} active={active} flush={flushView}
-            reach={reach} onMoved={() => begun.current.clear()} />
+            reach={reach} fit={fitView} onMoved={() => begun.current.clear()} />
         </section>
       </> : null}
+      {corner ? <div class="Wk__corner">{corner}</div> : null}
     </div>
-    {keypadOpen ? <div class="Wk__pad"><Pad page={page} onPage={setPage} onPress={press} onTick={onTick} /></div> : null}
+    {keypadOpen ? <div class="Wk__pad"><Pad page={page} onPage={setPage} onPress={press} onTick={onTick} wide={look === 'exam'} /></div> : null}
     {open?.kind === 'main' ? <Popup anchor={open.anchor} label={wt('menu')} onClose={close} end>
       <MainMenu angle={state.angle} onAngle={angle => store.setAngle(angle)}
         view={layout?.graph ? { now: viewOf(state.viewport), size: layout.graph } : null} onView={view => { begun.current.clear(); store.setView({ ...view }); }}
-        keypad={ownKeyboard ? null : keypadOpen} onKeypad={next => store.setKeypad(next)}
+        onFit={() => { begun.current.clear(); fitView.current?.(); close(); }}
         canClear={store.clearable} onClear={() => { close(false); const id = store.clear(); focusItem(id); offerUndo(); announce(wt('cleared')); }}
         systemKeyboard={!ownKeyboard} onTyping={next => { typing.current = next; }} />
     </Popup> : null}

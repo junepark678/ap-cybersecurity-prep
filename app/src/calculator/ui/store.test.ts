@@ -115,6 +115,32 @@ describe('the calculator store (#347, #719)', () => {
     expect(store.state.angle).toBe('radians');
   });
 
+  it('says that a row or a table went last, until anything else is done to the rows', () => {
+    const { store } = setup();
+    store.edit('e1', 'y=2x+1');
+    const second = store.insert('e1', 'y=x^2')!;
+    store.insert(second, '7*8');
+    expect(store.removedLast).toBe(false);
+    store.removeItem(second);
+    expect(store.removedLast).toBe(true);
+    // The view and what the eye chose are no change of the rows.
+    store.setView({ xMin: -1, xMax: 1, yMin: -1, yMax: 1 });
+    store.setSplit(0.4);
+    expect(store.removedLast).toBe(true);
+    // The first undo is the one that brings the row back.
+    expect(store.undo()).toMatchObject({ id: second });
+    expect(texts(store)).toEqual(['y=2x+1', 'y=x^2', '7*8']);
+    expect(store.removedLast).toBe(false);
+    store.removeItem(second);
+    store.edit('e1', 'y=2x');
+    expect(store.removedLast).toBe(false);
+    store.clear();
+    expect(store.removedLast).toBe(true);
+    store.undo();
+    store.redo();
+    expect(store.removedLast).toBe(false);
+  });
+
   it('a new change after an undo drops the redo steps', () => {
     const { store } = setup();
     store.edit('e1', '1');

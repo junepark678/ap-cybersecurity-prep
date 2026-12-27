@@ -49,6 +49,7 @@ export class CalculatorStore {
   private future: Step[] = [];
   private burst: { id: string; at: number } | null = null;
   private reset: boolean;
+  private removed = false;
   private read: { readonly state: CalculatorState; readonly sheet: Sheet } | null = null;
   private readonly listeners = new Set<() => void>();
   private readonly now: () => number;
@@ -71,6 +72,9 @@ export class CalculatorStore {
     if (this.read?.state !== this.current) this.read = { state: this.current, sheet: readSheet(this.current) };
     return this.read.sheet;
   }
+
+  /** The last change of the rows took a row or a table away, or all of them: the next undo brings it back. */
+  get removedLast(): boolean { return this.removed; }
 
   /** Whether another row or table fits: rows, tables and fitted curves together are at most 32 (ADR 0004 section 2). */
   get canInsert(): boolean { return rowsUsed(this.current, this.sheet) < LIMITS.maxRows; }
@@ -128,18 +132,24 @@ export class CalculatorStore {
     return id;
   }
 
-  /** Adds an empty table after the row or table `after` (or at the end) and returns its id, or null when full. */
+  /**
+   * Adds an empty table after the row or table `after` (or at the end) and returns its id, or null when full. The first
+   * table of an empty calculator stands where its empty row stood.
+   */
   addTable(after: string | null = null): string | null {
     if (!this.canInsert) return null;
     const sheet = this.sheet;
     const id = nextTableId(this.allTableIds());
-    const at = after === null ? -1 : sheet.items.findIndex(item => item.id === after);
-    const items = [...sheet.items];
+    // The one empty row of an empty calculator gives its place to the table.
+    const only = sheet.items.length === 1 && sheet.items[0]!.kind === 'row' && this.current.expressions[0]?.text.trim() === '';
+    const before = only ? [] : sheet.items;
+    const at = after === null ? -1 : before.findIndex(item => item.id === after);
+    const items = [...before];
     items.splice(at < 0 ? items.length : at + 1, 0, { kind: 'table', id });
-    const colour = freeColour(sheet, sheet.items.map(item => item.id));
+    const colour = freeColour(sheet, before.map(item => item.id));
     const colours = colour === defaultColour(id) ? sheet.colours : { ...sheet.colours, [id]: colour };
     const table: DataTable = { id, rows: [EMPTY_PAIR, EMPTY_PAIR], model: null, visible: true };
-    this.commit(withSheet(this.current, { ...sheet, items, colours, tables: [...sheet.tables, table] }), id);
+    this.commit(withSheet(this.current, { ...sheet, items, colours, tables: [...sheet.tables, table] }, only ? [] : this.current.expressions), id);
     return id;
   }
 
@@ -160,6 +170,7 @@ export class CalculatorStore {
     }
     const tables = sheet.tables.filter(table => table.id !== id);
     this.commit(withSheet(this.current, { ...sheet, items, tables }, expressions), id);
+    this.removed = true;
     return (items[at] ?? items[at - 1])!.id;
   }
 
@@ -237,6 +248,7 @@ export class CalculatorStore {
     const id = nextExpressionId(this.allIds());
     const empty: Sheet = { ...sheet, items: [{ kind: 'row', id }], tables: [], colours: {}, values: {}, fractions: [] };
     this.commit(withSheet({ ...this.current, viewport: null }, empty, [blankExpression(id)]), id, true, true);
+    this.removed = true;
     return id;
   }
 
@@ -310,6 +322,7 @@ export class CalculatorStore {
     const kept = { ...back, split: open.split, keypad: open.keypad, fractions: open.fractions };
     this.current = JSON.stringify([back.split, back.keypad, back.fractions]) === JSON.stringify([open.split, open.keypad, open.fractions]) ? next : withSheet(next, kept);
     this.burst = null;
+    this.removed = false;
     this.changed();
     return { id: step.about, caret: step.about === null ? null : caretAfter(before, step.state, step.about) };
   }
@@ -320,6 +333,7 @@ export class CalculatorStore {
       if (this.past.length > UNDO_LIMIT) this.past.shift();
     }
     this.future = [];
+    this.removed = false;
     // Any change ends a typing burst; `edit` starts the next one after committing.
     this.burst = null;
     this.current = next;

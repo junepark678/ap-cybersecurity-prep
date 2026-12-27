@@ -28,6 +28,8 @@ export interface RowHandlers {
   readonly onDelete: (id: string) => void;
   readonly onMenu: (id: string, opener: Element) => void;
   readonly onOffer: (id: string, name: string) => void;
+  /** A slider for every letter the row lacks. */
+  readonly onOfferAll: (id: string) => void;
   readonly onFraction: (id: string) => void;
   readonly onSlide: (id: string, text: string) => void;
   readonly onSlideDone: () => void;
@@ -43,6 +45,8 @@ export interface RowProps {
   readonly idPrefix: string;
   /** The row's colour as CSS. */
   readonly colour: string;
+  /** The line style its dot shows, as the graph draws the curve; without one the dot is round. */
+  readonly dash?: readonly number[] | undefined;
   readonly curve: boolean;
   readonly shown: Shown;
   /** The row has the caret. */
@@ -66,11 +70,20 @@ export interface RowProps {
   readonly itemRef?: Ref<HTMLLIElement>;
 }
 
+const PIECE = 'M0 3H22';
+
+/** A short piece of a curve's line, half as long in its dashes as on the graph. */
+export function DashMark({ dash }: { dash: readonly number[] }) {
+  return <svg class="WkRow__dash" viewBox="0 0 22 6" aria-hidden="true">
+    <path d={PIECE} stroke-dasharray={dash.length ? dash.map(part => part / 2).join(' ') : undefined} />
+  </svg>;
+}
+
 /**
  * One row (#717): its dot, the formula, and at its right end the number it has. Under it, whatever belongs to it: the
  * slider of the letter it states, the letters it lacks, its table of values, or a few words once it was left unfinished.
  */
-export function Row({ row, number, idPrefix, colour, curve, shown, caret, marked, removable, kind, asFraction, slider, offers, isFunction, values, names, systemKeyboard, handlers, itemRef }: RowProps) {
+export function Row({ row, number, idPrefix, colour, dash, curve, shown, caret, marked, removable, kind, asFraction, slider, offers, isFunction, values, names, systemKeyboard, handlers, itemRef }: RowProps) {
   const fieldId = `${idPrefix}-field-${row.id}`;
   const noteId = `${idPrefix}-note-${row.id}`;
   const wordsId = `${idPrefix}-words-${row.id}`;
@@ -85,7 +98,7 @@ export function Row({ row, number, idPrefix, colour, curve, shown, caret, marked
       <button type="button" class="WkRow__dot" style={{ '--wk-curve': colour }} aria-label={wt(curve ? 'showCurve' : 'handle', { number })}
         aria-pressed={curve ? row.visible : undefined} data-part={PART.dot}
         onPointerDown={event => handlers.onDotDown(row.id, event)} onClick={() => handlers.onDot(row.id)}>
-        <span class="WkRow__dotMark" />
+        {dash ? <DashMark dash={dash} /> : <span class="WkRow__dotMark" />}
       </button>
       <div class="WkRow__field">
         <MathField id={fieldId} text={row.text} names={names} label={wt('rowLabel', { number })} problem={problem && marked ? problem.span : null}
@@ -115,6 +128,8 @@ export function Row({ row, number, idPrefix, colour, curve, shown, caret, marked
         onMouseDown={event => event.preventDefault()} onClick={() => handlers.onOffer(row.id, offer.name)}>
         <span class="WkChip__letter">{offer.name === THETA ? SIGNS.theta : offer.name}</span>
       </button>)}
+      {offers.length > 1 ? <button type="button" class="WkChip WkChip--word" data-part={PART.all} aria-label={wt('offerAll')}
+        onMouseDown={event => event.preventDefault()} onClick={() => handlers.onOfferAll(row.id)}>{wt('all')}</button> : null}
     </div> : null}
     {values ? <div class="WkRow__under">
       <div class="WkValues" role="group" aria-label={wt('valuesOf', { number })}>

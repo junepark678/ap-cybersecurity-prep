@@ -103,7 +103,10 @@
   .Wk sup, .WkLine sup { font-size: 0.7em; line-height: 0; vertical-align: 0.5em; }
 
   /* Rows and graph: side by side, or the graph above. The rows come first in the document either way. */
-  .Wk__main { grid-area: main; display: flex; min-width: 0; min-height: 0; }
+  .Wk__main { position: relative; grid-area: main; display: flex; min-width: 0; min-height: 0; }
+  /* What the host lays in the corner: over the rows or the graph, and the rows end above it. */
+  .Wk__corner { position: absolute; right: 2px; bottom: 2px; z-index: 2; display: flex; }
+  .Wk[data-corner]:not([data-arrange="side"]) .Wk__list { padding-bottom: 32px; }
   .Wk[data-arrange="stacked"] .Wk__main { flex-direction: column-reverse; }
   .Wk__rows { position: relative; flex: 1 1 0; display: flex; flex-direction: column; min-width: 0; min-height: 0; }
   .Wk__graph { position: relative; flex: none; min-width: 0; min-height: 0; overflow: hidden; background: var(--wk-page); animation: WkGraphIn 160ms ease-out; }
@@ -138,6 +141,7 @@
   .WkTool:hover { background: var(--wk-soft); color: var(--wk-ink); }
   .WkTool:active { background: var(--wk-press); }
   .WkTool[aria-disabled="true"] { opacity: 0.38; cursor: default; }
+  .WkTool[aria-pressed="true"] { background: var(--wk-press); color: var(--wk-accent); }
   .Wk[data-look="phone"] .WkTool .Icon { width: 20px; height: 20px; }
 
   .Wk__notice { display: flex; align-items: center; justify-content: space-between; margin: 0; padding: 0 4px 0 16px; background: var(--wk-soft); color: var(--wk-quiet); }
@@ -173,6 +177,14 @@
   .WkRow[data-curve] .WkRow__dotMark, .WkRow__dot--points .WkRow__dotMark { width: 14px; height: 14px; background: var(--wk-curve); }
   .WkRow[data-curve][data-hidden] .WkRow__dotMark, .WkRow--table[data-hidden] .WkRow__dotMark { background: none; box-shadow: inset 0 0 0 2px var(--wk-curve); }
   .WkRow__dot--points .WkRow__dotMark { border-radius: 3px; }
+  /* A piece of the curve's line, where its colour alone does not tell it: thin while the curve is hidden. */
+  .WkRow__dash { width: 22px; height: 6px; color: var(--wk-curve); fill: none; stroke: currentColor; stroke-width: 3.5; }
+  .WkRow[data-hidden] .WkRow__dash { stroke-width: 1; }
+  @media (forced-colors: active) {
+    .WkRow__dash { stroke: CanvasText; }
+    .WkRow__dotMark, .WkRow[data-curve] .WkRow__dotMark, .WkRow__dot--points .WkRow__dotMark { forced-color-adjust: none; background: CanvasText; }
+    .WkRow[data-curve][data-hidden] .WkRow__dotMark, .WkRow--table[data-hidden] .WkRow__dotMark { background: Canvas; box-shadow: none; border: 2px solid CanvasText; }
+  }
   .WkRow__dot:focus-visible { outline-offset: -4px; }
   .WkRow__field { flex: 1 1 auto; min-width: 0; max-width: calc(100% - 32px); padding: 4px 0; font-size: calc(var(--wk-type-math) * var(--wk-text)); }
   /* The field's own styles come with the field; until then a plain line. */
@@ -182,12 +194,17 @@
   .WkRow__tools { position: absolute; top: 0; right: 2px; bottom: 0; display: flex; align-items: center; }
   .WkRow__mark { display: grid; place-items: center; width: 20px; height: 20px; color: var(--wk-quiet); }
   .WkRow__mark .Icon { width: 16px; height: 16px; }
-  .WkRow__under { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; padding: 0 8px 8px 32px; }
-  .WkRow__words { margin: 0; padding: 0 8px 6px 32px; color: var(--wk-quiet); font-size: max(11px, calc(13px * var(--wk-text))); }
+  /* What stands under a formula begins where the formula does: the dot's 32 px and the field's 4. */
+  .WkRow__under { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; padding: 0 8px 8px 36px; }
+  .WkRow__words { margin: 0; padding: 0 8px 6px 36px; color: var(--wk-quiet); font-size: max(11px, calc(13px * var(--wk-text))); }
   span.WkRow__words { padding: 0; }
 
   /* The number a row has. */
-  .WkResult { display: inline-flex; align-items: center; gap: 6px; min-height: 28px; padding: 0 4px; border-radius: 6px; white-space: nowrap; font-size: calc(var(--wk-type-math) * var(--wk-text)); }
+  /* In the digits of the formula beside it (MathField.css). */
+  .WkResult {
+    display: inline-flex; align-items: center; gap: 6px; min-height: 28px; padding: 0 4px; border-radius: 6px; white-space: nowrap;
+    font-family: var(--font-symbols), "Noto Serif", serif; font-size: calc(1.0625 * var(--wk-type-math) * var(--wk-text));
+  }
   .WkResult__equals { color: var(--wk-quiet); }
   .WkResult--turns { cursor: pointer; }
   .WkResult--turns:hover { background: var(--wk-press); }
@@ -218,6 +235,7 @@
     flex: none; min-width: 28px; max-width: 6em; min-height: 24px; padding: 0 2px; border-radius: 4px; color: var(--wk-quiet); text-align: center;
     font-size: max(11px, calc(var(--wk-type-small) * var(--wk-text))); font-variant-numeric: tabular-nums;
   }
+  .WkSlider__end:first-child { padding-left: 0; text-align: left; }
   .WkSlider__end:hover { background: var(--wk-press); color: var(--wk-ink); }
   .WkSlider__end--edit { width: 4.6em; border: 0; background: var(--wk-page); color: var(--wk-ink); outline: 2px solid var(--wk-accent); outline-offset: -2px; }
   .WkSlider__track { position: relative; flex: 1 1 0; min-width: 40px; height: max(28px, calc(var(--wk-thumb) + 12px)); cursor: pointer; touch-action: none; }
@@ -250,7 +268,7 @@
   .WkRow--table .WkRow__line { align-items: start; flex-wrap: nowrap; }
   .WkRow--table .WkRow__dot { align-self: start; height: var(--wk-row); }
   .WkRow--table .WkRow__tools { bottom: auto; height: var(--wk-row); }
-  .WkTable { flex: 1 1 auto; min-width: 0; }
+  .WkTable { flex: 1 1 auto; min-width: 0; margin-left: 4px; }
   .WkTable__head, .WkValues__head {
     display: grid; place-items: center; min-height: 24px; background: var(--wk-soft); color: var(--wk-quiet);
     font-family: var(--font-symbols), var(--font-ui); font-style: italic; font-size: calc(14px * var(--wk-text));
@@ -284,7 +302,7 @@
   .WkPad__row { display: flex; }
   .WkKey { position: relative; flex: 1 1 0; min-width: 0; height: var(--wk-key); padding: 2px; -webkit-touch-callout: none; }
   .WkKey__face {
-    position: relative; display: grid; place-items: center; width: 100%; height: 100%; border: 1px solid var(--wk-key-edge); border-radius: var(--wk-key-radius);
+    position: relative; display: flex; align-items: center; justify-content: center; gap: 3px; width: 100%; height: 100%; border: 1px solid var(--wk-key-edge); border-radius: var(--wk-key-radius);
     background: var(--wk-key-sign); font-size: calc(var(--wk-type-key-word) * var(--wk-text) * var(--wk-key-text)); line-height: 1; white-space: nowrap;
     transition: background-color 120ms, border-radius 160ms;
   }
@@ -301,8 +319,8 @@
   .Wk[data-look="phone"] .WkKey__icon { width: 24px; height: 24px; }
   .WkKey__text { white-space: nowrap; }
   .WkKey__raised { font-size: 0.68em; }
-  /* The relative a long press gives: small in the corner, and large over the key while it is given. */
-  .WkKey__more { position: absolute; top: 3px; right: 5px; color: var(--wk-quiet); font-size: calc(11px * var(--wk-text) * var(--wk-key-text)); line-height: 1; }
+  /* The relative a long press gives: small beside the key's own sign, never across it, and large over the key while it is given. */
+  .WkKey__more { color: var(--wk-quiet); font-size: calc(11px * var(--wk-text) * var(--wk-key-text)); }
   .WkKey__held {
     position: absolute; left: 50%; bottom: calc(100% - 2px); z-index: 4; display: grid; place-items: center; min-width: 48px; height: 48px; padding: 0 10px;
     border-radius: 12px; background: var(--wk-raised); color: var(--wk-ink); box-shadow: var(--wk-shadow); transform: translateX(-50%);
@@ -345,10 +363,6 @@
   .WkMenu__line--clear { margin-bottom: -8px; border-top: 1px solid var(--wk-hair); color: var(--wk-danger); }
   .Wk .WkMenu__line--clear { color: var(--wk-danger); }
   .WkMenu__line[aria-disabled="true"] { opacity: 0.38; cursor: default; }
-  .WkToggle { position: relative; width: 34px; height: 20px; border-radius: 10px; background: var(--wk-line); transition: background-color 120ms; }
-  .WkToggle::after { content: ""; position: absolute; top: 3px; left: 3px; width: 14px; height: 14px; border-radius: 50%; background: var(--wk-page); transition: transform 120ms; }
-  [aria-checked="true"] > .WkToggle { background: var(--wk-accent); }
-  [aria-checked="true"] > .WkToggle::after { transform: translateX(14px); }
 
   /* A line of 100 px, to measure how much larger than written the text is drawn. */
   .Wk__probe { position: absolute; left: 0; top: 0; visibility: hidden; pointer-events: none; font-size: calc(100px * var(--wk-text)); line-height: 1; }

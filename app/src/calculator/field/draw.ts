@@ -18,6 +18,8 @@ const ZERO = '0em';
 const TALL = true;
 const THIN = '0.1667em';
 const LEFT = 'left';
+/** A fraction's bar: one px whatever the font's own rule, so that every bar lies on whole pixels and all are alike. */
+const BAR = '1px';
 /** Room on both sides of an operator, in the line and in a script. */
 const ROOM = { operator: ['0.2222em', '0.1em'], relation: ['0.2778em', '0.14em'] } as const;
 
@@ -134,7 +136,7 @@ function structure(atom: Box, where: Where, at: number, name: string): VNode {
   const fences = FENCES[atom.t];
   if (fences) return m('mrow', { 'data-atom': name }, fence(fences[0], 'prefix', isTall(slots[0]!)), slot(0, atom.t === 'paren' ? 'room' : 'hole'), fence(fences[1], 'postfix', isTall(slots[0]!), atom.soft));
   switch (atom.t) {
-    case 'frac': return m('mfrac', { 'data-atom': name, displaystyle: TRUE }, slot(0), slot(1));
+    case 'frac': return m('mfrac', { 'data-atom': name, displaystyle: TRUE, linethickness: BAR }, slot(0), slot(1));
     case 'sqrt': return m('msqrt', { 'data-atom': name }, slot(0));
     case 'root': return m('mroot', { 'data-atom': name }, slot(1), slot(0, 'hole', true));
     case 'integral': return m('mrow', { 'data-atom': name },
@@ -148,7 +150,7 @@ function structure(atom: Box, where: Where, at: number, name: string): VNode {
         gap(THIN), grouped && fence('(', 'prefix', isTall(slots[3]!)), slot(3), grouped && fence(')', 'postfix', isTall(slots[3]!)));
     }
     case 'derivative': return m('mrow', { 'data-atom': name },
-      m('mfrac', { displaystyle: TRUE }, m('mi', null, 'd'), m('mrow', null, m('mi', null, 'd'), m('mi', null, 'x'))),
+      m('mfrac', { displaystyle: TRUE, linethickness: BAR }, m('mi', null, 'd'), m('mrow', null, m('mi', null, 'd'), m('mi', null, 'x'))),
       gap(THIN), m('msub', null, m('mrow', null, fence('(', 'prefix', isTall(slots[0]!)), slot(0), fence(')', 'postfix', isTall(slots[0]!)), fence('|', 'postfix', TALL)), m('mrow', { class: 'MathField__script' }, m('mi', null, 'x'), ...equals(), slot(1, 'hole', true))));
     default: {
       const lines: VNode[] = [];

@@ -101,6 +101,62 @@ test('what is typed in the calculator answers nothing, and the question\'s keys 
   await expect(panel(page)).toHaveCount(0);
 });
 
+test('Tab stays in the calculator, and no key pressed in it answers the question (#719 M1)', async ({ page, appUrl, shot }) => {
+  await open(page, appUrl, [SAT_CHOICE]);
+  await opener(page).click();
+  // The keys of the review: the n of "sin" is the key of "I don't know".
+  await page.keyboard.type('integral');
+  await page.keyboard.type('0');
+  await page.keyboard.press('Tab');
+  await page.keyboard.type('pi');
+  await page.keyboard.press('Tab');
+  await page.keyboard.type('sin(x)');
+  await expect(chosen(page)).toHaveCount(0);
+  await expect(page.locator('.TrainerVerdict')).toHaveCount(0);
+  await expect(page.getByText(setText.notKnown)).toHaveCount(0);
+  await expect(page.getByRole('button', { name: setText.dontKnow, exact: true })).toBeEnabled();
+  await expect(row(page, 1)).toBeFocused();
+  const typed = () => page.evaluate(key => (JSON.parse(localStorage.getItem(key) ?? 'null') as { expressions: { text: string }[] }).expressions.map(({ text }) => text), KEY);
+  expect((await typed())[0]).toMatch(/^integral\(.*pi.*sin\(x\)/);
+  await shot('m1-tab-stays', 'viewport');
+
+  // Tab goes round inside the panel, both ways.
+  const inside = () => page.evaluate(() => !!document.activeElement?.closest('.CalcPanel'));
+  const seen = new Set<string>();
+  for (const key of [...Array<string>(24).fill('Tab'), ...Array<string>(12).fill('Shift+Tab')]) {
+    await page.keyboard.press(key);
+    expect(await inside(), key).toBe(true);
+    seen.add(await page.evaluate(() => document.activeElement!.getAttribute('aria-label') ?? ''));
+  }
+  expect([...seen]).toEqual(expect.arrayContaining([calculatorText.closeCalculator, wt('rowLabel', { number: 1 }), wt('add')]));
+
+  // A digit typed on the row's cross goes into the row, and Enter there deletes nothing.
+  await row(page, 1).focus();
+  await page.keyboard.press('End');
+  const cross = panel(page).getByRole('button', { name: wt('deleteRow', { number: 1 }), exact: true });
+  for (let step = 0; step < 6 && !(await cross.evaluate(element => element === document.activeElement)); step += 1) await page.keyboard.press('Tab');
+  await expect(cross).toBeFocused();
+  await page.keyboard.type('2');
+  await expect(row(page, 1)).toBeFocused();
+  await page.keyboard.press('Enter');
+  expect(await typed()).toHaveLength(2);
+  expect((await typed())[0]).toMatch(/2$/);
+
+  // On a button of the panel, the question's letters do nothing and the calculator's own key closes it.
+  await panel(page).getByRole('button', { name: calculatorText.closeCalculator, exact: true }).focus();
+  await page.keyboard.type('nf2d');
+  await expect(chosen(page)).toHaveCount(0);
+  await expect(page.getByText(setText.notKnown)).toHaveCount(0);
+  await expect(panel(page)).toBeVisible();
+  await page.keyboard.press('k');
+  await expect(panel(page)).toHaveCount(0);
+  await expect(opener(page)).toHaveAttribute('aria-pressed', 'false');
+  // Outside it the keys are the question's again.
+  await heading(page, 1).focus();
+  await page.keyboard.press('2');
+  await expect(chosen(page)).toHaveCount(1);
+});
+
 for (const [width, height] of [[1440, 900], [1280, 800], [960, 540], [720, 900], [412, 915]] as const) {
   test(`the panel never lies over the question at ${width}x${height}`, async ({ page, appUrl, shot }) => {
     await open(page, appUrl, [SAT_CHOICE], [width, height]);
