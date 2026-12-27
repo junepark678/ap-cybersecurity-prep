@@ -138,6 +138,8 @@ fun SkillsPage(shell: Shell) {
     if (part == null) return@TabPage
     val shown = remember(part, query, program) { part.units.filter { program == null || it.program == program }.mapNotNull { it.matching(query) } }
     val scale = LocalConfiguration.current.fontScale
+    // As `GridCells.Adaptive` counts them: whether tiles stand side by side, and so have to be even.
+    val beside = (LocalConfiguration.current.screenWidthDp.dp - EDGE * 2 + GAP) / ((TILE_DP * scale).dp + GAP) >= 2f
     LazyVerticalGrid(
       columns = GridCells.Adaptive((TILE_DP * scale).dp), state = grid, modifier = Modifier.fillMaxSize().padding(padding),
       contentPadding = PaddingValues(start = EDGE, end = EDGE, bottom = 24.dp),
@@ -145,7 +147,9 @@ fun SkillsPage(shell: Shell) {
     ) {
       val standing = if (selecting) 0 else selected.size
       if (part.programs.size > 1 || standing > 0) item(key = "programs", span = { GridItemSpan(maxLineSpan) }, contentType = "programs") {
-        Programs(part, program, standing, onAll = { choose(emptySet()) }) { program = it }
+        // A whole program is the choice: by its name, as on Practice, until the learner selects here.
+        val named = shell.parts.practice?.choice?.program?.title?.takeIf { own == null }
+        Programs(part, program, standing, named, onAll = { choose(emptySet()) }) { program = it }
       }
       if (shown.isEmpty()) item(key = "none", span = { GridItemSpan(maxLineSpan) }, contentType = "none") {
         Text(
@@ -162,7 +166,7 @@ fun SkillsPage(shell: Shell) {
         }
         items(unit.skills, key = { it.id }, contentType = { "tile" }) { tile ->
           Tile(
-            tile, on = tile.id in selected, selecting = selecting,
+            tile, on = tile.id in selected, selecting = selecting, lines = if (beside) 2 else 1,
             onOpen = { shell.nav.go(Place.Skill(tile.id)) },
             onSelect = { if (tile.askable) choose(if (tile.id in selected) selected - tile.id else selected + tile.id) },
           )
@@ -246,15 +250,16 @@ private fun Search(query: String, onQuery: (String) -> Unit) {
 
 /**
  * The programs in use, one row that scrolls sideways: one of them, or all. Before them, where skills are chosen to be
- * practised (`standing` of them), a chip with their number, which takes the choice away.
+ * practised (`standing` of them), a chip with their number, or with the name of the program that is all of them
+ * (`named`), which takes the choice away.
  */
 @Composable
-private fun Programs(part: SkillsPart, chosen: String?, standing: Int, onAll: () -> Unit, onChoose: (String?) -> Unit) {
+private fun Programs(part: SkillsPart, chosen: String?, standing: Int, named: String?, onAll: () -> Unit, onChoose: (String?) -> Unit) {
   Row(Modifier.bleed(EDGE).horizontalScroll(rememberScrollState()).padding(horizontal = EDGE), horizontalArrangement = Arrangement.spacedBy(GAP)) {
     if (standing > 0) {
       val clear = stringResource(R.string.clear_selection)
       InputChip(
-        selected = true, onClick = onAll, label = { Text(pluralStringResource(R.plurals.selected, standing, standing)) },
+        selected = true, onClick = onAll, label = { Text(named ?: pluralStringResource(R.plurals.selected, standing, standing)) },
         trailingIcon = { Icon(Icons.Close, null, Modifier.size(InputChipDefaults.IconSize)) },
         modifier = Modifier.semantics { onClick(clear, null) },
       )
@@ -302,7 +307,7 @@ private fun UnitName(title: String, selecting: Boolean, whole: Boolean, enabled:
  */
 @OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
-private fun Tile(tile: SkillsPart.Tile, on: Boolean, selecting: Boolean, onOpen: () -> Unit, onSelect: () -> Unit) {
+private fun Tile(tile: SkillsPart.Tile, on: Boolean, selecting: Boolean, lines: Int, onOpen: () -> Unit, onSelect: () -> Unit) {
   val colours = MaterialTheme.colorScheme
   // From as it is (0) to selected (1). The corners, the fill and the line follow it where they are drawn, so that
   // nothing is composed again while it moves, and a tile costs one animation.
@@ -349,8 +354,9 @@ private fun Tile(tile: SkillsPart.Tile, on: Boolean, selecting: Boolean, onOpen:
     Text(
       tile.title, Modifier.padding(top = 10.dp).semantics { contentDescription = said },
       style = MaterialTheme.typography.titleSmall, color = if (on) colours.onPrimaryContainer else colours.onSurface,
-      // The room of two lines also for a name of one, at the size of type that is set: the tiles of a row are even.
-      minLines = 2, maxLines = 3, overflow = TextOverflow.Ellipsis,
+      // Beside another tile, the room of two lines also for a name of one, at the size of type that is set: the tiles
+      // of a row are even. A tile alone in its row is as high as its name.
+      minLines = lines, maxLines = 3, overflow = TextOverflow.Ellipsis,
     )
   }
 }
