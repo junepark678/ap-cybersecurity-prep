@@ -11,9 +11,7 @@ import { PACKAGE } from '../e2e-android/device.mjs';
 import { netRows, socketInodes } from './procfs.mjs';
 import { NAMES } from './trainer-controls.mjs';
 
-const DAY = 86_400_000, DAYS = 14, SEED = 559;
-// 700 a device, the 1,400 of the box. A smaller number is for trying the step itself.
-const PER_DEVICE = Number(process.env.APCY_TWO_WEEKS_ANSWERS ?? 700);
+const DAY = 86_400_000, SEED = 559;
 const localDay = (t, zone) => new Intl.DateTimeFormat('en-CA', { timeZone: zone }).format(t);
 
 /** Mulberry32: the same fortnight on every run. */
@@ -37,7 +35,9 @@ function quotas(total, used, rng) {
 }
 
 /** The fortnight: days are 0 to 13, the last one is today. */
-const PLAN = {
+const FORTNIGHT = {
+  // 700 a device, the 1,400 of the box. A smaller number is for trying the step itself.
+  days: 14, answers: Number(process.env.APCY_TWO_WEEKS_ANSWERS ?? 700),
   onlyPhone: [4], onlyDesktop: [11],
   // No file comes to one side or goes from it for several days, once on each side.
   phoneApart: [2, 3, 4], desktopApart: [8, 9, 10],
@@ -46,6 +46,12 @@ const PLAN = {
   nextUp: { phone: [0, 1, 6, 7, 11, 12, 13], desktop: [6, 12] },
   desktopRestarts: [3, 5, 8, 11, 13],
   middle: 6,
+};
+/** The short form: both work apart on the first day and come together on the second. */
+const TWO_DAYS = {
+  days: 2, answers: 40,
+  onlyPhone: [], onlyDesktop: [], phoneApart: [0], desktopApart: [], programOff: [], chosen: [1],
+  nextUp: { phone: [0], desktop: [1] }, desktopRestarts: [1], middle: null,
 };
 
 export function releaseSteps(ctx) {
@@ -120,7 +126,7 @@ export function releaseSteps(ctx) {
   // ---- The same on both ----------------------------------------------------------------------------------------------
 
   /** Waits for both to agree, then holds them against each other: lines, engine, screens. */
-  async function agree(label, desktop) {
+  async function agree(step, label, desktop) {
     const sides = [desktop, phone];
     note(`${label}: seconds until logs and folders agreed`, await ctx.converge(sides, 300_000));
     // Its own answers, by id, are in every log, none twice, in stored lines and in every file of the folder.
@@ -137,133 +143,138 @@ export function releaseSteps(ctx) {
     assert.deepEqual(rows[1], rows[0], 'the Skills pages show the same');
     for (const side of sides) counted.push(await side.counts(held));
     // The two pages of numbers are drawn differently, so their words are kept here to be read.
-    for (const [k, side] of sides.entries()) { progress.push(await side.progressWords()); await side.shot(`two-weeks-${label}-${k ? 'phone' : 'desktop'}-progress`); }
+    for (const [k, side] of sides.entries()) { progress.push(await side.progressWords()); await side.shot(`${step}-${label}-${k ? 'phone' : 'desktop'}-progress`); }
     note(`${label}: skills equal on both`, Object.keys(rows[0]).length);
     note(`${label}: Progress, desktop and phone`, progress.map(words => words.slice(0, 1200)));
     note(`${label}: "On this device" on the two Sync pages`, counted);
     for (const [k, side] of sides.entries()) {
       await side.go('Skills');
-      await side.shot(`two-weeks-${label}-${k ? 'phone' : 'desktop'}-skills`);
+      await side.shot(`${step}-${label}-${k ? 'phone' : 'desktop'}-skills`);
     }
     return { logs, ids };
+  }
+
+  /** The days of a plan on the two devices, both at once, and then the two held against each other. */
+  async function useBoth(step, plan) {
+    const rng = random(SEED);
+    const per = {
+      desktop: quotas(plan.answers, Array.from({ length: plan.days }, (_, k) => !plan.onlyPhone.includes(k)), rng),
+      phone: quotas(plan.answers, Array.from({ length: plan.days }, (_, k) => !plan.onlyDesktop.includes(k)), rng),
+    };
+    const offset = day => -(plan.days - 1 - day) * DAY;
+    const autoTime = sh('settings get global auto_time').trim();
+    let watching = null;
+    const spent = { desktop: 0, phone: 0 }, tally = { desktop: { right: 0, wrong: 0, unknown: 0 }, phone: { right: 0, wrong: 0, unknown: 0 } };
+    const days = [], chosen = [], switches = { phone: null, desktop: null };
+    let phoneApart = false, desktopApart = false, off = null;
+    try {
+      // Both clocks are on the first day before either app writes anything.
+      sh('settings put global auto_time 0');
+      sh(`cmd alarm set-time ${Date.now() + offset(0)}`);
+      await ctx.fresh({ desktop: { isolated: true, shift: offset(0) } });
+      const desktop = ctx.desktop;
+      await phone.nextUp(false);
+      await desktop.nextUp(false);
+      watching = watch(() => ctx.desktop, appUid());
+      for (let day = 0; day < plan.days; day += 1) {
+        const about = { day, answers: { desktop: per.desktop[day], phone: per.phone[day] } };
+        days.push(about);
+        if (day) {
+          sh(`cmd alarm set-time ${Date.now() + offset(day)}`);
+          desktop.shift = offset(day);
+          if (plan.desktopRestarts.includes(day)) { await desktop.stop(); await desktop.start(); about.desktopRestarted = true; }
+          else await desktop.moveDay();
+          sh(`am force-stop ${PACKAGE}`);
+          await phone.launch();
+        }
+        if (plan.phoneApart.includes(day) !== phoneApart) {
+          phoneApart = !phoneApart;
+          await (phoneApart ? link.part('phone') : link.join('phone'));
+        }
+        if (plan.desktopApart.includes(day) !== desktopApart) {
+          desktopApart = !desktopApart;
+          await (desktopApart ? link.part('desktop') : link.join('desktop'));
+        }
+        if (phoneApart) about.apart = 'the phone gets and gives no file';
+        if (desktopApart) about.apart = 'the desktop gets and gives no file';
+        if (plan.programOff.includes(day) && !off) {
+          off = 'Calculus BC';
+          await desktop.program(off, false);
+        } else if (!plan.programOff.includes(day) && off) {
+          await desktop.program(off, true);
+          off = null;
+        }
+        if (off) about.programOff = off;
+        const work = async (name, side) => {
+          const count = per[name][day];
+          if (!count) return;
+          const next = plan.nextUp[name].includes(day);
+          const moved = await side.nextUp(next);
+          if (next && moved) { about[`${name}NextUp`] = true; switches[name] = true; }
+          const start = Date.now();
+          let left = count;
+          if (plan.chosen.includes(day)) {
+            const some = Math.min(left, 8);
+            chosen.push({ day, device: name, ...await practiseChosen(side, some, rng) });
+            left -= some;
+          }
+          await practise(side, left, rng, tally[name]);
+          spent[name] += (Date.now() - start) / 1000;
+        };
+        const before = Date.now();
+        await Promise.all([work('desktop', desktop), work('phone', phone)]);
+        about.seconds = Math.round((Date.now() - before) / 1000);
+        console.log(`  day ${day}: ${JSON.stringify(about)}`);
+        if (day === plan.middle) {
+          await phone.nextUp(false);
+          await desktop.nextUp(false);
+          await agree(step, 'middle', desktop);
+        }
+      }
+      await phone.nextUp(false);
+      await desktop.nextUp(false);
+      const { logs } = await agree(step, 'end', desktop);
+      const shipped = await desktop.index();
+      note('content version, the same in both apps', shipped.content_version);
+      note('the bank of the builds', bankOf(shipped));
+      const answers = logs[0].answers;
+      assert.equal(answers.length, 2 * plan.answers, 'every answer given, and no other');
+      const perDay = {}, result = { right: 0, wrong: 0, unknown: 0 };
+      for (const { t, raw } of answers) {
+        // What was submitted and how it was judged is in the stored line, not on the merged record.
+        const { ok, given } = JSON.parse(raw);
+        perDay[localDay(t, zone)] = (perDay[localDay(t, zone)] ?? 0) + 1;
+        result[ok ? 'right' : given === null ? 'unknown' : 'wrong'] += 1;
+      }
+      assert.equal(Object.keys(perDay).length, plan.days, 'the answers are dated on every day');
+      assert.ok(Object.values(result).every(count => count > 0), 'right answers, wrong ones and "I don\'t know" all occur');
+      note('answers by day, as dated in the log', perDay);
+      note('answers in the log: right, wrong, "I don\'t know"', result);
+      const sets = logs[0].records.filter(({ type }) => type === 'set_start').map(({ raw }) => JSON.parse(raw));
+      const ends = logs[0].records.filter(({ type }) => type === 'set_end').length;
+      note('sets begun and ended, by mode', { begun: sets.reduce((all, { mode }) => ({ ...all, [mode]: (all[mode] ?? 0) + 1 }), {}), ended: ends, ofChosenSkills: sets.filter(set => set.skills?.length).length });
+      note('sets of chosen skills', chosen);
+      note('Next up switched on', switches);
+      note('days', days);
+      note('answers per minute of answering', Object.fromEntries(Object.entries(spent).map(([name, seconds]) => [name, Math.round(60 * plan.answers / seconds)])));
+    } finally {
+      if (watching) note('network meanwhile', watching());
+      sh(`cmd alarm set-time ${Date.now()}`);
+      sh(`settings put global auto_time ${autoTime}`);
+      if (ctx.desktop) ctx.desktop.shift = null;
+    }
+    const seen = ctx.current()['network meanwhile'];
+    assert.deepEqual(seen.phone.socketLinesOfTheAppUid, [], 'the app holds no socket on the phone');
+    assert.deepEqual(seen.desktop.interfaces, ['lo'], 'the desktop container has only loopback');
   }
 
   // ---- The steps -----------------------------------------------------------------------------------------------------
 
   const steps = {
     /** 1,400 answers over 14 simulated days on two devices. */
-    async 'two-weeks'() {
-      const rng = random(SEED);
-      const per = {
-        desktop: quotas(PER_DEVICE, Array.from({ length: DAYS }, (_, k) => !PLAN.onlyPhone.includes(k)), rng),
-        phone: quotas(PER_DEVICE, Array.from({ length: DAYS }, (_, k) => !PLAN.onlyDesktop.includes(k)), rng),
-      };
-      const offset = day => -(DAYS - 1 - day) * DAY;
-      const autoTime = sh('settings get global auto_time').trim();
-      let watching = null;
-      const spent = { desktop: 0, phone: 0 }, tally = { desktop: { right: 0, wrong: 0, unknown: 0 }, phone: { right: 0, wrong: 0, unknown: 0 } };
-      const days = [], chosen = [], switches = { phone: null, desktop: null };
-      let phoneApart = false, desktopApart = false, off = null;
-      try {
-        // Both clocks are on the first day before either app writes anything.
-        sh('settings put global auto_time 0');
-        sh(`cmd alarm set-time ${Date.now() + offset(0)}`);
-        await ctx.fresh({ desktop: { isolated: true, shift: offset(0) } });
-        const desktop = ctx.desktop;
-        await phone.nextUp(false);
-        await desktop.nextUp(false);
-        watching = watch(() => ctx.desktop, appUid());
-        for (let day = 0; day < DAYS; day += 1) {
-          const about = { day, answers: { desktop: per.desktop[day], phone: per.phone[day] } };
-          days.push(about);
-          if (day) {
-            sh(`cmd alarm set-time ${Date.now() + offset(day)}`);
-            desktop.shift = offset(day);
-            if (PLAN.desktopRestarts.includes(day)) { await desktop.stop(); await desktop.start(); about.desktopRestarted = true; }
-            else await desktop.moveDay();
-            sh(`am force-stop ${PACKAGE}`);
-            await phone.launch();
-          }
-          if (PLAN.phoneApart.includes(day) !== phoneApart) {
-            phoneApart = !phoneApart;
-            await (phoneApart ? link.part('phone') : link.join('phone'));
-          }
-          if (PLAN.desktopApart.includes(day) !== desktopApart) {
-            desktopApart = !desktopApart;
-            await (desktopApart ? link.part('desktop') : link.join('desktop'));
-          }
-          if (phoneApart) about.apart = 'the phone gets and gives no file';
-          if (desktopApart) about.apart = 'the desktop gets and gives no file';
-          if (PLAN.programOff.includes(day) && !off) {
-            off = 'Calculus BC';
-            await desktop.program(off, false);
-          } else if (!PLAN.programOff.includes(day) && off) {
-            await desktop.program(off, true);
-            off = null;
-          }
-          if (off) about.programOff = off;
-          const work = async (name, side) => {
-            const count = per[name][day];
-            if (!count) return;
-            const next = PLAN.nextUp[name].includes(day);
-            const moved = await side.nextUp(next);
-            if (next && moved) { about[`${name}NextUp`] = true; switches[name] = true; }
-            const start = Date.now();
-            let left = count;
-            if (PLAN.chosen.includes(day)) {
-              const some = Math.min(left, 8);
-              chosen.push({ day, device: name, ...await practiseChosen(side, some, rng) });
-              left -= some;
-            }
-            await practise(side, left, rng, tally[name]);
-            spent[name] += (Date.now() - start) / 1000;
-          };
-          const before = Date.now();
-          await Promise.all([work('desktop', desktop), work('phone', phone)]);
-          about.seconds = Math.round((Date.now() - before) / 1000);
-          console.log(`  day ${day}: ${JSON.stringify(about)}`);
-          if (day === PLAN.middle) {
-            await phone.nextUp(false);
-            await desktop.nextUp(false);
-            await agree('middle', desktop);
-          }
-        }
-        await phone.nextUp(false);
-        await desktop.nextUp(false);
-        const { logs } = await agree('end', desktop);
-        const shipped = await desktop.index();
-        note('content version, the same in both apps', shipped.content_version);
-        note('the bank of the builds that the fortnight drives', bankOf(shipped));
-        const answers = logs[0].answers;
-        assert.equal(answers.length, 2 * PER_DEVICE, 'every answer of the fortnight, and no other');
-        const perDay = {}, result = { right: 0, wrong: 0, unknown: 0 };
-        for (const { t, raw } of answers) {
-          // What was submitted and how it was judged is in the stored line, not on the merged record.
-          const { ok, given } = JSON.parse(raw);
-          perDay[localDay(t, zone)] = (perDay[localDay(t, zone)] ?? 0) + 1;
-          result[ok ? 'right' : given === null ? 'unknown' : 'wrong'] += 1;
-        }
-        assert.equal(Object.keys(perDay).length, DAYS, 'the answers are dated on 14 days');
-        assert.ok(Object.values(result).every(count => count > 0), 'right answers, wrong ones and "I don\'t know" all occur');
-        note('answers by day, as dated in the log', perDay);
-        note('answers in the log: right, wrong, "I don\'t know"', result);
-        const sets = logs[0].records.filter(({ type }) => type === 'set_start').map(({ raw }) => JSON.parse(raw));
-        const ends = logs[0].records.filter(({ type }) => type === 'set_end').length;
-        note('sets begun and ended, by mode', { begun: sets.reduce((all, { mode }) => ({ ...all, [mode]: (all[mode] ?? 0) + 1 }), {}), ended: ends, ofChosenSkills: sets.filter(set => set.skills?.length).length });
-        note('sets of chosen skills', chosen);
-        note('Next up switched on', switches);
-        note('days', days);
-        note('answers per minute of answering', Object.fromEntries(Object.entries(spent).map(([name, seconds]) => [name, Math.round(60 * PER_DEVICE / seconds)])));
-      } finally {
-        if (watching) note('network during the fortnight', watching());
-        sh(`cmd alarm set-time ${Date.now()}`);
-        sh(`settings put global auto_time ${autoTime}`);
-        if (ctx.desktop) ctx.desktop.shift = null;
-      }
-      const seen = ctx.current()['network during the fortnight'];
-      assert.deepEqual(seen.phone.socketLinesOfTheAppUid, [], 'the app holds no socket on the phone');
-      assert.deepEqual(seen.desktop.interfaces, ['lo'], 'the desktop container has only loopback');
-    },
+    'two-weeks': () => useBoth('two-weeks', FORTNIGHT),
+    /** 80 answers over two of them. */
+    'two-days': () => useBoth('two-days', TWO_DAYS),
 
     /** On the desktop: progress and saved mock exam attempts made with the previous release are unchanged after the update. */
     async update() {

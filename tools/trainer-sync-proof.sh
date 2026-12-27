@@ -4,7 +4,7 @@
 # Usage: ANDROID_SERIAL=emulator-5554 tools/trainer-sync-proof.sh [OPTION...] APK APPIMAGE BANK [STEP...]
 #   APK, APPIMAGE  the two builds, for x86_64
 #   BANK           the folder of the compiled question bank that both hold (index.js and packs/)
-#   STEP           offline concurrent kill-apps folder-deleted reinstall clock revoke two-weeks, and with --syncthing
+#   STEP           offline concurrent kill-apps folder-deleted reinstall clock revoke two-days two-weeks, and with --syncthing
 #                  kill-syncthing reboot copy conflict saf-time, and with a release AppImage no-network and update; all
 #                  that the options allow without one
 #   --release               both are the signed release builds, not development ones
