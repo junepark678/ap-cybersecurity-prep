@@ -169,6 +169,20 @@ html.Phone body { overflow-x: clip; background: none; }
 .Phone :is(.Code, .Log__rows, .Table__scroll, .Message) { border-radius: 12px; }
 
 /*
+ * A figure begins at the edge of the text and stands on the page's own ground: its white is the page's colour, and in
+ * the dark it is drawn light on dark, with every hue as it was, so that a curve the question calls red is red.
+ * Every figure of the bank is a drawing of ours: lines, curves, shaded regions. The page gives the ground that the
+ * drawing is mixed with, also while it moves under a finger.
+ */
+.PhoneDoc { background: var(--md-surface); }
+.Phone .PlanFigure__scroll { padding: 0; }
+.Phone :is(.PlanFigure__image, .Figure__image) { mix-blend-mode: multiply; }
+.Phone--dark :is(.PlanFigure__image, .Figure__image) { filter: invert(1) hue-rotate(180deg); mix-blend-mode: screen; }
+/* The caption is small text under the drawing, not a heading. One that only repeats the question (`finish.ts`) is for a screen reader, as the description is. */
+.Phone :is(.PlanFigure__caption, .Figure .Blocks__caption) { margin-top: 8px; color: var(--md-on-surface-variant); font: 400 14px/20px var(--font-ui); }
+.Phone :is(.PlanFigure__caption[data-echo], .PlanFigure__description) { position: absolute; width: 1px; height: 1px; margin: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/*
  * A sheet (#708): the desktop's own parts (`screens/trainer/sheets`), in the phone's colours and in the sizes of a
  * question. Their sentences that only explain the page are not shown. Their buttons are the document's own.
  */

@@ -1,7 +1,8 @@
 // What the phone does to a question or a sheet once the exam's renderers have drawn it (#706). The renderers are the
 // desktop's too, and stay as they are: this reads what they drew and marks it for `phone.css`. A table, a block of
 // code or a log that is wider than the page says at which side it goes on, as a formula's box does, and a table
-// whose words can go on in the next line of their cell does that before it scrolls.
+// whose words can go on in the next line of their cell does that before it scrolls. A figure's caption that says
+// nothing new is marked as one, and its description is laid open for a screen reader.
 import type { RefObject } from 'preact';
 import { useLayoutEffect } from 'preact/hooks';
 
@@ -18,6 +19,55 @@ const TABLE = 'Table__scroll';
  * address, a date or a single word with its number stays in one line: broken, it reads as two values.
  */
 export const isProse = (text: string): boolean => /\p{L}{2,}.*\s.*\p{L}{2,}/u.test(text);
+
+const ECHO = 'data-echo';
+const FIGURE = '.PlanFigure', CAPTION = '.PlanFigure__caption', DESCRIPTION = '.PlanFigure__description', SCOPE = '[data-apcy-scope]';
+/** Words that say nothing of what a figure shows. */
+const LITTLE = new Set(['a', 'an', 'the', 'of', 'and', 'or', 'in', 'on', 'at', 'to', 'for', 'is', 'are', 'its', 'it', 'with', 'by', 'as', 'that', 'this', 'from', 'against']);
+
+/**
+ * The words and numbers of a sentence that say something, each once in one form: `Graphs` as `graph`, `f'` as `f′`.
+ * A single letter is a name and keeps its case, so `F` is not `f`. The article that opens a sentence is no name.
+ */
+export function wordsOf(text: string): string[] {
+  const found = text.normalize('NFKC').replace(/\s+(?=[′'’])/g, '').replace(/['’]/g, '′').replace(/(?:^|[.:;]\s+)A(?=\s+\p{Ll})/gu, ' ').match(/\p{L}+′*|\p{N}+(?:[.,]\p{N}+)*/gu) ?? [];
+  return found.map(word => /^\p{L}′*$/u.test(word) ? word : word.toLowerCase().replace(/(?<=\p{L}{3})s$/u, '')).filter(word => !LITTLE.has(word));
+}
+
+/**
+ * Whether a caption says only what the question says in words: every word of it is one of `around`, the sentences
+ * that stand with its figure. "Not drawn to scale" is never said elsewhere for it: exams print it, and so does the
+ * phone.
+ */
+export function echoes(caption: string, around: readonly string[]): boolean {
+  if (/\bscale\b/i.test(caption)) return false;
+  const said = new Set(around.flatMap(wordsOf)), words = wordsOf(caption);
+  return words.length > 0 && words.every(word => said.has(word));
+}
+
+/** The text of an element as it is read: what a formula is made of stands apart, so that `f` and `(x)` are two words. */
+function textOf(element: Element): string {
+  const parts: string[] = [];
+  const walker = element.ownerDocument.createTreeWalker(element, NodeFilter.SHOW_TEXT);
+  while (walker.nextNode()) parts.push(walker.currentNode.nodeValue ?? '');
+  return parts.join(' ');
+}
+
+/**
+ * A figure on the phone. Its description is for a screen reader, which finds it open; `phone.css` keeps it from the
+ * eye. Its caption is kept from the eye too where it only repeats the words of the question that it stands in. What
+ * the figure's alternative text and description say does not count: they are not seen, and a caption is often the
+ * only place that names the curve (`r = 3 cos 2θ`). The page cannot read what is written in a drawing, so a caption
+ * that repeats a drawing's own title stays. Where a question has several figures, each caption says which one it is
+ * under, and stays.
+ */
+function figure(drawn: Element): void {
+  const description = drawn.querySelector<HTMLDetailsElement>(DESCRIPTION), caption = drawn.querySelector(CAPTION), scope = drawn.closest(SCOPE);
+  if (description) description.open = true;
+  if (!caption || !scope) return;
+  const alone = scope.querySelectorAll(FIGURE).length === 1;
+  caption.toggleAttribute(ECHO, alone && echoes(caption.textContent ?? '', [...scope.children].filter(block => block !== drawn).map(textOf)));
+}
 
 /** The sides of a box at which more of its content waits, as `data-overflow` names them. */
 export function hiddenSides({ scrollLeft, clientWidth, scrollWidth }: { scrollLeft: number; clientWidth: number; scrollWidth: number }): string {
@@ -44,7 +94,7 @@ export function useFinish(root: RefObject<HTMLElement | null>): void {
   useLayoutEffect(() => {
     const page = root.current;
     if (!page) return undefined;
-    const watched = new Map<Element, () => void>();
+    const watched = new Map<Element, () => void>(), figures = new WeakSet<Element>();
     const sizes = typeof ResizeObserver === 'undefined' ? null : new ResizeObserver(entries => {
       for (const { target } of entries) (watched.get(target) ?? watched.get(target.parentElement!))?.();
     });
@@ -66,6 +116,7 @@ export function useFinish(root: RefObject<HTMLElement | null>): void {
         if (box.firstElementChild) sizes?.observe(box.firstElementChild);
         mark();
       }
+      for (const drawn of page.querySelectorAll(FIGURE)) if (!figures.has(drawn)) { figures.add(drawn); figure(drawn); }
       for (const [box, mark] of watched) if (!box.isConnected) { box.removeEventListener('scroll', mark); sizes?.unobserve(box); watched.delete(box); }
     };
     pass();
