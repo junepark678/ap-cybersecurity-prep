@@ -189,6 +189,7 @@ export function mountPhone(element: HTMLElement, shell: PhoneShell, open: () => 
   /**
    * A set of so many minutes, the practice of one skill or a focus session has ended with answers: its page says what it
    * came to. Next up has no end. A set of a skill's page has one also where Next up is on (#708).
+   * The set that finds the level has its own page (#707).
    */
   function summaryNow(known: Learner): SummaryPart | null {
     const view = backend!.sets?.view();

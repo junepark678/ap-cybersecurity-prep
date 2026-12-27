@@ -20,6 +20,7 @@ import androidx.activity.enableEdgeToEdge
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.ui.platform.LocalConfiguration
 import dev.apcyprep.practice.onboarding.LevelPage
 import dev.apcyprep.practice.onboarding.OnboardingPage
 import dev.apcyprep.practice.outside.Entry
@@ -101,9 +102,14 @@ class MainActivity : TauriActivity() {
     if (notice != null) return super.setContentView(notice)
     setContent {
       val dark = Appearance.dark(isSystemInDarkTheme())
-      LaunchedEffect(dark) { bars(dark) }
+      // Again with every change the activity takes itself, as the size of type: the window goes back to the icons
+      // of its theme then, which are dark.
+      val configuration = LocalConfiguration.current
+      LaunchedEffect(dark, configuration) { bars(dark) }
       PhoneApp(shell, dark) { Page(shell, it) }
     }
+    // To try the return after a long time away without the wait (docs/android-ui.md).
+    if (BuildConfig.DEBUG) intent.getLongExtra("away", -1).takeIf { it >= 0 }?.let { shell.awayMs = it }
     if (BuildConfig.DEBUG && intent.getBooleanExtra("fixture", false)) {
       shell.showFixture(assets.open("snapshot.json").bufferedReader().use { it.readText() }, intent.getStringExtra("page"))
       // A state of Settings or of the sync folder, by its name in `settings.json`.
@@ -119,6 +125,17 @@ class MainActivity : TauriActivity() {
   override fun onStart() {
     super.onStart()
     Reminder.dismiss(this)
+  }
+
+  override fun onStop() {
+    super.onStop()
+    shell.away()
+  }
+
+  // Not `onRestart`: what the app was opened with comes between the two, and leads where it says.
+  override fun onResume() {
+    super.onResume()
+    shell.returned()
   }
 
   /** Edge to edge, with the bars' icons in the colour that shows on the page. */

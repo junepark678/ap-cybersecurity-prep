@@ -150,6 +150,13 @@ test('Practice is told, Start opens a question, and three answers follow by tap,
   await start(page);
   expect((await part(page, 'question')).skill.title).toBe(practice.next!.title);
   await part(page, 'document', document => document.serial === serial);
+  // The page is never wider than the screen, or a web view lets it be pulled about and leaves it away from its top.
+  await page.evaluate(() => {
+    const root = document.documentElement, seen = window as unknown as { widest: number };
+    seen.widest = 0;
+    const look = () => { seen.widest = Math.max(seen.widest, root.scrollWidth - root.clientWidth); requestAnimationFrame(look); };
+    look();
+  });
   for (let n = 1; n <= 3; n++) {
     const words = await stem(page);
     await answer(page);
@@ -161,6 +168,7 @@ test('Practice is told, Start opens a question, and three answers follow by tap,
     await expect(verdict(page)).toHaveCount(0);
     await expect.poll(() => stem(page)).not.toBe(words);
   }
+  expect(await page.evaluate(() => (window as unknown as { widest: number }).widest), 'the next question comes in inside the page').toBe(0);
 
   await send(page, at('practice'));
   expect((await part(page, 'practice', ({ today }) => today.answers === 3)).week[practice.weekday]).toBe(true);
@@ -618,9 +626,9 @@ test('Read about it opens the sheet over the question at the trap the answer ran
   await part(page, 'practice');
   await send(page, { type: 'drill', skill: CHAIN });
   await send(page, at('question'));
-  // Wrong answers, until one runs into a trap that the sheet names.
+  // Wrong answers, until one runs into a trap that the sheet names. A typed answer names none, and there may be several in a row.
   let trap: string | null = null;
-  for (let n = 0; n < 6; n++) {
+  for (let n = 0; n < 12; n++) {
     await expect(asked(page)).toBeVisible();
     await part(page, 'question', question => question.canPass);
     const choice = page.locator('.PhoneChoice').last();

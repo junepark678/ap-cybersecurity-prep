@@ -1,5 +1,6 @@
 package dev.apcyprep.practice.outside
 
+import dev.apcyprep.practice.shell.Last
 import dev.apcyprep.practice.shell.PracticePart
 import java.time.LocalDate
 import java.time.LocalTime
@@ -14,7 +15,7 @@ class OutsideTest {
   private val zone = ZoneId.of("Europe/Berlin")
   private val today = LocalDate.of(2026, 12, 27)
 
-  private fun told(answers: Int, dates: List<Long>) = Told(
+  private fun told(answers: Int, dates: List<Long>) = Last(
     PracticePart(null, false, 0, PracticePart.Today(answers, 0), List(7) { false }, 6, emptyList(), dates), today.toEpochDay(),
   )
 

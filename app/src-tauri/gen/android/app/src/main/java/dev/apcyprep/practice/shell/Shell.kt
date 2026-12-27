@@ -5,6 +5,7 @@ import android.os.Build
 import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
+import android.os.SystemClock
 import android.view.HapticFeedbackConstants
 import android.view.View
 import android.webkit.WebView
@@ -34,6 +35,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clipToBounds
 import androidx.compose.ui.draw.drawWithContent
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
@@ -54,6 +56,7 @@ import dev.apcyprep.practice.ui.Look
 import dev.apcyprep.practice.ui.TrainerTheme
 import dev.apcyprep.practice.ui.colors
 import dev.apcyprep.practice.ui.lookOf
+import java.time.LocalDate
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.MainScope
 import kotlinx.coroutines.launch
@@ -67,6 +70,9 @@ private const val STACK = "stack"
 private const val KEPT = "shell"
 private const val AT_QUESTION = "opensAtQuestion"
 private const val BEGUN = "begun"
+
+/** Out of sight for longer than this, the app comes back as it starts. */
+private const val AWAY_MS = 30 * 60_000L
 
 /** The longest a page with a document waits for it. Then it comes without, and the document a moment later. */
 private const val DOCUMENT_MS = 250L
@@ -99,14 +105,27 @@ class Shell(private val context: Context, saved: Bundle?, private val onDrawn: (
   var documentScrolled by mutableStateOf(false)
     private set
 
-  /** Where the document begins under the bar of its page, in pixels from the top of the window. `DocumentPage` sets it. */
-  var documentTop by mutableIntStateOf(0)
+  /**
+   * Where the document begins under the bar of its page, in pixels from the top of the window. `DocumentPage` sets it.
+   * Until it has, the document stays under the pages: in the first frame of the app it would lie over the bar.
+   */
+  var documentTop by mutableIntStateOf(-1)
 
   private val kept = context.getSharedPreferences(KEPT, Context.MODE_PRIVATE)
   private val main = Handler(Looper.getMainLooper())
   private val scope = MainScope()
 
+  /** How long out of sight makes a return a new visit. A debug build can be given another time to try it with. */
+  var awayMs = AWAY_MS
+  private var awayAt: Long? = null
+  private var stackThen = ""
+  /** Something began a question since the app went out of sight, or led elsewhere from outside the window. */
+  private var led = false
+
   init {
+    // What Practice showed last is on screen with the first frame, before the engine has said anything. A tap on it
+    // waits for the engine.
+    Last.read(context)?.let { parts.practice = it.on(LocalDate.now()) }
     if (saved == null) {
       // Until the engine has said once that the learner has begun, the app opens at the first run.
       if (!kept.getBoolean(BEGUN, false)) nav.open(listOf(Place.Onboarding))
@@ -117,7 +136,9 @@ class Shell(private val context: Context, saved: Bundle?, private val onDrawn: (
 
   /** Goes where a tap outside the window leads (#711), whatever is open. Before the first run is over there is nowhere to go. */
   fun enter(entry: Entry) {
-    if (Outside.last(context) == null) return
+    if (Last.read(context) == null) return
+    // It wins over the question that a return after a long time away opens.
+    led = true
     if (entry == Entry.Skills) return nav.open(listOf(Place.Skills))
     if (nav.top != Place.Question) nav.open(listOf(Place.Practice, Place.Question))
     send(if (entry is Entry.Program) Intent.StartIn(entry.id) else Intent.Start)
@@ -125,7 +146,32 @@ class Shell(private val context: Context, saved: Bundle?, private val onDrawn: (
 
   fun save(state: Bundle) = state.putString(STACK, nav.save())
 
-  fun send(intent: Intent) = bridge.send(intent)
+  /** The app went out of sight. */
+  fun away() {
+    awayAt = SystemClock.elapsedRealtime()
+    stackThen = nav.save()
+    led = false
+  }
+
+  /**
+   * The app is seen again. After a long time away it opens as it does when it starts: at the question, where Next up is
+   * the length, with Practice under it. Not where something else has led it meanwhile, as a shortcut or the widget
+   * does (#711), and not over an answer that is not saved.
+   */
+  fun returned() {
+    val since = awayAt ?: return
+    awayAt = null
+    if (SystemClock.elapsedRealtime() - since < awayMs || led || nav.save() != stackThen || bridge.deaf) return
+    if (!kept.getBoolean(AT_QUESTION, false) || parts.question?.unsaved == true) return
+    if (nav.top != Place.Question) nav.open(listOf(Place.Practice, Place.Question))
+    // A question that was answered then gives way to the next one.
+    send(Intent.Start)
+  }
+
+  fun send(intent: Intent) {
+    if (intent is Intent.Start || intent is Intent.StartIn) led = true
+    bridge.send(intent)
+  }
 
   /** Shows the fixture in the place of what the engine says. For a debug build (docs/android-ui.md). */
   fun showFixture(snapshot: String, page: String?) {
@@ -294,12 +340,15 @@ fun PhoneApp(shell: Shell, dark: Boolean, page: @Composable (Place) -> Unit) {
         AndroidView(
           factory = { web },
           modifier = Modifier
-            .zIndex(if (owner == null) -1f else if (both || owner == over || to == null) 3f else 1.5f)
+            .zIndex(if (owner == null || shell.documentTop < 0) -1f else if (both || owner == over || to == null) 3f else 1.5f)
             .layout { measurable, constraints ->
-              val top = shell.documentTop
+              val top = shell.documentTop.coerceAtLeast(0)
               val placeable = measurable.measure(Constraints.fixed(constraints.maxWidth, (constraints.maxHeight - top - ime).coerceAtLeast(0)))
               layout(constraints.maxWidth, constraints.maxHeight) { placeable.place(0, top) }
             }
+            // A web view that has no frame of its page yet fills all it may draw on with its background: without
+            // this, the whole window, and the bar of the page with it.
+            .clipToBounds()
             .graphicsLayer {
               val f = nav.fraction.value
               translationX = when {

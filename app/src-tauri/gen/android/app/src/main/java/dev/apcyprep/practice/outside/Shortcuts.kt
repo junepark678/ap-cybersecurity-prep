@@ -5,13 +5,14 @@ import android.content.pm.ShortcutInfo
 import android.content.pm.ShortcutManager
 import android.graphics.drawable.Icon
 import dev.apcyprep.practice.R
+import dev.apcyprep.practice.shell.Last
 
 /** A long press on the app's icon shows two programs at most: launchers have room for four or five shortcuts. */
 private const val PROGRAMS = 2
 
 /** The launcher's shortcuts: Next up, the programs in use, Skills. They are dynamic, so that they follow the programs. */
 internal object Shortcuts {
-  fun show(context: Context, told: Told?) {
+  fun show(context: Context, told: Last?) {
     val manager = context.getSystemService(ShortcutManager::class.java) ?: return
     fun shortcut(id: String, label: String, icon: Int, entry: Entry, rank: Int) = ShortcutInfo.Builder(context, id)
       .setShortLabel(label).setIcon(Icon.createWithResource(context, icon)).setIntent(entry.intent(context)).setRank(rank).build()

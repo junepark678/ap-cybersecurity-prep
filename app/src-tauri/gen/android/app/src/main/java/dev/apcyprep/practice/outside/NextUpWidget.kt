@@ -15,6 +15,7 @@ import android.view.View
 import android.widget.RemoteViews
 import dev.apcyprep.practice.R
 import dev.apcyprep.practice.shell.Band
+import dev.apcyprep.practice.shell.Last
 
 /** From this width in dp a widget one row high has room for the word on its button, unless the text is much enlarged. */
 private const val WIDE = 270f
@@ -50,7 +51,7 @@ class NextUpWidget : AppWidgetProvider() {
       val alarms = context.getSystemService(AlarmManager::class.java)
       val due = PendingIntent.getBroadcast(context, 0, Intent(context, NextUpWidget::class.java).setAction(DUE), PendingIntent.FLAG_IMMUTABLE)
       val ids = manager.getAppWidgetIds(ComponentName(context, NextUpWidget::class.java))
-      val told = Outside.last(context)
+      val told = Last.read(context)
       val now = System.currentTimeMillis()
       val change = told?.nextDue(now)
       // It wakes nothing: a widget is looked at while the phone is awake, and the alarm comes as soon as it is.
@@ -65,7 +66,7 @@ class NextUpWidget : AppWidgetProvider() {
     }
 
     /** One layout for each size from which it fits, with the text as large as the system's setting makes it. */
-    private fun sizes(context: Context, told: Told?, now: Long): Map<SizeF, RemoteViews> {
+    private fun sizes(context: Context, told: Last?, now: Long): Map<SizeF, RemoteViews> {
       fun line(sp: Float, room: Float = 1.35f) = room * TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_SP, sp, context.resources.displayMetrics) / context.resources.displayMetrics.density
       return buildMap {
         // Of those that fit the launcher takes the nearest in size, so each height is there in both widths.
@@ -83,13 +84,13 @@ class NextUpWidget : AppWidgetProvider() {
       }
     }
 
-    private fun row(context: Context, told: Told?, now: Long, wide: Boolean, lines: Int) = views(context, R.layout.widget_row, told).apply {
+    private fun row(context: Context, told: Last?, now: Long, wide: Boolean, lines: Int) = views(context, R.layout.widget_row, told).apply {
       setInt(R.id.title, "setMaxLines", lines)
       say(R.id.support, told?.support(context, now))
       if (told == null || told.practice.next != null) setViewVisibility(if (wide) R.id.play else R.id.start, View.GONE) else setViewVisibility(R.id.play, View.GONE)
     }
 
-    private fun card(context: Context, told: Told?, now: Long, lines: Int) = views(context, R.layout.widget_card, told).apply {
+    private fun card(context: Context, told: Last?, now: Long, lines: Int) = views(context, R.layout.widget_card, told).apply {
       setInt(R.id.title, "setMaxLines", lines)
       say(R.id.support, told?.practice?.next?.program?.title)
       // It keeps its place beside the button.
@@ -97,7 +98,7 @@ class NextUpWidget : AppWidgetProvider() {
     }
 
     /** What both layouts have: the skill with its mark, and where a tap leads. */
-    private fun views(context: Context, layout: Int, told: Told?) = RemoteViews(context.packageName, layout).apply {
+    private fun views(context: Context, layout: Int, told: Last?) = RemoteViews(context.packageName, layout).apply {
       val next = told?.practice?.next
       setTextViewText(R.id.title, next?.title ?: context.getString(if (told == null) R.string.app_name else R.string.nothing_to_ask))
       setViewVisibility(R.id.mark, if (next == null) View.GONE else View.VISIBLE)

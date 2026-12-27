@@ -11,6 +11,7 @@ import android.content.Context
 import android.content.Intent
 import android.content.pm.PackageManager
 import dev.apcyprep.practice.R
+import dev.apcyprep.practice.shell.Last
 import java.time.LocalDate
 import java.time.LocalTime
 import java.time.ZonedDateTime
@@ -66,7 +67,7 @@ object Reminder {
 
   /** Says what comes next, unless something was answered today or there is nothing to ask. */
   fun show(context: Context) {
-    val told = Outside.last(context) ?: return
+    val told = Last.read(context) ?: return
     val next = told.practice.next ?: return
     if (told.practisedOn(LocalDate.now())) return
     val start = Entry.Start.pending(context)

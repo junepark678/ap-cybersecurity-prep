@@ -5,52 +5,34 @@ import android.content.Context
 import android.content.Intent
 import dev.apcyprep.practice.MainActivity
 import dev.apcyprep.practice.R
+import dev.apcyprep.practice.shell.Last
 import dev.apcyprep.practice.shell.Parts
-import dev.apcyprep.practice.shell.PracticePart
-import dev.apcyprep.practice.shell.wire
 import java.time.LocalDate
-import kotlinx.serialization.Serializable
 
-private const val KEPT = "outside"
-private const val LAST = "last"
+/** The skills that are due at `now`, however long ago the engine ran. */
+fun Last.due(now: Long): Int = practice.dates.count { it <= now }
 
-/** What the engine last said of Practice, and on which day (counted from 1970): `practice.today` is of that day. */
-@Serializable
-data class Told(val practice: PracticePart, val day: Long) {
-  /** The skills that are due at `now`, however long ago the engine ran. */
-  fun due(now: Long): Int = practice.dates.count { it <= now }
+/** When the next skill becomes due after `now`. */
+fun Last.nextDue(now: Long): Long? = practice.dates.firstOrNull { it > now }
 
-  /** When the next skill becomes due after `now`. */
-  fun nextDue(now: Long): Long? = practice.dates.firstOrNull { it > now }
+fun Last.practisedOn(today: LocalDate): Boolean = day == today.toEpochDay() && practice.today.answers > 0
 
-  fun practisedOn(today: LocalDate): Boolean = day == today.toEpochDay() && practice.today.answers > 0
+/** "6 due · Reading and Writing": what stands under the name of the next skill. */
+fun Last.support(context: Context, now: Long): String = listOfNotNull(dueWords(context, now), practice.next?.program?.title).joinToString(" · ")
 
-  /** "6 due · Reading and Writing": what stands under the name of the next skill. */
-  fun support(context: Context, now: Long): String = listOfNotNull(dueWords(context, now), practice.next?.program?.title).joinToString(" · ")
-
-  fun dueWords(context: Context, now: Long): String? = due(now).takeIf { it > 0 }?.let { context.resources.getQuantityString(R.plurals.due, it, it) }
-}
+fun Last.dueWords(context: Context, now: Long): String? = due(now).takeIf { it > 0 }?.let { context.resources.getQuantityString(R.plurals.due, it, it) }
 
 /**
  * What stands outside the app's window: the widget, the launcher shortcuts and the reminder (#711). They show the last
- * `practice` part, kept in the app's own storage, so that none of them needs the engine or a web view.
+ * `practice` part, which `Last` keeps in the app's own storage, so that none of them needs the engine or a web view.
  */
 object Outside {
   /** Keeps what the engine has just said, and draws the widget and the shortcuts again where something changed. */
   fun told(context: Context, parts: Parts) {
-    // Nothing is offered before the first run is over, and nothing after everything was reset.
-    val told = if (parts.onboarding != null) null else Told(parts.practice ?: return, LocalDate.now().toEpochDay())
-    val kept = context.getSharedPreferences(KEPT, Context.MODE_PRIVATE)
-    val text = told?.let { wire.encodeToString(Told.serializer(), it) }
-    if (kept.getString(LAST, null) == text) return
-    kept.edit().putString(LAST, text).apply()
+    if (!Last.keep(context, parts)) return
     NextUpWidget.show(context)
-    Shortcuts.show(context, told)
+    Shortcuts.show(context, Last.read(context))
   }
-
-  /** Null while the learner has not begun. */
-  fun last(context: Context): Told? = context.getSharedPreferences(KEPT, Context.MODE_PRIVATE).getString(LAST, null)
-    ?.let { runCatching { wire.decodeFromString(Told.serializer(), it) }.getOrNull() }
 }
 
 /** Where a tap outside the window leads. */
