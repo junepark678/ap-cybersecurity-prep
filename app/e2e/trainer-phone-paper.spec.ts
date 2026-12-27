@@ -525,6 +525,7 @@ test('on its side the phone has the question at the left and the paper at the ri
 
   // A lower screen, with the calculator on the paper: its rows give way, its keys are whole, and the row written in is in sight.
   await page.setViewportSize({ width: 919, height: 319 });
+  await moved(page);
   await page.locator('.Paper__tool').click();
   await moved(page);
   await type(page, ['3', 'enter', '4', 'enter', '5'], '.CalcKeys');
@@ -535,12 +536,13 @@ test('on its side the phone has the question at the left and the paper at the ri
   expect((await sheet()).height).toBeGreaterThanOrEqual(40);
   await page.locator('.Paper__tool').click();
   await expect(page.locator('.PaperCalc')).toHaveCount(0);
-  await page.setViewportSize({ width: 915, height: 412 });
 
   // Half a screen, upright.
   await page.setViewportSize({ width: 412, height: 430 });
   await expect(page.locator('html')).toHaveClass(/Phone--short/);
   await expect(page.locator('html')).not.toHaveClass(/Phone--beside/);
+  // The keys stand where the new room puts them before a finger looks for one.
+  await moved(page);
   expect((await sheet()).height).toBeGreaterThanOrEqual((await line()).height);
   expect((await line()).y).toBeGreaterThanOrEqual(0);
   await type(page, ['plus', '1']);

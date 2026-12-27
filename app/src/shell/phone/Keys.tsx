@@ -37,25 +37,26 @@ interface Pop { id: string; way: Way | 'all' }
 
 /**
  * How much larger than written the phone sets its letters: its web view enlarges the letters alone, and no length.
- * The keys and the lines of the paper grow with them, up to what fits a key.
+ * The keys and the lines of the paper grow with them, up to what fits a key. The box and what is in it are told, and
+ * told again when the phone's text size changes while the box stands: a letter that nobody sees is watched for that,
+ * since the window hears nothing of it.
  */
-export function textZoom(): number {
-  const probe = document.createElement('span');
-  Object.assign(probe.style, { position: 'absolute', visibility: 'hidden', fontSize: '20px', width: '1em' });
-  document.body.append(probe);
-  const { fontSize, width } = getComputedStyle(probe), by = parseFloat(fontSize) / parseFloat(width);
-  probe.remove();
-  return by > 0 && Number.isFinite(by) ? Math.round(by * 100) / 100 : 1;
-}
-/** Tells the box and what is in it. */
 export function useTextZoom(box: { current: HTMLElement | null }): void {
   useLayoutEffect(() => {
-    // The text size of the phone may change while the box stands: its window is measured anew then.
-    const tell = () => { box.current?.style.setProperty('--phone-zoom', String(textZoom())); };
+    const probe = document.createElement('span');
+    probe.textContent = '0';
+    probe.setAttribute('aria-hidden', 'true');
+    Object.assign(probe.style, { position: 'absolute', top: '0', left: '0', visibility: 'hidden', pointerEvents: 'none', fontSize: '20px', width: '1em', overflow: 'hidden' });
+    document.body.append(probe);
+    const tell = () => {
+      const { fontSize, width } = getComputedStyle(probe), by = parseFloat(fontSize) / parseFloat(width);
+      const zoom = String(by > 0 && Number.isFinite(by) ? Math.round(by * 100) / 100 : 1);
+      if (box.current && box.current.style.getPropertyValue('--phone-zoom') !== zoom) box.current.style.setProperty('--phone-zoom', zoom);
+    };
     tell();
-    window.addEventListener('resize', tell);
-    document.addEventListener('visibilitychange', tell);
-    return () => { window.removeEventListener('resize', tell); document.removeEventListener('visibilitychange', tell); };
+    const sizes = typeof ResizeObserver === 'undefined' ? null : new ResizeObserver(tell);
+    sizes?.observe(probe);
+    return () => { sizes?.disconnect(); probe.remove(); };
   }, []);
 }
 

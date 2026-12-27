@@ -569,8 +569,9 @@ the native bar: `app/src/shell/phone/paper/` and `Question.tsx`.
   `room.ts` tells the root: `--phone-height`, `Phone--short` (half a screen, or a phone on its side: lower keys) and
   `Phone--beside` (a phone on its side: question left, paper right). No style of the phone asks for a height or an
   orientation in a media query. On a short screen with the calculator on the paper, the calculator's rows give way
-  first, down to one, and then the paper's line; the keys are never cut. The keys measure the phone's text size
-  again when the window changes (`useTextZoom`).
+  first, down to one, and then the paper's line; the keys are never cut. The keys and the paper learn the
+  phone's text size as the page does, from a letter that nobody sees, and again when it changes while they stand
+  (`useTextZoom`): the window hears nothing of such a change.
 
 In a browser: `app/e2e/trainer-phone-paper.spec.ts`. Units: `paper/line.test.ts`, `set/notes.test.ts`,
 `paper/shared.test.ts`, `room.test.ts`.
