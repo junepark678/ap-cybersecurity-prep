@@ -119,7 +119,7 @@ function signsOf(node: MathNode, letters: Set<string>, numbers: Set<string>): vo
 /**
  * The question as one line. With formulas it begins with what is quickest to take: its letters that have no key
  * (`onKeys` are the ones that have), then its numbers of two digits and more, then the formulas, each once, in the
- * order they come. Without a formula it is its words with the numbers in them. Tables, figures and diagrams are not
+ * order they come. Without a formula it is those numbers and then its words with the numbers in them. Tables, figures and diagrams are not
  * in it: the whole question shows them.
  */
 export function givens(stem: readonly Block[], onKeys: ReadonlySet<string>): Given[] {
@@ -164,7 +164,14 @@ export function givens(stem: readonly Block[], onKeys: ReadonlySet<string>): Giv
     at = found.index + number.length;
   }
   if (at < text.length) parts.push({ kind: 'words', text: text.slice(at) });
-  return parts;
+  // Its numbers of two digits and more stand first here too, each once: the words run on past the screen's edge.
+  const first: Given[] = [], had = new Set<string>();
+  for (const part of parts) {
+    if (part.kind !== 'number' || part.line.length < 2 || had.has(part.text) || first.length >= NUMBERS) continue;
+    had.add(part.text);
+    first.push(part);
+  }
+  return [...first, ...parts];
 }
 
 /** What `same` copies into the first line of a paper: the last formula of the question that the keys can write. */

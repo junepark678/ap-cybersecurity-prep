@@ -326,7 +326,9 @@ export function bracket(line: Line): Line {
   let open = 0;
   for (const token of line) open += token === '(' ? 1 : token === ')' ? -1 : 0;
   const end = last(line);
-  return [...line, open > 0 && end !== '(' && !isOperator(end) && !named(line) ? ')' : '('];
+  // What waits for something to stand after it (a sign, a root, a fraction's line, a raised place) is given a parenthesis to open.
+  const waits = isOperator(end) || end === ROOT || end === OVER || end === UP || end === DOWN;
+  return [...line, open > 0 && end !== '(' && !waits && !named(line) ? ')' : '('];
 }
 
 /** Whether it stands taller than a letter: a fraction, a sum's sign, a table, or something that holds one. */

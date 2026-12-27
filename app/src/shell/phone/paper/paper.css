@@ -74,6 +74,8 @@ button.PaperPiece:active { background: var(--md-surface-container-highest); colo
   flex: none; display: grid; place-items: center; width: 40px; height: 100%; margin: 0; padding: 0; border: 0; background: none; color: var(--md-on-surface-variant);
 }
 .PaperGiven__whole { width: 32px; }
+/* The way to the whole question stays where it is while a long line is moved under it. */
+.PaperGiven__whole { position: sticky; left: var(--phone-inset-left, 0px); z-index: 1; background: var(--md-surface); box-shadow: -4px 0 0 var(--md-surface); }
 .PaperGiven__whole .Icon, .Paper__tool .Icon { width: 22px; height: 22px; }
 .Paper__tool { margin-right: var(--phone-inset-right, 0px); }
 .PaperGiven__words { flex: none; }

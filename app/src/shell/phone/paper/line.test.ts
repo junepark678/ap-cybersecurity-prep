@@ -98,6 +98,10 @@ describe('the keys', () => {
     expect(bracket(keys('2'))).toEqual(keys('2 ('));
     expect(bracket(keys('2 ( x + 1'))).toEqual(keys('2 ( x + 1 )'));
     expect(bracket(keys('2 ( x +'))).toEqual(keys('2 ( x + ('));
+    // After a root, a fraction's line and a raised place too: they wait for what stands there.
+    expect(bracket(keys('( 4 ± √'))).toEqual(keys('( 4 ± √ ('));
+    expect(bracket(keys('( 1 /'))).toEqual(keys('( 1 / ('));
+    expect(bracket(keys('( x ^'))).toEqual(keys('( x ^ ('));
   });
 
   it('open a parenthesis after the name of a function, inside another one too', () => {
@@ -168,7 +172,7 @@ describe('what the question gives', () => {
     expect(tex('\\sqrt[3]{x}')).toBeNull();
   });
 
-  it('begins with the letters that have no key, then the numbers of two digits and more, then the formulas, each once; or it is the words with their numbers', () => {
+  it('begins with the letters that have no key, then the numbers of two digits and more, then the formulas, each once; without a formula, the numbers and then the words with their numbers', () => {
     const line = (parts: ReturnType<typeof givens>): string[] => parts.map(part => part.kind === 'number' ? `[${part.line.join('')}]` : part.kind === 'formula' && part.line ? shown(part.line) : part.kind === 'words' ? part.text : '');
     const stem = [{ type: 'paragraph', text: 'If \\(h(x) = f(g(x))\\), what is \\(h\'(2)\\)? Here \\(h(x) = f(g(x))\\).' }, { type: 'math-display', tex: 'y = 25' }];
     // Neither program has a key for h, f or g; both write y themselves.
@@ -181,7 +185,9 @@ describe('what the question gives', () => {
     const growth = [{ type: 'math-display', tex: 'P = 3e^{2t}' }];
     expect(line(givens(growth, ON_KEYS.bc)).slice(0, -1)).toEqual(['P', 't']);
     expect(line(givens(growth, ON_KEYS['sat-math'])).slice(0, -1)).toEqual(['P', 'e', 't']);
-    expect(line(givens([{ type: 'paragraph', text: 'A mover charges $45 plus $0.30 a mile. Mia paid $1,072.' }], ON_KEYS['sat-math']))).toEqual(['A mover charges $', '[45]', ' plus $', '[0.30]', ' a mile. Mia paid $', '[1072]', '.']);
+    expect(line(givens([{ type: 'paragraph', text: 'A mover charges $45 plus $0.30 a mile. Mia paid $1,072.' }], ON_KEYS['sat-math']))).toEqual(['[45]', '[0.30]', '[1072]', 'A mover charges $', '[45]', ' plus $', '[0.30]', ' a mile. Mia paid $', '[1072]', '.']);
+    // One digit is a key away, and a number that is there twice stands first once.
+    expect(line(givens([{ type: 'paragraph', text: 'A stack of 3 cups is 14 centimeters tall, and one of 14 more is taller.' }], ON_KEYS['sat-math']))).toEqual(['[14]', 'A stack of ', '[3]', ' cups is ', '[14]', ' centimeters tall, and one of ', '[14]', ' more is taller.']);
   });
 
   it('gives each program its own three keys and every other key the same place', () => {

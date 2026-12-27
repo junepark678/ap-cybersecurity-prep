@@ -541,10 +541,10 @@ the native bar: `app/src/shell/phone/paper/` and `Question.tsx`.
   the icon opens the calculator over the question.
 - **The paper, from the bottom up.** The keys (`paper/keys.ts`: four rows of six, a flick for the signs around a key);
   the question as one line (`given.ts`: its lone letters that have no key, then its numbers of two digits and more,
-  then its formulas, or its words with their numbers; a tap writes one, a hold shows the whole question for as long
-  as the finger rests, the arrow opens the whole question low on the screen to be answered); the lines, the one
-  being written large. While the lines leave room, the question's words stand at the top as its page draws them,
-  whole or not at all.
+  then its formulas, or those numbers and its words with their numbers; a tap writes one, a hold shows the whole
+  question for as long as the finger rests, the arrow opens the whole question low on the screen to be answered and
+  stays in its place while the line is moved); the lines, the one being written large. While the lines leave room,
+  the question's words stand at the top as its page draws them, whole or not at all.
 - **Keys by program** (`paperKeys(program)`). The digits, the operators and the right-hand column stand in the same
   places in both. The three keys above the pencil are the program's: `x`, `e`, `∫` in Calculus (`y`, `u`, `dx`, `ln`,
   `π`, `d` and the bounds bar by a flick), and `x`, `y`, `<` in SAT Math (`x²`, `y²`, `π`, `|`, `≤`, `>`, `≥` by a
@@ -553,13 +553,14 @@ the native bar: `app/src/shell/phone/paper/` and `Question.tsx`.
   the usual ones first, without those that have a key; "ABC" turns them into capitals), and holding `=` puts
   `≤ ≥ ≠ ≈ < >` there. A tap writes one and the question's line is back; any key, or the same hold again, puts them
   away. A screen reader has a button for each on the key.
-- **Lines** are the paper's own model (`paper/line.ts`): the keys that were typed and the strokes that were drawn, in
-  order, read into the question's formula renderer. It is not the calculator's field: a line holds ink between typed
-  pieces, any sign, unfinished and wrong things, and is written from left to right with no caret to steer. The one
-  key for parentheses closes one that is open and holds something and opens one otherwise, and opens one after the
-  name of a function (`f(g(x))`); a flick from it writes the one or the other outright. A line with a fraction is
-  taller; parentheses around what is a letter high are drawn a letter high, as the question's are. A minus after
-  ink is set as a sign, close to what follows it: what the finger wrote cannot be told.
+- **Lines** are the paper's own model (`paper/line.ts`): the keys that were typed and the strokes that were drawn,
+  in order, read into the question's formula renderer. It is not the calculator's field: a line holds ink between
+  typed pieces, any sign, unfinished and wrong things, and is written from left to right with no caret to steer. The
+  one key for parentheses closes one that is open and holds something and opens one otherwise, and opens one after
+  the name of a function (`f(g(x))`) and after what waits for something (a sign, a root, a fraction's line, `^`); a
+  flick from it writes the one or the other outright. A line with a fraction is taller; parentheses around what is a
+  letter high are drawn a letter high, as the question's are. A minus after ink is set as a sign, close to what
+  follows it: what the finger wrote cannot be told.
 - **Ink** (`paper/Ink.tsx`): ✎ turns the paper into a place to write large with a finger. The ink shrinks onto the
   line after 620 ms, or 2,200 ms for a wide drawing. A stroke from the side of the screen is the system's.
 - **The calculator** (`paper/Calculator.tsx`) mounts `MathField`, `useLines`/`LineValue`, `CalculatorStore` and

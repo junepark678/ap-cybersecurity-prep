@@ -333,6 +333,18 @@ test('the question is a line over the keys: its formulas are written by a tap, h
   await chip.click();
   expect((await kept(page))[0].length).toBeGreaterThan(0);
 
+  // The way to the whole question stays in its place while a line that is longer than the screen is moved under it.
+  expect(await page.locator('.PaperGiven').evaluate(line => {
+    const box = line as HTMLElement, arrow = box.querySelector('.PaperGiven__whole')!;
+    box.style.maxWidth = '120px';
+    box.scrollLeft = 80;
+    const at = arrow.getBoundingClientRect(), from = box.getBoundingClientRect();
+    const top = document.elementFromPoint(at.left + at.width / 2, at.top + at.height / 2);
+    box.scrollLeft = 0;
+    box.style.maxWidth = '';
+    return { left: Math.round(at.left - from.left), onTop: arrow.contains(top) };
+  })).toEqual({ left: 4, onTop: true });
+
   // Held: the paper and the keys are out of the way for as long as the finger rests, and nothing is written.
   const written = await kept(page);
   await page.mouse.move(...await center(page, '.PaperGiven__chip'));
