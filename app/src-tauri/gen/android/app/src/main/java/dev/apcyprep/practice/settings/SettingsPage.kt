@@ -40,6 +40,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.unit.DpOffset
 import androidx.compose.ui.unit.dp
 import dev.apcyprep.practice.R
 import dev.apcyprep.practice.outside.ReminderRow
@@ -236,7 +237,8 @@ private fun PlacementRow(programs: List<SettingsPart.Placement>, onStart: (Strin
       stringResource(R.string.find_level), value = programs.singleOrNull()?.words(), enabled = programs.isNotEmpty(),
       onClick = { programs.singleOrNull()?.let { onStart(it.id) } ?: run { choosing = true } },
     )
-    DropdownMenu(choosing, onDismissRequest = { choosing = false }) {
+    // Under the words of the row, not against the side of the screen.
+    DropdownMenu(choosing, onDismissRequest = { choosing = false }, offset = DpOffset(16.dp, 0.dp)) {
       for (program in programs) DropdownMenuItem(
         text = {
           Column {
