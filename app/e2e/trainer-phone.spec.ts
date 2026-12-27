@@ -81,6 +81,7 @@ async function untilChoice(page: Page) {
   }
   throw new Error('no question with choices came');
 }
+const choice = (page: Page, at: number) => page.locator('.PhoneChoice').nth(at);
 
 test.beforeEach(restart);
 
@@ -225,6 +226,47 @@ test('a question that is pulled away while storage is slow goes on once, and no 
   await expect(verdict(page)).toHaveCount(0);
   await expect.poll(() => stem(page)).not.toBe(second);
   expect(await own(page, 'answer')).toHaveLength(2);
+});
+
+test('each choice has its letter in its circle, A to D by its place: said first, filled when chosen, and after the check the tick or the cross stands there', async ({ page, appUrl }) => {
+  await phone(page, appUrl);
+  await start(page);
+  await untilChoice(page);
+  const radios = page.getByRole('radio'), marks = page.locator('.PhoneChoice__mark');
+
+  // A to D by the place on the screen, in the circle and as the first thing a screen reader says.
+  await expect(marks).toHaveText(['A', 'B', 'C', 'D']);
+  for (const [at, letter] of ['A', 'B', 'C', 'D'].entries()) await expect(radios.nth(at)).toHaveAccessibleName(new RegExp(`^${letter} \\S`));
+  const look = (at: number) => marks.nth(at).evaluate(circle => {
+    const box = circle.getBoundingClientRect(), { fontSize, fontWeight, backgroundColor } = getComputedStyle(circle), probe = document.createElement('i');
+    probe.style.color = 'var(--md-primary)';
+    circle.append(probe);
+    const primary = getComputedStyle(probe).color;
+    probe.remove();
+    return { width: Math.round(box.width), height: Math.round(box.height), fontSize, fontWeight, filled: backgroundColor === primary };
+  });
+  expect(await look(0)).toEqual({ width: 28, height: 28, fontSize: '14px', fontWeight: '500', filled: false });
+  // The letter stands at the middle of its choice, whatever the choice holds: words, a formula or a figure.
+  const lines = await page.locator('.PhoneChoice').evaluateAll(all => all.map(choice => {
+    const circle = choice.querySelector('.PhoneChoice__mark')!.getBoundingClientRect(), held = choice.querySelector('.PhoneChoice__text')!.getBoundingClientRect();
+    return Math.abs(circle.top + circle.height / 2 - (held.top + held.height / 2));
+  }));
+  for (const off of lines) expect(off).toBeLessThanOrEqual(1);
+
+  // Chosen, the circle is filled with the primary colour and the letter stands in it.
+  await choice(page, 1).locator('.PhoneChoice__answer').click();
+  await expect(radios.nth(1)).toHaveAttribute('aria-checked', 'true');
+  await expect.poll(async () => (await look(1)).filled).toBe(true);
+  await expect(marks).toHaveText(['A', 'B', 'C', 'D']);
+  await page.waitForTimeout(SETTLED);
+
+  // After the check the tick and the cross take the letter's place; the other choices keep theirs.
+  await choice(page, 1).locator('.PhoneChoice__answer').click();
+  await expect(verdict(page)).toBeVisible();
+  await expect(page.locator('.PhoneChoice--right .PhoneChoice__mark .Icon--check')).toBeVisible();
+  await expect(page.locator('.PhoneChoice--right .PhoneChoice__mark')).toHaveText('');
+  await expect(page.locator('.PhoneChoice--wrong .PhoneChoice__mark')).toHaveText(Array(await page.locator('.PhoneChoice--wrong').count()).fill(''));
+  await expect(page.locator('.PhoneChoice:not(.PhoneChoice--right, .PhoneChoice--wrong) .PhoneChoice__mark').first()).toHaveText(/^[A-D]$/);
 });
 
 test('on a new phone the first run leads to a question of what was chosen, and no answer is written before one is given', async ({ page, appUrl }) => {

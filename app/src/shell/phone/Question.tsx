@@ -5,7 +5,7 @@
 // and a second tap just after the page changed does nothing.
 import { useEffect, useLayoutEffect, useRef, useState } from 'preact/hooks';
 import { Icon } from '../../components';
-import { Content as Drawn, numberProblem, optionOrder, Sentence, shortest, useEarly, useItem, useLate, useSetView, useSheet, type Items, type Owner } from '../../screens/trainer';
+import { choiceLetter, Content as Drawn, numberProblem, optionOrder, Sentence, shortest, useEarly, useItem, useLate, useSetView, useSheet, type Items, type Owner } from '../../screens/trainer';
 import { fill, trainerText } from '../../text/trainer';
 import { nextText } from '../../text/trainer-next';
 import { setText } from '../../text/trainer-set';
@@ -220,14 +220,16 @@ function Asked({ name, view, ending, moved, sets, nextUp, items, onPage, restore
       {item.passage ? <section class="PhoneDoc__passage" aria-label={setText.passage}><Content item={item} id="passage" blocks={item.passage} /></section> : null}
       <div class="PhoneDoc__stem"><Content item={item} id="stem" blocks={item.stem} /></div>
       {answer.kind === 'choice' ? <div class="PhoneChoices" role="radiogroup" aria-label={setText.choices} aria-readonly={locked ? 'true' : undefined}>
-        {order.map(option => {
+        {order.map((option, index) => {
           const chosen = option.id === selected, mark = given === undefined ? null : option.correct ? 'right' : chosen ? 'wrong' : null;
-          const scope = `${item.id}-option-${option.id}`, said = mark && chosen ? feedback : null;
+          const scope = `${item.id}-option-${option.id}`, said = mark && chosen ? feedback : null, letter = choiceLetter(index);
           return <div key={option.id} class={`PhoneChoice${chosen ? ' PhoneChoice--chosen' : ''}${mark ? ` PhoneChoice--${mark}` : ''}`} data-option={option.id} onClick={() => choose(option.id)}>
-            <div class="PhoneChoice__answer" role="radio" aria-checked={chosen} tabIndex={0} aria-labelledby={`${scope}--text`}
+            <div class="PhoneChoice__answer" role="radio" aria-checked={chosen} tabIndex={0} aria-labelledby={`${scope}--letter ${scope}--text`}
               aria-describedby={mark ? said ? `${scope}--said ${scope}--feedback` : `${scope}--said` : undefined}
               onKeyDown={event => { if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); if (!event.repeat) choose(option.id); } }}>
-              <span class="PhoneChoice__mark" aria-hidden="true">{mark === 'right' ? <Icon icon="check" /> : mark === 'wrong' ? <Icon icon="close" /> : null}</span>
+              {/* The letter by the place on the screen. A tick or a cross takes its place, and it is still said. */}
+              <span class="PhoneChoice__mark" aria-hidden="true">{mark === 'right' ? <Icon icon="check" /> : mark === 'wrong' ? <Icon icon="close" /> : letter}</span>
+              <span class="PhoneDoc__hidden" id={`${scope}--letter`}>{letter}</span>
               <div class="PhoneChoice__text" id={`${scope}--text`}><Content item={item} id={`option-${option.id}`} blocks={option.content} /></div>
             </div>
             {/* A tap on the button is a tap on its answer: one that follows the choosing at once is the same slip. */}
