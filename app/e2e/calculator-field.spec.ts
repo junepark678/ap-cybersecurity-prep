@@ -45,6 +45,11 @@ test.describe('calculator field', () => {
     await page.keyboard.type('xe^x');
     await expect(box(page)).toHaveValue('2 r a t e x');
     await expect(line(page, 1)).toHaveText('xe^x');
+    // x and y are never one name: this is a hyperbola.
+    await page.keyboard.press('Control+a');
+    await page.keyboard.type('xy=1');
+    await expect(box(page, 1)).toHaveValue('x y equals 1');
+    await expect(page.locator('.FieldLab__row').nth(1).locator('mi')).toHaveCount(2);
     // A fraction after a letter has no dot and no parentheses, and keeps its text.
     await expect(page.locator('.FieldLab__row').nth(2).locator('mo')).toHaveCount(0);
     await expect(line(page, 2)).toHaveText('x (1/2)');

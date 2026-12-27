@@ -89,6 +89,8 @@ describe('a line of text and its tree', () => {
     expect(print(read('x^rate').row).text).toBe('x^r ate');
     expect(read('1/g(2)', names).row).toHaveLength(1);
     expect(read('1/a(2)', names).row).toHaveLength(2);
+    // x and y are never one name, not even at the start of a row.
+    expect(kinds('xy = 1', namesOf(['xy = 1']))).toEqual([1, 1, 1, 1]);
     // A row's own name is known to it.
     expect(tokens(read('cd = cd').row, rowNames('cd = cd'))).toHaveLength(3);
   });
