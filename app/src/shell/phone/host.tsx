@@ -5,8 +5,8 @@ import { render } from 'preact';
 import { choiceNote, chooseAgain, chosenAt, createItems, createSheetMemory, emptyWords, keepChoice, nextSet, type Items } from '../../screens/trainer';
 import { checksNow } from '../../trainer/focus';
 import { hasPrefs, prefsChange } from '../../trainer/prefs';
-import type { Resumable, SetController } from '../../trainer/set';
-import type { LearnerState, NewEvent, OpenSet, Program, TrainerIndex } from '../../trainer/types';
+import type { Resumable, SetController, SetView } from '../../trainer/set';
+import type { LearnerState, NewEvent, OpenSet, Program, SetPlan, TrainerIndex } from '../../trainer/types';
 import { openPlacement } from '../placement';
 import type { TrainerBackend } from '../trainer-host';
 import { appVersion } from '../version';
@@ -33,8 +33,8 @@ const USUAL_MINUTES = 5;
 
 interface At { page: PhonePage; skill: string | null; serial: number; trap?: string | null; over?: boolean }
 /**
- * Kept on this phone: the set on the question page, where that is not Next up's. The system may close the app under
- * it, and the page then comes back with that set, and with what was entered in it.
+ * Kept on this phone: the set that the question page shows, where that is not Next up's. The system may close the app
+ * under it, and the page then comes back with that set, and with what was entered in it.
  */
 const SHOWN = 'apcy:phone-question';
 const shownNote = {
@@ -97,8 +97,8 @@ export function mountPhone(element: HTMLElement, shell: PhoneShell, open: () => 
   /** Where the question stood when a sheet took its place. */
   let scrolled: { key: string; top: number } | null = null;
   const sent = new Map<string, string>();
-  /** What the set that has just ended came to, found once for it. */
-  let summed: { set: string; part: SummaryPart } | null = null;
+  /** The set whose end was told, and what it came to, found once for it. Null: it has no page of its end. */
+  let summed: { set: string; part: SummaryPart | null } | null = null;
   const progress = createProgress(skill => backend!.pack(skill), publish);
   /** What the document does for the menu of its page. */
   const actions: Actions = { pass: null, asked: null };
@@ -111,17 +111,18 @@ export function mountPhone(element: HTMLElement, shell: PhoneShell, open: () => 
   let readFor = -1;
   /** The sheet whose page was just left, which stays in the web view while that page moves away. */
   let leaving: { sheet: At; timer: ReturnType<typeof setTimeout> } | null = null;
-  /** The set of a skill's page that gave way to Next up, or is over: the question page is Next up's again. */
-  let past: string | null = null;
-  /** The set that the question page shows, as the note has it: the one it showed when the app was last closed, until that was looked for. */
-  let shownSet = shownNote.read();
+  /**
+   * The set that the question page shows: one of a skill's page, the quick checks of a sheet, a focus session, a set of
+   * so many minutes. Null: the page is Next up's. Whatever puts a set on that page says so with `show`, and nothing
+   * else decides it: Start (`ask`), a skill's page and a sheet (`beginOwn`), and the app that comes back (`putBack`).
+   * At first it is what the note has: the set that the page showed when the app was last closed.
+   */
+  let onPage = shownNote.read();
   let looked = false;
   /** The system had closed the app under the page that it opens with. */
   let restored = false;
   /** Start found nothing to ask, and the question page that it led to is being left: it shows no question. */
   let blank = false;
-  /** The set of Next up that ended when a length in minutes was chosen over it. It has no page of its end. */
-  let lengthEnded: string | null = null;
   /** The question whose answer, given in a set of its own, Next up has looked again after. */
   let looksAfter: string | null = null;
 
@@ -141,14 +142,21 @@ export function mountPhone(element: HTMLElement, shell: PhoneShell, open: () => 
     return { index, state: folded.state, lines: backend.log.lines(), now: backend.clock() };
   }
   const nextOn = (): boolean => !!backend?.next?.device.on();
+  /** A set that was begun on its own, as a skill's page, a sheet and a focus session do. Start and Next up begin `quick` ones. */
+  const own = ({ mode }: SetPlan): boolean => mode !== 'quick' && mode !== 'placement';
   /**
-   * A set that was begun on its own, as a skill's page, a sheet and a focus session do. Until it is over the question
-   * page shows it, also where Next up is on. The set that finds the level has its own way (`placing`).
+   * Such a set has the question page, also where Next up is on, until it is over or Start has opened the question of
+   * Next up. The set that finds the level has its own way (`placing`).
    */
   const apart = (): boolean => {
     const view = backend?.sets?.view();
-    return !!view && view.phase !== 'idle' && view.plan.mode !== 'quick' && view.plan.mode !== 'placement' && view.plan.set !== past;
+    return !!view && view.phase !== 'idle' && own(view.plan) && view.plan.set === onPage;
   };
+  /** Says which set the question page shows from now on: the one that `sets` runs, or with null Next up's. */
+  function show(sets: SetController | null) {
+    const view = sets?.view(), set = view && view.phase !== 'idle' && view.phase !== 'ended' ? view.plan.set : null;
+    if (set !== onPage) shownNote.write(onPage = set);
+  }
   /** Whether a focus session on that skill was left open on this device. Start with Next up on leaves it be, and its first answer ends it. */
   const sessionOn = ({ state }: Learner, skill: string): boolean => {
     const open = state.openSets.get(backend!.log.dev);
@@ -184,31 +192,39 @@ export function mountPhone(element: HTMLElement, shell: PhoneShell, open: () => 
     return kept?.plan.set === view.plan.set ? kept : { plan: view.plan, done: [], lastT: Infinity };
   }
   /**
-   * The set left open that Start goes on with, a focus session too (#708). Not after something else was chosen, unless
-   * it holds what was entered.
+   * What Start opens. It is said here alone, from what is kept: the set that is open on this device, what was entered
+   * in it, and what was chosen since. The card of Practice names it (`nextSkill`), Start opens it (`ask`), and the app
+   * that starts again puts the open set back so that it can be said (`putBack`).
+   *  - `level`: the set that finds the level goes on.
+   *  - `open`: the open set goes on, a focus session too (#708). What was entered is never left by Start: its set goes
+   *    on whatever was chosen since, with Next up on as well, and gives way at the Start after. Without an entry it
+   *    goes on where Next up is off and nothing else was chosen (`passedBy`).
+   *  - `next`: the question of Next up. Its first answer ends a set that was left open.
+   *  - `new`: a set of what is chosen begins.
+   *  - null: nothing can be asked, as with every program off, and nothing was entered. Practice says so, and Start
+   *    opens no question, also not the one that was open before.
+   * `other`: what is practised was chosen with this tap, and an open set of something else gives way to it.
    */
-  function openSet(known: Learner): OpenSet | null {
-    const open = nextOn() ? null : openNow(known);
-    return open && !(passedBy(known, open) && !entered(backend!.sets!)) ? open : null;
-  }
-  /** With Next up on, a set of a skill's page keeps the question page at Start while it holds what was entered. */
-  const held = (): boolean => nextOn() && apart() && entered(backend!.sets!);
-  /**
-   * Nothing can be asked, as with every program off: Practice says so, and Start opens no question, also not the one
-   * that was open before. What was entered still has its question.
-   */
-  const nothing = (known: Learner): boolean => {
+  function opens(known: Learner, other = false): 'level' | 'open' | 'next' | 'new' | null {
     const { sets, next } = backend!;
-    return !!sets && !sets.ahead(choiceOf(known)) && !entered(nextOn() && !levelNow() && !held() ? next!.up.sets : sets);
-  };
+    if (!sets) return null;
+    const level = !!levelNow(), open = level ? null : openNow(known);
+    // Where Next up is on, a set of Start is its own.
+    const mine = !!open && (!nextOn() || own(open.plan));
+    if ((level || mine) && entered(sets)) return level ? 'level' : 'open';
+    if (!sets.ahead(choiceOf(known)) && !(nextOn() && !level && entered(next!.up.sets))) return null;
+    if (level && !other) return 'level';
+    if (nextOn()) return 'next';
+    return open && !other && !passedBy(known, open) ? 'open' : 'new';
+  }
 
   /**
    * The skill that Start begins with. Start does what the page shows: the card of Practice names this skill, and so do
    * the widget, the shortcuts and the reminder. `ask` opens the question that is found here, and the two are kept alike.
    */
-  function nextSkill(known: Learner): string | null {
+  function nextSkill(known: Learner, way = opens(known)): string | null {
     const { sets, next } = backend!;
-    if (!sets || nothing(known)) return null;
+    if (!sets || !way) return null;
     /** What a set of this choice would begin with. */
     const first = () => sets.ahead(choiceOf(known))?.skill ?? null;
     /** Where `of` goes on: at its question, or after the answer that is kept. `over`: what Start begins when it has no more. */
@@ -217,17 +233,17 @@ export function mountPhone(element: HTMLElement, shell: PhoneShell, open: () => 
       if (view.phase === 'question' || view.phase === 'checked') return view.phase === 'question' || view.saved !== 'saved' ? view.pick.skill : of.ahead()?.skill ?? over();
       return view.phase === 'reading' ? view.skill : view.phase === 'spare' || view.phase === 'timeup' ? view.plan.skills[0] ?? over() : undefined;
     };
-    if (nextOn() && !levelNow() && !held()) {
-      const up = next!.up.sets, view = up.view(), own = sets.view();
-      // No question of Next up waits yet under the set that has the page, and what it shows is that set.
-      if (view.phase !== 'idle' && view.phase !== 'ended' && own.phase !== 'idle' && own.phase !== 'ended' && view.plan.set === own.plan.set && apart()) return first();
+    if (way === 'new') return first();
+    if (way === 'next') {
+      const up = next!.up.sets, view = up.view(), under = sets.view();
+      // No question of Next up waits yet over a set of a skill's page, and what it shows is that set.
+      if (view.phase !== 'idle' && view.phase !== 'ended' && under.phase !== 'idle' && under.phase !== 'ended' && view.plan.set === under.plan.set && own(under.plan)) return first();
       const found = from(up, () => null);
       // Its question is not there yet, or could not be opened.
       return found === undefined ? first() : found;
     }
-    // The set that finds the level, one that holds what was entered, or the one that was left open and is gone on with.
-    const open = openSet(known);
-    if (!levelNow() && !nextOn() && !open) return first();
+    // The set that finds the level, or the one that is open and is gone on with.
+    const open = way === 'open' ? openNow(known) : null;
     return from(sets, first) ?? (open && open === resumable ? resumable.coming?.skill : null) ?? open?.plan.skills[0] ?? first();
   }
 
@@ -254,13 +270,22 @@ export function mountPhone(element: HTMLElement, shell: PhoneShell, open: () => 
    * came to. Next up has no end. A set of a skill's page has one also where Next up is on (#708).
    * The set that finds the level has its own page (#707).
    */
-  function summaryNow(known: Learner): SummaryPart | null {
+  function summaryNow(): SummaryPart | null {
     const view = backend!.sets?.view();
-    if (view?.phase !== 'ended' || view.saved !== 'saved' || !view.answers.length || view.plan.mode === 'placement' || (nextOn() && view.plan.mode === 'quick')) return null;
-    // What Next up asked is no set to the learner: a length that was chosen over it ended it without a word.
-    if (view.plan.set === lengthEnded) return null;
-    if (summed?.set !== view.plan.set) summed = { set: view.plan.set, part: summaryPart(known, backend!.fold, view) };
-    return summed.part;
+    return view?.phase === 'ended' && summed?.set === view.plan.set ? summed.part : null;
+  }
+  /**
+   * The set on the question page is over, and its end is kept: once for each set, the page gives way to what it came
+   * to, or is left with nothing to show. Next up goes on by itself, and what it asked is no set to the learner. A set
+   * that ends while another is being begun gives way to that one.
+   */
+  function ended(known: Learner | null, view: Extract<SetView, { phase: 'ended' }>) {
+    const { plan, answers } = view;
+    summed = { set: plan.set, part: known && answers.length && plan.mode !== 'placement' ? summaryPart(known, backend!.fold, view) : null };
+    show(null);
+    if (at.page === 'question' && !starting) signal({ type: summed.part ? 'ended' : 'leave' });
+    // Next up is on again, and has its next question ready.
+    if (nextOn()) void prepare();
   }
 
   // ---- What the phone is told -------------------------------------------------------------------------------------------
@@ -272,11 +297,12 @@ export function mountPhone(element: HTMLElement, shell: PhoneShell, open: () => 
     const parts: Sent = {
       onboarding: beginning || isNewcomer(known) ? onboardingPart(known, backend!.sync ?? null, beginning) : null,
       question: questionNow(known),
-      summary: summaryNow(known),
+      summary: summaryNow(),
     };
-    if (ready) parts.practice = practicePart(known, {
-      next: nextSkill(known), open: !nothing(known) && (!!levelNow() || held() || !!openSet(known)), length: nextOn() ? 0 : minutesOf(known.state), choice: choiceOf(known),
-    });
+    if (ready) {
+      const way = opens(known);
+      parts.practice = practicePart(known, { next: nextSkill(known, way), open: way === 'level' || way === 'open', length: nextOn() ? 0 : minutesOf(known.state), choice: choiceOf(known) });
+    }
     if (at.page === 'skills' || at.page === 'skill') parts.skills = skillsPart(known, choiceOf(known));
     if (at.page === 'skill' && at.skill) parts.skill = skillPart(known, at.skill, sessionOn(known, at.skill));
     if (at.page === 'progress') parts.progress = progress.part(known);
@@ -294,7 +320,6 @@ export function mountPhone(element: HTMLElement, shell: PhoneShell, open: () => 
 
   function flush() {
     queued = false;
-    if (looked) keepShown();
     draw();
     if (drawnFor !== at.serial && settled()) {
       const { serial } = at;
@@ -320,26 +345,22 @@ export function mountPhone(element: HTMLElement, shell: PhoneShell, open: () => 
       requestAnimationFrame(() => requestAnimationFrame(() => signal({ type: 'drawn' })));
     }
   }
-  /** Keeps which set is on the question page, or under a sheet that is read over it. Next up keeps its own question. */
-  function keepShown() {
-    const view = onQuestion() ? running()?.view() : null;
-    const set = view && view.phase !== 'idle' && view.phase !== 'ended' && !asksNext() ? view.plan.set : null;
-    if (set !== shownSet) shownNote.write(shownSet = set);
-  }
   /**
-   * The app starts on the question page. After the system has closed it there, the set that was on the page is on it
-   * again, before Next up looks for a question of its own. A page whose set is over is left: it never stands empty.
-   * Opened anew, the app begins as Start does: the page is Next up's, and the set keeps it only with what was entered.
+   * The app has started, and the set that is open on this device is looked at once. With Next up on, a set of a skill's
+   * page is put back wherever the app starts: what was entered in it is then there, and Start goes on with it (`opens`).
+   * It has the question page again where the system had closed the app under it, there or on a sheet that was read
+   * over it, and where it holds what was entered. Otherwise the page is Next up's, as after a Start, and the set waits
+   * out of sight. With Next up off, the set that the page showed is on it again, and a page whose set is over
+   * meanwhile is left: it never stands empty.
    */
   async function putBack({ state }: Learner) {
-    const { sets, log } = backend!, set = shownSet;
-    if (!set || !onQuestion()) return;
-    if (state.openSets.get(log.dev)?.plan.set === set && await sets!.resume()) {
-      if (!restored && nextOn() && !entered(sets!)) {
-        past = set;
-        void sets!.setHidden(true);
-      }
-    } else if (!nextOn() && at.page === 'question' && sets!.view().phase === 'idle') signal({ type: 'leave' });
+    const { sets, log } = backend!, open = state.openSets.get(log.dev), noted = onPage;
+    const was = !!open && open.plan.set === noted, back = restored && onQuestion();
+    const put = !!open && (nextOn() ? own(open.plan) : was && onQuestion()) && await sets!.resume();
+    if (put && (!nextOn() || (back && was) || entered(sets!))) return show(sets!);
+    show(null);
+    if (put) void sets!.setHidden(true);
+    else if (back && noted && !nextOn() && at.page === 'question' && sets!.view().phase === 'idle') signal({ type: 'leave' });
   }
   /** Sends what has changed, once for everything that changes in one go. */
   function publish() {
@@ -430,33 +451,28 @@ export function mountPhone(element: HTMLElement, shell: PhoneShell, open: () => 
    * set of something else gives way to it, as it does after `practise` (`passedBy`). Rejects when nothing could be asked.
    */
   async function ask(known: Learner, other = false) {
-    const next = backend!.next!, sets = backend!.sets!, level = levelNow();
-    if (!level) placing = false;
+    const next = backend!.next!, sets = backend!.sets!;
+    if (!levelNow()) placing = false;
     // An answer that could not be saved is tried once more first: nothing starts over it.
     await running()!.retry();
-    if (level) {
-      // The set that finds the level goes on, and ends with its last answer.
-      if (!other || entered(sets)) {
+    if (levelNow()) {
+      placing = opens(known, other) === 'level';
+      if (placing) {
+        // The set that finds the level goes on, and ends with its last answer.
         if (answered(sets)) await sets.next();
         if (sets.view().phase !== 'ended') return endPlacement();
         // That answer was its last, and was given before: Start begins what comes after it.
         placing = false;
-      } else {
-        placing = false;
-        await sets.end();
-      }
+      } else await sets.end();
     }
     if (nextOn()) {
       // A set of a skill's page goes on while it holds what was entered, or an answer that is not saved: the notice of
       // that answer stays with it. Next up has the question page at the Start after.
-      if (apart() && entered(sets)) return;
-      // Without either, a set that was left open gives way: Next up ends it with its first answer.
-      const left = sets.view();
-      if (left.phase !== 'idle') {
-        past = left.plan.set;
-        // It waits out of sight from here, whatever page this came from: the time of Next up's question is not its own.
-        void sets.setHidden(true);
-      }
+      if (opens(known, other) === 'open') return show(sets);
+      // Without either, a set that was left open gives way: Next up ends it with its first answer. It waits out of
+      // sight from here, whatever page this came from: the time of Next up's question is not its own.
+      if (sets.view().phase !== 'idle') void sets.setHidden(true);
+      show(null);
       await next.up.open(choiceOf(known));
       if (answered(next.up.sets)) await next.up.sets.next();
       // Who begins with it need not be told later that it is on.
@@ -469,8 +485,8 @@ export function mountPhone(element: HTMLElement, shell: PhoneShell, open: () => 
     // A set that cannot be put back now is left as it is. One whose time was up has ended, and the next one begins.
     if (left && !goes && sets.view().phase !== 'ended') throw new Error('the set was not resumed');
     // What was entered in the open set is not lost to the new choice: that set goes on, and gives way at the Start after.
-    if (goes && (!(other || passedBy(known, left)) || entered(sets))) return;
-    if (!await sets.start(choiceOf(known))) throw new Error('no set was started');
+    if (!(goes && opens(known, other) === 'open') && !await sets.start(choiceOf(known))) throw new Error('no set was started');
+    show(sets);
   }
   /** The phone has gone back from the question page after a set did not start: "Try again" leads to the question it begins. */
   function lead() {
@@ -499,7 +515,7 @@ export function mountPhone(element: HTMLElement, shell: PhoneShell, open: () => 
     await starts(async () => {
       // An answer that could not be saved is tried once more first, as `ask` does: it is what was entered.
       await running()!.retry();
-      blank = nothing(learner() ?? known);
+      blank = !opens(learner() ?? known, other);
       if (!blank) await ask(known, other);
       // Nothing to ask: the page that Start led to is left, and Practice says so.
       const now = learner();
@@ -580,8 +596,9 @@ export function mountPhone(element: HTMLElement, shell: PhoneShell, open: () => 
     publish();
     try {
       if (!await work(known, backend.sets)) throw new Error('no set was started');
-      // It took the place of the set that finds the level, if that was open.
+      // It took the place of the set that finds the level, if that was open, and has the question page.
       placing = false;
+      show(backend.sets);
       // The question of Next up waits under it from now on: it is what the card names, and what Start opens.
       const now = learner();
       if (nextOn() && now) void openNext(now).then(() => { clock(); publish(); }, () => {});
@@ -624,7 +641,8 @@ export function mountPhone(element: HTMLElement, shell: PhoneShell, open: () => 
         // its end counts the answers of that set alone.
         const view = sets.view();
         if (closed === 'set' && view.phase !== 'idle' && view.phase !== 'ended' && view.plan.mode === 'quick' && !entered(sets)) {
-          lengthEnded = past = view.plan.set;
+          // What Next up asked is no set to the learner: it ends without a page of its end.
+          summed = { set: view.plan.set, part: null };
           await sets.end();
         }
       }
@@ -710,8 +728,6 @@ export function mountPhone(element: HTMLElement, shell: PhoneShell, open: () => 
       case 'drill': return void beginOwn((now, sets) => drill(now, sets, intent.skill));
       case 'focus': {
         const { skill, minutes } = intent;
-        // The one that is gone on with is the question page's again, also after Start had left it for Next up.
-        if (minutes === null && past === known.state.openSets.get(backend!.log.dev)?.plan.set) past = null;
         return void beginOwn((now, sets) => minutes === null ? focusOn(sets, skill) : focus(now, sets, backend!.pack, skill, minutes));
       }
       case 'clock': return void backend!.sets?.showClock(intent.shown).then(publish);
@@ -756,15 +772,8 @@ export function mountPhone(element: HTMLElement, shell: PhoneShell, open: () => 
           if (!starting && !beginning) endPlacement();
           return publish();
         }
-        // A set of so many minutes is over, or one of a skill's page: its page gives way to what it came to, or has nothing
-        // left to show. Next up goes on by itself. A set that ends while another is being begun gives way to that one.
-        if (view.phase === 'ended' && view.saved === 'saved' && view.plan.set !== past && (!nextOn() || view.plan.mode !== 'quick')) {
-          past = view.plan.set;
-          const known = learner();
-          if (at.page === 'question' && !starting) signal({ type: known && summaryNow(known) ? 'ended' : 'leave' });
-          // Next up is on again, and has its next question ready.
-          if (nextOn()) void prepare();
-        }
+        // A set of so many minutes is over, or one of a skill's page.
+        if (view.phase === 'ended' && view.saved === 'saved' && view.plan.set !== summed?.set && (!nextOn() || view.plan.mode !== 'quick')) ended(learner(), view);
         publish();
       });
       void prepare().then(() => { for (const intent of waiting.splice(0)) act(intent); });

@@ -5,7 +5,7 @@
 import { describe, expect, it, vi } from 'vitest';
 import type { Program } from '../../trainer/types';
 import type { Length } from './contract';
-import { begun, device, drillOn, eachTest, index, phone, settle, SKILL, time, type Phone } from './driver';
+import { asked as shownIn, begun, device, drillOn, eachTest, index, phone, settle, SKILL, time, type Phone } from './driver';
 
 eachTest();
 
@@ -295,6 +295,47 @@ describe('a set of its own on the question page', () => {
     app.send({ type: 'start' });
     app.at('question');
     await vi.waitFor(() => { expect(app.parts.question).toMatchObject({ own: false }); });
+  });
+
+  it('has the page again when the quick checks of a sheet are opened once more after Start had left them for Next up', async () => {
+    const app = await begun();
+    const waiting = shownIn(app.up.view());
+    /** From Practice to the sheet of the skill, and to its quick checks on the question page. */
+    const checks = async () => {
+      app.at('skills');
+      app.at('skill', SKILL);
+      app.at('sheet', SKILL);
+      await vi.waitFor(() => { expect(app.root.querySelector('.PhoneDoc__end .PhoneButton')).toBeTruthy(); });
+      const before = app.signals.length;
+      app.tap('.PhoneDoc__end .PhoneButton');
+      await vi.waitFor(() => { expect(app.signals.slice(before)).toContainEqual({ type: 'open', page: 'question' }); });
+      app.at('question');
+      await settle();
+    };
+    app.at('practice');
+    await settle();
+    await checks();
+    const first = shownIn(app.sets.view());
+    expect(app.parts.question).toMatchObject({ skill: { id: SKILL }, own: true });
+    // Left without an answer: Start opens the question of Next up, and the checks stay open under it.
+    app.at('sheet', SKILL);
+    app.at('skill', SKILL);
+    app.at('skills');
+    app.at('practice');
+    await settle();
+    app.send({ type: 'start' });
+    app.at('question');
+    await vi.waitFor(() => { expect(app.parts.question).toMatchObject({ own: false, skill: { id: waiting.pick.skill } }); });
+    // Opened again from the sheet, they are what the page shows, and "I don't know" is an answer to them.
+    app.at('practice');
+    await settle();
+    await checks();
+    expect(app.sets.view()).toMatchObject({ phase: 'question', plan: first.plan, pick: first.pick });
+    expect(app.parts.question).toMatchObject({ skill: { id: SKILL }, own: true });
+    app.send({ type: 'pass' });
+    await settle();
+    expect(app.log('answer')).toMatchObject([{ set: first.plan.set, item: first.pick.item, ok: false }]);
+    expect(app.log('set_end').filter(({ reason }) => reason === 'left')).toEqual([]);
   });
 });
 

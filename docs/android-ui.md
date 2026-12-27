@@ -186,13 +186,22 @@ for the arrow and a `BackHandler` for the button and the gesture, as
 - After the system has closed the app: the stack as it was (`Shell.save`),
   and the shell says `restored`. The
   engine starts anew, and puts the set back that was on the question page, or
-  under a sheet read over it, with what was entered: `host.tsx` keeps that
-  set's id in the web view's storage (`apcy:phone-question`) while the page
-  shows a set that is not Next up's. Next up keeps its own question. A page
-  whose set is over meanwhile is left with `leave`. Without `restored` the
-  app was opened anew, which is a Start: the page is Next up's, and that set
-  keeps it only while it holds what was entered or an answer that is not
-  saved.
+  under a sheet read over it, with what was entered: `host.tsx` keeps the id
+  of the set that the question page shows in the web view's storage
+  (`apcy:phone-question`) where that is not Next up's. Next up keeps its own
+  question. A page whose set is over meanwhile is left with `leave`. Without
+  `restored` the app was opened anew, which is a Start: the page is Next
+  up's, and that set keeps it only while it holds what was entered or an
+  answer that is not saved.
+- What Start opens is said in one place, `opens` in `host.tsx`, from what is
+  kept: the set that is open on the phone, what was entered in it, and what
+  was chosen since. The card of Practice names it and Start opens it. So
+  that it can be said on whatever page the app starts, a set of a skill's
+  page is put back in the engine at the start (`putBack`): one that holds
+  what was entered is what Start goes on with, also after the app was closed
+  on Practice. Which set the question page shows is one note (`onPage`),
+  set by whatever puts a set there: Start, a skill's page, a sheet's quick
+  checks, and the app that comes back.
 - After the renderer of the web view is gone, crashed or taken by the system
   for its memory: Wry's client does not answer that, which would end the app,
   so `EngineClient` stands in front of it (`MainActivity.setContentView`).

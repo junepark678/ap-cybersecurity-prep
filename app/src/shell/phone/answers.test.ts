@@ -158,7 +158,8 @@ describe('after the system has closed the app', () => {
     await vi.waitFor(() => { expect(app.up.view()).toMatchObject({ phase: 'question', plan: { mode: 'quick' }, pick: first.pick }); });
     await vi.waitFor(() => { expect(app.parts.question?.skill.id).toBe(first.pick.skill); });
     // The set of the skill's page is still open on the phone, and is not what the page shows.
-    expect(app.sets.view().phase).toBe('idle');
+    expect(app.parts.question).toMatchObject({ own: false });
+    expect(app.root.querySelector('.PhoneDoc__stem')?.textContent).toBe(before.root.querySelector('.PhoneDoc__stem')?.textContent);
     expect(app.log('set_end')).toEqual([]);
     expect(app.log('set_start')).toMatchObject([{ set: drill.plan.set }]);
   });
@@ -212,6 +213,55 @@ describe('the question of Next up that waits under a set of a skill\'s page', ()
     await vi.waitFor(() => { expect(app.sets.view()).toMatchObject({ phase: 'question', plan: drill.plan, pick: drill.pick }); });
     await vi.waitFor(() => { expect(app.parts.question?.skill.id).toBe(SKILL); });
     expect(app.up.view()).toMatchObject({ phase: 'question', plan: waits.plan, pick: waits.pick });
+  });
+});
+
+describe('started again on Practice, whether the system had closed the app or the learner', () => {
+  const draft = (app: Phone) => JSON.parse(app.native.store.files.get('trainer/draft.json')!) as { item: string; given: string };
+  it.each([true, false])('goes on at Start with the set of a skill\'s page that holds what was entered (restored: %s)', async restored => {
+    const before = await drilling();
+    const first = asked(before.sets.view());
+    before.tap('[data-option="a"]');
+    await settle();
+    before.at('skill', SKILL);
+    before.at('skills');
+    before.at('practice');
+    await settle();
+    expect(before.parts.practice).toMatchObject({ open: true, next: { id: SKILL } });
+    before.root.remove();
+    time.now += 45_000;
+    const app = await phone(before.native, 'practice', restored);
+    // The card names the set with the entry, and Start opens it.
+    await vi.waitFor(() => { expect(app.parts.practice).toMatchObject({ open: true, next: { id: SKILL } }); });
+    app.send({ type: 'start' });
+    app.at('question');
+    await settle(25);
+    expect(app.parts.question).toMatchObject({ own: true, skill: { id: SKILL } });
+    expect(app.sets.view()).toMatchObject({ phase: 'question', plan: first.plan, pick: first.pick, text: 'a' });
+    time.now += 2_000;
+    app.tap('button.PhoneChoice__check');
+    await settle();
+    expect(app.log('answer')).toMatchObject([{ set: first.plan.set, item: first.pick.item, given: 'a' }]);
+    expect(app.log('set_end')).toEqual([]);
+    expect(draft(app).item).toBe(first.pick.item);
+  });
+
+  it('opens the question of Next up at Start over a set of a skill\'s page that holds nothing, and leaves that set open', async () => {
+    const before = await drilling();
+    const drill = asked(before.sets.view()), waits = asked(before.up.view());
+    before.at('skill', SKILL);
+    before.at('skills');
+    before.at('practice');
+    await settle();
+    before.root.remove();
+    const app = await phone(before.native, 'practice', true);
+    await vi.waitFor(() => { expect(app.parts.practice).toMatchObject({ open: false, next: { id: waits.pick.skill } }); });
+    app.send({ type: 'start' });
+    app.at('question');
+    await settle(25);
+    expect(app.parts.question).toMatchObject({ own: false, skill: { id: waits.pick.skill } });
+    expect(app.log('set_end')).toEqual([]);
+    expect(app.log('set_start')).toMatchObject([{ set: drill.plan.set }]);
   });
 });
 
