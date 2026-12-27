@@ -183,10 +183,10 @@ private fun Step(title: Int, content: @Composable ColumnScope.() -> Unit) {
 /** The way back or aside at the start, and the way on at the end. With large text one stands over the other. */
 @Composable
 private fun Ways(start: @Composable () -> Unit, end: @Composable () -> Unit = {}) {
-  FlowRow(Modifier.fillMaxWidth().padding(top = 20.dp), horizontalArrangement = Arrangement.SpaceBetween, itemVerticalAlignment = Alignment.CenterVertically) {
+  FlowRow(Modifier.fillMaxWidth().padding(top = 20.dp), itemVerticalAlignment = Alignment.CenterVertically) {
     // The words of a text button stand in line with the page.
     Box(Modifier.offset(x = (-12).dp)) { start() }
-    end()
+    Box(Modifier.weight(1f), contentAlignment = Alignment.CenterEnd) { end() }
   }
 }
 
@@ -333,11 +333,13 @@ private fun DateDialog(date: LocalDate?, onDone: () -> Unit, onChoose: (LocalDat
       }) { Text(stringResource(R.string.run_date_ok)) }
     },
     dismissButton = {
-      if (date != null) TextButton(onClick = {
-        onChoose(null)
-        onDone()
-      }) { Text(stringResource(R.string.run_date_remove)) }
-      TextButton(onClick = onDone) { Text(stringResource(R.string.run_cancel)) }
+      Row {
+        if (date != null) TextButton(onClick = {
+          onChoose(null)
+          onDone()
+        }) { Text(stringResource(R.string.run_date_remove)) }
+        TextButton(onClick = onDone) { Text(stringResource(R.string.run_cancel)) }
+      }
     },
   ) { DatePicker(state, Modifier.verticalScroll(rememberScrollState())) }
 }
