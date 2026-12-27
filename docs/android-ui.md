@@ -581,6 +581,9 @@ the native bar: `app/src/shell/phone/paper/` and `Question.tsx`.
   whole question, paper). While it is above 0, `QuestionPage.kt` takes the system's Back with a
   `PredictiveBackHandler` and sends the intent `back` (`pull` with how far, `done`, `stop`); the document takes one
   layer away, and the top layer follows the gesture. The arrow in the bar does the same.
+- **Edge Back and keys.** `Keys.tsx` sends the visible key-row bounds through `PhoneShell.gestureExclusion(top, bottom)`
+  in `contract.ts`. `Bridge.kt` maps them to WebView pixels and sets two rectangles, up to 200 dp wide at each edge;
+  `clearGestureExclusion()` removes them when the key rows close. Bounds are observed again when the board resizes.
 - **What is kept.** `screens/trainer/set/notes.ts` keeps the strikes and the paper of the last eight questions in
   `localStorage` (`apcy:trainer-notes`), with a limit on its size. It is in no record, is not synced, and goes with
   its set. The paper is there after a sheet, after Back, after the app was closed and after the check.

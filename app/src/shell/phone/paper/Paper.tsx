@@ -39,7 +39,7 @@ export interface PaperProps {
 }
 
 /** How long a finger rests on the question's line before the whole question shows under it. */
-const PEEK_MS = 200;
+const PEEK_MS = 450;
 /** What is kept free between the question's words and the first line under them. */
 const CLEAR = 12;
 /** Once the words have gone, this much more must be free before they come back: a line that grows and shrinks by a fraction does not make them come and go. */
@@ -60,6 +60,7 @@ function Drawn({ piece }: { piece: Piece }) {
 function Row({ line, n, live, onPiece }: { line: Line; n: number; live: boolean; onPiece: (piece: Line) => void }) {
   const { pieces, inside } = useMemo(() => read(line, live), [line, live]);
   const box = useRef<HTMLDivElement>(null), mark = useRef<HTMLSpanElement>(null);
+  const pointerTook = useRef(false);
   // Inside something raised or lowered the caret stands where the next key goes: the renderer left a space of no width there.
   useLayoutEffect(() => {
     const row = box.current, caret = mark.current;
@@ -79,13 +80,15 @@ function Row({ line, n, live, onPiece }: { line: Line; n: number; live: boolean;
   </div>;
   return <div ref={box} class="PaperLine" role="group" aria-label={fill(paperText.line, { n, line: words })}>
     {pieces.map((piece, at) => <button key={at} type="button" class={`PaperPiece${piece.operator ? ' PaperPiece--sign' : ''}`}
-      aria-label={fill(paperText.repeat, { piece: piece.node ? speak(piece.node) : paperText.ink })} onClick={() => onPiece(line.slice(piece.from, piece.to))}><Drawn piece={piece} /></button>)}
+      aria-label={fill(paperText.repeat, { piece: piece.node ? speak(piece.node) : paperText.ink })}
+      onPointerUp={event => { event.preventDefault(); pointerTook.current = true; onPiece(line.slice(piece.from, piece.to)); }}
+      onClick={() => { if (pointerTook.current) { pointerTook.current = false; return; } onPiece(line.slice(piece.from, piece.to)); }}><Drawn piece={piece} /></button>)}
   </div>;
 }
 
 /** The question as one line: what it gives can be tapped to write it. Held, the whole question shows; a tap beside what it gives opens it. */
 function Asked({ parts, zoom, onPut, onWhole, onPeek }: { parts: readonly Given[]; zoom: number; onPut: (part: Given) => void; onWhole: () => void; onPeek: (on: boolean) => void }) {
-  const hold = useRef<{ timer: ReturnType<typeof setTimeout>; x: number; peeked: boolean } | null>(null);
+  const hold = useRef<{ timer: ReturnType<typeof setTimeout>; x: number; peeked: boolean; moved: boolean } | null>(null);
   const done = () => {
     const held = hold.current;
     hold.current = null;
@@ -96,6 +99,7 @@ function Asked({ parts, zoom, onPut, onWhole, onPeek }: { parts: readonly Given[
   };
   /** A finger that looked at the question meant no tap. */
   const looked = useRef(false);
+  const pointerTook = useRef(false);
   const box = useRef<HTMLDivElement>(null);
   // A formula taller than the line is drawn smaller and whole: a cut one is never shown. Fitted again with the text size.
   useLayoutEffect(() => {
@@ -110,14 +114,22 @@ function Asked({ parts, zoom, onPut, onWhole, onPeek }: { parts: readonly Given[
   return <div ref={box} class="PaperGiven" role="group" aria-label={paperText.given}
     onPointerDown={event => {
       done();
-      const held = { timer: setTimeout(() => { held.peeked = true; onPeek(true); }, PEEK_MS), x: event.clientX, peeked: false };
+      const held = { timer: setTimeout(() => { held.peeked = true; onPeek(true); }, PEEK_MS), x: event.clientX, peeked: false, moved: false };
       hold.current = held;
       looked.current = false;
     }}
-    onPointerMove={event => { const held = hold.current; if (held && !held.peeked && Math.abs(event.clientX - held.x) > 8) done(); }}
-    onPointerUp={() => { looked.current = done(); }} onPointerCancel={() => { looked.current = done(); }}
+    onPointerMove={event => { const held = hold.current; if (held && Math.abs(event.clientX - held.x) > 8) { held.moved = true; clearTimeout(held.timer); } }}
+    onPointerUp={event => {
+      const held = hold.current, peeked = done();
+      looked.current = peeked;
+      if (peeked || held?.moved) return;
+      const chip = (event.target as Element).closest<HTMLElement>('[data-given]');
+      const part = chip && parts[Number(chip.dataset.given)];
+      if (part) { event.preventDefault(); event.stopPropagation(); pointerTook.current = true; onPut(part); }
+    }} onPointerCancel={() => { looked.current = done(); }}
     onContextMenu={event => event.preventDefault()}
     onClick={event => {
+      if (pointerTook.current) { pointerTook.current = false; event.preventDefault(); event.stopPropagation(); return; }
       if (looked.current) { looked.current = false; return; }
       const chip = (event.target as Element).closest<HTMLElement>('[data-given]');
       const part = chip && parts[Number(chip.dataset.given)];
@@ -194,7 +206,7 @@ export function Paper({ program, stem, asked, lines, onLines, calculator, calcul
     const line = now[now.length - 1], next = change(line, now.length > 1 ? now[now.length - 2] : first);
     return next === line ? now : [...now.slice(0, -1), next];
   });
-  function stroke(key: Stroke) {
+  function stroke(key: Stroke, repeated = false) {
     // Any key ends what a held key showed.
     setMore(null);
     if ('put' in key) return write(line => put(line, ...key.put));
@@ -209,6 +221,7 @@ export function Paper({ program, stem, asked, lines, onLines, calculator, calcul
         return setAll(now => now[now.length - 1].length ? [...now, []] : now);
       // An empty line gives way to the one above it.
       case 'back':
+        if (repeated && !live.length) return;
         if (unwritten.current?.back()) return undefined;
         return setAll(now => { const cut = back(now[now.length - 1]); return cut ? [...now.slice(0, -1), cut] : now.length > 1 ? now.slice(0, -1) : now; });
       case 'ink': return setInking(on => !on);
