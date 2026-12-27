@@ -138,6 +138,7 @@ export const workspaceText = {
   keyTenPower: '10 to the power',
   keyDerivative: 'Derivative',
   keyIntegral: 'Integral',
+  keyInfinity: 'Infinity',
   keySum: 'Sum',
   keyFactorial: 'Factorial',
   keyFloor: 'Round down',

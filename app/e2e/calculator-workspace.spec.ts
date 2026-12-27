@@ -1236,6 +1236,22 @@ test.describe('calculator workspace', () => {
     }
   });
 
+  test('gives ∞ on a long press of the integral, and the integral on a short one (#720)', async ({ page, appUrl }) => {
+    await open(page, appUrl, { query: '&look=phone', width: 412, height: 870 });
+    await key(page, 'page-functions').click();
+    await expect(key(page, 'integral').locator('.WkKey__more')).toHaveText('∞');
+    const place = (await key(page, 'integral').boundingBox())!;
+    await page.mouse.move(place.x + place.width / 2, place.y + place.height / 2);
+    await page.mouse.down();
+    await expect(key(page, 'integral').locator('.WkKey__held')).toHaveText('∞');
+    await page.mouse.up();
+    expect(await texts(page)).toEqual(['infinity']);
+    await expect(line(page, 1).locator('.MathField__sheet')).toContainText('∞');
+    await key(page, 'enter').click();
+    await key(page, 'integral').click();
+    await expect.poll(async () => (await texts(page))![1]).toMatch(/^integral\(/);
+  });
+
   test('gives the rows of an old sheet that have one colour their dashes (#720 K7)', async ({ page, appUrl, shot }) => {
     const old = seedOf([], [null, { kind: 'paired-data', rows: [['1', '2'], ['2', '4'], ['3', '7']], model: 'linear', prediction: '' }]);
     old.expressions = [{ id: 'e1', text: 'y = x', visible: true }, { id: 'e7', text: 'y = 2x', visible: true }, { id: 'e2', text: 'y = 3x', visible: true }];
