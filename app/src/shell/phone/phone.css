@@ -54,7 +54,9 @@ html.Phone body { overflow-x: clip; background: none; }
 .PhoneDoc p:where(:not(.Blocks *)) { margin: 0; }
 .PhoneDoc .Blocks { --type-reading: 16px; --line-stem: 24px; font-family: var(--font-ui); }
 .PhoneDoc__passage { margin-bottom: 20px; padding-bottom: 20px; border-bottom: 1px solid var(--md-outline-variant); }
-.PhoneDoc__passage .Blocks { --type-reading: 18px; --line-stem: 29px; font-family: var(--font-reading); }
+/* What is read before the question is in the reading face, at the size of the question: its letters are wide, and a
+   size larger it stood over the question that is asked about it. */
+.PhoneDoc__passage .Blocks { --type-reading: 16px; --line-stem: 26px; font-family: var(--font-reading); }
 .PhoneDoc__stem { margin-bottom: 14px; }
 .PhoneDoc__note { padding-top: 20px; color: var(--md-on-surface-variant); }
 .PhoneDoc__kicker { margin-bottom: 12px !important; color: var(--md-on-surface-variant); font-size: 14px; font-weight: 500; line-height: 20px; }
