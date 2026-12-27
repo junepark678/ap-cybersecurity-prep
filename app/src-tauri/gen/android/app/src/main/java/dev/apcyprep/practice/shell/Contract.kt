@@ -82,7 +82,7 @@ data class QuestionPart(
   val clock: Clock? = null,
   /** Strikeout in the menu: on or off, and null where the question has nothing to strike. */
   val strikeout: Boolean? = null,
-  /** How much lies over the question in the document: the scratch paper, the whole question read from it, the calculator. Back takes one away. */
+  /** How much lies over the question in the document: the scratch paper, the whole question read from it, the calculator. Back takes one away. Open key bounds reach the WebView's gesture exclusion through Bridge. */
   val layers: Int = 0,
 ) {
   @Serializable

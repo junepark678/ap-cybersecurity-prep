@@ -134,6 +134,19 @@ test('Calculus without a calculator has the paper and no calculator', async ({ p
   await expect(page.locator('.Paper__tool')).toHaveCount(0);
 });
 
+test('open key rows tell the native side their current bounds and clear them when closed', async ({ page, appUrl }) => {
+  await drill(page, appUrl, CHOICES);
+  await openPaper(page);
+  const bounds = await page.locator('.PaperKeys').evaluate(box => {
+    const rows = [...box.querySelectorAll<HTMLElement>('[data-key]')];
+    return [rows[0].getBoundingClientRect().top, rows.at(-1)!.getBoundingClientRect().bottom];
+  });
+  await expect.poll(async () => (await told(page)).exclusions.length).toBeGreaterThan(0);
+  expect((await told(page)).exclusions.at(-1)).toEqual(bounds);
+  await back(page);
+  await expect.poll(async () => (await told(page)).cleared).toBeGreaterThan(0);
+});
+
 test('keys write at once, a flick takes the sign it shows while the finger is down, a held key shows its signs and any letter, and each key ticks', async ({ page, appUrl }) => {
   await drill(page, appUrl, CHOICES);
   await openPaper(page);

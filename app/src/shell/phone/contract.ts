@@ -89,6 +89,7 @@ export interface QuestionPart {
   /**
    * How much lies over the question in the document (#721): the scratch paper, the whole question read from it, the
    * calculator. While it is more than none, Back is the document's: the phone sends `back`, and one of them goes.
+   * Open key bounds are sent through `PhoneShell.gestureExclusion` so Android can reserve their edge area.
    */
   layers?: number;
 }
@@ -482,6 +483,10 @@ export interface PhoneShell {
   snapshot(message: string): void;
   /** A `Signal` as JSON. */
   signal(message: string): void;
+  /** The top and bottom of the open key rows in web-view pixels, for Android's edge gesture exclusion. */
+  gestureExclusion(top: number, bottom: number): void;
+  /** Clears the edge gesture exclusion when no key rows are open. */
+  clearGestureExclusion(): void;
 }
 /** What the phone calls: `window.phoneEngine`. */
 export interface PhoneEngine { receive(message: string): void }

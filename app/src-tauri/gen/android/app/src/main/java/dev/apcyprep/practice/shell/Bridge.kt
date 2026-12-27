@@ -5,6 +5,7 @@ import android.os.Looper
 import android.util.Log
 import android.webkit.JavascriptInterface
 import android.webkit.WebView
+import android.graphics.Rect
 import androidx.annotation.Keep
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -85,6 +86,25 @@ class Bridge(private val onSignal: (Signal) -> Unit, private val onParts: (Parts
     webView.addJavascriptInterface(Calls(), "PhoneShell")
   }
 
+  /** Excludes just the visible key rows from edge Back gestures. Bounds arrive in CSS pixels. */
+  fun gestureExclusion(top: Float, bottom: Float) {
+    val target = page ?: return
+    main.post {
+      if (page !== target) return@post
+      val scale = target.scale
+      val upper = (top * scale).toInt().coerceIn(0, target.height)
+      val lower = (bottom * scale).toInt().coerceIn(upper, target.height)
+      val edge = (200 * target.resources.displayMetrics.density).toInt().coerceAtMost(target.width / 2)
+      target.systemGestureExclusionRects = if (lower > upper && edge > 0) listOf(
+        Rect(0, upper, edge, lower), Rect(target.width - edge, upper, target.width, lower),
+      ) else emptyList()
+    }
+  }
+
+  fun clearGestureExclusion() {
+    page?.let { target -> main.post { if (page === target) target.systemGestureExclusionRects = emptyList() } }
+  }
+
   fun send(intent: Intent) {
     val message = wire.encodeToString(Intent.serializer(), intent)
     synchronized(waiting) {
@@ -101,6 +121,14 @@ class Bridge(private val onSignal: (Signal) -> Unit, private val onParts: (Parts
   /** `window.PhoneShell`. Its calls arrive on a thread of the web view's. */
   @Keep
   private inner class Calls {
+    @JavascriptInterface
+    fun gestureExclusion(top: Double, bottom: Double) {
+      this@Bridge.gestureExclusion(top.toFloat(), bottom.toFloat())
+    }
+
+    @JavascriptInterface
+    fun clearGestureExclusion() = this@Bridge.clearGestureExclusion()
+
     @JavascriptInterface
     fun hello(): String = synchronized(waiting) {
       val all = standing.values + waiting

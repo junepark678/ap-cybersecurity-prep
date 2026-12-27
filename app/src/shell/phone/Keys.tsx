@@ -109,6 +109,25 @@ export function Keys<Act>({ keys, columns, label, class: look = '', onAct, onTic
   const touched = useRef(0);
   const root = useRef<HTMLDivElement>(null);
   useTextZoom(root);
+  useEffect(() => {
+    const box = root.current;
+    if (!box) return undefined;
+    const tell = () => {
+      const rows = [...box.querySelectorAll<HTMLElement>('[data-key]')];
+      if (!rows.length) return;
+      const first = rows[0].getBoundingClientRect(), last = rows[rows.length - 1].getBoundingClientRect();
+      window.PhoneShell?.gestureExclusion(first.top, last.bottom);
+    };
+    tell();
+    const sizes = typeof ResizeObserver === 'undefined' ? null : new ResizeObserver(tell);
+    sizes?.observe(box);
+    window.addEventListener('resize', tell);
+    return () => {
+      sizes?.disconnect();
+      window.removeEventListener('resize', tell);
+      window.PhoneShell?.clearGestureExclusion();
+    };
+  }, []);
   const act = useRef(onAct), tick = useRef(onTick), list = useRef(keys), hold = useRef(onHold);
   act.current = onAct; tick.current = onTick; list.current = keys; hold.current = onHold;
 
