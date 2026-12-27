@@ -21,7 +21,8 @@ function selectorsOf(file: string): string[] {
 }
 
 describe('the stylesheets of the Trainer', () => {
-  const files = globSync('**/*.css', { cwd: src }).sort(), own = files.filter(file => file.startsWith('screens/trainer/'));
+  // The phone's stylesheet is the Trainer's as well: it dresses the Trainer's pages for the phone, under classes of its own.
+  const files = globSync('**/*.css', { cwd: src }).sort(), own = files.filter(file => /^(screens\/trainer|shell\/phone)\//.test(file));
   const taken = new Set(files.filter(file => !own.includes(file)).flatMap(selectorsOf).flatMap(classesOf));
 
   it('leave the exam alone: both are in one desktop app, so a rule on a class of the exam names one of the Trainer as well', () => {
