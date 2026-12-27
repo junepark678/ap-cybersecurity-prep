@@ -105,6 +105,13 @@ private const val AWAY_MS = 30 * 60_000L
 private const val DOCUMENT_MS = 250L
 
 /**
+ * Where what the document holds ends, in pixels from the top of the web view: the end of its page without the room
+ * the page leaves under its last line.
+ */
+private const val CONTENT_END = "(function(){var d=document.querySelector('.PhoneDoc')||document.body;" +
+  "return (d.getBoundingClientRect().bottom-parseFloat(getComputedStyle(d).paddingBottom))*devicePixelRatio})()"
+
+/**
  * What the native screens stand on (#706): the wire to the engine, the place the learner is at, and the web view that
  * shows a document. One for the activity. A page gets it as its only argument: it reads `parts`, calls `send` and
  * `nav`, and never touches the web view.
@@ -193,7 +200,7 @@ class Shell(private val context: Context, saved: Bundle?, private val onDrawn: (
       documentLift = 0
       return
     }
-    view.evaluateJavascript("document.body.getBoundingClientRect().bottom * devicePixelRatio") { said ->
+    view.evaluateJavascript(CONTENT_END) { said ->
       val end = said?.toFloatOrNull() ?: return@evaluateJavascript
       documentLift = (end - (view.height - strip)).roundToInt().coerceIn(0, strip)
     }
