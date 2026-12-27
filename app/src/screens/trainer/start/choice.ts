@@ -68,11 +68,24 @@ export const choosable = (state: LearnerState, index: TrainerIndex): Skill[] =>
  * off since, or has no question left, is not part of it, and with nothing left it is everything that is on.
  */
 export function currentChoice(lines: readonly Line[], note: Note, state: LearnerState, index: TrainerIndex): Choice {
-  const last = begun(lines), here = noted(note);
-  const { program, skills } = (here && (!last || here.t >= last.t) ? here : last)?.choice ?? EVERYTHING;
+  const { program, skills } = latest(lines, note);
   const open = choosable(state, index);
   if (program) return open.some(skill => skill.program === program) ? { program, skills: [] } : EVERYTHING;
   return { program: null, skills: open.filter(({ id }) => skills.includes(id)).map(({ id }) => id) };
+}
+
+/** What was chosen last, as it was chosen: also what is switched off now. */
+function latest(lines: readonly Line[], note: Note): Choice {
+  const last = begun(lines), here = noted(note);
+  return (here && (!last || here.t >= last.t) ? here : last)?.choice ?? EVERYTHING;
+}
+
+/**
+ * Says once more what is practised, as of `now`: a set that was left open before, and that practises nothing that is
+ * chosen, gives way to it as it does to a new choice.
+ */
+export function chooseAgain(note: Note, lines: readonly Line[], now: number): void {
+  keepChoice(note, lines, now, latest(lines, note));
 }
 
 /** Keeps a choice before any set has begun with it. It holds until a later set, here or elsewhere, was begun with another. */

@@ -297,3 +297,83 @@ describe('a set of its own on the question page', () => {
     await vi.waitFor(() => { expect(app.parts.question).toMatchObject({ own: false }); });
   });
 });
+
+describe('a set of so many minutes', () => {
+  /** Practice with that length, at a learner who has begun. */
+  async function lengthOf(length: Exclude<Length, 0>) {
+    const app = await begun();
+    app.at('practice');
+    await settle();
+    app.send({ type: 'length', length });
+    await vi.waitFor(() => { expect(app.parts.practice!.length).toBe(length); });
+    return app;
+  }
+
+  it('shows in the bar how much of them is left, as a focus session does, and Next up shows no clock', async () => {
+    const app = await begun();
+    expect(app.parts.question!.clock ?? null, 'Next up has no end').toBeNull();
+    app.at('practice');
+    await settle();
+    app.send({ type: 'length', length: 10 });
+    await vi.waitFor(() => { expect(app.parts.practice!.length).toBe(10); });
+    app.send({ type: 'start' });
+    app.at('question');
+    await vi.waitFor(() => { expect(app.parts.question).toMatchObject({ own: true, clock: { left: 10 * 60_000, runs: true, shown: true } }); });
+    time.now += 4 * 60_000;
+    await app.sets.check({ kind: 'choice', given: 'a', ok: true });
+    await vi.waitFor(() => { expect(app.parts.question!.clock).toMatchObject({ left: 6 * 60_000, runs: true }); });
+    // It stands while the page is not seen, and is put away with a tap as the clock of a focus session is.
+    app.at('practice');
+    await vi.waitFor(() => { expect(app.parts.question!.clock).toMatchObject({ left: 6 * 60_000, runs: false }); });
+    app.send({ type: 'clock', shown: false });
+    await vi.waitFor(() => { expect(app.parts.question!.clock).toMatchObject({ shown: false }); });
+  });
+
+  it('is what Start begins once its length is chosen over a focus session, which goes on from the page of its skill until then', async () => {
+    const app = await lengthOf(5), sheet = index.sheets.find(({ skill }) => index.pools[skill]?.length)!.skill;
+    app.at('skill', sheet);
+    app.send({ type: 'focus', skill: sheet, minutes: 15 });
+    app.at('question');
+    await vi.waitFor(() => { expect(app.parts.question).toMatchObject({ skill: { id: sheet }, clock: { runs: true } }); });
+    const session = app.sets.view();
+    if (session.phase === 'idle') throw new Error('no session');
+    app.at('practice');
+    await vi.waitFor(() => { expect(app.parts.practice).toMatchObject({ open: true, next: { id: sheet } }); });
+    time.now += 60_000;
+    app.send({ type: 'length', length: 10 });
+    await vi.waitFor(() => { expect(app.parts.practice).toMatchObject({ length: 10, open: false }); });
+    // Until Start the session is still there to go on with.
+    app.at('skill', sheet);
+    await vi.waitFor(() => { expect(app.parts.skill).toMatchObject({ id: sheet, open: true }); });
+    expect(app.log('set_end')).toEqual([]);
+    app.at('practice');
+    await settle();
+    const named = app.parts.practice!.next!.id;
+    app.send({ type: 'start' });
+    app.at('question');
+    await vi.waitFor(() => { expect(app.sets.view()).toMatchObject({ phase: 'question', plan: { mode: 'quick', minutes: 10 }, n: 1, pick: { skill: named } }); });
+    expect(app.log('set_end')).toMatchObject([{ set: session.plan.set, reason: 'left' }]);
+  });
+
+  it('begins anew with another length than the open set was begun with, and goes on with the same', async () => {
+    const app = await lengthOf(5);
+    app.send({ type: 'start' });
+    app.at('question');
+    await vi.waitFor(() => { expect(app.sets.view()).toMatchObject({ phase: 'question', plan: { minutes: 5 } }); });
+    await app.sets.check({ kind: 'choice', given: 'a', ok: true });
+    const first = app.sets.view();
+    if (first.phase === 'idle') throw new Error('no set');
+    app.at('practice');
+    await vi.waitFor(() => { expect(app.parts.practice!.open).toBe(true); });
+    app.send({ type: 'length', length: 20 });
+    await vi.waitFor(() => { expect(app.parts.practice).toMatchObject({ length: 20, open: false }); });
+    app.send({ type: 'length', length: 5 });
+    await vi.waitFor(() => { expect(app.parts.practice).toMatchObject({ length: 5, open: true }); });
+    app.send({ type: 'length', length: 20 });
+    await vi.waitFor(() => { expect(app.parts.practice).toMatchObject({ length: 20, open: false }); });
+    app.send({ type: 'start' });
+    app.at('question');
+    await vi.waitFor(() => { expect(app.sets.view()).toMatchObject({ phase: 'question', plan: { minutes: 20 }, n: 1 }); });
+    expect(app.log('set_end')).toMatchObject([{ set: first.plan.set, reason: 'left' }]);
+  });
+});

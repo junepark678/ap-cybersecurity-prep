@@ -369,7 +369,8 @@ describe('the time of a question is the time it was on screen', () => {
 describe('what Start goes on with', () => {
   const given = { kind: 'choice', given: 'a', ok: false } as const;
 
-  it('goes on with the set that already practises what was chosen, after Next up was changed for minutes', async () => {
+  /** Next up asks about one skill, and its first question has an answer. */
+  async function nextUpOn() {
     const app = await begun();
     app.at('practice');
     app.at('skills');
@@ -378,16 +379,56 @@ describe('what Start goes on with', () => {
     app.at('question');
     await vi.waitFor(() => { expect(app.up.view()).toMatchObject({ phase: 'question', plan: { skills: [SKILL] } }); });
     await app.up.check(given);
-    const first = asked(app.up.view());
+    await vi.waitFor(() => { expect(app.up.view()).toMatchObject({ phase: 'checked', saved: 'saved' }); });
+    return { app, first: asked(app.up.view()) };
+  }
+
+  it('begins a set of so many minutes when Next up is changed for them, and the page at its end counts that set alone', async () => {
+    const { app, first } = await nextUpOn();
     app.at('practice');
     await settle();
     app.send({ type: 'length', length: 5 });
-    await vi.waitFor(() => { expect(app.parts.practice).toMatchObject({ length: 5, open: true }); });
+    await vi.waitFor(() => { expect(app.parts.practice).toMatchObject({ length: 5, open: false, next: { id: SKILL } }); });
+    expect(app.log('set_end')).toMatchObject([{ set: first.plan.set, reason: 'left' }]);
+    expect(app.parts.summary ?? null, 'what Next up asked has no page of its end').toBeNull();
     app.send({ type: 'start' });
     app.at('question');
-    await vi.waitFor(() => { expect(app.sets.view()).toMatchObject({ phase: 'question', plan: first.plan, n: 2 }); });
-    expect(app.log('set_start')).toMatchObject([{ set: first.plan.set, skills: [SKILL] }]);
+    await vi.waitFor(() => { expect(app.sets.view()).toMatchObject({ phase: 'question', plan: { mode: 'quick', minutes: 5, skills: [SKILL] }, n: 1 }); });
+    const set = asked(app.sets.view()).plan.set;
+    expect(set).not.toBe(first.plan.set);
+    // Two answers, the second after its five minutes.
+    await app.sets.check(given);
+    await app.sets.next();
+    time.now += 6 * 60_000;
+    await app.sets.check({ ...given, ok: true });
+    await app.sets.next();
+    await vi.waitFor(() => { expect(app.signals).toContainEqual({ type: 'ended' }); });
+    expect(app.parts.summary).toMatchObject({ answers: 2, right: 1 });
+  });
+
+  it('goes on with what was entered for the question of Next up when it is changed for minutes, and begins the set of minutes after it', async () => {
+    const { app, first } = await nextUpOn();
+    await app.up.next();
+    // Past what is given to read first.
+    if (app.up.view().phase === 'reading') await app.up.next();
+    await app.up.type('a');
+    await vi.waitFor(() => { expect(app.up.view()).toMatchObject({ phase: 'question', text: 'a', n: 2 }); });
+    const held = asked(app.up.view());
+    app.at('practice');
+    await settle();
+    app.send({ type: 'length', length: 10 });
+    await vi.waitFor(() => { expect(app.parts.practice).toMatchObject({ length: 10, open: true, next: { id: held.pick.skill } }); });
+    app.send({ type: 'start' });
+    app.at('question');
+    await vi.waitFor(() => { expect(app.sets.view()).toMatchObject({ phase: 'question', plan: first.plan, pick: held.pick, text: 'a' }); });
     expect(app.log('set_end')).toEqual([]);
+    await app.sets.check(given);
+    app.at('practice');
+    await vi.waitFor(() => { expect(app.parts.practice).toMatchObject({ open: false }); });
+    app.send({ type: 'start' });
+    app.at('question');
+    await vi.waitFor(() => { expect(app.sets.view()).toMatchObject({ phase: 'question', plan: { mode: 'quick', minutes: 10 }, n: 1 }); });
+    expect(app.log('set_end')).toMatchObject([{ set: first.plan.set, reason: 'left' }]);
   });
 
   it('begins with what was chosen since the open set was left, also after the app was started again', async () => {

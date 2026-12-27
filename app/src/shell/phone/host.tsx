@@ -2,7 +2,7 @@
 // keeps the Trainer running under them, tells them what to show (`contract.ts`), does what they ask, and draws the one
 // thing the web view still shows: the document of a question or a sheet. docs/android-ui.md says how a page uses it.
 import { render } from 'preact';
-import { choiceNote, chosenAt, createItems, createSheetMemory, emptyWords, keepChoice, nextSet, type Items } from '../../screens/trainer';
+import { choiceNote, chooseAgain, chosenAt, createItems, createSheetMemory, emptyWords, keepChoice, nextSet, type Items } from '../../screens/trainer';
 import { checksNow } from '../../trainer/focus';
 import { hasPrefs, prefsChange } from '../../trainer/prefs';
 import type { Resumable, SetController } from '../../trainer/set';
@@ -122,6 +122,8 @@ export function mountPhone(element: HTMLElement, shell: PhoneShell, open: () => 
   let restored = false;
   /** Start found nothing to ask, and the question page that it led to is being left: it shows no question. */
   let blank = false;
+  /** The set of Next up that ended when a length in minutes was chosen over it. It has no page of its end. */
+  let lengthEnded: string | null = null;
   /** The question whose answer, given in a set of its own, Next up has looked again after. */
   let looksAfter: string | null = null;
 
@@ -169,12 +171,12 @@ export function mountPhone(element: HTMLElement, shell: PhoneShell, open: () => 
   /**
    * Something else was chosen to practise than the set left open asks for: Start begins with that, and does not go on
    * with the set. It is read from what is kept, so that it holds after the app was started again. A set of Start is
-   * told by what it practises. A set of a skill's page or a focus session practises nothing that is chosen, and gives
-   * way to what was chosen after its last record.
+   * told by what it practises and for how long. A set of a skill's page or a focus session practises nothing that is
+   * chosen, and gives way to what was chosen after its last record: skills, a program, or a length (`setLength`).
    */
   function passedBy(known: Learner, { plan, lastT }: OpenSet): boolean {
-    const { program, skills } = choiceOf(known);
-    if (plan.mode === 'quick') return plan.program !== program || plan.skills.length !== skills.length || !plan.skills.every(skill => skills.includes(skill));
+    const { program, skills, minutes } = choiceOf(known);
+    if (plan.mode === 'quick') return plan.minutes !== minutes || plan.program !== program || plan.skills.length !== skills.length || !plan.skills.every(skill => skills.includes(skill));
     return (chosenAt(backend!.choice ?? OWN_NOTE) ?? 0) > lastT;
   }
   /** The set that is open on this device as Start finds it: the one that is running, or else the one that `prepare` found kept. */
@@ -234,7 +236,8 @@ export function mountPhone(element: HTMLElement, shell: PhoneShell, open: () => 
   function questionNow(known: Learner): QuestionPart | null {
     const sets = running(), view = sets?.view();
     if (!sets || !view || blank) return null;
-    const clock = clockOf(sets, view, timed());
+    // A set of so many minutes shows how much of them is left. Next up has no end, and so no clock.
+    const clock = clockOf(sets, view, timed(), !nextOn());
     if (view.phase === 'question' || view.phase === 'checked') return questionPart(known, {
       pick: view.pick, canPass: view.phase === 'question' && !!shown?.loaded, canFlag: !!shown?.loaded,
       unsaved: view.phase === 'checked' && view.saved === 'failed', own: !asksNext(),
@@ -256,6 +259,8 @@ export function mountPhone(element: HTMLElement, shell: PhoneShell, open: () => 
   function summaryNow(known: Learner): SummaryPart | null {
     const view = backend!.sets?.view();
     if (view?.phase !== 'ended' || view.saved !== 'saved' || !view.answers.length || view.plan.mode === 'placement' || (nextOn() && view.plan.mode === 'quick')) return null;
+    // What Next up asked is no set to the learner: a length that was chosen over it ended it without a word.
+    if (view.plan.set === lengthEnded) return null;
     if (summed?.set !== view.plan.set) summed = { set: view.plan.set, part: summaryPart(known, backend!.fold, view) };
     return summed.part;
   }
@@ -604,14 +609,28 @@ export function mountPhone(element: HTMLElement, shell: PhoneShell, open: () => 
   async function setLength(length: Length) {
     const known = learner();
     if (!known || !backend?.next) return;
-    const { up, device } = backend.next, retry = () => { void setLength(length); };
+    const { up, device } = backend.next, sets = backend.sets!, retry = () => { void setLength(length); };
+    const was: Length = nextOn() ? 0 : minutesOf(known.state);
     if (length === 0) device.set(true);
     else {
-      // What is on screen goes on in the set it belongs to. An answer that is not saved keeps Next up on.
-      if (device.on() && await up.close() === 'failed') return fail('save', retry);
+      if (device.on()) {
+        // What was entered goes on in the set it belongs to. An answer that is not saved keeps Next up on.
+        const closed = await up.close();
+        if (closed === 'failed') return fail('save', retry);
+        // With nothing entered, what Next up asked ends here: Start begins a set of so many minutes, and the page at
+        // its end counts the answers of that set alone.
+        const view = sets.view();
+        if (closed === 'set' && view.phase !== 'idle' && view.phase !== 'ended' && view.plan.mode === 'quick' && !entered(sets)) {
+          lengthEnded = past = view.plan.set;
+          await sets.end();
+        }
+      }
       device.set(false);
       if (known.state.prefs.minutes !== length) await backend.log.append({ type: 'prefs', minutes: length }).catch(() => fail('save', retry));
     }
+    // The length is what Start begins: a focus session or a set of a skill's page that is open gives way to it, as to
+    // anything else that is chosen. Until Start the session can be gone on with from the page of its skill.
+    if (length !== was) chooseAgain(backend.choice ?? OWN_NOTE, known.lines, known.now);
     await prepare();
   }
 

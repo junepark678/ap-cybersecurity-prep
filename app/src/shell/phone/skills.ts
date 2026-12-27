@@ -67,9 +67,12 @@ export function trapOf(items: Items | undefined, view: SetView): string | null {
   return grade && grade.status === 'wrong' ? grade.trap : null;
 }
 
-/** The clock of a focus session as the question page shows it. `onPage`: the session is on screen, where its time runs. */
-export function clockOf(sets: SetController, view: SetView, onPage: boolean): QuestionPart['clock'] {
-  if (view.phase === 'idle' || view.phase === 'ended' || view.plan.mode !== 'focus') return null;
+/**
+ * The clock of a focus session as the question page shows it, and of a set of so many minutes from Start (`minutes`):
+ * their time ends them. `onPage`: the set is on screen, where its time runs.
+ */
+export function clockOf(sets: SetController, view: SetView, onPage: boolean, minutes = false): QuestionPart['clock'] {
+  if (view.phase === 'idle' || view.phase === 'ended' || !(view.plan.mode === 'focus' || (minutes && view.plan.mode === 'quick'))) return null;
   const { ms, limit } = sets.time();
   return { left: Math.max(0, limit - ms), runs: onPage && view.phase !== 'timeup', shown: sets.clockShown() };
 }

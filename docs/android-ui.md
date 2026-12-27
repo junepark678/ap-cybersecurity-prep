@@ -105,10 +105,19 @@ the question page: the shell opens it) and `fault` (something could not be
 opened, started or saved: the shell shows a snackbar with "Try again", which
 sends `retry`). A page does not handle signals.
 
-`start` opens the question that Practice names. It goes on with the set that is
-open, and from a question that is answered to the next one. `start-in` does the
-same after it has made one program the choice: a program's row on Practice
-sends it, and so does a program's shortcut (#711).
+`start` opens the question that Practice names (`practice.next`), and the
+widget, the shortcuts and the reminder name the same: Start does what the page
+shows. Where Next up is the length that is Next up's question, also while a
+set of a skill's page or a focus session is open. Where the length is in
+minutes it is the set that is open (`practice.open`: the button says
+Continue), unless something else was chosen since: skills, a program, or
+another length. Whatever was chosen, a question that holds what was entered,
+or an answer that is not saved, keeps its set, and Practice names its skill.
+With every program off Practice names nothing, and `start` opens no question.
+A length in minutes that is chosen over a question of Next up with nothing
+entered begins a set of its own, and `summary` counts that set alone.
+`start-in` does the same after it has made one program the choice: a
+program's row on Practice sends it, and so does a program's shortcut (#711).
 
 ## The first run, and finding the level
 
@@ -275,8 +284,10 @@ for the question page with the signal `open`.
 
 A focus session is a set, and the question page shows it: its sheet first, then
 its questions, with `question.clock` in the bar (`skill/FocusClock.kt`; a tap
-sends `clock`). Such a set, and one begun on a skill's page, has the question
-page also where Next up is on, until it is over or the app is closed. Back
+sends `clock`). A set of 5, 10 or 20 minutes has the same clock, since its
+time ends it. Next up has no end and no clock. A focus session, and a set
+begun on a skill's page, has the question page also where Next up is on, until
+it is over or the app is closed. Back
 leaves it open, and the skill's page then offers to go on with a session. Its
 end is the page of `summary`, where Again begins one more of the same.
 
