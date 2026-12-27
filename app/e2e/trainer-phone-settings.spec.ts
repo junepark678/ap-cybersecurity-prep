@@ -129,7 +129,7 @@ test('Settings is told on its page, and a program and its exam date are changed 
   expect((await own(page, 'prefs')).length).toBe(3);
 });
 
-test('Find my level starts a placement though Next up is chosen, goes on with it, and its end leaves the page', async ({ page, appUrl }) => {
+test('Find my level starts a placement though Next up is chosen, goes on with it, and ends with what it found', async ({ page, appUrl }) => {
   await phone(page, appUrl);
   expect((await part(page, 'practice')).length, 'Next up is chosen').toBe(0);
   await send(page, at('settings'));
@@ -160,13 +160,19 @@ test('Find my level starts a placement though Next up is chosen, goes on with it
   await expect(verdict(page)).toHaveCount(0);
   for (let n = 2; n <= questions; n++) {
     await answer(page);
-    expect((await told(page)).signals, `before the end, at ${n}`).not.toContainEqual({ type: 'leave' });
+    expect((await told(page)).signals.map(({ type }) => type), `before the end, at ${n}`).not.toEqual(expect.arrayContaining(['placed']));
     await next(page).click();
     if (n < questions) await expect(verdict(page)).toHaveCount(0);
   }
-  await signalled(page, { type: 'leave' });
+  // The page of the level takes the place of the question (#707), and says what was asked.
+  await signalled(page, { type: 'placed' });
+  expect((await told(page)).signals).not.toContainEqual({ type: 'leave' });
   await expect.poll(() => own(page, 'set_end')).toHaveLength(1);
   expect(await own(page, 'answer')).toHaveLength(questions);
+  await send(page, at('level'));
+  const level = await part(page, 'level');
+  expect(level.programs.map(program => program.id)).toEqual([id]);
+  expect(level.programs[0].units.flatMap(({ answers }) => answers)).toHaveLength(questions);
 
   // Then the row begins a new one, and Practice is Next up as before.
   await send(page, at('settings'));
@@ -179,7 +185,7 @@ test('Find my level starts a placement though Next up is chosen, goes on with it
   expect(await own(page, 'set_start'), 'Next up starts no set').toHaveLength(1);
 });
 
-test('a placement that is left open does not come back under Start', async ({ page, appUrl }) => {
+test('a placement that is left open goes on under Start, until something else is chosen', async ({ page, appUrl }) => {
   await phone(page, appUrl);
   await send(page, at('settings'));
   const { id } = (await settings(page)).placement[0];
@@ -188,19 +194,28 @@ test('a placement that is left open does not come back under Start', async ({ pa
   await expect(asked(page)).toBeVisible();
   const first = await page.locator('.PhoneDoc__stem').innerText();
   await send(page, at('practice'));
-  const practice = await part(page, 'practice', ({ next }) => next !== null);
+  // Practice names it as what Start opens, though Next up is the length (#707).
+  const practice = await part(page, 'practice', ({ open }) => open);
   expect(practice.length).toBe(0);
   await send(page, at('question'));
   await send(page, { type: 'start' });
   await expect(asked(page)).toBeVisible();
-  await part(page, 'question', question => question.skill.id === practice.next!.id);
+  await part(page, 'question', question => question.count?.n === 1);
+  await expect.poll(() => page.locator('.PhoneDoc__stem').innerText()).toBe(first);
   expect(await own(page, 'set_start')).toHaveLength(1);
-  // The placement is still there for its row.
+  // Its row goes on with it too.
   await send(page, at('settings'));
   await settings(page, part => part.placement.find(program => program.id === id)!.done === 0);
   await send(page, { type: 'placement', program: id });
   await send(page, at('question'));
   await expect.poll(() => page.locator('.PhoneDoc__stem').innerText()).toBe(first);
+  // Something else is chosen: the placement ends, and Start is Next up's again.
+  await send(page, at('practice'));
+  await send(page, { type: 'practise', program: null, skills: [] });
+  await part(page, 'practice', ({ open, next }) => !open && next !== null);
+  await expect.poll(() => own(page, 'set_end')).toEqual([expect.objectContaining({ reason: 'left' })]);
+  await send(page, at('settings'));
+  await settings(page, part => part.placement.find(program => program.id === id)!.done === null);
 });
 
 test('a folder is chosen, named, written again and stopped from the Sync page', async ({ page, appUrl }) => {

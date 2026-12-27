@@ -19,6 +19,7 @@ import androidx.activity.enableEdgeToEdge
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import dev.apcyprep.practice.onboarding.LevelPage
 import dev.apcyprep.practice.onboarding.OnboardingPage
 import dev.apcyprep.practice.practice.PracticePage
 import dev.apcyprep.practice.progress.ProgressPage
@@ -56,6 +57,7 @@ private fun Page(shell: Shell, place: Place) {
     is Place.Skill -> SkillPage(shell)
     Place.Settings -> SettingsPage(shell)
     Place.Onboarding -> OnboardingPage(shell)
+    Place.Level -> LevelPage(shell)
     Place.Sync -> SyncPage(shell)
     Place.Packs -> PacksPage(shell)
     Place.Stars -> StarsPage(shell)
@@ -97,7 +99,7 @@ class MainActivity : TauriActivity() {
       PhoneApp(shell, dark) { Page(shell, it) }
     }
     if (BuildConfig.DEBUG && intent.getBooleanExtra("fixture", false)) {
-      shell.showFixture(assets.open("snapshot.json").bufferedReader().use { it.readText() })
+      shell.showFixture(assets.open("snapshot.json").bufferedReader().use { it.readText() }, intent.getStringExtra("page"))
       // A state of Settings or of the sync folder, by its name in `settings.json`.
       intent.getStringExtra("settings")?.let { name -> showSettingsFixture(shell, name, assets.open("settings.json").bufferedReader().use { it.readText() }) }
     }

@@ -18,13 +18,14 @@ import { openEventLog } from '../trainer/log';
 import { foldLearner } from '../trainer/model';
 import { createBank, type Bank } from '../trainer/packs';
 import { programsWithQuestions } from '../trainer/picker';
-import { hasPrefs, latestPrefs, type NewPrefs } from '../trainer/prefs';
+import { hasPrefs, type NewPrefs } from '../trainer/prefs';
 import { createNextUp, type NextUp } from '../trainer/next-up';
 import type { Resumable, SetController, Step } from '../trainer/set';
 import { webPrivateStore } from '../trainer/store-web';
 import type { EventLog, FoldLearner, Program, SetPlan, TrainerIndex } from '../trainer/types';
 import { appVersion } from './version';
 import { mountPhone } from './phone/host';
+import { openPlacement } from './placement';
 import { bindBack, createTrainerNav, isDestination, type Place, type TrainerNav } from './trainer-nav';
 
 /** What the Trainer runs on. `pack` reads one skill's questions. */
@@ -312,15 +313,6 @@ async function startSet(sets: SetController, nav: TrainerNav, choice: Omit<SetPl
   await sets.retry();
   if (!await sets.start(choice, steps)) throw new Error('no set was started');
   nav.go('set');
-}
-
-/** Goes on with the open placement of that program, or begins one. A set with nothing left to ask ends as it is continued. */
-export async function openPlacement({ sets, log }: TrainerBackend, program: Program): Promise<boolean> {
-  if (!sets) return false;
-  await sets.retry();
-  const plan = (await sets.resumable())?.plan;
-  if (plan?.mode === 'placement' && plan.program === program) return await sets.resume() || sets.view().phase === 'ended';
-  return sets.start({ mode: 'placement', minutes: latestPrefs(log.lines()).minutes, program, skills: [] });
 }
 
 /** Where the backend was given none. */

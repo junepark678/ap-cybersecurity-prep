@@ -80,6 +80,13 @@ sealed interface Place {
     override val page get() = "onboarding"
   }
 
+  /** What the set that finds the level found. */
+  @Serializable
+  @SerialName("level")
+  data object Level : Place {
+    override val page get() = "level"
+  }
+
   // Settings (#710): the sync folder, and the pages behind the other rows.
 
   @Serializable
@@ -143,14 +150,19 @@ private const val PEEK = 0.3f
 class Navigator(saved: String?, private val tell: (Place) -> Int) {
   private val stack = mutableStateListOf<Place>().apply {
     val kept = saved?.let { runCatching { wire.decodeFromString(ListSerializer(Place.serializer()), it) }.getOrNull() }
-    addAll(kept?.takeIf { it.firstOrNull()?.tab == true } ?: listOf(Place.Practice))
+    addAll(kept?.takeIf { it.firstOrNull()?.tab == true || it == listOf(Place.Onboarding) } ?: listOf(Place.Practice))
   }
 
   val top: Place get() = stack.last()
-  val canGoBack: Boolean get() = stack.size > 1 || top != Place.Practice
+  val canGoBack: Boolean get() = below != null
 
   /** The place Back leads to. Null: Back leaves the app. */
-  val below: Place? get() = if (stack.size > 1) stack[stack.size - 2] else if (top != Place.Practice) Place.Practice else null
+  val below: Place?
+    get() = when {
+      stack.size > 1 -> stack[stack.size - 2]
+      top == Place.Practice || top == Place.Onboarding -> null
+      else -> Place.Practice
+    }
 
   /** The place on screen, or the one a move began at. */
   var shown by mutableStateOf(top)

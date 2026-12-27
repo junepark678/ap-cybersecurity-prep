@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The first run, and what the set that finds the level found (#707). -->
+<resources>
+    <string name="run_what">What are you studying for?</string>
+    <string name="run_when">When is the exam?</string>
+    <string name="run_where">Where do you begin?</string>
+    <string name="run_step">Step %1$d of %2$d</string>
+    <string name="run_next">Next</string>
+    <string name="run_add_date">Add date</string>
+    <!-- For a screen reader: the date, or "Add date", and the program it is for. -->
+    <string name="run_date_of">%1$s, %2$s</string>
+    <string name="run_date_ok">OK</string>
+    <string name="run_date_remove">Remove</string>
+    <string name="run_cancel">Cancel</string>
+    <string name="run_level">Find my level</string>
+    <plurals name="run_questions">
+        <item quantity="one">%1$d question</item>
+        <item quantity="other">%1$d questions</item>
+    </plurals>
+    <string name="run_start">From the start</string>
+    <string name="run_computer">I use it on my computer</string>
+    <string name="run_folder">Use this folder?</string>
+    <string name="run_folder_yes">Use</string>
+    <string name="run_folder_other">Choose another</string>
+    <string name="run_folder_empty">Nothing has arrived yet</string>
+    <plurals name="run_answers">
+        <item quantity="one">%1$d answer</item>
+        <item quantity="other">%1$d answers</item>
+    </plurals>
+    <string name="level">Your level</string>
+    <!-- For a screen reader, in the place of the ticks and crosses. -->
+    <string name="level_right">%1$d of %2$d right</string>
+    <string name="count">%1$d of %2$d</string>
+</resources>

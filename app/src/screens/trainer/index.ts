@@ -37,7 +37,7 @@ export { isoDay, midnight, shiftDay } from './skills/days';
 export { readHistory } from './skills/history';
 export { hasQuestions } from './skills/model';
 export { placementLength } from './welcome/placement';
-export type { SyncView } from './sync/setup';
+export type { Review, SyncView } from './sync/setup';
 // For the phone's Settings and Sync (#710, `shell/phone/settings.tsx`): what the desktop's pages say, in the shapes they read.
 export { resetEvent, standing, total } from './goals/reset';
 export { messages } from './sync/messages';

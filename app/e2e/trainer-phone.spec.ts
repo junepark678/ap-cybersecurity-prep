@@ -164,18 +164,45 @@ test('Practice is told, Start opens a question, and three answers follow by tap,
   expect((await part(page, 'practice', ({ today }) => today.answers === 3)).week[practice.weekday]).toBe(true);
 });
 
-test('on a new phone Practice names the question that Start opens, and nothing is written before an answer', async ({ page, appUrl }) => {
-  await phone(page, appUrl, [LOOK, at('practice')], []);
-  const practice = await part(page, 'practice', ({ next }) => next !== null);
-  expect((await told(page)).parts.onboarding, 'the first run has its part').toBeTruthy();
-  expect(practice.next!.band).toBe('new');
-  await page.waitForTimeout(SETTLED);
+test('on a new phone the first run leads to a question of what was chosen, and no answer is written before one is given', async ({ page, appUrl }) => {
+  await phone(page, appUrl, [LOOK, at('onboarding')], []);
+  await part(page, 'onboarding', ({ programs, join }) => programs.length === 4 && join?.state === 'off');
   expect(await own(page, 'set_start')).toHaveLength(0);
-  await start(page);
-  expect((await part(page, 'question')).skill.id).toBe(practice.next!.id);
-  expect(await own(page, 'answer')).toHaveLength(0);
+  await send(page, { type: 'begin', programs: ['bc'], exams: [{ program: 'bc', date: '2027-05-10' }], placement: false });
+  await signalled(page, { type: 'begun' });
+  await send(page, at('question'));
+  await expect(asked(page)).toBeVisible();
+  expect((await told(page)).parts.onboarding).toBeNull();
+  expect(await own(page, 'prefs')).toEqual([expect.objectContaining({ programs: expect.objectContaining({ bc: { on: true, exam: '2027-05-10' }, cy: { on: false, exam: null } }) as unknown })]);
+  expect(await own(page, 'set_start')).toHaveLength(0);
+  const { skill } = await part(page, 'question', question => question.canPass);
   await answer(page);
-  expect(await own(page, 'answer')).toEqual([expect.objectContaining({ skill: practice.next!.id })]);
+  expect(await own(page, 'answer')).toEqual([expect.objectContaining({ skill: skill.id })]);
+});
+
+test('finding the level says how far it is and ends with what it found', async ({ page, appUrl }) => {
+  await phone(page, appUrl, [LOOK, at('onboarding')], []);
+  await part(page, 'onboarding');
+  await send(page, { type: 'begin', programs: ['bc', 'sat-math'], exams: [], placement: true });
+  await signalled(page, { type: 'begun' });
+  await send(page, at('question'));
+  const { of } = (await part(page, 'question', ({ count }) => count?.n === 1)).count!;
+  for (let n = 1; n <= of; n++) {
+    await part(page, 'question', ({ count, canPass }) => count?.n === n && canPass);
+    await send(page, { type: 'pass' });
+    await expect(verdict(page)).toBeVisible();
+    await page.waitForTimeout(SETTLED);
+    await next(page).click();
+  }
+  await signalled(page, { type: 'placed' });
+  await send(page, at('level'));
+  const { programs } = await part(page, 'level');
+  expect(programs.map(({ id }) => id)).toEqual(['sat-math', 'bc']);
+  expect(programs.flatMap(({ units }) => units.flatMap(({ answers }) => answers))).toEqual(Array.from({ length: of }, () => false));
+  // The way on is Next up, over the same programs.
+  await send(page, at('question'));
+  await send(page, { type: 'start' });
+  await part(page, 'question', ({ count, canPass }) => count === null && canPass);
 });
 
 test('a second tap that follows the first at once does not check, and Check inside the answer does', async ({ page, appUrl }) => {

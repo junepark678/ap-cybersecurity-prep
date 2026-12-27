@@ -67,7 +67,11 @@
    "canFlag": true,
    "flagged": false,
    "sheet": true,
-   "unsaved": false
+   "unsaved": false,
+   "count": {
+    "n": 3,
+    "of": 12
+   }
   },
   "summary": {
    "answers": 3,
@@ -1399,22 +1403,122 @@
    "programs": [
     {
      "id": "sat-rw",
-     "title": "Reading and Writing"
+     "title": "Reading and Writing",
+     "questions": 6
     },
     {
      "id": "sat-math",
-     "title": "Math"
+     "title": "Math",
+     "questions": 6
     },
     {
      "id": "bc",
-     "title": "Calculus BC"
+     "title": "Calculus BC",
+     "questions": 6
     },
     {
      "id": "cy",
-     "title": "Cybersecurity"
+     "title": "Cybersecurity",
+     "questions": 6
     }
    ],
-   "placement": 6
+   "placement": 12,
+   "beginning": false,
+   "join": {
+    "state": "off",
+    "devices": [
+     {
+      "name": "desk",
+      "answers": 512
+     }
+    ],
+    "title": null,
+    "words": null
+   }
+  },
+  "level": {
+   "programs": [
+    {
+     "id": "sat-rw",
+     "title": "Reading and Writing",
+     "units": [
+      {
+       "id": "sat-rw-i",
+       "title": "Information and Ideas",
+       "answers": [
+        false
+       ]
+      },
+      {
+       "id": "sat-rw-c",
+       "title": "Craft and Structure",
+       "answers": [
+        true
+       ]
+      }
+     ]
+    },
+    {
+     "id": "sat-math",
+     "title": "Math",
+     "units": [
+      {
+       "id": "sat-m-a",
+       "title": "Algebra",
+       "answers": [
+        true
+       ]
+      },
+      {
+       "id": "sat-m-am",
+       "title": "Advanced Math",
+       "answers": [
+        false
+       ]
+      }
+     ]
+    },
+    {
+     "id": "bc",
+     "title": "Calculus BC",
+     "units": [
+      {
+       "id": "bc-u3",
+       "title": "Unit 3: Composite and implicit differentiation",
+       "answers": [
+        true
+       ]
+      },
+      {
+       "id": "bc-u6",
+       "title": "Unit 6: Integration and accumulation",
+       "answers": [
+        true
+       ]
+      }
+     ]
+    },
+    {
+     "id": "cy",
+     "title": "Cybersecurity",
+     "units": [
+      {
+       "id": "cy-u1",
+       "title": "Introduction to Security",
+       "answers": [
+        true
+       ]
+      },
+      {
+       "id": "cy-u3",
+       "title": "Securing Networks",
+       "answers": [
+        false
+       ]
+      }
+     ]
+    }
+   ]
   },
   "document": {
    "serial": 4

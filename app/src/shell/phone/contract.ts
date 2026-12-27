@@ -18,7 +18,7 @@ export type Length = typeof LENGTHS[number];
 
 /** The pages of the phone. The native side owns where the learner is, and says so with `at`. */
 export const PAGES = [
-  'practice', 'skills', 'progress', 'question', 'summary', 'skill', 'settings', 'onboarding',
+  'practice', 'skills', 'progress', 'question', 'summary', 'skill', 'settings', 'onboarding', 'level',
   // Settings (#710): Sync, and the pages behind the other rows. `read` shows a document: how sync is set up, or a licence.
   'sync', 'packs', 'stars', 'flags', 'reset', 'licences', 'read',
 ] as const;
@@ -62,6 +62,8 @@ export interface QuestionPart {
   sheet: boolean;
   /** The answer on screen is not saved yet, and leaving would lose it. */
   unsaved: boolean;
+  /** Which question it is and of how many, in a set that finds the level: it ends by their number. Null in any other. */
+  count: { n: number; of: number } | null;
 }
 
 /** What the set that has just ended came to. There while its end is the latest thing that happened. */
@@ -201,10 +203,30 @@ export interface SettingsPart {
 
 /** There while the learner has not begun. */
 export interface OnboardingPart {
-  programs: ProgramRef[];
-  /** How many questions find the level. */
+  /** `questions`: how many of its questions finding the level can ask. */
+  programs: (ProgramRef & { questions: number })[];
+  /** How many questions find the level at most, over all programs that are chosen. */
   placement: number;
+  /** The first question is being put on its page: `begun` or a `fault` follows. */
+  beginning: boolean;
+  /** The synced folder, which brings the progress of a computer. Null where this build has none. */
+  join: Join | null;
 }
+export interface Join {
+  /**
+   * Not chosen; being chosen or read; it holds progress and nobody has agreed to it yet; it is not the right one; it is
+   * in use and nothing has arrived; or something is wrong.
+   */
+  state: 'off' | 'busy' | 'holds' | 'wrong' | 'empty' | 'fault';
+  /** What it holds, by the device it is from. */
+  devices: { name: string; answers: number }[];
+  /** For `wrong` and `fault`: what it is, and what to do. */
+  title: string | null;
+  words: string | null;
+}
+
+/** What the last set that was to find the level found: each question by its unit, right or not, in the order asked. */
+export interface LevelPart { programs: (ProgramRef & { units: { id: string; title: string; answers: boolean[] }[] })[] }
 
 /** Which place the document in the web view is drawn for: the `serial` of that `at`. The phone shows the document then. */
 export interface DocumentPart { serial: number }
@@ -218,9 +240,10 @@ export interface Parts {
   progress: ProgressPart;
   settings: SettingsPart;
   onboarding: OnboardingPart;
+  level: LevelPart;
   document: DocumentPart;
 }
-export const PARTS = ['practice', 'question', 'summary', 'skills', 'skill', 'progress', 'settings', 'onboarding', 'document'] as const satisfies readonly (keyof Parts)[];
+export const PARTS = ['practice', 'question', 'summary', 'skills', 'skill', 'progress', 'settings', 'onboarding', 'level', 'document'] as const satisfies readonly (keyof Parts)[];
 
 /**
  * What the engine sends. It holds only the parts that changed since the last one: a part that is left out stays as it
@@ -235,6 +258,10 @@ export type Signal =
   | { type: 'drawn' }
   /** The page of the document has nothing left to show, as when a set is over. The phone goes back. */
   | { type: 'leave' }
+  /** The first run is over and its question is there: the phone goes to `question`, with Practice under it. */
+  | { type: 'begun' }
+  /** The set that finds the level is over: `level` takes the place of `question`. */
+  | { type: 'placed' }
   /** The set on the question page is over, and `summary` says what it came to. The phone shows that page in its place. */
   | { type: 'ended' }
   /** What a tap could not do: open the learner's record, start a set, save an answer. The phone says so, with "Try again", which sends `retry`. */
@@ -272,12 +299,15 @@ export type Intent =
   | { type: 'flag'; reason: typeof FLAG_REASONS[number]; on: boolean }
   | { type: 'program'; program: Program; on: boolean }
   | { type: 'exam'; program: Program; date: string | null }
-  /** The end of the first run. */
+  /** Finds the level in this program, or in those that are on: begins it, or goes on with its open one. The phone then goes to `question`. */
+  | { type: 'placement'; program: Program | null }
+  /** The end of the first run. `begun` answers it, or a `fault`. */
   | { type: 'begin'; programs: Program[]; exams: { program: Program; date: string }[]; placement: boolean }
-  /** Find my level: begins the placement of a program, or goes on with its open one. The phone then goes to `question`. */
-  | { type: 'placement'; program: Program }
   // Settings (#710).
-  /** The sync folder: choose one, use the one that waits, stop, write everything again, save again what was not saved. */
+  /**
+   * The sync folder: choose one, use the one that waits, stop, write everything again, save again what was not saved.
+   * The first run sends it too.
+   */
   | { type: 'sync'; act: typeof SYNC_ACTS[number] }
   /** Another name for this device. */
   | { type: 'rename'; name: string }
@@ -329,13 +359,16 @@ export function readIntent(message: string): Intent | null {
       ? { type: 'flag', reason: given.reason as typeof FLAG_REASONS[number], on: given.on } : null;
     case 'program': return isProgram(given.program) && typeof given.on === 'boolean' ? { type: 'program', program: given.program, on: given.on } : null;
     case 'exam': return isProgram(given.program) && (given.date === null || isDate(given.date)) ? { type: 'exam', program: given.program, date: given.date } : null;
+    case 'placement': {
+      const { program = null } = given;
+      return program === null || isProgram(program) ? { type: 'placement', program } : null;
+    }
     case 'begin': {
       const { programs, exams, placement } = given;
       const dates = Array.isArray(exams) ? exams as { program?: unknown; date?: unknown }[] : null;
       return Array.isArray(programs) && programs.every(isProgram) && !!dates && dates.every(exam => isProgram(exam.program) && isDate(exam.date)) && typeof placement === 'boolean'
         ? { type: 'begin', programs, exams: dates.map(({ program, date }) => ({ program: program as Program, date: date as string })), placement } : null;
     }
-    case 'placement': return isProgram(given.program) ? { type: 'placement', program: given.program } : null;
     // Settings (#710).
     case 'sync': return (SYNC_ACTS as readonly unknown[]).includes(given.act) ? { type: 'sync', act: given.act as typeof SYNC_ACTS[number] } : null;
     case 'rename': return isText(given.name) && given.name.trim() !== '' && given.name.length <= NAME_LENGTH ? { type: 'rename', name: given.name } : null;

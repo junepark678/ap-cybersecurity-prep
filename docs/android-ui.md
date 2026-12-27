@@ -7,9 +7,9 @@ draws one thing, the **document** of a page, which is the text of a question or
 of a sheet. Desktop and browser are as they were.
 
 State of the seams: **the bridge, the window and the file layout stand and are
-pushed.** Practice and Question are real. Skills, Skill, Progress, Settings and
-the first run are stubs with their data already arriving. Until the first run
-is built, a new learner lands on Practice.
+pushed.** Practice, Question, the first run, the page of the level, and Settings
+with the pages under it are real. Skills, Skill and Progress are stubs with their
+data already arriving.
 
 ## Where things are
 
@@ -19,6 +19,7 @@ is built, a new learner lands on Practice.
 | The contract, phone side | `shell/Contract.kt` |
 | What each page is told (pure functions) | `app/src/shell/phone/parts.ts` |
 | The engine under the screens | `app/src/shell/phone/host.tsx` |
+| What the first run and the level are told | `app/src/shell/phone/first-run.ts` |
 | The document of a question, and its stylesheet | `app/src/shell/phone/Question.tsx`, `phone.css` |
 | Fixtures both sides read | `app/src/shell/phone/fixtures/` |
 | The window, the web view, navigation | `shell/Shell.kt`, `shell/Nav.kt`, `shell/Bridge.kt` |
@@ -33,7 +34,7 @@ file must be added to `PROJECT_FILES` in `app/scripts/check-android-config.mjs`.
 ## How a page gets its data
 
 The engine sends a **snapshot**, cut in parts: `practice`, `question`, `skills`,
-`skill`, `progress`, `settings`, `onboarding`, `document`. A message holds only
+`skill`, `progress`, `settings`, `onboarding`, `level`, `document`. A message holds only
 the parts that changed. A part that is left out stays, and `null` takes it away.
 
 A page reads its part from `shell.parts`, which is Compose state:
@@ -54,7 +55,7 @@ Rules that follow from how the parts are sent:
 - `practice`, `question` and `onboarding` are always current. `onboarding` is
   there exactly while the learner has not begun.
 - `skills`, `skill`, `progress` and `settings` are made only while their page
-  is where the learner is (`skills` also under a `skill` page). On the way back
+  is where the learner is (`skills` also under a `skill` page), and `level` at the end of finding the level. On the way back
   to such a page you see the last one for a moment, then the new one.
 - `skill` is the part of the skill that was open last. Compare `part.id` with
   the `Place.Skill(id)` you draw before you show it.
@@ -74,7 +75,7 @@ shell.send(Intent.Practise(program = null, skills = listOf(id)))
 ```
 
 `Intent` in `Contract.kt` lists them: `at`, `look`, `length`, `start`, `retry`,
-`practise`, `pass`, `flag`, `program`, `exam`, `begin`. The shell sends `at`
+`practise`, `pass`, `flag`, `program`, `exam`, `placement`, `begin`, and those of Settings (below). The shell sends `at`
 and `look` itself. The engine reads an intent in `readIntent` (`contract.ts`),
 which turns away anything it does not know, and acts on it in `act`
 (`host.tsx`). An intent sent before the engine is up waits for it.
@@ -85,9 +86,32 @@ document's page is over: the shell goes back) and `fault` (something could not
 be opened, started or saved: the shell shows a snackbar with "Try again", which
 sends `retry`). A page does not handle signals.
 
-`begin` saves the programs and dates of the first run. Its `placement` is read
-and starts nothing yet: that is for the first run's author
-(`openPlacement` in `app/src/shell/trainer-host.tsx` is how the desktop does it).
+## The first run, and finding the level
+
+`onboarding` is there until something was answered, here or on another device,
+or a question of Next up waits, or goals have come from another device. The
+shell opens the first run while it is there and goes to Practice when it goes
+away (`Shell.direct`), so progress that arrives ends it by itself. What is
+chosen in it is kept on the phone (`onboarding/FirstRun.kt`) and written to the
+record only by `begin`, which saves it, puts the first question on its page and
+then sends the signal `begun`. Until then the page stays, with
+`onboarding.beginning`; a `fault` leaves the learner where they were.
+
+`placement` finds the level, from Settings or anywhere else:
+
+```kotlin
+shell.send(Intent.Placement(program = "sat-math"))  // null: all that are on share the 12 questions
+shell.nav.go(Place.Question)
+```
+
+The set goes on after a restart and from Start on Practice, whatever the length
+there is, until its last question or until something else is chosen with
+`practise`. `question.count` says how far it is. At its end the signal `placed`
+puts `Place.Level` in the place of the question, which draws `level`: the last
+such set of the record, by unit.
+
+The first run drives the synced folder with the intent of the Sync page, `sync`
+(`choose`, `accept`, `stop`), and reads how it stands from `onboarding.join`.
 
 ## Navigation
 
@@ -101,7 +125,8 @@ shell.nav.back()
 A new page is a new `Place` in `Nav.kt` with its `page` name (also in `PAGES`
 in `contract.ts`), and one line in `Page` in `MainActivity.kt`. Back, the
 predictive Back gesture and the moves between pages are the shell's. The stack
-survives the system closing the app.
+survives the system closing the app. `shell.nav.replace(place)` opens a page in
+the place of this one.
 
 Use the frames in `ui/Pages.kt`: `TabPage` (the three tabs with the navigation
 bar), `SubPage` (a page with Back), `DocumentPage` (a bar and the document).
@@ -171,6 +196,8 @@ The screens without the engine, on the snapshot of the fixtures:
 adb shell am start -n dev.apcyprep.practice/.MainActivity --ez fixture true
 ```
 
+With `--es page onboarding` or `--es page level` it opens at that page.
+
 The pages then show the parts of `fixtures/snapshot.json` and stay as they are:
 what the engine sends is not taken. Intents still reach the engine, so Start
 opens a real question under the fixture's bar. Only debug builds read the
@@ -221,9 +248,8 @@ engine's side is `app/src/shell/phone/settings.tsx`.
   `accept`, `stop`, `write`, `retry`), `rename` the device's name.
 - **Reading matter.** `shell.nav.go(Place.Read("sync", title))` shows the steps of the set-up; `Place.Read(id, name)`
   with a licence's id shows its text. The page sends `read` and the engine draws `.PhoneRead` in `draw`.
-- **Placement.** `Intent.Placement(program)` starts it, and the caller goes to `Place.Question`. It runs as a set, so
-  the Question page drives it also when Next up is chosen (`placing` in `host.tsx`), and `leave` comes when it is
-  saved.
+- **Placement.** The row "Find my level" sends `Intent.Placement(program)` and goes to `Place.Question`: it is the
+  first run's way (above), and ends on `Place.Level` as there.
 - **Theme.** `ui/Appearance.kt` keeps the mode (system, light, dark) and whether the wallpaper's colours are used, on
   the device, and is read before the first frame. `shell.dark` and the document follow it.
 - **The reminder.** `settings/ReminderSlot.kt` is the row of the daily reminder, empty, for #711.

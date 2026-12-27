@@ -3,19 +3,19 @@
 // calls them and sends what changed. What Settings is told is in `settings.tsx`.
 import { programNames } from '../../text/trainer';
 import {
-  choosable, chosenSkills, hasQuestions, inSeconds, isoDay, middleOf, midnight, outlook, placementLength, readHistory, shiftDay, TEST_SECONDS,
+  choosable, chosenSkills, hasQuestions, inSeconds, isoDay, middleOf, midnight, outlook, readHistory, shiftDay, TEST_SECONDS,
   type Choice,
 } from '../../screens/trainer';
 import { programsWithQuestions } from '../../trainer/picker';
 import type { AnswerEvent, LearnerState, Line, Pick, Program, TrainerIndex } from '../../trainer/types';
 import type {
-  Length, OnboardingPart, PracticePart, ProgramRef, ProgressPart, ProgressView, QuestionPart, SkillPart, SkillRef, SkillsPart
+  Length, PracticePart, ProgramRef, ProgressPart, ProgressView, QuestionPart, SkillPart, SkillRef, SkillsPart
 } from './contract';
 
 /** The learner as the parts read them: the questions, the log's lines folded, and the time. */
 export interface Learner { index: TrainerIndex; state: LearnerState; lines: readonly Line[]; now: number }
 
-const programRef = (id: Program): ProgramRef => ({ id, title: programNames[id] });
+export const programRef = (id: Program): ProgramRef => ({ id, title: programNames[id] });
 /** The order of the programs on the phone, wherever they stand in a row: every part is made with it. */
 const ORDER: readonly Program[] = ['sat-rw', 'sat-math', 'bc', 'cy'];
 /** The programs of this copy of the app that have questions, in the phone's order. */
@@ -57,11 +57,11 @@ export function practicePart(learner: Learner, { next, open, length, choice }: {
   };
 }
 
-export function questionPart(learner: Learner, { pick, canPass, canFlag, unsaved }: { pick: Pick; canPass: boolean; canFlag: boolean; unsaved: boolean }): QuestionPart {
+export function questionPart(learner: Learner, { pick, canPass, canFlag, unsaved, count = null }: { pick: Pick; canPass: boolean; canFlag: boolean; unsaved: boolean; count?: QuestionPart['count'] }): QuestionPart {
   const { index, state } = learner;
   return {
     skill: skillRef(learner, pick.skill), canPass, canFlag, flagged: state.flagged.has(pick.item),
-    sheet: index.sheets.some(sheet => sheet.skill === pick.skill), unsaved,
+    sheet: index.sheets.some(sheet => sheet.skill === pick.skill), unsaved, count,
   };
 }
 
@@ -119,9 +119,4 @@ export function progressPart(learner: Learner): ProgressPart {
     };
   };
   return { programs: used.map(programRef), views: [view(null), ...used.map(view)] };
-}
-
-export function onboardingPart({ index }: Learner): OnboardingPart {
-  const programs = programsHere(index);
-  return { programs: programs.map(programRef), placement: Math.max(...programs.map(program => placementLength(index, program))) };
 }

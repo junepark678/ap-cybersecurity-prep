@@ -64,6 +64,7 @@ import kotlinx.coroutines.withTimeoutOrNull
 private const val STACK = "stack"
 private const val KEPT = "shell"
 private const val AT_QUESTION = "opensAtQuestion"
+private const val BEGUN = "begun"
 
 /** The longest a page with a document waits for it. Then it comes without, and the document a moment later. */
 private const val DOCUMENT_MS = 250L
@@ -103,8 +104,12 @@ class Shell(private val context: Context, saved: Bundle?, private val onDrawn: (
   private val scope = MainScope()
 
   init {
-    // The app opens at the question where Next up was the length when it was last open.
-    if (saved == null && kept.getBoolean(AT_QUESTION, false)) nav.open(listOf(Place.Practice, Place.Question))
+    if (saved == null) {
+      // Until the engine has said once that the learner has begun, the app opens at the first run.
+      if (!kept.getBoolean(BEGUN, false)) nav.open(listOf(Place.Onboarding))
+      // The app opens at the question where Next up was the length when it was last open.
+      else if (kept.getBoolean(AT_QUESTION, false)) nav.open(listOf(Place.Practice, Place.Question))
+    }
   }
 
   fun save(state: Bundle) = state.putString(STACK, nav.save())
@@ -112,10 +117,11 @@ class Shell(private val context: Context, saved: Bundle?, private val onDrawn: (
   fun send(intent: Intent) = bridge.send(intent)
 
   /** Shows the fixture in the place of what the engine says. For a debug build (docs/android-ui.md). */
-  fun showFixture(snapshot: String) {
+  fun showFixture(snapshot: String, page: String?) {
     parts.take(snapshot)
     bridge.deaf = true
-    nav.open(listOf(Place.Practice))
+    val place = listOf(Place.Onboarding, Place.Level).find { it.page == page }
+    nav.open(if (place == Place.Onboarding) listOf(place) else listOfNotNull(Place.Practice, place))
   }
 
   fun attach(webView: WebView, look: Look) {
@@ -166,6 +172,8 @@ class Shell(private val context: Context, saved: Bundle?, private val onDrawn: (
       is Signal.Haptic -> haptic(signal.kind)
       Signal.Drawn -> onDrawn()
       Signal.Leave -> if (nav.top.document) nav.back()
+      Signal.Begun -> if (nav.top == Place.Onboarding) nav.replace(Place.Question, under = listOf(Place.Practice))
+      Signal.Placed -> if (nav.top == Place.Question) nav.replace(Place.Level)
       Signal.Ended -> if (nav.top == Place.Question) nav.replace(Place.Summary)
       is Signal.Fault -> scope.launch {
         val words = context.getString(when (signal.kind) { "open" -> R.string.open_failed; "save" -> R.string.save_failed; else -> R.string.start_failed })
@@ -174,9 +182,18 @@ class Shell(private val context: Context, saved: Bundle?, private val onDrawn: (
     }
   }
 
-  /** Kept for the next start: whether it leads to the question. */
+  /** To the first run while there is one, and away from it when progress has come from another device. */
+  internal fun direct() {
+    if (bridge.deaf || nav.awaited != null) return
+    if (parts.onboarding != null) {
+      if (nav.top == Place.Practice) nav.open(listOf(Place.Onboarding))
+    } else if (parts.practice != null && nav.top == Place.Onboarding) nav.go(Place.Practice)
+  }
+
+  /** Kept for the next start: whether the learner has begun, and whether it leads to the question. */
   internal fun remember(practice: PracticePart?) {
-    if (practice == null) return
+    if (practice == null || bridge.deaf) return
+    if (parts.onboarding == null && !kept.getBoolean(BEGUN, false)) kept.edit().putBoolean(BEGUN, true).apply()
     val atQuestion = practice.length == NEXT_UP && practice.next != null && parts.onboarding == null
     if (kept.getBoolean(AT_QUESTION, false) != atQuestion) kept.edit().putBoolean(AT_QUESTION, atQuestion).apply()
   }
@@ -207,6 +224,8 @@ fun PhoneApp(shell: Shell, dark: Boolean, page: @Composable (Place) -> Unit) {
     }
     LaunchedEffect(look, configuration.fontScale, insets, shell.web) { shell.look(look, configuration.fontScale, insets) }
     LaunchedEffect(shell.parts.practice, shell.parts.onboarding) { shell.remember(shell.parts.practice) }
+
+    LaunchedEffect(shell.parts.practice == null, shell.parts.onboarding == null, nav.awaited) { shell.direct() }
 
     LaunchedEffect(nav.top) { nav.settle() }
     // A page with a document comes when its document is drawn.

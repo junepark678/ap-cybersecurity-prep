@@ -73,7 +73,11 @@ data class QuestionPart(
   val flagged: Boolean,
   val sheet: Boolean,
   val unsaved: Boolean,
-)
+  val count: Count?,
+) {
+  @Serializable
+  data class Count(val n: Int, val of: Int)
+}
 
 @Serializable
 data class SummaryPart(val answers: Int, val right: Int, val skills: List<Skill>) {
@@ -205,7 +209,35 @@ data class SettingsPart(
 }
 
 @Serializable
-data class OnboardingPart(val programs: List<ProgramRef>, val placement: Int)
+data class OnboardingPart(val programs: List<Program>, val placement: Int, val beginning: Boolean, val join: Join?) {
+  @Serializable
+  data class Program(val id: String, val title: String, val questions: Int)
+
+  @Serializable
+  data class Join(val state: State, val devices: List<Device>, val title: String?, val words: String?)
+
+  @Serializable
+  enum class State {
+    @SerialName("off") OFF,
+    @SerialName("busy") BUSY,
+    @SerialName("holds") HOLDS,
+    @SerialName("wrong") WRONG,
+    @SerialName("empty") EMPTY,
+    @SerialName("fault") FAULT,
+  }
+
+  @Serializable
+  data class Device(val name: String, val answers: Int)
+}
+
+@Serializable
+data class LevelPart(val programs: List<Program>) {
+  @Serializable
+  data class Program(val id: String, val title: String, val units: List<Unit>)
+
+  @Serializable
+  data class Unit(val id: String, val title: String, val answers: List<Boolean>)
+}
 
 @Serializable
 data class DocumentPart(val serial: Int)
@@ -224,6 +256,16 @@ sealed interface Signal {
   @Serializable
   @SerialName("leave")
   data object Leave : Signal
+
+  /** The first run is over, and its question is there. */
+  @Serializable
+  @SerialName("begun")
+  data object Begun : Signal
+
+  /** The set that finds the level is over. */
+  @Serializable
+  @SerialName("placed")
+  data object Placed : Signal
 
   /** The set on the question page is over, and `summary` says what it came to. */
   @Serializable
@@ -289,6 +331,11 @@ sealed interface Intent {
   @SerialName("exam")
   data class Exam(val program: String, val date: String?) : Intent
 
+  /** Finds the level in this program, or in those that are on: begins it, or goes on with its open one. Then go to `Place.Question`. */
+  @Serializable
+  @SerialName("placement")
+  data class Placement(val program: String?) : Intent
+
   @Serializable
   @SerialName("begin")
   data class Begin(val programs: List<String>, val exams: List<ExamDate>, val placement: Boolean) : Intent
@@ -296,14 +343,9 @@ sealed interface Intent {
   @Serializable
   data class ExamDate(val program: String, val date: String)
 
-  /** Find my level: the placement of a program, begun or gone on with. */
-  @Serializable
-  @SerialName("placement")
-  data class Placement(val program: String) : Intent
-
   // Settings (#710).
 
-  /** The sync folder: `choose`, `accept`, `stop`, `write`, `retry`. */
+  /** The sync folder: `choose`, `accept`, `stop`, `write`, `retry`. The first run sends the first three too. */
   @Serializable
   @SerialName("sync")
   data class Sync(val act: String) : Intent
