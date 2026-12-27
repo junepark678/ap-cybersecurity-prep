@@ -16,7 +16,7 @@ const SOURCE = { autoComplete: 'off', autoCapitalize: 'off', autoCorrect: 'off',
 const KEYBOARD = { shown: 'text', hidden: 'none' } as const;
 const COMMANDS = /^(?:Arrow|Home$|End$|Backspace$|Delete$|Enter$|Undo$|Redo$|SelectAll$)/;
 /** Room kept between the caret and the edge of a line that scrolls. */
-const MARGIN = 20;
+const MARGIN = 36;
 
 interface KeyState { readonly shiftKey?: boolean; readonly word?: boolean }
 
@@ -212,7 +212,7 @@ export function MathField(props: MathFieldProps) {
   };
   const onPaste = (event: ClipboardEvent) => { event.preventDefault(); paste(event.clipboardData?.getData('text/plain') ?? ''); };
   const onFocus = () => { active.current = true; redraw(); latest.current.onFocus?.(); };
-  const onBlur = () => { active.current = false; finger.current = false; dragging.current = null; model.leave(); redraw(); latest.current.onBlur?.(); };
+  const onBlur = () => { active.current = false; finger.current = false; dragging.current = null; model.leave(); scroller.current!.scrollLeft = 0; redraw(); latest.current.onBlur?.(); };
 
   // What lies over the drawing -------------------------------------------------------------------------------------------
 
