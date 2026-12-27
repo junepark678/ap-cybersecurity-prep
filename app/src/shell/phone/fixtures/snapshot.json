@@ -85,7 +85,8 @@
     "of": 12
    },
    "trap": null,
-   "clock": null
+   "clock": null,
+   "strikeout": false
   },
   "summary": {
    "answers": 3,

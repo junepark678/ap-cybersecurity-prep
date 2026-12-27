@@ -77,6 +77,11 @@ export interface QuestionPart {
   /** The trap that the wrong answer on screen ran into, where the sheet names it: "Read about it" then opens the sheet there. */
   trap?: string | null;
   /**
+   * Strikeout in the menu (#714): whether each choice has its button for striking it out. Null where there is nothing to
+   * strike: the question has no choices, or has its answer.
+   */
+  strikeout?: boolean | null;
+  /**
    * The clock of a focus session, or null where there is none. `left`: the milliseconds left when this was sent, from
    * which the phone counts down while it `runs`. `shown`: the learner wants to see it.
    */
@@ -364,6 +369,8 @@ export type Intent =
   | { type: 'clock'; shown: boolean }
   /** "I don't know." */
   | { type: 'pass' }
+  /** Strikeout in the menu: each choice shows its button for striking it out, or no longer does. Kept on this phone. */
+  | { type: 'strikeout'; on: boolean }
   | { type: 'flag'; reason: typeof FLAG_REASONS[number]; on: boolean }
   | { type: 'program'; program: Program; on: boolean }
   | { type: 'exam'; program: Program; date: string | null }
@@ -428,6 +435,7 @@ export function readIntent(message: string): Intent | null {
     case 'drill': return isText(given.skill) ? { type: 'drill', skill: given.skill } : null;
     case 'focus': return isText(given.skill) && (given.minutes === null || (isSize(given.minutes) && given.minutes > 0)) ? { type: 'focus', skill: given.skill, minutes: given.minutes } : null;
     case 'clock': return typeof given.shown === 'boolean' ? { type: 'clock', shown: given.shown } : null;
+    case 'strikeout': return typeof given.on === 'boolean' ? { type: 'strikeout', on: given.on } : null;
     case 'flag': return (FLAG_REASONS as readonly unknown[]).includes(given.reason) && typeof given.on === 'boolean'
       ? { type: 'flag', reason: given.reason as typeof FLAG_REASONS[number], on: given.on } : null;
     case 'program': return isProgram(given.program) && typeof given.on === 'boolean' ? { type: 'program', program: given.program, on: given.on } : null;

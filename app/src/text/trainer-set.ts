@@ -40,6 +40,12 @@ export const setText = {
   leaveUnsavedWhy: 'If the app closes before your last answer is saved, that answer is lost.',
   stay: 'Stay',
 
+  /** For a screen reader: the button of a choice while Strikeout is on, and what is said of a struck choice. */
+  strikeOut: 'Strike out {letter}',
+  bringBack: 'Bring back {letter}',
+  struck: 'Struck out',
+  strikeUndo: 'Undo',
+
   flag: 'Flag this question',
   flagWhy: 'Why?',
   flagReasons: { wrong: 'Wrong answer', unclear: 'Unclear', hide: 'Do not ask again' },

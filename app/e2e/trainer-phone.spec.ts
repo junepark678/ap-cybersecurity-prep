@@ -81,7 +81,50 @@ async function untilChoice(page: Page) {
   }
   throw new Error('no question with choices came');
 }
+
+/** Goes on until a question with an answer to type is asked. */
+async function untilEntry(page: Page) {
+  for (let n = 0; n < 12; n++) {
+    await expect(asked(page)).toBeVisible();
+    if (await page.locator('.PhoneEntry').count()) return;
+    await send(page, { type: 'pass' });
+    await expect(verdict(page)).toBeVisible();
+    await page.waitForTimeout(SETTLED);
+    await next(page).click();
+    await expect(verdict(page)).toHaveCount(0);
+  }
+  throw new Error('no question with an answer to type came');
+}
+/**
+ * A finger on the words of the choice at that place, `dx` px across and `dy` px down in `ms`, and let go there unless
+ * it is to `hold`. `letGo` takes a finger that was held off where it is.
+ */
+const drag = (page: Page, choice: number, dx: number, { dy = 0, ms = 240, hold = false, letGo = false } = {}) => page.evaluate(async how => {
+  const seen = window as Window & { finger?: { x: number; y: number; on: Element } };
+  if (!how.letGo) {
+    const row = document.querySelectorAll('.PhoneChoice')[how.choice], box = row.getBoundingClientRect();
+    seen.finger = { x: box.left + box.width / 2, y: box.top + box.height / 2, on: row.querySelector('.PhoneChoice__text')! };
+  }
+  const { x, y, on } = seen.finger!;
+  const fire = (type: string, by: number) => {
+    const event = new Event(type, { bubbles: true }), touch = [{ clientX: x + how.dx * by, clientY: y + how.dy * by }];
+    Object.defineProperties(event, { touches: { value: type === 'touchend' ? [] : touch }, changedTouches: { value: touch } });
+    on.dispatchEvent(event);
+  };
+  const steps = Math.max(3, Math.round(how.ms / 16));
+  if (!how.letGo) {
+    fire('touchstart', 0);
+    for (let n = 1; n <= steps; n++) {
+      await new Promise(done => setTimeout(done, how.ms / steps));
+      fire('touchmove', n / steps);
+    }
+  }
+  if (!how.hold) fire('touchend', 1);
+}, { choice, dx, dy, ms, hold, letGo });
 const choice = (page: Page, at: number) => page.locator('.PhoneChoice').nth(at);
+/** How far the choice at that place stands to the side of its own, in px. */
+const moved = (page: Page, at: number) => choice(page, at).evaluate(row => new DOMMatrix(getComputedStyle(row).transform).m41);
+const hapticsOf = async (page: Page) => (await told(page)).signals.filter(signal => signal.type === 'haptic' && signal.kind === 'choose').length;
 
 test.beforeEach(restart);
 
@@ -267,6 +310,172 @@ test('each choice has its letter in its circle, A to D by its place: said first,
   await expect(page.locator('.PhoneChoice--right .PhoneChoice__mark')).toHaveText('');
   await expect(page.locator('.PhoneChoice--wrong .PhoneChoice__mark')).toHaveText(Array(await page.locator('.PhoneChoice--wrong').count()).fill(''));
   await expect(page.locator('.PhoneChoice:not(.PhoneChoice--right, .PhoneChoice--wrong) .PhoneChoice__mark').first()).toHaveText(/^[A-D]$/);
+});
+
+test('a swipe across a choice strikes it out and brings it back: by the exam’s rule, never while the page scrolls, and never into the record', async ({ page, appUrl }) => {
+  await phone(page, appUrl);
+  await start(page);
+  await untilChoice(page);
+  const words = await stem(page), radios = page.getByRole('radio'), before = (await own(page, 'answer')).length;
+
+  // Up or down the page scrolls: nothing is struck, and nothing moves aside.
+  await drag(page, 1, 30, { dy: 160, hold: true });
+  expect(await moved(page, 1)).toBe(0);
+  await drag(page, 1, 30, { dy: 160, letGo: true });
+  await expect(page.locator('.PhoneChoice--struck')).toHaveCount(0);
+
+  // What is wider than the screen in a choice, a formula or a table, moves under the finger there: the choice stays.
+  await choice(page, 0).locator('.PhoneChoice__text').evaluate(text => {
+    const wide = document.createElement('i');
+    wide.style.cssText = 'display: inline-block; width: 1200px';
+    (text as HTMLElement).style.cssText = 'overflow-x: auto; white-space: nowrap';
+    text.append(wide);
+  });
+  await drag(page, 0, 170, { dy: 6, hold: true });
+  expect(await moved(page, 0)).toBe(0);
+  await drag(page, 0, 170, { dy: 6, letGo: true });
+  await expect(page.locator('.PhoneChoice--struck')).toHaveCount(0);
+  await choice(page, 0).locator('.PhoneChoice__text').evaluate(text => {
+    text.querySelector(':scope > i:last-child')!.remove();
+    (text as HTMLElement).style.cssText = '';
+  });
+
+  // Across, the choice is under the finger. Let go past a third it is struck out, with the touch of a choice.
+  let touches = await hapticsOf(page);
+  await drag(page, 1, 170, { dy: 6, ms: 400, hold: true });
+  expect(await moved(page, 1), 'the choice follows the finger').toBeGreaterThan(120);
+  expect(await page.evaluate(() => window.scrollY)).toBe(0);
+  await drag(page, 1, 170, { dy: 6, letGo: true });
+  await expect(choice(page, 1)).toHaveClass(/PhoneChoice--struck/);
+  await expect(radios.nth(1), 'said after the letter').toHaveAccessibleName(new RegExp(`^B ${setText.struck} \\S`));
+  await expect.poll(() => moved(page, 1), 'and comes back to its place').toBe(0);
+  expect(await hapticsOf(page)).toBe(touches + 1);
+
+  // Let go early it stays as it is. The same swipe, either way, brings it back. A throw is enough.
+  await drag(page, 1, -70, { ms: 400 });
+  await expect(choice(page, 1)).toHaveClass(/PhoneChoice--struck/);
+  await drag(page, 1, -170);
+  await expect(choice(page, 1)).not.toHaveClass(/PhoneChoice--struck/);
+  await drag(page, 2, -60, { ms: 50 });
+  await expect(choice(page, 2)).toHaveClass(/PhoneChoice--struck/);
+  await page.waitForTimeout(SETTLED);
+
+  // A tap on a struck choice brings it back and chooses it. Striking the chosen one takes the choice back.
+  await choice(page, 2).locator('.PhoneChoice__answer').click();
+  await expect(radios.nth(2)).toHaveAttribute('aria-checked', 'true');
+  await expect(choice(page, 2)).not.toHaveClass(/PhoneChoice--struck/);
+  await expect(page.locator('.PhoneChoice__check:not(.PhoneChoice__check--gone)')).toHaveCount(1);
+  await page.waitForTimeout(SETTLED);
+  await drag(page, 2, 170);
+  await expect(choice(page, 2)).toHaveClass(/PhoneChoice--struck/);
+  await expect(radios.nth(2)).toHaveAttribute('aria-checked', 'false');
+  await expect(page.locator('.PhoneChoice__check:not(.PhoneChoice__check--gone)')).toHaveCount(0);
+  expect(await own(page, 'answer'), 'a strike is no answer').toHaveLength(before);
+
+  // Where the phone shows no movement the choice stays in its place, and is struck all the same.
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await drag(page, 3, 170, { hold: true });
+  expect(await moved(page, 3)).toBe(0);
+  await drag(page, 3, 170, { letGo: true });
+  await expect(choice(page, 3)).toHaveClass(/PhoneChoice--struck/);
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
+  await drag(page, 1, 170);
+  await expect(page.locator('.PhoneChoice--struck')).toHaveCount(3);
+  await page.waitForTimeout(SETTLED);
+
+  // It stays while the question is open: under another page, and when the page is drawn anew.
+  await send(page, at('practice'));
+  await send(page, at('question'));
+  await expect(page.locator('.PhoneChoice--struck')).toHaveCount(3);
+  expect(await stem(page)).toBe(words);
+
+  // The check writes the line it always writes. The right answer is then shown in full, struck or not.
+  const given = await choice(page, 0).getAttribute('data-option');
+  await answer(page);
+  const lines = (await own(page, 'answer')).slice(before);
+  expect(lines).toEqual([expect.objectContaining({ kind: 'choice', given })]);
+  expect(Object.keys(lines[0]).sort()).toEqual(['d', 'dev', 'given', 'id', 'item', 'kind', 'ms', 'n', 'ok', 'rev', 'seq', 'set', 'skill', 't', 'type', 'v', 'why']);
+  expect(await page.evaluate(() => [...window.native!.files].map(([, text]) => text).join('')), 'nothing of a strike is written').not.toMatch(/str[iu]ck/i);
+  await expect(page.locator('.PhoneChoice--right')).toHaveCount(1);
+  await expect(page.locator('.PhoneChoice--right.PhoneChoice--struck')).toHaveCount(0);
+  await expect(page.locator('.PhoneChoice--struck')).toHaveCount(lines[0].ok ? 3 : 2);
+  await expect(page.locator('.PhoneChoice__mark').first()).not.toHaveText('A');
+
+  // After the check a swipe on a choice is the page's: it goes on.
+  await page.waitForTimeout(SETTLED);
+  await drag(page, 1, -210);
+  await expect(verdict(page)).toHaveCount(0);
+  await expect.poll(() => stem(page)).not.toBe(words);
+  await expect(page.locator('.PhoneChoice--struck')).toHaveCount(0);
+});
+
+test('Strikeout in the menu gives each choice its button, stays on over a restart, and is offered only where there are choices to strike', async ({ page, appUrl }) => {
+  await phone(page, appUrl);
+  await start(page);
+  await untilChoice(page);
+  expect((await part(page, 'question')).strikeout, 'offered, and off').toBe(false);
+  await expect(page.locator('.PhoneChoice__strike')).toHaveCount(0);
+  const breaks = () => page.locator('.PhoneChoice__text').evaluateAll(texts => texts.map(text => text.getBoundingClientRect().height));
+
+  await send(page, { type: 'strikeout', on: true });
+  await part(page, 'question', question => question.strikeout === true);
+  const buttons = page.locator('.PhoneChoice__strike'), radios = page.getByRole('radio');
+  await expect(buttons).toHaveCount(4);
+  await expect(buttons.nth(1)).toHaveAccessibleName(fill(setText.strikeOut, { letter: 'B' }));
+  for (const box of await buttons.evaluateAll(all => all.map(button => button.getBoundingClientRect()))) {
+    expect(box.width, 'wide enough for a finger').toBeGreaterThanOrEqual(40);
+    expect(box.height).toBeGreaterThanOrEqual(40);
+  }
+
+  // The button strikes its choice and does not choose it. On a struck one it is Undo.
+  const lines = await breaks();
+  await buttons.nth(1).click();
+  await expect(choice(page, 1)).toHaveClass(/PhoneChoice--struck/);
+  await expect(radios.nth(1)).toHaveAttribute('aria-checked', 'false');
+  await expect(buttons.nth(1)).toHaveText(setText.strikeUndo);
+  await expect(buttons.nth(1)).toHaveAccessibleName(fill(setText.bringBack, { letter: 'B' }));
+  await buttons.nth(1).click();
+  await expect(page.locator('.PhoneChoice--struck')).toHaveCount(0);
+  // The button of the chosen one takes the choice back. The words break the same with Check as without.
+  await choice(page, 0).locator('.PhoneChoice__answer').click();
+  await expect(page.locator('.PhoneChoice__check:not(.PhoneChoice__check--gone)')).toHaveCount(1);
+  expect(await breaks()).toEqual(lines);
+  await page.waitForTimeout(SETTLED);
+  await buttons.nth(0).click();
+  await expect(radios.nth(0)).toHaveAttribute('aria-checked', 'false');
+  await expect(choice(page, 0)).toHaveClass(/PhoneChoice--struck/);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)).toBe(0);
+
+  // The system closed the app: it is still on, on this phone alone.
+  await page.evaluate(first => sessionStorage.setItem('e2e:hello', first), JSON.stringify([LOOK, at('question')].map(intent => JSON.stringify(intent))));
+  await page.reload();
+  await expect(asked(page)).toBeVisible();
+  await part(page, 'question', question => question.strikeout === true);
+  await expect(page.locator('.PhoneChoice__strike')).toHaveCount(4);
+  expect(await page.evaluate(() => [...window.native!.files].map(([, text]) => text).join('')), 'it is in no file that is shared').not.toMatch(/strikeout/i);
+
+  // An answered question has nothing to strike, and neither has one whose answer is typed.
+  await answer(page);
+  await part(page, 'question', question => question.strikeout === null);
+  await expect(page.locator('.PhoneChoice__strike')).toHaveCount(0);
+  await next(page).click();
+  await expect(verdict(page)).toHaveCount(0);
+  await untilEntry(page);
+  await part(page, 'question', question => question.canPass && question.strikeout === null);
+
+  // Off again, the buttons are gone, and a swipe still strikes.
+  await send(page, { type: 'pass' });
+  await expect(verdict(page)).toBeVisible();
+  await page.waitForTimeout(SETTLED);
+  await next(page).click();
+  await expect(verdict(page)).toHaveCount(0);
+  await untilChoice(page);
+  await part(page, 'question', question => question.strikeout === true);
+  await send(page, { type: 'strikeout', on: false });
+  await part(page, 'question', question => question.strikeout === false);
+  await expect(page.locator('.PhoneChoice__strike')).toHaveCount(0);
+  await drag(page, 1, 170);
+  await expect(choice(page, 1)).toHaveClass(/PhoneChoice--struck/);
 });
 
 test('on a new phone the first run leads to a question of what was chosen, and no answer is written before one is given', async ({ page, appUrl }) => {

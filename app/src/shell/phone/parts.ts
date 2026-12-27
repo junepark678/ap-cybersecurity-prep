@@ -62,13 +62,14 @@ export function practicePart(learner: Learner, { next, open, length, choice }: {
   };
 }
 
-export function questionPart(learner: Learner, { pick, canPass, canFlag, unsaved, own = false, count = null, trap = null, clock = null }: {
+export function questionPart(learner: Learner, { pick, canPass, canFlag, unsaved, own = false, count = null, trap = null, clock = null, strikeout = null }: {
   pick: Pick; canPass: boolean; canFlag: boolean; unsaved: boolean; own?: boolean; count?: QuestionPart['count']; trap?: string | null; clock?: QuestionPart['clock'];
+  strikeout?: boolean | null;
 }): QuestionPart {
   const { index, state } = learner;
   return {
     skill: skillRef(learner, pick.skill), canPass, canFlag, flagged: state.flagged.has(pick.item),
-    sheet: index.sheets.some(sheet => sheet.skill === pick.skill), unsaved, own, count, trap, clock,
+    sheet: index.sheets.some(sheet => sheet.skill === pick.skill), unsaved, own, count, trap, clock, strikeout,
   };
 }
 

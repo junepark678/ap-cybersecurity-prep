@@ -79,6 +79,8 @@ data class QuestionPart(
   val count: Count?,
   val trap: String? = null,
   val clock: Clock? = null,
+  /** Strikeout in the menu: on or off, and null where the question has nothing to strike. */
+  val strikeout: Boolean? = null,
 ) {
   @Serializable
   data class Count(val n: Int, val of: Int)
@@ -410,6 +412,11 @@ sealed interface Intent {
   @Serializable
   @SerialName("begin")
   data class Begin(val programs: List<String>, val exams: List<ExamDate>, val placement: Boolean) : Intent
+
+  /** Each choice of a question shows its button for striking it out, or no longer does. */
+  @Serializable
+  @SerialName("strikeout")
+  data class Strikeout(val on: Boolean) : Intent
 
   @Serializable
   data class ExamDate(val program: String, val date: String)
