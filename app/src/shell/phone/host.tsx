@@ -122,6 +122,8 @@ export function mountPhone(element: HTMLElement, shell: PhoneShell, open: () => 
   let restored = false;
   /** Start found nothing to ask, and the question page that it led to is being left: it shows no question. */
   let blank = false;
+  /** The question whose answer, given in a set of its own, Next up has looked again after. */
+  let looksAfter: string | null = null;
 
   const signal = (what: Signal) => shell.signal(JSON.stringify(what));
   function fail(kind: Extract<Signal, { type: 'fault' }>['kind'], retry: () => void) {
@@ -175,12 +177,20 @@ export function mountPhone(element: HTMLElement, shell: PhoneShell, open: () => 
     if (plan.mode === 'quick') return plan.program !== program || plan.skills.length !== skills.length || !plan.skills.every(skill => skills.includes(skill));
     return (chosenAt(backend!.choice ?? OWN_NOTE) ?? 0) > lastT;
   }
+  /** The set that is open on this device as Start finds it: the one that is running, or else the one that `prepare` found kept. */
+  function openNow({ state }: Learner): OpenSet | null {
+    const view = backend!.sets!.view(), kept = state.openSets.get(backend!.log.dev);
+    if (view.phase === 'idle' || view.phase === 'ended') return resumable && kept?.plan.set === resumable.plan.set ? resumable : null;
+    return kept?.plan.set === view.plan.set ? kept : { plan: view.plan, done: [], lastT: Infinity };
+  }
   /**
    * The set left open that Start goes on with, a focus session too (#708). Not after something else was chosen, unless
    * it holds what was entered.
    */
-  const openSet = (known: Learner): Resumable | null =>
-    nextOn() || !resumable || (passedBy(known, resumable) && !entered(backend!.sets!)) ? null : resumable;
+  function openSet(known: Learner): OpenSet | null {
+    const open = nextOn() ? null : openNow(known);
+    return open && !(passedBy(known, open) && !entered(backend!.sets!)) ? open : null;
+  }
   /** With Next up on, a set of a skill's page keeps the question page at Start while it holds what was entered. */
   const held = (): boolean => nextOn() && apart() && entered(backend!.sets!);
   /**
@@ -208,7 +218,9 @@ export function mountPhone(element: HTMLElement, shell: PhoneShell, open: () => 
       return view.phase === 'reading' ? view.skill : view.phase === 'spare' || view.phase === 'timeup' ? view.plan.skills[0] ?? over() : undefined;
     };
     if (nextOn() && !levelNow() && !held()) {
-      const up = next!.up.sets, view = up.view();
+      const up = next!.up.sets, view = up.view(), own = sets.view();
+      // No question of Next up waits yet under the set that has the page, and what it shows is that set.
+      if (view.phase !== 'idle' && view.phase !== 'ended' && own.phase !== 'idle' && own.phase !== 'ended' && view.plan.set === own.plan.set && apart()) return first();
       const found = from(up, () => null);
       // Its question is not there yet, or could not be opened.
       return found === undefined ? first() : found;
@@ -216,7 +228,7 @@ export function mountPhone(element: HTMLElement, shell: PhoneShell, open: () => 
     // The set that finds the level, one that holds what was entered, or the one that was left open and is gone on with.
     const open = openSet(known);
     if (!levelNow() && !nextOn() && !open) return first();
-    return from(sets, first) ?? open?.coming?.skill ?? open?.plan.skills[0] ?? first();
+    return from(sets, first) ?? (open && open === resumable ? resumable.coming?.skill : null) ?? open?.plan.skills[0] ?? first();
   }
 
   function questionNow(known: Learner): QuestionPart | null {
@@ -373,6 +385,9 @@ export function mountPhone(element: HTMLElement, shell: PhoneShell, open: () => 
 
   // ---- What the phone asks for ------------------------------------------------------------------------------------------
 
+  /** Has Next up find its question, or keep the one it has. Not waited for longer than Practice can wait. */
+  const openNext = (known: Learner) => Promise.race([backend!.next!.up.open(choiceOf(known)), new Promise(done => { setTimeout(done, OPEN_MS); })]);
+
   /** Finds what Start begins with. With Next up that is the question itself, which then waits under Practice. */
   async function prepare() {
     const known = learner();
@@ -390,7 +405,7 @@ export function mountPhone(element: HTMLElement, shell: PhoneShell, open: () => 
         } else {
           // Nobody is asked before the first run has said what of. The question may have to wait for a pack that comes with
           // the first look into the sync folder, and Practice does not wait for that.
-          if (!isNewcomer(known)) await Promise.race([next!.up.open(choiceOf(known)), new Promise(done => { setTimeout(done, OPEN_MS); })]);
+          if (!isNewcomer(known)) await openNext(known);
           // After Next up has its own question back, which waits under the set with what was entered in it.
           if (!looked) await putBack(known);
         }
@@ -559,6 +574,9 @@ export function mountPhone(element: HTMLElement, shell: PhoneShell, open: () => 
       if (!await work(known, backend.sets)) throw new Error('no set was started');
       // It took the place of the set that finds the level, if that was open.
       placing = false;
+      // The question of Next up waits under it from now on: it is what the card names, and what Start opens.
+      const now = learner();
+      if (nextOn() && now) void openNext(now).then(() => { clock(); publish(); }, () => {});
       if (open) lead();
     } catch {
       fail('start', () => { void beginOwn(work, true); });
@@ -707,6 +725,13 @@ export function mountPhone(element: HTMLElement, shell: PhoneShell, open: () => 
       opened.next?.up.sets.subscribe(publish);
       opened.sets?.subscribe(() => {
         const view = opened.sets!.view();
+        // An answer in a set of its own may be to the question of Next up that waits under it: Next up looks again, so
+        // that the card names what Start opens before Practice is seen again.
+        if (view.phase === 'checked' && view.saved === 'saved' && nextOn() && (placing || apart()) && looksAfter !== view.pick.item) {
+          looksAfter = view.pick.item;
+          const known = learner();
+          if (known) void openNext(known).then(() => { clock(); publish(); }, () => {});
+        }
         if (placing) {
           if (!starting && !beginning) endPlacement();
           return publish();

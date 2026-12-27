@@ -220,7 +220,11 @@ async function walkOf(seed: number, steps: number): Promise<Walk> {
   for (let step = 0; step < steps; step += 1) {
     const name = from(walk, Object.keys(STEPS));
     walk.trail.push(`${name} ${await STEPS[name]!(walk)}`.trim());
-    await practice(walk);
+    // From Practice, or from wherever the walk stands, as a tap on the widget starts.
+    if (walk.chance() < 0.3) {
+      walk.trail.push('stays');
+      await rest(walk);
+    } else await practice(walk);
     const named = walk.app.parts.practice!.next?.id ?? null, held = holds(walk);
     // Without a skill the card has no Start. The widget still sends one.
     const opened = await started(walk);
