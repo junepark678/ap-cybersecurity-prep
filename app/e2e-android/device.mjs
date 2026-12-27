@@ -1,8 +1,9 @@
 // The emulator as a finger and a screen reader have it: what is on screen comes from the system's accessibility tree,
 // which holds the page's own names and roles, and every touch is one of the system's. Nothing here needs a debug build.
 import { execFileSync } from 'node:child_process';
-import { mkdirSync, writeFileSync } from 'node:fs';
-import { join } from 'node:path';
+import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { dirname, join, resolve } from 'node:path';
 
 export const PACKAGE = 'dev.apcyprep.practice';
 export const sleep = ms => new Promise(done => setTimeout(done, ms));
@@ -15,8 +16,8 @@ export function nodesOf(xml) {
   return [...xml.matchAll(/<node ([^>]*?)\/?>/g)].map(([, attributes]) => {
     const at = Object.fromEntries([...attributes.matchAll(/([\w-]+)="([^"]*)"/g)].map(([, name, value]) => [name, plain(value)]));
     return {
-      words: at.text || at['content-desc'] || '', kind: at.class.split('.').pop(), app: at.package, box: at.bounds.match(/-?\d+/g).map(Number),
-      checked: at.checked === 'true', focused: at.focused === 'true', enabled: at.enabled === 'true',
+      words: at.text || at['content-desc'] || '', said: at['content-desc'] || '', id: at['resource-id'] || '', kind: at.class.split('.').pop(), app: at.package, box: at.bounds.match(/-?\d+/g).map(Number),
+      checked: at.checked === 'true', selected: at.selected === 'true', focused: at.focused === 'true', enabled: at.enabled === 'true',
     };
   });
 }
@@ -51,21 +52,26 @@ export function openDevice(out, serial = process.env.ANDROID_SERIAL) {
   const touch = ({ box: [left, top, right, bottom] }) => sh(`input tap ${(left + right) >> 1} ${(top + bottom) >> 1}`);
   const tap = async (words, options) => { const node = await find(words, options); touch(node); return node; };
 
-  /** Chooses the first option of the question on screen, below a long passage perhaps. */
-  async function chooseFirst() {
-    for (let left = 10; left; left -= 1) {
-      const nodes = await screen();
-      const { box } = nodes.find(({ kind }) => kind === 'RadioButton'), [, floor] = nodes.find(({ words }) => words === 'Check').box;
-      if (box[3] - box[1] > 100 && box[3] < floor) return touch({ box });
-      const [,, right, bottom] = nodes[0].box;
-      sh(`input swipe ${right >> 1} ${Math.round(bottom * 0.6)} ${right >> 1} ${Math.round(bottom * 0.35)} 300`);
-      await sleep(700);
-    }
-    throw new Error('no option came into view');
+  /** In the app's private folder, as root, which these emulators allow. So it reaches a release build too. */
+  const own = command => sh(`su 0 sh -c '${`cd /data/data/${PACKAGE} && ${command}`.replaceAll("'", "'\\''")}'`);
+
+  /** Puts files, by path below the private folder, in place of the learner's record there. The app was opened once and is stopped. */
+  function putRecord(files) {
+    const base = `/data/data/${PACKAGE}`, held = mkdtempSync(join(tmpdir(), 'apcy-record-')), there = '/data/local/tmp/apcy-record';
+    for (const [path, text] of files) { mkdirSync(dirname(join(held, path)), { recursive: true }); writeFileSync(join(held, path), text); }
+    try {
+      sh(`rm -rf ${there}`);
+      adb(['push', held, there]);
+      const owner = sh(`su 0 stat -c %u ${base}`).trim();
+      sh(`su 0 sh -c 'rm -rf ${base}/trainer; cp -r ${there}/trainer ${base}/ && chown -R ${owner}:${owner} ${base}/trainer && chmod -R u=rwX,go= ${base}/trainer && restorecon -RF ${base}/trainer'; rm -rf ${there}`);
+    } finally { rmSync(held, { recursive: true, force: true }); }
   }
+  /** Every private file of the record, by path below the private folder. */
+  const recordFiles = () => new Map(own('find trainer -type f').split('\n').filter(Boolean).sort().map(path => [path, own(`cat ${path}`)]));
+  const versionOf = () => { const text = sh(`dumpsys package ${PACKAGE}`); return { name: /versionName=(\S+)/.exec(text)?.[1], code: Number(/versionCode=(\d+)/.exec(text)?.[1]) }; };
 
   return {
-    adb, sh, screen, find, touch, tap, chooseFirst,
+    adb, sh, own, putRecord, recordFiles, versionOf, screen, find, touch, tap,
     key: name => sh(`input keyevent KEYCODE_${name}`),
     /** The picture is of the whole screen, with the system's bars. */
     async shot(name) {
@@ -75,6 +81,10 @@ export function openDevice(out, serial = process.env.ANDROID_SERIAL) {
     /** Opens the app from its icon, as the home screen does. */
     launch: () => sh(`am start -W -a android.intent.action.MAIN -c android.intent.category.LAUNCHER -f 0x10200000 -n ${PACKAGE}/.MainActivity`),
     stop: () => sh(`am force-stop ${PACKAGE}`),
+    /** A new installation of that APK, with nothing of an earlier one. */
+    install(apk) { sh(`pm uninstall ${PACKAGE} || true`); adb(['install', resolve(apk)]); },
+    /** Over the one that is there, as an update. */
+    update: apk => adb(['install', '-r', resolve(apk)]),
     /** The app as after its first installation. */
     clear: () => sh(`pm clear ${PACKAGE}`),
     pid: () => sh(`pidof ${PACKAGE} || true`).trim(),
