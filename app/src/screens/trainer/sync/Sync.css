@@ -52,7 +52,7 @@
   .TrainerSync--review .TrainerList__state { text-align: right; }
 
   /* Sync, with a folder. */
-  .TrainerSync__state { display: grid; gap: var(--trainer-space-2); }
+  .TrainerSync__state { display: grid; justify-items: start; gap: var(--trainer-space-2); }
   .TrainerSync__state:empty { display: none; }
   .Trainer .TrainerSync__details { display: grid; gap: var(--trainer-space-1); padding: 0; list-style: none; }
   .TrainerList > .OwnDevice { align-items: center; }

@@ -1,6 +1,7 @@
 @layer screens {
   /* The list of sheets (#533). */
-  .SheetsPage__about { display: grid; gap: var(--trainer-space-2); max-width: var(--trainer-measure); }
+  .SheetsPage__about { display: grid; gap: var(--trainer-space-2); }
+  .SheetsPage__about > .SheetSearch { max-width: var(--trainer-measure); }
   .SheetsPage__about > .TrainerButton { justify-self: start; }
   .SheetSearch { display: grid; gap: 6px; min-width: 0; }
   .SheetSearch label { font-weight: var(--weight-medium); }

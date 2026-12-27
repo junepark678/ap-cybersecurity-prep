@@ -56,36 +56,43 @@ You need Android 8 or newer. You do not need Google services or an app store.
 
 ## Answer your first questions
 
-The first page asks which programs you are preparing for. Every program is on.
-Turn off the ones you do not need. You may add an exam date: in the three weeks
-up to it, that program counts double when questions are shared out.
+The first page lists the programs, and every one is on. Turn off the ones you do
+not need: the Trainer asks no questions of them. You may add an exam date: in the
+three weeks up to it, that program counts double when questions are shared out.
 
 If you already use the Trainer on your other device, do not answer yet. Go to
 [Share progress between the two](#share-progress-between-the-two) first.
 
-1. Press **Start** on the phone, or **Start 5 minutes** on the computer. You see
-   a question.
+1. Press **Start**. You see a question.
 2. Choose or type an answer and press **Check**. You see whether it is right,
    and why. If you have no idea, press **I don’t know**.
-3. Go on with the button that now stands where **Check** was.
+3. Read the explanation. **Next** under it goes on.
+
+A question whose answer is a number takes a whole number, a decimal or a
+fraction. If a decimal does not end, give a fraction, or as many places as the
+line under the field says.
+
+With a keyboard, **1** to **4** choose an answer, **Enter** checks and goes on,
+**D** is **I don’t know** and **F** flags the question. While you type an answer,
+only **Enter** works. A flagged question is not asked again.
 
 There are two ways to go on, and the switch **Next up** at the top of **Start**
 chooses between them.
 
-**On**, as it is on the phone: open the app, and the next question is there. The
-button after an answer names the one that comes, such as **Next up: Boundaries**,
-and why it comes. There is no length to choose and nothing to finish. Stop when
+**On**, as it is on the phone: open the app, and the next question is there. Beside
+**Next** stand the skill that comes, such as **Boundaries**, and why it comes. There is no length to choose and nothing to finish. Stop when
 you like, in the middle of a question too: it is there when you come back, with
 what you entered. Looking at a question without touching it counts for nothing.
 
 When you miss the first question on a new skill, or miss a skill twice in a row,
 something short to read comes first: its key idea or an example. It asks nothing
-and is not recorded, and the next question is on that skill. **Skip** goes
+and is not recorded. **Next question** is on that skill, and **Skip** goes
 straight to another question. A skill has one such piece in a sitting. Under each
 explanation a line counts today's questions and how many you had right.
 
-**Off**, as it is on the computer: **Start** offers a set of 2 to 20 minutes.
-**Next** brings its next question. After the last one, press **Finish**. You see
+**Off**, as it is on the computer: choose how many minutes a set has, from 2 to 20,
+and press **Start**. Beside the button stands how many skills are due and how many
+are weak. After the last question, press **Finish**. You see
 how the set went and which questions to look at again, and can begin another.
 **Leave** stops a set in the middle. Every checked answer is already saved. For
 12 hours, **Continue** on **Start** takes you back.
@@ -93,15 +100,21 @@ how the set went and which questions to look at again, and can begin another.
 You can move the switch at any time, also in the middle of a question. From a
 set, press **Leave** first: your place in it is kept. The switch holds for the
 device you are on, not for your other one. A focus session, placement and
-a set that you begin under **Skills** end with their summary either way.
+a set that you begin under **Skills** end with their summary either way. One that
+you left open has a button under the question, such as **Continue: placement**.
 
 The other pages:
 
 - **Skills**: every skill with its strength and when it is due. **Choose
-  skills** opens the grid described below.
+  skills** opens the grid described below. The star on a skill's page puts it
+  first among the skills that are new to you.
 - **Sheets**: the key idea, a worked example and common traps of a skill. Some
-  hold more: open **More worked examples** below the quick checks. A focus
-  session reads a sheet and then asks questions, for 15 to 45 minutes.
+  hold more: open **More worked examples** below the quick checks. Try an example
+  yourself before you show its steps. Quick checks count like any other answer,
+  and once answered they come back after a day.
+- **Focus session**, on **Sheets**: reads a sheet, asks its quick checks and goes on
+  with questions, for 15 to 45 minutes. **Pause** stops its clock. If you leave,
+  **Continue** on **Start** takes you back for 12 hours.
 - **Progress**: whether you get better, what is still weak, how long a question
   takes and which mistakes you made more than once. See
   [What the numbers mean](#what-the-numbers-mean).
@@ -109,23 +122,31 @@ The other pages:
   sync, question packs, the licences of what the app contains, and its version.
 
 **Placement**, on the first page or in **Settings**, asks a few questions from
-every unit to see where to begin. It has no time limit.
+every unit to see where to begin. It has no time limit, and you can stop and go on
+later. Its answers count like any others. The result is a first look at each unit
+and does not say how an exam would go. Your next sets begin with what you missed.
+
+**Finished mock exams** in **Settings**, on the computer, lists the mock exams of
+your programs that you have finished. **Add to progress** lets the Trainer begin
+from them. Each question counts half as much as one answered here, and questions
+you left blank are left out. The mock exams stay as they are, and the Trainer never
+shows their questions.
 
 ### Choose what to practise
 
 Without a choice, the Trainer picks from all the skills of your programs. To
 practise only some of them:
 
-1. Press the line that says what is asked, such as **All skills**: over the
-   question, or on **Start** above the button. **Choose skills** under **Skills**
+1. Press the button that says what is asked, such as **All skills**: over the
+   question, or on **Start** before the minutes. **Choose skills** under **Skills**
    opens the same page. Every skill is a tile with its strength: **Shaky**,
    **Building**, **Solid** or **New**.
 2. Tap the tiles you want. **All** beside a unit or a program takes all of it.
    **Find a skill** searches the names of skills and units. The buttons below it
    show one program at a time, and a number on one says how many of its skills
    you have chosen. Neither changes your choice.
-3. Press **Practise 3 skills**, or Enter on a tile if you use a keyboard. The
-   number is that of your choice.
+3. Press **Practise 3 skills** at the top, or Enter on a tile if you use a
+   keyboard. The number is that of your choice.
 
 With several skills, the questions change between them and leave none out. The
 same skill comes three times in a row only when the others have no question left.
@@ -184,6 +205,8 @@ Both devices need to be on the same network, or both online.
    folder if it is not there. The type is **Send & Receive** here too. If the
    app says that the folder label must not be empty, type `apcy-sync` there.
    Save.
+   Android gives the Trainer no access to `Download`, to the top of the storage or
+   to `Android/data` and `Android/obb`, so a folder there does not work.
 5. In BasicSync, go back to its first page and press **Allow local storage
    access**. Until then it copies nothing.
 
@@ -200,15 +223,16 @@ Both devices need to be on the same network, or both online.
 
 On the computer:
 
-1. Open the Trainer, then **Settings** and **Sync**.
+1. Open the Trainer, then **Settings** and **Sync**. **Set up Syncthing** there has
+   the steps above in short.
 2. Press **Choose folder**. A window named **Choose the sync folder** opens.
 3. Open `Documents`, select `apcy-sync` and press **Choose**.
 4. You see **Up to date.** Under **Devices** is this computer.
 
 On the phone:
 
-1. If the phone has never been used, press **I already use Trainer on another
-   device** on the first page. Otherwise open **Settings** and **Sync**.
+1. If the phone has never been used, press **I use it on another device** on the
+   first page. Otherwise open **Settings** and **Sync**.
 2. Press **Choose folder**. Android's folder chooser opens.
 3. Open `Documents`, then `apcy-sync`. Press Android's **Use this folder** and
    **Allow**.
@@ -231,7 +255,10 @@ your answers. The Trainer itself sends nothing, and it cannot tell whether
 Syncthing is running: **Up to date** means that the folder has everything, not
 that the other device has.
 
-Mock exams and their answers stay on the computer.
+Your answers, goals, stars, flags and settings are shared. Mock exams and their
+answers stay on the computer.
+
+**Stop syncing** leaves the files in the folder and your progress on the device.
 
 ## Update
 
@@ -254,7 +281,7 @@ Update both devices. Until you do, the older one may say that another device
 uses a newer Trainer.
 
 An update may bring a program. **Calculus BC** is one: it arrives switched on,
-and **Start** says so until you have answered one of its questions. It comes
+and **Start** says **Calculus BC was added** until you have answered one of its questions. It comes
 more often at first, so that it catches up with the others: up to two questions
 in three come from it. If you are not preparing for it, press **Turn it off**
 there. **Settings** switches it on again.
@@ -275,7 +302,8 @@ A *pack* is one file of questions that you write. It needs the sync folder.
 5. Open **Settings** and **Question packs**. Under **Loaded** you see the file
    and how many questions it has. Under **Not loaded** you see why not. It can
    take a minute. A file that is not whole, or that lacks a comma, quote or
-   bracket, is under **Still arriving** for ten minutes.
+   bracket, is under **Still arriving** for ten minutes. Then it loads, or the
+   page says why not.
 
 Questions from a pack are marked **Extra question**. To remove them, delete the
 file.
@@ -302,9 +330,9 @@ Answers you bring in from a mock exam count half.
 
 ## What the numbers mean
 
-**Progress** looks at the last 8 weeks. **Now** is the last 4 weeks and
-**Before** is the 4 weeks before them. If you started later, each is half of
-the time so far. The buttons at the top choose one program or all. It counts the
+**Progress** looks at the last 8 weeks. **Now**, the full dot, is the last 4 weeks
+and **Before**, the ring, is the 4 weeks before them. If you started later, each is
+half of the time so far, and on the first day there is no **Before**. The buttons at the top choose one program or all. It counts the
 answers of all your devices, but not answers from a mock exam, withdrawn
 questions or what you have reset.
 
@@ -313,30 +341,31 @@ questions or what you have reset.
   page therefore sets like against like: easy questions against easy ones, and a
   skill against itself where it has five answers in both periods. Only
   questions that were new to you count. It says that you get more or fewer right
-  only when chance alone would seldom give such a difference. **No clear change
-  from before** can still hide a small one.
-- **Too few answers to tell yet** is the usual answer in the first weeks. At 5
+  only when chance alone would seldom give such a difference. **No clear change**
+  can still hide a small one.
+- **Too few answers** is the usual answer in the first weeks. At 5
   minutes a day it can take 8 weeks before even a clear change shows. At 20
   minutes a day it takes about 4 to 8 weeks. After some months with one program,
-  most questions at your level are ones you have seen before. The page then says
-  that there is little new to compare.
-- **Still weak**: up to four **Shaky** or **Building** skills, the weakest
+  most questions at your level are ones you have seen before. Then there is little
+  new to compare, and the page says **Too few answers** again.
+- **Weak**: up to four **Shaky** or **Building** skills, the weakest
   first. **Practise these** starts a set on them.
-- **Time for a question**: half of your answers were faster and half slower.
+- **Time**, for one question: half of your answers were faster and half slower.
   **I don’t know** and questions left open for 5 minutes or more do not count.
-  The black line on a bar is the time that test gives: the length of a part of
+  **Test**, the black line on a bar, is the time that test gives: the length of a part of
   the test, divided by its questions. For Calculus it is the part without a
   calculator.
-- **Mistakes you made more than once**: up to three, those you made most often
+- **Repeated mistakes**: up to three, those you made most often
   first. This is a count and does not show a habit: with a few wrong answers in
   a skill, nearly everyone makes one of its mistakes twice. For Cybersecurity
-  only one wrong option in five names its mistake, so few show there. **Read the
-  sheet** shows how to avoid it.
-- **After a break of a week**: how often you were right when a skill came back
+  only one wrong option in five names its mistake, so few show there. **2 of 5
+  times** says how often you made it where you could have. The sheet named under it
+  shows how to avoid it.
+- **After a 7-day break**: how often you were right when a skill came back
   after 7 days or more.
-- **Every skill**: the weakest is on top, by its **Strength**. **Right** and
+- **Skills**: the weakest is on top, by its **Strength**. **Right** and
   **Time** are from questions that were new to you in the last 8 weeks, and
-  **Level** is the one asked most. **All answers** counts every answer, old ones
+  **Level** is the one asked most. **Answers** counts every answer, old ones
   too, and those of mock exams.
 
 The page of a skill has its levels, its time and its mistakes. It does not say
@@ -358,7 +387,7 @@ come first.
 | The Trainer says | What to do |
 | --- | --- |
 | This answer is not saved yet. Do not close the app. | Free some space on this device, then press **Try again**. If you close the app first, this answer is lost. |
-| Your last answer is not saved. If the app closes before it is, that answer is lost. | Press **Stay**. Free some space, then press **Try again**. |
+| If the app closes before your last answer is saved, that answer is lost. | Press **Stay**. Free some space, then press **Try again**. |
 | Your last answer or change is not saved yet. Do not close the app. | Free some space, then press **Try again**. |
 | The end of this set is not saved yet. | Free some space, then press **Try again**. Your answers are saved. |
 | This change is not saved yet. | On **Settings** or **Start**, press **Try again**. |
@@ -368,12 +397,12 @@ come first.
 | This question could not be loaded. Your progress is safe. | Press **Try again**. If it stays, press **Another question**, or **Leave** and start a new set. |
 | This question is not in this version of the app. | Press **Next**: another question comes. The missing one came from a pack that is gone, or from another version. |
 | The pack with your last question has not loaded yet. This is another question. | Nothing. Go on with this one. |
-| Nothing is left of the skills you chose. | You have flagged their last question. Press **Choose skills** and choose others, or **All skills**. |
+| No questions left | You have flagged the last question of the skills you chose. Press **Choose skills** and choose others, or **All skills**. |
 | Next up stays on until your answer is saved. | Free some space, then press **Try again**. After that, move the switch. |
 | This question is not in this version of the app. Leave, and start a new set. | Do that. The question came from a pack that is gone, or from another version. |
-| Your sets now include …, more often until it has caught up. | At first up to two questions in three come from this program, also when skills of another are due. Keep it, or press **Turn it off**. **Settings** switches it on again. |
-| No program is switched on. | Turn one on in **Settings**. |
-| There are no questions for the programs that are switched on.<br>There are no sheets for the programs that are switched on. | Turn on another program in **Settings**. |
+| … was added | At first up to two questions in three come from this program, also when skills of another are due. Keep it, or press **Turn it off**. **Settings** switches it on again. |
+| No program is on | Turn one on in **Settings**. |
+| No questions for your programs<br>No sheets for your programs | Turn on another program in **Settings**. |
 | This copy of the app has no Trainer questions. | Ask the person who gave you the file for another one. |
 | The star could not be saved.<br>The flag could not be saved.<br>The reset could not be saved. Everything still counts.<br>Not every question could be saved. | Free some space, then press **Try again**. The last one is about mock exam results. |
 | This sheet could not be loaded.<br>The question could not be opened.<br>The mock exams could not be read. Nothing was changed. | Press **Try again**. If it stays, restart the app. |
@@ -389,12 +418,10 @@ Messages about the folder are on **Settings**, **Sync**. Some also show on
 | Looking at the folder… | Wait a moment. |
 | Progress stays on this device. | Sync is off. To turn it on, press **Choose folder**. |
 | Up to date. | Nothing. The folder has everything from this device. Syncthing shows whether your other devices have it yet. |
-| Up to date. Last answers from …: …. | The same as above. |
-| The folder does not have everything from … yet. That device puts it there itself, or this one does within a day.<br>The folder does not have everything from … other devices yet. They put it there themselves, or this one does within a day. | Nothing has to be done. You see this after the folder was emptied or made again: this device still holds what the other device wrote, and the folder does not yet. To have it written now, press **Write everything I have**. |
+| The folder does not have everything from … yet.<br>The folder does not have everything from … other devices yet. | Nothing has to be done. You see this after the folder was emptied or made again: this device still holds what the other device wrote, and the folder does not yet. The other device puts it there itself, or this one does within a day. To have it written now, press **Write everything I have**. |
 | Syncthing does not seem to sync this folder yet. | The folder holds everything from this device, but nothing copies it. In Syncthing, share the folder with your other device. If you deleted it and made it again, do what the row **The sync folder is not there** below says about Syncthing. Nothing is wrong if you use the folder without Syncthing or, on Android, if it lies inside a folder that Syncthing already shares: the phone shows the line then too. |
-| Your latest progress goes into the folder in a moment. | Wait a few seconds, with the app open. |
-| Some progress from … has not arrived (… records). Syncthing may still be copying. | Open Syncthing on both devices and wait. If it stays, press **Write everything I have** on the other device. |
-| Some progress from … has not arrived (1 record). Syncthing may still be copying. | The same as above. |
+| Saving to the folder… | Wait a few seconds, with the app open. |
+| Some progress from … has not arrived (… records). Open Syncthing on both devices.<br>Some progress from … has not arrived (1 record). Open Syncthing on both devices. | Do that and wait: Syncthing may still be copying. If it stays, press **Write everything I have** on the other device. |
 | You chose a sync folder. It is not in use yet. | Press **Look at it**, then **Use this folder**, **Choose another** or **Do not sync**. |
 | The sync folder is not there. Your progress is safe on this device. | If the folder still exists, press **Choose folder** and pick it again. If it was deleted, make it again. Then, in Syncthing on this device, remove the folder and accept it again when the other device offers it, with the same path. If no offer comes within a minute, restart Syncthing on this device: on the computer **Actions**, **Restart**; in Syncthing-Fork **Exit**, then open it again. Until you do, Syncthing says “folder marker missing” and copies nothing. Then press **Choose folder**: the Trainer fills it again. |
 | Android withdrew access to the folder, or the folder was deleted. Your progress is safe on this device. | Press **Allow again** and pick `apcy-sync`. If `apcy-sync` is no longer there, it was deleted: follow the row **The sync folder is not there** above, with **Allow again** in place of **Choose folder**. |
@@ -408,23 +435,21 @@ Messages about the folder are on **Settings**, **Sync**. Some also show on
 | What this device already had is safe, and the new files stay in the folder. | Nothing is lost. Free some space, and the Trainer reads them again. |
 | Last time it worked: …. | For your information. |
 | It has not worked since the app was opened. | Check the folder and its permissions. |
-| Another device uses a newer Trainer. Its new records are kept but not counted here. | [Update](#update) this device. |
-| This device’s clock looks wrong. Review dates may be off. | Set the date and time to automatic in the system's settings. |
-| This day has passed. | Change or remove that exam date. |
-| No other device has written here yet. If one has, check that you chose the same folder on both, not one above or inside it. | Check that both Trainers use `apcy-sync` and that Syncthing shows the folder as up to date on both. |
-| It already holds progress. If you use it, that progress is added to yours. | Press **Use this folder**. |
-| It holds files from another device, but no answers yet. If you use it, new ones are added to yours. | Press **Use this folder**. |
+| Another device uses a newer Trainer. Update this one. | [Update](#update) this device. Until then the new records are kept here and not counted. |
+| This device’s clock looks wrong. Check the date and time. | Set the date and time to automatic in the system's settings. Until then review dates may be off. |
+| Passed | The exam date is over. Change or remove it. |
+| No other device yet | Check that both Trainers use `apcy-sync`, not a folder above or inside it, and that Syncthing shows the folder as up to date on both. |
+| Its progress is added to yours. This cannot be undone. | Press **Use this folder**. If it is not yours, press **Choose another**. |
 | This folder is inside the sync folder. Choose the folder that contains `v1`, not `v1` or a folder in it. | Choose `apcy-sync` itself. |
 | This folder belongs to Syncthing itself. Choose `…` instead. | Choose the folder it names, usually `apcy-sync`. |
 | The sync folder is inside this one. Choose `…` instead. | Choose the folder it names. |
 | Nothing in it was used or changed. Choose it again, or choose another. | Check the folder's permissions, then choose again. |
 | The name could not be saved. The old one is still in use. | Try **Rename** again. |
-| Done. The folder now has everything this device has. | Nothing. |
 | Not everything could be written. The line at the top says why. | Follow the row for that line. |
 | The folder chooser did not open. | Press **Try again**. If it fails, restart the app. |
 | Syncing could not be stopped. The folder is still in use. | Press **Try again**. If it fails, restart the app. |
-| This copy of the app runs in a browser, which cannot open a sync folder. Progress stays in this browser. | Use the AppImage or the APK. |
-| This device now has your progress from …. | Nothing. Press **OK**, or start a set. |
+| A browser cannot open a sync folder. Use the app. | Use the AppImage or the APK. In a browser, progress stays in that browser. |
+| Progress added from … | Nothing. Press **OK**, or start a set. |
 | The licences could not be opened. | Press **Try again**. If it fails, restart the app. |
 | The pack with your last question has not loaded yet. Try Continue later, or start a new set. | Wait for Syncthing, or start a new set. |
 
@@ -432,8 +457,8 @@ On **Settings**, **Question packs**:
 
 | The Trainer says | What to do |
 | --- | --- |
-| No packs yet. | Nothing, unless you added one. Then check that it is in `packs` inside the sync folder and that its name is small letters and digits ending in `.json`. |
-| It is not complete yet. The app waits ten minutes for the rest. | Wait. The file then loads, or the app says why not. If you wrote it yourself, look for a missing comma, quote or bracket. |
+| No packs | Nothing, unless you added one. Then check that it is in `packs` inside the sync folder and that its name is small letters and digits ending in `.json`. |
+| Still arriving | Wait. The app gives the rest of a file ten minutes. The file then loads, or the app says why not. If you wrote it yourself, look for a missing comma, quote or bracket. |
 | It is larger than 1 MB. | Split it into two packs. |
 | Only 20 packs load at once. Remove one to make room. | Delete a pack you no longer need. |
 | It is cut short or not valid JSON. Copy it again. | Copy the file again. If you wrote it yourself, look for a missing comma, quote or bracket. |
@@ -488,12 +513,14 @@ flags, and each device's name. It sends none of it anywhere.
 | Both: the sync folder | `v1/`: answers, results and settings of every device. `reports/`: each device's weak skills, last missed questions and goals. `packs/`: your packs. `app/`: new APK files, if someone puts them there. |
 
 **Settings**, **Reset progress** makes old answers stop counting, here and on
-every device you sync with. They stay in the files, but you cannot make them
-count again.
+every device you sync with: all of them, or those of one skill. Strengths and
+review dates then start again. The answers stay in the files, but you cannot make
+them count again, and questions of a mock exam that you reset cannot be added
+again. Mock exams, goals, stars and flags stay as they are.
 
 To keep a copy of your Trainer record to read, on the computer open
-**Progress** and press **Save to Downloads** at its end. The app cannot load this file
-again, so it is not a backup. To move to a new device, share progress with it
+**Progress** and press **Save** at its end. The file goes to `Downloads`. The app
+cannot load it again, so it is not a backup. To move to a new device, share progress with it
 first.
 
 To remove everything:

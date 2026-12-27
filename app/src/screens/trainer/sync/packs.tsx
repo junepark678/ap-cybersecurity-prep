@@ -49,7 +49,7 @@ export function PacksScreen({ packs, sync, clock, onBack, onSync }: {
   return <SubPage title={packsText.title} class="TrainerSync TrainerPacks" onBack={onBack}>
     <ul class="TrainerList TrainerSync__facts"><li><span>{packsText.folder}</span><span><Words>{packsText.folderName}</Words></span></li></ul>
     {/* The first look at the folder says nothing yet: neither that it is in trouble, nor that it holds no packs. */}
-    {trouble?.state === 'checking' ? null : trouble ? <div class="TrainerPacks__off"><p class="TrainerSync__quiet">{trouble.words}</p>
+    {trouble?.state === 'checking' ? null : trouble ? <div class="TrainerPacks__off">{trouble.state === 'off' ? null : <p>{trouble.words}</p>}
       <Button onClick={onSync}>{trouble.state === 'off' ? packsText.setUp : packsText.openSync}</Button></div>
       : !list.length ? <p class="TrainerSync__quiet">{packsText.none}</p> : null}
     {refused.length ? <section aria-labelledby="packs-refused">

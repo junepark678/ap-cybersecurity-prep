@@ -71,16 +71,16 @@ const seconds = (count: number): string => fill(numbersText.seconds, { seconds: 
 /** Middle times as bars on one scale, each with a line where the time of its own test ends. */
 export function Times({ times, name }: { times: Numbers['times']; name: (program: Program) => string | null }) {
   const most = 1.1 * Math.max(...times.map(({ program, now: { ms } }) => Math.max(TEST_SECONDS[program], inSeconds(ms ?? 0))));
-  return <>{times.map(time => <Time key={time.program} {...time} most={most} name={name(time.program)} />)}</>;
+  return <ul class="Times">{times.map(time => <Time key={time.program} {...time} most={most} name={name(time.program)} />)}</ul>;
 }
 
 function Time({ program, now, before, most, name }: { program: Program; most: number; name: string | null } & Pair<Middle>) {
   const gives = TEST_SECONDS[program];
-  return <div class="Time">
+  return <li class="Time">
     <p class="Time__name">{name ? <span>{name}</span> : null}{now.ms === null ? <span>{numbersText.timeFew}</span> : <b>{seconds(inSeconds(now.ms))}</b>}</p>
     {now.ms === null ? null : <span class="Time__line" aria-hidden="true" style={{ '--part': String(inSeconds(now.ms) / most), '--test': String(gives / most) }} />}
     <p class="Quiet">{fill(numbersText.gives, { seconds: gives })}{before.ms === null ? null : ` · ${fill(numbersText.timeBefore, { seconds: inSeconds(before.ms) })}`}</p>
-  </div>;
+  </li>;
 }
 
 interface Found { traps: TrapCount[]; failed: boolean }

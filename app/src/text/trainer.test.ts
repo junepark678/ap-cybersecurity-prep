@@ -31,7 +31,7 @@ describe('the Trainer words (#531)', () => {
   });
 
   it('give no score, prediction or streak, and a percentage only of right answers', () => {
-    expect(words.filter(value => /%/.test(value))).toEqual([numbersText.shareCount, numbersText.like]);
+    expect(words.filter(value => /%/.test(value))).toEqual([numbersText.share, numbersText.shareCount]);
     expect(words.filter(value => /\b(?:score|percent|predict|streak|grade|rank)/i.test(value))).toEqual([]);
   });
 
@@ -43,7 +43,7 @@ describe('the Trainer words (#531)', () => {
   });
 
   it('fill their places, and show a place that has no value', () => {
-    expect(fill(startText.start, { minutes: 5 })).toBe('Start 5 minutes');
-    expect(fill(startText.start, {})).toBe('Start {minutes} minutes');
+    expect(fill(startText.startNamed, { minutes: 5 })).toBe('Start 5 minutes');
+    expect(fill(startText.startNamed, {})).toBe('Start {minutes} minutes');
   });
 });

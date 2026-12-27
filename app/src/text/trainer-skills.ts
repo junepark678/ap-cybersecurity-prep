@@ -71,6 +71,6 @@ export const skillsText = {
   lastWeek: 'Last week',
   weekOf: 'Week of {day}',
   exportTitle: 'Your answers',
-  exportAction: 'Save to Downloads',
+  exportAction: 'Save',
   exportSent: 'Look in Downloads',
 } as const;

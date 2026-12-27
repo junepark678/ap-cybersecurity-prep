@@ -31,7 +31,7 @@ export const numbersText = {
   practise: 'Practise these {count}',
 
   // Time.
-  time: 'Time per question',
+  time: 'Time',
   seconds: '{seconds} s',
   gives: 'Test {seconds} s',
   timeBefore: 'Before {seconds} s',
@@ -52,7 +52,7 @@ export const numbersText = {
   keptNone: 'None yet',
 
   // Every skill.
-  skills: 'Every skill',
+  skills: 'Skills',
   sortBy: 'Sort by',
   skill: 'Skill',
   columns: { share: 'Right', strength: 'Strength', answers: 'Answers', time: 'Time', level: 'Level' },
