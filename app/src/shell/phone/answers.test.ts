@@ -100,6 +100,13 @@ beforeEach(() => {
   localStorage.clear();
   now = Date.UTC(2026, 10, 11, 10);
   vi.spyOn(Date, 'now').mockImplementation(() => now);
+  // The ids of sets decide between questions that are equally good to ask: the same ones in every run.
+  let seed = 706;
+  vi.spyOn(crypto, 'getRandomValues').mockImplementation(bytes => {
+    const filled = bytes as Uint8Array;
+    for (let at = 0; at < filled.length; at += 1) filled[at] = (seed = (seed * 1_103_515_245 + 12_345) % 2_147_483_648) >> 16 & 255;
+    return bytes;
+  });
   // The figures of a question are waited for before it is shown.
   vi.stubGlobal('Image', class { onload?: () => void; set src(_: string) { queueMicrotask(() => this.onload?.()); } });
   // A sheet looks for where its end comes into view.
@@ -276,5 +283,154 @@ describe('after the system has closed the app', () => {
     app.at('question');
     await vi.waitFor(() => { expect(app.sets.view()).toMatchObject({ phase: 'question', plan: first.plan, pick: first.pick }); });
     await vi.waitFor(() => { expect(app.parts.question?.skill.id).toBe(SKILL); });
+  });
+});
+
+describe('the time of a question is the time it was on screen', () => {
+  const given = { kind: 'choice', given: 'a', ok: true } as const;
+  const times = (app: Phone) => app.log('answer').map(({ skill, ms }) => [skill, ms]);
+
+  it('counts nothing for the question of Next up while a set of a skill\'s page is on the page over it', async () => {
+    const app = await begun();
+    const waiting = asked(app.up.view());
+    now += 3_000;
+    app.at('practice');
+    await settle();
+    now += 5_000;
+    await drillOn(app, SKILL);
+    now += 90_000;
+    await app.sets.check(given);
+    now += 4_000;
+    app.at('skill', SKILL);
+    app.at('skills');
+    app.at('practice');
+    await settle();
+    now += 10_000;
+    app.send({ type: 'start' });
+    app.at('question');
+    await vi.waitFor(() => { expect(app.up.view()).toMatchObject({ phase: 'question', plan: { mode: 'quick' }, pick: waiting.pick }); });
+    await settle();
+    now += 2_000;
+    await app.up.check(given);
+    expect(times(app)).toEqual([[SKILL, 90_000], [waiting.pick.skill, 5_000]]);
+  });
+
+  /** Next up's question has been on screen for three seconds, and waits under Practice. */
+  async function waitingUp() {
+    const app = await begun();
+    now += 3_000;
+    app.at('practice');
+    await settle();
+    now += 5_000;
+    return { app, waiting: asked(app.up.view()) };
+  }
+  /** Back to Practice, and on to the question of Next up, which is answered after two seconds more. */
+  async function answerUp(app: Phone, waiting: ReturnType<typeof asked>) {
+    app.at('practice');
+    await settle();
+    now += 10_000;
+    app.send({ type: 'start' });
+    app.at('question');
+    await vi.waitFor(() => { expect(app.up.view()).toMatchObject({ phase: 'question', plan: { mode: 'quick' }, pick: waiting.pick }); });
+    await settle();
+    now += 2_000;
+    await app.up.check(given);
+    await settle();
+  }
+
+  it('counts nothing for it while the set that finds the level is on the page', async () => {
+    const { app, waiting } = await waitingUp();
+    app.at('settings');
+    // In the other program, so that it does not ask the question that waits.
+    app.send({ type: 'placement', program: index.skills.find(({ id }) => id === waiting.pick.skill)!.program === 'cy' ? 'sat-rw' : 'cy' });
+    app.at('question');
+    await vi.waitFor(() => { expect(app.sets.view()).toMatchObject({ phase: 'question', plan: { mode: 'placement' } }); });
+    await settle();
+    now += 40_000;
+    await app.sets.check(given);
+    now += 6_000;
+    app.at('settings');
+    // Something else is practised, which ends the search for the level.
+    app.send({ type: 'practise', program: null, skills: [] });
+    await settle();
+    await answerUp(app, waiting);
+    expect(times(app).map(([, ms]) => ms)).toEqual([40_000, 5_000]);
+  });
+
+  it('counts nothing for it while a focus session is read and answered', async () => {
+    const { app, waiting } = await waitingUp();
+    app.at('skills');
+    app.at('skill', SKILL);
+    await settle();
+    app.send({ type: 'focus', skill: SKILL, minutes: 15 });
+    app.at('question');
+    await vi.waitFor(() => { expect(app.sets.view()).toMatchObject({ phase: 'reading', plan: { mode: 'focus' } }); });
+    await settle();
+    now += 120_000;
+    await app.sets.next();
+    await vi.waitFor(() => { expect(app.sets.view().phase).toBe('question'); });
+    now += 30_000;
+    await app.sets.check(given);
+    expect(app.sets.time().ms).toBe(150_000);
+    now += 7_000;
+    app.at('skill', SKILL);
+    app.at('skills');
+    await answerUp(app, waiting);
+    expect(times(app)).toEqual([[SKILL, 30_000], [waiting.pick.skill, 5_000]]);
+  });
+
+  it('counts nothing for it while a sheet is read from a skill\'s page and its quick checks are answered', async () => {
+    const { app, waiting } = await waitingUp();
+    app.at('skills');
+    app.at('skill', SKILL);
+    app.at('sheet', SKILL);
+    await vi.waitFor(() => { expect(app.root.querySelector('.PhoneDoc__end .PhoneButton')).toBeTruthy(); });
+    now += 20_000;
+    app.tap('.PhoneDoc__end .PhoneButton');
+    await vi.waitFor(() => { expect(app.signals).toContainEqual({ type: 'open', page: 'question' }); });
+    app.at('question');
+    await vi.waitFor(() => { expect(app.sets.view()).toMatchObject({ phase: 'question', plan: { mode: 'skill' } }); });
+    await settle();
+    now += 60_000;
+    await app.sets.check(given);
+    now += 4_000;
+    await app.sets.end();
+    await settle();
+    await answerUp(app, waiting);
+    expect(times(app).map(([, ms]) => ms)).toEqual([60_000, 5_000]);
+  });
+
+  it('counts the sheet that is read over a question for that question', async () => {
+    const app = await begun();
+    const waiting = asked(app.up.view());
+    now += 3_000;
+    app.at('sheet', waiting.pick.skill);
+    await settle();
+    now += 20_000;
+    app.at('question');
+    await settle();
+    now += 2_000;
+    await app.up.check(given);
+    expect(times(app)).toEqual([[waiting.pick.skill, 25_000]]);
+  });
+
+  it('counts for a set that gives way on the question page only the time it was shown', async () => {
+    const app = await drilling();
+    const first = asked(app.sets.view());
+    now += 30_000;
+    await app.sets.check(given);
+    now += 1_000;
+    await app.sets.next();
+    now += 9_000;
+    // A shortcut or the widget sends Start over the page as it is: the set has nothing entered, and Next up takes the page.
+    app.send({ type: 'start' });
+    await vi.waitFor(() => { expect(app.up.view()).toMatchObject({ phase: 'question', plan: { mode: 'quick' } }); });
+    await vi.waitFor(() => { expect(app.parts.question?.skill.id).toBe(asked(app.up.view()).pick.skill); });
+    await settle();
+    now += 50_000;
+    await app.up.check(given);
+    await settle();
+    expect(app.log('set_end')).toMatchObject([{ set: first.plan.set, reason: 'left', ms: 40_000 }]);
+    expect(times(app).map(([, ms]) => ms)).toEqual([30_000, 50_000]);
   });
 });

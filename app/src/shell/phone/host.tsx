@@ -315,9 +315,15 @@ export function mountPhone(element: HTMLElement, shell: PhoneShell, open: () => 
 
   /** Whether the time of the set on the question page runs: on that page, and on a sheet that is read over it. */
   const timed = (): boolean => !document.hidden && (at.page === 'question' || (at.page === 'sheet' && inSet));
-  /** The clock of a question runs while its page is on screen. */
+  /**
+   * The clock of a question runs while that question is on screen. Two can be alive: the one of Next up waits while a
+   * set of a skill's page, a focus session or the set that finds the level has the question page, and none of that
+   * time is its own.
+   */
   function clock() {
-    void running()?.setHidden(!timed());
+    const on = running(), up = backend?.next?.up.sets;
+    if (up && on !== up && nextOn()) void up.setHidden(true);
+    void on?.setHidden(!timed());
   }
 
   // ---- What the phone asks for ------------------------------------------------------------------------------------------
@@ -367,7 +373,11 @@ export function mountPhone(element: HTMLElement, shell: PhoneShell, open: () => 
       if (apart() && entered(sets)) return;
       // Without either, a set that was left open gives way: Next up ends it with its first answer.
       const left = sets.view();
-      if (left.phase !== 'idle') past = left.plan.set;
+      if (left.phase !== 'idle') {
+        past = left.plan.set;
+        // It waits out of sight from here, whatever page this came from: the time of Next up's question is not its own.
+        void sets.setHidden(true);
+      }
       await next.up.open(choiceOf(known));
       if (answered(next.up.sets)) await next.up.sets.next();
       // Who begins with it need not be told later that it is on.
