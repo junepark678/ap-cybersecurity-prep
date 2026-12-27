@@ -140,7 +140,8 @@ export function MathField(props: MathFieldProps) {
       finger.current = false;
       if (COMMANDS.test(key)) command(key);
       else take(pressKey(model.state, key, model.names), key);
-    }
+    },
+    insert(line) { finger.current = false; take(insertText(model.state, line, model.names)); }
   }));
 
   // Pointers -------------------------------------------------------------------------------------------------------------

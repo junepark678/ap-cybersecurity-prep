@@ -32,12 +32,13 @@ export const lineId = (index: number): string => `e${index + 1}`;
 
 /**
  * The rows' parts without the workspace (#717), for a paper whose lines are their own: what stands at the end of
- * each line, and what the graph draws of it. The lines are read together, so one uses what another defines.
+ * each line, and what the graph draws of it. The lines are read together, so one uses what another defines. A line has its
+ * color by its id: with `ids` it keeps it when a line before it goes.
  */
-export function useLines(texts: readonly string[], angle: Angle): Lines {
-  const key = texts.join('\n');
+export function useLines(texts: readonly string[], angle: Angle, ids?: readonly string[]): Lines {
+  const key = JSON.stringify([texts, ids]);
   const reading = useMemo(() => {
-    const expressions = texts.map((text, index) => ({ id: lineId(index), text, visible: true }));
+    const expressions = texts.map((text, index) => ({ id: ids?.[index] ?? lineId(index), text, visible: true }));
     const state: CalculatorState = { v: 1, angle, mode: 'graphing', expressions, viewport: null, tables: [] };
     return { expressions, ...readRows(state, readSheet(state), angle, true) };
   }, [key, angle]);

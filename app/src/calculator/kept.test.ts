@@ -33,6 +33,7 @@ describe('the result of another row', () => {
   it('is drawn with its own first digits, never rounded, and says when there are more', () => {
     expect([1 / 3, 2 / 3, -Math.SQRT2, 1234567.891234, 0.9999999999999978, 0.001234567890123].map(keptShown).map(({ digits }) => digits))
       .toEqual(['0.333333…', '0.666666…', '−1.41421…', '1234567…', '0.999999…', '0.00123456…']);
+    expect(keptShown(0)).toEqual({ digits: '0', exponent: null });
     expect(keptShown(1.5e20)).toEqual({ digits: '1.5', exponent: 20 });
     expect(keptShown(1e20 / 3)).toEqual({ digits: '3.33333…', exponent: 19 });
   });

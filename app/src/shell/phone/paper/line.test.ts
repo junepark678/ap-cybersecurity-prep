@@ -60,6 +60,32 @@ describe('a line of the paper', () => {
     expect(shown(keys('e ^ 2 x sin x'))).toBe('e^(2x) sin x');
   });
 
+  it('takes everything up to the next sign under a root, and one thing where that is in parentheses', () => {
+    expect(shown(keys('√ 2 x + 1'))).toBe('sqrt(2x) + 1');
+    expect(shown(keys('√ 2 g ( h + 1 ) = 3'))).toBe('sqrt(2g(h + 1)) = 3');
+    expect(shown(keys('√ 3 · x'))).toBe('sqrt(3) · x');
+    expect(shown(keys('√ ( x + 1 ) x'))).toBe('sqrt(x + 1) x');
+    expect(shown(keys('√ 2 / 2'))).toBe('sqrt(2)/2');
+    expect(shown(keys('1 / √ 2 x'))).toBe('1/sqrt(2x)');
+    expect(shown(keys('√ x d x'))).toBe('sqrt(x) d x');
+    expect(shown(keys('√ x e ^ x'))).toBe('sqrt(x) e^x');
+    expect(shown(keys('√ x ln x'))).toBe('sqrt(x) ln x');
+    expect(shown(keys('√ x ^ 2 y ^ 3'))).toBe('sqrt(x^2 y^3)');
+    expect(shown(keys('√ √ x'))).toBe('sqrt(sqrt(x))');
+    // Closed by what repeats it or leaves what is around it.
+    expect(shown(keys('√ 2 › x'))).toBe('sqrt(2) x');
+    expect(shown(put(repeat(keys('3 +'), keys('√ 2 x')), 'y'))).toBe('3 + sqrt(2x) y');
+    expect(shown(put(raise(keys('e ^ √ x')), 'y'))).toBe('e^sqrt(x) y');
+    expect(shown(put(raise(raise(keys('∫ _ 0 › ^ √ x ^ 2'))), 'y'))).toBe('int_0^sqrt(x^2) y');
+    expect(shown(put(raise(keys('e ^ √ 2 ( x')), 'y'))).toBe('e^sqrt(2(x)) y');
+    // It is raised as before: under the root.
+    expect(raising(keys('√ x'))).toBe('raise');
+    expect(raising(keys('√ x ^ 2'))).toBe('leave');
+    expect(raising(keys('√'))).toBe('none');
+    expect(shown(tex('\\sqrt{2} x')!)).toBe('sqrt(2) x');
+    expect(shown(tex('\\frac{1}{\\sqrt{x}} y')!)).toBe('1/sqrt(x) y');
+  });
+
   it('gives an integral, a sum, a limit and a bar their bounds', () => {
     expect(shown(keys('∫ _ 0 › ^ π / 2 › sin x d x'))).toBe('int_0^(pi/2) sin x d x');
     expect(shown(keys('lim _ x → 0 › sin x / x'))).toBe('lim_(x -> 0) (sin x)/x');

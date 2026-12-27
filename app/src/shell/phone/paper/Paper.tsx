@@ -12,7 +12,7 @@ import { setText } from '../../../text/trainer-set';
 import { Keys, useTextZoom, type Key } from '../Keys';
 import './paper.css';
 import { givens, lastFormula, type Block, type Given } from './given';
-import { calculatorStore, useCalculator } from './Calculator';
+import { useCalculator } from './Calculator';
 import { InkArea, Written, type Pending } from './Ink';
 import { INK_KEYS, letters, ON_KEYS, paperKeys, SIGNS, type Program, type Stroke } from './keys';
 import { back, bracket, drawn, OUT, put, raise, raising, read, repeat, same, UP, type Ink, type Line, type Piece } from './line';
@@ -215,7 +215,7 @@ export function Paper({ program, stem, asked, lines, onLines, calculator, calcul
     }
   }
 
-  const desk = useCalculator(calculatorStore(), { open: calculating, onTick });
+  const desk = useCalculator(program, { open: calculating, onTick });
   const way = raising(live);
   const keys = useMemo<readonly Key<Stroke>[]>(() => paperKeys(program).map(key => key.id !== 'raise' ? key
     : { ...key, face: way === 'leave' ? '↘' : key.face, name: way === 'leave' ? paperText.leave : way === 'bounds' ? paperText.bounds : paperText.raise, idle: way === 'none' }), [way, program]);
@@ -228,10 +228,10 @@ export function Paper({ program, stem, asked, lines, onLines, calculator, calcul
   };
   /** A formula of the question, tapped where it stands in the words or in the line. */
   const take = (part: Given) => {
-    if (part.kind === 'words' || !part.line) return;
+    if (part.kind === 'words' || (calculating ? !desk.reads(part) : !part.line)) return;
     const line = part.line;
     onTick();
-    if (!calculating) write(now => repeat(now, line)); else if (part.kind === 'number') desk.type(line.join(''));
+    if (!calculating) write(now => repeat(now, line!)); else desk.take(part);
   };
   return <div ref={root} class={`Paper${peek ? ' Paper--peek' : ''}${inking ? ' Paper--ink' : ''}${calculating ? ' Paper--calc' : ''}`}>
     <div ref={page} class="Paper__page">

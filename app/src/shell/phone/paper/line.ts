@@ -55,9 +55,9 @@ export interface Piece {
   readonly operator: boolean;
 }
 
-/** Where the end of a line is, when that is inside something raised or lowered. */
+/** Where the end of a line is, when that is inside something raised or lowered, or under a root. */
 export interface Inside {
-  readonly way: 'raised' | 'lowered';
+  readonly way: 'raised' | 'lowered' | 'under';
   /** Nothing is in it yet. */
   readonly empty: boolean;
   /** It is a bound of an integral, a sum, a limit or a bar, which may hold anything. */
@@ -185,7 +185,7 @@ export function read(line: Line, caret = false): Reading {
     const closed = line[to] === OUT;
     const open = !closed && to === n;
     if (open) {
-      if (caret && !inside.length) nodes.push(CARET);
+      if (caret && inside.every(({ way }) => way === 'under')) nodes.push(CARET);
       inside.push({ way, empty: to === at + 1, bound: base === 'bound' || base === 'under', more: base === 'bound' && way === 'lowered', from: at });
     }
     return { node: nodes.length ? row(nodes) : gap, to: closed ? to + 1 : to };
@@ -235,8 +235,19 @@ export function read(line: Line, caret = false): Reading {
       return { node: { t: 'fenced', open: BAR, close: closed ? BAR : '', body: row(held.items.flatMap(item => item.node ? [item.node] : [])) }, to: closed ? held.to + 1 : held.to, base: 'other', kind: 'operand' };
     }
     if (token === ROOT) {
-      const under = begins(at + 1, stop) ? power(at + 1, stop, true) : null;
-      return { node: { t: 'sqrt', body: under?.node ?? gap }, to: under?.to ?? at + 1, base: 'other', kind: 'operand' };
+      const grouped = line[at + 1] === '(';
+      const held: Atom[] = [];
+      let to = at + 1;
+      // As under the line of a fraction, a group says where it ends. Without one all that is multiplied stands under the
+      // root, up to a function, an e or the d of dx.
+      const ends = (token: string): boolean => stop(token) || (held.length > 0 && (token === 'd' || token === 'e' || token in LARGE || isWord(token)));
+      while (begins(to, ends) && !(grouped && held.length)) {
+        held.push(power(to, ends, held.length === 0 && grouped));
+        to = held[held.length - 1].to;
+      }
+      const closed = !grouped && held.length > 0 && line[to] === OUT;
+      if (!grouped && held.length && !closed && to === n) inside.push({ way: 'under', empty: false, bound: false, more: false, from: at });
+      return { node: { t: 'sqrt', body: held.length ? row(held.map(found => found.node)) : gap }, to: closed ? to + 1 : to, base: 'other', kind: 'operand' };
     }
     if (token in LARGE) return { node: { t: 'mo', text: token, role: 'large', limits: LARGE[token] }, to: at + 1, base: 'bound', kind: 'large' };
     // A limit is not part of the top of a fraction that follows it, as an integral is not.
@@ -327,10 +338,13 @@ export function back(line: Line): Line | null {
   return line.slice(0, line.length - cut);
 }
 
+/** What is raised or lowered at the end of the line, the innermost of it. A root is left by the next sign, and not by the key. */
+const script = (line: Line): Inside | undefined => read(line).inside.find(({ way }) => way !== 'under');
+
 /** What the key for raising does now: it raises, gives bounds to the sign before it, or leaves what is raised or lowered. */
 export function raising(line: Line): 'raise' | 'bounds' | 'leave' | 'none' {
-  const [innermost] = read(line).inside;
   if (unraised(line) >= 0) return 'leave';
+  const innermost = script(line);
   if (innermost) return innermost.empty && !(innermost.bound && innermost.way === 'raised') ? 'none' : 'leave';
   const end = last(line);
   if (end === undefined || isInk(end)) return 'none';
@@ -345,12 +359,14 @@ export function raise(line: Line): Line {
   if (way === 'bounds') return [...line, DOWN];
   if (way === 'none') return line;
   if (unraised(line) >= 0) return ended(line);
-  const [innermost] = read(line).inside;
+  const innermost = script(line)!;
   if (innermost.empty) return line.slice(0, -1);
   // What was opened in it is closed with it.
   let open = 0;
   for (const token of line.slice(innermost.from + 1)) open += token === '(' ? 1 : token === ')' ? -1 : 0;
-  const closed = [...line, ...Array.from({ length: Math.max(0, open) }, () => ')'), OUT];
+  const whole = [...line, ...Array.from({ length: Math.max(0, open) }, () => ')')];
+  const roots = read(whole).inside.findIndex(({ way }) => way !== 'under');
+  const closed = [...whole, ...Array.from({ length: roots + 1 }, () => OUT)];
   return innermost.more ? [...closed, UP] : closed;
 }
 

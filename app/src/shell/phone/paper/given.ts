@@ -54,7 +54,7 @@ export function written(node: MathNode): string[] | null {
     }
     case 'sqrt': {
       const under = node.index ? null : written(node.body);
-      return under && [ROOT, ...(one(node.body) ? under : inParentheses(under))];
+      return under && [ROOT, ...inParentheses(under)];
     }
     case 'scripts': {
       const { base, sub, sup } = node;

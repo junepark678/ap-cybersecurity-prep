@@ -1,6 +1,6 @@
 /**
  * The words of the scratch paper and the calculator on the phone (#721, #718). Seen are `paper`, `same` on its key, `ans` on
- * the calculator's, and `upper` and `lower` on the key for capitals. The others name the keys, the lines and the question's line for a screen reader.
+ * the calculator's, `rad` and `deg` in it, and `upper` and `lower` on the key for capitals. The others name the keys, the lines and the question's line for a screen reader.
  */
 export const paperText = {
   paper: 'Scratch paper',
@@ -60,6 +60,7 @@ export const paperText = {
   atLeast: 'Greater than or equal to',
   letters: 'Letters',
   signs: 'More signs',
+  functions: 'Functions',
   capitals: 'Capital letters',
 
   lastAnswer: 'The answer of the row above',
@@ -67,4 +68,9 @@ export const paperText = {
   rows: 'Calculator',
   graph: 'Graph',
   notYet: 'Not a number yet',
+  /** The unit of an angle, at the end of the calculator's row: a tap changes it. */
+  rad: 'rad',
+  deg: 'deg',
+  radians: 'Radians',
+  degrees: 'Degrees',
 } as const;
