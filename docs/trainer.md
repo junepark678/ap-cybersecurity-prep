@@ -76,6 +76,11 @@ With a keyboard, **1** to **4** choose an answer, **Enter** checks and goes on,
 **D** is **I don’t know** and **F** flags the question. While you type an answer,
 only **Enter** works. A flagged question is not asked again.
 
+On the computer, every SAT Math question has a calculator: the button beside
+**Leave**, or **C**. In Calculus only the questions whose answer is a rounded
+decimal have it; the others are from the part of the exam without one. What you
+type in it stays for the next question, on this computer only.
+
 There are two ways to go on, and the switch **Next up** at the top of **Start**
 chooses between them.
 

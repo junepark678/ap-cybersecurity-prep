@@ -1,14 +1,15 @@
 import type { ComponentChildren } from 'preact';
-import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'preact/hooks';
-import { Dialog } from '../../../components';
+import { useContext, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'preact/hooks';
+import { Dialog, Icon } from '../../../components';
 import { fill, trainerText } from '../../../text/trainer';
 import { goalsText } from '../../../text/trainer-goals';
 import { comingText, nextText } from '../../../text/trainer-next';
 import { packsText } from '../../../text/trainer-packs';
 import { reasonText, setText } from '../../../text/trainer-set';
+import { calculatorFor } from '../../../trainer/calculator';
 import { gradeAnswer } from '../../../trainer/grade';
 import type { SetController, SetView } from '../../../trainer/set';
-import type { Pick, TrainerIndex, TrainerItem, TrainerPack } from '../../../trainer/types';
+import type { Pick, Program, TrainerIndex, TrainerItem, TrainerPack } from '../../../trainer/types';
 import { Button, Notice, Page } from '../layout';
 import { Coming } from '../next/Coming';
 import { placementLength } from '../welcome/placement';
@@ -17,6 +18,7 @@ import { Content } from './Content';
 import { Flag, type FlagRecord } from './Flag';
 import { useEarly, reveal, revealEntry, useKeyboardRoom, useLate, useLeaveGuard, useScrollStop, useSetClock, useSetView } from './hooks';
 import { createItems, numberProblem, optionOrder, shortcut, type Items } from './question';
+import { QuestionTool } from './tool';
 import './Set.css';
 
 export interface SetScreenProps {
@@ -75,6 +77,9 @@ export function SetScreen({ sets, index, pack, onFlag, onEnd, onLeave, intercept
   // A new index means new or changed packs, so what was loaded before them is not asked again.
   const items = useMemo(() => given ?? createItems(index, pack), [given, index]);
   useSetClock(sets, corner === undefined ? true : null);
+  // The calculator's place is the screen's and not the question's: it stays as it is from one question to the next.
+  const tool = useContext(QuestionTool);
+  const [beside, setBeside] = useState(false);
   const guard = useLeaveGuard(view.phase === 'checked' && !flow ? view.saved : 'saved', intercept, onLeave);
   // While the learner reads the feedback.
   useEffect(() => items.ahead(sets.ahead()), [view, items]);
@@ -85,13 +90,16 @@ export function SetScreen({ sets, index, pack, onFlag, onEnd, onLeave, intercept
   if (view.phase !== 'question' && view.phase !== 'checked') return <Page title={trainerText.area} />;
   const nameOf = ({ skill }: Pick) => index.skills.find(({ id }) => id === skill)?.title ?? '';
   const skill = nameOf(view.pick);
+  const program = index.skills.find(({ id }) => id === view.pick.skill)?.program ?? null;
   const next = view.phase === 'checked' && view.saved === 'saved' && flow?.coming() || null;
   return <>
-    <Question key={`${view.plan.set} ${view.n} ${view.pick.item}`} view={view} title={flow ? skill : titleOf(index, view)} sets={sets} items={items} skill={skill} keys={!guard.asking}
+    <Question key={`${view.plan.set} ${view.n} ${view.pick.item}`} view={view} title={flow ? skill : titleOf(index, view)} sets={sets} items={items} skill={skill} program={program} keys={!guard.asking}
       ending={now.phase === 'ended'}
       // A dropped question may name a trap for a skill that has no sheet to show it on.
-      onFlag={onFlag} onLeave={onLeave} onTrap={index.sheets.some(sheet => sheet.skill === view.pick.skill) ? onTrap : undefined} corner={corner}
+      onFlag={onFlag} onLeave={onLeave} onTrap={index.sheets.some(sheet => sheet.skill === view.pick.skill) ? onTrap : undefined} onCalculator={setBeside} corner={corner}
       flow={flow} next={next && { pick: next, skill: nameOf(next) }} />
+    {/* Beside the page, which gives it the room: it never lies over the answers. */}
+    {tool?.panel && beside ? <aside class="TrainerCalc">{tool.panel}</aside> : null}
     {guard.asking ? <Dialog class="TrainerAsk" title={setText.leaveUnsaved} closeLabel={setText.stay} onClose={guard.stay}
       actions={<><Button onClick={guard.leave}>{setText.leave}</Button><Button onClick={guard.stay}>{setText.stay}</Button></>}>
       <p>{setText.leaveUnsavedWhy}</p>
@@ -125,13 +133,15 @@ export function useItem(items: Items, pick: Pick): { item: TrainerItem | null; f
 /** A second tap or key press so soon after the page changed was meant for the page before. */
 const SETTLE_MS = 350;
 
-function Question({ view, title, sets, items, skill, keys, ending, onFlag, onLeave, onTrap, corner, flow, next }: {
-  view: Running; title: string; sets: SetController; items: Items; skill: string;
+function Question({ view, title, sets, items, skill, program, keys, ending, onFlag, onLeave, onTrap, onCalculator, corner, flow, next }: {
+  view: Running; title: string; sets: SetController; items: Items; skill: string; program: Program | null;
   /** The end of the set is being written, and this question stays for that long. */
   ending: boolean;
   /** False while a dialog takes the keys. */
   keys: boolean;
   onFlag: SetScreenProps['onFlag']; onLeave: () => void; onTrap: SetScreenProps['onTrap']; corner: ComponentChildren;
+  /** Whether this question has the calculator. */
+  onCalculator: (has: boolean) => void;
   flow: Flow | undefined; next: { pick: Pick; skill: string } | null;
 }) {
   const { plan, pick, n } = view;
@@ -144,6 +154,12 @@ function Question({ view, title, sets, items, skill, keys, ending, onFlag, onLea
   /** What to correct. A new object each time, so that a second Check shows the same words again. */
   const [problem, setProblem] = useState<{ words: string } | null>(null);
   const [flagging, setFlagging] = useState(false);
+
+  // The calculator, where the exam this question trains for would give one (#719).
+  const tool = useContext(QuestionTool);
+  const calculator = tool && item && program && calculatorFor(program, item) ? tool : null;
+  // Said once the question is known, so that the panel stays where it is while the next one loads.
+  useLayoutEffect(() => { if (item) onCalculator(!!calculator); }, [item, !!calculator]);
 
   const locked = view.phase === 'checked';
   // The answer is stored first. The verdict then stays, also while a failed save is tried again.
@@ -217,7 +233,8 @@ function Question({ view, title, sets, items, skill, keys, ending, onFlag, onLea
     // The listener outlives the page by a frame.
     if (!body.current || !keys || event.defaultPrevented || event.repeat || event.altKey || event.ctrlKey || event.metaKey) return;
     const target = event.target instanceof Element ? event.target : null;
-    if (target?.closest('input, textarea, select')) return;
+    // What is typed into the calculator is the calculator's.
+    if (target?.closest('input, textarea, select, .TrainerCalc')) return;
     const key = shortcut(event);
     const option = order[Number(key) - 1];
     if (key === 'enter') {
@@ -228,6 +245,7 @@ function Question({ view, title, sets, items, skill, keys, ending, onFlag, onLea
       body.current?.querySelector<HTMLElement>(`[data-option="${option.id}"]`)?.focus();
     } else if (key === 'd') dontKnow();
     else if (key === 'f' && item) setFlagging(open => !open);
+    else if (key === 'c' && calculator) calculator.toggle();
     else return;
     event.preventDefault();
   };
@@ -243,8 +261,11 @@ function Question({ view, title, sets, items, skill, keys, ending, onFlag, onLea
   const finish = view.phase === 'checked' && view.last;
   const why = !next ? '' : flow!.reads() ? comingText.read : comingText[next.pick.why];
 
+  // Last in the bar: where the question has to move for the panel, nothing else comes under the pointer.
+  const calculatorButton = calculator ? <button type="button" class="TrainerSet__tool" ref={calculator.buttonRef} aria-label={setText.calculator}
+    aria-pressed={calculator.open} aria-keyshortcuts="C" onClick={calculator.toggle}><Icon icon="calculator" /></button> : null;
   return <Page title={title} bar={flow?.bar} class={`TrainerSet${flow ? ' TrainerSet--next' : ''}${item?.passage ? ' TrainerSet--split' : ''}`}
-    trailing={<>{flow || (corner && pick.why === 'chosen') ? null : <span class="TrainerSet__reason">{reasonText[pick.why]}</span>}{corner ?? (flow ? null : <Button onClick={onLeave}>{setText.leave}</Button>)}</>}>
+    trailing={<>{flow || (corner && pick.why === 'chosen') ? null : <span class="TrainerSet__reason">{reasonText[pick.why]}</span>}{corner ?? (flow ? null : <Button onClick={onLeave}>{setText.leave}</Button>)}{calculatorButton}</>}>
     {item?.passage ? <section class="TrainerPassage" ref={passage} aria-label={setText.passage}><Content item={item} id="passage" blocks={item.passage} /></section> : null}
     <div class="TrainerQuestion" ref={body}>
       <p class="TrainerSet__announcer" role="status">{verdict ? verdictWord(verdict.given, verdict.ok) : loading ? setText.loading : ''}</p>
@@ -279,5 +300,5 @@ function Question({ view, title, sets, items, skill, keys, ending, onFlag, onLea
       {flow ? <div class="TrainerSet__notices" role="status">{flow.notice}</div> : null}
       {item ? <Flag pick={pick} open={flagging} onOpen={setFlagging} onFlag={onFlag} /> : null}
     </div>
-  </Page>;
+    </Page>;
 }
