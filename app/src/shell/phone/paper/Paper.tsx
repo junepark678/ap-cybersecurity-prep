@@ -82,7 +82,7 @@ function Row({ line, n, live, onPiece }: { line: Line; n: number; live: boolean;
 }
 
 /** The question as one line: what it gives can be tapped to write it. Held, the whole question shows; a tap beside what it gives opens it. */
-function Asked({ parts, onPut, onWhole, onPeek }: { parts: readonly Given[]; onPut: (part: Given) => void; onWhole: () => void; onPeek: (on: boolean) => void }) {
+function Asked({ parts, zoom, onPut, onWhole, onPeek }: { parts: readonly Given[]; zoom: number; onPut: (part: Given) => void; onWhole: () => void; onPeek: (on: boolean) => void }) {
   const hold = useRef<{ timer: ReturnType<typeof setTimeout>; x: number; peeked: boolean } | null>(null);
   const done = () => {
     const held = hold.current;
@@ -95,7 +95,7 @@ function Asked({ parts, onPut, onWhole, onPeek }: { parts: readonly Given[]; onP
   /** A finger that looked at the question meant no tap. */
   const looked = useRef(false);
   const box = useRef<HTMLDivElement>(null);
-  // A formula taller than the line is drawn smaller and whole: a cut one is never shown.
+  // A formula taller than the line is drawn smaller and whole: a cut one is never shown. Fitted again with the text size.
   useLayoutEffect(() => {
     const line = box.current;
     if (!line) return;
@@ -104,7 +104,7 @@ function Asked({ parts, onPut, onWhole, onPeek }: { parts: readonly Given[]; onP
       const high = chip.querySelector('math')?.getBoundingClientRect().height ?? 0, room = line.clientHeight - 6;
       if (high > room) chip.style.setProperty('zoom', String(Math.max(0.55, Math.floor(room / high * 100) / 100)));
     }
-  }, [parts]);
+  }, [parts, zoom]);
   return <div ref={box} class="PaperGiven" role="group" aria-label={paperText.given}
     onPointerDown={event => {
       done();
@@ -139,7 +139,7 @@ export function Paper({ stem, asked, lines, onLines, calculator, calculating, on
   const parts = useMemo(() => givens(stem), [stem]);
   const first = useMemo(() => lastFormula(parts), [parts]);
   const sheet = useRef<HTMLDivElement>(null), root = useRef<HTMLDivElement>(null), page = useRef<HTMLDivElement>(null), words = useRef<HTMLDivElement>(null);
-  useTextZoom(root);
+  const zoom = useTextZoom(root);
   const live = all[all.length - 1];
 
   /** What the finger wrote that is not on the line yet (`Ink.tsx`). */
@@ -226,7 +226,7 @@ export function Paper({ stem, asked, lines, onLines, calculator, calculating, on
     </div>
     <div class="Paper__given">
       {/* With the calculator on the desk a number of the question goes into it. Nothing but a number does. */}
-      <Asked parts={parts} onWhole={onWhole} onPeek={setPeek} onPut={take} />
+      <Asked parts={parts} zoom={zoom} onWhole={onWhole} onPeek={setPeek} onPut={take} />
       {calculator ? <button type="button" class="Paper__tool" aria-label={setText.calculator} aria-pressed={calculating} onClick={onCalculator}><Icon icon="calculator" /></button> : null}
     </div>
     {calculating ? desk.panel : <Keys keys={inking ? INK_KEYS : keys} columns={6} label={paperText.keys} class="PaperKeys" onAct={stroke} onTick={onTick} />}

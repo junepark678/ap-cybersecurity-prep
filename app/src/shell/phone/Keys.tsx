@@ -39,9 +39,10 @@ interface Pop { id: string; way: Way | 'all' }
  * How much larger than written the phone sets its letters: its web view enlarges the letters alone, and no length.
  * The keys and the lines of the paper grow with them, up to what fits a key. The box and what is in it are told, and
  * told again when the phone's text size changes while the box stands: a letter that nobody sees is watched for that,
- * since the window hears nothing of it.
+ * since the window hears nothing of it. Gives the size, for what is fitted by hand.
  */
-export function useTextZoom(box: { current: HTMLElement | null }): void {
+export function useTextZoom(box: { current: HTMLElement | null }): number {
+  const [now, setNow] = useState(1);
   useLayoutEffect(() => {
     const probe = document.createElement('span');
     probe.textContent = '0';
@@ -50,14 +51,16 @@ export function useTextZoom(box: { current: HTMLElement | null }): void {
     document.body.append(probe);
     const tell = () => {
       const { fontSize, width } = getComputedStyle(probe), by = parseFloat(fontSize) / parseFloat(width);
-      const zoom = String(by > 0 && Number.isFinite(by) ? Math.round(by * 100) / 100 : 1);
-      if (box.current && box.current.style.getPropertyValue('--phone-zoom') !== zoom) box.current.style.setProperty('--phone-zoom', zoom);
+      const zoom = by > 0 && Number.isFinite(by) ? Math.round(by * 100) / 100 : 1;
+      if (box.current && box.current.style.getPropertyValue('--phone-zoom') !== String(zoom)) box.current.style.setProperty('--phone-zoom', String(zoom));
+      setNow(zoom);
     };
     tell();
     const sizes = typeof ResizeObserver === 'undefined' ? null : new ResizeObserver(tell);
     sizes?.observe(probe);
     return () => { sizes?.disconnect(); probe.remove(); };
   }, []);
+  return now;
 }
 
 /**
