@@ -292,6 +292,18 @@ export class Surface {
     });
   }
 
+  /** Goes to where all the points of a table are, if none of them is in the view. The view it goes to, or null. */
+  reach(id: string): Viewport | null {
+    const table = this.props.points?.find(candidate => candidate.id === id);
+    if (!table?.visible || !this.sized) return null;
+    const view = this.glide ? this.glide.to : this.view;
+    const seen = (point: { readonly x: number; readonly y: number }): boolean =>
+      point.x >= view.xMin && point.x <= view.xMax && point.y >= view.yMin && point.y <= view.yMax;
+    const target = table.points.some(seen) ? null : viewAround(table.points);
+    if (target) this.glideTo(target, MS.home, false);
+    return target;
+  }
+
   // Size
 
   private readonly remeasure = (): void => this.measure();
@@ -1015,9 +1027,11 @@ export class Surface {
     this.keyed = dot.key;
     this.labels.set(dot.key, dot);
     this.tell(dot.say);
-    // A point that is out of sight is brought to the middle.
-    if (point.x < this.view.xMin || point.x > this.view.xMax || point.y < this.view.yMin || point.y > this.view.yMax) {
-      const dx = point.x - (this.view.xMin + this.view.xMax) / 2, dy = point.y - (this.view.yMin + this.view.yMax) / 2;
+    // A point that is out of sight is brought to the middle along the axis it is out of. The other axis stays: the walk
+    // then ends with the points it began with, and does not go on along a curve that has no end.
+    const outX = point.x < this.view.xMin || point.x > this.view.xMax, outY = point.y < this.view.yMin || point.y > this.view.yMax;
+    if (outX || outY) {
+      const dx = outX ? point.x - (this.view.xMin + this.view.xMax) / 2 : 0, dy = outY ? point.y - (this.view.yMin + this.view.yMax) / 2 : 0;
       this.glideTo({ xMin: this.view.xMin + dx, xMax: this.view.xMax + dx, yMin: this.view.yMin + dy, yMax: this.view.yMax + dy }, MS.key, false);
     }
     this.dirty = true;

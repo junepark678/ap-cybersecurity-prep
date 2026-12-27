@@ -86,6 +86,11 @@ export interface GraphHandle {
    * the view; where a curve has none, a stretch of it. Nothing to show: no change.
    */
   fit(): void;
+  /**
+   * Goes to where all the points of this table are, with room around them, x and y each by itself, if none of them is
+   * in the view now. Gives the view it goes to, or null when it stays.
+   */
+  reach(id: string): Viewport | null;
   /** Puts the keyboard on the graph: arrows pan, + and - zoom, 0 goes home, Tab or n goes to the next point. */
   focus(): void;
 }

@@ -3,6 +3,7 @@
  * `graphLine` fills them.
  */
 export const graphText = {
+  // Shown: only the two lines for a row that has nothing to draw.
   surfaceHome: 'Home',
   surfaceLabel: 'Graph of {rows}. x from {xMin} to {xMax}, y from {yMin} to {yMax}.',
   surfaceLabelEmpty: 'Empty graph. x from {xMin} to {xMax}, y from {yMin} to {yMax}.',
@@ -30,20 +31,9 @@ export const graphText = {
   pointCoordinates: '({x}, {y})',
 } as const;
 
-/** What point discovery says in words about what it could not list (`pointNoteText`). No screen shows these now, so they are apart and not shipped. */
+/** What could not be listed, for a list of the points. The graph has no such list, so the app leaves these out (#720). */
 export const graphNotes = {
   budget: 'This function is too expensive to draw completely.',
-  xMin: 'x min',
-  xMax: 'x max',
-  yMin: 'y min',
-  yMax: 'y max',
-  traceAbove: ' The point is above the view.',
-  traceBelow: ' The point is below the view.',
-  pointSelected: '{what}: x = {x}, y = {y}.',
-  pointTouchRoot: ' The curve touches zero here without crossing it.',
-  pointTouchIntersection: ' The curves touch here without crossing.',
-  pointAbove: 'above the view',
-  pointBelow: 'below the view',
   noteNotDrawn: '{name} has no points listed: {reason}',
   noteNotDrawnPlain: '{name} has no points listed, because it is not graphed.',
   noteCoarse: '{name} is too fine to follow at this zoom, so no points are listed for it. Zoom in.',
@@ -70,11 +60,9 @@ export const graphNotes = {
 export type GraphTextId = keyof typeof graphText;
 export type GraphNoteId = keyof typeof graphNotes;
 
-const filled = (text: string, values: Readonly<Record<string, string | number>>): string =>
+const fill = (text: string, values: Readonly<Record<string, string | number>>): string =>
   text.replace(/\{(\w+)\}/g, (_, key: string) => String(values[key] ?? `{${key}}`));
 
 /** A catalogue entry with its `{name}` placeholders filled. */
-export const graphLine = (id: GraphTextId, values: Readonly<Record<string, string | number>> = {}): string => filled(graphText[id], values);
-
-/** The same for a note. */
-export const noteLine = (id: GraphNoteId, values: Readonly<Record<string, string | number>> = {}): string => filled(graphNotes[id], values);
+export const graphLine = (id: GraphTextId, values: Readonly<Record<string, string | number>> = {}): string => fill(graphText[id], values);
+export const graphNote = (id: GraphNoteId, values: Readonly<Record<string, string | number>> = {}): string => fill(graphNotes[id], values);

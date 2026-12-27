@@ -316,6 +316,7 @@
     border-radius: var(--wk-radius); background: var(--wk-raised); box-shadow: var(--wk-shadow); visibility: hidden;
   }
   .WkPopup[data-placed] { visibility: visible; animation: WkPopupIn 100ms ease-out; }
+  .WkPopup:focus { outline: none; }
   @keyframes WkPopupIn { from { opacity: 0; transform: scale(0.96); } }
   .WkChoices { display: grid; }
   .WkChoice { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: var(--wk-choice); padding: 0 14px; text-align: left; }

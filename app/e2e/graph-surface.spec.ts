@@ -779,6 +779,28 @@ test.describe('the keyboard and a screen reader', () => {
     await expect(canvas(page)).not.toBeFocused();
     await expect.poll(() => picture(page)).toBe(before);
   });
+
+  test('Tab goes through points above and below the view too, each once, and then on', async ({ page, appUrl }) => {
+    await openLab(page, appUrl, 'preset=start&size=720x420&chosen=1');
+    await page.locator('.SurfaceLab__input').nth(0).fill('10*sin(x)');
+    await page.locator('.SurfaceLab__input').nth(1).fill('');
+    await settled(page);
+    const { xMin, xMax } = await viewOf(page);
+    await canvas(page).focus();
+    const said: string[] = [];
+    for (let count = 0; count < 30; count += 1) {
+      await page.keyboard.press('Tab');
+      if (!await canvas(page).evaluate(element => element === document.activeElement)) break;
+      // The words wait until the view rests.
+      await settled(page);
+      said.push((await live(page).textContent())!);
+    }
+    await expect(canvas(page)).not.toBeFocused();
+    // Seven roots and the six tops and bottoms between them, from left to right; the view moved up and down only.
+    expect(said.map(text => /^\w+/.exec(text)![0])).toEqual(Array.from({ length: 13 }, (_, at) => (at % 2 === 0 ? 'Root' : at % 4 === 1 ? 'Minimum' : 'Maximum')));
+    await settled(page);
+    expect(await viewOf(page)).toMatchObject({ xMin, xMax });
+  });
 });
 
 test.describe('a new size', () => {

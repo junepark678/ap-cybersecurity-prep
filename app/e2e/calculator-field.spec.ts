@@ -93,6 +93,67 @@ test.describe('calculator field', () => {
     await expect(page.locator('.FieldLab__row').nth(1).locator('mfrac')).toHaveCount(1);
   });
 
+  test('goes through the places of a structure with Tab, and out of the field after the last (#720)', async ({ page, appUrl }) => {
+    await openLab(page, appUrl, ['', '']);
+    await box(page).focus();
+    await page.keyboard.type('integral0');
+    await page.keyboard.press('Tab');
+    await page.keyboard.type('2');
+    await page.keyboard.press('Tab');
+    await page.keyboard.type('x^2');
+    await page.keyboard.press('Tab');
+    await expect(box(page)).toBeFocused();
+    await page.keyboard.type('+1');
+    await expect(line(page)).toHaveText('integral(x^2,0,2)+1');
+    await page.keyboard.press('Tab');
+    await expect(box(page, 1)).toBeFocused();
+    await page.keyboard.type('1/2');
+    await page.keyboard.press('Shift+Tab');
+    await page.keyboard.type('3');
+    await expect(line(page, 1)).toHaveText('13/2');
+    await page.keyboard.press('Shift+Tab');
+    await expect(box(page, 1)).toBeFocused();
+    await page.keyboard.press('Shift+Tab');
+    await expect(box(page)).toBeFocused();
+  });
+
+  test('takes the letter of an integral and of a derivative as it is written (#720)', async ({ page, appUrl }) => {
+    await openLab(page, appUrl, ['g(x) = integral(cos(t^2), 0, x)', 'g(2)', '', '']);
+    const last = (row: number) => page.locator('.FieldLab__row').nth(row).locator('mi').last();
+    const value = (row: number) => page.locator('.FieldLab__value').nth(row);
+    await expect(last(0)).toHaveText('t');
+    await expect(value(1)).toHaveText('= 0.4614614624');
+    await box(page, 2).focus();
+    await page.keyboard.type('int0');
+    await page.keyboard.press('Tab');
+    await page.keyboard.type('1');
+    await page.keyboard.press('Tab');
+    await page.keyboard.type('u^2du+1');
+    await expect(line(page, 2)).toHaveText('integral(u^2,0,1,u)+1');
+    await expect(value(2)).toHaveText('= 1.333333333');
+    await box(page, 3).focus();
+    await page.keyboard.type('d/dx(x^3)');
+    await expect(line(page, 3)).toHaveText('derivative(x^3)');
+    await expect(page.locator('.FieldLab__row').nth(3).locator('mfrac')).toHaveCount(1);
+  });
+
+  test('draws primes and percent, and reads a pasted page (#720)', async ({ page, appUrl, context, browserName }) => {
+    if (browserName === 'chromium') await context.grantPermissions(['clipboard-read', 'clipboard-write']);
+    await openLab(page, appUrl, ['f(x) = x^3 - 3x', '', '']);
+    await box(page, 1).focus();
+    await page.keyboard.type("f''(2)+50%");
+    await expect(line(page, 1)).toHaveText("f''(2)+50%");
+    await expect(page.locator('.FieldLab__value').nth(1)).toHaveText('= 12.5');
+    await expect(page.locator('.FieldLab__row').nth(1).locator('mo', { hasText: '′' })).toHaveCount(2);
+    await box(page, 2).focus();
+    await box(page, 2).evaluate(element => {
+      const data = new DataTransfer();
+      data.setData('text/plain', '|x – 1| + |x|\n$1,250.50 × 2\n\nsin x');
+      element.dispatchEvent(new ClipboardEvent('paste', { clipboardData: data, bubbles: true, cancelable: true }));
+    });
+    await expect(page.locator('.FieldLab__text')).toHaveText(['f(x) = x^3 - 3x', "f''(2)+50%", 'abs(x-1)+abs(x)', '1250.50*2', 'sin(x)']);
+  });
+
   test('keeps the caret of a long line in sight', async ({ page, appUrl }) => {
     await openLab(page, appUrl, ['y = x^5 - 3x^4 + 2x^3 - 7x^2 + 11x - 13 + sin(x)/x'], '', { width: 330, height: 200 });
     const inSight = () => page.evaluate(() => {

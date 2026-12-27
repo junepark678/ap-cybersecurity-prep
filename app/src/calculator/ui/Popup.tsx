@@ -46,6 +46,12 @@ export function Popup({ anchor, label, onClose, children, end = false, class: ex
     popup.style.setProperty('max-height', `${Math.max(80, frame.height - 2 * EDGE)}px`);
     popup.dataset.placed = '';
   });
+  // The keys are the popup's once it is placed and can be seen: the first choice of a menu has them, or the box.
+  useLayoutEffect(() => {
+    const popup = box.current;
+    if (!popup || popup.contains(document.activeElement)) return;
+    (popup.querySelector<HTMLElement>('[role="menu"] button:not([aria-disabled])') ?? popup).focus({ preventScroll: true });
+  }, []);
   useLayoutEffect(() => {
     const popup = box.current;
     if (!popup) return;
@@ -54,7 +60,7 @@ export function Popup({ anchor, label, onClose, children, end = false, class: ex
     const timer = setTimeout(() => document.addEventListener('pointerdown', outside, true), 0);
     return () => { clearTimeout(timer); document.removeEventListener('pointerdown', outside, true); };
   }, []);
-  return <div ref={box} class={`WkPopup${extra ? ` ${extra}` : ''}`} role="dialog" aria-label={label}
+  return <div ref={box} class={`WkPopup${extra ? ` ${extra}` : ''}`} role="dialog" aria-label={label} tabIndex={-1}
     onKeyDown={event => {
       if (event.key === 'Escape') { event.preventDefault(); event.stopPropagation(); onClose(); }
     }}>{children}</div>;
@@ -72,7 +78,6 @@ export interface ChoiceItem {
 /** A list of things to choose from, one of which may be ticked. Up and Down go between them. */
 export function Choices({ items, onDone }: { items: readonly ChoiceItem[]; onDone: () => void }) {
   const list = useRef<HTMLDivElement>(null);
-  useLayoutEffect(() => { list.current?.querySelector<HTMLElement>('button:not([aria-disabled])')?.focus({ preventScroll: true }); }, []);
   return <div class="WkChoices" role="menu" ref={list} onKeyDown={event => {
     if (event.key !== 'ArrowDown' && event.key !== 'ArrowUp') return;
     event.preventDefault();

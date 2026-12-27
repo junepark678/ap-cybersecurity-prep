@@ -214,6 +214,25 @@ test.describe('the Calculator tool in the exam frame', () => {
     }
   });
 
+  test('Escape in the calculator\'s menu puts the menu away and leaves the panel open, with the caret back in its row', async ({ page, appUrl }) => {
+    await openFrame(page, appUrl, 'graphing');
+    const panel = await openPanel(page);
+    await typeRows(page, ['2*3']);
+    await panel.locator('[data-part="menu"]').click();
+    const menu = page.getByRole('dialog', { name: rowWords.menu, exact: true });
+    await expect(menu).toBeVisible();
+    await page.keyboard.press('Escape');
+    await expect(menu).toHaveCount(0);
+    await expect(panel).toBeVisible();
+    await expect(box(panel, 1)).toBeFocused();
+    await page.keyboard.type('+1');
+    await expect(result(panel, 1)).toHaveAttribute('data-value', '7');
+    // The next Escape is the panel's.
+    await page.keyboard.press('Escape');
+    await expect(panel).toHaveCount(0);
+    await expect(opener(page)).toBeFocused();
+  });
+
   test('closing and reloading keep each attempt as it was, and attempts never share a state', async ({ page, appUrl }) => {
     await openFrame(page, appUrl, 'graphing', 'A');
     let panel = await openPanel(page);
