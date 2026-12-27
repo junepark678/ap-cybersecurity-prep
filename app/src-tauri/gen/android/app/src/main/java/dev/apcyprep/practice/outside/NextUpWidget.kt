@@ -87,7 +87,9 @@ class NextUpWidget : AppWidgetProvider() {
     private fun row(context: Context, told: Last?, now: Long, wide: Boolean, lines: Int) = views(context, R.layout.widget_row, told).apply {
       setInt(R.id.title, "setMaxLines", lines)
       say(R.id.support, told?.support(context, now))
-      if (told == null || told.practice.next != null) setViewVisibility(if (wide) R.id.play else R.id.start, View.GONE) else setViewVisibility(R.id.play, View.GONE)
+      val start = told == null || told.practice.next != null
+      setViewVisibility(R.id.start, if (start && wide) View.VISIBLE else View.GONE)
+      setViewVisibility(R.id.play, if (start && !wide) View.VISIBLE else View.GONE)
     }
 
     private fun card(context: Context, told: Last?, now: Long, lines: Int) = views(context, R.layout.widget_card, told).apply {
@@ -116,7 +118,8 @@ class NextUpWidget : AppWidgetProvider() {
       setOnClickPendingIntent(android.R.id.background, app)
       setOnClickPendingIntent(R.id.start, start)
       if (layout == R.layout.widget_row) setOnClickPendingIntent(R.id.play, start)
-      if (told != null && next == null) setViewVisibility(R.id.start, View.GONE)
+      // Said both ways: the launcher draws over the views that it has, where Start may have gone before.
+      setViewVisibility(R.id.start, if (told != null && next == null) View.GONE else View.VISIBLE)
     }
 
     private fun RemoteViews.say(id: Int, words: String?) {

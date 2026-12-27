@@ -83,11 +83,16 @@ try {
   await picture('05-question');
   let seen = await app.toQuestion();
   for (let left = 20; left && !seen.options.length; left -= 1) { await app.answer('unknown'); seen = await app.toQuestion(); }
-  await app.enter(seen.options[0].id, seen);
+  await app.strike(seen.options[1].id);
+  await app.enter(seen.options[0].id);
   await pictureOnly('06-answer-chosen');
   await tap(text.more); await find(text.dont_know);
   await pictureOnly('07-menu');
-  phone.key('BACK'); await sleep(600);
+  await tap(text.strikeout); await sleep(900);
+  if (app.place(await app.nodes()) === 'menu') { phone.key('BACK'); await sleep(600); }
+  await pictureOnly('32-strikeout-on');
+  await tap(text.more); await tap(text.strikeout); await sleep(600);
+  if (app.place(await app.nodes()) === 'menu') { phone.key('BACK'); await sleep(600); }
   await app.answer('wrong');
   await pictureOnly('08-wrong');
   await app.answer('right');

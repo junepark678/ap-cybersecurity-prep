@@ -1,5 +1,6 @@
 // The controls of the desktop's Trainer that the two-device proof presses, by role and accessible name, in one place: a
-// screen that changes is taken care of here. The words are the app's own (app/src/text/). The phone's pages are native
+// screen that changes is taken care of here. The words are the app's own (app/src/text/), and where they changed also those
+// of 0.1.0-29971768, which learners have. The phone's pages are native
 // and are driven by e2e-android/app.mjs.
 
 export const NAMES = {
@@ -8,8 +9,8 @@ export const NAMES = {
   leave: /^Leave$/,
   check: /^Check$/,
   dontKnow: /^I don.t know$/,
-  goOn: /^(Next|Finish)$|^Next: /,
-  skip: /^Skip$/,
+  goOn: /^(Next|Finish)$|^Next(?: up)?: /,
+  skip: /^Skip/,
   resume: /^Continue, /,
   startTimed: /^Start \d+ minutes/,
   startNew: /^Start with /,
@@ -18,7 +19,7 @@ export const NAMES = {
   nextUp: /^Next up$/,
   choose: /^What is asked: |^Choose skills$/,
   allSkills: /^All skills$/,
-  practiseChosen: /^Practice (all skills|\d+ skills?)$/,
+  practiseChosen: /^Practi[cs]e (all skills|\d+ skills?)$/,
 };
 
 /** Runs in the page, before the body that uses it. The phone's web view has it too, for what is no control. */
