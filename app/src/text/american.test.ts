@@ -1,6 +1,25 @@
 import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
+import * as blocksWords from './blocks';
+import * as calculatorWords from './calculator';
+import * as catalogueWords from './catalogue';
+import * as fitWords from './fit';
+import * as graphWords from './graph';
+import * as mathWords from './math';
+import * as referenceWords from './reference';
+import * as trainerWords from './trainer';
+import * as trainerChooseWords from './trainer-choose';
+import * as trainerGoalsWords from './trainer-goals';
+import * as trainerLicencesWords from './trainer-licences';
+import * as trainerNextWords from './trainer-next';
+import * as trainerPacksWords from './trainer-packs';
+import * as trainerProgressWords from './trainer-progress';
+import * as trainerSetWords from './trainer-set';
+import * as trainerSheetsWords from './trainer-sheets';
+import * as trainerSkillsWords from './trainer-skills';
+import * as trainerStartWords from './trainer-start';
+import * as trainerSyncWords from './trainer-sync';
 
 // The questions are written in American English, so the words around them are too: on the phone, in the Trainer and in
 // the exam. Names in the code, keys and `{placeholders}` are no words a learner sees and keep the spelling they have.
@@ -8,8 +27,8 @@ const BRITISH = new RegExp(String.raw`\b(${[
   'practis(e|ed|es|ing)', 'colour(s|ed|ing|ful)?', 'licenc(e|es|ed|ing)', 'catalogues?', 'centr(e|es|ed)', 'grey',
   'favourites?', 'behaviours?', 'neighbours?', 'honours?', 'labour', 'programmes?', 'maths', 'whilst', 'learnt', 'metres?', 'litres?',
   'defence', 'offence', 'judgement', 'ageing', 'fulfil', 'enrol', 'cancelled', 'cancelling', 'labelled', 'labelling', 'travell(ed|ing|er)',
-  'modell(ed|ing)', 'analys(e|ed|es|ing)', '(organ|recogn|summar|memor|minim|maxim|optim|custom|initial|normal|synchron|apolog|emphas|categor|prior' +
-  'it|special|final|real|util|visual)is(e|ed|es|ing|ation)',
+  'modell(ed|ing)', 'analys(e|ed|es|ing)',
+  '(organ|recogn|summar|memor|minim|maxim|optim|custom|initial|normal|synchron|apolog|emphas|categor|priorit|special|final|real|util|visual)is(e|ed|es|ing|ation)',
 ].join('|')})\b`, 'i');
 
 /** The words without what is filled in or drawn as a name: `{colour}`, and a name between backticks. */
@@ -20,12 +39,21 @@ function strings(value: unknown, at: string, found: [string, string][]) {
   else if (value && typeof value === 'object') for (const [key, inner] of Object.entries(value)) strings(inner, `${at}.${key}`, found);
 }
 
+/** The modules of words a learner sees, by file. */
+const MODULES: Record<string, unknown> = {
+  blocks: blocksWords, calculator: calculatorWords, catalogue: catalogueWords, fit: fitWords, graph: graphWords, math: mathWords, reference: referenceWords,
+  trainer: trainerWords, 'trainer-choose': trainerChooseWords, 'trainer-goals': trainerGoalsWords, 'trainer-licences': trainerLicencesWords,
+  'trainer-next': trainerNextWords, 'trainer-packs': trainerPacksWords, 'trainer-progress': trainerProgressWords, 'trainer-set': trainerSetWords, 'trainer-sheets': trainerSheetsWords,
+  'trainer-skills': trainerSkillsWords, 'trainer-start': trainerStartWords, 'trainer-sync': trainerSyncWords,
+};
+
 describe('the words a learner sees are American', () => {
   it('in the Trainer and in the exam', () => {
-    // Without the pages that show the parts to who builds them, and the names of symbols, which are their names.
-    const modules = import.meta.glob<Record<string, unknown>>(['./*.ts', '!./*.test.ts', '!./*-lab.ts', '!./*gallery.ts', '!./symbols.ts'], { eager: true });
+    // Every module of words but the pages that show the parts to who builds them, and the names of symbols, which are their names.
+    const files = readdirSync(import.meta.dirname).filter(name => /^[a-z-]+\.ts$/.test(name) && !/-lab\.ts$|gallery\.ts$|^symbols\.ts$/.test(name));
+    expect(Object.keys(MODULES).sort()).toEqual(files.map(name => name.slice(0, -3)).sort());
     const found: [string, string][] = [];
-    for (const [file, module] of Object.entries(modules)) strings(module, file, found);
+    strings(MODULES, 'text', found);
     expect(found.length).toBeGreaterThan(1000);
     expect(found.filter(([, value]) => BRITISH.test(shown(value)))).toEqual([]);
   });
