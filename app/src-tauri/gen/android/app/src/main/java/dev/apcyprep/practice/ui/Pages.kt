@@ -1,6 +1,7 @@
 package dev.apcyprep.practice.ui
 
 import androidx.compose.animation.animateColorAsState
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -33,13 +34,14 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.layout.onPlaced
-import androidx.compose.ui.layout.positionInRoot
+import androidx.compose.ui.layout.positionInParent
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import dev.apcyprep.practice.R
+import dev.apcyprep.practice.shell.LocalPlace
 import dev.apcyprep.practice.shell.Place
 import dev.apcyprep.practice.shell.Shell
 import kotlin.math.roundToInt
@@ -99,7 +101,10 @@ fun DocumentPage(
   val bar by animateColorAsState(if (shell.documentScrolled) colours.surfaceContainer else colours.surface, label = "bar")
   Column(Modifier.fillMaxSize()) {
     DocumentBar(title, bar, onBack, note, actions)
-    Box(Modifier.weight(1f).fillMaxSize().onPlaced { shell.documentTop = it.positionInRoot().y.roundToInt() })
+    // The page's own ground: under a Back gesture the page is smaller than the window, and the document is over it.
+    // It says where it begins in the page, which under a gesture is not where it is in the window.
+    val place = LocalPlace.current
+    Box(Modifier.weight(1f).fillMaxSize().background(colours.surface).onPlaced { shell.placed(place, it.positionInParent().y.roundToInt()) })
   }
 }
 

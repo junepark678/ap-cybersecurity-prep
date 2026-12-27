@@ -1,9 +1,11 @@
 package dev.apcyprep.practice.shell
 
 import androidx.compose.animation.core.Animatable
+import androidx.compose.animation.core.CubicBezierEasing
 import androidx.compose.animation.core.LinearEasing
 import androidx.compose.animation.core.tween
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableStateListOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
@@ -146,9 +148,15 @@ sealed interface Place {
 /** How one place gives way to another: a page comes over the one below, goes back off it, or a tab takes a tab's place. */
 enum class Move { PUSH, POP, TAB }
 
-/** How long a page takes to come or go, and how far of that a Back gesture shows before it is let go. */
+/** How long a page takes to come or go. */
 private const val MOVE_MS = 380
-private const val PEEK = 0.3f
+
+/** How long the rest of the way back takes once a Back gesture is let go, and the way out of one that is taken back. */
+private const val LET_GO_MS = 300
+private const val TAKEN_BACK_MS = 200
+
+/** How the system's own pages follow a Back gesture: most of the way at its beginning, the rest slowly. */
+private val GESTURE = CubicBezierEasing(0.1f, 0.1f, 0f, 1f)
 
 /**
  * The one back stack of the app (#706), and the move between two places while it lasts. The engine hears of each place
@@ -185,6 +193,21 @@ class Navigator(saved: String?, private val tell: (Place) -> Int) {
 
   /** From 0 at `shown` to 1 at `toward`. */
   val fraction = Animatable(0f)
+
+  /**
+   * A Back gesture leads this move: `toward` is where Back goes, and the two pages stand as the system's own do under
+   * the gesture (`Shell.kt`). `pull` is how far the gesture has come, from 0 to 1, eased as the system eases it.
+   * `fromRight`: it began at the right edge. `drift`: how far the finger has moved up or down since, in pixels.
+   * `fraction` stays 0 while the finger is down, and goes to 1 once it has let go.
+   */
+  var gestured by mutableStateOf(false)
+    private set
+  val pull = Animatable(0f)
+  var fromRight by mutableStateOf(false)
+    private set
+  var drift by mutableFloatStateOf(0f)
+    private set
+  private var touched = 0f
 
   /** A place with a document that waits for it to be drawn, and the serial that says so. */
   var awaited by mutableStateOf<Pair<Place, Int>?>(null)
@@ -272,6 +295,7 @@ class Navigator(saved: String?, private val tell: (Place) -> Int) {
     stack += places
     shown = top
     toward = null
+    gestured = false
     serial = tell(top)
   }
 
@@ -280,34 +304,46 @@ class Navigator(saved: String?, private val tell: (Place) -> Int) {
     val to = top
     if (to == shown && toward == null) return
     // A gesture may have begun this move already: it goes on from where the finger left it.
-    if (toward != to) {
+    if (toward != to || !gestured) {
+      gestured = false
       move = reached
       toward = to
       fraction.snapTo(0f)
     }
     try {
-      fraction.animateTo(1f, tween((MOVE_MS * (1 - fraction.value)).toInt().coerceAtLeast(1), easing = LinearEasing))
+      fraction.animateTo(1f, tween(((if (gestured) LET_GO_MS else MOVE_MS) * (1 - fraction.value)).toInt().coerceAtLeast(1), easing = LinearEasing))
     } finally {
       shown = to
       toward = null
+      gestured = false
       withContext(NonCancellable) { fraction.snapTo(0f) }
     }
   }
 
-  /** The Back gesture as far as it has gone, from 0 to 1. It shows the beginning of the move back. */
-  suspend fun peek(progress: Float) {
+  /**
+   * The Back gesture as far as it has gone, from 0 to 1 as the system counts it: the page follows it from its first
+   * pixel. `right`: it began at the right edge. `y`: where the finger is, in pixels from the top.
+   */
+  suspend fun peek(progress: Float, right: Boolean, y: Float) {
     val to = below ?: return
-    if (toward != to) {
+    // A page is on its way, or the gesture is let go already: this one shows nothing, and goes back at its end.
+    if (toward != null && (!gestured || fraction.value > 0f)) return
+    if (!gestured) {
       move = if (shown.tab) Move.TAB else Move.POP
       toward = to
+      fromRight = right
+      touched = y
+      gestured = true
     }
-    fraction.snapTo(PEEK * progress)
+    drift = y - touched
+    pull.snapTo(GESTURE.transform(progress.coerceIn(0f, 1f)))
   }
 
   /** The gesture was taken back. */
   suspend fun unpeek() {
-    if (toward == null) return
-    fraction.animateTo(0f, tween(180))
+    if (!gestured || fraction.value > 0f) return
+    pull.animateTo(0f, tween(TAKEN_BACK_MS))
     toward = null
+    gestured = false
   }
 }
