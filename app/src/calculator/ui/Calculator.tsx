@@ -13,7 +13,7 @@ import { MainMenu } from './MainMenu';
 import { Pad } from './Pad';
 import type { PadPage } from './pad-keys';
 import { anchorAt, anchorOf, Choices, Popup, type Anchor, type ChoiceItem } from './Popup';
-import { readRows, spelledOut, valuesAt, type Reading } from './reading';
+import { readRows, valuesAt, type Reading } from './reading';
 import { Row, shownOf, type RowHandlers } from './Row';
 import { colourOf } from './sheet';
 import type { CalculatorStore } from './store';
@@ -382,9 +382,6 @@ export function Calculator({ store, look = 'exam', dark = false, ownKeyboard = l
     onDelete: remove,
     onMenu(id, from) { openAt({ kind: 'row', id, anchor: anchorOf(from) }, from); },
     onOffer(id, name) {
-      // The engine reads `ax` as one name: the product is written out first, then the letter gets its value.
-      const text = spelledOut(store.state.expressions, id);
-      if (text) store.edit(id, text);
       // After the row and the sliders already under it.
       const now = store.sheet.items;
       let after = id;
@@ -667,7 +664,7 @@ export function Calculator({ store, look = 'exam', dark = false, ownKeyboard = l
               marked={focused !== row.id || quiet} removable={items.length > 1 || row.text !== ''} kind={output?.kind} asFraction={sheet.fractions.includes(row.id)}
               slider={reading.sliders.get(row.id)} offers={curve ? [] : offers} isFunction={reading.functions.has(row.id)}
               values={xs && reading.functions.has(row.id) ? { xs, ys: valuesAt(reading.engine, state.angle, row.id, xs) } : undefined}
-              systemKeyboard={!ownKeyboard} handlers={rowHandlers} />;
+              names={reading.names} systemKeyboard={!ownKeyboard} handlers={rowHandlers} />;
           })}
         </ol>
         {undoUntil ? <button type="button" class="Wk__undo" data-part={PART.undo} onMouseDown={event => event.preventDefault()} onClick={() => travel('undo')}>

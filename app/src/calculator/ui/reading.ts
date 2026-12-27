@@ -6,6 +6,7 @@ import { parseRow } from '../parser';
 import { compileAll } from '../plot/compile';
 import { defaultSpec, parameterRows, readParameters, type ParameterRow, type ParameterSpec } from '../plot/parameters';
 import { planRowModel, type RowModel } from '../row-model';
+import { namesOf, type Names } from '../names';
 import { finish } from '../scheduler';
 import type { Angle, Failure } from '../types';
 import { colourOf, type DataTable, type Sheet } from './sheet';
@@ -50,6 +51,8 @@ export interface Reading {
   readonly drawable: boolean;
   /** Rows that can be shown as a table of values: functions of x. */
   readonly functions: ReadonlySet<string>;
+  /** What the rows and the fits define, for the fields: a run of letters that is no name is a product. */
+  readonly names: Names;
 }
 
 const FIT_NAMES = ['f', 'g', 'h', 'p', 'q', 'u', 'v', 'w'];
@@ -71,9 +74,6 @@ export function fitDefinition(name: string, fit: FittedModel): string {
 const known = (name: string, model: RowModel): boolean =>
   model.definers.has(name) || CONSTANTS.has(name) || BUILTINS.has(name) || (COORDINATES as readonly string[]).includes(name);
 
-/** The letters an unknown name is made of, when it is short enough to be a product written without signs (`ax`, `abc`). */
-const lettersOf = (name: string): string[] | null => (/^[a-z]{2,3}$/.test(name) ? [...name] : null);
-
 /** The letters of each row that have no value, in the order they are written. */
 function offersOf(model: RowModel, extra: ReadonlySet<string>): Map<string, Offer[]> {
   const offers = new Map<string, Offer[]>();
@@ -82,28 +82,11 @@ function offersOf(model: RowModel, extra: ReadonlySet<string>): Map<string, Offe
     const names: string[] = [];
     for (const reference of row.references) {
       if (reference.isCall || reference.shadowed || has(reference.name)) continue;
-      const letters = lettersOf(reference.name);
-      for (const name of letters ?? [reference.name]) if (!has(name) && !names.includes(name)) names.push(name);
+      if (!names.includes(reference.name)) names.push(reference.name);
     }
     if (names.length) offers.set(row.id, names.slice(0, 4).map(name => ({ name })));
   }
   return offers;
-}
-
-/**
- * The text of row `id` with every unknown short name written out as a product (`ax` becomes `a*x`), which is what a
- * tap on an offered letter does first: the engine reads `ax` as one name.
- */
-export function spelledOut(rows: readonly CalculatorExpression[], id: string): string {
-  const model = finish(planRowModel(rows, parseRow));
-  const row = model.rows.find(candidate => candidate.id === id);
-  if (!row) return '';
-  let text = row.text;
-  const spans = row.references
-    .filter(reference => !reference.isCall && !reference.shadowed && !known(reference.name, model) && lettersOf(reference.name))
-    .map(reference => reference.span).sort((a, b) => b.start - a.start);
-  for (const span of spans) text = `${text.slice(0, span.start)}${[...text.slice(span.start, span.end)].join('*')}${text.slice(span.end)}`;
-  return text;
 }
 
 /** Whether a row is a number rather than a curve: a bare expression that does not use x, or uses an x that a row gives a value. */
@@ -173,6 +156,7 @@ export function readRows(state: CalculatorState, sheet: Sheet, angle: Angle, gra
 
   return {
     engine, curves, sliders, stated, offers: offersOf(model, new Set(defined.map(fit => fit.name))), fits, graphRows, graphPoints, functions,
+    names: namesOf(engine.map(row => row.text)),
     drawable: graph && (curves.size > 0 || graphPoints.some(table => table.points.length > 0))
   };
 }

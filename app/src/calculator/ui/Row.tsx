@@ -3,6 +3,7 @@ import { Icon } from '../../components';
 import { MathField, type MathFieldHandle } from '../field';
 import { rowText, type ParameterRow, type ParameterSpec } from '../plot/parameters';
 import { SIGNS, wt } from '../../text/calculator-workspace';
+import type { Names } from '../names';
 import { isFailure, isValue, type Failure, type RowOutput } from '../types';
 import { Cell, type Typing } from './Cell';
 import { Digits, Result } from './Result';
@@ -76,6 +77,8 @@ export interface RowProps {
   readonly isFunction: boolean;
   /** Its table of values, when it is shown: the x's typed and what the function gives at each. */
   readonly values: { readonly xs: readonly string[]; readonly ys: readonly (number | null)[] } | undefined;
+  /** What the rows define, for the field. */
+  readonly names: Names;
   readonly systemKeyboard: boolean;
   readonly handlers: RowHandlers;
   readonly itemRef?: Ref<HTMLLIElement>;
@@ -85,7 +88,7 @@ export interface RowProps {
  * One row (#717): its dot, the formula, and at its right end the number it has. Under it, whatever belongs to it: the
  * slider of the letter it states, the letters it lacks, its table of values, or a few words once it was left unfinished.
  */
-export function Row({ row, number, idPrefix, colour, curve, shown, caret, marked, removable, kind, asFraction, slider, offers, isFunction, values, systemKeyboard, handlers, itemRef }: RowProps) {
+export function Row({ row, number, idPrefix, colour, curve, shown, caret, marked, removable, kind, asFraction, slider, offers, isFunction, values, names, systemKeyboard, handlers, itemRef }: RowProps) {
   const fieldId = `${idPrefix}-field-${row.id}`;
   const noteId = `${idPrefix}-note-${row.id}`;
   const wordsId = `${idPrefix}-words-${row.id}`;
@@ -103,7 +106,7 @@ export function Row({ row, number, idPrefix, colour, curve, shown, caret, marked
         <span class="WkRow__dotMark" />
       </button>
       <div class="WkRow__field">
-        <MathField id={fieldId} text={row.text} label={wt('rowLabel', { number })} problem={problem && marked ? problem.span : null}
+        <MathField id={fieldId} text={row.text} names={names} label={wt('rowLabel', { number })} problem={problem && marked ? problem.span : null}
           systemKeyboard={systemKeyboard} describedBy={described} ref={handle => handlers.fieldRef(row.id, handle)}
           onText={text => handlers.onText(row.id, text)} onEnter={() => handlers.onEnter(row.id)}
           onMove={(direction, x) => handlers.onMove(row.id, direction, x)} onEmptyBackspace={() => handlers.onEmptyBackspace(row.id)}

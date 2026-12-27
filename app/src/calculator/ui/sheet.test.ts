@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { readFitTable } from '../fit/state';
 import { readParameters } from '../plot/parameters';
-import { readRows, spelledOut, valuesAt } from './reading';
+import { readRows, valuesAt } from './reading';
 import { colourOf, readSheet, withSheet } from './sheet';
 import { readCalculatorState, type CalculatorState } from './state';
 import { CalculatorStore } from './store';
@@ -185,10 +185,10 @@ describe('what the rows are read as (#717)', () => {
     expect(read(['y=a*x+b', 'a = 1', 'b = 2']).reading.curves.has('e1')).toBe(true);
   });
 
-  it('writes out the product the engine would read as one name', () => {
-    const rows = [{ id: 'e1', text: 'y=ax+b', visible: true }, { id: 'e2', text: 'y=sin(x)+abc', visible: true }];
-    expect(spelledOut(rows, 'e1')).toBe('y=a*x+b');
-    expect(spelledOut(rows, 'e2')).toBe('y=sin(x)+a*b*c');
+  it('offers each letter of a product written without signs', () => {
+    expect(read(['y=ax+b']).reading.offers.get('e1')).toEqual([{ name: 'a' }, { name: 'b' }]);
+    expect(read(['y=ax+b', 'a = 2']).reading.offers.get('e1')).toEqual([{ name: 'b' }]);
+    expect(read(['rate = 3', 'y=rate x']).reading.curves.has('e2')).toBe(true);
   });
 
   it('fits a table under the first free name, as a function the rows can call', () => {
