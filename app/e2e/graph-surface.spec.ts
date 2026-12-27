@@ -73,6 +73,18 @@ async function inked(page: Page, x: number, y: number, colour: Colour, reach = 4
     return count;
   }, [at, colour, reach, tolerance] as const);
 }
+/** The colour of the pixel at the point (x, y) of the graph. */
+async function pixel(page: Page, x: number, y: number): Promise<Colour> {
+  const at = await spot(page, x, y);
+  return canvas(page).evaluate((element, centre) => {
+    const target = element as HTMLCanvasElement;
+    const scale = target.width / target.clientWidth;
+    const data = target.getContext('2d')!.getImageData(Math.round(centre.x * scale), Math.round(centre.y * scale), 1, 1).data;
+    return [data[0]!, data[1]!, data[2]!] as const;
+  }, at);
+}
+/** The lab with rows of its own, on the box of 720 by 420. */
+const rowsOf = (rows: readonly string[], more = ''): string => `rows=${encodeURIComponent(rows.join(';'))}&size=720x420${more}`;
 /** The whole picture, to tell whether two states look the same. */
 const picture = (page: Page) => canvas(page).evaluate(element => (element as HTMLCanvasElement).toDataURL());
 
@@ -252,18 +264,18 @@ test.describe('the mouse', () => {
     await expect(home(page)).toHaveCount(0);
   });
 
-  test('a drag that is let go in motion goes on and comes to rest', async ({ page, appUrl }) => {
+  test('a drag that is let go in motion stays where the mouse let go (#720)', async ({ page, appUrl }) => {
     await openLab(page, appUrl);
     const from = await place(page, -7, 4);
     await page.mouse.move(from.x, from.y);
     await page.mouse.down();
-    for (let step = 1; step <= 8; step += 1) await page.mouse.move(from.x + step * 20, from.y);
+    await page.mouse.move(from.x + 5, from.y);
+    for (let step = 1; step <= 8; step += 1) await page.mouse.move(from.x + 5 + step * 20, from.y);
     await page.mouse.up();
-    await expect(canvas(page)).toHaveAttribute('data-render', 'pending');
     await settled(page);
     const view = await viewOf(page);
-    // The pointer went 160 pixels; the picture went on from there, straight.
-    expect((HOME.xMin - view.xMin) * 36).toBeGreaterThan(175);
+    // The pointer went 160 pixels after the drag began, and so did the picture: a throw is for a finger.
+    expect((HOME.xMin - view.xMin) * 36).toBeCloseTo(160, 1);
     expect(view.yMin).toBeCloseTo(HOME.yMin, 6);
   });
 
@@ -391,6 +403,172 @@ test.describe('the mouse', () => {
     await page.mouse.move(root.x + 200, root.y - 150);
     await expect.poll(() => picture(page)).toBe(before);
     await expect(state(page)).toContainText('View: none');
+  });
+});
+
+test.describe('dots and their labels (#720)', () => {
+  /** A click on the point (x, y) of the graph. */
+  const click = async (page: Page, x: number, y: number): Promise<void> => {
+    const at = await place(page, x, y);
+    await page.mouse.click(at.x, at.y);
+  };
+
+  test('two relations have a dot where they meet, with its numbers', async ({ page, appUrl, shot }) => {
+    // 3x + 2y = 16 and 4x - 7y = 3 meet at (118/29, 55/29).
+    await openLab(page, appUrl, rowsOf(['3x+2y=16', '4x-7y=3'], '&chosen=1'));
+    expect(await inked(page, 118 / 29, 55 / 29, LIGHT[0]!, 3)).toBeGreaterThan(20);
+    await click(page, 118 / 29, 55 / 29);
+    await expect(live(page)).toHaveText('Intersection of 3x+2y=16 and 4x-7y=3: (4.0690, 1.8966)');
+    await shot('meet-lines', page.locator('.GraphSurface'));
+
+    // A circle and a line that is not solved for y: (-3, 4) and (4.68, -1.76).
+    await openLab(page, appUrl, rowsOf(['x^2+y^2=25', '3x+4y=7'], '&chosen=1'));
+    await click(page, -3, 4);
+    await expect(live(page)).toHaveText('Intersection of x^2+y^2=25 and 3x+4y=7: (−3, 4)');
+    await click(page, 4.68, -1.76);
+    await expect(live(page)).toHaveText('Intersection of x^2+y^2=25 and 3x+4y=7: (4.68, −1.76)');
+    await shot('meet-circle-line', page.locator('.GraphSurface'));
+
+    // Two circles: (3, 4) and (3, -4).
+    await openLab(page, appUrl, rowsOf(['x^2+y^2=25', '(x-6)^2+y^2=25'], '&chosen=2'));
+    await click(page, 3, 4);
+    await expect(live(page)).toHaveText('Intersection of x^2+y^2=25 and (x-6)^2+y^2=25: (3, 4)');
+    await click(page, 3, -4);
+    await expect(live(page)).toHaveText('Intersection of x^2+y^2=25 and (x-6)^2+y^2=25: (3, −4)');
+    await shot('meet-circles', page.locator('.GraphSurface'));
+  });
+
+  test('the tenth and the twelfth row have their dots', async ({ page, appUrl, shot }) => {
+    const rows = ['x^2-3', 'sin(x)', '2x+1', 'sqrt(x+8)', '1/x', 'abs(x)-5', 'cos(2x)+4', 'x/3', '-x', 'e^x', '5-x', 'x-2'];
+    // Twelve rows stand above the graph: a window that shows all of it.
+    await page.setViewportSize({ width: 1000, height: 1100 });
+    await openLab(page, appUrl, rowsOf(rows, '&chosen=12'));
+    // x - 2 meets 5 - x at (3.5, 1.5) and -x at (1, -1).
+    await click(page, 3.5, 1.5);
+    await expect(live(page)).toHaveText('Intersection of 5-x and x-2: (3.5, 1.5)');
+    await click(page, 1, -1);
+    await expect(live(page)).toHaveText('Intersection of -x and x-2: (1, −1)');
+    await shot('twelve', page.locator('.GraphSurface'));
+    await openLab(page, appUrl, rowsOf(rows, '&chosen=10'));
+    // e^x meets 5 - x where x + e^x = 5.
+    await click(page, 1.30656, 3.69344);
+    await expect(live(page)).toHaveText('Intersection of e^x and 5-x: (1.3066, 3.6934)');
+  });
+
+  test('a hole is an open ring that says so', async ({ page, appUrl, shot }) => {
+    await openLab(page, appUrl, rowsOf(['(x^2-4)/(x-2)'], '&chosen=1'));
+    expect(await inked(page, 2, 4, LIGHT[0]!, 1.5)).toBe(0);
+    expect(await inked(page, 2, 4, LIGHT[0]!, 6)).toBeGreaterThan(20);
+    await click(page, 2, 4);
+    await expect(live(page)).toHaveText('(x^2-4)/(x-2): (2, undefined)');
+    await shot('hole', page.locator('.GraphSurface'));
+    // A point that follows the curve stops on the ring and says the same.
+    const from = await place(page, 0, 2), to = await place(page, 2, 4);
+    await page.mouse.move(from.x, from.y);
+    await page.mouse.down();
+    await page.mouse.move(to.x, to.y, { steps: 6 });
+    await page.mouse.up();
+    await expect(live(page)).toHaveText('(x^2-4)/(x-2): (2, undefined)');
+
+    await openLab(page, appUrl, rowsOf(['sin(x)/x'], '&chosen=1'));
+    expect(await inked(page, 0, 1, LIGHT[0]!, 1.5)).toBe(0);
+    await click(page, 0, 1);
+    await expect(live(page)).toHaveText('sin(x)/x: (0, undefined)');
+
+    // The ends of pieces: the open one is undefined there, the solid one has its value.
+    await openLab(page, appUrl, 'rows=' + encodeURIComponent('{x < 1: x}') + '&size=720x420&chosen=1');
+    await click(page, 1, 1);
+    await expect(live(page)).toHaveText('{x < 1: x}: (1, undefined)');
+    await openLab(page, appUrl, 'preset=pieces&size=720x420&chosen=1');
+    await click(page, 1, 3);
+    await expect(live(page)).toHaveText(/\(1, 3\)$/);
+    await shot('ends', page.locator('.GraphSurface'));
+  });
+
+  test('a curve has a dot where it crosses the y axis, and a closed curve at its four sides', async ({ page, appUrl, shot }) => {
+    await openLab(page, appUrl, rowsOf(['2x+1'], '&chosen=1'));
+    expect(await inked(page, 0, 1, LIGHT[0]!, 3)).toBeGreaterThan(20);
+    await click(page, 0, 1);
+    await expect(live(page)).toHaveText('Y-intercept of 2x+1: (0, 1)');
+    await click(page, -0.5, 0);
+    await expect(live(page)).toHaveText('Root of 2x+1: (−0.5, 0)');
+    await shot('intercept', page.locator('.GraphSurface'));
+
+    await openLab(page, appUrl, rowsOf(['(x-1)^2+(y-2)^2=9'], '&chosen=1'));
+    for (const [x, y, said] of [[1, 5, 'Maximum: (1, 5)'], [1, -1, 'Minimum: (1, −1)'], [-2, 2, 'Leftmost point: (−2, 2)'], [4, 2, 'Rightmost point: (4, 2)']] as const) {
+      await click(page, x, y);
+      await expect(live(page)).toHaveText(said.replace(':', ' of (x-1)^2+(y-2)^2=9:'));
+    }
+    await shot('sides', page.locator('.GraphSurface'));
+  });
+
+  test('a coordinate has five significant digits and at least three decimals', async ({ page, appUrl, shot }) => {
+    await openLab(page, appUrl, rowsOf(['1200*1.05^x', '3000'], '&chosen=1&view=-5,40,-500,5000'));
+    // 1200 * 1.05^x = 3000 at x = ln(2.5) / ln(1.05).
+    await click(page, Math.log(2.5) / Math.log(1.05), 3000);
+    await expect(live(page)).toHaveText('Intersection of 1200*1.05^x and 3000: (18.780, 3000)');
+    await click(page, 0, 1200);
+    await expect(live(page)).toHaveText('Y-intercept of 1200*1.05^x: (0, 1200)');
+    await shot('digits', page.locator('.GraphSurface'));
+  });
+
+  test('a polar curve says its angle, and two of them have dots where they cross', async ({ page, appUrl, shot }) => {
+    await openLab(page, appUrl, rowsOf(['r=2+2cos(theta)', 'r=3sin(theta)'], '&chosen=1&view=-3,5,-2.5,3.2'));
+    // They cross at the angle 2 atan(2/3), at (180/169, 432/169).
+    await click(page, 180 / 169, 432 / 169);
+    await expect(live(page)).toHaveText(/^Intersection of r=2\+2cos\(theta\) and r=3sin\(theta\): θ = 1\.1760\s+\(1\.0651, 2\.5562\)$/);
+    await shot('polar-cross', page.locator('.GraphSurface'));
+    // A point that follows the first curve says the angle it is at, and is the curve's point at that angle.
+    const curve = (angle: number): readonly [number, number] => [(2 + 2 * Math.cos(angle)) * Math.cos(angle), (2 + 2 * Math.cos(angle)) * Math.sin(angle)];
+    const from = await place(page, ...curve(0.3)), to = await place(page, ...curve(0.6));
+    await page.mouse.move(from.x, from.y);
+    await page.mouse.down();
+    await page.mouse.move(to.x, to.y, { steps: 5 });
+    await page.mouse.up();
+    await expect(live(page)).toHaveText(/^r=2\+2cos\(theta\): θ = 0\.\d+\s+\(\d\.\d+, \d\.\d+\)$/);
+    const [angle, x, y] = (await live(page).textContent())!.match(/\d\.\d+/g)!.map(Number) as [number, number, number];
+    expect(Math.abs(angle - 0.6)).toBeLessThan(0.03);
+    expect(x).toBeCloseTo(curve(angle)[0], 3);
+    expect(y).toBeCloseTo(curve(angle)[1], 3);
+    await shot('polar-trace', page.locator('.GraphSurface'));
+
+    await openLab(page, appUrl, rowsOf(['(t^2-2, t)', '(t, t^2-2)'], '&chosen=1'));
+    await click(page, 2, 2);
+    await expect(live(page)).toHaveText(/t = 2\s+\(2, 2\)$/);
+  });
+});
+
+test.describe('how regions look (#720)', () => {
+  const sum = (colour: Colour): number => colour[0] + colour[1] + colour[2];
+
+  test('one region is a clean tint; hatching comes with more contrast', async ({ page, appUrl, shot }) => {
+    await openLab(page, appUrl, rowsOf(['x^2+y^2<=25']));
+    // 15 parts of the first colour on a white page, at every pixel between the lines of the grid.
+    const tint: Colour = [217, 231, 245];
+    for (const [x, y] of [[1.5, 1.5], [-2.5, 2.7], [0.5, -3.5]] as const) expect(await inked(page, x, y, tint, 2.5, 5)).toBe(25);
+    expect(await inked(page, 7.5, 3.5, WHITE, 2.5, 5)).toBe(25);
+    await shot('region', page.locator('.GraphSurface'));
+    await page.emulateMedia({ contrast: 'more' });
+    await expect.poll(() => inked(page, 1.5, 1.5, tint, 2.5, 5)).toBeLessThan(8);
+    // Lines of the hatching are 12 pixels apart.
+    expect(await inked(page, 1.5, 1.5, LIGHT[0]!, 9, 60)).toBeGreaterThan(4);
+    await shot('region-more-contrast', page.locator('.GraphSurface'));
+  });
+
+  test('with more regions, the place where all hold is the strong one', async ({ page, appUrl, shot }) => {
+    await openLab(page, appUrl, 'preset=relations&size=720x420');
+    // (0.5, 0.5) is in all three; (-3.5, 0.5) only in the disc, (7.5, 0.5) only under the lines; (-8.5, 5.5) in none.
+    const all = sum(await pixel(page, 0.5, 0.5)), disc = sum(await pixel(page, -3.5, 0.5)), under = sum(await pixel(page, 7.5, 0.5));
+    expect(sum(await pixel(page, -8.5, 5.5))).toBe(765);
+    for (const one of [disc, under]) {
+      expect(one).toBeLessThan(765);
+      expect(one).toBeGreaterThan(765 - 75);
+      expect(all).toBeLessThan(one - 90);
+    }
+    // No hatching: the pixels around a place are all the same.
+    const [r, g, b] = await pixel(page, 0.5, 0.5);
+    expect(await inked(page, 0.5, 0.5, [r, g, b], 2.5, 2)).toBe(25);
+    await shot('regions', page.locator('.GraphSurface'));
   });
 });
 
@@ -718,6 +896,30 @@ test.describe('what the caller asks', () => {
     await expect(home(page)).toBeVisible();
     expect(await inked(page, 7, 7.6, LIGHT[1]!, 2)).toBeGreaterThan(8);
     await shot('fitted', page.locator('.GraphSurface'));
+  });
+
+  test('with nothing of the rows in the home view, Home is there and goes to them; fit shows the curves\' points (#720)', async ({ page, appUrl, shot }) => {
+    await openLab(page, appUrl, rowsOf(['1200*1.05^x', '3000'], '&chosen=1'));
+    expectView(await viewOf(page), HOME, 9);
+    await expect(home(page)).toBeVisible();
+    await shot('out-of-sight', page.locator('.GraphSurface'));
+    await home(page).click();
+    await settled(page);
+    const holds = (view: View, x: number, y: number): boolean => x > view.xMin && x < view.xMax && y > view.yMin && y < view.yMax;
+    const view = await viewOf(page);
+    expect(holds(view, 18.78, 3000)).toBe(true);
+    expect(holds(view, 0, 1200)).toBe(true);
+    await expect(home(page)).toHaveCount(0);
+    expect(await inked(page, 18.7802, 3000, LIGHT[0]!, 3)).toBeGreaterThan(20);
+    await shot('home-to-curves', page.locator('.GraphSurface'));
+
+    // Fit, from a view that has the curve and none of its points.
+    await openLab(page, appUrl, rowsOf(['x^2-40'], '&chosen=1'));
+    await page.locator('#lab-fit').click();
+    await settled(page);
+    const fitted = await viewOf(page);
+    for (const [x, y] of [[Math.sqrt(40), 0], [-Math.sqrt(40), 0], [0, -40]] as const) expect(holds(fitted, x, y)).toBe(true);
+    await shot('fitted-curve', page.locator('.GraphSurface'));
   });
 
   test('a row that is hidden leaves the picture and what is said of it', async ({ page, appUrl }) => {
