@@ -9,7 +9,7 @@
   .Numbers__parts > section > .TrainerButton { justify-self: start; }
   .Trainer .Numbers__better h2 { font-size: var(--trainer-action); line-height: var(--trainer-action-line); }
   .SkillPage__numbers { padding-top: var(--trainer-space-3); }
-  .SkillPage__numbers h3 { margin: var(--trainer-space-1) 0 0; font-size: var(--trainer-body); font-weight: var(--weight-medium); line-height: var(--trainer-body-line); }
+  :is(.SkillPage__numbers, .Numbers__time) h3 { margin: var(--trainer-space-1) 0 0; font-size: var(--trainer-body); font-weight: var(--weight-medium); line-height: var(--trainer-body-line); }
 
   /* A line from no answer right to all of them: a ring for before, a dot for now. */
   .Trainer .Levels, .Trainer .Mistakes { display: grid; gap: 14px; margin: 0; padding: 0; list-style: none; }

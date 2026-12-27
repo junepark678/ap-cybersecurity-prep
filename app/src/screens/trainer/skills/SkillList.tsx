@@ -54,7 +54,6 @@ export function SkillList({ state, index, now, program, left, onProgram, onLeave
   const shown = groups.filter(group => chosen ? group.program === chosen : on.includes(group.program));
   const counts: Record<Band, number> = { shaky: 0, building: 0, solid: 0, new: 0 };
   for (const { skills } of shown) for (const { id } of skills) counts[state.skills.get(id)!.band] += 1;
-  const practised = shown.some(({ skills }) => skills.some(({ id }) => state.skills.get(id)!.n));
   const stars = new Set(state.prefs.stars);
 
   const row = ({ id, title }: Skill) => {
@@ -72,9 +71,9 @@ export function SkillList({ state, index, now, program, left, onProgram, onLeave
   return <Page title={trainerText.skills} class="SkillsPage">
     <div class="SkillsPage__about">
       {on.length > 1 ? <ProgramFilter name={FILTER_GROUP} programs={on} chosen={chosen} onChoose={onProgram} /> : null}
-      {practised ? <ul class="BandCounts" aria-label={skillsText.overview}>
+      <ul class="BandCounts" aria-label={skillsText.overview}>
         {BANDS.map(band => <li key={band}><BandMark band={band} /><strong>{counts[band]}</strong> {bandNames[band]}</li>)}
-      </ul> : <p>{skillsText.allNew}</p>}
+      </ul>
       <Button onClick={onChoose}>{chooseText.title}</Button>
     </div>
     <div class="SkillsPage__groups" ref={list}>

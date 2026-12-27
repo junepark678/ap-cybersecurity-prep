@@ -63,12 +63,7 @@ export function messages(view: SyncView, platform: SyncSetup['platform'], now: n
       const name = pass.devices.find(({ dev }) => dev === pass.lacking[0])?.name ?? syncText.another;
       say(pass.lacking.length === 1 ? 'lacks' : 'lacksMany', undefined, false, { name, count: pass.lacking.length });
     }
-    if (!found.length) {
-      const last = pass.devices.reduce<{ name: string | null; t: number } | null>((best, { name, lastAnswer }) =>
-        lastAnswer !== null && lastAnswer > (best?.t ?? 0) ? { name, t: lastAnswer } : best, null);
-      if (last) say('readyFrom', undefined, false, { name: last.name ?? syncText.another, when: when(last.t, now) });
-      else say('ready');
-    }
+    if (!found.length) say('ready');
   }
   return found;
 }

@@ -32,7 +32,7 @@ export function MoreExamples({ sheet, kept }: { sheet: TrainerSheet; kept: OpenS
     <h2><button id="sheet-more" type="button" class="SheetMore__open" aria-expanded={open} onClick={() => setOpen(kept.more.open = !open)}>
       <span>{sheetText.moreExamples}</span><Icon icon={open ? 'chevron-up' : 'chevron-down'} />
     </button></h2>
-    {open ? <><p>{sheetText.moreAbout}</p><ExampleList sheet={sheet} kept={kept} /></> : null}
+    {open ? <ExampleList sheet={sheet} kept={kept} /> : null}
   </section>;
 }
 

@@ -1,8 +1,6 @@
 @layer screens {
   /* Beginning a focus session (#533). */
-  .Trainer .FocusSetup .TrainerPage__body > .FocusSetup__about { font-size: var(--trainer-body); line-height: var(--trainer-body-line); }
   .FocusSetup .TrainerPage__body { display: grid; align-content: start; gap: var(--trainer-space-3); }
-  .FocusSetup .TrainerPage__body .TrainerPage__action { padding: 0; }
   .FocusSkills { display: grid; min-width: 0; max-width: var(--trainer-measure); margin: 0; padding: 0; border: 0; }
   .FocusSkills legend { margin-bottom: 12px; padding: 0; font-size: var(--trainer-lead); font-weight: var(--weight-medium); line-height: var(--trainer-lead-line); }
   .FocusSkills .TrainerList { margin-top: var(--trainer-space-2); }
@@ -22,7 +20,6 @@
   .FocusSkill:has(:focus-visible) { outline: var(--focus-width) solid var(--colour-focus); outline-offset: 2px; border-radius: var(--focus-radius); }
   .Trainer .FocusSkills__more { padding-top: 11px; color: var(--trainer-ink-quiet); overflow-wrap: anywhere; }
   .Trainer .FocusSkills__more:empty { display: none; }
-  .SetBlock--idle .SetButton { cursor: default; }
 
   /* During one. */
   .FocusClock { position: relative; display: flex; align-items: center; justify-content: center; gap: 6px; min-width: var(--trainer-touch); height: var(--trainer-touch);
@@ -36,22 +33,16 @@
   .SheetPage--session .TrainerPage__trailing { margin-right: -12px; }
   .TrainerSet .TrainerPage__trailing > .TrainerCorner { margin-right: -12px; }
 
-  /* A stop in it: one sentence and what to do next. */
+  /* A stop in it: what is next. */
   .Trainer .FocusStop.TrainerPage { --side: max(var(--edge), calc((100% - var(--trainer-measure)) / 2));
     padding-right: calc(var(--side) + var(--trainer-inset-right)); padding-left: calc(var(--side) + var(--trainer-inset-left)); }
-  .FocusStop .TrainerPage__action { display: grid; gap: 12px; }
-  .FocusStop .TrainerPage__action > .TrainerButton--quiet { width: 100%; max-width: var(--trainer-measure); border-radius: var(--trainer-radius); }
-
-  /* The examples stand alone here, with no traps beside them. */
-  .Trainer .FocusSpare .TrainerPage__body > .FocusSpare__about { margin-bottom: var(--trainer-space-3); font-size: var(--trainer-body); line-height: var(--trainer-body-line); }
 
   @media (hover: hover) {
     .FocusSkill:not(:has(:disabled)):hover { background: var(--trainer-quiet); }
     .FocusClock:hover { background: var(--trainer-quiet); }
   }
   @media (min-width: 1200px) and (min-height: 481px) {
-    .FocusSetup .TrainerPage__body { grid-template: auto 1fr / minmax(0, 27rem) minmax(0, 27rem); column-gap: 64px; }
-    .FocusSetup .FocusSkills { grid-area: 1 / 2 / 3 / 3; }
+    /* The examples stand alone here, with no traps beside them. */
     .Trainer .FocusSpare.SheetPage--middle.TrainerPage { --column: var(--trainer-measure); }
     .FocusSpare.SheetPage .Sheet { grid-template-columns: minmax(0, 1fr); }
   }

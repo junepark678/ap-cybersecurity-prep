@@ -1,10 +1,12 @@
 @layer screens {
   /* Choosing skills on a grid (#675). A tile, a unit and a program carry the same box, so that one look says what is chosen. */
   .ChoosePage { --grid: 60rem; --tile: 9rem; container-type: inline-size; }
-  /* Tab brings a tile into view between the heading and the buttons, not behind them. */
-  .ChoosePage.TrainerPage { scroll-padding: 5rem 0 7rem; }
+  /* Tab brings a tile into view under the heading, not behind it. */
+  .ChoosePage.TrainerPage { scroll-padding: 5rem 0 var(--trainer-space-2); }
   .ChoosePage__said { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
   .ChoosePage .TrainerPage__body { padding: var(--trainer-space-1) 0 var(--trainer-space-2); }
+  .ChoosePage form { display: flex; flex-wrap: wrap; gap: 12px; padding-bottom: var(--trainer-space-2); }
+  .ChoosePage form [aria-pressed="true"] { border-color: var(--colour-accent); background: var(--trainer-soft); }
   .ChoosePage .SheetSearch { max-width: var(--trainer-measure); padding-bottom: var(--trainer-space-2); }
   .ChoosePage__found { color: var(--trainer-ink-quiet); overflow-wrap: anywhere; }
   .ChoosePage__found:empty { display: none; }
@@ -40,12 +42,7 @@
   .SkillTile:active { background: var(--trainer-soft-pressed); }
   .SkillTile:has(:focus-visible) { outline: var(--focus-width) solid var(--colour-focus); outline-offset: 2px; }
 
-  /* At the thumb while the tiles go by, also on a wide window: what is chosen above is begun here. */
-  .ChoosePage .TrainerPage__action { position: sticky; bottom: 0; z-index: 1; display: flex; flex-wrap: wrap; gap: 10px; max-width: var(--grid); padding: var(--trainer-space-1) 0 var(--trainer-space-2); }
-  .ChooseAll { flex: 1 0 auto; border-radius: var(--trainer-radius); }
-  .ChooseAll[aria-pressed="true"] { border-color: var(--colour-accent); background: var(--trainer-soft); }
-  .ChoosePage .TrainerButton--primary { flex: 100 1 11rem; width: auto; padding: 8px 12px; text-align: center; }
-  /* Large text on a small phone: the heading scrolls away, so that a tile is always in view above the buttons. */
+  /* Large text on a small phone: the heading scrolls away, so that a tile is always in view. */
   @container (max-width: 14rem) {
     .Trainer .ChoosePage .TrainerPage__header.TrainerPage__header { position: static; }
     .ChooseHead { flex-wrap: wrap; }
@@ -57,22 +54,16 @@
     .SkillTile:not(:has(:checked)):hover:not(:active) { background: var(--trainer-quiet); }
     .SkillTile:has(:checked):hover:not(:active) { background: var(--trainer-soft-hover); }
     .ChooseHead:has(.ChooseWhole:hover) .ChooseWhole { color: var(--colour-ink); }
-    .ChooseAll[aria-pressed="false"]:hover { background: var(--trainer-quiet); }
   }
   @media (min-width: 720px) {
     .ChoosePage { --tile: 13rem; }
-    .ChoosePage.TrainerPage { padding-bottom: 0; }
-    .ChoosePage .TrainerPage__action::before { content: ''; position: absolute; right: 0; bottom: 100%; left: 0; height: 16px; background: linear-gradient(to top, var(--colour-page), transparent); pointer-events: none; }
     .ChooseHead { justify-content: flex-start; }
     .ChoosePage .TrainerPage__header { max-width: var(--grid); }
-    .ChooseAll { flex-grow: 0; padding: 8px 28px; }
-    .ChoosePage .TrainerButton--primary { flex: 0 1 20rem; }
   }
   @media (forced-colors: active) {
-    .ChoosePage .TrainerPage__action::before { display: none; }
     .SkillTile:has(:checked) { border-color: Highlight; box-shadow: none; outline: 2px solid Highlight; outline-offset: -3px; }
     .ChooseBox--on { forced-color-adjust: none; border-color: Highlight; background: Highlight; color: HighlightText; }
     .ChooseBox--some::before { background: CanvasText; }
-    .ChooseAll[aria-pressed="true"] { border: 3px solid Highlight; }
+    .ChoosePage form [aria-pressed="true"] { border: 3px solid Highlight; }
   }
 }

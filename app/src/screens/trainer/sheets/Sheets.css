@@ -1,7 +1,7 @@
 @layer screens {
   /* The list of sheets (#533). */
   .SheetsPage__about { display: grid; gap: var(--trainer-space-2); max-width: var(--trainer-measure); }
-  .SheetsPage .SheetsPage__about .TrainerPage__action { padding: 0; }
+  .SheetsPage__about > .TrainerButton { justify-self: start; }
   .SheetSearch { display: grid; gap: 6px; min-width: 0; }
   .SheetSearch label { font-weight: var(--weight-medium); }
   .SheetSearch input { width: 100%; min-width: 0; min-height: var(--trainer-touch); padding: 8px 14px; border: 1px solid var(--trainer-edge-ink); border-radius: var(--trainer-radius-small); background: var(--colour-page); }
@@ -22,7 +22,7 @@
   .SheetRow__state > :last-child { min-width: 3rem; text-align: right; }
   .SheetRow__state > :first-child:not(:last-child) { color: var(--colour-ink); font-weight: var(--weight-medium); text-align: right; }
 
-  /* One sheet. It is read from top to bottom, so its action comes after it and covers nothing. */
+  /* One sheet. It is read from top to bottom, so its action comes after it. */
   .SheetPage {
     --type-reading: var(--trainer-body); --line-stem: var(--trainer-body-line); --block-gap: 12px;
     --type-code: 0.9375rem; --line-code: 1.4375rem; --type-table: 0.9375rem; --line-table: 1.375rem; --type-caption: var(--trainer-small);
@@ -40,7 +40,6 @@
   /* The example is a text to read, so it is set like one, beside a rule that says how far it goes. */
   .SheetExample__prompt { padding-left: 14px; border-left: 3px solid var(--trainer-rule); --type-reading: var(--trainer-reading); --line-stem: var(--trainer-reading-line); }
   .SheetPage .SheetExample__prompt .Blocks { font-family: var(--font-reading); }
-  .Trainer .SheetExample__try { margin-top: var(--trainer-space-2); color: var(--trainer-ink-quiet); }
   .SheetSteps { display: grid; margin: 0; padding: 0; list-style: none; }
   .SheetSteps li { display: grid; grid-template-columns: 1.5rem minmax(0, 1fr); gap: 4px 10px; margin-top: 20px; }
   .SheetSteps li:focus { outline: none; }
@@ -65,7 +64,6 @@
   .Sheet .SheetTrap--yours .SheetTrap__wrong :is(.Blocks, .PlanBlocks) { color: var(--colour-ink); }
   .SheetTrap__yours { font-weight: var(--weight-bold); }
   .Sheet__checks { display: grid; align-content: start; justify-items: start; }
-  .Trainer .Sheet__checks p { margin-bottom: 14px; }
 
   /* The further examples: rows that open where they stand, as those of the licences do. */
   .Trainer .Sheet :is(.Sheet__more h2, .SheetMore h3) { margin: 0; font: inherit; }
@@ -75,7 +73,6 @@
   .SheetMore__open .Icon { flex: none; width: 20px; height: 20px; color: var(--trainer-ink-quiet); }
   .SheetMore__open:active { background: var(--trainer-soft); }
   .Sheet__more h2 .SheetMore__open { font-size: var(--trainer-lead); font-weight: var(--weight-medium); line-height: var(--trainer-lead-line); }
-  .Trainer .Sheet__more > p { margin-bottom: 12px; color: var(--trainer-ink-quiet); }
   .TrainerList > .SheetMore { display: block; padding: 0; }
   .SheetMore > div { padding: var(--trainer-space-1) 0 var(--trainer-space-3); }
   .SheetMore .SheetExample__answer + .TrainerButton { margin-top: 20px; }
@@ -91,11 +88,7 @@
   .SheetPage, .SheetsPage, .FocusSetup, .FocusStop { container-type: inline-size; }
   @container (max-width: 15rem) {
     .Trainer:not(.Trainer--bare) :is(.SheetPage, .SheetsPage, .FocusSetup, .FocusStop) .TrainerPage__header { position: static; }
-    /* Not static: the hidden legend of the lengths is placed in it. */
-    :is(.SheetsPage, .FocusSetup, .FocusStop) .TrainerPage__action { position: relative; }
     :is(.SheetPage, .SheetsPage, .FocusSetup, .FocusStop) .TrainerPage__title { hyphens: auto; }
-    :is(.SheetsPage, .FocusSetup, .FocusStop) .TrainerPage__action::before { display: none; }
-    .FocusSetup .SetLengths { flex-direction: column; }
   }
 
   /* One reads for minutes, so in a session the clock and the pause stay in view: not where a low window or large text would give them more than a fifth of it. */
@@ -109,28 +102,18 @@
   @media (hover: hover) {
     :is(.SheetRow, .SheetMore__open):hover:not(:active) { background: var(--trainer-quiet); }
   }
-  @media (max-width: 719px) and (min-height: 481px) {
-    .SheetPage:not(:has(.SheetTrap--yours)) .TrainerPage__action { position: static; padding-bottom: var(--trainer-space-3); }
-    .SheetPage:not(:has(.SheetTrap--yours)) .TrainerPage__action::before { display: none; }
-  }
   @media (min-width: 1200px) and (min-height: 481px) {
     .SheetsPage .TrainerPage__header { max-width: calc(20rem + 64px + 38rem); }
     .SheetsPage .TrainerPage__body { display: grid; grid-template-columns: 20rem minmax(0, 38rem); column-gap: 64px; }
-    .SheetsPage__about { align-content: start; position: sticky; top: var(--trainer-space-3); align-self: start; }
-    .SheetsPage .ProgramFilter { flex-direction: column; gap: 8px; }
-    .SheetsPage .ProgramFilter__option { justify-content: flex-start; padding: 0 14px; }
+    .SheetsPage__about { align-content: start; }
     .SheetsPage__groups { max-width: none; padding-top: 0; }
 
-    /* The traps stay beside the example, which is where they bite. */
+    /* The traps stand beside the example, which is where they bite. */
     .SheetPage .Sheet { grid-template-columns: minmax(0, 34rem) minmax(0, 27rem); column-gap: 64px; }
     .Sheet > :not(.Sheet__traps) { grid-column: 1; }
     .Sheet .Sheet__traps { grid-area: 1 / 2 / span 3; align-self: start; }
     .Trainer .SheetPage--middle.TrainerPage { --column: calc(61rem + 64px); }
     .SheetPage--session .TrainerPage__header { padding-top: 20px; }
-  }
-  @media (min-width: 1200px) and (min-height: 840px) {
-    .Sheet .Sheet__traps { position: sticky; top: var(--trainer-space-3); }
-    .SheetPage--session .Sheet__traps { top: 5.5rem; }
   }
   @media (forced-colors: active) {
     .SheetTrap--yours { border: 2px solid Highlight; }

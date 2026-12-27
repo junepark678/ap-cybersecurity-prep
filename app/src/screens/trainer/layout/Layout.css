@@ -10,6 +10,8 @@
   }
   /* The blocks of a question keep the space that their own renderer gives them. */
   .Trainer :is(h1, h2, p, ul):where(:not(.Blocks *)) { margin: 0; }
+  /* A word to hear and not to see. */
+  .Trainer .Hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
   .Trainer h2 { font-size: var(--trainer-lead); font-weight: var(--weight-medium); line-height: var(--trainer-lead-line); }
 
   .TrainerNav {
@@ -43,17 +45,16 @@
   .TrainerPage__notice:not(:empty) { margin-top: var(--trainer-space-2); }
   .TrainerPage__body { flex: 1 0 auto; padding: var(--trainer-space-3) 0; }
   .TrainerPage__body > p { max-width: var(--trainer-measure); font-size: var(--trainer-lead); line-height: var(--trainer-lead-line); }
-  /* The shadow: where a phone's pixels do not divide evenly, a line of what scrolls by would show under it. */
-  .TrainerPage__action { flex: none; padding: var(--trainer-space-1) 0 var(--trainer-space-2); background: var(--colour-page); box-shadow: 0 1px var(--colour-page); }
+  /* A row of buttons, each as wide as its word, at the end of what they are about. Only the heading's row stays in place. */
+  .TrainerPage__action { flex: none; display: flex; flex-wrap: wrap; align-items: center; gap: 12px; padding: var(--trainer-space-1) 0 var(--trainer-space-3); }
 
   .TrainerButton {
-    display: inline-flex; align-items: center; justify-content: center; min-height: var(--trainer-touch); padding: 8px 20px;
+    display: inline-flex; align-items: center; justify-content: center; max-width: 100%; min-height: var(--trainer-touch); padding: 7px 18px;
     border: 1px solid var(--trainer-edge-ink); border-radius: var(--trainer-radius-small); background: var(--colour-page); color: var(--colour-ink);
     font-size: var(--trainer-body); font-weight: var(--weight-medium); line-height: var(--trainer-body-line);
   }
   .TrainerButton--quiet:active { background: var(--trainer-soft); }
-  .TrainerButton--primary { width: 100%; max-width: var(--trainer-measure); min-height: 64px; border-color: var(--colour-accent); border-radius: var(--trainer-radius);
-    background: var(--colour-accent); color: var(--colour-page); font-size: var(--trainer-lead); font-weight: var(--weight-bold); }
+  .TrainerButton--primary { border-color: var(--colour-accent); background: var(--colour-accent); color: var(--colour-page); }
   .TrainerButton--primary:active { background: var(--colour-accent-pressed); }
   .Trainer .TrainerButton.TrainerButton[aria-disabled] { border-color: var(--trainer-rule); background: var(--trainer-quiet); color: var(--trainer-ink-quiet); cursor: default; }
 
@@ -81,14 +82,7 @@
     .TrainerPage__trailing > .TrainerCorner { margin-right: -8px; }
   }
 
-  /* The action stays in reach of the thumb, and what scrolls on under it fades out. A shorter window would hide the page behind it. */
-  @media (max-width: 719px) and (min-height: 481px) {
-    .TrainerPage__action { position: sticky; bottom: 0; }
-    .TrainerPage__action::before { content: ''; position: absolute; right: 0; bottom: 100%; left: 0; height: 16px;
-      background: linear-gradient(to top, var(--colour-page), transparent); pointer-events: none; }
-  }
-
-  /* Wide, or a phone on its side: a side column, and the action takes its place in the page. */
+  /* Wide, or a phone on its side: a side column. */
   @media (min-width: 720px), (min-width: 480px) and (max-height: 480px) {
     .Trainer { --edge: 32px; flex-direction: row; }
     .TrainerNav { flex-flow: column nowrap; gap: 6px; width: calc(max(96px, 4.25rem) + var(--trainer-inset-left)); overflow: hidden auto; border-top: 0; border-right: 1px solid var(--trainer-rule);
@@ -100,7 +94,6 @@
     .TrainerPage { margin-bottom: var(--trainer-inset-bottom); padding-bottom: var(--trainer-space-3); padding-left: var(--edge); }
     .Trainer--bare .TrainerPage { padding-left: calc(var(--edge) + var(--trainer-inset-left)); }
     .TrainerPage__body { flex: none; }
-    .TrainerPage__action { padding: 0 0 var(--trainer-space-3); }
   }
   @media (min-width: 960px) and (min-height: 481px) {
     .Trainer { --edge: 56px; }
@@ -118,7 +111,6 @@
   }
 
   @media (forced-colors: active) {
-    .TrainerPage__action::before { display: none; }
     .Trainer .TrainerButton.TrainerButton[aria-disabled] { border-color: GrayText; color: GrayText; }
     :is(.TrainerNav__item, .TrainerCorner)[aria-current] { border: 3px solid Highlight; }
     :is(.TrainerNav__item, .TrainerCorner)[aria-current] .Icon { color: Highlight; }

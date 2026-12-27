@@ -6,13 +6,10 @@
   .Trainer .TrainerSync__lead { font-size: var(--trainer-lead); line-height: var(--trainer-lead-line); }
   .Trainer .TrainerSync__quiet { padding-top: 11px; border-top: 1px solid var(--trainer-rule); color: var(--trainer-ink-quiet); }
   .TrainerSync code { font-family: inherit; font-weight: var(--weight-medium); overflow-wrap: anywhere; }
-  .Program .Hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 
   /* Settings. The switch is a choice and not the page's action, so it takes the soft fill and never the accent. */
   .TrainerList > .Program { display: block; padding: 3px 0; }
-  /* On the first page the words come first, so the list closes itself. */
-  .Trainer .Program__ask { margin-bottom: 11px; color: var(--trainer-ink-quiet); }
-  .TrainerList:last-child > .Program:last-child { border-bottom: 1px solid var(--trainer-rule); }
+  .TrainerList > .Program:last-child { border-bottom: 1px solid var(--trainer-rule); }
   .Program__switch { display: flex; align-items: center; justify-content: space-between; gap: var(--trainer-space-2); min-height: var(--trainer-touch); cursor: pointer; }
   .Switch { flex: none; position: relative; width: 52px; height: 32px; margin: 0; appearance: none; border: 2px solid var(--trainer-edge-ink); border-radius: 16px;
     background: var(--colour-page); cursor: inherit; }
@@ -39,19 +36,20 @@
   .SettingsRow button:active { background: var(--trainer-soft); }
 
   /* Sync, before a folder is chosen. The steps are read with the other device in hand, so each stands alone. */
-  .TrainerSync__intro, .TrainerSync__steps { display: grid; align-content: start; gap: var(--trainer-space-3); }
-  .TrainerSync__intro > .TrainerSync__lead { margin-bottom: calc(var(--trainer-space-1) - var(--trainer-space-3)); }
-  .TrainerSync ol { margin: var(--trainer-space-2) 0 0; padding: 0; list-style: none; counter-reset: step; }
+  .TrainerSync__buttons { display: flex; flex-wrap: wrap; gap: 12px; }
+  :is(.TrainerSync--setup, .TrainerSync--review) .TrainerPage__body { gap: var(--trainer-space-2); }
+  .TrainerSync__steps summary { display: flex; align-items: center; justify-content: space-between; gap: var(--trainer-space-1); min-height: 52px; border-top: 1px solid var(--trainer-rule); border-radius: var(--focus-radius);
+    font-size: var(--trainer-lead); font-weight: var(--weight-medium); line-height: var(--trainer-lead-line); list-style: none; cursor: pointer; }
+  .TrainerSync__steps summary::-webkit-details-marker { display: none; }
+  .TrainerSync__steps .Icon { flex: none; width: 20px; height: 20px; color: var(--trainer-ink-quiet); }
+  .TrainerSync__steps[open] summary .Icon { transform: scaleY(-1); }
+  .TrainerSync ol { margin: 0; padding: 0; list-style: none; counter-reset: step; }
   .TrainerSync ol > li { display: grid; grid-template-columns: 1.75rem 1fr; padding: 11px 0; border-top: 1px solid var(--trainer-rule); counter-increment: step; }
   .TrainerSync ol > li::before { content: counter(step); font-weight: var(--weight-bold); }
 
   /* A folder that was chosen and is not in use yet. */
-  .TrainerSync--review .TrainerPage__body { gap: var(--trainer-space-2); }
   .TrainerSync--review .TrainerPage__body > section { margin-top: var(--trainer-space-1); }
-  .TrainerSync--review .TrainerPage__action { display: grid; gap: 12px; }
   .TrainerSync--review .TrainerList__state { text-align: right; }
-  .TrainerSync__others { display: flex; flex-wrap: wrap; gap: 12px; max-width: var(--trainer-measure); }
-  .TrainerSync__others > * { flex: 1 1 auto; padding: 8px 12px; white-space: nowrap; }
 
   /* Sync, with a folder. */
   .TrainerSync__state { display: grid; gap: var(--trainer-space-2); }
@@ -64,31 +62,14 @@
   .OwnDevice input { flex: 1 1 12rem; min-width: 0; }
   .TrainerSync__facts > li { flex-wrap: wrap; gap: 0 var(--trainer-space-2); }
   .TrainerSync__facts > li > :last-child { margin-left: auto; color: var(--trainer-ink-quiet); text-align: right; overflow-wrap: anywhere; }
-  .TrainerSync__act { padding-top: var(--trainer-space-2); }
-  .TrainerSync__act:first-of-type { border-top: 1px solid var(--trainer-rule); }
-  .TrainerSync__act p { margin-top: var(--trainer-space-1); color: var(--trainer-ink-quiet); }
+  .TrainerSync__act { display: flex; flex-wrap: wrap; gap: 12px; padding-top: var(--trainer-space-2); border-top: 1px solid var(--trainer-rule); }
+  .TrainerSync__act p:not(:empty) { flex-basis: 100%; }
 
   /* Packs. A reason takes its own line under the file's name, and may quote a long word of the pack's. */
   .TrainerPacks__off { display: grid; justify-items: start; gap: var(--trainer-space-2); }
-  .TrainerList > :is(.TrainerPacks__refused, .TrainerPacks__arriving) { display: block; }
-  :is(.TrainerPacks__refused, .TrainerPacks__arriving) p { margin-top: 2px; color: var(--trainer-ink-quiet); font-size: var(--trainer-small); line-height: var(--trainer-small-line); overflow-wrap: anywhere; }
+  .TrainerList > .TrainerPacks__refused { display: block; }
+  .TrainerPacks__refused p { margin-top: 2px; color: var(--trainer-ink-quiet); font-size: var(--trainer-small); line-height: var(--trainer-small-line); overflow-wrap: anywhere; }
   .TrainerPacks .TrainerList:last-child > li:last-child { border-bottom: 1px solid var(--trainer-rule); }
-
-  /* Beside the thumb there is no reach to save: Choose folder follows what is shared, and the steps come below it. */
-  @media (min-width: 720px), (max-height: 480px) {
-    .TrainerSync--setup .TrainerPage__body { display: contents; }
-    .TrainerSync--setup .TrainerSync__intro { order: 1; padding-top: var(--trainer-space-3); }
-    .TrainerSync--setup .TrainerPage__action { order: 2; padding: var(--trainer-space-3) 0 var(--trainer-space-4); }
-    .TrainerSync--setup .TrainerSync__steps { order: 3; }
-    :is(.TrainerSync__intro, .TrainerSync__steps) { width: 100%; max-width: var(--trainer-measure); }
-  }
-  @media (min-width: 1200px) and (min-height: 481px) {
-    .TrainerSync--setup { display: grid; grid-template: auto auto auto 1fr / minmax(0, 27rem) minmax(0, 27rem); column-gap: 64px; align-items: start; }
-    .TrainerSync--setup :is(.TrainerPage__header, .TrainerPage__notice) { grid-column: 1 / -1; }
-    .TrainerSync--setup .TrainerSync__intro { grid-area: 3 / 1; }
-    .TrainerSync--setup .TrainerPage__action { grid-area: 4 / 1; }
-    .TrainerSync--setup .TrainerSync__steps { grid-area: 3 / 2 / 5; padding-top: var(--trainer-space-3); }
-  }
 
   @media (hover: hover) {
     .SettingsRow button:hover:not(:active) { background: var(--trainer-quiet); }

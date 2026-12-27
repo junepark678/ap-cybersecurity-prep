@@ -1,9 +1,7 @@
 import type { ComponentChildren, Ref } from 'preact';
 import { useLayoutEffect, useRef } from 'preact/hooks';
 import { useRadioFocus } from '../../../components/focus';
-import { classes } from '../../../components/state';
 import { fill, trainerText } from '../../../text/trainer';
-import { nextText } from '../../../text/trainer-next';
 import { startText } from '../../../text/trainer-start';
 import type { LearnerState, OpenSet, TrainerIndex } from '../../../trainer/types';
 import { Button, Page } from '../layout';
@@ -37,30 +35,30 @@ export interface StartScreenProps {
 }
 
 const LISTED = 5;
-const ABOUT = 'next-up-about';
-/** The switch of Next up in the row of the heading, and under it what it does while it is off. */
+/** The switch of Next up, in the row of the heading. */
 export const switchHead = (on: boolean, onSwitch: (on: boolean) => void, move?: Ref<HTMLInputElement>) => ({
-  trailing: <NextSwitch on={on} switchRef={move} about={on ? undefined : ABOUT} onChange={onSwitch} />,
-  under: on ? null : <p class="TrainerStart__about" id={ABOUT}>{nextText.about}</p>,
+  trailing: <NextSwitch on={on} switchRef={move} onChange={onSwitch} />,
 });
 const LENGTH_GROUP = 'trainer-set-length';
 
-export function SetButton({ words, onClick }: { words: ActionWords; onClick: () => void }) {
-  return <button type="button" class="SetButton" aria-label={words.name} onClick={onClick}>
-    <span class="SetButton__action">{words.action}</span>
-    <span class="SetButton__holds">{words.holds}</span>
-  </button>;
+/** A button and, beside it, what it will ask. The button's name says both. */
+export function SetButton({ words, main = false, idle, onClick }: { words: ActionWords; main?: boolean; idle?: boolean; onClick: () => void }) {
+  return <>
+    <button type="button" class={`TrainerButton TrainerButton--${main ? 'primary' : 'quiet'}`} aria-label={words.name} aria-disabled={idle || undefined} onClick={idle ? undefined : onClick}>{words.action}</button>
+    <span class="SetRow__holds" aria-hidden="true">{words.holds}</span>
+  </>;
 }
 
-/** The lengths under the button that will use the chosen one. */
+/** The lengths before the button that will use the chosen one: a row of numbers, and "min" once after them. */
 export function SetLengths({ values, minutes, onMinutes, label }: { values: readonly number[]; minutes: number; onMinutes: (minutes: number) => void; label: string }) {
   const radios = useRadioFocus();
   return <fieldset class="SetLengths" {...radios}>
     <legend>{label}</legend>
-    {values.map(value => <label key={value} class="SetLengths__option">
-      <input type="radio" name={LENGTH_GROUP} value={value} checked={value === minutes} onChange={() => onMinutes(value)} />
-      <span>{fill(startText.minutes, { minutes: value })}</span>
-    </label>)}
+    <span class="SetLengths__row">{values.map(value => <label key={value} class="SetLengths__option">
+      <input type="radio" name={LENGTH_GROUP} value={value} checked={value === minutes} aria-label={fill(startText.minutes, { minutes: value })} onChange={() => onMinutes(value)} />
+      <span aria-hidden="true">{value}</span>
+    </label>)}</span>
+    <span aria-hidden="true">{startText.unit}</span>
   </fieldset>;
 }
 
@@ -68,7 +66,7 @@ export function SetLengths({ values, minutes, onMinutes, label }: { values: read
 export function StartScreen({ state, index, open, now, minutes, choice = EVERYTHING, choiceWords = '', onChoose, switched, onSwitch, notice, resuming, onMinutes, onStart, onContinue, onSettings }: StartScreenProps) {
   const view = outlook(state, index, now, choice);
   const start = startWords(view, minutes);
-  const lead = start ? leadWords(view, now, choice) : emptyWords(state, index);
+  const lead = start ? leadWords(view, now) : emptyWords(state, index);
   const rows = [...view.due.map(skill => ({ skill, state: startText.rowDue })), ...view.weak.map(skill => ({ skill, state: startText.rowWeak }))];
 
   const move = useRef<HTMLInputElement>(null);
@@ -77,21 +75,22 @@ export function StartScreen({ state, index, open, now, minutes, choice = EVERYTH
   const head = onSwitch ? switchHead(false, onSwitch, move) : {};
   // Nothing to tap yet: Continue would come up where Start had just been.
   if (open === undefined) return <Page title={trainerText.area} class="TrainerStart" {...head} notice={notice} />;
-  return <Page title={trainerText.area} class="TrainerStart" {...head} notice={notice} action={<>
-    {open ? <div class="SetBlock SetBlock--main" aria-busy={resuming}>
-      <SetButton words={resuming ? { ...resumeWords(open, index), action: startText.resuming } : resumeWords(open, index)} onClick={onContinue} />
+  const words = open ? resumeWords(open, index) : null, both = view.due.length > 0 && view.weak.length > 0;
+  return <Page title={trainerText.area} class="TrainerStart" {...head} notice={notice}>
+    {words ? <div class="SetRow" aria-busy={resuming}>
+      <SetButton main words={resuming ? { ...words, action: startText.resuming } : words} onClick={onContinue} />
     </div> : null}
-    {start ? <div class={classes('SetBlock', !open && 'SetBlock--main')}>
+    {start ? <div class="SetRow">
       {onChoose ? <ChoiceButton words={choiceWords} onOpen={onChoose} /> : null}
-      <SetButton words={start} onClick={onStart} />
       <SetLengths values={SET_MINUTES} minutes={minutes} onMinutes={onMinutes} label={startText.length} />
-    </div> : <Button variant={open ? 'quiet' : 'primary'} onClick={onSettings}>{startText.openSettings}</Button>}
-  </>}>
+      <SetButton main={!open} words={start} onClick={onStart} />
+    </div> : null}
     {lead ? <p>{lead}</p> : null}
+    {start ? null : <Button variant={open ? 'quiet' : 'primary'} onClick={onSettings}>{startText.openSettings}</Button>}
     {rows.length ? <section aria-labelledby="trainer-start-skills">
-      <h2 id="trainer-start-skills">{!view.weak.length ? startText.dueOnly : !view.due.length ? startText.weakOnly : startText.dueAndWeak}</h2>
+      <h2 id="trainer-start-skills">{both ? startText.dueAndWeak : view.due.length ? startText.rowDue : startText.rowWeak}</h2>
       <ul class="TrainerList">
-        {rows.slice(0, LISTED).map(row => <li key={row.skill.id}><span>{row.skill.title}</span><span class="TrainerList__state">{row.state}</span></li>)}
+        {rows.slice(0, LISTED).map(row => <li key={row.skill.id}><span>{row.skill.title}</span>{both ? <span class="TrainerList__state">{row.state}</span> : null}</li>)}
       </ul>
       {rows.length > LISTED ? <p class="TrainerStart__more">{fill(startText.more, { count: rows.length - LISTED })}</p> : null}
     </section> : null}

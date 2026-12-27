@@ -347,7 +347,6 @@ function Start({ backend, index, items, sets, nav, mocks, asked, quiet }: {
   const { next } = backend, choices = backend.choice ?? OWN_NOTE;
   const choice = currentChoice(log.lines(), choices, state, index);
   const [on, setOn] = useState(() => !!next?.device.on());
-  const [news, setNews] = useState(() => on && hasProgress(log.lines()) && next!.device.news());
   const [stays, setStays] = useState(false);
   /** Moved just now: the switch comes up again on the other page, and keeps the focus. */
   const switched = useRef(false);
@@ -418,7 +417,6 @@ function Start({ backend, index, items, sets, nav, mocks, asked, quiet }: {
     next!.device.set(to);
     if (left === 'set') return nav.go('set');
     switched.current = true;
-    setNews(false);
     setFailed(null);
     if (!to) setOpen(undefined);
     setOn(to);
@@ -463,8 +461,6 @@ function Start({ backend, index, items, sets, nav, mocks, asked, quiet }: {
         try {
           await save();
           await next!.up.open(nextSet(fold(log.lines(), index), index, log.lines(), choices));
-          // Who begins with it need not be told later that it is on.
-          next!.device.news();
           began.current = true;
           setVersion(value => value + 1);
         } catch { setFailed('changeFailed'); }
@@ -474,7 +470,7 @@ function Start({ backend, index, items, sets, nav, mocks, asked, quiet }: {
   }
   if (on) return <>{backend.device ? <Awake device={backend.device} /> : null}<NextUpPage nextUp={next!.up} index={index} pack={backend.pack} items={items} choice={nextSet(state, index, log.lines(), choices)} words={choiceWords(choice, index)}
     notice={<>{stays ? <Notice>{nextText.unsavedSwitch}</Notice> : null}{notice}</>}
-    news={news ? <Notice icon="check" action={nextText.newsOff} onAction={() => { void turn(false); }}>{nextText.news}</Notice> : added} today={() => todayWords(log.lines(), clock())} empty={emptyWords(state, index)} switched={switched.current} quiet={quiet && !began.current} onChoose={() => nav.go('choose')} onFlag={log.append.bind(log)} onTrap={(skill, trap) => nav.go(`trap/${skill}/${trap}`)}
+    news={added} today={() => todayWords(log.lines(), clock())} empty={emptyWords(state, index)} switched={switched.current} quiet={quiet && !began.current} onChoose={() => nav.go('choose')} onFlag={log.append.bind(log)} onTrap={(skill, trap) => nav.go(`trap/${skill}/${trap}`)}
     onSwitchOff={() => { void turn(false); }} onOther={() => go(resume)} onSettings={() => nav.go('settings')} /></>;
   return <StartScreen state={state} index={index} open={open} now={now} minutes={minutes} notice={notice} resuming={resuming}
     choice={choice} choiceWords={choiceWords(choice, index)} onChoose={() => nav.go('choose')} switched={switched.current} onSwitch={next ? () => { void turn(true); } : undefined}

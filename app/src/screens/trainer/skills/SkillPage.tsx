@@ -7,16 +7,15 @@ import { bandNames, levelNames, skillsText } from '../../../text/trainer-skills'
 import { explain } from '../../../trainer/explain';
 import type { FoldedState } from '../../../trainer/model';
 import type { TrainerIndex, TrainerPack } from '../../../trainer/types';
-import { Levels, Mistakes, periodWords, Times, useTraps } from '../activity/Parts';
+import { Levels, Mistakes, PeriodKey, Times, useTraps } from '../activity/Parts';
 import { numbersOf, windowStart } from '../activity/numbers';
 import { Button } from '../layout';
 import { BandMark } from './BandMark';
 import { dayName, midnight } from './days';
 import type { History } from './history';
-import { hasQuestions, pullingGroup, whyWords } from './model';
+import { hasQuestions, whyWords } from './model';
 import { SubPage } from './SubPage';
 import { Verdict } from './Verdict';
-import { useWide } from './view';
 
 const LISTED = 10;
 
@@ -45,29 +44,30 @@ export function SkillPage({ skill, state, index, history, now, notice, pack, onB
   const [oldest] = useState(() => answers[Math.min(answers.length, LISTED) - 1]?.id);
   const listed = answers.slice(0, Math.max(LISTED, answers.findIndex(({ id }) => id === oldest) + 1));
   const practise = hasQuestions(index, state, skill) ? <Button variant="primary" onClick={onPractise}>{skillsText.practise}</Button> : null;
-  const wide = useWide();
   const today = midnight(now);
   const numbers = useMemo(() => numbersOf(history, index, id => id === skill, today), [history, index, skill, today]);
   const traps = useTraps(history.answers, skill, entry => entry.skill === skill && entry.t >= windowStart(today), index, pack);
+  const sheeted = !!onSheet && index.sheets.some(sheet => sheet.skill === skill);
   const starred = state.prefs.stars.includes(skill);
 
   return <SubPage title={title} class="SkillPage" onBack={onBack} notice={notice}
     trailing={<button type="button" class="TrainerCorner TrainerCorner--here StarButton" aria-label={skillsText.star} aria-pressed={starred} onClick={() => onStar(!starred)}>
       <Icon icon="star" filled={starred} />
-    </button>}
-    action={wide ? null : practise}>
+    </button>}>
     <section class="SkillPage__state">
       <p class="SkillPage__place">{fill(skillsText.place, { group, program: programNames[program] })}</p>
       <p class="SkillPage__band"><BandMark band={why.band} />{bandNames[why.band]}</p>
-      <p>{whyWords(why, now, pullingGroup(index, state, why)).join(' ')}</p>
+      <p>{whyWords(why, now).join(' · ')}</p>
       {practise ? null : <p>{skillsText.noQuestions}</p>}
-      {onSheet && index.sheets.some(sheet => sheet.skill === skill) ? <Button onClick={onSheet}>{skillsText.sheet}</Button> : null}
+      {practise || sheeted ? <div class="SkillPage__buttons">
+        {practise}
+        {sheeted ? <Button onClick={onSheet!}>{skillsText.sheet}</Button> : null}
+      </div> : null}
     </section>
-    {wide && practise ? <div class="TrainerPage__action">{practise}</div> : null}
     {numbers ? <section class="SkillPage__numbers" aria-labelledby="skill-numbers">
       <h2 id="skill-numbers">{numbersText.title}</h2>
+      <PeriodKey numbers={numbers} now={now} />
       <Levels levels={numbers.levels} compared={numbers.periods.before !== null} />
-      <p class="Quiet">{periodWords(numbers.periods, now)}</p>
       <Times times={numbers.times} name={() => numbersText.time} />
       <h3>{numbersText.mistakes}</h3>
       <Mistakes result={traps} index={index} now={now} />

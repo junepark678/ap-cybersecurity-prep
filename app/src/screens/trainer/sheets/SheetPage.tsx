@@ -59,9 +59,7 @@ function Checks({ now, clock, onChecks }: { now: (asOf: number) => ChecksNow; cl
   if (!count && backAt === null) return null;
   return <section class="Sheet__checks" aria-labelledby="sheet-checks">
     <h2 id="sheet-checks">{sheetText.checks}</h2>
-    {count ? <>
-      <p>{sheetText.checksAbout}</p>
-      <Button onClick={onChecks}>{count > 1 ? fill(sheetText.answerChecks, { count }) : sheetText.answerCheck}</Button>
-    </> : <p>{fill(sheetText.checksDone, { time: timeOnly(Math.ceil(backAt! / MINUTE) * MINUTE) })}</p>}
+    {count ? <Button onClick={onChecks}>{count > 1 ? fill(sheetText.answerChecks, { count }) : sheetText.answerCheck}</Button>
+      : <p>{fill(sheetText.checksDone, { time: timeOnly(Math.ceil(backAt! / MINUTE) * MINUTE) })}</p>}
   </section>;
 }

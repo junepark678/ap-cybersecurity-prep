@@ -7,10 +7,10 @@ export function inView(page: Element, element: Element): boolean {
   return box.height > 0 && box.bottom > edge && box.top < bottom;
 }
 
-/** Where the action stands in the page and not at the thumb, as Layout.css has it. */
+/** A window with a side column, as Layout.css has it. */
 const WIDE = '(min-width: 720px), (max-height: 480px)';
 
-/** Whether the action comes before the list. It then does so in the markup too, so that Tab goes in the order seen. */
+/** Whether there is room for a longer table. */
 export function useWide(): boolean {
   const [wide, setWide] = useState(() => matchMedia(WIDE).matches);
   useLayoutEffect(() => {

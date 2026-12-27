@@ -98,13 +98,12 @@ const MARGIN = 16;
 export function reveal(starts: readonly Element[], last: Element, smooth = true): void {
   const page = pageOf(last);
   if (!page) return;
-  const action = page.querySelector('.TrainerPage__action');
   const view = page.getBoundingClientRect();
   const header = page.querySelector('.TrainerPage__header');
-  // The buttons stay at the bottom, over what scrolls by, and on some pages the heading at the top.
-  const [roof, floor] = [header, action].map(bar => bar && getComputedStyle(bar).position === 'sticky' ? bar.getBoundingClientRect().height : 0);
+  // On some pages the heading stays in place, over what scrolls by.
+  const roof = header && getComputedStyle(header).position === 'sticky' ? header.getBoundingClientRect().height : 0;
   const end = last.getBoundingClientRect().bottom + MARGIN;
-  const room = view.height - roof - floor;
+  const room = view.height - roof;
   const tops = [...starts, last].map(element => element.getBoundingClientRect().top - MARGIN);
   const top = tops.find(start => end - start <= room) ?? tops[tops.length - 1];
   const shift = revealShift(top, end - top, view.top + roof, view.top + roof + room);

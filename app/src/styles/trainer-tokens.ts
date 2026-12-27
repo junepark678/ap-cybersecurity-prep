@@ -8,13 +8,18 @@
  * page are h2 in the lead size, weight 500. The `trailing` slot ends the heading's row: a count, one short label, one
  * quiet `Button`. It moves under a heading that leaves it no room.
  *
- * Primary action. One per page, in the `action` slot. On a phone the slot stays at the bottom, above the tabs and under
- * the thumb, while the rest scrolls and fades out above it. On wide or short windows it is part of the page. Fill it with `Button` or, on
- * Start, the set block. The accent fill belongs to that one action and nothing else on the page. Every other control
- * is a quiet `Button`.
+ * Words. Titles, names, numbers, states and verbs. No sentence explains a page: a control that needs one is the wrong
+ * control. A sentence is for a fault, with what to do, and before something that cannot be undone. What things mean is in
+ * `docs/trainer.md`.
+ *
+ * Buttons. One size, `--trainer-touch` high and as wide as the word. The accent fill belongs to the page's one main action,
+ * and every other control is a quiet `Button`. The `action` slot is a row at the end of the page: for what follows from
+ * reading it. An action that needs no reading first stands at the top of the body. Nothing floats over the page or
+ * sticks under it: only the heading's row of a narrow window, and that of a focus session with its clock, stay in place.
  *
  * Notices. `Notice` in the `notice` slot, under the heading: one short sentence saying what happened, then at most
- * one action. One notice at a time. Never use it for praise or tips.
+ * one action. One notice at a time. Never use it for praise or tips. Over a question there is none: what comes up while one
+ * is read stands under its buttons, where it moves nothing.
  *
  * Lists. `<ul class="TrainerList">` with one row a line, a rule between rows and no boxes. The name is on the left in
  * the body size, one or two words of state on the right in the quiet ink. A row that opens something is a button
@@ -33,7 +38,7 @@
  * Spacing. `--trainer-space-1` inside a control, `-2` between related things, `-3` between groups and `-4` before a new
  * part of the page. Separate things with space first, then a rule. Do not add boxes, shadows or motion.
  *
- * Type. Title for the h1, action for the primary button, lead for h2 and for a sentence that stands alone, body for all
+ * Type. Title for the h1, action for the heading of a page opened from another and for the first answer on Progress, lead for h2 and for a sentence that stands alone, body for all
  * else, small for state words and tab labels, all in `--font-ui`. Passages and quoted sources are in `--font-reading` at
  * `--trainer-reading` with `--trainer-reading-line`; questions, choices and explanations stay in the body size. Sizes are in rem, so they follow the reader's own text size.
  *
@@ -58,8 +63,8 @@ export const TRAINER_TOKENS: TrainerToken[] = [
   { name: '--trainer-ink-quiet', value: '#4f5b69', note: 'State words and supporting text' },
   { name: '--trainer-title', value: '1.75rem', note: 'Page heading' },
   { name: '--trainer-title-line', value: '2.25rem', note: 'Page heading, line' },
-  { name: '--trainer-action', value: '1.5rem', note: 'Name of the primary action' },
-  { name: '--trainer-action-line', value: '2rem', note: 'Name of the primary action, line' },
+  { name: '--trainer-action', value: '1.5rem', note: 'Heading of a page opened from another' },
+  { name: '--trainer-action-line', value: '2rem', note: 'Heading of a page opened from another, line' },
   { name: '--trainer-lead', value: '1.25rem', note: 'Section heading and standalone sentence' },
   { name: '--trainer-lead-line', value: '1.75rem', note: 'Section heading and standalone sentence, line' },
   { name: '--trainer-body', value: '1.0625rem', note: 'Body' },
@@ -72,9 +77,9 @@ export const TRAINER_TOKENS: TrainerToken[] = [
   { name: '--trainer-space-2', value: '16px', note: 'Between related things' },
   { name: '--trainer-space-3', value: '24px', note: 'Between groups' },
   { name: '--trainer-space-4', value: '40px', note: 'Before a new part of the page' },
-  { name: '--trainer-touch', value: '48px', note: 'Least height and width of a control' },
-  { name: '--trainer-radius', value: '16px', note: 'The primary action' },
-  { name: '--trainer-radius-small', value: '10px', note: 'Quiet buttons, tabs and notices' },
+  { name: '--trainer-touch', value: '40px', note: 'Height of a button, and least height and width of a control' },
+  { name: '--trainer-radius', value: '16px', note: 'A ground of its own, such as a dialog' },
+  { name: '--trainer-radius-small', value: '10px', note: 'Buttons, tabs and notices' },
   { name: '--trainer-measure', value: '34rem', note: 'Widest column of text' },
   { name: '--trainer-inset-top', value: 'env(safe-area-inset-top, 0px)', note: 'Safe area' },
   { name: '--trainer-inset-right', value: 'env(safe-area-inset-right, 0px)', note: 'Safe area' },
