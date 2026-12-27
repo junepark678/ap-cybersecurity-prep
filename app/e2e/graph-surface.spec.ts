@@ -1,0 +1,720 @@
+import { mkdirSync, writeFileSync } from 'node:fs';
+import { join } from 'node:path';
+import type { Page } from '@playwright/test';
+import { expect, test } from './fixtures.ts';
+import { outDir } from './support/paths.ts';
+
+/**
+ * The graph of the new calculator (#716) on the surface lab (dist/gallery-surface.html, development builds only), over
+ * HTTP in both browsers: what a hand does to it (mouse, fingers, wheel, keys, a new size, a typed row) and what is on
+ * the picture then. Every test starts from a fresh page, on a box of 720 by 420 pixels unless it says otherwise: 36
+ * pixels a unit, x from -10 to 10.
+ */
+test.use({ deviceScaleFactor: 1, viewport: { width: 1000, height: 800 }, timezoneId: 'UTC', locale: 'en-US' });
+
+type View = { xMin: number; xMax: number; yMin: number; yMax: number };
+type Colour = readonly [number, number, number];
+
+// The colours of the first curves, written out again here so that the pixel checks do not depend on the code.
+const LIGHT: readonly Colour[] = [[0, 93, 190], [243, 75, 137], [32, 84, 0]];
+const DARK: readonly Colour[] = [[30, 132, 244], [254, 108, 125]];
+const WHITE: Colour = [255, 255, 255];
+
+const canvas = (page: Page) => page.locator('canvas.GraphSurface__canvas');
+const live = (page: Page) => page.locator('.GraphSurface__live');
+const home = (page: Page) => page.locator('.GraphSurface__home');
+const state = (page: Page) => page.locator('#lab-state');
+/** The graph is at rest and all its rows are sampled for the view it shows. */
+const settled = (page: Page) => expect(canvas(page)).toHaveAttribute('data-render', 'done', { timeout: 15_000 });
+
+async function openLab(page: Page, appUrl: string, query = 'preset=start&size=720x420'): Promise<void> {
+  const errors: string[] = [];
+  page.on('pageerror', error => errors.push(error.message));
+  await page.goto(new URL(`gallery-surface.html?${query}`, appUrl).href);
+  await settled(page);
+  expect(errors).toEqual([]);
+}
+
+/** The view at rest. */
+const viewOf = async (page: Page): Promise<View> => JSON.parse((await canvas(page).getAttribute('data-view'))!) as View;
+
+/** Where the point (x, y) of the graph is in the canvas, in CSS pixels from its corner, for the view at rest. */
+async function spot(page: Page, x: number, y: number): Promise<{ x: number; y: number }> {
+  const view = await viewOf(page);
+  const box = (await canvas(page).boundingBox())!;
+  return { x: (x - view.xMin) / (view.xMax - view.xMin) * box.width, y: (view.yMax - y) / (view.yMax - view.yMin) * box.height };
+}
+/** The same place in the page, for the mouse: on a whole pixel, as a mouse is. */
+async function place(page: Page, x: number, y: number): Promise<{ x: number; y: number }> {
+  const at = await spot(page, x, y);
+  const box = (await canvas(page).boundingBox())!;
+  return { x: Math.round(box.x + at.x), y: Math.round(box.y + at.y) };
+}
+/** The point of the graph that is at a place of the canvas, for the view at rest. */
+async function under(page: Page, at: { x: number; y: number }): Promise<{ x: number; y: number }> {
+  const view = await viewOf(page);
+  const box = (await canvas(page).boundingBox())!;
+  return { x: view.xMin + at.x / box.width * (view.xMax - view.xMin), y: view.yMax - at.y / box.height * (view.yMax - view.yMin) };
+}
+
+/** How many pixels within `reach` CSS pixels of the point (x, y) of the graph are within `tolerance` a channel of `colour`. */
+async function inked(page: Page, x: number, y: number, colour: Colour, reach = 4, tolerance = 36): Promise<number> {
+  const at = await spot(page, x, y);
+  return canvas(page).evaluate((element, [centre, wanted, far, within]) => {
+    const target = element as HTMLCanvasElement;
+    const scale = target.width / target.clientWidth;
+    const left = Math.max(0, Math.round((centre.x - far) * scale)), top = Math.max(0, Math.round((centre.y - far) * scale));
+    const size = Math.max(1, Math.round(2 * far * scale));
+    const data = target.getContext('2d')!.getImageData(left, top, size, size).data;
+    let count = 0;
+    for (let index = 0; index < data.length; index += 4) {
+      if (Math.abs(data[index]! - wanted[0]) <= within && Math.abs(data[index + 1]! - wanted[1]) <= within && Math.abs(data[index + 2]! - wanted[2]) <= within) count += 1;
+    }
+    return count;
+  }, [at, colour, reach, tolerance] as const);
+}
+/** The whole picture, to tell whether two states look the same. */
+const picture = (page: Page) => canvas(page).evaluate(element => (element as HTMLCanvasElement).toDataURL());
+
+/** One event of a finger at a place of the canvas (CSS pixels from its corner). */
+async function finger(page: Page, type: 'pointerdown' | 'pointermove' | 'pointerup' | 'pointercancel', id: number, x: number, y: number): Promise<void> {
+  await canvas(page).evaluate((element, [kind, pointer, left, top]) => {
+    const box = element.getBoundingClientRect();
+    element.dispatchEvent(new PointerEvent(kind, {
+      pointerId: pointer, pointerType: 'touch', isPrimary: pointer === 11, clientX: box.left + left, clientY: box.top + top,
+      bubbles: true, cancelable: true, button: 0, buttons: kind === 'pointerup' || kind === 'pointercancel' ? 0 : 1
+    }));
+  }, [type, id, x, y] as const);
+}
+/** A finger slides from one place to another in `steps` events. */
+async function slide(page: Page, id: number, from: { x: number; y: number }, to: { x: number; y: number }, steps = 6, pause = 0): Promise<void> {
+  for (let step = 1; step <= steps; step += 1) {
+    await finger(page, 'pointermove', id, from.x + (to.x - from.x) * step / steps, from.y + (to.y - from.y) * step / steps);
+    if (pause) await page.waitForTimeout(pause);
+  }
+}
+
+const HOME: View = { xMin: -10, xMax: 10, yMin: -5.83333333333, yMax: 5.83333333333 };
+function expectView(view: View, wanted: View, digits = 3): void {
+  for (const edge of ['xMin', 'xMax', 'yMin', 'yMax'] as const) expect(view[edge], edge).toBeCloseTo(wanted[edge], digits);
+}
+
+test.describe('the picture', () => {
+  test('shows the rows on one canvas, with equal scales, and no control', async ({ page, appUrl, shot }) => {
+    await openLab(page, appUrl);
+    expect(await canvas(page).evaluate(element => [(element as HTMLCanvasElement).width, (element as HTMLCanvasElement).height])).toEqual([720, 420]);
+    expectView(await viewOf(page), HOME, 9);
+    await expect(canvas(page)).toHaveAttribute('data-drawn', 'row-1 row-2');
+    // x^2 - 3 goes through (2, 1) and (-1, -2); sin(x) through (pi/2, 1), dashed.
+    expect(await inked(page, 2, 1, LIGHT[0]!)).toBeGreaterThan(4);
+    expect(await inked(page, -1, -2, LIGHT[0]!)).toBeGreaterThan(4);
+    expect(await inked(page, Math.PI / 2, 1, LIGHT[1]!, 7)).toBeGreaterThan(4);
+    // Nothing of a curve where none is: between the grid lines the page shows.
+    expect(await inked(page, -7.5, 3.5, LIGHT[0]!, 6)).toBe(0);
+    expect(await inked(page, -7.5, 3.5, WHITE, 6, 6)).toBeGreaterThan(100);
+    await expect(canvas(page)).toHaveAttribute('role', 'img');
+    await expect(canvas(page)).toHaveAttribute('aria-label', 'Graph of x^2-3, sin(x). x from −10 to 10, y from −5.83 to 5.83.');
+    await expect(page.locator('.GraphSurface button')).toHaveCount(0);
+    await expect(live(page)).toHaveText('');
+    await shot('start', page.locator('.GraphSurface'));
+  });
+
+  test('follows a row as it is typed', async ({ page, appUrl }) => {
+    await openLab(page, appUrl);
+    expect(await inked(page, 0, 1, LIGHT[1]!, 7)).toBe(0);
+    await page.locator('.SurfaceLab__input').nth(1).fill('cos(x)');
+    await settled(page);
+    expect(await inked(page, 0, 1, LIGHT[1]!, 7)).toBeGreaterThan(4);
+    await expect(canvas(page)).toHaveAttribute('aria-label', /^Graph of x\^2-3, cos\(x\)\./);
+    // A row with a mistake leaves the picture; the other stays.
+    await page.locator('.SurfaceLab__input').nth(1).fill('cos(x');
+    await settled(page);
+    await expect(canvas(page)).toHaveAttribute('data-drawn', 'row-1');
+    expect(await inked(page, 0, 1, LIGHT[1]!, 7)).toBe(0);
+    expect(await inked(page, 2, 1, LIGHT[0]!)).toBeGreaterThan(4);
+  });
+
+  test('is dark on a dark page', async ({ page, appUrl, shot }) => {
+    await openLab(page, appUrl, 'preset=start&size=720x420&theme=dark');
+    expect(await inked(page, 2, 1, DARK[0]!)).toBeGreaterThan(4);
+    expect(await inked(page, Math.PI / 2, 1, DARK[1]!, 7)).toBeGreaterThan(4);
+    expect(await inked(page, -7.5, 3.5, [27, 27, 27], 6, 8)).toBeGreaterThan(100);
+    await shot('dark', page.locator('.GraphSurface'));
+  });
+
+  test('draws filled relations, open and closed ends, paths, sequences, and the points and the fit of a table', async ({ page, appUrl, shot }) => {
+    await openLab(page, appUrl, 'preset=relations&size=720x420');
+    await expect(canvas(page)).toHaveAttribute('data-drawn', 'row-1 row-2 row-3 row-4');
+    // (0.5, 0.5) is inside all three regions, (-8.5, 5.5) in none.
+    expect(await inked(page, 0.5, 0.5, WHITE, 3, 6)).toBe(0);
+    expect(await inked(page, -8.5, 5.5, WHITE, 3, 6)).toBeGreaterThan(20);
+    await shot('relations', page.locator('.GraphSurface'));
+
+    await openLab(page, appUrl, 'preset=pieces&size=720x420');
+    // {x < 1: x, x >= 1: 3}: the end at (1, 1) is a ring, the one at (1, 3) a dot.
+    expect(await inked(page, 1, 1, LIGHT[0]!, 1.5)).toBe(0);
+    expect(await inked(page, 1, 1, LIGHT[0]!, 6)).toBeGreaterThan(20);
+    expect(await inked(page, 1, 3, LIGHT[0]!, 1.5)).toBeGreaterThan(6);
+    await shot('pieces', page.locator('.GraphSurface'));
+
+    await openLab(page, appUrl, 'preset=paths&size=720x420');
+    await expect(canvas(page)).toHaveAttribute('data-drawn', 'row-1 row-2 row-3');
+    // r = 4 + 3cos(3theta) reaches (7, 0); the ellipse goes through (0, 3).
+    expect(await inked(page, 7, 0, LIGHT[0]!, 5)).toBeGreaterThan(4);
+    expect(await inked(page, 0, 3, LIGHT[1]!, 8)).toBeGreaterThan(4);
+    await shot('paths', page.locator('.GraphSurface'));
+
+    await openLab(page, appUrl, 'preset=sequence&size=720x420');
+    // n^2 - 3 at n = 2 and n = -1.
+    expect(await inked(page, 2, 1, LIGHT[0]!, 2)).toBeGreaterThan(8);
+    expect(await inked(page, -1, -2, LIGHT[0]!, 2)).toBeGreaterThan(8);
+    expect(await inked(page, 1.5, 1, LIGHT[0]!, 2)).toBe(0);
+    await shot('sequence', page.locator('.GraphSurface'));
+
+    await openLab(page, appUrl, 'preset=table&size=720x420');
+    // The points of the table are in the second colour, the fitted line in the third.
+    expect(await inked(page, -6, -4.1, LIGHT[1]!, 2)).toBeGreaterThan(8);
+    expect(await inked(page, 4, 4.2, LIGHT[1]!, 2)).toBeGreaterThan(8);
+    expect(await inked(page, 0, 1.2, LIGHT[2]!, 10)).toBeGreaterThan(4);
+    await shot('table', page.locator('.GraphSurface'));
+  });
+});
+
+test.describe('a sharp picture at other pixel ratios', () => {
+  test.use({ deviceScaleFactor: 2 });
+  test('has two pixels for one at a ratio of two', async ({ page, appUrl }) => {
+    await openLab(page, appUrl);
+    expect(await canvas(page).evaluate(element => [(element as HTMLCanvasElement).width, (element as HTMLCanvasElement).height])).toEqual([1440, 840]);
+    expect(await inked(page, 2, 1, LIGHT[0]!)).toBeGreaterThan(16);
+  });
+});
+
+test.describe('the mouse', () => {
+  test('a drag moves the picture with the pointer; Home is there once it moved and goes back', async ({ page, appUrl, shot }) => {
+    await openLab(page, appUrl);
+    await expect(home(page)).toHaveCount(0);
+    const from = await place(page, -7, 4);
+    await page.mouse.move(from.x, from.y);
+    await page.mouse.down();
+    await page.mouse.move(from.x + 5, from.y);
+    await expect(canvas(page)).toHaveAttribute('data-hand', 'hold');
+    await page.mouse.move(from.x + 105, from.y + 40, { steps: 8 });
+    await expect(home(page)).toBeVisible();
+    await page.waitForTimeout(90);
+    await page.mouse.up();
+    await settled(page);
+    // 100 pixels right and 40 down from where the drag began, at 36 pixels a unit.
+    expectView(await viewOf(page), { xMin: -10 - 100 / 36, xMax: 10 - 100 / 36, yMin: HOME.yMin + 40 / 36, yMax: HOME.yMax + 40 / 36 });
+    await expect(state(page)).toContainText('"xMin":-12.7777');
+    expect(await inked(page, 2, 1, LIGHT[0]!)).toBeGreaterThan(4);
+    await shot('dragged', page.locator('.GraphSurface'));
+    await expect(home(page)).toHaveAccessibleName('Home');
+    await home(page).click();
+    await settled(page);
+    expectView(await viewOf(page), HOME, 9);
+    await expect(state(page)).toContainText('View: none');
+    await expect(home(page)).toHaveCount(0);
+  });
+
+  test('a drag that is let go in motion goes on and comes to rest', async ({ page, appUrl }) => {
+    await openLab(page, appUrl);
+    const from = await place(page, -7, 4);
+    await page.mouse.move(from.x, from.y);
+    await page.mouse.down();
+    for (let step = 1; step <= 8; step += 1) await page.mouse.move(from.x + step * 20, from.y);
+    await page.mouse.up();
+    await expect(canvas(page)).toHaveAttribute('data-render', 'pending');
+    await settled(page);
+    const view = await viewOf(page);
+    // The pointer went 160 pixels; the picture went on from there, straight.
+    expect((HOME.xMin - view.xMin) * 36).toBeGreaterThan(175);
+    expect(view.yMin).toBeCloseTo(HOME.yMin, 6);
+  });
+
+  test('with less motion asked for, nothing goes on by itself', async ({ page, appUrl }) => {
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await openLab(page, appUrl);
+    const from = await place(page, -7, 4);
+    await page.mouse.move(from.x, from.y);
+    await page.mouse.down();
+    await page.mouse.move(from.x + 5, from.y);
+    for (let step = 1; step <= 8; step += 1) await page.mouse.move(from.x + 5 + step * 20, from.y);
+    await page.mouse.up();
+    await settled(page);
+    expect((HOME.xMin - (await viewOf(page)).xMin) * 36).toBeCloseTo(160, 1);
+  });
+
+  test('the wheel zooms at the pointer, and so does a pinch on a trackpad', async ({ page, appUrl }) => {
+    await openLab(page, appUrl);
+    const at = await spot(page, 3, 2);
+    const mouse = await place(page, 3, 2);
+    await page.mouse.move(mouse.x, mouse.y);
+    await page.mouse.wheel(0, -300);
+    await expect(home(page)).toBeVisible();
+    await settled(page);
+    let view = await viewOf(page);
+    expect(view.xMax - view.xMin).toBeCloseTo(20 / Math.exp(300 * 0.0016), 2);
+    let below = await under(page, at);
+    expect(below.x).toBeCloseTo(3, 1);
+    expect(below.y).toBeCloseTo(2, 1);
+    // Scales stay equal.
+    expect((view.xMax - view.xMin) / 720).toBeCloseTo((view.yMax - view.yMin) / 420, 6);
+    await page.mouse.wheel(0, 300);
+    await settled(page);
+    expectView(await viewOf(page), HOME, 2);
+
+    // A pinch on a trackpad is a wheel with Control held, in small steps.
+    await canvas(page).evaluate((element, where) => {
+      const box = element.getBoundingClientRect();
+      for (let step = 0; step < 10; step += 1) element.dispatchEvent(new WheelEvent('wheel', { deltaY: -5, ctrlKey: true, clientX: box.left + where.x, clientY: box.top + where.y, bubbles: true, cancelable: true }));
+    }, at);
+    await settled(page);
+    view = await viewOf(page);
+    expect(view.xMax - view.xMin).toBeCloseTo(20 / Math.exp(0.5), 1);
+    below = await under(page, at);
+    expect(below.x).toBeCloseTo(3, 1);
+    expect(below.y).toBeCloseTo(2, 1);
+  });
+
+  test('a double click zooms in at the point', async ({ page, appUrl }) => {
+    await openLab(page, appUrl);
+    const at = await spot(page, 5, 3);
+    const mouse = await place(page, 5, 3);
+    await page.mouse.dblclick(mouse.x, mouse.y);
+    await settled(page);
+    const view = await viewOf(page);
+    expect(view.xMax - view.xMin).toBeCloseTo(10, 6);
+    const below = await under(page, at);
+    expect(below.x).toBeCloseTo(5, 1);
+    expect(below.y).toBeCloseTo(3, 1);
+  });
+
+  test('a drag with Shift stretches one axis', async ({ page, appUrl }) => {
+    await openLab(page, appUrl);
+    const at = await spot(page, 4, -3);
+    const mouse = await place(page, 4, -3);
+    await page.keyboard.down('Shift');
+    await page.mouse.move(mouse.x, mouse.y);
+    await page.mouse.down();
+    await page.mouse.move(mouse.x + 10, mouse.y + 1);
+    await page.mouse.move(mouse.x + 80, mouse.y + 3, { steps: 4 });
+    await page.mouse.up();
+    await page.keyboard.up('Shift');
+    await settled(page);
+    const view = await viewOf(page);
+    expect(view.xMax - view.xMin).toBeCloseTo(20 / Math.exp(80 / 160), 6);
+    expect(view.yMin).toBeCloseTo(HOME.yMin, 9);
+    expect(view.yMax).toBeCloseTo(HOME.yMax, 9);
+    expect((await under(page, at)).x).toBeCloseTo(4, 1);
+  });
+
+  test('a press on a curve chooses it and follows it with a point and its coordinates', async ({ page, appUrl, shot }) => {
+    await openLab(page, appUrl);
+    const before = await picture(page);
+    const from = await place(page, -2.5, 3.25);
+    await page.mouse.move(from.x, from.y);
+    await expect(canvas(page)).toHaveAttribute('data-hand', 'point');
+    await page.mouse.down();
+    await expect(state(page)).toContainText('Chosen: row-1');
+    const to = await place(page, -2, 2);
+    await page.mouse.move(to.x, to.y, { steps: 5 });
+    await expect.poll(() => picture(page)).not.toBe(before);
+    await shot('traced', page.locator('.GraphSurface'));
+    await page.mouse.up();
+    // The point is on the curve above the pointer: x^2 - 3 at -2 is 1. The view did not move.
+    await expect(live(page)).toHaveText('x^2-3: (−2, 1)');
+    await expect(state(page)).toContainText('View: none');
+    await expect(home(page)).toHaveCount(0);
+    // A click where nothing is takes the point away; the curve stays chosen, with its dots.
+    const empty = await place(page, -7.5, 3.5);
+    await page.mouse.click(empty.x, empty.y);
+    await expect(state(page)).toContainText('Chosen: row-1');
+    expect(await inked(page, Math.sqrt(3), 0, LIGHT[0]!, 3)).toBeGreaterThan(20);
+  });
+
+  test('a click on a dot shows its coordinates and a second click hides them', async ({ page, appUrl, shot }) => {
+    await openLab(page, appUrl, 'preset=start&size=720x420&chosen=1');
+    const before = await picture(page);
+    const root = await place(page, Math.sqrt(3), 0);
+    await page.mouse.click(root.x, root.y);
+    await expect(live(page)).toHaveText('Root of x^2-3: (1.73205080757, 0)');
+    await expect.poll(() => picture(page)).not.toBe(before);
+    const shown = await picture(page);
+    await shot('label', page.locator('.GraphSurface'));
+    // Another dot: both labels are there.
+    const low = await place(page, 0, -3);
+    await page.mouse.click(low.x, low.y);
+    await expect(live(page)).toHaveText('Minimum of x^2-3: (0, −3)');
+    await shot('two-labels', page.locator('.GraphSurface'));
+    await page.waitForTimeout(400);
+    await page.mouse.click(low.x, low.y);
+    await page.mouse.move(root.x + 200, root.y - 150);
+    await expect.poll(() => picture(page)).toBe(shown);
+    await page.waitForTimeout(400);
+    await page.mouse.click(root.x, root.y);
+    await page.mouse.move(root.x + 200, root.y - 150);
+    await expect.poll(() => picture(page)).toBe(before);
+    await expect(state(page)).toContainText('View: none');
+  });
+});
+
+test.describe('fingers', () => {
+  test('two fingers pinch about the point between them; one lifts and lands again without a jump', async ({ page, appUrl }) => {
+    await openLab(page, appUrl);
+    await finger(page, 'pointerdown', 11, 300, 210);
+    await finger(page, 'pointerdown', 12, 420, 210);
+    await slide(page, 11, { x: 300, y: 210 }, { x: 240, y: 210 });
+    await slide(page, 12, { x: 420, y: 210 }, { x: 480, y: 210 });
+    // Twice as far apart, about the middle of the picture: twice as large.
+    await finger(page, 'pointerup', 12, 480, 210);
+    await slide(page, 11, { x: 240, y: 210 }, { x: 270, y: 230 });
+    // The finger that stayed drags on from where the picture was: 30 right and 20 down at 72 pixels a unit.
+    await finger(page, 'pointerdown', 12, 500, 100);
+    await page.waitForTimeout(80);
+    await finger(page, 'pointerup', 12, 500, 100);
+    await page.waitForTimeout(80);
+    await finger(page, 'pointerup', 11, 270, 230);
+    await settled(page);
+    expectView(await viewOf(page), { xMin: -5 - 30 / 72, xMax: 5 - 30 / 72, yMin: -HOME.yMax / 2 + 20 / 72, yMax: HOME.yMax / 2 + 20 / 72 }, 6);
+  });
+
+  test('a pinch moves and scales with the fingers', async ({ page, appUrl, shot }) => {
+    await openLab(page, appUrl);
+    // The fingers are on (-2, 1) and (2, 1) and go to where (-4, 3) and (4, 3) were: half the size, about the point between them, moved up.
+    const a = await spot(page, -2, 1), b = await spot(page, 2, 1);
+    const c = await spot(page, -1, 2), d = await spot(page, 3, 2);
+    await finger(page, 'pointerdown', 11, a.x, a.y);
+    await finger(page, 'pointerdown', 12, b.x, b.y);
+    for (let step = 1; step <= 6; step += 1) {
+      await finger(page, 'pointermove', 11, a.x + (c.x - a.x) * step / 6, a.y + (c.y - a.y) * step / 6);
+      await finger(page, 'pointermove', 12, b.x + (d.x - b.x) * step / 6, b.y + (d.y - b.y) * step / 6);
+    }
+    await shot('pinched', page.locator('.GraphSurface'));
+    await page.waitForTimeout(80);
+    await finger(page, 'pointerup', 12, d.x, d.y);
+    await finger(page, 'pointerup', 11, c.x, c.y);
+    await settled(page);
+    // Each finger still has its point under it.
+    const first = await under(page, c), second = await under(page, d);
+    expect(first.x).toBeCloseTo(-2, 6);
+    expect(first.y).toBeCloseTo(1, 6);
+    expect(second.x).toBeCloseTo(2, 6);
+    expect(second.y).toBeCloseTo(1, 6);
+  });
+
+  test('a finger on a curve follows it; elsewhere it moves the picture, and a swipe throws it', async ({ page, appUrl, shot }) => {
+    await openLab(page, appUrl);
+    const from = await spot(page, -2.5, 3.25), to = await spot(page, -2, 2);
+    await finger(page, 'pointerdown', 11, from.x + 9, from.y);
+    await expect(state(page)).toContainText('Chosen: row-1');
+    await slide(page, 11, from, to);
+    await shot('finger-trace', page.locator('.GraphSurface'));
+    await finger(page, 'pointerup', 11, to.x, to.y);
+    await expect(live(page)).toHaveText('x^2-3: (−2, 1)');
+    await expect(state(page)).toContainText('View: none');
+
+    // Elsewhere: the picture goes with the finger, by what it moved after it began to move.
+    await finger(page, 'pointerdown', 11, 100, 60);
+    await finger(page, 'pointermove', 11, 110, 60);
+    await slide(page, 11, { x: 110, y: 60 }, { x: 190, y: 100 });
+    await page.waitForTimeout(80);
+    await finger(page, 'pointerup', 11, 190, 100);
+    await settled(page);
+    expectView(await viewOf(page), { xMin: -10 - 80 / 36, xMax: 10 - 80 / 36, yMin: HOME.yMin + 40 / 36, yMax: HOME.yMax + 40 / 36 }, 6);
+
+    await finger(page, 'pointerdown', 11, 600, 60);
+    await slide(page, 11, { x: 600, y: 60 }, { x: 440, y: 60 }, 8, 8);
+    await finger(page, 'pointerup', 11, 440, 60);
+    await settled(page);
+    // 160 pixels with the finger, less the few before it counted as a move; then on by itself.
+    expect((( await viewOf(page)).xMin + 10 + 80 / 36) * 36).toBeGreaterThan(175);
+  });
+
+  test('a finger that begins on a dot and moves follows the curve; a tap on the dot shows its coordinates', async ({ page, appUrl }) => {
+    await openLab(page, appUrl, 'preset=start&size=720x420&chosen=1');
+    const root = await spot(page, Math.sqrt(3), 0), to = await spot(page, 2.5, 0);
+    await finger(page, 'pointerdown', 11, root.x + 5, root.y + 8);
+    await slide(page, 11, { x: root.x + 5, y: root.y + 8 }, to);
+    await finger(page, 'pointerup', 11, to.x, to.y);
+    await expect(live(page)).toHaveText('x^2-3: (2.5, 3.25)');
+    await expect(state(page)).toContainText('View: none');
+    await page.waitForTimeout(400);
+    await finger(page, 'pointerdown', 11, root.x + 5, root.y + 8);
+    await finger(page, 'pointerup', 11, root.x + 5, root.y + 8);
+    await expect(live(page)).toHaveText('Root of x^2-3: (1.73205080757, 0)');
+  });
+
+  test('a double tap zooms in at the finger', async ({ page, appUrl }) => {
+    await openLab(page, appUrl);
+    const at = await spot(page, 5, 3);
+    for (let tap = 0; tap < 2; tap += 1) {
+      await finger(page, 'pointerdown', 11, at.x, at.y);
+      await finger(page, 'pointerup', 11, at.x, at.y);
+      await page.waitForTimeout(60);
+    }
+    await settled(page);
+    const view = await viewOf(page);
+    expect(view.xMax - view.xMin).toBeCloseTo(10, 6);
+    expect((await under(page, at)).x).toBeCloseTo(5, 6);
+  });
+
+  test('a touch that is taken away by the system leaves the picture where it is', async ({ page, appUrl }) => {
+    await openLab(page, appUrl);
+    await finger(page, 'pointerdown', 11, 100, 60);
+    await slide(page, 11, { x: 100, y: 60 }, { x: 180, y: 60 }, 8, 8);
+    await finger(page, 'pointercancel', 11, 180, 60);
+    await settled(page);
+    // Moved as far as the finger went, and not thrown on.
+    expect(((await viewOf(page)).xMin + 10) * -36).toBeLessThanOrEqual(80);
+  });
+});
+
+test.describe('on a phone', () => {
+  test.use({ viewport: { width: 412, height: 700 }, deviceScaleFactor: 2.625 });
+
+  test('is sharp at the ratio of a phone, and a touch that begins at the edge of the screen is the system\'s', async ({ page, appUrl, shot }) => {
+    await openLab(page, appUrl, 'preset=start&look=phone&chosen=1');
+    const box = (await canvas(page).boundingBox())!;
+    const pixels = await canvas(page).evaluate(element => [(element as HTMLCanvasElement).width, (element as HTMLCanvasElement).height]);
+    expect(Math.abs(pixels[0]! - box.width * 2.625)).toBeLessThanOrEqual(1);
+    expect(Math.abs(pixels[1]! - box.height * 2.625)).toBeLessThanOrEqual(1);
+    await shot('phone', page.locator('.GraphSurface'));
+    const before = await viewOf(page);
+    // 16 pixels from the left edge of the window: inside the graph, and left alone.
+    await finger(page, 'pointerdown', 11, 16 - box.x, 200);
+    await slide(page, 11, { x: 16 - box.x, y: 200 }, { x: 140, y: 200 });
+    await finger(page, 'pointerup', 11, 140, 200);
+    await settled(page);
+    expect(await viewOf(page)).toEqual(before);
+    await expect(home(page)).toHaveCount(0);
+    // The same swipe from a little further in moves it.
+    await finger(page, 'pointerdown', 11, 40, 200);
+    await slide(page, 11, { x: 40, y: 200 }, { x: 140, y: 200 });
+    await page.waitForTimeout(80);
+    await finger(page, 'pointerup', 11, 140, 200);
+    await settled(page);
+    expect((await viewOf(page)).xMin).toBeLessThan(before.xMin - 3);
+    await expect(home(page)).toBeVisible();
+    // Home is large enough for a finger.
+    const target = (await home(page).boundingBox())!;
+    expect(Math.min(target.width, target.height)).toBeGreaterThan(35.5);
+    await shot('phone-moved', page.locator('.GraphSurface'));
+  });
+});
+
+test.describe('the keyboard and a screen reader', () => {
+  test('arrows move, + and - zoom, 0 goes home, and the view is said', async ({ page, appUrl }) => {
+    await openLab(page, appUrl);
+    await canvas(page).focus();
+    await page.keyboard.press('ArrowRight');
+    await settled(page);
+    expectView(await viewOf(page), { ...HOME, xMin: -8, xMax: 12 }, 6);
+    await expect(canvas(page)).toHaveAttribute('aria-label', 'Graph of x^2-3, sin(x). x from −8 to 12, y from −5.83 to 5.83.');
+    await expect(live(page)).toHaveText('x from −8 to 12, y from −5.83 to 5.83.');
+    await page.keyboard.press('ArrowUp');
+    await settled(page);
+    expect((await viewOf(page)).yMax).toBeCloseTo(HOME.yMax * 1.2, 6);
+    await page.keyboard.press('ArrowLeft');
+    await page.keyboard.press('ArrowDown');
+    await settled(page);
+    expectView(await viewOf(page), HOME, 6);
+    await expect(home(page)).toHaveCount(0);
+    await page.keyboard.press('+');
+    await settled(page);
+    expectView(await viewOf(page), { xMin: -10 / 1.5, xMax: 10 / 1.5, yMin: HOME.yMin / 1.5, yMax: HOME.yMax / 1.5 }, 6);
+    await expect(home(page)).toBeVisible();
+    await page.keyboard.press('-');
+    await page.keyboard.press('-');
+    await settled(page);
+    expectView(await viewOf(page), { xMin: -15, xMax: 15, yMin: HOME.yMin * 1.5, yMax: HOME.yMax * 1.5 }, 6);
+    await page.keyboard.press('0');
+    await settled(page);
+    expectView(await viewOf(page), HOME, 9);
+    await expect(state(page)).toContainText('View: none');
+    // The keys still go to the graph after Home was pressed with the pointer.
+    await page.keyboard.press('ArrowRight');
+    await settled(page);
+    await home(page).click();
+    await settled(page);
+    await page.keyboard.press('ArrowLeft');
+    await settled(page);
+    expectView(await viewOf(page), { ...HOME, xMin: -12, xMax: 8 }, 6);
+  });
+
+  test('n and Tab go through the points of the chosen curve, and Tab goes on after the last', async ({ page, appUrl, shot }) => {
+    await openLab(page, appUrl, 'preset=start&size=720x420&chosen=1');
+    const before = await picture(page);
+    await canvas(page).focus();
+    await page.keyboard.press('n');
+    await expect(live(page)).toHaveText('Root of x^2-3: (−1.73205080757, 0)');
+    await page.keyboard.press('n');
+    await expect(live(page)).toHaveText(/^Intersection of x\^2-3 and sin\(x\): \(−1\.4\d+, −0\.9\d+\)$/);
+    await page.keyboard.press('n');
+    await expect(live(page)).toHaveText('Minimum of x^2-3: (0, −3)');
+    await shot('keyed-point', page.locator('.GraphSurface'));
+    await page.keyboard.press('p');
+    await expect(live(page)).toHaveText(/^Intersection/);
+    await page.keyboard.press('Escape');
+    await expect.poll(() => picture(page)).toBe(before);
+    for (const wanted of [/^Root of x\^2-3: \(−1\.73/, /^Intersection/, /^Minimum/, /^Root of x\^2-3: \(1\.73/, /^Intersection of x\^2-3 and sin\(x\): \(1\.9/]) {
+      await page.keyboard.press('Tab');
+      await expect(live(page)).toHaveText(wanted);
+      await expect(canvas(page)).toBeFocused();
+    }
+    await page.keyboard.press('Tab');
+    await expect(canvas(page)).not.toBeFocused();
+    await expect.poll(() => picture(page)).toBe(before);
+  });
+});
+
+test.describe('a new size', () => {
+  test('keeps the middle and the scales, and the picture stays sharp', async ({ page, appUrl, shot }) => {
+    await openLab(page, appUrl);
+    await canvas(page).focus();
+    await page.keyboard.press('ArrowRight');
+    await settled(page);
+    await page.locator('#lab-size').selectOption('412x300');
+    await expect.poll(() => canvas(page).evaluate(element => (element as HTMLCanvasElement).width)).toBe(412);
+    await settled(page);
+    expect(await canvas(page).evaluate(element => (element as HTMLCanvasElement).height)).toBe(300);
+    // The middle (2, 0) and 36 pixels a unit stay.
+    const half = 412 / 36 / 2, tall = 300 / 36 / 2;
+    expectView(await viewOf(page), { xMin: 2 - half, xMax: 2 + half, yMin: -tall, yMax: tall }, 6);
+    await expect(state(page)).toContainText('"xMin":-3.7222');
+    expect(await inked(page, 2, 1, LIGHT[0]!)).toBeGreaterThan(4);
+    await shot('smaller', page.locator('.GraphSurface'));
+    // At home it stays at home: x from -10 to 10 at any size.
+    await page.keyboard.press('0');
+    await settled(page);
+    await page.locator('#lab-size').selectOption('300x520');
+    await expect.poll(() => canvas(page).evaluate(element => (element as HTMLCanvasElement).width)).toBe(300);
+    await settled(page);
+    expectView(await viewOf(page), { xMin: -10, xMax: 10, yMin: -10 * 520 / 300, yMax: 10 * 520 / 300 }, 6);
+    await expect(state(page)).toContainText('View: none');
+    expect(await inked(page, 2, 1, LIGHT[0]!)).toBeGreaterThan(4);
+  });
+
+  test('follows the window when its box does', async ({ page, appUrl }) => {
+    await openLab(page, appUrl, 'preset=start');
+    const before = (await canvas(page).boundingBox())!;
+    await page.setViewportSize({ width: 700, height: 600 });
+    await expect.poll(async () => (await canvas(page).boundingBox())!.width).toBeLessThan(before.width);
+    const box = (await canvas(page).boundingBox())!;
+    await expect.poll(() => canvas(page).evaluate(element => (element as HTMLCanvasElement).width)).toBe(Math.round(box.width));
+    await settled(page);
+    const view = await viewOf(page);
+    expect(view.xMin).toBe(-10);
+    expect((view.xMax - view.xMin) / box.width).toBeCloseTo((view.yMax - view.yMin) / box.height, 6);
+    expect(await inked(page, 2, 1, LIGHT[0]!)).toBeGreaterThan(4);
+  });
+});
+
+test.describe('ten rows, three of them heavy', () => {
+  test('are all drawn, and the picture keeps up with a drag', async ({ page, appUrl, shot }, testInfo) => {
+    test.slow();
+    await openLab(page, appUrl, 'preset=ten&size=720x420');
+    await expect(canvas(page)).toHaveAttribute('data-drawn', 'row-1 row-2 row-3 row-4 row-5 row-6 row-7 row-8 row-9 row-10');
+    await shot('ten', page.locator('.GraphSurface'));
+    await page.evaluate(() => {
+      const frames: number[] = [];
+      (window as unknown as { frames: number[] }).frames = frames;
+      let last = 0;
+      const tick = (time: number): void => { if (last) frames.push(time - last); last = time; requestAnimationFrame(tick); };
+      requestAnimationFrame(tick);
+    });
+    // (-9.5, -5.5) is on none of the ten.
+    const from = await place(page, -9.5, -5.5);
+    await page.mouse.move(from.x, from.y);
+    await page.mouse.down();
+    for (let step = 1; step <= 60; step += 1) {
+      await page.mouse.move(from.x + step * 4, from.y - Math.abs(Math.sin(step / 6)) * 30);
+      await page.waitForTimeout(12);
+    }
+    await page.waitForTimeout(80);
+    await page.mouse.up();
+    const frames = (await page.evaluate(() => (window as unknown as { frames: number[] }).frames)).sort((a, b) => a - b);
+    const middle = frames[Math.floor(frames.length / 2)]!, most = frames[Math.floor(frames.length * 0.95)]!;
+    const numbers = `${frames.length} frames, median ${middle.toFixed(1)} ms, 95% under ${most.toFixed(1)} ms, longest ${frames[frames.length - 1]!.toFixed(1)} ms, ${frames.filter(frame => frame > 20).length} over 20 ms`;
+    testInfo.annotations.push({ type: 'frames', description: numbers });
+    // Kept beside the pictures of the run: `<out>/frames/<project>.txt`.
+    mkdirSync(join(outDir(), 'frames'), { recursive: true });
+    writeFileSync(join(outDir(), 'frames', `${testInfo.project.name}.txt`), `${numbers}\n`);
+    // The machine that runs the tests is shared and slow; a frame every other tick of the screen is the least it must keep.
+    expect(middle).toBeLessThan(34);
+    await settled(page);
+    await expect(canvas(page)).toHaveAttribute('data-drawn', 'row-1 row-2 row-3 row-4 row-5 row-6 row-7 row-8 row-9 row-10');
+    expect((HOME.xMin - (await viewOf(page)).xMin) * 36).toBeCloseTo(240 - 4, 0);
+  });
+});
+
+test.describe('what the caller asks', () => {
+  test('Home goes to the view that was given', async ({ page, appUrl }) => {
+    await openLab(page, appUrl, 'preset=start&size=720x420&home=-4,4,-2,3');
+    const given: View = { xMin: -4, xMax: 4, yMin: -2, yMax: 3 };
+    expect(await viewOf(page)).toEqual(given);
+    await expect(home(page)).toHaveCount(0);
+    await canvas(page).focus();
+    await page.keyboard.press('-');
+    await settled(page);
+    await expect(home(page)).toBeVisible();
+    await home(page).click();
+    await settled(page);
+    expectView(await viewOf(page), given, 9);
+    await expect(home(page)).toHaveCount(0);
+    await page.keyboard.press('ArrowUp');
+    await settled(page);
+    await page.locator('#lab-home').click();
+    await settled(page);
+    expectView(await viewOf(page), given, 9);
+  });
+
+  test('the view is fitted to the points of a table', async ({ page, appUrl, shot }) => {
+    await openLab(page, appUrl, 'preset=table&size=720x420');
+    await page.locator('#lab-fit').click();
+    await settled(page);
+    const view = await viewOf(page);
+    expect(view.xMin).toBeLessThan(-6);
+    expect(view.xMin).toBeGreaterThan(-9);
+    expect(view.xMax).toBeGreaterThan(7);
+    expect(view.xMax).toBeLessThan(10);
+    expect(view.yMin).toBeLessThan(-4.1);
+    expect(view.yMax).toBeGreaterThan(7.6);
+    await expect(home(page)).toBeVisible();
+    expect(await inked(page, 7, 7.6, LIGHT[1]!, 2)).toBeGreaterThan(8);
+    await shot('fitted', page.locator('.GraphSurface'));
+  });
+
+  test('a row that is hidden leaves the picture and what is said of it', async ({ page, appUrl }) => {
+    await openLab(page, appUrl);
+    await page.getByRole('button', { name: 'Show row 2' }).click();
+    await settled(page);
+    await expect(canvas(page)).toHaveAttribute('data-drawn', 'row-1');
+    expect(await inked(page, Math.PI / 2, 1, LIGHT[1]!, 7)).toBe(0);
+    await expect(canvas(page)).toHaveAttribute('aria-label', 'Graph of x^2-3. x from −10 to 10, y from −5.83 to 5.83.');
+    await page.getByRole('button', { name: 'Show row 2' }).click();
+    await settled(page);
+    expect(await inked(page, Math.PI / 2, 1, LIGHT[1]!, 7)).toBeGreaterThan(4);
+  });
+
+  test('a curve follows the number it is made of', async ({ page, appUrl }) => {
+    await openLab(page, appUrl, 'preset=slider&size=720x420');
+    // a x + b with a = 1 and b = -2 goes through (2, 0); with a = 2, through (2, 2).
+    expect(await inked(page, 2, 0, LIGHT[2]!, 7)).toBeGreaterThan(2);
+    await page.getByLabel('a', { exact: true }).fill('2');
+    await settled(page);
+    expect(await inked(page, 2, 2, LIGHT[2]!, 7)).toBeGreaterThan(2);
+    expect(await inked(page, 2.6, 0.6, LIGHT[2]!, 5)).toBe(0);
+  });
+
+  test('nothing to draw: an empty graph with its grid, which still moves', async ({ page, appUrl, shot }) => {
+    await openLab(page, appUrl, 'preset=empty&size=720x420&always');
+    await expect(canvas(page)).toHaveAttribute('aria-label', 'Empty graph. x from −10 to 10, y from −5.83 to 5.83.');
+    await canvas(page).focus();
+    await page.keyboard.press('n');
+    await expect(live(page)).toHaveText('No points here.');
+    await page.keyboard.press('ArrowLeft');
+    await settled(page);
+    expectView(await viewOf(page), { ...HOME, xMin: -12, xMax: 8 }, 6);
+    await shot('empty', page.locator('.GraphSurface'));
+  });
+});

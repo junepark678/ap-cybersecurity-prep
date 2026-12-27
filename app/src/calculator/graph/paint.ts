@@ -427,8 +427,9 @@ const overlap = (a: Box, b: Box): number =>
   Math.max(0, Math.min(a.left + a.width, b.left + b.width) - Math.max(a.left, b.left)) * Math.max(0, Math.min(a.top + a.height, b.top + b.height) - Math.max(a.top, b.top));
 
 /**
- * Where the labels go: beside their points, inside the picture, and not on each other. Each label tries the places
- * around its point in turn and takes the first that touches nothing; when none is free, the one that covers least.
+ * Where the labels go: beside their points, inside the picture, and never on each other. Each label tries the places
+ * around its point in turn and takes the one that covers least of the dots of the picture; when a label that is there
+ * already is in the way of all of them, it looks further up and down, and when the picture is full it is left out.
  * Exported for its test.
  */
 export function placeLabels(
@@ -438,24 +439,37 @@ export function placeLabels(
   const placed: Box[] = [];
   return items.map(item => {
     if (item.x < 0 || item.x > width || item.y < 0 || item.y > height) return null;
-    // The other dots of the picture stay in sight where a label has the choice.
-    const others: Box[] = dots.filter(dot => Math.abs(dot.x - item.x) > 1 || Math.abs(dot.y - item.y) > 1).map(dot => ({ left: dot.x - 6, top: dot.y - 6, width: 12, height: 12 }));
     const near = 10, far = item.lift ? 44 : near;
     const spots: (readonly [number, number])[] = item.lift
       ? [[-item.width / 2, -far - item.height], [far, -item.height / 2], [-far - item.width, -item.height / 2], [-item.width / 2, far]]
-      : [[near, -near - item.height], [-near - item.width, -near - item.height], [near, near], [-near - item.width, near], [-item.width / 2, -near - item.height - 4], [-item.width / 2, near + 4]];
-    // The point itself counts as taken, so that a label pushed in from the edge does not land on its own dot.
-    const dot: Box = { left: item.x - 7, top: item.y - 7, width: 14, height: 14 };
+      : [[near, -near - item.height], [near, near], [-near - item.width, -near - item.height], [-near - item.width, near], [-item.width / 2, -near - item.height - 4], [-item.width / 2, near + 4]];
+    // The point itself counts as taken, so that a label pushed in from the edge does not land on its own dot; the
+    // other dots of the picture stay in sight where there is a choice.
+    const marks: Box[] = [{ left: item.x - 7, top: item.y - 7, width: 14, height: 14 }];
+    for (const dot of dots) if (Math.abs(dot.x - item.x) > 1 || Math.abs(dot.y - item.y) > 1) marks.push({ left: dot.x - 6, top: dot.y - 6, width: 12, height: 12 });
+    const at = (dx: number, dy: number): Box => ({
+      left: clamp(item.x + dx, 4, Math.max(4, width - item.width - 4)), top: clamp(item.y + dy, 4, Math.max(4, height - item.height - 4)),
+      width: item.width, height: item.height
+    });
+    const free = (box: Box): boolean => placed.every(other => overlap(box, other) === 0);
     let best: Box | null = null;
     let least = Infinity;
     for (const [dx, dy] of spots) {
-      const box: Box = {
-        left: clamp(item.x + dx, 4, Math.max(4, width - item.width - 4)), top: clamp(item.y + dy, 4, Math.max(4, height - item.height - 4)),
-        width: item.width, height: item.height
-      };
-      const covered = [...placed, ...others].reduce((sum, other) => sum + overlap(box, other), 0) + overlap(box, dot);
+      const box = at(dx, dy);
+      if (!free(box)) continue;
+      const covered = marks.reduce((sum, mark) => sum + overlap(box, mark), 0);
       if (covered < least) { best = box; least = covered; }
       if (covered === 0) break;
+    }
+    // Further up and down, to the right, to the left and in the middle, until a free place is found.
+    const rise = item.height + 4;
+    for (let step = 1; !best && step * rise < height; step += 1) {
+      for (const dy of [-step * rise - item.height / 2, step * rise - item.height / 2]) {
+        for (const dx of [near, -near - item.width, -item.width / 2]) {
+          const box = at(dx, dy);
+          if (!best && free(box) && overlap(box, marks[0]!) === 0) best = box;
+        }
+      }
     }
     if (best) placed.push(best);
     return best;

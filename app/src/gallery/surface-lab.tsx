@@ -13,7 +13,7 @@ import { surfaceLab } from './surface-lab-data';
  * what is shown of it before the workspace is there.
  *
  * `?preset=<name>` picks the rows (or `?rows=<row>;<row>` gives them), `?size=<width>x<height>` the box (none: it fills the page and can be dragged larger
- * and smaller), `?theme=dark`, `?look=phone`, `?angle=degrees`, `?chosen=<row number>` and `?view=<xMin>,<xMax>,<yMin>,<yMax>`.
+ * and smaller), `?theme=dark`, `?look=phone`, `?angle=degrees`, `?chosen=<row number>`, `?view=<xMin>,<xMax>,<yMin>,<yMax>` and `?home=` likewise for where Home goes.
  */
 const params = new URLSearchParams(location.search);
 const PLAIN_FIELD = { autoComplete: 'off', spellCheck: false, autoCapitalize: 'off' } as const;
@@ -24,10 +24,11 @@ interface Row { readonly id: string; readonly text: string; readonly visible: bo
 
 const rowsOf = (preset: string): Row[] => (params.get('rows')?.split(';') ?? surfaceLab.presets[preset] ?? surfaceLab.presets.start!).map((text, index) => ({ id: `row-${index + 1}`, text, visible: true }));
 
-function startView(): Viewport | null {
-  const parts = params.get('view')?.split(',').map(Number);
+function viewOf(name: string): Viewport | null {
+  const parts = params.get(name)?.split(',').map(Number);
   return parts?.length === 4 && parts.every(Number.isFinite) ? { xMin: parts[0]!, xMax: parts[1]!, yMin: parts[2]!, yMax: parts[3]! } : null;
 }
+const HOME = viewOf('home');
 
 function Lab() {
   const [preset, setPreset] = useState(params.get('preset') ?? 'start');
@@ -36,7 +37,7 @@ function Lab() {
   const [theme, setTheme] = useState<GraphTheme>(params.get('theme') === 'dark' ? 'dark' : 'light');
   const [phone, setPhone] = useState(params.get('look') === 'phone');
   const [degrees, setDegrees] = useState(params.get('angle') === 'degrees');
-  const [view, setView] = useState<Viewport | null>(startView);
+  const [view, setView] = useState<Viewport | null>(() => viewOf('view') ?? HOME);
   const [chosen, setChosen] = useState<string | null>(params.has('chosen') ? `row-${params.get('chosen')}` : null);
   const handle = useRef<GraphHandle>(null);
   const box = useRef<HTMLDivElement>(null);
@@ -96,7 +97,7 @@ function Lab() {
         <li><button type="button" class="SurfaceLab__button" id="lab-add" onClick={() => setRows(list => [...list, { id: `row-${list.length + 1}`, text: '', visible: true }])}>{labText.add}</button></li>
       </ul>
       <div class={`SurfaceLab__box${size ? '' : ' SurfaceLab__box--free'}`} ref={box} id="lab-box">
-        {(drawn.size > 0 || points.length > 0 || params.has('always')) && <GraphSurface ref={handle} rows={graphRows} points={points} angle={angle} view={view} onView={setView}
+        {(drawn.size > 0 || points.length > 0 || params.has('always')) && <GraphSurface ref={handle} rows={graphRows} points={points} angle={angle} view={view} onView={setView} home={HOME}
           chosen={chosen} onChoose={setChosen} theme={theme} />}
       </div>
     </div>
