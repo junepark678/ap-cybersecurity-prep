@@ -1,0 +1,140 @@
+// @vitest-environment jsdom
+// What keeps an answer with its question on the phone (#706), over the real engine and a store that can be slow, full
+// or closed by the system: a check goes to the question it was made for, what was entered stays until it is saved, the
+// question page comes back as it was after the app was killed, and the time of a question is the time it was on screen.
+import { readdirSync, readFileSync } from 'node:fs';
+import { resolve } from 'node:path';
+import { runInNewContext } from 'node:vm';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { fakeDeviceHost, fakePrivateStore, fakeSyncFolder } from '../../trainer/fakes';
+import type { TrainerIndex, TrainerItem, TrainerPack } from '../../trainer/types';
+import { openBackend } from '../trainer-host';
+import type { Intent, Parts, PhonePage, Signal, Snapshot } from './contract';
+import { mountPhone } from './host';
+
+const compiled = resolve(import.meta.dirname, '../../../e2e/fixtures/trainer/compiled');
+const registry: Record<string, unknown> = {};
+const load = (file: string) => { runInNewContext(readFileSync(resolve(compiled, file), 'utf8'), { self: { APCY_DATA: registry } }); };
+load('index.js');
+for (const file of readdirSync(resolve(compiled, 'packs'))) if (file.endsWith('.js')) load(`packs/${file}`);
+const index = registry['trainer/index'] as TrainerIndex;
+const packs = Object.entries(registry).filter(([name]) => name !== 'trainer/index').map(([, pack]) => pack as TrainerPack);
+const loader = { index: async () => index, pack: async (skill: string) => packs.find(pack => pack.id === index.packs.find(({ skills }) => skills.includes(skill))!.id)! };
+const itemOf = (id: string): TrainerItem => packs.flatMap(pack => pack.items).find(item => item.id === id)!;
+/** The right option of a question with choices. */
+const rightOf = (id: string): string => { const { answer } = itemOf(id); return answer.kind === 'choice' ? answer.options.find(option => option.correct)!.id : ''; };
+
+const SKILL = 'cy-3-4', OTHER = 'cy-1-1';
+type Told = { [Name in keyof Parts]?: Parts[Name] | null };
+
+/** The phone's own storage. It outlives the app, as on the device. */
+const device = () => {
+  const store = fakePrivateStore(), folder = fakeSyncFolder(() => '');
+  folder.setState('off');
+  return { store, folder, device: fakeDeviceHost({ name: 'Phone', platform: 'android' }) };
+};
+type Device = ReturnType<typeof device>;
+
+let now = 0;
+/** Long enough for what the engine does in turn to be done. */
+const settle = (ms = 15) => new Promise(done => { setTimeout(done, ms); });
+
+/** The app started on `native` with `page` on screen, as the phone starts it, also after the system has closed it. */
+async function phone(native: Device = device(), page: PhonePage = 'onboarding') {
+  const backend = await openBackend(loader, native, localStorage);
+  const parts: Told = {}, signals: Signal[] = [];
+  const root = document.body.appendChild(document.createElement('div'));
+  let serial = 1;
+  mountPhone(root, {
+    hello: () => JSON.stringify([JSON.stringify({ type: 'at', page, skill: null, serial })]),
+    snapshot: message => { Object.assign(parts, (JSON.parse(message) as Snapshot).parts); },
+    signal: message => { signals.push(JSON.parse(message) as Signal); },
+  }, async () => backend);
+  const send = (intent: Intent) => { window.phoneEngine!.receive(JSON.stringify(intent)); };
+  const at = (to: PhonePage, skill: string | null = null) => { send({ type: 'at', page: to, skill, serial: ++serial }); };
+  const log = (type: string) => backend.log.lines().filter(line => line.type === type).map(({ raw }) => JSON.parse(raw) as Record<string, unknown>);
+  await vi.waitFor(() => { expect(parts.practice).toBeTruthy(); });
+  /** Holds the next write to the store until `release` is called, as slow storage does. */
+  const slow = () => {
+    let release = () => {};
+    const held = new Promise<void>(done => { release = done; }), append = native.store.append.bind(native.store);
+    vi.spyOn(native.store, 'append').mockImplementationOnce(async (...written) => { await held; return append(...written); });
+    return () => release();
+  };
+  /** Clicks in the document, as a finger does. */
+  const tap = (selector: string) => { root.querySelector<HTMLElement>(selector)!.click(); };
+  return { native, backend, parts, signals, root, send, at, log, slow, tap, sets: backend.sets!, up: backend.next!.up.sets };
+}
+type Phone = Awaited<ReturnType<typeof phone>>;
+
+/** After the first run with two programs: Next up is on, and its first question is on the question page. */
+async function begun(placement = false) {
+  const app = await phone();
+  app.send({ type: 'begin', programs: ['cy', 'sat-rw'], exams: [], placement });
+  await vi.waitFor(() => { expect(app.signals).toContainEqual({ type: 'begun' }); });
+  app.at('question');
+  await settle();
+  return app;
+}
+/** From Practice to the page of `skill`, and to its set on the question page, as the phone sends it: the intent, then where it is. */
+async function drillOn(app: Phone, skill: string) {
+  app.at('skills');
+  app.at('skill', skill);
+  await settle();
+  app.send({ type: 'drill', skill });
+  app.at('question');
+  await vi.waitFor(() => { expect(app.sets.view()).toMatchObject({ phase: 'question', plan: { mode: 'skill', skills: [skill] } }); });
+  await settle();
+}
+/** A set on one skill is on the question page, over the question of Next up that waits. */
+async function drilling() {
+  const app = await begun();
+  app.at('practice');
+  await settle();
+  await drillOn(app, SKILL);
+  return app;
+}
+const asked = (view: ReturnType<Phone['sets']['view']>) => view.phase === 'question' || view.phase === 'checked' ? view : null!;
+
+beforeEach(() => {
+  localStorage.clear();
+  now = Date.UTC(2026, 10, 11, 10);
+  vi.spyOn(Date, 'now').mockImplementation(() => now);
+  // The figures of a question are waited for before it is shown.
+  vi.stubGlobal('Image', class { onload?: () => void; set src(_: string) { queueMicrotask(() => this.onload?.()); } });
+  vi.stubGlobal('scrollTo', () => {});
+  vi.stubGlobal('scrollBy', () => {});
+  vi.stubGlobal('matchMedia', () => ({ matches: true }));
+  Object.defineProperty(document, 'fonts', { configurable: true, value: { load: async () => [] } });
+});
+afterEach(() => { vi.restoreAllMocks(); vi.unstubAllGlobals(); document.body.replaceChildren(); });
+
+describe('an answer goes to the question it was given to', () => {
+  it('drops a check on the question that is still on screen while the set of another skill begins', async () => {
+    const app = await drilling();
+    await vi.waitFor(() => { expect(app.root.querySelector('[data-option="a"]')).toBeTruthy(); });
+    const old = asked(app.sets.view()), words = app.root.querySelector('.PhoneDoc__stem')!.textContent;
+    app.tap('[data-option="a"]');
+    await settle();
+    app.at('skill', SKILL);
+    app.at('skills');
+    app.at('skill', OTHER);
+    await settle();
+    // The end of the old set is written slowly. The phone shows the question page after 250 ms, with what it has.
+    const release = app.slow();
+    app.send({ type: 'drill', skill: OTHER });
+    app.at('question');
+    await settle(400);
+    expect(app.root.querySelector('.PhoneDoc__stem')!.textContent).toBe(words);
+    app.root.querySelector<HTMLElement>('.PhoneChoice__check')?.click();
+    app.send({ type: 'pass' });
+    await settle();
+    release();
+    await vi.waitFor(() => { expect(app.sets.view()).toMatchObject({ phase: 'question', plan: { skills: [OTHER] } }); });
+    await settle();
+    // Nothing of the old question is written, and nothing to the new one, which has no answer yet.
+    expect(app.log('answer')).toEqual([]);
+    expect(asked(app.sets.view()).pick.item).not.toBe(old.pick.item);
+    expect(app.sets.view()).toMatchObject({ phase: 'question', text: '' });
+  });
+});

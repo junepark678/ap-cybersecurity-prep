@@ -17,7 +17,7 @@ import {
 import { isFresh, levelPart, onboardingPart, placementOf } from './first-run';
 import { practicePart, questionPart, skillPart, skillRef, skillsPart, type Learner } from './parts';
 import { createProgress } from './progress';
-import { QuestionDocument, type Shown } from './Question';
+import { QuestionDocument, type Actions, type Shown } from './Question';
 import { createSettings, SETTINGS_PAGES, type Settings } from './settings';
 import { FocusDocument, isFocus, SheetDocument } from './Sheet';
 import { choiceFor, clockOf, drill, focus, focusOn, quickChecks, trapOf } from './skills';
@@ -94,7 +94,7 @@ export function mountPhone(element: HTMLElement, shell: PhoneShell, open: () => 
   let summed: { set: string; part: SummaryPart } | null = null;
   const progress = createProgress(skill => backend!.pack(skill), publish);
   /** What the document does for the menu of its page. */
-  const actions: { pass: (() => void) | null } = { pass: null };
+  const actions: Actions = { pass: null, asked: null };
   /** Settings and the pages under it (#710), once the backend is open. */
   let settings: Settings | null = null;
   // ---- The sheet and the sets of a skill's page (#708) ----
@@ -275,7 +275,8 @@ export function mountPhone(element: HTMLElement, shell: PhoneShell, open: () => 
       checks={(of, asOf) => checksNow(of, known.state, known.index, asOf, resumable)} onChecks={of => beginOwn((now, engine) => quickChecks(now, engine, of, time), true)} onRead={onRead}
       onShown={now => { readFor = now ? sheet.serial : -1; publish(); }} />, element);
     // One for each way of asking: what a question remembers of itself does not pass to the other.
-    const next = asksNext(), way = next ? 'next' : placing ? 'level' : 'set', onPage = at.page === 'question';
+    // While a set is being begun the page may still show the question before it, which then takes nothing.
+    const next = asksNext(), way = next ? 'next' : placing ? 'level' : 'set', onPage = at.page === 'question' && !starting;
     const question = <QuestionDocument key={way} sets={sets} nextUp={next ? backend!.next!.up : null} index={known.index} items={items.items} pack={pack}
       onPage={onPage} ready={ready} empty={emptyWords(known.state, known.index)} restore={scrolled} actions={actions}
       onShown={now => { shown = now; publish(); }} onSignal={signal} onLeave={() => signal({ type: 'leave' })} />;
@@ -353,6 +354,7 @@ export function mountPhone(element: HTMLElement, shell: PhoneShell, open: () => 
   async function starts(work: () => Promise<void>, again: () => void) {
     if (starting) return;
     starting = true;
+    publish();
     try {
       await work();
     } catch {
@@ -438,6 +440,7 @@ export function mountPhone(element: HTMLElement, shell: PhoneShell, open: () => 
     const known = learner();
     if (!known || !backend?.sets || starting) return;
     starting = true;
+    publish();
     try {
       if (!await work(known, backend.sets)) throw new Error('no set was started');
       // It took the place of the set that finds the level, if that was open.
@@ -485,10 +488,11 @@ export function mountPhone(element: HTMLElement, shell: PhoneShell, open: () => 
     backend!.log.append(change).then(prepare, () => fail('save', () => savePrefs(change)));
   }
 
+  /** The flag is for the question in the document. It is dropped when the set is no longer at that question. */
   function flag({ reason, on }: Extract<Intent, { type: 'flag' }>) {
-    const view = running()?.view();
-    if (view?.phase !== 'question' && view?.phase !== 'checked') return;
-    const { item, rev } = view.pick, write = () => { backend!.log.append({ type: 'flag', item, rev, reason, on }).catch(() => fail('save', write)); };
+    const named = actions.asked?.();
+    if (!named) return;
+    const write = () => { backend!.log.append({ type: 'flag', ...named, reason, on }).catch(() => fail('save', write)); };
     write();
   }
 

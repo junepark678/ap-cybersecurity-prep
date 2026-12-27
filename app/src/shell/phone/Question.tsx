@@ -27,6 +27,14 @@ export interface Shown {
   settled: boolean;
 }
 
+/** What the menu of the question page asks of the document. */
+export interface Actions {
+  /** "I don't know." */
+  pass: (() => void) | null;
+  /** The question in the document, while its set is still at it. */
+  asked: (() => { item: string; rev: number } | null) | null;
+}
+
 export interface QuestionDocumentProps {
   sets: SetController;
   /** Next up is the length: one question follows another, and no set is seen. */
@@ -42,8 +50,8 @@ export interface QuestionDocumentProps {
   empty: string;
   /** Where this question stood before a sheet was read over it. */
   restore: { key: string; top: number } | null;
-  /** The document fills in what the menu of its page does. */
-  actions: { pass: (() => void) | null };
+  /** The document fills in what the menu of its page does, and names the question that a flag is meant for. */
+  actions: Actions;
   onShown: (shown: Shown) => void;
   onSignal: (signal: Signal) => void;
   /** The page has nothing left to show. */
@@ -159,6 +167,14 @@ function Asked({ name, view, ending, moved, sets, nextUp, items, onPage, restore
   }, [gone]);
   /** The answer was given on this page, and not found on it when the app came back. */
   const asked = useRef(view.phase === 'question');
+  /**
+   * The set is still at the question that this was drawn from. The page stays for a moment when another set begins, and
+   * what is done on it then is meant for this question and for no other.
+   */
+  const here = (): boolean => {
+    const now = sets.view();
+    return (now.phase === 'question' || now.phase === 'checked') && now.plan.set === plan.set && now.n === view.n && now.pick.item === pick.item;
+  };
 
   useLayoutEffect(() => {
     onShown({ key: name, loaded: !!item, settled: !!item || failed || missing });
@@ -177,7 +193,7 @@ function Asked({ name, view, ending, moved, sets, nextUp, items, onPage, restore
   }, [shown, !!item]);
 
   function choose(option: string) {
-    if (locked || !onPage) return;
+    if (locked || !onPage || !here()) return;
     if (option === selected) {
       if (performance.now() - chosenAt.current >= SETTLE_MS) check();
       return;
@@ -189,7 +205,7 @@ function Asked({ name, view, ending, moved, sets, nextUp, items, onPage, restore
     void sets.type(option);
   }
   function check() {
-    if (!item || locked || !onPage) return;
+    if (!item || locked || !onPage || !here()) return;
     const { kind } = item.answer;
     if (!answered) return setProblem({ words: kind === 'choice' ? setText.chooseFirst : setText.typeFirst });
     // A phone keyboard adds a space after a word.
@@ -199,15 +215,16 @@ function Asked({ name, view, ending, moved, sets, nextUp, items, onPage, restore
     void sets.check({ kind, given, ok: grade.status === 'right' });
   }
   function goOn() {
-    if (!onPage || early() || !shown || unsaved || ending) return;
+    if (!onPage || early() || !shown || unsaved || ending || !here()) return;
     void sets.next();
   }
   // From the menu of the page, which takes two taps to reach: no slip is meant for the question before.
   actions.pass = () => {
-    if (!item || locked || !onPage) return;
+    if (!item || locked || !onPage || !here()) return;
     setProblem(null);
     void sets.dontKnow(item.answer.kind);
   };
+  actions.asked = () => here() ? { item: pick.item, rev: pick.rev } : null;
   useSwipe(goOn);
 
   const given = shown && view.phase === 'checked' ? view.given : undefined, ok = view.phase === 'checked' && view.ok;

@@ -166,6 +166,8 @@ export function createSetController(deps: SetDeps): SetController {
     for (const listener of listeners) listener();
   };
   const running = () => view.phase === 'idle' || view.phase === 'ended' ? null : view;
+  /** Names the question on screen, which an answer given now is meant for. */
+  const facing = (): string | null => view.phase === 'question' ? `${view.plan.set} ${view.n} ${view.pick.item}` : null;
   const unsaved = (): boolean => view.phase === 'checked' && view.saved !== 'saved';
   const tick = (): void => {
     const now = clock();
@@ -339,8 +341,10 @@ export function createSetController(deps: SetDeps): SetController {
     await saveDraft();
   }
 
-  async function answer(kind: AnswerEvent['kind'], given: string | null, ok: boolean): Promise<void> {
-    if (view.phase !== 'question') return;
+  /** `of`: the question that was on screen when the answer was given, as `facing` names it. */
+  async function answer(of: string | null, kind: AnswerEvent['kind'], given: string | null, ok: boolean): Promise<void> {
+    // Another set may have begun while the answer waited its turn. Its question gets none that was graded against the one before.
+    if (view.phase !== 'question' || facing() !== of) return;
     const { plan, pick: asked, n } = view;
     const d = level;
     if (!d) return;
@@ -473,11 +477,13 @@ export function createSetController(deps: SetDeps): SetController {
       // The log takes 1 to 64 characters; anything else could never be saved.
       if (given.length < 1 || given.length > 64) return Promise.resolve();
       latest++;
-      return queued(() => answer(kind, given, ok));
+      const of = facing();
+      return queued(() => answer(of, kind, given, ok));
     },
     dontKnow(kind) {
       latest++;
-      return queued(() => answer(kind, null, false));
+      const of = facing();
+      return queued(() => answer(of, kind, null, false));
     },
 
     next: () => queued(async () => {
