@@ -17,12 +17,10 @@ const DAY = 86_400_000;
 const { outputFiles: [{ text: bundled }] } = await esbuild.build({
   stdin: { contents: `export { foldLearner, dueReason } from './src/trainer/model.ts'; export { mergeLines, openEventLog, parseSegment } from './src/trainer/log.ts';
     export { fakePrivateStore } from './src/trainer/fakes.ts'; export { createSetController } from './src/trainer/set.ts';
-    export { prng } from './src/trainer/simulate/learner.ts'; export { optionOrder } from './src/screens/trainer/set/question.ts';`, resolveDir: app, loader: 'ts' },
-  bundle: true, format: 'esm', write: false, loader: { '.css': 'empty', '.svg': 'empty' }, logLevel: 'error',
+    export { prng } from './src/trainer/simulate/learner.ts';`, resolveDir: app, loader: 'ts' },
+  bundle: true, format: 'esm', write: false,
 });
 export const engine = await import(`data:text/javascript;base64,${Buffer.from(bundled).toString('base64')}`);
-/** The answers of a question in the order in which a set shows them. */
-export const { optionOrder } = engine;
 
 /** A compiled bank as the apps ship it: its index, and the questions of its packs as they are asked for. */
 export function openBank(dir) {

@@ -85,7 +85,7 @@ async function oldQuestion(count) {
   if (field) { touch(field); sh('input text 3'); return { typed: '3' }; }
   for (let left = 10; left; left -= 1) {
     const option = (await screen()).find(({ kind, box }) => kind === 'RadioButton' && box[3] - box[1] > 60 && box[3] < floor);
-    if (option) { touch(option); return { words: option.words.replace(/^\S+ /, '') }; }
+    if (option) { touch(option); return {}; }
     sh('input swipe 540 1500 540 1000 400');
     await sleep(700);
   }
@@ -179,7 +179,7 @@ async function run(name) {
   await shot(`${name}-new-question`);
   assert.deepEqual([app.draft().item, app.draft().set, app.draft().given], [before.draft.item, before.draft.set, before.draft.given], 'the same question of the same set');
   if (chosen.typed) assert.equal(seen.typed, chosen.typed, 'what was typed is there');
-  else assert.equal(seen.options.find(option => option.chosen)?.words, chosen.words, 'the answer that was chosen is still chosen');
+  else assert.equal(seen.options.find(option => option.chosen)?.id, before.draft.given, 'the answer that was chosen is still chosen');
   await app.check();
   await until(() => parsed(lines()).some(line => line.type === 'answer' && line.set === before.draft.set && line.item === before.draft.item), 'the answer to be saved');
   const answer = parsed(lines()).find(line => line.type === 'answer' && line.set === before.draft.set && line.item === before.draft.item);

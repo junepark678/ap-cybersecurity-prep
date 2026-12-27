@@ -1,16 +1,14 @@
 // The phone app as a learner has it. Its pages are native and are found by their words in the system's accessibility
-// tree. The question is a web page: a build that can be debugged is asked for it through its debugging port, which takes
-// a moment; a release build is read from the same tree, which takes two seconds. Every touch and every key is the
-// system's on both.
+// tree. The question is a web page and is looked at through the web view's debugging port, which an emulator of the kind
+// userdebug opens for every app, a release build too. Every touch and every key is the system's.
 import { connect } from '../scripts/android/folder-cases.mjs';
 import { PACKAGE, sleep } from './device.mjs';
-import { entryFor, optionOrder } from './year.mjs';
+import { entryFor } from './year.mjs';
 
 export const TABS = ['Practice', 'Skills', 'Progress'];
 /** Longer than the time in which a tap is taken for a slip. */
 const SETTLED = 450;
 const middle = ([left, top, right, bottom]) => [(left + right) >> 1, (top + bottom) >> 1];
-const inside = (box, { box: [left, top, right, bottom] }) => { const [x, y] = middle(box); return x > left && x < right && y > top && y < bottom; };
 
 /** What the document says of itself, in CSS pixels. Runs in the page. */
 const LOOK = `(() => {
@@ -24,15 +22,10 @@ const LOOK = `(() => {
     check: button(/^Check$/), next: button(/^(Next|Done|Next question)$/), again: button(/^Try again$/) };
 })()`;
 
-/**
- * `inspect`: the build can be debugged. `bank`: the compiled bank of the build, from `openBank`, for answers that are
- * to be right or wrong.
- */
-export function openApp(phone, { inspect = false, bank = null, serial = process.env.ANDROID_SERIAL } = {}) {
+/** `bank`: the compiled bank of the build, from `openBank`, for answers that are to be right or wrong. */
+export function openApp(phone, { bank = null, serial = process.env.ANDROID_SERIAL } = {}) {
   const { sh } = phone;
   let page = null, origin = null;
-  /** A verdict is on screen, as far as is known without looking. */
-  let over = false;
   const drop = () => { page?.close(); page = null; origin = null; };
 
   async function evaluate(expression) {
@@ -93,7 +86,6 @@ export function openApp(phone, { inspect = false, bank = null, serial = process.
 
   /** To a tab, to Settings or to Sync, from anywhere but the first run. */
   async function go(name) {
-    over = false;
     for (let left = 12; left; left -= 1) {
       const all = await nodes(), here = place(all);
       if (here === name) return all;
@@ -111,29 +103,10 @@ export function openApp(phone, { inspect = false, bank = null, serial = process.
 
   // ---- The question ------------------------------------------------------------------------------------------------------
 
-  const draft = () => JSON.parse(phone.own('cat trainer/draft.json') || 'null');
-  /** How many answers the phone's own log holds: a verdict is shown once its answer is there. */
-  const saved = () => Number(phone.own('cat trainer/own/*.jsonl 2>/dev/null | grep -c \'"type":"answer"\' || true'));
-  /** The same as LOOK, out of the accessibility tree and in pixels of the screen. */
-  function read(all) {
-    const web = all.find(({ kind }) => kind === 'WebView');
-    if (!web) return null;
-    const within = all.filter(node => node !== web && inside(node.box, web));
-    const button = pattern => within.find(({ kind, words }) => kind === 'Button' && pattern.test(words))?.box ?? null;
-    // Of an answer to choose the tree has the words alone, and not whose they are. `chooseUnseen` finds that out.
-    const field = within.find(({ id }) => /-answer$/.test(id)), radios = within.filter(({ kind }) => kind === 'RadioButton');
-    const next = button(/^(Next|Done|Next question)$/), check = button(/^Check$/);
-    // Nor does it say which one is chosen, but that one has the button in it.
-    const chosen = check ? radios.findLastIndex(({ box }) => box[1] < check[3]) : -1;
-    return {
-      item: field ? field.id.replace(/-answer$/, '') : null, options: radios.map(({ box, words }, k) => ({ id: null, box, chosen: k === chosen, words })),
-      field: field?.box ?? null, typed: field?.words ?? null, reading: !!has(within, 'Read first'), check, next, again: button(/^Try again$/),
-      told: !check && !has(within, 'Read first') && (!!next || within.some(({ id }) => /-option-[^-]+--said$/.test(id))),
-    };
-  }
+  /** The open question as the app keeps it: its set, its item and what is entered. Null without one. */
+  const draft = () => JSON.parse(phone.own('cat trainer/draft.json 2>/dev/null || true') || 'null');
   /** The document as it is now, with boxes in pixels of the screen, or null away from it. Only the tree knows whether it is in front. */
   async function look() {
-    if (!inspect) return read(await nodes());
     if (!origin) {
       const web = (await nodes()).find(({ kind }) => kind === 'WebView');
       if (!web) return null;
@@ -167,12 +140,12 @@ export function openApp(phone, { inspect = false, bank = null, serial = process.
     sh(`input swipe ${width >> 1} ${from} ${width >> 1} ${Math.round(from - part * height)} 500`);
     await sleep(400);
   }
-  const swipeOn = () => { const { width, height } = view(); sh(`input swipe ${Math.round(width * 0.85)} ${height >> 1} ${Math.round(width * 0.2)} ${height >> 1} 120`); };
   /** On from a verdict or a piece to read: its button, or the swipe to the left where that is not in view. */
   async function goOn(seen) {
     await sleep(SETTLED);
     if (seen.next && onScreen(seen.next)) { const [x, y] = middle(seen.next); sh(`input tap ${x} ${y}`); } else {
-      swipeOn();
+      const { width, height } = view();
+      sh(`input swipe ${Math.round(width * 0.85)} ${height >> 1} ${Math.round(width * 0.2)} ${height >> 1} 120`);
       await sleep(300);
       const after = await look();
       if (after?.item === seen.item && after?.told) await touch(({ next }) => next);
@@ -181,18 +154,15 @@ export function openApp(phone, { inspect = false, bank = null, serial = process.
   }
   /** From anywhere to a question that waits for its answer. A set that has ended gives way to the next. */
   async function toQuestion() {
-    let told = null, down = 0;
-    if (over) { over = false; await sleep(SETTLED); swipeOn(); await sleep(600); }
+    let told = null;
     for (const end = Date.now() + 60_000; Date.now() < end;) {
       const seen = await look();
-      if (seen && !seen.told && (seen.options.length || seen.field && seen.check)) { await sleep(inspect ? SETTLED : 0); return seen; }
+      if (seen && !seen.told && (seen.options.length || seen.field && seen.check)) { await sleep(SETTLED); return seen; }
       if (seen?.told || seen?.reading) {
-        const page = JSON.stringify([seen.item, seen.reading, seen.options.length]);
+        const page = `${seen.item} ${seen.reading}`;
         if (told !== page) { told = page; await goOn(seen); continue; }
       }
       told = null;
-      // The tree has only what is on screen, and a long text stands before its answers.
-      if (seen && !inspect && down < 8) { down += 1; await scroll(0.5); continue; }
       const all = await nodes(), here = place(all);
       if (here === 'question' || here === 'nothing yet') { origin = null; await sleep(400); continue; }
       origin = null;
@@ -228,38 +198,6 @@ export function openApp(phone, { inspect = false, bank = null, serial = process.
     const seen = await look();
     if (seen.options.length) { await sleep(SETTLED); await touch(({ options }) => options.find(({ chosen }) => chosen)?.box); } else await touch(now => now.check);
   }
-  /**
-   * The same on a build that only the tree tells of. An answer is chosen first, the last, so that the others stay where
-   * they are. The app keeps the question and the choice in its draft, and in which order the answers stand follows from
-   * those two. Gives the question's id.
-   */
-  async function chooseUnseen(seen, right) {
-    const { height } = view();
-    for (let left = 10; left && seen.options.at(-1).box[3] > height - 200; left -= 1) {
-      const before = seen.options.at(-1);
-      await scroll(0.4);
-      seen = await look();
-      if (seen.options.at(-1)?.words === before.words && seen.options.at(-1).box[3] === before.box[3]) break;
-    }
-    const chosen = seen.options.some(option => option.chosen), last = middle(seen.options.at(-1).box);
-    if (!chosen) sh(`input tap ${last.join(' ')}`);
-    const kept = await until(() => { const now = draft(); return now?.given && now; }, 'the choice to be kept', 5000);
-    const ids = optionOrder(kept.set, bank.item(kept.item)).map(({ id }) => id), wanted = entryFor(bank.item(kept.item), right);
-    if (!chosen && kept.given !== ids.at(-1)) throw new Error(`the last answer of ${kept.item} was touched and ${kept.given} was chosen`);
-    let from = ids.length - seen.options.length;
-    for (let left = 10; left && ids.indexOf(wanted) < from; left -= 1) {
-      const words = seen.options.map(option => option.words);
-      await scroll(-0.35);
-      seen = await look();
-      // What was seen before says which of the answers these are.
-      const same = seen.options.findIndex(option => words.includes(option.words));
-      from += words.indexOf(seen.options[same].words) - same;
-    }
-    const [x, y] = middle(seen.options[ids.indexOf(wanted) - from].box);
-    if (kept.given === wanted) sh(`sleep ${SETTLED / 1000}; input tap ${x} ${y}`);
-    else sh(`input tap ${x} ${y}; sleep ${SETTLED / 1000}; input tap ${x} ${y}`);
-    return kept.item;
-  }
   let menu = null;
   /** "I don't know", in the menu of the question's page. */
   async function pass() {
@@ -277,11 +215,9 @@ export function openApp(phone, { inspect = false, bank = null, serial = process.
   }
   /** One answer of the kind wanted, `right`, `wrong` or `unknown`. Leaves the verdict on screen and gives the question's id. */
   async function answer(kind) {
-    const seen = await toQuestion(), before = inspect ? 0 : saved();
-    let { item } = seen;
+    const seen = await toQuestion(), { item } = seen;
     for (let left = 3; ; left -= 1) {
       if (kind === 'unknown') await pass();
-      else if (!item) item = await chooseUnseen(left === 3 ? seen : await look(), kind === 'right');
       else {
         const question = bank?.item(item);
         if (!question) throw new Error(`the bank has no question ${item}`);
@@ -289,9 +225,7 @@ export function openApp(phone, { inspect = false, bank = null, serial = process.
         if (seen.field) phone.key('ENTER'); else await check();
       }
       try {
-        const within = left ? 6000 : 15_000;
-        if (inspect) await verdict(within); else await until(() => saved() > before, 'the answer to be saved', within);
-        over = true;
+        await verdict(left ? 6000 : 15_000);
         return item;
       } catch (error) {
         // A touch that came while something moved. The menu may still be open.
@@ -353,8 +287,8 @@ export function openApp(phone, { inspect = false, bank = null, serial = process.
   }
 
   return {
-    evaluate, nodes, words, draft, saved, scroll, place, at, until, reveal, press, go, look, toQuestion, goOn, enter, check, pass, verdict, answer, firstRun, length, chooseFolder, skills, close: drop,
+    evaluate, nodes, words, draft, place, at, until, reveal, press, go, look, toQuestion, goOn, enter, check, pass, verdict, answer, firstRun, length, chooseFolder, skills, close: drop,
     /** After the app was closed or the screen turned: nothing that was measured holds. */
-    forget() { drop(); screen = null; menu = null; over = false; },
+    forget() { drop(); screen = null; menu = null; },
   };
 }
