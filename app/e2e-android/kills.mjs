@@ -22,12 +22,17 @@ const { go, press, until } = app;
 /** Of this app alone: the tool that reads the screen can break off too. */
 const CRASH = /Process: dev\.apcyprep|Fatal signal.*apcyprep|ANR in dev\.apcyprep|RustPanic|panicked at/;
 
+/** What is said of a struck choice. It is not kept over a kill (#714). */
+const STRUCK = /\bStruck out[, ]*/g;
 /** The words on screen, without what a clock moves. */
-const signature = async () => (await app.words()).map(words => words.replace(/\d+:\d\d( [AP]M)?/g, '0:00'));
+const signature = async () => (await app.words()).map(words => words.replace(/\d+:\d\d( [AP]M)?/g, '0:00').replace(STRUCK, '')).filter(Boolean);
 const lines = () => [...phone.recordFiles()].filter(([path]) => /\/(own|seen)\//.test(path)).flatMap(([, text]) => text.split('\n').filter(Boolean));
 
 /** The open question and its entry. The draft also counts the time, which goes on. */
 const entry = () => { const { set, item, given } = JSON.parse(own('cat trainer/draft.json 2>/dev/null || true') || '{}'); return { set, item, given }; };
+
+/** How many choices are struck out. */
+const struck = async () => (await app.look())?.options.filter(option => option.struck).length ?? 0;
 
 async function closedBySystem() {
   key('HOME');
@@ -95,6 +100,13 @@ const YEAR = {
   'a question': () => question(),
   'a question of a set': () => question(10),
   'a question, an answer chosen': entered,
+  'a question, one choice struck and one chosen': async () => {
+    let seen = await question();
+    for (let left = 20; left && seen.options.length < 3; left -= 1) { await app.answer('unknown'); seen = await app.toQuestion(); }
+    await app.strike(seen.options[1].id);
+    await app.enter(seen.options[0].id);
+    await until(() => app.draft()?.given, 'the draft');
+  },
   'a verdict': async () => { await question(); await app.answer('wrong'); await sleep(800); },
   // With Next up as the length, whose own question waits meanwhile.
   'a focus session': async () => { await app.length('Next up'); await skill(); await tap(text.focus); await tap(new RegExp(`^(${filled('minutes', 15)}|${text.resume})$`)); await find(KEY_IDEA); },
@@ -109,12 +121,14 @@ async function check(name, arrive) {
     await sleep(500);
     sh('logcat -c');
     const before = await signature(), held = lines(), draft = entry();
+    const strikes = await struck();
     const picture = name.replaceAll(/[^A-Za-z0-9]+/g, '-').toLowerCase();
     await shot(`${picture}-before`);
     await closedBySystem();
     await opened();
     const after = await signature();
     await shot(`${picture}-after`);
+    told.struck = [strikes, await struck()];
     told.system = JSON.stringify(after) === JSON.stringify(before) ? 'the same page' : { missing: before.filter(words => !after.includes(words)).slice(0, 8), more: after.filter(words => !before.includes(words)).slice(0, 8) };
     const then = new Set(lines());
     assert.deepEqual(held.filter(raw => !then.has(raw)), [], 'no line is lost');

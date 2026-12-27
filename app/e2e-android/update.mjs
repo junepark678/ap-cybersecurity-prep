@@ -82,9 +82,11 @@ async function oldQuestion(count) {
     await sleep(900);
   }
   await find(/^I don.t know$/);
-  const [field, floor] = [(await screen()).find(({ kind }) => kind === 'EditText'), (await find('Check')).box[1]];
-  if (field) { touch(field); sh('input text 3'); return { typed: '3' }; }
+  const floor = (await find('Check')).box[1];
   for (let left = 10; left; left -= 1) {
+    // A field that waits below lies under the buttons, or is not in the tree yet.
+    const field = (await screen()).find(({ kind, box }) => kind === 'EditText' && box[3] - box[1] > 60 && box[3] < floor);
+    if (field) { touch(field); await sleep(800); sh('input text 3'); return { typed: '3' }; }
     const option = (await screen()).find(({ kind, box }) => kind === 'RadioButton' && box[3] - box[1] > 60 && box[3] < floor);
     if (option) { touch(option); return {}; }
     sh('input swipe 540 1500 540 1000 400');
@@ -92,6 +94,12 @@ async function oldQuestion(count) {
   }
   throw new Error('no answer came into view');
 }
+
+/** What a long press on the app's icon offers, by the system's own list. */
+const shortcuts = () => {
+  const all = sh('dumpsys shortcut').split(/\n(?=\s*Package: )/).find(part => part.trim().startsWith(`Package: ${PACKAGE} `)) ?? '';
+  return [...all.matchAll(/ShortcutInfo \{id=([^,]+),[\s\S]*?shortLabel=([^,]*),/g)].map(([, , label]) => label);
+};
 
 /** The first start as it was on screen, ten pictures a second, in one picture. */
 async function recorded(name, start) {
@@ -149,6 +157,7 @@ async function run(name) {
 
   phone.update(newApk);
   app.forget();
+  note('shortcuts before the first start', shortcuts());
   assert.equal(phone.front() === PACKAGE, false, 'the app is not open after the update');
   sh('logcat -c');
   await recorded(`${name}-first-start`, async () => { phone.launch(); });
@@ -156,6 +165,7 @@ async function run(name) {
   const opened = app.place(await app.nodes());
   note('version after the update', phone.versionOf().code);
   note('it opens at', opened);
+  note('shortcuts after the first start', shortcuts());
   assert.ok(['Practice', 'question'].includes(opened), `no first run: ${(await app.words()).join(' | ')}`);
   assert.equal(phone.front(), PACKAGE, 'nothing else is asked');
   await shot(`${name}-new-first`);
@@ -189,6 +199,7 @@ async function run(name) {
   note('the question was answered with the kept answer', { item: answer.item, given: answer.given, ok: answer.ok, n: answer.n });
   await sleep(800);
   await shot(`${name}-new-verdict`);
+  note('shortcuts after the first answer', shortcuts());
 
   // The folder is still in use: the answer goes out, and what another device brings comes in.
   const theirs = [{ type: 'device', name: 'Another laptop', platform: 'linux', app: '0.1.0', tz: 'UTC' }, ...parsed(before.lines).filter(({ type }) => type === 'answer').slice(-5)]
