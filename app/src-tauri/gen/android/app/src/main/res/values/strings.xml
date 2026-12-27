@@ -38,6 +38,21 @@
     <string name="flag_unclear">It is unclear</string>
     <string name="flag_hide">I do not want it again</string>
     <string name="read_about">Read about it</string>
+    <plurals name="skills_chosen">
+        <item quantity="one">%1$d skill</item>
+        <item quantity="other">%1$d skills</item>
+    </plurals>
+    <string name="practise_everything">Practise everything</string>
+    <string name="leave_unsaved">Leave without saving?</string>
+    <string name="unsaved">This answer is not saved yet.</string>
+    <string name="stay">Stay</string>
+    <string name="leave">Leave</string>
+    <string name="summary">Result</string>
+    <string name="summary_count">%1$d of %2$d</string>
+    <string name="summary_right">%1$d of %2$d right</string>
+    <string name="right">right</string>
+    <string name="again">Again</string>
+    <string name="done">Done</string>
     <string name="band_new">New</string>
     <string name="band_shaky">Shaky</string>
     <string name="band_building">Building</string>

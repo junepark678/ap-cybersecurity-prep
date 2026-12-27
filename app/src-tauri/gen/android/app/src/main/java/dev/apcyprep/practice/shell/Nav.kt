@@ -7,6 +7,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateListOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
+import androidx.compose.runtime.snapshots.Snapshot
 import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.withContext
 import kotlinx.serialization.SerialName
@@ -50,6 +51,13 @@ sealed interface Place {
   data object Question : Place {
     override val page get() = "question"
     override val document get() = true
+  }
+
+  /** What the set that has just ended came to. */
+  @Serializable
+  @SerialName("summary")
+  data object Summary : Place {
+    override val page get() = "summary"
   }
 
   @Serializable
@@ -128,6 +136,16 @@ class Navigator(saved: String?, private val tell: (Place) -> Int) {
     if (place.document) awaited = place to serial else arrive(place)
   }
 
+  /** Opens a page in the place of this one: Back then leads to `under`, which is what is below this one if nothing is said. */
+  fun replace(place: Place, under: List<Place> = stack.dropLast(1)) {
+    if (awaited != null || place == top) return
+    instead = under
+    go(place)
+  }
+
+  /** The stack that the page on its way comes over, where that is not this one. */
+  private var instead: List<Place>? = null
+
   /** The document of the awaited place is there, or was waited for long enough. */
   fun admit() {
     val (place) = awaited ?: return
@@ -140,14 +158,21 @@ class Navigator(saved: String?, private val tell: (Place) -> Int) {
 
   private fun arrive(place: Place) {
     reached = if (place.tab) Move.TAB else Move.PUSH
-    if (place.tab) stack.clear()
-    stack += place
+    val under = instead ?: stack.toList()
+    instead = null
+    // In one go: whoever reads the stack never finds it empty.
+    Snapshot.withMutableSnapshot {
+      stack.clear()
+      if (!place.tab) stack += under
+      stack += place
+    }
   }
 
   /** One step back. False when there is none, and the system then puts the app away. */
   fun back(): Boolean {
     val to = below ?: return false
     awaited = null
+    instead = null
     reached = if (top.tab) Move.TAB else Move.POP
     if (stack.size > 1) stack.removeAt(stack.size - 1) else stack[0] = to
     serial = tell(to)
@@ -157,6 +182,7 @@ class Navigator(saved: String?, private val tell: (Place) -> Int) {
   /** Puts `places` in the place of the stack without a move, as when the app opens at a question. */
   fun open(places: List<Place>) {
     awaited = null
+    instead = null
     stack.clear()
     stack += places
     shown = top

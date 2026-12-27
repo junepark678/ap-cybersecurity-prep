@@ -45,7 +45,12 @@ data class PracticePart(
   val weekday: Int,
   val programs: List<Due>,
   val dates: List<Long> = emptyList(),
+  val choice: Choice? = null,
 ) {
+  /** What is practised where that is not everything: one program, or so many skills. */
+  @Serializable
+  data class Choice(val program: ProgramRef?, val skills: Int)
+
   @Serializable
   data class Next(val id: String, val title: String, val band: Band, val program: ProgramRef)
 
@@ -65,6 +70,13 @@ data class QuestionPart(
   val sheet: Boolean,
   val unsaved: Boolean,
 )
+
+@Serializable
+data class SummaryPart(val answers: Int, val right: Int, val skills: List<Skill>) {
+  /** `band` after the set, `before` it. */
+  @Serializable
+  data class Skill(val id: String, val title: String, val band: Band, val before: Band)
+}
 
 @Serializable
 data class SkillsPart(val programs: List<ProgramRef>, val units: List<Unit>, val chosen: List<String>) {
@@ -130,6 +142,11 @@ sealed interface Signal {
   @Serializable
   @SerialName("leave")
   data object Leave : Signal
+
+  /** The set on the question page is over, and `summary` says what it came to. */
+  @Serializable
+  @SerialName("ended")
+  data object Ended : Signal
 
   /** What a tap could not do: `open` the learner's record, `start` a set, `save` an answer. */
   @Serializable

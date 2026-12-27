@@ -10,6 +10,7 @@ import { fill, trainerText } from '../../text/trainer';
 import { nextText } from '../../text/trainer-next';
 import { setText } from '../../text/trainer-set';
 import { sheetText } from '../../text/trainer-sheets';
+import { skillsText } from '../../text/trainer-skills';
 import { gradeAnswer } from '../../trainer/grade';
 import type { NextUp, Piece } from '../../trainer/next-up';
 import type { SetController, SetView } from '../../trainer/set';
@@ -148,6 +149,14 @@ function Asked({ name, view, ending, moved, sets, nextUp, items, onPage, restore
   const answered = item?.answer.kind === 'choice' ? selected !== null : entry.trim() !== '';
   const early = useEarly(shown && !!item);
   const chosenAt = useRef(0);
+  // The answer that was chosen before this one. Its button keeps its room until a second tap can no longer be a slip,
+  // so that the answer under the finger stays where it is.
+  const [gone, setGone] = useState<string | null>(null);
+  useEffect(() => {
+    if (gone === null) return undefined;
+    const timer = setTimeout(() => setGone(null), SETTLE_MS + 50);
+    return () => clearTimeout(timer);
+  }, [gone]);
   /** The answer was given on this page, and not found on it when the app came back. */
   const asked = useRef(view.phase === 'question');
 
@@ -174,6 +183,7 @@ function Asked({ name, view, ending, moved, sets, nextUp, items, onPage, restore
       return;
     }
     chosenAt.current = performance.now();
+    setGone(selected);
     setProblem(null);
     onSignal({ type: 'haptic', kind: 'choose' });
     void sets.type(option);
@@ -224,7 +234,9 @@ function Asked({ name, view, ending, moved, sets, nextUp, items, onPage, restore
               <span class="PhoneChoice__mark" aria-hidden="true">{mark === 'right' ? <Icon icon="check" /> : mark === 'wrong' ? <Icon icon="close" /> : null}</span>
               <div class="PhoneChoice__text" id={`${scope}--text`}><Content item={item} id={`option-${option.id}`} blocks={option.content} /></div>
             </div>
-            {chosen && !locked ? <button type="button" class="PhoneButton PhoneChoice__check" onClick={event => { event.stopPropagation(); check(); }}>{setText.check}</button> : null}
+            {/* A tap on the button is a tap on its answer: one that follows the choosing at once is the same slip. */}
+            {chosen && !locked ? <button type="button" class="PhoneButton PhoneChoice__check" onClick={event => { event.stopPropagation(); choose(option.id); }}>{setText.check}</button>
+              : option.id === gone && !locked ? <span class="PhoneButton PhoneChoice__check PhoneChoice__check--gone" aria-hidden="true">{setText.check}</span> : null}
             {mark ? <div class="PhoneChoice__said" id={`${scope}--said`}>
               <span class="PhoneDoc__hidden">{mark === 'wrong' ? setText.wrong : chosen ? setText.right : setText.rightChoice}</span>
               {chosen && feedback ? <Sentence item={item} id="feedback" words={feedback} /> : null}
@@ -255,7 +267,9 @@ function Asked({ name, view, ending, moved, sets, nextUp, items, onPage, restore
         <button type="button" class="PhoneButton PhoneButton--text" onClick={() => { void sets.retry(); }}>{trainerText.tryAgain}</button>
       </div> : null}</div>
       {given !== undefined || saving ? <div ref={end} class="PhoneDoc__end">
-        <button type="button" class="PhoneButton" aria-disabled={unsaved || saving || undefined} onClick={goOn}>{saving ? setText.saving : setText.next}</button>
+        <button type="button" class="PhoneButton" aria-disabled={unsaved || saving || undefined} onClick={goOn}>
+          {saving ? setText.saving : !nextUp && view.phase === 'checked' && view.last ? skillsText.done : setText.next}
+        </button>
       </div> : null}
     </> : null}
   </div>;

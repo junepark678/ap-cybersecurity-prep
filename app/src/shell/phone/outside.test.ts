@@ -29,7 +29,7 @@ it('says when each skill becomes due, so that the phone counts as the engine doe
   const learner = { index, state, lines, now: NOW }, dates = dueDates(learner);
   const day = 86_400_000;
   for (const later of [0, day, 7 * day, 90 * day]) expect(dates.filter(t => t <= NOW + later)).toHaveLength(outlook(state, index, NOW + later).due.length);
-  const part = practicePart(learner, { next: null, open: false, length: 0 });
+  const part = practicePart(learner, { next: null, open: false, length: 0, choice: { program: null, skills: [] } });
   expect(part.programs.reduce((sum, { due }) => sum + due, 0)).toBe(dates.filter(t => t <= NOW).length);
 });
 
