@@ -103,7 +103,7 @@ export function useCalculator(store: CalculatorStore, { open, onTick }: { /** It
     if (!open) return;
     const last = shown[shown.length - 1];
     if (!last.text.trim()) return go(last.id);
-    if (expressions.length >= ROWS) store.removeItem(expressions[0].id);
+    if (expressions.length >= ROWS) return go(last.id);
     const made = store.insert(last.id);
     go(made ?? last.id);
   }, [open]);
@@ -191,6 +191,13 @@ const DEVICE: Held = {
 let kept: CalculatorStore | null = null;
 /** The one calculator of the practice questions: the same for every question. */
 export const calculatorStore = (): CalculatorStore => kept ??= practiceStore(DEVICE);
+let questionOfGraph: string | null = null;
+/** A graph belongs to one question: leave it alone while that question is open, reset it for the next. */
+export function questionChanged(question: string): void {
+  if (questionOfGraph === question) return;
+  questionOfGraph = question;
+  calculatorStore().setView(null);
+}
 
 /** The calculator over the question, with no paper under it: its graph stands on it. */
 export function CalculatorAlone({ onTick }: { onTick: () => void }) {

@@ -377,6 +377,34 @@ test('held delete stops at its own line, and a new press reaches the line above'
   expect(await kept(page)).toEqual(['8 x +']);
 });
 
+test('the paper keeps its live line in view when the window is resized at the bottom', async ({ page, appUrl }) => {
+  await drill(page, appUrl, CHOICES);
+  await openPaper(page);
+  for (let line = 0; line < 12; line++) await type(page, ['2', 'x', 'enter']);
+  const sheet = page.locator('.Paper__sheet');
+  await sheet.evaluate(node => { const box = node as HTMLElement; box.scrollTop = box.scrollHeight; });
+  await page.setViewportSize({ width: 412, height: 620 });
+  await moved(page);
+  expect(await sheet.evaluate(node => {
+    const box = node as HTMLElement;
+    return box.scrollHeight - box.scrollTop - box.clientHeight;
+  })).toBeLessThanOrEqual(4);
+});
+
+test('checking an answer puts the paper and calculator away and leaves the explanation and Next visible', async ({ page, appUrl }) => {
+  await drill(page, appUrl, CHOICES);
+  await page.locator('.PaperRow__tool').click();
+  await expect(page.locator('.PaperDesk')).toBeVisible();
+  const choice = page.locator('.PhoneChoice').first();
+  await choice.evaluate(node => (node as HTMLElement).click());
+  await choice.evaluate(node => (node as HTMLElement).click());
+  await expect(page.locator('.PaperDesk, .Paper')).toHaveCount(0);
+  await expect(page.locator('.PhoneDoc__explanation')).toBeVisible();
+  await expect(next(page)).toBeVisible();
+  await row(page).click();
+  await expect(page.locator('.Paper')).toBeVisible();
+});
+
 test('the question is a line over the keys: its formulas are written by a tap, held it shows the whole question, and a tap beside them opens it to be answered', async ({ page, appUrl }) => {
   await drill(page, appUrl, CHOICES);
   const first = await page.locator('.PhoneChoice').first().innerText();
@@ -618,6 +646,19 @@ test('the calculator lies over the question and over the paper, keeps what was t
   await expect(page.locator('.PaperGraph')).toHaveCount(0);
 });
 
+test('opening the calculator at its three row limit keeps every row and returns the caret to the last', async ({ page, appUrl }) => {
+  await inMath(page, appUrl);
+  await page.locator('.PaperRow__tool').click();
+  await type(page, ['1', 'enter', '2', 'enter', '3'], '.CalcKeys');
+  await expect(page.locator('.PaperCalc__row')).toHaveCount(3);
+  const rows = await page.locator('.PaperCalc__field').allTextContents();
+  await back(page);
+  await page.locator('.PaperRow__tool').click();
+  await expect(page.locator('.PaperCalc__row--here')).toHaveCount(1);
+  expect(await page.locator('.PaperCalc__field').allTextContents()).toEqual(rows);
+  expect(await here(page)).toMatchObject({ place: 2, text: '3' });
+});
+
 test('a number answer is typed on the app’s own keys, with a keyboard that is plugged in as before, and the system’s keyboard stays away', async ({ page, appUrl }) => {
   await drill(page, appUrl, NUMBERS);
   const field = page.locator('.PhoneEntry__field'), pad = page.locator('.PhonePad');
@@ -727,6 +768,11 @@ test('on its side the phone has the question at the left and the paper at the ri
   expect(paper.x).toBeGreaterThanOrEqual(doc.x + doc.width - 1);
   expect(await page.locator('.PhoneDoc').evaluate(doc => (doc as HTMLElement).inert)).toBe(false);
   await expect(page.locator('.Paper__asked')).toBeHidden();
+  expect(await page.locator('.PaperGiven').evaluate(line => {
+    const arrow = line.querySelector('.PaperGiven__whole')!.getBoundingClientRect();
+    const chip = line.querySelector('.PaperGiven__chip')!.getBoundingClientRect();
+    return { inset: getComputedStyle(line).paddingLeft, arrow: Math.round(arrow.left - line.getBoundingClientRect().left), chip: chip.left >= arrow.right - 1 };
+  })).toEqual({ inset: '4px', arrow: 0, chip: true });
   await type(page, ['2', 'x']);
   const line = async () => (await page.locator('.PaperLine--live').boundingBox())!, sheet = async () => (await page.locator('.Paper__sheet').boundingBox())!;
   expect((await sheet()).height).toBeGreaterThanOrEqual((await line()).height);
