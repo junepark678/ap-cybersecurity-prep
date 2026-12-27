@@ -28,6 +28,8 @@ interface Step {
   readonly state: CalculatorState;
   /** The expression the change was about, to put focus back on it. */
   readonly about: string | null;
+  /** The step takes the graph's view with it: Clear, which undo brings back whole. */
+  readonly view?: boolean;
 }
 
 export interface StoreOptions {
@@ -288,7 +290,7 @@ export class CalculatorStore {
     const sheet = this.sheet;
     const id = nextExpressionId(this.allIds());
     const empty: Sheet = { ...sheet, items: [{ kind: 'row', id }], tables: [], colours: {}, values: {}, fractions: [] };
-    this.commit(withSheet({ ...this.current, viewport: null }, empty, [blankExpression(id)]), id);
+    this.commit(withSheet({ ...this.current, viewport: null }, empty, [blankExpression(id)]), id, true, true);
     return id;
   }
 
@@ -399,12 +401,12 @@ export class CalculatorStore {
     const step = from.pop();
     if (!step) return null;
     const before = this.current;
-    to.push({ state: before, about: step.about });
+    to.push({ state: before, about: step.about, ...(step.view ? { view: true } : {}) });
     // Mode and the graph's view and table of values are view choices, not undo steps: travelling keeps the ones open
     // now, and takes the paired data of the step.
     const pairedTables = step.state.tables.slice(1);
     const tables = before.tables.length || pairedTables.length ? carryParameters([before.tables[0] ?? null, ...pairedTables], before.tables) : [];
-    const next = { ...step.state, mode: before.mode, viewport: before.viewport, tables };
+    const next = { ...step.state, mode: before.mode, viewport: step.view ? step.state.viewport : before.viewport, tables };
     // So are the fractions, the divider's place and the keypad (#717).
     const open = readSheet(before);
     const back = readSheet(next);
@@ -415,9 +417,9 @@ export class CalculatorStore {
     return { id: step.about, caret: step.about === null ? null : caretAfter(before, step.state, step.about) };
   }
 
-  private commit(next: CalculatorState, about: string | null, newStep = true): void {
+  private commit(next: CalculatorState, about: string | null, newStep = true, view = false): void {
     if (newStep) {
-      this.past.push({ state: this.current, about });
+      this.past.push({ state: this.current, about, ...(view ? { view: true } : {}) });
       if (this.past.length > UNDO_LIMIT) this.past.shift();
     }
     this.future = [];

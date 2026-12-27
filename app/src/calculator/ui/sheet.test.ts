@@ -1,0 +1,206 @@
+import { describe, expect, it } from 'vitest';
+import { readFitTable } from '../fit/state';
+import { readParameters } from '../plot/parameters';
+import { readRows, spelledOut, valuesAt } from './reading';
+import { colourOf, readSheet, withSheet } from './sheet';
+import { readCalculatorState, type CalculatorState } from './state';
+import { CalculatorStore } from './store';
+
+function setup(stored?: unknown, modes: ('scientific' | 'graphing')[] = ['graphing']) {
+  let time = 0;
+  const saved: CalculatorState[] = [];
+  const store = new CalculatorStore({ stored, modes, onChange: state => { saved.push(state); }, now: () => time });
+  return { store, saved, advance: (ms: number) => { time += ms; } };
+}
+const last = (saved: readonly CalculatorState[]): CalculatorState => saved[saved.length - 1]!;
+const order = (store: CalculatorStore) => store.sheet.items.map(item => item.id);
+const FIELDS = ['angle', 'expressions', 'mode', 'tables', 'v', 'viewport'];
+
+describe('the workspace kept inside the stored shape of version 1 (#717)', () => {
+  it('stores nothing of its own for rows alone, and exactly the six fields always', () => {
+    const { store, saved } = setup();
+    store.edit('e1', 'y=x^2');
+    store.insert('e1', '2+3');
+    expect(last(saved).tables).toEqual([]);
+    const table = store.addTable(null)!;
+    store.setCell(table, 0, 0, '1');
+    store.setModel(table, 'linear');
+    store.toggleFraction('e2');
+    store.setSplit(0.4);
+    store.setKeypad(true);
+    for (const state of saved) expect(Object.keys(state).sort()).toEqual(FIELDS);
+    expect(last(saved).v).toBe(1);
+    expect(last(saved).tables).toEqual([
+      null,
+      { kind: 'paired-data', id: 't1', rows: [['1', '']], model: 'linear', prediction: '', fit: true, visible: true },
+      { kind: 'workspace', order: ['e1', 'e2', 't1'], colours: { t1: 2 }, fractions: ['e2'], split: 0.4, keypad: true }
+    ]);
+  });
+
+  it('is read back as it was written, by this reader and by the one of the old interface', () => {
+    const { store, saved } = setup();
+    store.edit('e1', 'y=a*x');
+    store.insert('e1', 'a = 2');
+    const table = store.addTable('e1')!;
+    store.setCell(table, 0, 0, '1');
+    store.setCell(table, 0, 1, '2');
+    store.setValues('e1');
+    store.setRange({ name: 'a', min: 0, max: 5, step: 0.05 });
+    const stored = JSON.parse(JSON.stringify(last(saved)));
+    const again = setup(stored).store;
+    expect(order(again)).toEqual(['e1', 't1', 'e2']);
+    expect(again.sheet).toEqual(store.sheet);
+    expect(again.state).toEqual(store.state);
+    // The old interface opens it: its rows, and the first table as its one table of data.
+    expect(readCalculatorState(stored, ['graphing']).state.expressions.map(row => row.text)).toEqual(['y=a*x', 'a = 2']);
+    expect(readFitTable(stored.tables).rows).toEqual([['1', '2']]);
+    expect(readParameters(stored.tables)).toEqual([{ name: 'a', min: 0, max: 5, step: 0.05 }]);
+  });
+
+  it('opens what the old interface stored: its table is the first table, fitted as it was drawn', () => {
+    const old = { v: 1, angle: 'degrees', mode: 'graphing', viewport: null, expressions: [{ id: 'e1', text: 'x', visible: true }],
+      tables: [{ rows: [] }, { kind: 'paired-data', rows: [['1', '2'], ['2', '4']], model: 'quadratic', prediction: '3' }, { kind: 'parameters', list: [] }] };
+    const { store } = setup(old);
+    expect(order(store)).toEqual(['e1', 't1']);
+    expect(store.sheet.tables).toEqual([{ id: 't1', rows: [['1', '2'], ['2', '4']], model: 'quadratic', visible: true }]);
+    // What it does not know stays where it was.
+    store.edit('e1', 'x+1');
+    expect(store.state.tables[0]).toEqual({ rows: [] });
+    expect(store.state.tables).toContainEqual({ kind: 'parameters', list: [] });
+  });
+
+  it('leaves out what cannot be used and still opens', () => {
+    const state = readCalculatorState({ v: 1, angle: 'radians', mode: 'graphing', viewport: null,
+      expressions: [{ id: 'e1', text: '1', visible: true }, { id: 'e2', text: '2', visible: true }],
+      tables: [null, { kind: 'workspace', order: ['e9', 'e2', 7, 'e2'], colours: { e1: 99, e2: 3, zz: 'red' }, values: { e1: ['1', 5], e7: ['1'] }, fractions: 'e1', split: 7, keypad: 'yes' },
+        { kind: 'paired-data', id: 'e1', rows: [['1', '2']] }, { kind: 'paired-data', id: 't4', rows: 'no' }] }, ['graphing']).state;
+    const sheet = readSheet(state);
+    // The rows stand as `expressions` has them, so that an older app and this one show one order.
+    expect(sheet.items).toEqual([{ kind: 'row', id: 'e1' }, { kind: 'row', id: 'e2' }, { kind: 'table', id: 't1' }]);
+    expect(colourOf(sheet, 'e2')).toBe(3);
+    expect(colourOf(sheet, 'e1')).toBe(0);
+    expect(sheet).toMatchObject({ values: {}, fractions: [], split: null, keypad: null });
+    expect(withSheet(state, sheet).expressions.map(row => row.id)).toEqual(['e1', 'e2']);
+  });
+
+  it('gives a new row the colour the fewest have, and keeps a row its colour when others go', () => {
+    const { store } = setup();
+    const ids = ['e1', store.insert()!, store.insert()!, store.insert()!];
+    expect(ids.map(id => colourOf(store.sheet, id))).toEqual([0, 1, 2, 3]);
+    store.removeItem('e2');
+    const next = store.insert()!;
+    expect(next).toBe('e5');
+    expect(colourOf(store.sheet, next)).toBe(1);
+    expect(colourOf(store.sheet, 'e3')).toBe(2);
+  });
+
+  it('undoes deleting, clearing and reordering, and keeps what the eye chose', () => {
+    const { store } = setup();
+    store.edit('e1', 'y=x');
+    store.insert('e1', '1/2');
+    const table = store.addTable(null)!;
+    store.setCell(table, 0, 0, '3');
+    store.setView({ xMin: -1, xMax: 1, yMin: -1, yMax: 1 });
+    const before = JSON.stringify(store.state);
+    expect(store.reorder(table, 0)).toBe(true);
+    expect(order(store)).toEqual(['t1', 'e1', 'e2']);
+    store.undo();
+    expect(JSON.stringify(store.state)).toBe(before);
+    expect(store.removeItem('e1')).toBe('e2');
+    expect(store.state.expressions.map(row => row.id)).toEqual(['e2']);
+    store.undo();
+    expect(JSON.stringify(store.state)).toBe(before);
+    expect(store.removeItem(table)).toBe('e2');
+    store.undo();
+    expect(JSON.stringify(store.state)).toBe(before);
+    expect(store.clearable).toBe(true);
+    const fresh = store.clear();
+    expect(store.state).toMatchObject({ expressions: [{ id: fresh, text: '', visible: true }], viewport: null });
+    expect(store.sheet.tables).toEqual([]);
+    expect(store.clearable).toBe(false);
+    store.undo();
+    expect(JSON.stringify(store.state)).toBe(before);
+    // A fraction, the divider and the keypad are not steps: undo leaves them as they are now.
+    store.insert(null, '3');
+    store.toggleFraction('e2');
+    store.setSplit(0.3);
+    store.undo();
+    expect(store.sheet).toMatchObject({ fractions: ['e2'], split: 0.3 });
+    expect(order(store)).toEqual(['e1', 'e2', 't1']);
+  });
+
+  it('counts rows, tables and fitted curves against the 32 of the engine', () => {
+    const { store } = setup();
+    const table = store.addTable(null)!;
+    store.setModel(table, 'linear');
+    let added = 0;
+    while (store.insert() !== null) added += 1;
+    expect(added).toBe(29);
+    expect(store.canInsert).toBe(false);
+    expect(store.addTable(null)).toBeNull();
+    store.setModel(table, null);
+    expect(store.canInsert).toBe(true);
+  });
+
+  it('types a table like a sheet: it grows to the cell and lets empty lines at its end go', () => {
+    const { store, advance } = setup();
+    const table = store.addTable(null)!;
+    store.setCell(table, 2, 1, '5');
+    expect(store.sheet.tables[0]!.rows).toEqual([['', ''], ['', ''], ['', '5']]);
+    advance(5000);
+    store.setCell(table, 2, 1, '');
+    expect(store.sheet.tables[0]!.rows).toEqual([['', '']]);
+    store.undo();
+    expect(store.sheet.tables[0]!.rows).toEqual([['', ''], ['', ''], ['', '5']]);
+    store.setValues('e1');
+    store.setValueCell('e1', 6, '9');
+    expect(store.sheet.values.e1).toEqual(['-2', '-1', '0', '1', '2', '', '9']);
+    store.setValues('e1', null);
+    expect(store.sheet.values).toEqual({});
+  });
+});
+
+describe('what the rows are read as (#717)', () => {
+  const read = (texts: readonly string[], tables: unknown[] = [], graph = true) => {
+    const { store } = setup({ v: 1, angle: 'radians', mode: 'graphing', viewport: null, tables,
+      expressions: texts.map((text, index) => ({ id: `e${index + 1}`, text, visible: true })) });
+    return { store, reading: readRows(store.state, store.sheet, 'radians', graph) };
+  };
+
+  it('draws a row in x, shows a number as a number, and has no graph for numbers alone', () => {
+    const { reading } = read(['y=x^2-4x+1', '2/3+1/6', 'sin(30)']);
+    expect([...reading.curves]).toEqual(['e1']);
+    expect(reading.drawable).toBe(true);
+    expect(reading.graphRows.map(row => [row.id, row.visible])).toEqual([['e1', true], ['e2', false], ['e3', false]]);
+    expect(read(['2+3', 'sqrt(2)']).reading.drawable).toBe(false);
+    expect(read(['y=x'], [], false).reading.drawable).toBe(false);
+  });
+
+  it('offers a slider for each letter without a value, and gives the row that states one a slider', () => {
+    const { reading } = read(['y=a*x+b', 'a = 1']);
+    expect(reading.offers.get('e1')).toEqual([{ name: 'b' }]);
+    expect(reading.sliders.get('e2')?.row).toMatchObject({ name: 'a', value: 1 });
+    expect([...reading.stated]).toEqual(['e2']);
+    expect([...reading.curves]).toEqual([]);
+    expect(read(['y=a*x+b', 'a = 1', 'b = 2']).reading.curves.has('e1')).toBe(true);
+  });
+
+  it('writes out the product the engine would read as one name', () => {
+    const rows = [{ id: 'e1', text: 'y=ax+b', visible: true }, { id: 'e2', text: 'y=sin(x)+abc', visible: true }];
+    expect(spelledOut(rows, 'e1')).toBe('y=a*x+b');
+    expect(spelledOut(rows, 'e2')).toBe('y=sin(x)+a*b*c');
+  });
+
+  it('fits a table under the first free name, as a function the rows can call', () => {
+    const tables = [null, { kind: 'paired-data', id: 't1', rows: [['1', '2'], ['2', '4'], ['3', '6']], model: 'linear', prediction: '', fit: true, visible: true }];
+    const { reading, store } = read(['f(x)=x', 'g(10)'], tables);
+    const fit = reading.fits.get('t1')!;
+    expect(fit.name).toBe('g');
+    expect(fit.result.status).toBe('fit');
+    expect(reading.graphPoints).toEqual([{ id: 't1', colour: 0, visible: true, points: [{ x: 1, y: 2 }, { x: 2, y: 4 }, { x: 3, y: 6 }] }]);
+    expect(reading.graphRows.filter(row => row.kind === 'fit').map(row => row.id)).toEqual(['t1-fit']);
+    expect(reading.drawable).toBe(true);
+    expect(valuesAt(reading.engine, 'radians', 'e1', ['2', '', 'x'])).toEqual([2, null, null]);
+    expect(store.sheet.tables[0]!.model).toBe('linear');
+  });
+});
