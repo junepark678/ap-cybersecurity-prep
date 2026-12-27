@@ -43,7 +43,7 @@ const persistence: CalculatorPersistence = {
 /** Form names of the lab's own choices. */
 const FIELDS = { attempt: 'lab-attempt', policy: 'lab-policy', view: 'lab-view' } as const;
 const POLICIES: readonly CalculatorPolicy[] = ['off', 'scientific', 'graphing', 'switchable'];
-const params = new URLSearchParams(location.search);
+const params = new URLSearchParams(document.documentElement.dataset.query ?? location.search);
 const pick = <T extends string>(value: string | null, allowed: readonly T[], fallback: T): T =>
   allowed.includes(value as T) ? value as T : fallback;
 

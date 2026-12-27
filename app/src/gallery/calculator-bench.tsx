@@ -14,7 +14,7 @@ import './calculator-bench.css';
  *   ?new&look=exam|phone&theme=light|dark&keys=own|system&rule=graphing|scientific&type=1|2&w=412&h=560&bare&fresh
  *
  * `bare` shows the calculator and nothing of the bench; `fresh` starts with nothing stored. Without `w` and `h` the box
- * fills the window.
+ * fills the window. `scripts/calculator-demo.mjs` makes one file of it, to show where there is no server.
  */
 const KEY = 'apcy-calculator-bench';
 
@@ -46,7 +46,9 @@ const RULES = [['graphing', text.graphing], ['scientific', text.scientific]] as 
 const TYPES = [['1', text.normal], ['2', text.large]] as const;
 const SIZES: readonly (readonly [number, number])[] = [[360, 320], [360, 640], [412, 560], [412, 870], [400, 620], [640, 480], [960, 540]];
 
-const params = new URLSearchParams(location.search);
+/** A page that cannot have a query of its own (the one-file demo) gives it, and what to start with, on its root element. */
+const given = document.documentElement.dataset;
+const params = new URLSearchParams(given.query ?? location.search);
 const pick = <T extends string>(name: string, allowed: readonly T[], fallback: T): T => {
   const value = params.get(name);
   return allowed.includes(value as T) ? value as T : fallback;
@@ -58,9 +60,11 @@ const whole = (name: string): number | null => {
 
 function read(): unknown {
   try {
-    const raw = localStorage.getItem(KEY);
+    const raw = localStorage.getItem(KEY) ?? given.seed ?? null;
     return raw === null ? undefined : JSON.parse(raw);
-  } catch { return undefined; }
+  } catch {
+    try { return given.seed === undefined ? undefined : JSON.parse(given.seed); } catch { return undefined; }
+  }
 }
 function write(state: CalculatorState) {
   try { localStorage.setItem(KEY, JSON.stringify(state)); } catch { /* the bench runs without storage too */ }
@@ -107,6 +111,7 @@ export function CalculatorBench() {
   }, [look, dark]);
 
   useEffect(() => {
+    if (given.query !== undefined) return;
     const next = new URLSearchParams(location.search);
     for (const [name, value] of [['look', look], ['theme', theme], ['keys', keys], ['rule', rule], ['type', type]] as const) next.set(name, value);
     if (size) { next.set('w', String(size[0])); next.set('h', String(size[1])); } else { next.delete('w'); next.delete('h'); }
