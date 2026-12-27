@@ -1,0 +1,302 @@
+// The document of the phone's question page (#706): the words of one question, its answers and what is said of them.
+// The bar above it, its menu and the way back are native (`QuestionPage.kt`). It scrolls as the page itself, so that
+// the fling, the stretch at the end and the scrollbar are the system's. What protects an answer is the set screen's
+// (`screens/trainer/set/SetScreen.tsx`): the verdict shows once the answer is stored, a failed save is tried again,
+// and a second tap just after the page changed does nothing.
+import { useEffect, useLayoutEffect, useRef, useState } from 'preact/hooks';
+import { Icon } from '../../components';
+import { Content, numberProblem, optionOrder, Sentence, shortest, useEarly, useItem, useLate, useSetView, useSheet, type Items, type Owner } from '../../screens/trainer';
+import { fill, trainerText } from '../../text/trainer';
+import { nextText } from '../../text/trainer-next';
+import { setText } from '../../text/trainer-set';
+import { sheetText } from '../../text/trainer-sheets';
+import { gradeAnswer } from '../../trainer/grade';
+import type { NextUp, Piece } from '../../trainer/next-up';
+import type { SetController, SetView } from '../../trainer/set';
+import type { TrainerIndex, TrainerPack } from '../../trainer/types';
+import type { Signal } from './contract';
+
+/** What the document says of itself, for the native page around it. */
+export interface Shown {
+  /** Names what is on the page: one question, one piece to read. */
+  key: string;
+  /** The question is there with its answers: it can be passed and flagged. */
+  loaded: boolean;
+  /** Nothing more is waited for: the page can be shown. */
+  settled: boolean;
+}
+
+export interface QuestionDocumentProps {
+  sets: SetController;
+  /** Next up is the length: one question follows another, and no set is seen. */
+  nextUp: NextUp | null;
+  index: TrainerIndex;
+  items: Items;
+  pack: (skill: string) => Promise<TrainerPack>;
+  /** The question page is on screen. Under another page the document only waits. */
+  onPage: boolean;
+  /** What Start begins with has been looked for. */
+  ready: boolean;
+  /** Said when there is nothing to ask. */
+  empty: string;
+  /** Where this question stood before a sheet was read over it. */
+  restore: { key: string; top: number } | null;
+  /** The document fills in what the menu of its page does. */
+  actions: { pass: (() => void) | null };
+  onShown: (shown: Shown) => void;
+  onSignal: (signal: Signal) => void;
+  /** The page has nothing left to show. */
+  onLeave: () => void;
+}
+
+type Running = Extract<SetView, { phase: 'question' | 'checked' }>;
+
+/** A second tap on an answer so soon after the first chose it, and did not mean to check it. */
+const SETTLE_MS = 350;
+/** A swipe to the left goes on: this far, this much flatter than it is tall, and not from the edges, where Back begins. */
+const SWIPE = 64, FLAT = 2, EDGE = 28;
+/** A number pad has no slash and often no minus sign, so numbers use the whole keyboard. */
+const PLAIN_FIELD = { autoComplete: 'off', autoCapitalize: 'off', autoCorrect: 'off', spellcheck: false, enterkeyhint: 'done', inputMode: 'text' } as const;
+const still = (): boolean => matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/** Scrolls by the least that shows the page down to `last`, and never so far that `first` leaves at the top. */
+function reveal(first: Element, last: Element): void {
+  // The bar of the system lies over the end of the window.
+  const under = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--phone-inset-bottom')) || 0;
+  const top = first.getBoundingClientRect().top - 12, end = last.getBoundingClientRect().bottom + 16 + under;
+  const shift = Math.min(top, end - window.innerHeight);
+  if (shift > 0) window.scrollBy({ top: shift, behavior: still() ? 'instant' : 'smooth' });
+}
+
+/** Calls `onNext` for a swipe to the left across the document. */
+function useSwipe(onNext: () => void): void {
+  const go = useRef(onNext);
+  go.current = onNext;
+  useEffect(() => {
+    let from: { x: number; y: number } | null = null;
+    const down = ({ touches, target }: TouchEvent) => {
+      const { clientX: x, clientY: y } = touches[0];
+      // A table or a formula that is wider than the page moves under the finger instead.
+      let wide = false;
+      for (let box = target instanceof Element ? target : null; box && !wide; box = box.parentElement) wide = box.scrollWidth > box.clientWidth + 1 && getComputedStyle(box).overflowX !== 'visible';
+      from = touches.length === 1 && !wide && x > EDGE && x < window.innerWidth - EDGE ? { x, y } : null;
+    };
+    const up = ({ changedTouches }: TouchEvent) => {
+      if (!from) return;
+      const dx = changedTouches[0].clientX - from.x, dy = changedTouches[0].clientY - from.y;
+      from = null;
+      if (dx < -SWIPE && -dx > FLAT * Math.abs(dy)) go.current();
+    };
+    const cancel = () => { from = null; };
+    document.addEventListener('touchstart', down, { passive: true });
+    document.addEventListener('touchend', up, { passive: true });
+    document.addEventListener('touchcancel', cancel, { passive: true });
+    return () => {
+      document.removeEventListener('touchstart', down);
+      document.removeEventListener('touchend', up);
+      document.removeEventListener('touchcancel', cancel);
+    };
+  }, []);
+}
+
+/** The question of the running set, the piece to read before one, or what is said where there is neither. */
+export function QuestionDocument(props: QuestionDocumentProps) {
+  const { sets, nextUp, index, pack, ready, empty, onShown } = props;
+  const now = useSetView(sets);
+  // The last question stays while the end of its set is written and its page goes away.
+  const last = useRef<Running | null>(null);
+  if (now.phase === 'question' || now.phase === 'checked') last.current = now;
+  else if (now.phase !== 'ended') last.current = null;
+  const view = last.current;
+  const piece = now.phase === 'reading' ? nextUp?.piece() ?? null : null;
+  // The first question of a visit comes without a move.
+  const count = useRef(0), seen = useRef('');
+  const key = view ? `${view.plan.set} ${view.n} ${view.pick.item}` : piece ? `read ${piece.skill}` : '';
+  if (key !== seen.current) { seen.current = key; if (key) count.current += 1; }
+  useLayoutEffect(() => { if (!view && !piece) onShown({ key: '', loaded: false, settled: ready }); }, [!view && !piece, ready]);
+
+  if (view) return <Asked key={key} name={key} view={view} ending={now.phase === 'ended'} moved={count.current > 1} {...props} />;
+  if (piece) return <Reading key={key} name={key} piece={piece} nextUp={nextUp!} index={index} pack={pack} moved={count.current > 1} onShown={onShown} />;
+  return <div class="PhoneDoc">{ready && now.phase === 'idle' ? <p class="PhoneDoc__note">{empty}</p> : null}</div>;
+}
+
+function Asked({ name, view, ending, moved, sets, nextUp, items, onPage, restore, actions, onShown, onSignal, onLeave }: QuestionDocumentProps & {
+  name: string; view: Running;
+  /** The end of the set is being written. */
+  ending: boolean;
+  /** It follows another question, and comes in from the side. */
+  moved: boolean;
+}) {
+  const { plan, pick } = view;
+  const { item, failed, missing, retry } = useItem(items, pick);
+  const page = useRef<HTMLDivElement>(null), field = useRef<HTMLInputElement>(null), end = useRef<HTMLDivElement>(null);
+  /** What to correct. A new object each time, so that a second Check shows the same words again. */
+  const [problem, setProblem] = useState<{ words: string } | null>(null);
+
+  const locked = view.phase === 'checked';
+  // The answer is stored first. The verdict then stays, also while a failed save is tried again.
+  const stored = useRef(false);
+  if (view.phase === 'checked' && view.saved !== 'saving') stored.current = true;
+  const shown = view.phase === 'checked' && stored.current;
+  const unsaved = shown && view.saved !== 'saved';
+  const saving = useLate((locked && !shown) || ending);
+  const loading = useLate(!item && !failed && !missing, 200);
+
+  const entry = view.phase === 'checked' ? view.given ?? '' : view.text;
+  const order = item ? optionOrder(plan.set, item) : [];
+  const selected = order.find(({ id }) => id === entry)?.id ?? null;
+  const answered = item?.answer.kind === 'choice' ? selected !== null : entry.trim() !== '';
+  const early = useEarly(shown && !!item);
+  const chosenAt = useRef(0);
+  /** The answer was given on this page, and not found on it when the app came back. */
+  const asked = useRef(view.phase === 'question');
+
+  useLayoutEffect(() => {
+    onShown({ key: name, loaded: !!item, settled: !!item || failed || missing });
+  }, [!!item, failed, missing]);
+  // A new question begins at its top. One that a sheet was read over is where it was left.
+  useLayoutEffect(() => { window.scrollTo(0, restore?.key === name ? restore.top : 0); }, []);
+
+  useLayoutEffect(() => {
+    if (!shown || !item) return;
+    // Leaving the field closes the keyboard, which would cover the verdict.
+    field.current?.blur();
+    if (!asked.current) return;
+    onSignal({ type: 'haptic', kind: view.phase === 'checked' && view.ok ? 'right' : 'wrong' });
+    const first = page.current?.querySelector('.PhoneChoice--chosen, .PhoneChoice--right, .PhoneEntry');
+    if (first && end.current) reveal(first, end.current);
+  }, [shown, !!item]);
+
+  function choose(option: string) {
+    if (locked || !onPage) return;
+    if (option === selected) {
+      if (performance.now() - chosenAt.current >= SETTLE_MS) check();
+      return;
+    }
+    chosenAt.current = performance.now();
+    setProblem(null);
+    onSignal({ type: 'haptic', kind: 'choose' });
+    void sets.type(option);
+  }
+  function check() {
+    if (!item || locked || !onPage) return;
+    const { kind } = item.answer;
+    if (!answered) return setProblem({ words: kind === 'choice' ? setText.chooseFirst : setText.typeFirst });
+    // A phone keyboard adds a space after a word.
+    const given = entry.trim(), grade = gradeAnswer(item.answer, given);
+    if (grade.status === 'not-a-number') return setProblem({ words: item.answer.kind === 'numeric' ? numberProblem(item.answer.entry, given) : setText.typeFirst });
+    setProblem(null);
+    void sets.check({ kind, given, ok: grade.status === 'right' });
+  }
+  function goOn() {
+    if (!onPage || early() || !shown || unsaved || ending) return;
+    void sets.next();
+  }
+  actions.pass = () => {
+    if (!item || locked || !onPage || early()) return;
+    setProblem(null);
+    void sets.dontKnow(item.answer.kind);
+  };
+  useSwipe(goOn);
+
+  const given = shown && view.phase === 'checked' ? view.given : undefined, ok = view.phase === 'checked' && view.ok;
+  const grade = given !== undefined && item ? gradeAnswer(item.answer, given) : null;
+  // The question may have changed since an old answer. Feedback that goes with the other verdict is not about that answer.
+  const feedback = grade && grade.status === (ok ? 'right' : 'wrong') ? grade.feedback : null;
+  const answer = item?.answer;
+
+  return <div ref={page} class={`PhoneDoc${moved ? ' PhoneDoc--in' : ''}`}>
+    <p class="PhoneDoc__announcer" role="status">{given !== undefined ? ok ? setText.right : given === null ? setText.notKnown : setText.wrong : loading ? setText.loading : ''}</p>
+    {missing ? <Fault words={nextUp ? nextText.missing : setText.missing} action={nextUp ? setText.next : setText.leave} onAction={() => { if (nextUp) void nextUp.pass(); else onLeave(); }} />
+      : failed ? <Fault words={setText.loadFailed} action={trainerText.tryAgain} onAction={retry} other={nextUp ? nextText.another : undefined} onOther={() => { void nextUp?.pass(); }} />
+      : loading ? <p class="PhoneDoc__note" aria-hidden="true">{setText.loading}</p> : null}
+    {item && answer ? <>
+      {item.passage ? <section class="PhoneDoc__passage" aria-label={setText.passage}><Content item={item} id="passage" blocks={item.passage} /></section> : null}
+      <div class="PhoneDoc__stem"><Content item={item} id="stem" blocks={item.stem} /></div>
+      {answer.kind === 'choice' ? <div class="PhoneChoices" role="radiogroup" aria-label={setText.choices} aria-readonly={locked ? 'true' : undefined}>
+        {order.map(option => {
+          const chosen = option.id === selected, mark = given === undefined ? null : option.correct ? 'right' : chosen ? 'wrong' : null;
+          const scope = `${item.id}-option-${option.id}`;
+          return <div key={option.id} class={`PhoneChoice${chosen ? ' PhoneChoice--chosen' : ''}${mark ? ` PhoneChoice--${mark}` : ''}`} data-option={option.id} onClick={() => choose(option.id)}>
+            <div class="PhoneChoice__answer" role="radio" aria-checked={chosen} tabIndex={0} aria-labelledby={`${scope}--text`} aria-describedby={mark ? `${scope}--said` : undefined}
+              onKeyDown={event => { if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); if (!event.repeat) choose(option.id); } }}>
+              <span class="PhoneChoice__mark" aria-hidden="true">{mark === 'right' ? <Icon icon="check" /> : mark === 'wrong' ? <Icon icon="close" /> : null}</span>
+              <div class="PhoneChoice__text" id={`${scope}--text`}><Content item={item} id={`option-${option.id}`} blocks={option.content} /></div>
+            </div>
+            {chosen && !locked ? <button type="button" class="PhoneButton PhoneChoice__check" onClick={event => { event.stopPropagation(); check(); }}>{setText.check}</button> : null}
+            {mark ? <div class="PhoneChoice__said" id={`${scope}--said`}>
+              <span class="PhoneDoc__hidden">{mark === 'wrong' ? setText.wrong : chosen ? setText.right : setText.rightChoice}</span>
+              {chosen && feedback ? <Sentence item={item} id="feedback" words={feedback} /> : null}
+            </div> : null}
+          </div>;
+        })}
+      </div> : <form class={`PhoneEntry${given === undefined ? '' : ok ? ' PhoneEntry--right' : ' PhoneEntry--wrong'}`} noValidate onSubmit={event => { event.preventDefault(); check(); }}>
+        <div class="PhoneEntry__line">
+          {given === undefined ? null : <span class="PhoneChoice__mark" aria-hidden="true"><Icon icon={ok ? 'check' : 'close'} /></span>}
+          <input ref={field} class="PhoneEntry__field" id={`${item.id}-answer`} type="text" aria-label={setText.answer} aria-invalid={problem ? true : undefined} aria-describedby={`${item.id}-answer--help`}
+            {...PLAIN_FIELD} inputMode={answer.kind === 'short' ? answer.keyboard : PLAIN_FIELD.inputMode}
+            maxLength={64} value={entry} readOnly={locked} onInput={event => { setProblem(null); void sets.type(event.currentTarget.value); }} />
+          {answer.kind === 'numeric' && answer.unit ? <span class="PhoneEntry__unit">{answer.unit}</span> : null}
+          {locked ? null : <button type="submit" class="PhoneButton" data-idle={answered ? undefined : ''}>{setText.check}</button>}
+        </div>
+        <p class="PhoneEntry__help" id={`${item.id}-answer--help`}>
+          {problem ? problem.words : given === undefined ? answer.kind === 'short' ? answer.format : null
+            : ok ? null : fill(setText.rightAnswer, { answer: [answer.accept[0], answer.kind === 'numeric' && answer.unit].filter(Boolean).join(' ') })}
+        </p>
+        {feedback ? <Sentence item={item} id="feedback" words={feedback} /> : null}
+      </form>}
+      {answer.kind === 'choice' && problem ? <p class="PhoneEntry__help" role="status">{problem.words}</p> : null}
+      {given !== undefined ? <section class="PhoneDoc__explanation" aria-label={setText.explanation}>
+        <Content item={item} id="explanation" blocks={item.explanation} />
+      </section> : null}
+      <div role="alert">{unsaved ? <div class="PhoneNotice">
+        <p>{setText.unsaved}</p>
+        <button type="button" class="PhoneButton PhoneButton--text" onClick={() => { void sets.retry(); }}>{trainerText.tryAgain}</button>
+      </div> : null}</div>
+      {given !== undefined || saving ? <div ref={end} class="PhoneDoc__end">
+        <button type="button" class="PhoneButton" aria-disabled={unsaved || saving || undefined} onClick={goOn}>{saving ? setText.saving : setText.next}</button>
+      </div> : null}
+    </> : null}
+  </div>;
+}
+
+/** A question that cannot be shown, and the ways on. */
+function Fault({ words, action, onAction, other, onOther }: { words: string; action: string; onAction: () => void; other?: string; onOther?: () => void }) {
+  return <>
+    <p class="PhoneDoc__note">{words}</p>
+    <div class="PhoneDoc__end">
+      {other ? <button type="button" class="PhoneButton PhoneButton--text" onClick={onOther}>{other}</button> : null}
+      <button type="button" class="PhoneButton" onClick={onAction}>{action}</button>
+    </div>
+  </>;
+}
+
+/** Something short to read between two questions, about the skill that was just missed. It asks nothing, and writes nothing. */
+function Reading({ name, piece, nextUp, index, pack, moved, onShown }: {
+  name: string; piece: Piece; nextUp: NextUp; index: TrainerIndex; pack: (skill: string) => Promise<TrainerPack>; moved: boolean; onShown: (shown: Shown) => void;
+}) {
+  const { skill, kind } = piece, { sheet, failed } = useSheet(index, pack, skill);
+  const early = useEarly(true);
+  const goOn = () => { if (!early()) void nextUp.sets.next(); };
+  useSwipe(goOn);
+  useLayoutEffect(() => { onShown({ key: name, loaded: false, settled: sheet !== undefined || failed }); }, [sheet !== undefined, failed]);
+  useLayoutEffect(() => { window.scrollTo(0, 0); }, []);
+  const owner: Owner = { id: `sheet-${skill}`, skill }, what = sheet && shortest(sheet, kind);
+  const idea = what && 'idea' in what ? what.idea : null, example = what && 'example' in what ? what.example : null;
+  return <div class={`PhoneDoc${moved ? ' PhoneDoc--in' : ''}`}>
+    <p class="PhoneDoc__kicker">{nextText.toRead}</p>
+    {!what ? null : idea ? <section aria-label={sheetText.keyIdea}><Content item={owner} id="idea" blocks={idea} /></section>
+      : example ? <section aria-label={sheetText.example}>
+        <Content item={owner} id="example" blocks={example.prompt} />
+        <ol class="PhoneSteps">{example.steps.map((step, k) => <li key={k}>
+          <Content item={owner} id={`step-${k + 1}`} blocks={step.do} />
+          <div class="PhoneSteps__why"><Sentence item={owner} id={`why-${k + 1}`} words={step.why} /></div>
+        </li>)}</ol>
+        <div class="PhoneDoc__explanation"><Content item={owner} id="answer" blocks={example.answer} /></div>
+      </section> : null}
+    <div class="PhoneDoc__end">
+      <button type="button" class="PhoneButton PhoneButton--text" onClick={() => { if (!early()) void nextUp.pass(); }}>{nextText.skip}</button>
+      <button type="button" class="PhoneButton" onClick={goOn}>{nextText.ask}</button>
+    </div>
+  </div>;
+}

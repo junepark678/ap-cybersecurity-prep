@@ -1,0 +1,10 @@
+[
+ {"type": "haptic", "kind": "choose"},
+ {"type": "haptic", "kind": "right"},
+ {"type": "haptic", "kind": "wrong"},
+ {"type": "drawn"},
+ {"type": "leave"},
+ {"type": "fault", "kind": "open"},
+ {"type": "fault", "kind": "start"},
+ {"type": "fault", "kind": "save"}
+]

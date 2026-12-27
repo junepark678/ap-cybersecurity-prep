@@ -1,0 +1,126 @@
+package dev.apcyprep.practice.shell
+
+import java.io.File
+import kotlinx.serialization.builtins.ListSerializer
+import kotlinx.serialization.json.Json
+import kotlinx.serialization.json.JsonArray
+import kotlinx.serialization.json.JsonElement
+import kotlinx.serialization.json.JsonNull
+import kotlinx.serialization.json.JsonObject
+import kotlinx.serialization.json.JsonPrimitive
+import kotlinx.serialization.json.booleanOrNull
+import kotlinx.serialization.json.doubleOrNull
+import kotlinx.serialization.json.jsonObject
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertNotNull
+import org.junit.Assert.assertNull
+import org.junit.Test
+
+/**
+ * Holds `Contract.kt` to the fixtures beside src/shell/phone/contract.ts, which that side's `contract.test.ts` reads
+ * too. A field that one side has and the other does not fails here or there.
+ */
+class ContractTest {
+  private val fixtures = File(System.getProperty("phone.fixtures")!!)
+  private fun fixture(name: String) = File(fixtures, name).readText()
+
+  /** As the app reads, but a field that `Contract.kt` does not know is a fault. */
+  private val strict = Json { ignoreUnknownKeys = false }
+
+  /** What a message says, however its numbers are written: 24 and 24.0 are one. */
+  private fun said(element: JsonElement): Any? = when (element) {
+    is JsonNull -> null
+    is JsonObject -> element.mapValues { said(it.value) }
+    is JsonArray -> element.map(::said)
+    is JsonPrimitive -> if (element.isString) element.content else element.booleanOrNull ?: element.doubleOrNull
+  }
+
+  @Test
+  fun `every part of the engine's snapshot is read, and holds nothing the phone does not know`() {
+    val parts = Parts()
+    parts.take(fixture("snapshot.json"))
+    val sent = strict.parseToJsonElement(fixture("snapshot.json")).jsonObject.getValue("parts").jsonObject
+    assertEquals(setOf("practice", "question", "skills", "skill", "progress", "settings", "onboarding", "document"), sent.keys)
+    fun <T> whole(name: String, serializer: kotlinx.serialization.KSerializer<T>, read: T?) {
+      assertNotNull(name, read)
+      // Read strictly, and written again, it is what was sent: nothing was passed over or filled in.
+      val element = sent.getValue(name)
+      assertEquals(name, said(element), said(wire.encodeToJsonElement(serializer, strict.decodeFromJsonElement(serializer, element))))
+    }
+    whole("practice", PracticePart.serializer(), parts.practice)
+    whole("question", QuestionPart.serializer(), parts.question)
+    whole("skills", SkillsPart.serializer(), parts.skills)
+    whole("skill", SkillPart.serializer(), parts.skill)
+    whole("progress", ProgressPart.serializer(), parts.progress)
+    whole("settings", SettingsPart.serializer(), parts.settings)
+    whole("onboarding", OnboardingPart.serializer(), parts.onboarding)
+    whole("document", DocumentPart.serializer(), parts.document)
+  }
+
+  @Test
+  fun `a snapshot changes the parts it holds, and null takes one away`() {
+    val parts = Parts()
+    parts.take(fixture("snapshot.json"))
+    val skills = parts.skills
+    parts.take("""{"v":1,"parts":{"question":null,"document":{"serial":9}}}""")
+    assertNull(parts.question)
+    assertEquals(9, parts.document?.serial)
+    assertEquals(skills, parts.skills)
+  }
+
+  @Test
+  fun `a snapshot of another version changes nothing`() {
+    val parts = Parts()
+    parts.take("""{"v":2,"parts":{"document":{"serial":9}}}""")
+    assertNull(parts.document)
+  }
+
+  @Test
+  fun `every intent is written as the engine reads it`() {
+    val sent: List<Intent> = listOf(
+      Intent.At("question", null, 3),
+      Intent.At("skill", "sat-rw-boundaries", 4),
+      Intent.Look(true, mapOf("primary" to "#ffb5a0", "surface" to "#1a110f"), Insets(0f, 0f, 24f, 0f)),
+      Intent.Length(10),
+      Intent.Start,
+      Intent.Retry,
+      Intent.Practise(null, listOf("sat-rw-boundaries", "sat-rw-transitions")),
+      Intent.Practise("sat-math", emptyList()),
+      Intent.Pass,
+      Intent.Flag("unclear", true),
+      Intent.Program("bc", false),
+      Intent.Exam("sat-rw", "2027-03-13"),
+      Intent.Exam("sat-math", null),
+      Intent.Begin(listOf("sat-rw", "sat-math"), listOf(Intent.ExamDate("sat-rw", "2027-03-13")), true),
+    )
+    val written = wire.encodeToJsonElement(ListSerializer(Intent.serializer()), sent)
+    assertEquals(said(strict.parseToJsonElement(fixture("intents.json"))), said(written))
+  }
+
+  @Test
+  fun `every signal is read`() {
+    val read = strict.decodeFromString(ListSerializer(Signal.serializer()), fixture("signals.json"))
+    assertEquals(
+      listOf(
+        Signal.Haptic("choose"), Signal.Haptic("right"), Signal.Haptic("wrong"), Signal.Drawn, Signal.Leave,
+        Signal.Fault("open"), Signal.Fault("start"), Signal.Fault("save"),
+      ),
+      read,
+    )
+  }
+
+  @Test
+  fun `the back stack is kept over a restart`() {
+    var told = 0
+    val nav = Navigator(null) { ++told }
+    nav.go(Place.Skills)
+    nav.go(Place.Settings)
+    val again = Navigator(nav.save()) { ++told }
+    assertEquals(Place.Settings, again.top)
+    assertEquals(Place.Skills, again.below)
+    assertEquals(true, again.back())
+    assertEquals(true, again.back())
+    assertEquals(Place.Practice, again.top)
+    assertEquals(false, again.back())
+  }
+}

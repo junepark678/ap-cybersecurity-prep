@@ -24,6 +24,7 @@ import type { Resumable, SetController, Step } from '../trainer/set';
 import { webPrivateStore } from '../trainer/store-web';
 import type { EventLog, FoldLearner, Program, SetPlan, TrainerIndex } from '../trainer/types';
 import { appVersion } from './version';
+import { mountPhone } from './phone/host';
 import { bindPhone } from './trainer-android';
 import { bindBack, createTrainerNav, isDestination, type Place, type TrainerNav } from './trainer-nav';
 
@@ -485,6 +486,8 @@ function Start({ backend, index, items, sets, nav, mocks, asked, quiet }: {
 export function mountTrainer(element: HTMLElement): void {
   // Before anything is drawn: the effect that asks for it runs only after the first paint.
   void openForWindow();
+  // The phone app has native screens (#706): the page then only keeps the Trainer running and shows a document.
+  if (window.PhoneShell) return mountPhone(element, window.PhoneShell, openForWindow);
   const nav = createTrainerNav();
   const phone = bindPhone(nav);
   let again = !!phone?.inSet();

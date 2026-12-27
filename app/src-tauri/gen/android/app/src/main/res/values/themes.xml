@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources xmlns:tools="http://schemas.android.com/tools">
-    <!-- Light only, like the desktop window. The window is the page's white from the start. -->
-    <style name="Theme.Trainer" parent="Theme.Material3.Light.NoActionBar">
+    <!-- Light and dark with the system. The window is the page's own colour from the start, so nothing flashes. -->
+    <style name="Theme.Trainer" parent="Theme.Material3.DayNight.NoActionBar">
         <item name="android:windowBackground">@color/page</item>
         <item name="android:windowSplashScreenBackground" tools:targetApi="31">@color/page</item>
     </style>

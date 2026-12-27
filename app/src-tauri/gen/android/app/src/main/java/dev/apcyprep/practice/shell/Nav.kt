@@ -1,0 +1,201 @@
+package dev.apcyprep.practice.shell
+
+import androidx.compose.animation.core.Animatable
+import androidx.compose.animation.core.LinearEasing
+import androidx.compose.animation.core.tween
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateListOf
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
+import kotlinx.coroutines.NonCancellable
+import kotlinx.coroutines.withContext
+import kotlinx.serialization.SerialName
+import kotlinx.serialization.Serializable
+import kotlinx.serialization.builtins.ListSerializer
+
+/**
+ * Where the learner is. `page` is the name the contract gives it. A place with a `document` shows the web view under
+ * its top bar. The three `tab`s are the pages of the navigation bar: one of them is always at the bottom of the stack.
+ */
+@Serializable
+sealed interface Place {
+  val page: String
+  val skill: String? get() = null
+  val document: Boolean get() = false
+  val tab: Boolean get() = false
+
+  @Serializable
+  @SerialName("practice")
+  data object Practice : Place {
+    override val page get() = "practice"
+    override val tab get() = true
+  }
+
+  @Serializable
+  @SerialName("skills")
+  data object Skills : Place {
+    override val page get() = "skills"
+    override val tab get() = true
+  }
+
+  @Serializable
+  @SerialName("progress")
+  data object Progress : Place {
+    override val page get() = "progress"
+    override val tab get() = true
+  }
+
+  @Serializable
+  @SerialName("question")
+  data object Question : Place {
+    override val page get() = "question"
+    override val document get() = true
+  }
+
+  @Serializable
+  @SerialName("skill")
+  data class Skill(val id: String) : Place {
+    override val page get() = "skill"
+    override val skill get() = id
+    override val document get() = true
+  }
+
+  @Serializable
+  @SerialName("settings")
+  data object Settings : Place {
+    override val page get() = "settings"
+  }
+
+  @Serializable
+  @SerialName("onboarding")
+  data object Onboarding : Place {
+    override val page get() = "onboarding"
+  }
+}
+
+/** How one place gives way to another: a page comes over the one below, goes back off it, or a tab takes a tab's place. */
+enum class Move { PUSH, POP, TAB }
+
+/** How long a page takes to come or go, and how far of that a Back gesture shows before it is let go. */
+private const val MOVE_MS = 380
+private const val PEEK = 0.3f
+
+/**
+ * The one back stack of the app (#706), and the move between two places while it lasts. The engine hears of each place
+ * that is reached through `tell`, which returns the serial of what it said.
+ *
+ * A page calls `go` and `back`. The rest is for the shell, which draws the move.
+ */
+class Navigator(saved: String?, private val tell: (Place) -> Int) {
+  private val stack = mutableStateListOf<Place>().apply {
+    val kept = saved?.let { runCatching { wire.decodeFromString(ListSerializer(Place.serializer()), it) }.getOrNull() }
+    addAll(kept?.takeIf { it.firstOrNull()?.tab == true } ?: listOf(Place.Practice))
+  }
+
+  val top: Place get() = stack.last()
+  val canGoBack: Boolean get() = stack.size > 1 || top != Place.Practice
+
+  /** The place Back leads to. Null: Back leaves the app. */
+  val below: Place? get() = if (stack.size > 1) stack[stack.size - 2] else if (top != Place.Practice) Place.Practice else null
+
+  /** The place on screen, or the one a move began at. */
+  var shown by mutableStateOf(top)
+    private set
+
+  /** Where the move on screen leads, while there is one. */
+  var toward by mutableStateOf<Place?>(null)
+    private set
+  var move by mutableStateOf(Move.PUSH)
+    private set
+
+  /** From 0 at `shown` to 1 at `toward`. */
+  val fraction = Animatable(0f)
+
+  /** A place with a document that waits for it to be drawn, and the serial that says so. */
+  var awaited by mutableStateOf<Pair<Place, Int>?>(null)
+    private set
+
+  /** The serial of what the engine was last told. */
+  var serial = tell(top)
+    private set
+
+  fun save(): String = wire.encodeToString(ListSerializer(Place.serializer()), stack.toList())
+
+  /** Opens a page over this one, or changes to a tab. A page with a document comes once the document is drawn. */
+  fun go(place: Place) {
+    if (place == top || awaited != null) return
+    serial = tell(place)
+    if (place.document) awaited = place to serial else arrive(place)
+  }
+
+  /** The document of the awaited place is there, or was waited for long enough. */
+  fun admit() {
+    val (place) = awaited ?: return
+    awaited = null
+    arrive(place)
+  }
+
+  /** How the top of the stack was last reached. */
+  private var reached = Move.PUSH
+
+  private fun arrive(place: Place) {
+    reached = if (place.tab) Move.TAB else Move.PUSH
+    if (place.tab) stack.clear()
+    stack += place
+  }
+
+  /** One step back. False when there is none, and the system then puts the app away. */
+  fun back(): Boolean {
+    val to = below ?: return false
+    awaited = null
+    reached = if (top.tab) Move.TAB else Move.POP
+    if (stack.size > 1) stack.removeAt(stack.size - 1) else stack[0] = to
+    serial = tell(to)
+    return true
+  }
+
+  /** Puts `places` in the place of the stack without a move, as when the app opens at a question. */
+  fun open(places: List<Place>) {
+    stack.clear()
+    stack += places
+    shown = top
+    toward = null
+    serial = tell(top)
+  }
+
+  /** Draws the move to the top of the stack. Called by the shell whenever the top changes. */
+  suspend fun settle() {
+    val to = top
+    if (to == shown && toward == null) return
+    // A gesture may have begun this move already: it goes on from where the finger left it.
+    if (toward != to) {
+      move = reached
+      toward = to
+      fraction.snapTo(0f)
+    }
+    try {
+      fraction.animateTo(1f, tween((MOVE_MS * (1 - fraction.value)).toInt().coerceAtLeast(1), easing = LinearEasing))
+    } finally {
+      shown = to
+      toward = null
+      withContext(NonCancellable) { fraction.snapTo(0f) }
+    }
+  }
+
+  /** The Back gesture as far as it has gone, from 0 to 1. It shows the beginning of the move back. */
+  suspend fun peek(progress: Float) {
+    val to = below ?: return
+    if (toward != to) {
+      move = if (shown.tab) Move.TAB else Move.POP
+      toward = to
+    }
+    fraction.snapTo(PEEK * progress)
+  }
+
+  /** The gesture was taken back. */
+  suspend fun unpeek() {
+    if (toward == null) return
+    fraction.animateTo(0f, tween(180))
+    toward = null
+  }
+}

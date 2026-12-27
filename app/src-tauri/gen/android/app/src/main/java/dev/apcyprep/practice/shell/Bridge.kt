@@ -1,0 +1,123 @@
+package dev.apcyprep.practice.shell
+
+import android.os.Handler
+import android.os.Looper
+import android.util.Log
+import android.webkit.JavascriptInterface
+import android.webkit.WebView
+import androidx.annotation.Keep
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
+import kotlinx.serialization.KSerializer
+import kotlinx.serialization.SerializationException
+import kotlinx.serialization.json.JsonNull
+import kotlinx.serialization.json.int
+import kotlinx.serialization.json.jsonObject
+import kotlinx.serialization.json.jsonPrimitive
+
+/**
+ * What the engine last said, part by part. Each is Compose state: a page that reads one is drawn again when it changes,
+ * and only then. Null: the engine has not sent it, or took it away.
+ */
+class Parts {
+  var practice by mutableStateOf<PracticePart?>(null)
+  var question by mutableStateOf<QuestionPart?>(null)
+  var skills by mutableStateOf<SkillsPart?>(null)
+  var skill by mutableStateOf<SkillPart?>(null)
+  var progress by mutableStateOf<ProgressPart?>(null)
+  var settings by mutableStateOf<SettingsPart?>(null)
+  var onboarding by mutableStateOf<OnboardingPart?>(null)
+  var document by mutableStateOf<DocumentPart?>(null)
+
+  /** Whether the engine has said anything yet. */
+  var heard by mutableStateOf(false)
+
+  /** Takes a snapshot: the parts it holds replace what was there, and the others stay. */
+  fun take(message: String) {
+    val snapshot = wire.parseToJsonElement(message).jsonObject
+    if (snapshot.getValue("v").jsonPrimitive.int != CONTRACT_VERSION) return
+    val sent = snapshot.getValue("parts").jsonObject
+    fun <T> read(name: String, serializer: KSerializer<T>, keep: (T?) -> Unit) {
+      val part = sent[name] ?: return
+      // A part that cannot be read stays as it was: one page is stale, and the others go on.
+      try {
+        keep(if (part is JsonNull) null else wire.decodeFromJsonElement(serializer, part))
+      } catch (error: SerializationException) {
+        Log.e("PhoneShell", "part $name", error)
+      }
+    }
+    read("practice", PracticePart.serializer()) { practice = it }
+    read("question", QuestionPart.serializer()) { question = it }
+    read("skills", SkillsPart.serializer()) { skills = it }
+    read("skill", SkillPart.serializer()) { skill = it }
+    read("progress", ProgressPart.serializer()) { progress = it }
+    read("settings", SettingsPart.serializer()) { settings = it }
+    read("onboarding", OnboardingPart.serializer()) { onboarding = it }
+    read("document", DocumentPart.serializer()) { document = it }
+    heard = true
+  }
+}
+
+/** The wire between the native screens and the engine. One for the activity. */
+class Bridge(private val onSignal: (Signal) -> Unit) {
+  val parts = Parts()
+
+  /** A debug build shows the fixture and hears no engine (docs/android-ui.md). */
+  var deaf = false
+
+  private val main = Handler(Looper.getMainLooper())
+  private var page: WebView? = null
+
+  /** Sent before the engine listened. `hello` hands them over. */
+  private val waiting = ArrayList<String>()
+  private var listening = false
+
+  /** What the engine must know again when its page starts anew: where the learner is, and how the document looks. */
+  private val standing = LinkedHashMap<String, String>()
+
+  fun attach(webView: WebView) {
+    page = webView
+    webView.addJavascriptInterface(Calls(), "PhoneShell")
+  }
+
+  fun send(intent: Intent) {
+    val message = wire.encodeToString(Intent.serializer(), intent)
+    synchronized(waiting) {
+      if (intent is Intent.At) standing["at"] = message
+      if (intent is Intent.Look) standing["look"] = message
+      if (!listening) {
+        if (intent !is Intent.At && intent !is Intent.Look) waiting += message
+        return
+      }
+    }
+    page?.evaluateJavascript("window.phoneEngine&&window.phoneEngine.receive(${quoted(message)})", null)
+  }
+
+  /** `window.PhoneShell`. Its calls arrive on a thread of the web view's. */
+  @Keep
+  private inner class Calls {
+    @JavascriptInterface
+    fun hello(): String = synchronized(waiting) {
+      val all = standing.values + waiting
+      waiting.clear()
+      listening = true
+      all.joinToString(",", "[", "]") { quoted(it) }
+    }
+
+    @JavascriptInterface
+    fun snapshot(message: String) {
+      main.post { if (!deaf) parts.take(message) }
+    }
+
+    @JavascriptInterface
+    fun signal(message: String) {
+      main.post { if (!deaf) onSignal(wire.decodeFromString(Signal.serializer(), message)) }
+    }
+  }
+}
+
+/** A text as a JSON string, which is also one of JavaScript. */
+private fun quoted(text: String): String = wire.encodeToString(kotlinx.serialization.serializer<String>(), text)
+  // Two line ends that JSON allows and older JavaScript does not.
+  .replace("\u2028", "\\u2028").replace("\u2029", "\\u2029")

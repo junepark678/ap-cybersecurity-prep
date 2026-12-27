@@ -87,7 +87,7 @@ function dump({ permissions = ['dev.apcyprep.practice.DYNAMIC_RECEIVER_NOT_EXPOR
   const element = (tag, attributes) => [`E: ${tag} (line=1)`, ...Object.entries(attributes).map(([name, value]) =>
     `  A: ${name === 'package' ? name : `${ns}${name}(0x01010003)`}=${/^\d+$|^true$|^false$|^@/.test(value) ? value : `"${value}" (Raw: "${value}")`}`)];
   return [
-    ...element('manifest', { compileSdkVersion: '36', package: 'dev.apcyprep.practice' }),
+    ...element('manifest', { compileSdkVersion: '37', package: 'dev.apcyprep.practice' }),
     ...element('uses-sdk', { minSdkVersion: '26', targetSdkVersion: '36' }),
     ...permissions.flatMap(name => element('uses-permission', { name })),
     ...element('application', { allowBackup: 'false', dataExtractionRules: '@0x7f120000', usesCleartextTraffic: 'false' }),

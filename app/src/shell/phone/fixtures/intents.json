@@ -1,0 +1,16 @@
+[
+ {"type": "at", "page": "question", "skill": null, "serial": 3},
+ {"type": "at", "page": "skill", "skill": "sat-rw-boundaries", "serial": 4},
+ {"type": "look", "dark": true, "colors": {"primary": "#ffb5a0", "surface": "#1a110f"}, "insets": {"top": 0, "right": 0, "bottom": 24, "left": 0}},
+ {"type": "length", "length": 10},
+ {"type": "start"},
+ {"type": "retry"},
+ {"type": "practise", "program": null, "skills": ["sat-rw-boundaries", "sat-rw-transitions"]},
+ {"type": "practise", "program": "sat-math", "skills": []},
+ {"type": "pass"},
+ {"type": "flag", "reason": "unclear", "on": true},
+ {"type": "program", "program": "bc", "on": false},
+ {"type": "exam", "program": "sat-rw", "date": "2027-03-13"},
+ {"type": "exam", "program": "sat-math", "date": null},
+ {"type": "begin", "programs": ["sat-rw", "sat-math"], "exams": [{"program": "sat-rw", "date": "2027-03-13"}], "placement": true}
+]

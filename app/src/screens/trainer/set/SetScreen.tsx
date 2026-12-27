@@ -105,7 +105,7 @@ export function SetScreen({ sets, index, pack, onFlag, onEnd, onLeave, intercept
 const seen = new WeakMap<Pick, TrainerItem>();
 
 /** The question of `pick`, or null while its pack loads or when that failed. `missing`: the pack is here and does not hold it. */
-function useItem(items: Items, pick: Pick): { item: TrainerItem | null; failed: boolean; missing: boolean; retry: () => void } {
+export function useItem(items: Items, pick: Pick): { item: TrainerItem | null; failed: boolean; missing: boolean; retry: () => void } {
   const [attempt, setAttempt] = useState(0);
   const [failed, setFailed] = useState(false);
   const [, setLoaded] = useState(0);

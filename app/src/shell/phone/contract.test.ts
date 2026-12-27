@@ -1,0 +1,111 @@
+// Holds `contract.ts` and the part builders to the fixtures that `ContractTest.kt` reads too (#706). The snapshot is
+// what the builders make of a made-up learner: a field that changes here changes the fixture, and the Kotlin test then
+// says whether the phone still reads it. `UPDATE_FIXTURES=1` writes it anew.
+import { readFileSync, writeFileSync } from 'node:fs';
+import { resolve } from 'node:path';
+import { runInNewContext } from 'node:vm';
+import { afterAll, beforeAll, expect, it } from 'vitest';
+import { NOW } from '../../testing/trainer-learners';
+import { syntheticLog } from '../../testing/trainer-log';
+import { foldLearner } from '../../trainer/model';
+import type { TrainerIndex } from '../../trainer/types';
+import { CONTRACT_VERSION, FLAG_REASONS, LENGTHS, PAGES, PARTS, readIntent, type Intent, type Signal, type Snapshot } from './contract';
+import { minutesOf } from './host';
+import { onboardingPart, practicePart, progressPart, questionPart, settingsPart, skillPart, skillsPart, type Learner } from './parts';
+
+const fixture = (name: string) => resolve(import.meta.dirname, 'fixtures', name);
+const read = (name: string): unknown => JSON.parse(readFileSync(fixture(name), 'utf8'));
+
+const registry: Record<string, unknown> = {};
+runInNewContext(readFileSync(resolve(import.meta.dirname, '../../../e2e/fixtures/trainer/compiled/index.js'), 'utf8'), { self: { APCY_DATA: registry } });
+const index = registry['trainer/index'] as TrainerIndex;
+
+// The days of the parts are the learner's own: the fixture is of one in UTC.
+const zone = process.env.TZ;
+beforeAll(() => { process.env.TZ = 'UTC'; });
+afterAll(() => { if (zone === undefined) delete process.env.TZ; else process.env.TZ = zone; });
+
+/** Nobody's progress: answers from a seed, over two months. */
+function learner(): Learner {
+  const lines = syntheticLog(index, { answers: 400, days: 60, seed: 706 });
+  return { index, state: foldLearner(lines, index), lines, now: NOW };
+}
+
+function snapshot(): Snapshot {
+  const known = learner(), { state } = known;
+  // The weakest skill that this bank has a question for.
+  const met = [...state.skills.values()].filter(({ skill, n }) => n > 0 && index.pools[skill]?.length).sort((a, b) => a.strength - b.strength)[0].skill;
+  const [item] = index.pools[met];
+  return {
+    v: CONTRACT_VERSION,
+    parts: {
+      practice: practicePart(known, { next: met, open: false, length: 0 }),
+      question: questionPart(known, { pick: { item: item.id, rev: 1, skill: met, why: 'weak' }, canPass: true, canFlag: true, unsaved: false }),
+      skills: skillsPart(known, { program: null, skills: [met] }),
+      skill: skillPart(known, met),
+      progress: progressPart(known),
+      settings: settingsPart(known, null, '0.1.0'),
+      onboarding: onboardingPart(known),
+      document: { serial: 4 },
+    },
+  };
+}
+
+it('sends the snapshot of the fixture, every part of it', () => {
+  // As it goes over the wire: what JSON leaves out is not there.
+  const sent = JSON.parse(JSON.stringify(snapshot())) as Snapshot;
+  if (process.env.UPDATE_FIXTURES) writeFileSync(fixture('snapshot.json'), `${JSON.stringify(sent, null, 1)}\n`);
+  expect(Object.keys(sent.parts).sort()).toEqual([...PARTS].sort());
+  expect(sent).toEqual(read('snapshot.json'));
+});
+
+it('fills the parts with what a page shows', () => {
+  const { practice, skills, progress, settings, skill } = snapshot().parts;
+  expect(practice!.week).toHaveLength(7);
+  expect(practice!.week[practice!.weekday]).toBe(practice!.today.answers > 0);
+  expect(practice!.programs.map(({ id }) => id)).toEqual(settings!.programs.filter(({ on }) => on).map(({ id }) => id));
+  expect(skills!.units.flatMap(unit => unit.skills).map(({ id }) => id).sort()).toEqual(index.skills.map(({ id }) => id).sort());
+  expect(skills!.chosen).toEqual([skill!.id]);
+  expect(progress!.views.map(view => view.program)).toEqual([null, ...progress!.programs.map(({ id }) => id)]);
+  for (const view of progress!.views) expect(view.weeks).toHaveLength(8);
+  expect(skill!.last.length).toBeLessThanOrEqual(10);
+  expect(skill!.right).toBeLessThanOrEqual(skill!.answers);
+});
+
+it('keeps to a length the phone offers', () => {
+  const { state } = learner();
+  for (const minutes of [5, 10, 20]) expect(minutesOf({ ...state, prefs: { ...state.prefs, minutes } })).toBe(minutes);
+  // Two minutes is a length of the desktop alone.
+  expect(minutesOf({ ...state, prefs: { ...state.prefs, minutes: 2 } })).toBe(5);
+  expect(LENGTHS).toContain(0);
+});
+
+it('reads every intent as the phone writes it', () => {
+  const written = read('intents.json') as Intent[];
+  expect(new Set(written.map(({ type }) => type))).toEqual(new Set(['at', 'look', 'length', 'start', 'retry', 'practise', 'pass', 'flag', 'program', 'exam', 'begin']));
+  for (const intent of written) expect(readIntent(JSON.stringify(intent))).toEqual(intent);
+});
+
+it.each([
+  'not json', '7', 'null', '{}', '{"type":"go"}',
+  '{"type":"at","page":"home","skill":null,"serial":1}', '{"type":"at","page":"skill","skill":7,"serial":1}', '{"type":"at","page":"skill","skill":"a","serial":1.5}',
+  '{"type":"look","dark":true,"colors":{"primary":"red"},"insets":{"top":0,"right":0,"bottom":0,"left":0}}',
+  '{"type":"look","dark":true,"colors":{},"insets":{"top":0,"right":0,"bottom":-1,"left":0}}',
+  '{"type":"length","length":2}', '{"type":"practise","program":"art","skills":[]}', '{"type":"practise","program":null,"skills":[1]}',
+  '{"type":"flag","reason":"boring","on":true}', '{"type":"program","program":"cy","on":"yes"}', '{"type":"exam","program":"cy","date":"13 March"}',
+  '{"type":"begin","programs":["cy"],"exams":[{"program":"cy","date":"soon"}],"placement":true}',
+])('acts on nothing it does not know: %s', message => {
+  expect(readIntent(message)).toBeNull();
+});
+
+it('names in the fixtures every signal the engine sends', () => {
+  const sent = read('signals.json') as Signal[];
+  expect(new Set(sent.map(({ type }) => type))).toEqual(new Set(['haptic', 'drawn', 'leave', 'fault']));
+  expect(sent.flatMap(signal => signal.type === 'haptic' ? [signal.kind] : [])).toEqual(['choose', 'right', 'wrong']);
+  expect(sent.flatMap(signal => signal.type === 'fault' ? [signal.kind] : [])).toEqual(['open', 'start', 'save']);
+});
+
+it('names its pages and reasons once', () => {
+  expect(new Set(PAGES).size).toBe(PAGES.length);
+  expect(FLAG_REASONS).toEqual(['wrong', 'unclear', 'hide']);
+});

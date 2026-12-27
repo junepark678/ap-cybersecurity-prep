@@ -24,3 +24,17 @@ export { nextSwitch, questionNote, readNote, type NextSwitch } from './next/devi
 export { NextUpPage } from './next/NextUpPage';
 export { todayWords } from './next/today';
 export { ADDED_PROGRAM, addedUnasked, emptyWords, outlook, startWords } from './start/plan';
+// For the phone app (#706, `shell/phone/`): its own page of a question, and what it tells the native screens to show.
+export { Content, Sentence, type Owner } from './set/Content';
+export { useEarly, useLate, useSetView } from './set/hooks';
+export { numberProblem, optionOrder } from './set/question';
+export { useItem } from './set/SetScreen';
+export { shortest } from './next/piece';
+export { useSheet } from './sheets/view';
+export { choosable, chosenSkills, keepChoice, type Choice } from './start/choice';
+export { inSeconds, middleOf, TEST_SECONDS } from './activity/numbers';
+export { isoDay, midnight, shiftDay } from './skills/days';
+export { readHistory } from './skills/history';
+export { hasQuestions } from './skills/model';
+export { placementLength } from './welcome/placement';
+export type { SyncView } from './sync/setup';

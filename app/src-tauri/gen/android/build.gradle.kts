@@ -6,6 +6,9 @@ buildscript {
     dependencies {
         classpath("com.android.tools.build:gradle:9.5.2")
         classpath("org.jetbrains.kotlin:kotlin-gradle-plugin:2.2.10")
+        // The phone's screens (#706): Compose, and the contract with the page as JSON.
+        classpath("org.jetbrains.kotlin:compose-compiler-gradle-plugin:2.2.10")
+        classpath("org.jetbrains.kotlin:kotlin-serialization:2.2.10")
     }
 }
 
