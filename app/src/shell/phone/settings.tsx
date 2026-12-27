@@ -151,8 +151,8 @@ export interface SettingsHost {
   version: string;
   /** Sends the parts that changed. */
   publish(): void;
-  /** Writes a record. What could not be saved is said by the phone, with "Try again". */
-  save(event: NewEvent): void;
+  /** Writes a record. What could not be saved is said by the phone, with "Try again". It is done when the write is, saved or not. */
+  save(event: NewEvent): Promise<unknown>;
   /** For a test: the licences of the build are read from its files. */
   licences?: Licences;
 }
@@ -177,6 +177,8 @@ export function createSettings({ sync, packs, dev, stored, version, publish, sav
   /** What the `read` page shows: `sync`, or the key of a licence. */
   let reading = 'sync';
   let listing = false;
+  /** The stars that were asked for and are still being written: a tap that follows is held against them, not against the record. */
+  const starring = new Map<string, boolean>();
   packs?.subscribe(publish);
 
   function readList() {
@@ -226,19 +228,23 @@ export function createSettings({ sync, packs, dev, stored, version, publish, sav
           if (sync && name) sync.log.rename(name).catch(() => { visit = { ...visit, renameFailed: true }; }).finally(publish);
           return true;
         }
-        case 'star':
-          if (learner.index.skills.some(({ id }) => id === intent.skill) && learner.state.prefs.stars.includes(intent.skill) !== intent.on) {
-            save({ type: 'prefs', stars: { [intent.skill]: intent.on } });
+        case 'star': {
+          const { skill, on } = intent;
+          if (learner.index.skills.some(({ id }) => id === skill) && (starring.get(skill) ?? learner.state.prefs.stars.includes(skill)) !== on) {
+            starring.set(skill, on);
+            // Written or not, the record speaks for itself again once the last tap has had its turn.
+            void save({ type: 'prefs', stars: { [skill]: on } }).finally(() => { if (starring.get(skill) === on) starring.delete(skill); });
           }
           return true;
+        }
         case 'unflag': {
           const flag = flags(learner).find(({ item }) => item === intent.item);
-          if (flag) save({ type: 'flag', item: flag.item, rev: flag.rev, reason: flag.reason, on: false });
+          if (flag) void save({ type: 'flag', item: flag.item, rev: flag.rev, reason: flag.reason, on: false });
           return true;
         }
         case 'reset':
           // It covers all that this device holds now, from every device.
-          if (intent.scope === 'all' || learner.index.skills.some(({ id }) => id === intent.scope)) save(resetEvent(intent.scope, stored()));
+          if (intent.scope === 'all' || learner.index.skills.some(({ id }) => id === intent.scope)) void save(resetEvent(intent.scope, stored()));
           return true;
         case 'read':
           if (intent.what === 'licences') readList();

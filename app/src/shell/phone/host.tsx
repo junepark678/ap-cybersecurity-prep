@@ -535,9 +535,9 @@ export function mountPhone(element: HTMLElement, shell: PhoneShell, open: () => 
     await prepare();
   }
 
-  /** Writes goals, a flag or a reset, and looks again at what comes next: it may be of a program that is now off. */
-  function savePrefs(change: NewEvent) {
-    backend!.log.append(change).then(prepare, () => fail('save', () => savePrefs(change)));
+  /** Writes goals, a flag or a reset, and looks again at what comes next: it may be of a program that is now off. Done when the write is, saved or not. */
+  function savePrefs(change: NewEvent): Promise<void> {
+    return backend!.log.append(change).then(prepare, () => fail('save', () => { void savePrefs(change); }));
   }
 
   /** The flag is for the question in the document. It is dropped when the set is no longer at that question. */
@@ -614,8 +614,8 @@ export function mountPhone(element: HTMLElement, shell: PhoneShell, open: () => 
         return void beginOwn((now, sets) => minutes === null ? focusOn(sets, skill) : focus(now, sets, backend!.pack, skill, minutes));
       }
       case 'clock': return void backend!.sets?.showClock(intent.shown).then(publish);
-      case 'program': return savePrefs({ type: 'prefs', programs: { [intent.program]: { on: intent.on } } });
-      case 'exam': return savePrefs({ type: 'prefs', programs: { [intent.program]: { exam: intent.date } } });
+      case 'program': return void savePrefs({ type: 'prefs', programs: { [intent.program]: { on: intent.on } } });
+      case 'exam': return void savePrefs({ type: 'prefs', programs: { [intent.program]: { exam: intent.date } } });
       case 'begin': return void begin(intent);
     }
   }

@@ -147,7 +147,7 @@ describe('what Settings is told (#710)', () => {
 
 describe('what a tap in Settings does (#710)', () => {
   function made(view: SyncView = SYNC_READY) {
-    const calls: string[] = [], saved: NewEvent[] = [];
+    const calls: string[] = [], saved: NewEvent[] = [], written: (() => void)[] = [];
     let wrote: (done: boolean) => void = () => {};
     const sync = {
       platform: 'android', view: () => view, subscribe: () => () => {},
@@ -158,11 +158,13 @@ describe('what a tap in Settings does (#710)', () => {
     let published = 0;
     const known = learner();
     const settings = createSettings({
-      sync, packs: null, dev: () => PHONE, stored: () => known.lines, version: '0.1.0', publish: () => { published += 1; }, save: event => { saved.push(event); },
+      sync, packs: null, dev: () => PHONE, stored: () => known.lines, version: '0.1.0', publish: () => { published += 1; }, save: event => { saved.push(event); return new Promise<void>(done => { written.push(done); }); },
       licences: { list: () => Promise.resolve([{ id: 'web', packages: [{ name: 'preact', version: '11.3.0', licence: 'MIT', texts: [0] }] }]), texts: () => Promise.resolve(['The MIT License']) },
     });
     const act = (intent: Intent) => settings.act(readIntent(JSON.stringify(intent))!, known);
-    return { settings, known, calls, saved, act, wrote: (done: boolean) => wrote(done), published: () => published };
+    /** The writes that were asked for are done, in the store or not. */
+    const settled = async () => { for (const done of written.splice(0)) done(); await settle(); };
+    return { settings, known, calls, saved, act, settled, wrote: (done: boolean) => wrote(done), published: () => published };
   }
   const settle = () => new Promise(done => { setTimeout(done); });
 
@@ -196,7 +198,6 @@ describe('what a tap in Settings does (#710)', () => {
     const { act, saved, known } = made();
     const flagged = flaggedOf(known), [unit] = starsOf(known), dim = unit.skills.find(({ on }) => !on)!;
     act({ type: 'star', skill: dim.id, on: true });
-    act({ type: 'star', skill: dim.id, on: false });
     act({ type: 'star', skill: 'no-such-skill', on: true });
     act({ type: 'unflag', item: flagged[0].item });
     act({ type: 'unflag', item: 'never-flagged' });
@@ -233,6 +234,22 @@ describe('what a tap in Settings does (#710)', () => {
     expect(act({ type: 'start' })).toBe(false);
     expect(act({ type: 'placement', program: 'bc' })).toBe(false);
     for (const page of SETTINGS_PAGES) expect(PAGES).toContain(page);
+  });
+
+  it('counts a second tap on the star while the first is being written, and holds a tap against the record once it is', async () => {
+    const { act, saved, known, settled } = made();
+    const [unit] = starsOf(known), dim = unit.skills.find(({ on }) => !on)!, star = (on: boolean) => { act({ type: 'star', skill: dim.id, on }); };
+    // On, and off again before the first is in the record: the phone shows each tap at once.
+    star(true);
+    star(false);
+    star(false);
+    expect(saved).toEqual([{ type: 'prefs', stars: { [dim.id]: true } }, { type: 'prefs', stars: { [dim.id]: false } }]);
+    // The record still says that there is no star, as it did before: what is asked for now is held against it again.
+    await settled();
+    star(false);
+    expect(saved).toHaveLength(2);
+    star(true);
+    expect(saved).toHaveLength(3);
   });
 
   it('reads every intent of Settings as the phone writes it, and nothing else', () => {
