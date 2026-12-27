@@ -1,0 +1,490 @@
+import type { Page } from '@playwright/test';
+import { expect, test } from './fixtures.ts';
+import { answer, asked, at, LOOK, next, own, part, phone, PHONE, restart, send, SETTLED, told, verdict } from './support/trainer-phone.ts';
+import type { Signal } from '../src/shell/phone/contract.ts';
+import { paperText } from '../src/text/trainer-paper.ts';
+
+/**
+ * The scratch paper (#721) and the calculator (#718) on the phone, on the built page over the fakes of the app's native
+ * bridge and the fixture bank. The test plays the native side, and its mouse is the finger. Every learner is made up.
+ */
+test.use(PHONE);
+test.beforeEach(restart);
+
+/** Skills of the fixture bank: number answers with a calculator, choices with one, Calculus without one, and no math. */
+const NUMBERS = 'sat-m-a-01', CHOICES = 'sat-m-a-02', NO_TOOL = 'bc-u6-ftc-evaluate', TOLERANT = 'bc-u3-implicit', NO_MATH = 'cy-1-1';
+
+/** A question of that skill is on the page. */
+async function drill(page: Page, appUrl: string, skill: string) {
+  await phone(page, appUrl);
+  await part(page, 'practice');
+  await send(page, { type: 'drill', skill });
+  await send(page, at('question'));
+  await expect(asked(page)).toBeVisible();
+  await part(page, 'question', question => question.canPass);
+}
+/** A question of SAT Math in a set that is still open when the app comes back. */
+async function inMath(page: Page, appUrl: string) {
+  await phone(page, appUrl);
+  await part(page, 'practice');
+  await send(page, at('question'));
+  await send(page, { type: 'start-in', program: 'sat-math' });
+  await expect(asked(page)).toBeVisible();
+  await part(page, 'question', question => question.canPass);
+}
+/** What moves has moved: the keys came up, or went. */
+const moved = (page: Page) => page.waitForTimeout(320);
+const row = (page: Page) => page.locator('.PaperRow__open');
+async function openPaper(page: Page) {
+  await row(page).click();
+  await expect(page.locator('.Paper')).toBeVisible();
+  await moved(page);
+}
+
+const center = async (page: Page, selector: string) => {
+  const box = (await page.locator(selector).first().boundingBox())!;
+  return [box.x + box.width / 2, box.y + box.height / 2] as const;
+};
+/** A finger on a key and off it. `keys` is the paper's, the calculator's or the number's. */
+async function tap(page: Page, id: string, keys = '.PaperKeys') {
+  await page.mouse.move(...await center(page, `${keys} [data-key="${id}"]`));
+  await page.mouse.down();
+  await page.mouse.up();
+}
+const type = async (page: Page, ids: string[], keys = '.PaperKeys') => { for (const id of ids) await tap(page, id, keys); };
+/** A finger on a key and away from it, and still down. */
+async function flickTo(page: Page, id: string, dx: number, dy: number, keys = '.PaperKeys') {
+  const [x, y] = await center(page, `${keys} [data-key="${id}"]`);
+  await page.mouse.move(x, y);
+  await page.mouse.down();
+  await page.mouse.move(x + dx, y + dy, { steps: 3 });
+}
+async function flick(page: Page, id: string, dx: number, dy: number, keys = '.PaperKeys') {
+  await flickTo(page, id, dx, dy, keys);
+  await page.mouse.up();
+}
+/** One of two fingers on the paper's keys. */
+const finger = (page: Page, pointer: number, kind: 'pointerdown' | 'pointerup', id: string) => page.evaluate(([pointer, kind, id]) => {
+  const key = document.querySelector<HTMLElement>(`.PaperKeys [data-key="${id}"]`)!, box = key.getBoundingClientRect();
+  key.dispatchEvent(new PointerEvent(kind, { pointerId: pointer, pointerType: 'touch', isPrimary: pointer === 1, clientX: box.left + box.width / 2, clientY: box.top + box.height / 2, bubbles: true, cancelable: true }));
+}, [pointer, kind, id] as const);
+
+/** The lines of the paper as they are kept on the device: the keys' signs, and ✎ for what a finger wrote. */
+async function kept(page: Page): Promise<string[]> {
+  await page.clock.runFor(300);
+  return page.evaluate(() => {
+    const notes = JSON.parse(localStorage.getItem('apcy:trainer-notes') ?? '[]') as [string, { paper?: (string | object)[][] }][];
+    const paper = notes.reverse().find(([, note]) => note.paper)?.[1].paper ?? [];
+    return paper.map(line => line.map(token => typeof token === 'string' ? token : '✎').join(' '));
+  });
+}
+const layers = async (page: Page, count: number) => { await part(page, 'question', question => (question.layers ?? 0) === count); };
+const back = (page: Page) => send(page, { type: 'back', move: 'done', by: 1 });
+const ticks = async (page: Page) => (await told(page)).signals.filter((signal: Signal) => signal.type === 'haptic' && signal.kind === 'key').length;
+/** What the calculator has worked out has been drawn. */
+async function worked(page: Page) {
+  await page.clock.runFor(700);
+  await page.waitForTimeout(250);
+  await page.clock.runFor(700);
+}
+
+test('a question that is not math has no paper and no calculator', async ({ page, appUrl }) => {
+  await drill(page, appUrl, NO_MATH);
+  await page.clock.runFor(3000);
+  await expect(page.locator('.PaperRow')).toHaveCount(0);
+  await expect(page.locator('.PhonePad, .Paper, .PaperDesk')).toHaveCount(0);
+});
+
+test('the paper and the calculator are fetched when a math question is drawn and the page is idle, and are no part of what is loaded at the start', async ({ page, appUrl }) => {
+  // What the document held each time a part of them was asked for.
+  const rows: number[] = [], fetched: string[] = [];
+  await page.route(/\/paper\.(js|css)$/, async route => {
+    rows.push(await page.locator('.PaperRow').count());
+    fetched.push(route.request().url().split('/').pop()!);
+    await route.continue();
+  });
+  await drill(page, appUrl, CHOICES);
+  await expect(row(page)).toHaveText(paperText.paper);
+  await expect(page.locator('.PaperRow__tool')).toBeVisible();
+  await page.clock.runFor(2000);
+  await expect.poll(() => [...fetched].sort()).toEqual(['paper.css', 'paper.js']);
+  expect(rows.every(count => count > 0), 'a math question was on the page before they were fetched').toBe(true);
+  // It is in the page's flow, after the answers, and not fixed to the screen.
+  expect(await page.locator('.PaperRow').evaluate(box => getComputedStyle(box).position)).toBe('static');
+  expect(await page.locator('.PaperRow').evaluate(box => !!(box.compareDocumentPosition(document.querySelector('.PhoneChoice:last-of-type')!) & Node.DOCUMENT_POSITION_PRECEDING))).toBe(true);
+});
+
+test('Calculus without a calculator has the paper and no calculator', async ({ page, appUrl }) => {
+  await drill(page, appUrl, NO_TOOL);
+  await expect(row(page)).toBeVisible();
+  await expect(page.locator('.PaperRow__tool')).toHaveCount(0);
+  await openPaper(page);
+  await expect(page.locator('.Paper__tool')).toHaveCount(0);
+});
+
+test('keys write at once, a flick takes the sign it shows while the finger is down, a held key shows its signs, and each key ticks', async ({ page, appUrl }) => {
+  await drill(page, appUrl, CHOICES);
+  await openPaper(page);
+  await layers(page, 1);
+  const before = await ticks(page);
+  await type(page, ['2', 'x', 'plus', '3', 'equals', '7']);
+  expect(await kept(page)).toEqual(['2 x + 3 = 7']);
+  expect(await ticks(page)).toBe(before + 6);
+  await expect(page.locator('.PaperLine--live')).toHaveAttribute('role', 'math');
+
+  await tap(page, 'enter');
+  // The sign a flick will take stands over the key while the finger is down, and is written when it is let go.
+  await flickTo(page, 'x', 0, -30);
+  await expect(page.locator('.PaperKeys [data-key="x"] .PhoneKey__pop--taken')).toHaveText('x²');
+  expect((await kept(page))[1]).toBe('');
+  await page.mouse.up();
+  await expect(page.locator('.PhoneKey__pop')).toHaveCount(0);
+  await flick(page, 'plus', 0, -30);
+  await flick(page, 'x', 30, 0);
+  await flick(page, 'over', 0, -30);
+  await tap(page, '2');
+  expect((await kept(page))[1]).toBe('x ^ 2 › ± v √ 2');
+
+  // Held, a key shows all its signs around it; let go where it was, it writes itself.
+  await page.mouse.move(...await center(page, '.PaperKeys [data-key="x"]'));
+  await page.mouse.down();
+  await page.clock.runFor(400);
+  await expect(page.locator('.PaperKeys [data-key="x"] .PhoneKey__around .PhoneKey__pop')).toHaveText(['x²', 'u', 'v', 'dx']);
+  await page.mouse.up();
+  expect((await kept(page))[1]).toBe('x ^ 2 › ± v √ 2 x');
+
+  // Delete takes back the last key, and an empty line gives way to the one above.
+  await type(page, Array<string>(8).fill('back'));
+  expect(await kept(page)).toEqual(['2 x + 3 = 7', '']);
+  await tap(page, 'back');
+  expect(await kept(page)).toEqual(['2 x + 3 = 7']);
+});
+
+test('two thumbs typing fast lose nothing: the second finger down completes the first key', async ({ page, appUrl }) => {
+  await drill(page, appUrl, CHOICES);
+  await openPaper(page);
+  // x waits for a flick while its finger is down. The next finger takes it as it is.
+  await finger(page, 1, 'pointerdown', 'x');
+  expect(await kept(page)).toEqual([]);
+  await finger(page, 2, 'pointerdown', 'plus');
+  expect(await kept(page)).toEqual(['x']);
+  await finger(page, 1, 'pointerup', 'x');
+  await finger(page, 3, 'pointerdown', '2');
+  await finger(page, 2, 'pointerup', 'plus');
+  await finger(page, 3, 'pointerup', '2');
+  expect(await kept(page)).toEqual(['x + 2']);
+  // A key with no flick is written on touch, before the finger leaves.
+  await finger(page, 1, 'pointerdown', '7');
+  expect(await kept(page)).toEqual(['x + 2 7']);
+  await finger(page, 1, 'pointerup', '7');
+  expect(await kept(page)).toEqual(['x + 2 7']);
+});
+
+test('a piece of an older line is written again by a tap, and same copies the rest of the line above', async ({ page, appUrl }) => {
+  await drill(page, appUrl, CHOICES);
+  await openPaper(page);
+  await type(page, ['3', 'x', 'minus', '5', 'equals', '1', '6', 'enter']);
+  await expect(page.locator('.PaperLine:not(.PaperLine--live) button.PaperPiece').first()).toHaveAccessibleName(/^Write /);
+  // The first piece of the line above, then the rest of that line from its equals sign on.
+  await page.locator('.PaperLine:not(.PaperLine--live) button.PaperPiece').first().click();
+  expect((await kept(page))[1]).toBe('3');
+  await tap(page, 'same');
+  expect(await kept(page)).toEqual(['3 x − 5 = 1 6', '3 = 1 6']);
+  // An empty line takes all of the line above.
+  await type(page, ['enter', 'same']);
+  expect(await kept(page)).toEqual(['3 x − 5 = 1 6', '3 = 1 6', '3 = 1 6']);
+  // Nothing is worked out for the learner: the paper has what was typed and no more.
+  await expect(page.locator('.Paper__sheet .PaperLine')).toHaveCount(3);
+});
+
+test('the question is a line over the keys: its formulas are written by a tap, held it shows the whole question, and a tap beside them opens it to be answered', async ({ page, appUrl }) => {
+  await drill(page, appUrl, CHOICES);
+  const first = await page.locator('.PhoneChoice').first().innerText();
+  await openPaper(page);
+  const chip = page.locator('.PaperGiven__chip:not(.PaperGiven__chip--shown)').first();
+  await expect(chip).toBeVisible();
+  await chip.click();
+  expect((await kept(page))[0].length).toBeGreaterThan(0);
+
+  // Held: the paper and the keys are out of the way for as long as the finger rests, and nothing is written.
+  const written = await kept(page);
+  await page.mouse.move(...await center(page, '.PaperGiven__chip'));
+  await page.mouse.down();
+  await page.clock.runFor(250);
+  await expect(page.locator('.Paper')).toHaveClass(/Paper--peek/);
+  await expect(page.locator('.PaperKeys')).toBeHidden();
+  await expect(page.locator('.PhoneChoice').first()).toBeVisible();
+  await page.mouse.up();
+  await expect(page.locator('.Paper')).not.toHaveClass(/Paper--peek/);
+  expect(await kept(page)).toEqual(written);
+
+  // The whole question, low on the screen: the same answers, to choose, to check and to go on from.
+  await page.locator('.PaperGiven__whole').click();
+  await layers(page, 2);
+  await expect(page.locator('.Paper')).toHaveCount(0);
+  await expect(page.locator('.PhoneDoc')).toHaveClass(/PhoneDoc--low/);
+  expect(await page.locator('.PhoneChoice').first().innerText()).toBe(first);
+  const last = (await page.locator('.PaperRow').boundingBox())!;
+  expect(last.y + last.height, 'the question stands at the bottom of the screen').toBeGreaterThan(PHONE.viewport.height - 80);
+  await answer(page);
+  expect(await own(page, 'answer')).toHaveLength(1);
+  // Back from it is the paper again, with what was written, and Back again the question's page.
+  await back(page);
+  await expect(page.locator('.Paper')).toBeVisible();
+  await layers(page, 1);
+  await back(page);
+  await expect(page.locator('.Paper')).toHaveCount(0);
+  await layers(page, 0);
+  await expect(next(page)).toBeVisible();
+});
+
+test('while the paper leaves room the question’s words stand at its top, go in one step when the lines need the room, and come back', async ({ page, appUrl }) => {
+  await drill(page, appUrl, TOLERANT);
+  const words = await page.locator('.PhoneDoc__stem').innerText();
+  await openPaper(page);
+  const top = page.locator('.Paper__asked');
+  await expect(top).toBeVisible();
+  expect(await top.innerText()).toBe(words);
+  const given = (await page.locator('.Paper__given').boundingBox())!;
+
+  // A formula in the words is written by a tap, as its chip in the line is.
+  await top.locator('.Math').first().click();
+  expect((await kept(page))[0].length).toBeGreaterThan(0);
+
+  let lines = 0;
+  for (; lines < 30 && await top.isVisible(); lines += 1) await type(page, ['2', 'x', 'enter']);
+  expect(lines).toBeGreaterThan(3);
+  expect(lines).toBeLessThan(30);
+  // No cut piece: they are whole or not there. The line over the keys has not moved.
+  await expect(top).toBeHidden();
+  expect(await page.locator('.Paper__given').boundingBox()).toEqual(given);
+  await type(page, Array<string>(9).fill('back'));
+  await expect(top).toBeVisible();
+  const sheet = (await page.locator('.Paper__sheet .PaperLine').first().boundingBox())!, box = (await top.boundingBox())!;
+  expect(sheet.y, 'the words stand clear of the first line').toBeGreaterThanOrEqual(box.y + box.height);
+});
+
+test('a finger writes large over the paper and the ink shrinks onto the line, at once for a sign and later for a wide drawing', async ({ page, appUrl }) => {
+  await drill(page, appUrl, CHOICES);
+  await openPaper(page);
+  await type(page, ['2', 'ink']);
+  const area = page.locator('.PaperInkArea');
+  await expect(area).toBeVisible();
+  // The keys make room: a few stay, for the end of the writing, a slip and a new line.
+  await expect(page.locator('.PaperKeys [data-key="x"]')).toHaveCount(0);
+  await expect(page.locator('.PaperKeys [data-key="back"]')).toBeVisible();
+  const ink = page.locator('.PaperLine--live .PaperInk');
+  const stroke = async (points: [number, number][]) => {
+    await page.mouse.move(...points[0]);
+    await page.mouse.down();
+    for (const point of points.slice(1)) await page.mouse.move(...point, { steps: 4 });
+    await page.mouse.up();
+  };
+
+  // A stroke that begins at the side of the screen is the system's Back.
+  await stroke([[8, 300], [120, 310]]);
+  await expect(area.locator('polyline')).toHaveCount(0);
+
+  await stroke([[150, 300], [190, 350], [210, 290]]);
+  await page.clock.runFor(600);
+  await expect(ink).toHaveCount(0);
+  await page.clock.runFor(30);
+  await page.clock.runFor(200);
+  await expect(ink).toHaveCount(1);
+  expect(await kept(page)).toEqual(['2 ✎']);
+  await expect(page.locator('.PaperLine--live')).toHaveAccessibleName(new RegExp(paperText.ink));
+
+  // A wide drawing is given time: it may not be finished.
+  await stroke([[40, 320], [200, 300], [380, 330]]);
+  await page.clock.runFor(1500);
+  await expect(ink).toHaveCount(1);
+  await page.clock.runFor(700);
+  await page.clock.runFor(200);
+  await expect(ink).toHaveCount(2);
+
+  // Delete takes back the last thing written, ink or key. Keys and ink stand in one line.
+  await tap(page, 'back');
+  await expect(ink).toHaveCount(1);
+  await tap(page, 'ink');
+  await expect(area).toHaveCount(0);
+  await type(page, ['plus', '1']);
+  expect(await kept(page)).toEqual(['2 ✎ + 1']);
+});
+
+test('with animations removed the ink is on the line with no flight, and the keys do not slide', async ({ page, appUrl }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await drill(page, appUrl, CHOICES);
+  await row(page).click();
+  expect(await page.locator('.PaperKeys').evaluate(keys => getComputedStyle(keys).animationName)).toBe('none');
+  await type(page, ['ink']);
+  await page.mouse.move(150, 300);
+  await page.mouse.down();
+  await page.mouse.move(200, 340, { steps: 4 });
+  await page.mouse.up();
+  await page.clock.runFor(620);
+  await expect(page.locator('.PaperLine--live .PaperInk')).toHaveCount(1);
+  expect(await kept(page)).toEqual(['✎']);
+});
+
+test('the calculator lies over the question and over the paper, keeps what was typed, and gives the paper nothing by itself', async ({ page, appUrl }) => {
+  await inMath(page, appUrl);
+  // Over the question, without the paper.
+  await page.locator('.PaperRow__tool').click();
+  await expect(page.locator('.PaperDesk')).toBeVisible();
+  await moved(page);
+  await layers(page, 1);
+  await type(page, ['3', '7', 'minus', '2', 'enter'], '.CalcKeys');
+  await type(page, ['ans', 'over', '5', 'enter'], '.CalcKeys');
+  await worked(page);
+  await expect(page.locator('.PaperCalc__row').nth(0).locator('.PaperCalc__end')).toHaveText('=35');
+  await expect(page.locator('.PaperCalc__row').nth(1).locator('.PaperCalc__end')).toHaveText('=7');
+  // A row that draws a curve has its graph. There are three rows: with the fourth the first one goes.
+  await flick(page, 'x', 0, -30, '.CalcKeys');
+  await type(page, ['minus', '3', 'enter'], '.CalcKeys');
+  await worked(page);
+  await expect(page.locator('.PaperGraph')).toBeVisible();
+  await expect(page.locator('.PaperCalc__row')).toHaveCount(3);
+  await expect(page.locator('.PaperCalc__end').filter({ hasText: /^=35$/ })).toHaveCount(0);
+  await back(page);
+  await expect(page.locator('.PaperDesk')).toHaveCount(0);
+  await layers(page, 0);
+
+  // Over the paper: its rows are there again, and the paper's lines are what the learner typed.
+  await openPaper(page);
+  await type(page, ['5', 'x', 'equals']);
+  await page.locator('.Paper__tool').click();
+  await expect(page.locator('.PaperCalc')).toBeVisible();
+  await moved(page);
+  await layers(page, 2);
+  await worked(page);
+  await expect(page.locator('.PaperCalc__end').filter({ hasText: /^=7$/ })).toHaveCount(1);
+  expect(await kept(page)).toEqual(['5 x =']);
+  expect(await page.evaluate(() => localStorage.getItem('apcy:calculator'))).toContain('35/5');
+  // Back: the calculator, then the paper.
+  await back(page);
+  await expect(page.locator('.PaperCalc')).toHaveCount(0);
+  await expect(page.locator('.PaperKeys')).toBeVisible();
+  await layers(page, 1);
+  await back(page);
+  await layers(page, 0);
+
+  // What was typed in it is there for the next question, and after the app was closed.
+  await page.evaluate(first => sessionStorage.setItem('e2e:hello', first), JSON.stringify([LOOK, at('question')].map(intent => JSON.stringify(intent))));
+  await page.reload();
+  await expect(asked(page)).toBeVisible();
+  await page.locator('.PaperRow__tool').click();
+  await worked(page);
+  await expect(page.locator('.PaperCalc__end').filter({ hasText: /^=7$/ })).toHaveCount(1);
+});
+
+test('a number answer is typed on the app’s own keys, with a keyboard that is plugged in as before, and the system’s keyboard stays away', async ({ page, appUrl }) => {
+  await drill(page, appUrl, NUMBERS);
+  const field = page.locator('.PhoneEntry__field'), pad = page.locator('.PhonePad');
+  await expect(pad).toHaveCount(0);
+  await expect(field).toHaveAttribute('inputmode', 'none');
+  await field.click();
+  await expect(pad).toBeVisible();
+  await moved(page);
+  await layers(page, 1);
+  await type(page, ['minus', '3', 'over', '4', 'back', '2'], '.PhonePad');
+  await expect(field).toHaveValue('-3/2');
+  await expect(field).toBeFocused();
+  // The field is a real one: a keyboard and a paste write into it.
+  await page.keyboard.type('5');
+  await page.keyboard.insertText('.5');
+  await expect(field).toHaveValue('-3/25.5');
+  // The keys stand under the field, which stays in sight, above the system's bar.
+  const keys = (await pad.boundingBox())!, line = (await field.boundingBox())!;
+  expect(line.y + line.height).toBeLessThanOrEqual(keys.y);
+  expect(keys.y + keys.height).toBeLessThanOrEqual(PHONE.viewport.height);
+
+  // Back puts the keys away, as it does a keyboard.
+  await back(page);
+  await expect(pad).toHaveCount(0);
+  await layers(page, 0);
+  await expect(field).toHaveValue('-3/25.5');
+  await field.click();
+  await moved(page);
+  await field.fill('');
+  await type(page, ['1', 'check'], '.PhonePad');
+  await expect(verdict(page)).toBeVisible();
+  await expect(pad).toHaveCount(0);
+  expect(await own(page, 'answer')).toHaveLength(1);
+});
+
+test('the paper is there after the check, after Back and after the app was closed, and nothing of it is in the record', async ({ page, appUrl }) => {
+  await inMath(page, appUrl);
+  const files = () => page.evaluate(() => [...window.native!.files].map(([path, text]) => [path, text] as const));
+  await openPaper(page);
+  await type(page, ['4', 'x', 'equals', '2', '0', 'enter', 'x', 'equals', '5']);
+  await back(page);
+  await expect(page.locator('.Paper')).toHaveCount(0);
+  // The row shows the last line in place of its words.
+  await expect(row(page)).not.toHaveText(paperText.paper);
+  await expect(row(page).locator('.PaperRow__line')).toBeVisible();
+  await expect(row(page)).toHaveAccessibleName(/^Scratch paper: /);
+
+  // The system closed the app: the paper is with its question when it is opened again.
+  await page.clock.runFor(300);
+  await page.evaluate(first => sessionStorage.setItem('e2e:hello', first), JSON.stringify([LOOK, at('question')].map(intent => JSON.stringify(intent))));
+  await page.reload();
+  await expect(asked(page)).toBeVisible();
+  await expect(row(page).locator('.PaperRow__line')).toBeVisible();
+
+  await answer(page);
+  // After the check it opens again, to hold the work against the explanation, and can be written on.
+  await openPaper(page);
+  await expect(page.locator('.Paper__sheet .PaperLine')).toHaveCount(2);
+  await type(page, ['enter', '7']);
+  expect(await kept(page)).toEqual(['4 x = 2 0', 'x = 5', '7']);
+  await back(page);
+  await expect(row(page).locator('.PaperRow__line')).toBeVisible();
+
+  // The record has the answer and no word of the paper, and no file of the phone or of the shared folder is the paper's.
+  for (const [path, text] of await files()) expect(`${path}\n${text}`).not.toMatch(/paper|scratch|"ink"|struck|notes/i);
+  const [record] = await own(page, 'answer');
+  expect(Object.keys(record).sort()).toEqual(['d', 'dev', 'given', 'id', 'item', 'kind', 'ms', 'n', 'ok', 'rev', 'seq', 'set', 'skill', 't', 'type', 'v', 'why'].sort());
+});
+
+test('every key has a name, the signs of a flick are keys of their own for a screen reader, and the line is read as math', async ({ page, appUrl }) => {
+  await drill(page, appUrl, CHOICES);
+  await openPaper(page);
+  const names = await page.locator('.PaperKeys .PhoneKey__face').evaluateAll(faces => faces.map(face => face.getAttribute('aria-label')));
+  expect(names).toHaveLength(24);
+  expect(names.every(name => !!name)).toBe(true);
+  expect(await page.locator('.PaperKeys .PhoneKey__more').evaluateAll(more => more.every(sign => !!sign.getAttribute('aria-label')))).toBe(true);
+  // A screen reader presses with a click, which no finger made.
+  await page.clock.runFor(1000);
+  await page.locator('.PaperKeys [data-key="2"] .PhoneKey__face').evaluate(face => (face as HTMLElement).click());
+  await page.locator('.PaperKeys [data-key="x"] .PhoneKey__more[data-way="up"]').evaluate(sign => (sign as HTMLElement).click());
+  expect(await kept(page)).toEqual(['2 x ^ 2 ›']);
+  await expect(page.locator('.PaperLine--live')).toHaveAccessibleName(/^Writing: 2 x squared/);
+  await expect(page.locator('.PaperGiven')).toHaveAccessibleName(paperText.given);
+  // The question under the paper is not reached while the paper lies over it.
+  expect(await page.locator('.PhoneDoc').evaluate(doc => (doc as HTMLElement).inert)).toBe(true);
+});
+
+test('on its side the phone has the question at the left and the paper at the right, and on half a screen the paper keeps a line', async ({ page, appUrl }) => {
+  await page.setViewportSize({ width: 915, height: 412 });
+  await drill(page, appUrl, CHOICES);
+  await openPaper(page);
+  await expect(page.locator('html')).toHaveClass(/Phone--beside/);
+  const paper = (await page.locator('.Paper').boundingBox())!, doc = (await page.locator('.PhoneDoc').boundingBox())!;
+  expect(paper.x).toBeGreaterThanOrEqual(doc.x + doc.width - 1);
+  expect(await page.locator('.PhoneDoc').evaluate(doc => (doc as HTMLElement).inert)).toBe(false);
+  await expect(page.locator('.Paper__asked')).toBeHidden();
+  await type(page, ['2', 'x']);
+  const line = async () => (await page.locator('.PaperLine--live').boundingBox())!, sheet = async () => (await page.locator('.Paper__sheet').boundingBox())!;
+  expect((await sheet()).height).toBeGreaterThanOrEqual((await line()).height);
+  const keys = (await page.locator('.PaperKeys').boundingBox())!;
+  expect(keys.y + keys.height).toBeLessThanOrEqual(412);
+
+  // Half a screen, upright.
+  await page.setViewportSize({ width: 412, height: 430 });
+  await expect(page.locator('html')).toHaveClass(/Phone--short/);
+  await expect(page.locator('html')).not.toHaveClass(/Phone--beside/);
+  expect((await sheet()).height).toBeGreaterThanOrEqual((await line()).height);
+  expect((await line()).y).toBeGreaterThanOrEqual(0);
+  await type(page, ['plus', '1']);
+  expect(await kept(page)).toEqual(['2 x + 1']);
+});

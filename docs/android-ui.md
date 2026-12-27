@@ -518,3 +518,51 @@ adb shell am start -n dev.apcyprep.practice/.MainActivity --ez fixture true --es
 
 Their intents against the real engine, in a browser: `app/e2e/trainer-phone-settings.spec.ts` (run as
 `trainer-phone.spec.ts` above). It has copies of that spec's few helpers, since one spec may not import another.
+
+## Scratch paper and calculator (#721, #718)
+
+A math question (SAT Math, Calculus BC) is worked out on the phone with one thumb. Two things, never mixed: **the
+paper** is the page's own surface with the learner's own lines, and **the calculator** has its own tint, keys and rows
+and lies over the paper or over the question. The paper never computes, checks, completes or corrects, no line of it
+reaches the engine, and nothing passes from the calculator to the paper by itself. Both are in the document, not in
+the native bar: `app/src/shell/phone/paper/` and `Question.tsx`.
+
+- **The row.** Under the answers, in the page's flow: a pencil and "Scratch paper", or the last line where there is
+  work, and at its end the calculator's icon where `calculatorFor(program, item)` gives one. A tap opens the paper;
+  the icon opens the calculator over the question.
+- **The paper, from the bottom up.** The keys (`paper/keys.ts`: four rows of six, a flick for the signs around a key);
+  the question as one line (`given.ts`: its formulas, or its words with their numbers; a tap writes one, a hold shows
+  the whole question for as long as the finger rests, the arrow opens the whole question low on the screen to be
+  answered); the lines, the one being written large. While the lines leave room, the question's words stand at the
+  top as its page draws them, whole or not at all.
+- **Lines** are the paper's own model (`paper/line.ts`): the keys that were typed and the strokes that were drawn, in
+  order, read into the question's formula renderer. It is not the calculator's field: a line holds ink between typed
+  pieces, any sign, unfinished and wrong things, and is written from left to right with no caret to steer.
+- **Ink** (`paper/Ink.tsx`): ✎ turns the paper into a place to write large with a finger. The ink shrinks onto the
+  line after 620 ms, or 2,200 ms for a wide drawing. A stroke from the side of the screen is the system's.
+- **The calculator** (`paper/Calculator.tsx`) mounts `MathField`, `useLines`/`LineValue`, `CalculatorStore` and
+  `GraphSurface` of `app/src/calculator`. Up to three rows; what is typed stays on the device (`apcy:calculator`,
+  `shell/practice-store.ts`, the same place as the desktop's).
+- **Keys** (`Keys.tsx`) are one component for the paper, the calculator and the keys of a number answer. A key with
+  no flick is taken when the finger touches it, one with flicks when it leaves or when the next finger comes down.
+  Each key sends the signal `haptic` with `key`, which the phone plays as the keyboard's tick
+  (`HapticFeedbackConstants.KEYBOARD_TAP`: silent where the system's touch feedback is off).
+- **A number answer** is typed on the app's keys (`.PhonePad`): the field has `inputmode="none"` and is still a real
+  field for a keyboard that is plugged in, a paste and a screen reader. A short text answer keeps the system's keyboard.
+- **Back.** The part `question` has `layers`: how many things lie over the question's page (number keys, calculator,
+  whole question, paper). While it is above 0, `QuestionPage.kt` takes the system's Back with a
+  `PredictiveBackHandler` and sends the intent `back` (`pull` with how far, `done`, `stop`); the document takes one
+  layer away, and the top layer follows the gesture. The arrow in the bar does the same.
+- **What is kept.** `screens/trainer/set/notes.ts` keeps the strikes and the paper of the last eight questions in
+  `localStorage` (`apcy:trainer-notes`), with a limit on its size. It is in no record, is not synced, and goes with
+  its set. The paper is there after a sheet, after Back, after the app was closed and after the check.
+- **Weight.** Paper and calculator are a script and a stylesheet of their own (`paper.js`, `paper.css`,
+  `scripts/paper-chunk.mjs`), fetched when a math question is drawn and the page is idle (`paper/slot.ts`). What they
+  share with the app comes from the app (`paper/shared.ts`). The build fails if their code is in `app.js`.
+- **The room of the page.** In the app's web view `100vh` is 0 and a media query sees a view of no height. So
+  `room.ts` tells the root: `--phone-height`, `Phone--short` (half a screen, or a phone on its side: lower keys) and
+  `Phone--beside` (a phone on its side: question left, paper right). No style of the phone asks for a height or an
+  orientation in a media query.
+
+In a browser: `app/e2e/trainer-phone-paper.spec.ts`. Units: `paper/line.test.ts`, `set/notes.test.ts`,
+`paper/shared.test.ts`, `room.test.ts`.
