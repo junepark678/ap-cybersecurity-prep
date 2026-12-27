@@ -81,7 +81,10 @@ swipe across the choice, and swipe again to bring it back; **Strikeout** in the
 menu gives each choice a button for it. On the computer, the button at the end
 of the row of **Check** gives each choice its button, **Ctrl+Alt+O** does the
 same, and **Ctrl+Alt+1** to **4** strike a choice out or bring it back. Choosing
-a struck choice brings it back. What you strike out is not recorded.
+a struck choice brings it back. What you strike out is not recorded. On the phone
+a struck choice is fainter and its words are struck line by line; one that holds
+a formula, a table or a figure has no line over it, and the circle of its letter
+is crossed instead.
 
 There are two ways to go on, and the switch **Next up** at the top of **Start**
 chooses between them.

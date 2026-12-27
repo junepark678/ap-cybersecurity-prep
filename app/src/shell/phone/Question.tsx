@@ -223,8 +223,9 @@ function Asked({ name, view, ending, moved, sets, nextUp, items, onPage, restore
   actions.asked = () => here() ? { item: pick.item, rev: pick.rev } : null;
   // The last question of a set that ends has nothing after it to pull in: a swipe across ends the set as Done does.
   useSwipe(page, () => free() && !(view.phase === 'checked' && view.last && !nextUp), goOn);
-  // Before the check a swipe across a choice is for that choice. After it, it is the page's.
-  useStrike(page, () => !!item && !locked && onPage && here(), strike);
+  // Before the check a swipe across a choice is for that choice. After it, it is the page's. One that comes as the
+  // question does was meant for the one before, as a tap is: a second swipe to go on strikes nothing.
+  useStrike(page, () => !!item && !locked && onPage && !early() && here(), strike);
   const pulled = useArrival(page, !!item || failed || missing);
   useFinish(page);
 
