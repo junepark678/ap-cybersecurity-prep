@@ -125,7 +125,9 @@ entered begins a set of its own, and `summary` counts that set alone. A
 length, goals and the Start after them happen in the order of the taps
 (`inTurn` in `host.tsx`): each reads what holds when its turn has come, so a
 Start that is pressed while the length is still being written begins a set
-of that length.
+of that length. Where the end of what Next up asked cannot be kept, as on a
+phone that is full, the fault `save` says so and the length stays Next up:
+"Try again" keeps the end and then makes the switch.
 `start-in` does the same after it has made one program the choice: a
 program's row on Practice sends it, and so does a program's shortcut (#711).
 

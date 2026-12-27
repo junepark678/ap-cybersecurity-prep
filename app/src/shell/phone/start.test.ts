@@ -484,6 +484,57 @@ describe('a length and the Start after it, while a write takes its time', () => 
   });
 });
 
+describe('a length in minutes over what Next up asked, on a phone that is full', () => {
+  it('says that the end could not be kept, stays with Next up, and begins the set of minutes after Try again', async () => {
+    const app = await begun();
+    time.now += 2_000;
+    app.send({ type: 'pass' });
+    await settle();
+    app.at('practice');
+    await settle();
+    const [first] = app.log('set_start');
+    app.native.store.fail('append', 'no-space');
+    app.native.store.fail('replace', 'no-space');
+    app.send({ type: 'length', length: 5 });
+    await settle();
+    // The switch is not done: the length is still Next up, and the fault has its Try again.
+    expect(app.signals.filter(({ type }) => type === 'fault')).toEqual([{ type: 'fault', kind: 'save' }]);
+    expect(app.parts.practice).toMatchObject({ length: 0 });
+    expect(app.log('set_end')).toEqual([]);
+    // Tried again on the full phone: the same.
+    app.send({ type: 'retry' });
+    await settle();
+    expect(app.signals.filter(({ type }) => type === 'fault')).toHaveLength(2);
+    expect(app.parts.practice).toMatchObject({ length: 0 });
+    // With room again, Try again keeps the end, and the length is the one that was chosen.
+    app.native.store.fail('append', null);
+    app.native.store.fail('replace', null);
+    app.send({ type: 'retry' });
+    await vi.waitFor(() => { expect(app.parts.practice).toMatchObject({ length: 5, open: false }); });
+    expect(app.log('set_end')).toMatchObject([{ set: first.set, reason: 'left' }]);
+    expect(app.signals.filter(({ type }) => type === 'fault')).toHaveLength(2);
+    app.send({ type: 'start' });
+    app.at('question');
+    await vi.waitFor(() => { expect(app.parts.question?.clock?.left).toBe(5 * 60_000); });
+    expect(app.sets.view()).toMatchObject({ phase: 'question', n: 1, plan: { mode: 'quick', minutes: 5 } });
+    expect(app.log('set_start')).toHaveLength(2);
+    expect(app.log('set_start')[1].set).not.toBe(first.set);
+    // Its own end has its page, which counts that set alone: two answers, the second after its time is up.
+    app.send({ type: 'pass' });
+    await settle();
+    app.tap('.PhoneDoc__end button');
+    await settle();
+    time.now += 5 * 60_000;
+    app.send({ type: 'pass' });
+    await settle();
+    app.tap('.PhoneDoc__end button');
+    await vi.waitFor(() => { expect(app.signals).toContainEqual({ type: 'ended' }); });
+    expect(app.log('set_end').pop()).toMatchObject({ set: app.log('set_start')[1].set, reason: 'time' });
+    expect(app.log('answer').map(({ set }) => set)).toEqual([first.set, ...Array<unknown>(2).fill(app.log('set_start')[1].set)]);
+    expect(app.parts.summary).toBeTruthy();
+  });
+});
+
 describe('what is given to read first', () => {
   it('has one button, Next, which goes on to a question on what was read', async () => {
     const app = await begun();

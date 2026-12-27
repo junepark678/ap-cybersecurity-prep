@@ -668,7 +668,11 @@ export function mountPhone(element: HTMLElement, shell: PhoneShell, open: () => 
           // What Next up asked is no set to the learner: it ends without a page of its end.
           summed = { set: view.plan.set, part: null };
           await sets.end();
-        }
+        } else await sets.retry();
+        // An end that could not be kept, now or at the try before, is said with "Try again", which does this once
+        // more. Until it is kept Next up stays on: the set of minutes would otherwise go on in the one that has not ended.
+        const end = sets.view();
+        if (end.phase === 'ended' && end.saved !== 'saved') return fail('save', retry);
       }
       device.set(false);
       if (known.state.prefs.minutes !== length) await backend.log.append({ type: 'prefs', minutes: length }).catch(() => fail('save', retry));
