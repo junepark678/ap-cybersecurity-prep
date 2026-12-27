@@ -163,5 +163,5 @@
     <string name="licences_fonts">Fonts</string>
     <string name="licences_rust">Rust libraries</string>
     <string name="licences_java">Android libraries</string>
-    <string name="licences_failed">The licences did not open.</string>
+    <string name="licences_failed">The licences did not open</string>
 </resources>

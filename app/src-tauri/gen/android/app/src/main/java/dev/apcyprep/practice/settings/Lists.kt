@@ -199,7 +199,7 @@ fun LicencesPage(shell: Shell) {
   ListPage(shell, stringResource(R.string.licences)) {
     if (licences == null) return@ListPage
     if (licences.failed) item {
-      Fault(stringResource(R.string.licences), stringResource(R.string.licences_failed), stringResource(R.string.try_again)) { shell.send(Intent.Read("licences")) }
+      Fault(stringResource(R.string.licences_failed), null, stringResource(R.string.try_again)) { shell.send(Intent.Read("licences")) }
     }
     for (group in licences.groups) {
       item(key = "group ${group.id}", contentType = "group") {

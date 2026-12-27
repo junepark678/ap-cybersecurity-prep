@@ -2,7 +2,6 @@ package dev.apcyprep.practice.settings
 
 import android.text.format.DateFormat
 import android.text.format.DateUtils
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.offset
@@ -15,12 +14,10 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.dp
 import dev.apcyprep.practice.R
 import dev.apcyprep.practice.ui.Icons
@@ -39,36 +36,34 @@ internal fun SettingRow(
   title: String, modifier: Modifier = Modifier, value: String? = null, enabled: Boolean = true, onClick: (() -> Unit)? = null,
   leading: (@Composable () -> Unit)? = null, trailing: (@Composable () -> Unit)? = null,
 ) {
-  ListItem(
-    headlineContent = { Text(title) },
-    modifier = modifier.then(if (onClick != null) Modifier.clickable(enabled = enabled, role = Role.Button, onClick = onClick) else Modifier)
-      .alpha(if (enabled) 1f else 0.38f),
-    supportingContent = value?.let { { Text(it) } },
-    leadingContent = leading, trailingContent = trailing,
-    colors = ListItemDefaults.colors(containerColor = Color.Transparent),
-  )
+  val colors = ListItemDefaults.colors(containerColor = Color.Transparent)
+  val support: (@Composable () -> Unit)? = value?.let { { Text(it) } }
+  if (onClick != null) {
+    ListItem(onClick = onClick, modifier = modifier, enabled = enabled, leadingContent = leading, trailingContent = trailing, supportingContent = support, colors = colors) { Text(title) }
+  } else {
+    ListItem(modifier = modifier, enabled = enabled, leadingContent = leading, trailingContent = trailing, supportingContent = support, colors = colors) { Text(title) }
+  }
 }
 
 /** The title of a group of rows. */
 @Composable
 internal fun Group(title: String) = SectionTitle(title, Modifier.padding(horizontal = EDGE))
 
-/** Something that went wrong: what it is, a sentence on what happened and what to do, and the button that does it. */
+/** Something that went wrong: what it is, a sentence on what happened and what to do where that is not said yet, and the button that does it. */
 @Composable
-internal fun Fault(title: String, sentence: String, action: String? = null, onAction: () -> Unit = {}) {
+internal fun Fault(title: String, sentence: String?, action: String? = null, onAction: () -> Unit = {}) {
   val colours = MaterialTheme.colorScheme
   ListItem(
-    headlineContent = { Text(title) },
-    supportingContent = {
+    supportingContent = if (sentence == null && action == null) null else ({
       Column {
-        Text(sentence)
+        if (sentence != null) Text(sentence)
         // The button's word stands in line with the sentence above it.
         if (action != null) TextButton(onClick = onAction, Modifier.offset(x = (-12).dp), contentPadding = PaddingValues(horizontal = 12.dp)) { Text(action) }
       }
-    },
+    }),
     leadingContent = { Icon(Icons.Warning, contentDescription = null, tint = colours.error) },
     colors = ListItemDefaults.colors(containerColor = Color.Transparent),
-  )
+  ) { Text(title) }
 }
 
 /** A line that stands where a list has nothing to show. */
