@@ -1,5 +1,5 @@
 // Walks one made-up learner through the installed Trainer on an emulator and saves a picture of each page: first as a
-// new learner, then with the record of a year. It counts the words on each page, and what stays where it is while the
+// new learner, then with the record of a year. It counts the words to be seen on each page, and what stays where it is while the
 // page scrolls. It works on a release build too. The app's progress on that emulator is deleted.
 //
 // Usage: ANDROID_SERIAL=emulator-5554 node e2e-android/walk.mjs BANK FOLDER [dark]
@@ -25,7 +25,9 @@ async function page(name, { still = false } = {}) {
   // What of the document is out of sight has no box, or one outside.
   const seen = nodes => nodes.filter(({ words, app: of, kind, box: [l, t, r, b] }) => words && kind !== 'WebView' && of === PACKAGE && r - l > 1 && b - t > 1 && t < height - 60);
   const all = seen(everything);
-  const told = pages[name] = { words: all.flatMap(({ words }) => words.split(/\s+/)).filter(Boolean).length };
+  const told = pages[name] = { words: 0 };
+  // Words to be seen: not what is only said aloud, and once where the page and its control both have them.
+  told.words = all.filter(({ words, said }, k) => words !== said && words !== all[k - 1]?.words).flatMap(({ words }) => words.split(/\s+/)).filter(Boolean).length;
   if (still) return;
   sh(`input swipe ${width >> 1} ${height * 0.7 | 0} ${width >> 1} ${height * 0.45 | 0} 400`);
   await sleep(900);
@@ -75,40 +77,39 @@ try {
   await app.answer('right');
   await pictureOnly('09-right');
 
+  await go('Practice');
+  await app.length(5);
+  // To the end of a set of five minutes, which are real ones.
+  for (let k = 0, end = Date.now() + 480_000; Date.now() < end && app.place(await app.nodes()) !== 'Result'; k += 1) {
+    await app.answer(k % 3 ? 'right' : 'wrong');
+    await app.goOn(await app.look());
+    await app.until(async () => app.place(await app.nodes()) === 'Result' || (await app.look())?.told === false, 'the next question or the result');
+  }
+  await app.at('Result');
+  await pictureOnly('10-result');
+
   await go('Skills');
-  await picture('10-skills');
+  await picture('11-skills');
   const { box: [l, t, r, b] } = await app.reveal(/^Central Ideas and Details/), [x, y] = [(l + r) >> 1, (t + b) >> 1];
   sh(`input swipe ${x} ${y} ${x} ${y} 900`);
   await find('Clear selection');
-  await pictureOnly('11-skills-selecting');
+  await pictureOnly('12-skills-selecting');
   phone.key('BACK'); await sleep(600);
   await press(/^Central Ideas and Details/); await find('Focus');
-  await picture('12-skill');
+  await picture('13-skill');
   await tap('Read'); await find('Key idea');
-  await picture('13-sheet');
+  await picture('14-sheet');
   phone.key('BACK'); await find('Focus');
   await tap('Focus'); await find('15 min');
-  await pictureOnly('14-focus-lengths');
+  await pictureOnly('15-focus-lengths');
   await tap('15 min'); await find('Key idea');
-  await picture('15-focus-session');
-  for (const name of ['Progress', 'Settings', 'Sync']) { await go(name); await picture(`${{ Progress: 16, Settings: 17, Sync: 18 }[name]}-${name.toLowerCase()}`); }
-  await go('Practice');
-  await app.length(5);
-  // To the end of a set of five minutes.
-  for (let k = 0; k < 40 && app.place(await app.nodes()) !== 'Result'; k += 1) {
-    await app.answer(k % 3 ? 'right' : 'wrong');
-    await app.goOn(await app.look());
-    await sleep(900);
-  }
-  await app.at('Result');
-  await pictureOnly('19-result');
+  await picture('16-focus-session');
+  for (const name of ['Progress', 'Settings', 'Sync']) { await go(name); await picture(`${{ Progress: 17, Settings: 18, Sync: 19 }[name]}-${name.toLowerCase()}`); }
   await app.length('Next up');
-  for (const [rotation, name] of [[1, 'landscape']]) {
-    phone.turn(rotation); await sleep(1300); app.forget();
-    await pictureOnly(`20-practice-${name}`);
-    await app.toQuestion();
-    await pictureOnly(`21-question-${name}`);
-  }
+  phone.turn(1); await sleep(1300); app.forget();
+  await picture('20-practice-landscape');
+  await app.toQuestion();
+  await pictureOnly('21-question-landscape');
 
   const crash = sh('logcat -d').split('\n').find(line => /Process: dev\.apcyprep|Fatal signal.*apcyprep|ANR in dev\.apcyprep|RustPanic|panicked at/.test(line));
   assert.equal(crash, undefined, 'the app does not crash');

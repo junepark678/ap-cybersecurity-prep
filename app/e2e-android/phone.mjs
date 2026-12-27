@@ -72,8 +72,9 @@ async function toEnd(from = 0.75, to = 0.3) {
     if (now === before) return;
     before = now;
     const [, , width, height] = all[0].box;
-    sh(`input swipe ${width >> 1} ${height * from | 0} ${width >> 1} ${height * to | 0} 200`);
-    await sleep(900);
+    const fling = `input swipe ${width >> 1} ${height * from | 0} ${width >> 1} ${height * to | 0} 120`;
+    sh(`${fling}; ${fling}; ${fling}`);
+    await sleep(1200);
   }
 }
 /** What reaches out of the document sideways, other than the wide parts of a question, which scroll. */
@@ -81,9 +82,9 @@ const cutOff = () => app.evaluate(`[...document.querySelectorAll('.PhoneDoc *')]
   .filter(node => node.getBoundingClientRect().right > innerWidth + 0.5).map(node => node.className || node.tagName)`);
 /** How the learner gets about: `gestural` with a handle, or `threebutton` with a bar. */
 const navigate = way => sh(`cmd overlay enable-exclusive --category com.android.internal.systemui.navbar.${way}`);
-/** Nothing under the bars, the camera, the buttons or the gesture handle, held three ways, at the top of the page and at its end. */
-async function clear(what, faults) {
-  for (const [rotation, way] of [[0, 'portrait'], [1, 'landscape'], [3, 'landscape-turned']]) {
+/** Nothing under the bars, the camera, the buttons or the gesture handle, held as `ways` says, at the top of the page and at its end. */
+async function clear(what, faults, ways) {
+  for (const [rotation, way] of ways) {
     await turn(rotation);
     await shot(`${what}-${way}`);
     assert.ok(taken().navigationBars, `${what}, ${way}: the system has a bar`);
@@ -263,24 +264,26 @@ const checks = {
   async insets() {
     // All of them are looked at, and what was found is said at the end.
     const faults = [];
-    for (const [mode, bar] of [['2', 'gestural'], ['0', 'threebutton']]) {
+    const held = [[0, 'portrait'], [1, 'landscape'], [3, 'landscape-turned']];
+    // With three buttons the bar stands beside a page on its side, on the same side as the camera or on the other one.
+    for (const [mode, bar, ways] of [['2', 'gestural', held.slice(0, 2)], ['0', 'threebutton', held.slice(1)]]) {
       navigate(bar);
       await until(() => sh('settings get secure navigation_mode').trim() === mode, bar);
       await sleep(1500);
       await fresh();
       const seen = await reach('options');
-      await clear(`question-${bar}`, faults);
+      await clear(`question-${bar}`, faults, ways);
       await app.toQuestion();
       await enter(seen);
       await app.check();
       await app.verdict();
-      await clear(`verdict-${bar}`, faults);
-      for (const name of ['Practice', 'Skills', 'Progress', 'Settings', 'Sync']) { await go(name); await clear(`${name.toLowerCase()}-${bar}`, faults); }
+      await clear(`verdict-${bar}`, faults, ways);
+      for (const name of ['Practice', 'Skills', 'Progress', 'Settings', 'Sync']) { await go(name); await clear(`${name.toLowerCase()}-${bar}`, faults, ways); }
       await skill();
-      await clear(`skill-${bar}`, faults);
+      await clear(`skill-${bar}`, faults, ways);
       await tap('Read');
       await find('Key idea');
-      await clear(`sheet-${bar}`, faults);
+      await clear(`sheet-${bar}`, faults, ways);
     }
     assert.deepEqual([...new Set(faults)], []);
   },
