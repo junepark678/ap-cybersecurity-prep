@@ -186,6 +186,8 @@ html.Phone body { overflow-x: clip; background: none; }
 }
 .Phone .Math mfrac[displaystyle="false"] > * { font-size: max(0.76em, var(--phone-math-least)); }
 .Phone .Math mfrac[displaystyle="true"] > * { font-size: inherit; }
+/* Words inside a formula are in the formula's face: the reading face beside it is another weight and another width. */
+.Phone .Math mtext { font-family: inherit; }
 /* The rows of a function given in pieces stand apart, and the brace stands off them. */
 .Phone .Math .Math__table--cases > mtr > mtd { padding-top: 0.35em; padding-bottom: 0.35em; }
 .Phone .Math .Math__table--cases > mtr > mtd:first-child { padding-left: 0.3em; }

@@ -5,7 +5,7 @@
 // and a second tap just after the page changed does nothing.
 import { useEffect, useLayoutEffect, useRef, useState } from 'preact/hooks';
 import { Icon } from '../../components';
-import { Content, numberProblem, optionOrder, Sentence, shortest, useEarly, useItem, useLate, useSetView, useSheet, type Items, type Owner } from '../../screens/trainer';
+import { Content as Drawn, numberProblem, optionOrder, Sentence, shortest, useEarly, useItem, useLate, useSetView, useSheet, type Items, type Owner } from '../../screens/trainer';
 import { fill, trainerText } from '../../text/trainer';
 import { nextText } from '../../text/trainer-next';
 import { setText } from '../../text/trainer-set';
@@ -17,6 +17,7 @@ import type { SetController, SetView } from '../../trainer/set';
 import type { TrainerIndex, TrainerPack } from '../../trainer/types';
 import type { Signal } from './contract';
 import { useFinish } from './finish';
+import { minus, typeset } from './typeset';
 
 /** What the document says of itself, for the native page around it. */
 export interface Shown {
@@ -68,6 +69,8 @@ const SWIPE = 64, FLAT = 2, EDGE = 28;
 /** A number pad has no slash and often no minus sign, so numbers use the whole keyboard. */
 const PLAIN_FIELD = { autoComplete: 'off', autoCapitalize: 'off', autoCorrect: 'off', spellcheck: false, enterkeyhint: 'done', inputMode: 'text' } as const;
 const still = (): boolean => matchMedia('(prefers-reduced-motion: reduce)').matches;
+/** A part of a question or of a piece to read, as the phone sets it (`typeset.ts`). */
+const Content = ({ blocks, ...part }: Parameters<typeof Drawn>[0]) => <Drawn {...part} blocks={typeset(blocks)} />;
 
 /** Scrolls by the least that shows the page down to `last`, and never so far that `first` leaves at the top. */
 function reveal(first: Element, last: Element): void {
@@ -273,7 +276,7 @@ function Asked({ name, view, ending, moved, sets, nextUp, items, onPage, restore
         </div>
         <p class="PhoneEntry__help" id={`${item.id}-answer--help`}>
           {problem ? problem.words : given === undefined ? answer.kind === 'short' ? answer.format : null
-            : ok ? null : fill(setText.rightAnswer, { answer: [answer.accept[0], answer.kind === 'numeric' && answer.unit].filter(Boolean).join(' ') })}
+            : ok ? null : fill(setText.rightAnswer, { answer: answer.kind === 'numeric' ? [minus(answer.accept[0]), answer.unit].filter(Boolean).join(' ') : answer.accept[0] })}
         </p>
         {feedback ? <div class="PhoneEntry__said"><Sentence item={item} id="feedback" words={feedback} /></div> : null}
       </form>}
