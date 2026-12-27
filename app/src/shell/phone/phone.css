@@ -32,7 +32,9 @@ html.Phone--dark {
   --colour-highlight-editing: color-mix(in srgb, #fbcb38 40%, var(--md-surface));
   color-scheme: dark;
 }
-html.Phone body { background: none; }
+/* Nothing reaches past the sides of the page, not even the next question on its way in: a page that is wider than
+   the screen for a moment can be pulled about under the finger, and comes to rest away from its top. */
+html.Phone body { overflow-x: clip; background: none; }
 
 .PhoneDoc {
   box-sizing: border-box;

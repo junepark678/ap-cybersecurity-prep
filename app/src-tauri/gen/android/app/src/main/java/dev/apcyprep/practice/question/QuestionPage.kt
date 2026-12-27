@@ -31,8 +31,9 @@ import dev.apcyprep.practice.ui.Icons
 @Composable
 fun QuestionPage(shell: Shell) {
   val part = shell.parts.question
-  // The name stays while one question gives way to the next, or to the page before.
-  var title by remember { mutableStateOf("") }
+  // The name stays while one question gives way to the next, or to the page before. Where the app opens at the
+  // question, it is the one Practice named last, until the engine speaks.
+  var title by remember { mutableStateOf(if (shell.parts.heard) "" else shell.parts.practice?.next?.title.orEmpty()) }
   if (part != null) title = part.skill.title
   // Back from an answer that is not saved asks first: the arrow, the button and the gesture alike.
   val unsaved = part?.unsaved == true

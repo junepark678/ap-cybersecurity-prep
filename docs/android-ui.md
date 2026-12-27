@@ -7,9 +7,9 @@ draws one thing, the **document** of a page, which is the text of a question or
 of a sheet. Desktop and browser are as they were.
 
 State of the seams: **the bridge, the window and the file layout stand and are
-pushed.** Practice and Question are real. Skills, Skill, Progress, Settings and
-the first run are stubs with their data already arriving. Until the first run
-is built, a new learner lands on Practice.
+pushed.** Practice, Question and the Result of a set are real. Skills, Skill,
+Progress, Settings and the first run are stubs with their data already
+arriving. Until the first run is built, a new learner lands on Practice.
 
 ## Where things are
 
@@ -17,13 +17,14 @@ is built, a new learner lands on Practice.
 | --- | --- |
 | The contract, engine side | `app/src/shell/phone/contract.ts` |
 | The contract, phone side | `shell/Contract.kt` |
-| What each page is told (pure functions) | `app/src/shell/phone/parts.ts` |
+| What each page is told (pure functions) | `app/src/shell/phone/parts.ts`, `summary.ts` |
 | The engine under the screens | `app/src/shell/phone/host.tsx` |
 | The document of a question, and its stylesheet | `app/src/shell/phone/Question.tsx`, `phone.css` |
 | Fixtures both sides read | `app/src/shell/phone/fixtures/` |
 | The window, the web view, navigation | `shell/Shell.kt`, `shell/Nav.kt`, `shell/Bridge.kt` |
+| The last `practice` part, kept for a start with no engine | `shell/Last.kt` |
 | Theme, icons, list row, section title, strength mark, page frames | `ui/` |
-| One page each | `practice/`, `question/`, `skills/`, `skill/`, `progress/`, `settings/`, `onboarding/` |
+| One page each | `practice/`, `question/`, `summary/`, `skills/`, `skill/`, `progress/`, `settings/`, `onboarding/` |
 
 Kotlin paths are under
 `app/src-tauri/gen/android/app/src/main/java/dev/apcyprep/practice/`. A new
@@ -32,8 +33,8 @@ file must be added to `PROJECT_FILES` in `app/scripts/check-android-config.mjs`.
 
 ## How a page gets its data
 
-The engine sends a **snapshot**, cut in parts: `practice`, `question`, `skills`,
-`skill`, `progress`, `settings`, `onboarding`, `document`. A message holds only
+The engine sends a **snapshot**, cut in parts: `practice`, `question`, `summary`,
+`skills`, `skill`, `progress`, `settings`, `onboarding`, `document`. A message holds only
 the parts that changed. A part that is left out stays, and `null` takes it away.
 
 A page reads its part from `shell.parts`, which is Compose state:
@@ -58,8 +59,16 @@ Rules that follow from how the parts are sent:
   to such a page you see the last one for a moment, then the new one.
 - `skill` is the part of the skill that was open last. Compare `part.id` with
   the `Place.Skill(id)` you draw before you show it.
+- `summary` is there from the end of a set with a length in minutes until the
+  next set begins. Next up has no end, and so has none. The set that finds the
+  level has `level` and its own page (#707).
+- `practice.choice` says what is practised while that is not everything: one
+  program, or a number of skills. `practise` with nothing chosen ends it.
 - Names of programs and skills come in the parts. The phone holds no list of
   them and decides nothing about strength, due dates or numbers.
+- Programs come in one order in every part: Reading and Writing, Math,
+  Calculus BC, Cybersecurity (`programsHere` in `parts.ts`). Draw them as they
+  come.
 
 To change what a page is told: edit its interface in `contract.ts`, its
 function in `parts.ts`, its class in `Contract.kt`, then run the vitest with
@@ -73,17 +82,24 @@ or goes away does.
 shell.send(Intent.Practise(program = null, skills = listOf(id)))
 ```
 
-`Intent` in `Contract.kt` lists them: `at`, `look`, `length`, `start`, `retry`,
-`practise`, `pass`, `flag`, `program`, `exam`, `begin`. The shell sends `at`
+`Intent` in `Contract.kt` lists them: `at`, `look`, `length`, `start`, `start-in`,
+`retry`, `practise`, `pass`, `flag`, `program`, `exam`, `begin`. The shell sends `at`
 and `look` itself. The engine reads an intent in `readIntent` (`contract.ts`),
 which turns away anything it does not know, and acts on it in `act`
 (`host.tsx`). An intent sent before the engine is up waits for it.
 
 The engine answers with a new part, never with a return value. What happens
 once and is no state comes as a **signal**: `haptic`, `drawn`, `leave` (the
-document's page is over: the shell goes back) and `fault` (something could not
+document's page is over: the shell goes back), `ended` (a set is over and has
+something to show: the Result page takes the question's place) and `fault`
+(something could not
 be opened, started or saved: the shell shows a snackbar with "Try again", which
 sends `retry`). A page does not handle signals.
+
+`start` opens the question that Practice names. It goes on with the set that is
+open, and from a question that is answered to the next one. `start-in` does the
+same after it has made one program the choice: a program's row on Practice
+sends it, and so does a program's shortcut (#711).
 
 `begin` saves the programs and dates of the first run. Its `placement` is read
 and starts nothing yet: that is for the first run's author
@@ -96,6 +112,7 @@ Native owns it: one back stack, in `shell.nav`.
 ```kotlin
 shell.nav.go(Place.Skill(id))   // a page over this one, or another tab
 shell.nav.back()
+shell.nav.replace(Place.Question)   // this page gives way: Back will not return to it
 ```
 
 A new page is a new `Place` in `Nav.kt` with its `page` name (also in `PAGES`
@@ -105,6 +122,39 @@ survives the system closing the app.
 
 Use the frames in `ui/Pages.kt`: `TabPage` (the three tabs with the navigation
 bar), `SubPage` (a page with Back), `DocumentPage` (a bar and the document).
+A page that must ask before it is left gives `DocumentPage` its own `onBack`
+for the arrow and a `BackHandler` for the button and the gesture, as
+`QuestionPage` does for an answer that is not saved.
+
+## Where the app opens
+
+- A learner who has not begun: Practice (the first run, #707).
+- Next up is the length: the question, with Practice under it for Back. The
+  shell keeps that in a preference (`Shell.remember`), since the engine is not
+  up when the window is made. It does so on a cold start, and on a return after
+  more than 30 minutes out of sight (`Shell.away`, `Shell.returned`), unless
+  something led elsewhere meanwhile or an answer is not saved.
+- A length in minutes: Practice.
+- From a shortcut, the widget or the reminder: where that says (#711).
+
+The first frame has content. `Last.keep` writes the `practice` part to the
+app's own storage whenever a snapshot arrives, and the shell reads it before
+the first composition: Practice shows what it showed last, and the bar of the
+question the name of the skill, while the engine starts. Today's count and the
+week are those of the day it is read on (`Last.on`). A tap in that time waits
+for the engine, as every intent does. Nothing is kept before the first run is
+over.
+
+What #706 and #711 agreed on: **one file for both.** The shared preferences
+file `outside`, key `last`, holds JSON `{"practice": <the practice part>,
+"day": <days since 1970>}`, written with `wire`. The first frame, the widget,
+the shortcuts and the reminder read it. `Last` (`shell/Last.kt`) and `Told`
+(`outside/Outside.kt`) are that same value under two names until the branches
+meet: then `Outside` reads and writes through `Last`, and `Told` goes.
+
+To try the return without the wait, a debug build takes the time in
+milliseconds: `adb shell am start -n dev.apcyprep.practice/.MainActivity --el
+away 3000`, then Home, wait, and open the app again.
 
 ## How a page shows a document
 
@@ -122,6 +172,10 @@ touches the web view.
 - The document scrolls as the page itself (the root of the web page), so the
   fling, the stretch and the scrollbar are the system's, and the bar changes
   colour when something is under it. Do not put a scrolling box inside it.
+- Nothing may reach past the sides of the page, not even for the length of an
+  animation: the web view then lets the whole page be pulled about, and leaves
+  it away from its top. `body` clips its sides for that. Something wide (a
+  table, a long formula) scrolls sideways in its own box.
 - A native header above a document, inside the same scroll, is not built.
 - Only one document shows at a time. Going from one document page to another,
   the document travels with the page on top.
@@ -138,7 +192,9 @@ bar that lies over the end of the document.
 
 `ui/Pieces.kt`: `StrengthMark(band)` (the strength as a shape: ring, burst,
 four-leaf, circle; it morphs when the band changes, and says its name to
-TalkBack), `SectionTitle`, `ListRow`. `ui/Icons.kt` holds the icons as paths:
+TalkBack), `SectionTitle`, `ListRow` (with `edge` it reaches the sides of the
+screen and its ripple with it; `lines` is how many its title may take).
+`ui/Icons.kt` holds the icons as paths:
 Material's icon library is not in the build. `ui/Theme.kt` is the theme:
 dynamic colour from Android 12, ours below, with the expressive shapes and
 motion. Right and wrong are `LocalVerdicts.current` and `colorScheme.error`,

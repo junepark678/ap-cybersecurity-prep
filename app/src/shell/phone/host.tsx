@@ -125,7 +125,7 @@ export function mountPhone(element: HTMLElement, shell: PhoneShell, open: () => 
     return { skill: skillRef(known, view.skill), canPass: false, canFlag: false, flagged: false, sheet: known.index.sheets.some(sheet => sheet.skill === view.skill), unsaved: false };
   }
 
-  /** A set of so many minutes, or the practice of one skill, has ended with answers: its page says what it came to. */
+  /** A set of so many minutes has ended with answers: its page says what it came to. The set that finds the level has its own page (#707). */
   function summaryNow(known: Learner): SummaryPart | null {
     const view = backend!.sets?.view();
     if (nextOn() || view?.phase !== 'ended' || view.saved !== 'saved' || !view.answers.length || view.plan.mode === 'focus' || view.plan.mode === 'placement') return null;
