@@ -94,7 +94,7 @@ export function Row({ row, number, idPrefix, colour, curve, shown, caret, marked
   const words = problem && !caret ? problemWords(problem, row.text, kind ?? 'invalid') : null;
   const xs = values ? [...values.xs, ...(values.xs.length < VALUE_ROWS ? [''] : [])] : [];
   return <li class="WkRow" ref={itemRef} data-row={row.id} data-caret={caret ? '' : undefined} data-curve={curve ? '' : undefined}
-    data-hidden={row.visible ? undefined : ''} data-problem={problem && marked ? problem.code : undefined}>
+    data-hidden={row.visible ? undefined : ''} data-problem={problem && marked ? problem.code : undefined} data-tools={caret && isFunction && removable ? 2 : undefined}>
     <div class="WkRow__line">
       {/* The dot shows and hides the curve; dragged, it carries the row to another place. */}
       <button type="button" class="WkRow__dot" style={{ '--wk-curve': colour }} aria-label={wt(curve ? 'showCurve' : 'handle', { number })}

@@ -68,6 +68,29 @@ function useBox(): [{ current: HTMLElement | null }, { width: number; height: nu
   return [element, box];
 }
 
+/** How much larger than written the text is drawn at most on a key, whatever the text's size. */
+const KEY_TEXT_MOST = 1.3;
+
+/**
+ * How much larger than written the text is drawn: the phone's web view zooms it by the system's font size, and a page
+ * may ask for more. Measured on a line written 100 px high.
+ */
+function useTextSize(): [{ current: HTMLElement | null }, number] {
+  const probe = useRef<HTMLElement | null>(null);
+  const [size, setSize] = useState(1);
+  useLayoutEffect(() => {
+    const line = probe.current;
+    if (!line) return;
+    const measure = () => { const height = line.getBoundingClientRect().height; if (height > 0) setSize(Math.round(height) / 100); };
+    measure();
+    if (typeof ResizeObserver !== 'function') return;
+    const observer = new ResizeObserver(measure);
+    observer.observe(line);
+    return () => observer.disconnect();
+  }, []);
+  return [probe, size];
+}
+
 /** One polite region that stays mounted; the same words twice are said twice. */
 function useAnnouncer(): [string, (message: string) => void] {
   const [message, setMessage] = useState('');
@@ -168,6 +191,8 @@ const UNDO_MS = 6000;
 const QUIET_MS = 700;
 /** How long the graph stays after the last curve went: a letter deleted and typed again does not make the page jump. */
 const GRAPH_STAYS_MS = 1200;
+/** Rows narrower than this have no room for the tools at their end. */
+const TIGHT_UNDER = 240;
 const MODELS: readonly Model[] = ['linear', 'quadratic', 'exponential'];
 
 /**
@@ -186,6 +211,7 @@ export function Calculator({ store, look = 'exam', dark = false, ownKeyboard = l
   const evaluation = useEvaluation(reading.engine, state.angle);
   const outputs = useHeld(evaluation);
   const [root, box] = useBox();
+  const [probe, textSize] = useTextSize();
   const list = useRef<HTMLOListElement>(null);
   const fields = useRef(new Map<string, MathFieldHandle>());
   const typing = useRef<Typing | null>(null);
@@ -578,14 +604,15 @@ export function Calculator({ store, look = 'exam', dark = false, ownKeyboard = l
   const measures = MEASURES[look];
   const style = layout ? {
     '--wk-graph-width': `${layout.graph?.width ?? 0}px`, '--wk-graph-height': `${layout.graph?.height ?? 0}px`,
-    '--wk-pad-width': `${layout.padWidth}px`, '--wk-key': `${measures.key}px`, '--wk-bar': `${measures.bar}px`, '--wk-row': `${measures.row}px`
+    '--wk-pad-width': `${layout.padWidth}px`, '--wk-key': `${measures.key}px`, '--wk-bar': `${measures.bar}px`, '--wk-row': `${measures.row}px`,
+    '--wk-key-text': String(Math.min(1, KEY_TEXT_MOST / textSize))
   } : undefined;
   const degrees = state.angle === 'degrees';
   const tableNumber = (id: string) => sheet.tables.findIndex(table => table.id === id) + 1;
 
   return <section class="Wk" ref={element => { root.current = element; }} id={idPrefix} aria-label={wt('calculator')} style={style}
     data-look={look} data-theme={theme} data-arrange={layout?.arrangement} data-pad={layout?.pad} data-angle={state.angle}
-    data-moving={dragSplit === null ? undefined : ''}
+    data-moving={dragSplit === null ? undefined : ''} data-tight={layout && layout.rows.width < TIGHT_UNDER ? '' : undefined}
     onKeyDown={event => {
       if (event.defaultPrevented || !(event.ctrlKey || event.metaKey) || event.altKey) return;
       const key = event.key.toLowerCase();
@@ -670,5 +697,6 @@ export function Calculator({ store, look = 'exam', dark = false, ownKeyboard = l
     </Popup> : null}
     {open?.kind === 'fit' ? <Popup anchor={open.anchor} label={wt('fit')} onClose={close}><Choices items={fitItems(open.id)} onDone={close} /></Popup> : null}
     <div class="Wk__said" role="status" aria-live="polite">{message}</div>
+    <span class="Wk__probe" aria-hidden="true" ref={element => { probe.current = element; }}>{0}</span>
   </section>;
 }

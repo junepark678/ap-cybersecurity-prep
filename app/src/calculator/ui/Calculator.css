@@ -2,11 +2,16 @@
  * The calculator (#717). One switch, `data-look`, chooses between the exam's look (tokens.css) and the phone's
  * (Material, the `--md-*` roles of phone.css); everything below is drawn with the `--wk-*` names the two looks fill in,
  * so no colour or size of either is written twice. Sizes that the layout computes come as `--wk-graph-*`, `--wk-key`,
- * `--wk-bar` and `--wk-row` from Calculator.tsx. `--wk-text` scales the type where a page wants it larger.
+ * `--wk-bar` and `--wk-row` from Calculator.tsx.
+ *
+ * Text may be larger than written here: the phone's web view zooms it by the system's font size, and a page may set
+ * `--wk-text` to the same end. So what holds words has no fixed height, and widths that must hold them are in em. Only
+ * the keys keep their size; the type on them grows by a third at most (`--wk-key-text`, which Calculator.tsx measures).
  */
+@property --wk-text { syntax: "<number>"; inherits: true; initial-value: 1; }
+@property --wk-key-text { syntax: "<number>"; inherits: true; initial-value: 1; }
 @layer components {
   .Wk {
-    --wk-text: 1;
     --wk-page: var(--colour-page);
     --wk-ink: var(--colour-ink);
     --wk-quiet: var(--colour-tool-muted);
@@ -74,7 +79,7 @@
     --wk-type-small: 12px;
     --wk-type-key: 20px;
     --wk-type-key-word: 16px;
-    --wk-tool: 40px;
+    --wk-tool: 36px;
     --wk-choice: 48px;
     --wk-thumb: 20px;
     /* The field's caret and selection, the graph's page and ink, and the ring of the focus are the phone's too. */
@@ -153,23 +158,27 @@
   .WkRow[data-leaving] { transform: translateX(-100%); }
   .Wk__list[data-carrying] .WkRow:not([data-swiping]) { transition: transform 140ms ease; }
 
-  .WkRow__line { display: grid; grid-template-columns: 32px minmax(0, 1fr) auto auto; align-items: center; min-height: var(--wk-row); }
-  .WkRow__dot { align-self: stretch; display: grid; place-items: center; cursor: grab; touch-action: none; }
+  /*
+   * The dot, the formula, and the number at the right end. Where the two do not fit on one line the number goes under
+   * the formula, still at the right end; a formula longer than the line scrolls in itself. The tools stand over the
+   * room that is kept for them at the end, so that the numbers of all rows end at one edge.
+   */
+  .WkRow__line { position: relative; display: flex; flex-wrap: wrap; align-items: center; min-height: var(--wk-row); padding-right: calc(var(--wk-tool) + 2px); }
+  .WkRow[data-tools="2"] .WkRow__line { padding-right: calc(2 * var(--wk-tool) + 2px); }
+  .WkRow__dot { flex: none; align-self: stretch; display: grid; place-items: center; width: 32px; min-height: var(--wk-row); cursor: grab; touch-action: none; }
   .WkRow__dotMark { width: 6px; height: 6px; border-radius: 50%; background: var(--wk-line); }
   .WkRow[data-curve] .WkRow__dotMark, .WkRow__dot--points .WkRow__dotMark { width: 14px; height: 14px; background: var(--wk-curve); }
   .WkRow[data-curve][data-hidden] .WkRow__dotMark, .WkRow--table[data-hidden] .WkRow__dotMark { background: none; box-shadow: inset 0 0 0 2px var(--wk-curve); }
   .WkRow__dot--points .WkRow__dotMark { border-radius: 3px; }
   .WkRow__dot:focus-visible { outline-offset: -4px; }
-  .WkRow__field { min-width: 0; padding: 4px 0; font-size: calc(var(--wk-type-math) * var(--wk-text)); }
+  .WkRow__field { flex: 1 1 auto; min-width: 0; max-width: calc(100% - 32px); padding: 4px 0; font-size: calc(var(--wk-type-math) * var(--wk-text)); }
   /* The field's own styles come with the field; until then a plain line. */
   :where(.WkRow__field) > :where(input) { width: 100%; border: 0; background: none; outline: none; padding: 4px 0; }
-  .WkRow__end { display: flex; align-items: center; justify-content: flex-end; gap: 4px; min-width: 0; padding-left: 8px; }
-  .WkRow__tools { display: flex; justify-content: flex-end; min-width: var(--wk-tool); padding-right: 2px; }
-  .Wk[data-look="phone"] .WkRow__tools { min-width: 36px; }
-  .Wk[data-look="phone"] .WkRow__tools .WkTool { width: 36px; }
+  .WkRow__end { flex: none; display: flex; align-items: center; justify-content: flex-end; gap: 4px; max-width: 100%; margin-left: auto; padding-left: 8px; }
+  .WkRow__end:empty { display: none; }
+  .WkRow__tools { position: absolute; top: 0; right: 2px; bottom: 0; display: flex; align-items: center; }
   .WkRow__mark { display: grid; place-items: center; width: 20px; height: 20px; color: var(--wk-quiet); }
   .WkRow__mark .Icon { width: 16px; height: 16px; }
-  .WkRow:not([data-caret]) .WkRow__mark { color: var(--wk-danger); }
   .WkRow__under { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; padding: 0 8px 8px 32px; }
   .WkRow__words { margin: 0; padding: 0 8px 6px 32px; color: var(--wk-quiet); font-size: max(11px, calc(13px * var(--wk-text))); }
   span.WkRow__words { padding: 0; }
@@ -188,14 +197,14 @@
 
   /* A letter that can become a slider, and the word that opens a table's fits. */
   .WkChip {
-    display: inline-flex; align-items: center; justify-content: center; gap: 2px; min-width: 32px; height: 28px; padding: 0 10px;
-    border: 1px solid var(--wk-line); border-radius: 14px; color: var(--wk-ink); font-size: calc(14px * var(--wk-text));
+    display: inline-flex; align-items: center; justify-content: center; gap: 2px; min-width: 32px; min-height: 28px; padding: 0 10px;
+    border: 1px solid var(--wk-line); border-radius: 1em; color: var(--wk-ink); font-size: calc(14px * var(--wk-text));
   }
   .WkChip:hover { background: var(--wk-soft); }
   .WkChip:active { background: var(--wk-press); }
   .WkChip__letter { font-family: var(--font-symbols), var(--font-ui); font-style: italic; }
   .WkChip__more { width: 14px; height: 14px; color: var(--wk-quiet); }
-  .Wk[data-look="phone"] .WkChip { height: 32px; min-width: 40px; border-radius: 8px; }
+  .Wk[data-look="phone"] .WkChip { min-height: 32px; min-width: 40px; border-radius: 8px; }
   /* As tall to the finger as any control. */
   .Wk[data-look="phone"] .WkChip { position: relative; }
   .Wk[data-look="phone"] .WkChip::after { content: ""; position: absolute; inset: -8px 0; }
@@ -203,11 +212,11 @@
   /* The slider of a letter. */
   .WkSlider { flex: 1 1 100%; display: flex; align-items: center; gap: 4px; min-width: 0; }
   .WkSlider__end {
-    flex: none; min-width: 28px; max-width: 72px; height: 24px; padding: 0 2px; border-radius: 4px; color: var(--wk-quiet); text-align: center;
+    flex: none; min-width: 28px; max-width: 6em; min-height: 24px; padding: 0 2px; border-radius: 4px; color: var(--wk-quiet); text-align: center;
     font-size: max(11px, calc(var(--wk-type-small) * var(--wk-text))); font-variant-numeric: tabular-nums;
   }
   .WkSlider__end:hover { background: var(--wk-press); color: var(--wk-ink); }
-  .WkSlider__end--edit { width: 56px; border: 0; background: var(--wk-page); color: var(--wk-ink); outline: 2px solid var(--wk-accent); outline-offset: -2px; }
+  .WkSlider__end--edit { width: 4.6em; border: 0; background: var(--wk-page); color: var(--wk-ink); outline: 2px solid var(--wk-accent); outline-offset: -2px; }
   .WkSlider__track { position: relative; flex: 1 1 0; min-width: 40px; height: max(28px, calc(var(--wk-thumb) + 12px)); cursor: pointer; touch-action: none; }
   .Wk[data-look="phone"] .WkSlider__track { height: 40px; }
   .WkSlider__rail, .WkSlider__fill { position: absolute; top: 50%; left: 0; height: 4px; margin-top: -2px; border-radius: 2px; }
@@ -223,22 +232,24 @@
 
   /* A cell that a number is typed into. */
   .WkCell {
-    width: 100%; min-width: 0; height: 30px; padding: 0 8px; border: 0; border-radius: 0; background: var(--wk-page); color: var(--wk-ink);
+    width: 100%; min-width: 0; height: max(30px, 1.9em); padding: 0 8px; border: 0; border-radius: 0; background: var(--wk-page); color: var(--wk-ink);
     font-size: calc(var(--wk-type) * var(--wk-text)); font-variant-numeric: tabular-nums; text-align: right;
   }
   .WkCell:focus { outline: 2px solid var(--wk-accent); outline-offset: -2px; }
   .WkCell[aria-invalid="true"] { text-decoration: underline wavy var(--wk-danger); text-underline-offset: 3px; }
-  .Wk[data-look="phone"] .WkCell { height: 40px; }
+  .Wk[data-look="phone"] .WkCell { height: max(40px, 1.9em); }
 
   /* A table, and the values of a function: two columns, a hair between the cells. */
   .WkTable, .WkValues {
-    display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 1px; max-width: 260px; margin: 6px 0;
+    display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 1px; max-width: 17.5em; margin: 6px 0;
     border: 1px solid var(--wk-line); border-radius: 6px; background: var(--wk-line); overflow: hidden;
   }
-  .WkRow--table .WkRow__line { align-items: start; }
+  .WkRow--table .WkRow__line { align-items: start; flex-wrap: nowrap; }
   .WkRow--table .WkRow__dot { align-self: start; height: var(--wk-row); }
+  .WkRow--table .WkRow__tools { bottom: auto; height: var(--wk-row); }
+  .WkTable { flex: 1 1 auto; min-width: 0; }
   .WkTable__head, .WkValues__head {
-    display: grid; place-items: center; height: 24px; background: var(--wk-soft); color: var(--wk-quiet);
+    display: grid; place-items: center; min-height: 24px; background: var(--wk-soft); color: var(--wk-quiet);
     font-family: var(--font-symbols), var(--font-ui); font-style: italic; font-size: calc(14px * var(--wk-text));
   }
   .WkRow[data-caret] .WkTable__head, .WkRow[data-caret] .WkValues__head { background: var(--wk-press); }
@@ -253,13 +264,13 @@
 
   /* Undo, for a few seconds. */
   .Wk__undo {
-    position: absolute; left: 50%; bottom: 10px; z-index: 3; display: inline-flex; align-items: center; gap: 8px; height: 36px; padding: 0 16px 0 12px;
-    border-radius: 18px; background: var(--wk-toast); color: var(--wk-on-toast); box-shadow: var(--wk-shadow); transform: translateX(-50%);
+    position: absolute; left: 50%; bottom: 10px; z-index: 3; display: inline-flex; align-items: center; gap: 8px; min-height: 36px; padding: 0 16px 0 12px;
+    border-radius: 1.4em; background: var(--wk-toast); color: var(--wk-on-toast); box-shadow: var(--wk-shadow); transform: translateX(-50%);
     font-weight: var(--weight-medium); animation: WkUndoIn 160ms ease-out;
   }
   .Wk .Wk__undo { color: var(--wk-on-toast); }
   .Wk__undo .Icon { width: 18px; height: 18px; }
-  .Wk[data-look="phone"] .Wk__undo { height: 40px; border-radius: 20px; }
+  .Wk[data-look="phone"] .Wk__undo { min-height: 40px; }
   @keyframes WkUndoIn { from { opacity: 0; transform: translate(-50%, 8px); } }
 
   /* The keypad. Every key has one height; its face stands a little inside its box, so the finger has all of it. */
@@ -271,10 +282,10 @@
   .WkKey { position: relative; flex: 1 1 0; min-width: 0; height: var(--wk-key); padding: 2px; -webkit-touch-callout: none; }
   .WkKey__face {
     position: relative; display: grid; place-items: center; width: 100%; height: 100%; border: 1px solid var(--wk-key-edge); border-radius: var(--wk-key-radius);
-    background: var(--wk-key-sign); font-size: calc(var(--wk-type-key-word) * min(var(--wk-text), 1.4)); line-height: 1; white-space: nowrap;
+    background: var(--wk-key-sign); font-size: calc(var(--wk-type-key-word) * var(--wk-text) * var(--wk-key-text)); line-height: 1; white-space: nowrap;
     transition: background-color 120ms, border-radius 160ms;
   }
-  .WkKey--digit .WkKey__face { background: var(--wk-key-digit); font-size: calc(var(--wk-type-key) * min(var(--wk-text), 1.4)); }
+  .WkKey--digit .WkKey__face { background: var(--wk-key-digit); font-size: calc(var(--wk-type-key) * var(--wk-text) * var(--wk-key-text)); }
   .WkKey--act .WkKey__face { background: var(--wk-key-act); border-color: transparent; color: var(--wk-on-key-act); }
   .WkKey--go .WkKey__face { background: var(--wk-accent); border-color: transparent; color: var(--wk-on-accent); }
   .WkKey[aria-pressed="true"] .WkKey__face { box-shadow: inset 0 0 0 2px var(--wk-accent); }
@@ -288,11 +299,11 @@
   .WkKey__text { white-space: nowrap; }
   .WkKey__raised { font-size: 0.68em; }
   /* The relative a long press gives: small in the corner, and large over the key while it is given. */
-  .WkKey__more { position: absolute; top: 3px; right: 5px; color: var(--wk-quiet); font-size: 11px; line-height: 1; }
+  .WkKey__more { position: absolute; top: 3px; right: 5px; color: var(--wk-quiet); font-size: calc(11px * var(--wk-text) * var(--wk-key-text)); line-height: 1; }
   .WkKey__held {
     position: absolute; left: 50%; bottom: calc(100% - 2px); z-index: 4; display: grid; place-items: center; min-width: 48px; height: 48px; padding: 0 10px;
     border-radius: 12px; background: var(--wk-raised); color: var(--wk-ink); box-shadow: var(--wk-shadow); transform: translateX(-50%);
-    font-size: calc(var(--wk-type-key) * min(var(--wk-text), 1.4)); pointer-events: none;
+    font-size: calc(var(--wk-type-key) * var(--wk-text) * var(--wk-key-text)); pointer-events: none;
   }
   .WkPad[data-page="letters"] .WkKey { padding: 2px 1.5px; }
 
@@ -312,15 +323,15 @@
   .Wk .WkChoice[data-danger] { color: var(--wk-danger); }
   .WkChoice[aria-disabled="true"] { opacity: 0.38; cursor: default; }
   .WkChoice__tick { width: 18px; height: 18px; color: var(--wk-accent); }
-  .WkMenu { display: grid; gap: 8px; width: 232px; max-width: 100%; padding: 8px 10px; }
+  .WkMenu { display: grid; gap: 8px; width: 15.5em; max-width: 100%; padding: 8px 10px; }
   .WkSwitch { display: grid; grid-template-columns: 1fr 1fr; border: 1px solid var(--wk-line); border-radius: 8px; overflow: hidden; }
-  .WkSwitch__part { height: 32px; text-align: center; }
+  .WkSwitch__part { min-height: 32px; text-align: center; }
   .WkSwitch__part + .WkSwitch__part { border-left: 1px solid var(--wk-line); }
   .WkSwitch__part[aria-checked="true"] { background: var(--wk-key-act); color: var(--wk-on-key-act); font-weight: var(--weight-medium); }
   .Wk .WkSwitch__part[aria-checked="true"] { color: var(--wk-on-key-act); }
   .WkSwitch__part:focus-visible { outline-offset: -3px; }
   .Wk[data-look="phone"] .WkSwitch { border-radius: 20px; }
-  .Wk[data-look="phone"] .WkSwitch__part { height: 40px; }
+  .Wk[data-look="phone"] .WkSwitch__part { min-height: 40px; }
   .WkMenu__view { display: grid; grid-template-columns: auto minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; gap: 6px 8px; }
   .WkMenu__axis { font-family: var(--font-symbols), var(--font-ui); font-style: italic; color: var(--wk-quiet); }
   .WkMenu__to { color: var(--wk-quiet); font-size: max(11px, calc(var(--wk-type-small) * var(--wk-text))); }
@@ -335,6 +346,11 @@
   [aria-checked="true"] > .WkToggle { background: var(--wk-accent); }
   [aria-checked="true"] > .WkToggle::after { transform: translateX(14px); }
 
+  /* A line of 100 px, to measure how much larger than written the text is drawn. */
+  .Wk__probe { position: absolute; left: 0; top: 0; visibility: hidden; pointer-events: none; font-size: calc(100px * var(--wk-text)); line-height: 1; }
+  /* A row too narrow for its tools keeps the formula: a long press, a right click and a swipe still have them. */
+  .Wk[data-tight] .WkRow__tools { display: none; }
+  .Wk[data-tight] .WkRow .WkRow__line { padding-right: 6px; }
   .Wk__said { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
 
   /* While the divider is dragged nothing eases: the edge is under the hand. */
