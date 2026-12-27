@@ -92,7 +92,8 @@ class Bridge(private val onSignal: (Signal) -> Unit, private val onParts: (Parts
     main.post {
       if (page !== target) return@post
       val scale = target.scale
-      val upper = (top * scale).toInt().coerceIn(0, target.height)
+      val fromBottom = (200 * target.resources.displayMetrics.density).toInt()
+      val upper = (top * scale).toInt().coerceAtLeast(target.height - fromBottom).coerceIn(0, target.height)
       val lower = (bottom * scale).toInt().coerceIn(upper, target.height)
       val edge = (200 * target.resources.displayMetrics.density).toInt().coerceAtMost(target.width / 2)
       target.systemGestureExclusionRects = if (lower > upper && edge > 0) listOf(
