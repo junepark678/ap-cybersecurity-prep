@@ -59,7 +59,7 @@ test('SAT Math and a BC answer that is rounded have the calculator; an exact BC 
     await open(page, appUrl, [item]);
     await expect(opener(page), item).toHaveCount(has ? 1 : 0);
     // The key does as the button does, and nothing where there is no button.
-    await page.keyboard.press('c');
+    await page.keyboard.press('k');
     await expect(panel(page), item).toHaveCount(has ? 1 : 0);
     if (!has) continue;
     await expect(opener(page)).toHaveAttribute('aria-pressed', 'true');
@@ -97,7 +97,7 @@ test('what is typed in the calculator answers nothing, and the question\'s keys 
   await page.keyboard.press('2');
   await expect(chosen(page)).toHaveCount(1);
   await expect(panel(page)).toBeVisible();
-  await page.keyboard.press('c');
+  await page.keyboard.press('k');
   await expect(panel(page)).toHaveCount(0);
 });
 

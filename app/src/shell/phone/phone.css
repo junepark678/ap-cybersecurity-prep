@@ -40,6 +40,8 @@ html.Phone body { overflow-x: clip; background: none; }
   box-sizing: border-box;
   /* The edge of every page of the phone: the native ones have it in dp. */
   --phone-edge: 16px;
+  /* The circle of a choice's letter. It grows with the letter: the phone's text size enlarges letters alone. */
+  --phone-letter: calc(28px * var(--phone-zoom, 1));
   padding: 4px calc(var(--phone-edge) + var(--phone-inset-right, 0px)) calc(24px + var(--phone-inset-bottom, 0px)) calc(var(--phone-edge) + var(--phone-inset-left, 0px));
   color: var(--md-on-surface);
   font: 400 16px/24px var(--font-ui);
@@ -71,31 +73,52 @@ html.Phone body { overflow-x: clip; background: none; }
 .PhoneChoices { display: grid; gap: 6px; }
 .PhoneChoice {
   display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 4px 8px; box-sizing: border-box;
-  min-height: 56px; padding: 8px 8px 8px 16px; border-radius: 18px;
+  min-height: 56px; padding: 8px 8px 8px 12px; border-radius: 18px;
   background: var(--md-surface-container-high);
   cursor: pointer; user-select: none;
   transition: background-color 150ms, border-radius 200ms;
 }
 .PhoneChoice .Blocks { color: inherit; }
-.PhoneChoice__answer { flex: 1 1 auto; min-width: 0; display: grid; grid-template-columns: 20px minmax(0, 1fr); gap: 14px; align-items: center; padding: 4px 8px 4px 0; border-radius: 12px; outline-offset: 4px; }
+.PhoneChoice__answer { position: relative; flex: 1 1 auto; min-width: 0; display: grid; grid-template-columns: var(--phone-letter) minmax(0, 1fr); gap: 12px; align-items: center; padding: 4px 8px 4px 0; border-radius: 12px; outline-offset: 4px; }
+/* A, B, C or D in its circle, in the middle of the choice's height: a formula or a figure alone stands beside it so. */
 .PhoneChoice__mark {
-  display: grid; place-items: center; box-sizing: border-box; width: 20px; height: 20px;
-  border: 2px solid var(--md-outline); border-radius: 10px; font-size: 14px;
-  transition: border-width 150ms;
+  display: grid; place-items: center; box-sizing: border-box; width: var(--phone-letter); height: var(--phone-letter);
+  border: 2px solid var(--md-outline); border-radius: 50%; color: var(--md-on-surface); font: 500 14px/1 var(--font-ui);
+  transition: background-color 150ms, border-color 150ms, color 150ms;
 }
-.PhoneChoice__mark .Icon { stroke-width: 3; }
+.PhoneChoice__mark .Icon { width: calc(16px * var(--phone-zoom, 1)); height: calc(16px * var(--phone-zoom, 1)); stroke-width: 3; }
 /* The words keep the colour of the page: the system's own colour for this container is dimmer than that in the dark. */
 .PhoneChoice--chosen { border-radius: 28px; background: var(--md-secondary-container); color: var(--md-on-surface); }
-.PhoneChoice--chosen .PhoneChoice__mark { border: 6px solid var(--md-primary); }
+.PhoneChoice--chosen .PhoneChoice__mark { border-color: var(--md-primary); background: var(--md-primary); color: var(--md-on-primary); }
 /* Right and wrong have their own colours, and always a tick or a cross. */
 .PhoneChoice--right { background: var(--md-right-container); color: var(--md-on-right-container); cursor: default; }
 .PhoneChoice--wrong { background: var(--md-error-container); color: var(--md-on-error-container); cursor: default; }
 .PhoneChoice--right .PhoneChoice__mark, .PhoneEntry--right .PhoneChoice__mark { border: 0; background: var(--md-right); color: var(--md-surface); }
 .PhoneChoice--wrong .PhoneChoice__mark, .PhoneEntry--wrong .PhoneChoice__mark { border: 0; background: var(--md-error); color: var(--md-surface); }
+/*
+ * A choice that is struck out (#714): a line through it, and its words fainter, still to be read. With Strikeout on,
+ * each choice has its button at its end, 40 px to the finger, and "Check" stands under the words: the button's room is
+ * always there, so the words break the same before and after a choice is made.
+ */
+.PhoneChoice--struck .PhoneChoice__answer { opacity: 0.6; }
+.PhoneChoice--struck .PhoneChoice__answer::after {
+  content: ""; position: absolute; top: calc(50% - 1px); left: -4px; right: 0; height: 2px; border-radius: 1px;
+  background: var(--md-on-surface); pointer-events: none;
+}
+.PhoneChoices--strike .PhoneChoice { display: grid; grid-template-columns: minmax(0, 1fr) auto; justify-content: stretch; }
+.PhoneChoices--strike .PhoneChoice__check, .PhoneChoices--strike .PhoneChoice__said { grid-column: 1 / -1; }
+.PhoneChoices--strike .PhoneChoice__check { justify-self: end; }
+.PhoneChoice__strike {
+  grid-area: 1 / 2; display: grid; place-items: center; min-width: 40px; min-height: 40px; padding: 4px; border-radius: 999px;
+  color: var(--md-on-surface-variant); font: 500 14px/20px var(--font-ui);
+}
+.PhoneChoice__strike .Icon { width: calc(20px * var(--phone-zoom, 1)); height: calc(20px * var(--phone-zoom, 1)); }
+.PhoneChoice__strike--undo { padding: 4px 8px; color: var(--md-primary); }
+.PhoneChoice__strike:active { background: color-mix(in srgb, var(--md-on-surface) 10%, transparent); }
 /* The button of the answer that was chosen before keeps its room for a moment: nothing moves under a second tap. */
 .PhoneChoice__check--gone { visibility: hidden; }
 .PhoneChoice__said { flex: 0 0 100%; }
-.PhoneChoice__said .Blocks { --type-reading: 14px; --line-stem: 20px; padding: 2px 8px 6px 34px; }
+.PhoneChoice__said .Blocks { --type-reading: 14px; --line-stem: 20px; padding: 2px 8px 6px calc(var(--phone-letter) + 12px); }
 
 .PhoneButton {
   position: relative; flex: none; min-height: 40px; padding: 0 20px; border-radius: 20px;

@@ -48,6 +48,17 @@
   .TrainerQuestion { position: relative; min-width: 0; }
 
   .TrainerChoices { display: grid; gap: 12px; margin-top: 20px; }
+  .TrainerChoices__group { display: contents; }
+  /* Striking out is on (#714): the exam's control beside each row, in a column of its own that never changes its
+     width, so that striking and restoring move nothing. The rows and the controls share the grid's rows. */
+  .TrainerChoices--strike { grid-auto-flow: column; grid-template: repeat(var(--choice-rows, 4), auto) / minmax(0, 1fr) calc(var(--choice-control-gap) + 2.75rem); column-gap: 0; }
+  /* The exam's two controls, as large as every control of the Trainer is: the same icon, colours and states. */
+  .TrainerChoices .ChoiceControl { min-width: var(--trainer-touch); min-height: var(--trainer-touch); }
+  .TrainerSet .IconButton--eliminator { flex: none; width: var(--trainer-touch); height: var(--trainer-touch); margin-left: auto; }
+  /* A struck row is the exam's: its edge, its letter and its words turn light grey under the line across it. */
+  .TrainerChoiceRow.ChoiceRow--eliminated { --outline: var(--colour-eliminated); }
+  .TrainerChoice--eliminated .TrainerChoice__badge { border-color: var(--colour-eliminated); color: var(--colour-eliminated); }
+  .TrainerChoice--eliminated .TrainerChoice__text .Blocks, .TrainerChoice--eliminated .TrainerChoice__text .Blocks * { color: var(--colour-eliminated); }
   .TrainerChoiceRow { --outline: var(--trainer-edge-ink); --line: 1px; position: relative; min-width: 0; border-radius: var(--trainer-radius-small);
     background: var(--colour-page); box-shadow: inset 0 0 0 var(--line) var(--outline); }
   .TrainerChoiceRow:has(.TrainerChoice--selected) { --outline: var(--colour-accent); --line: 2px; background: var(--trainer-soft); }
@@ -109,6 +120,8 @@
   .TrainerSet__buttons { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 20px; }
   .TrainerSet__buttons .TrainerButton--primary[data-idle]:not(:hover, :active) { border-color: var(--trainer-soft); background: var(--trainer-soft); color: var(--colour-ink); }
   .TrainerSet__buttons .TrainerSet__problem:empty { display: none; }
+  /* Beside the switch for striking out, which ends the row, what is wrong has a line of its own. */
+  .TrainerSet__buttons .IconButton--eliminator ~ .TrainerSet__problem { flex-basis: 100%; }
   .TrainerSet__notices:not(:empty) { margin-top: var(--trainer-space-2); }
 
   .TrainerAsk .Dialog__panel { min-height: 0; width: min(28rem, calc(100vw - 32px)); padding: 16px 20px 20px; border-radius: var(--trainer-radius); }

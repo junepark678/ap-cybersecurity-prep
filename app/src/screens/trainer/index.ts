@@ -28,7 +28,8 @@ export { ADDED_PROGRAM, addedUnasked, emptyWords, outlook, startWords } from './
 // For the phone app (#706, `shell/phone/`): its own page of a question, and what it tells the native screens to show.
 export { Content, Sentence, type Owner } from './set/Content';
 export { useEarly, useLate, useSetView } from './set/hooks';
-export { numberProblem, optionOrder } from './set/question';
+export { choiceLetter, numberProblem, optionOrder } from './set/question';
+export { afterChoice, afterStrike, strikeKeys, strikeMode, strikes, useStrikeKeys, useStrikeMode } from './set/strike';
 export { useItem } from './set/SetScreen';
 export { shortest } from './next/piece';
 export { useSheet } from './sheets/view';

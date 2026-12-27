@@ -103,6 +103,7 @@ class ContractTest {
       Intent.Placement("sat-math"),
       Intent.Placement(null),
       Intent.Begin(listOf("sat-rw", "sat-math"), listOf(Intent.ExamDate("sat-rw", "2027-03-13")), true),
+      Intent.Strikeout(true),
     )
     val written = wire.encodeToJsonElement(ListSerializer(Intent.serializer()), sent)
     assertEquals(said(strict.parseToJsonElement(fixture("intents.json"))), said(written))

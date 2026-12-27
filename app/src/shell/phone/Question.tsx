@@ -5,7 +5,7 @@
 // and a second tap just after the page changed does nothing.
 import { useEffect, useLayoutEffect, useRef, useState } from 'preact/hooks';
 import { Icon } from '../../components';
-import { Content as Drawn, numberProblem, optionOrder, Sentence, shortest, useEarly, useItem, useLate, useSetView, useSheet, type Items, type Owner } from '../../screens/trainer';
+import { afterChoice, afterStrike, choiceLetter, Content as Drawn, numberProblem, optionOrder, Sentence, shortest, strikes, useEarly, useItem, useLate, useSetView, useSheet, useStrikeMode, type Items, type Owner } from '../../screens/trainer';
 import { fill, trainerText } from '../../text/trainer';
 import { nextText } from '../../text/trainer-next';
 import { setText } from '../../text/trainer-set';
@@ -17,6 +17,7 @@ import type { SetController, SetView } from '../../trainer/set';
 import type { TrainerIndex, TrainerPack } from '../../trainer/types';
 import type { Signal } from './contract';
 import { useFinish } from './finish';
+import { useStrike } from './strike';
 import { still, useArrival, useSwipe } from './swipe';
 import { minus, typeset } from './typeset';
 
@@ -26,6 +27,8 @@ export interface Shown {
   key: string;
   /** The question is there with its answers: it can be passed and flagged. */
   loaded: boolean;
+  /** Its answers are choices, which can be struck out. */
+  choices?: boolean;
   /** Nothing more is waited for: the page can be shown. */
   settled: boolean;
 }
@@ -136,6 +139,10 @@ function Asked({ name, view, ending, moved, sets, nextUp, items, onPage, restore
     const timer = setTimeout(() => setGone(null), SETTLE_MS + 50);
     return () => clearTimeout(timer);
   }, [gone]);
+  // What the learner has struck out of this question. It is kept beside the page, for when the page comes back.
+  const [struck, setStruck] = useState(() => strikes.of(name));
+  const buttons = useStrikeMode();
+  const keep = (next: readonly string[]) => { strikes.keep(name, next); setStruck(next); };
   /** The answer was given on this page, and not found on it when the app came back. */
   const asked = useRef(view.phase === 'question');
   /**
@@ -148,7 +155,7 @@ function Asked({ name, view, ending, moved, sets, nextUp, items, onPage, restore
   };
 
   useLayoutEffect(() => {
-    onShown({ key: name, loaded: !!item, settled: !!item || failed || missing });
+    onShown({ key: name, loaded: !!item, choices: item?.answer.kind === 'choice', settled: !!item || failed || missing });
   }, [!!item, failed, missing]);
   // A new question begins at its top. One that a sheet was read over is where it was left.
   useLayoutEffect(() => { window.scrollTo(0, restore?.key === name ? restore.top : 0); }, []);
@@ -172,8 +179,22 @@ function Asked({ name, view, ending, moved, sets, nextUp, items, onPage, restore
     chosenAt.current = performance.now();
     setGone(selected);
     setProblem(null);
+    // A struck choice that is chosen is brought back.
+    if (struck.includes(option)) keep(afterChoice({ selected, struck }, option).struck);
     onSignal({ type: 'haptic', kind: 'choose' });
     void sets.type(option);
+  }
+  /** Strikes a choice out, or brings it back. Struck, the chosen one is no longer chosen. */
+  function strike(option: string) {
+    if (locked || !onPage || !here()) return;
+    const next = afterStrike({ selected, struck }, option, !struck.includes(option));
+    keep(next.struck);
+    setProblem(null);
+    onSignal({ type: 'haptic', kind: 'choose' });
+    if (next.selected !== selected) {
+      setGone(null);
+      void sets.type('');
+    }
   }
   function check() {
     if (!item || locked || !onPage || !here()) return;
@@ -202,6 +223,8 @@ function Asked({ name, view, ending, moved, sets, nextUp, items, onPage, restore
   actions.asked = () => here() ? { item: pick.item, rev: pick.rev } : null;
   // The last question of a set that ends has nothing after it to pull in: a swipe across ends the set as Done does.
   useSwipe(page, () => free() && !(view.phase === 'checked' && view.last && !nextUp), goOn);
+  // Before the check a swipe across a choice is for that choice. After it, it is the page's.
+  useStrike(page, () => !!item && !locked && onPage && here(), strike);
   const pulled = useArrival(page, !!item || failed || missing);
   useFinish(page);
 
@@ -219,20 +242,29 @@ function Asked({ name, view, ending, moved, sets, nextUp, items, onPage, restore
     {item && answer ? <>
       {item.passage ? <section class="PhoneDoc__passage" aria-label={setText.passage}><Content item={item} id="passage" blocks={item.passage} /></section> : null}
       <div class="PhoneDoc__stem"><Content item={item} id="stem" blocks={item.stem} /></div>
-      {answer.kind === 'choice' ? <div class="PhoneChoices" role="radiogroup" aria-label={setText.choices} aria-readonly={locked ? 'true' : undefined}>
-        {order.map(option => {
+      {answer.kind === 'choice' ? <div class={`PhoneChoices${buttons && !locked ? ' PhoneChoices--strike' : ''}`} role="radiogroup" aria-label={setText.choices} aria-readonly={locked ? 'true' : undefined}>
+        {order.map((option, index) => {
           const chosen = option.id === selected, mark = given === undefined ? null : option.correct ? 'right' : chosen ? 'wrong' : null;
-          const scope = `${item.id}-option-${option.id}`, said = mark && chosen ? feedback : null;
-          return <div key={option.id} class={`PhoneChoice${chosen ? ' PhoneChoice--chosen' : ''}${mark ? ` PhoneChoice--${mark}` : ''}`} data-option={option.id} onClick={() => choose(option.id)}>
-            <div class="PhoneChoice__answer" role="radio" aria-checked={chosen} tabIndex={0} aria-labelledby={`${scope}--text`}
+          const scope = `${item.id}-option-${option.id}`, said = mark && chosen ? feedback : null, letter = choiceLetter(index);
+          // The right answer is shown in full, whatever was thought of it before.
+          const out = struck.includes(option.id) && !mark;
+          return <div key={option.id} class={`PhoneChoice${chosen ? ' PhoneChoice--chosen' : ''}${mark ? ` PhoneChoice--${mark}` : ''}${out ? ' PhoneChoice--struck' : ''}`} data-option={option.id} onClick={() => choose(option.id)}>
+            <div class="PhoneChoice__answer" role="radio" aria-checked={chosen} tabIndex={0} aria-labelledby={out ? `${scope}--letter ${scope}--struck ${scope}--text` : `${scope}--letter ${scope}--text`}
               aria-describedby={mark ? said ? `${scope}--said ${scope}--feedback` : `${scope}--said` : undefined}
               onKeyDown={event => { if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); if (!event.repeat) choose(option.id); } }}>
-              <span class="PhoneChoice__mark" aria-hidden="true">{mark === 'right' ? <Icon icon="check" /> : mark === 'wrong' ? <Icon icon="close" /> : null}</span>
+              {/* The letter by the place on the screen. A tick or a cross takes its place, and it is still said. */}
+              <span class="PhoneChoice__mark" aria-hidden="true">{mark === 'right' ? <Icon icon="check" /> : mark === 'wrong' ? <Icon icon="close" /> : letter}</span>
+              <span class="PhoneDoc__hidden" id={`${scope}--letter`}>{letter}</span>
+              {/* Said after the letter, as a part of the name, which a screen reader on a phone always says. */}
+              {out ? <span id={`${scope}--struck`} hidden>{setText.struck}</span> : null}
               <div class="PhoneChoice__text" id={`${scope}--text`}><Content item={item} id={`option-${option.id}`} blocks={option.content} /></div>
             </div>
             {/* A tap on the button is a tap on its answer: one that follows the choosing at once is the same slip. */}
             {chosen && !locked ? <button type="button" class="PhoneButton PhoneChoice__check" onClick={event => { event.stopPropagation(); choose(option.id); }}>{setText.check}</button>
               : option.id === gone && !locked ? <span class="PhoneButton PhoneChoice__check PhoneChoice__check--gone" aria-hidden="true">{setText.check}</span> : null}
+            {/* Strikeout is on: the choice has its button, for a hand that does not swipe and for a screen reader. */}
+            {buttons && !locked ? <button type="button" class={`PhoneChoice__strike${out ? ' PhoneChoice__strike--undo' : ''}`} aria-label={fill(out ? setText.bringBack : setText.strikeOut, { letter })}
+              onClick={event => { event.stopPropagation(); strike(option.id); }}>{out ? setText.strikeUndo : <Icon icon="strike" />}</button> : null}
             {/* What a screen reader is told takes no room: a card with nothing more to say ends under its answer. */}
             {mark ? <span class="PhoneDoc__hidden" id={`${scope}--said`}>{mark === 'wrong' ? setText.wrong : chosen ? setText.right : setText.rightChoice}</span> : null}
             {said ? <div class="PhoneChoice__said" id={`${scope}--feedback`}><Sentence item={item} id="feedback" words={said} /></div> : null}

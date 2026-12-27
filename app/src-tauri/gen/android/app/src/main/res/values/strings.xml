@@ -44,6 +44,7 @@
         <item quantity="one">%1$d skill</item>
         <item quantity="other">%1$d skills</item>
     </plurals>
+    <string name="strikeout">Strikeout</string>
     <string name="practise_everything">Practice everything</string>
     <string name="leave_unsaved">Leave without saving?</string>
     <string name="unsaved">This answer is not saved yet.</string>

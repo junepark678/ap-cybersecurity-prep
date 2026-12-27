@@ -72,12 +72,19 @@ A question whose answer is a number takes a whole number, a decimal or a
 fraction. If a decimal does not end, give a fraction, or as many places as the
 line under the field says.
 
-With a keyboard, **1** to **4** choose an answer, **Enter** checks and goes on,
-**D** is **I don’t know** and **F** flags the question. While you type an answer,
-only **Enter** works. A flagged question is not asked again.
+With a keyboard, **A** to **D** or **1** to **4** choose an answer, **Enter**
+checks and goes on, **N** is **I don’t know** and **F** flags the question. While
+you type an answer, only **Enter** works. A flagged question is not asked again.
+
+You can strike out a choice you have ruled out, as in the exam. On the phone,
+swipe across the choice, and swipe again to bring it back; **Strikeout** in the
+menu gives each choice a button for it. On the computer, the button at the end
+of the row of **Check** gives each choice its button, **Ctrl+Alt+O** does the
+same, and **Ctrl+Alt+1** to **4** strike a choice out or bring it back. Choosing
+a struck choice brings it back. What you strike out is not recorded.
 
 On the computer, every SAT Math question has a calculator: the button beside
-**Leave**, or **C**. In Calculus only the questions whose answer is a rounded
+**Leave**, or **K**. In Calculus only the questions whose answer is a rounded
 decimal have it; the others are from the part of the exam without one. What you
 type in it stays for the next question, on this computer only.
 

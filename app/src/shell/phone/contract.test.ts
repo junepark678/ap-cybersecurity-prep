@@ -73,7 +73,7 @@ function snapshot(): Snapshot {
     v: CONTRACT_VERSION,
     parts: {
       practice: practicePart(known, { next: met, open: false, length: 0, choice: { program: 'sat-rw', skills: [] } }),
-      question: questionPart(known, { pick: { item: item.id, rev: 1, skill: met, why: 'weak' }, canPass: true, canFlag: true, unsaved: false, count: { n: 3, of: 12 } }),
+      question: questionPart(known, { pick: { item: item.id, rev: 1, skill: met, why: 'weak' }, canPass: true, canFlag: true, unsaved: false, count: { n: 3, of: 12 }, strikeout: false }),
       summary: summaryPart(known, foldLearner, ended(known, met)),
       skills: skillsPart(known, { program: null, skills: [met] }),
       skill: skillPart(known, met),
@@ -121,7 +121,7 @@ it('keeps to a length the phone offers', () => {
 
 it('reads every intent as the phone writes it', () => {
   const written = read('intents.json') as Intent[];
-  expect(new Set(written.map(({ type }) => type))).toEqual(new Set(['at', 'look', 'restored', 'length', 'start', 'start-in', 'retry', 'practise', 'drill', 'focus', 'clock', 'pass', 'flag', 'program', 'exam', 'placement', 'begin']));
+  expect(new Set(written.map(({ type }) => type))).toEqual(new Set(['at', 'look', 'restored', 'length', 'start', 'start-in', 'retry', 'practise', 'drill', 'focus', 'clock', 'pass', 'flag', 'program', 'exam', 'placement', 'begin', 'strikeout']));
   for (const intent of written) expect(readIntent(JSON.stringify(intent))).toEqual(intent);
 });
 

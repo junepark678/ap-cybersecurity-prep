@@ -141,6 +141,13 @@ private fun Menu(shell: Shell, part: QuestionPart, onFlagged: (reason: String) -
           close()
           shell.nav.go(Place.Sheet(part.skill.id, part.trap))
         })
+        // Only where there are choices to strike out (#714).
+        part.strikeout?.let { on ->
+          StrikeoutItem(on) {
+            shell.send(Intent.Strikeout(it))
+            close()
+          }
+        }
       }
     }
   }
