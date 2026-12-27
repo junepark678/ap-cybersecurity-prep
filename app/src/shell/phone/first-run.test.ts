@@ -151,6 +151,29 @@ describe('finding the level', () => {
     expect(phone.backend.next!.up.sets.view()).toMatchObject({ phase: 'question', plan: { mode: 'quick' } });
   });
 
+  it('shows what this phone found, not what another device has looked for since', async () => {
+    const phone = await start();
+    phone.at('onboarding');
+    phone.send(begin(true, 'cy', 'sat-rw'));
+    await told(phone, 'begun');
+    phone.at('question');
+    await vi.waitFor(() => { expect(phone.parts.question?.count?.n).toBe(1); });
+    await answer(phone, 1);
+    // The computer begins one of its own meanwhile, in another program, and its records arrive.
+    const write = lineWriter(), set = 'c'.repeat(32), t = Date.now() + 1000;
+    await phone.backend.log.importLines([
+      write(DESK, { type: 'set_start', t, set, program: 'sat-math', mode: 'placement', skills: [], minutes: 5 }),
+      write(DESK, { type: 'answer', t: t + 1, set, n: 1, skill: 'sat-m-a-01', item: 'x-fxtrainer-047', rev: 1, d: 'm', kind: 'numeric', ok: true, given: '7', ms: 1000, why: 'placement' }),
+    ]);
+    const asked = 1 + await answer(phone);
+    await told(phone, 'placed');
+    phone.at('level');
+    await vi.waitFor(() => { expect(phone.parts.level).toBeTruthy(); });
+    const { programs } = phone.parts.level!;
+    expect(programs.map(({ id }) => id)).toEqual(['sat-rw', 'cy']);
+    expect(programs.flatMap(({ units }) => units.flatMap(({ answers }) => answers))).toHaveLength(asked);
+  });
+
   it('comes back to its question after the app was closed, from Practice too', async () => {
     const native = device(), first = await start(native);
     first.at('onboarding');

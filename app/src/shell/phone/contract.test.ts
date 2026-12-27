@@ -80,7 +80,7 @@ function snapshot(): Snapshot {
       progress: progressPart(known, recentHistory(known), program => program === null ? mistakes : program === 'bc' ? null : { traps: [], failed: false }),
       settings: settingsBase(known, PHONE, syncPart(SYNC_READY, 'android', PHONE, known.lines, known.now), [], '0.1.0'),
       onboarding: { ...onboardingPart(known, null), join: { state: 'off', devices: [{ name: 'desk', answers: 512 }], title: null, words: null } },
-      level: levelPart(placed()),
+      level: levelPart(placed(), DEVICE),
       document: { serial: 4, skill: null, title: null },
     },
   };

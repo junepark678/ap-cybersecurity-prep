@@ -237,7 +237,7 @@ export function mountPhone(element: HTMLElement, shell: PhoneShell, open: () => 
     if (at.page === 'skill' && at.skill) parts.skill = skillPart(known, at.skill, sessionOn(known, at.skill));
     if (at.page === 'progress') parts.progress = progress.part(known);
     if (settings && SETTINGS_PAGES.includes(at.page)) parts.settings = settings.part(known, at.page);
-    if (at.page === 'level') parts.level = levelPart(known);
+    if (at.page === 'level') parts.level = levelPart(known, backend!.log.dev);
     if (drawnFor === at.serial) parts.document = at.page === 'sheet' && at.skill
       ? { serial: at.serial, skill: at.skill, title: known.index.sheets.find(sheet => sheet.skill === at.skill)?.title ?? skillRef(known, at.skill).title }
       : { serial: at.serial, skill: null, title: null };

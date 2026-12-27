@@ -54,18 +54,22 @@ export function onboardingPart({ index, now }: Learner, sync: SyncSetup | null, 
 
 const unitTitle = (group: string, title: string): string => unitNames[group] ? `${title}: ${unitNames[group]}` : title;
 
-/** Read from the record, so that the page also stands after a restart. Null: no level was ever looked for, or nothing was answered in it. */
-export function levelPart({ index, lines }: Learner): LevelPart | null {
-  const last = placementSet(lines);
+/**
+ * What the latest set that found the level on this device, `dev`, came to: the page follows that set, and another
+ * device may have looked for a level of its own since. Read from the record, so that the page also stands after a
+ * restart. Null: no level was ever looked for here, or nothing was answered in it.
+ */
+export function levelPart({ index, lines }: Learner, dev: string): LevelPart | null {
+  const last = placementSet(lines, dev);
   if (!last) return null;
   const given = readHistory(lines, index, last).answers.filter(({ answer, repeated, voided }) => answer?.set === last && !repeated && !voided);
   const programs = programsHere(index).map(program => ({ ...programRef(program), units: unitsOf(index, program, given) })).filter(({ units }) => units.length);
   return programs.length ? { programs } : null;
 }
 
-function placementSet(lines: Learner['lines']): string | null {
+function placementSet(lines: Learner['lines'], dev: string): string | null {
   for (let at = lines.length - 1; at >= 0; at -= 1) {
-    if (lines[at].type !== 'set_start' || lines[at].v !== 1) continue;
+    if (lines[at].type !== 'set_start' || lines[at].v !== 1 || lines[at].dev !== dev) continue;
     const { set, mode } = JSON.parse(lines[at].raw) as SetPlan;
     if (mode === 'placement') return set;
   }
