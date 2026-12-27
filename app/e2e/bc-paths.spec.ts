@@ -1,36 +1,91 @@
-import type { Locator } from '@playwright/test';
+import type { Locator, Page } from '@playwright/test';
 import { activePaths, expected, graphSearches, limitTable, scalarChecks, tableSamples, tolerance, verticalWindow } from '../src/testing/bc-paths.ts';
+import { workspaceText as words, wt } from '../src/text/calculator-workspace.ts';
 import { expect, test } from './fixtures.ts';
 
-const row = (calculator: Locator, n: number) => calculator.getByRole('textbox', { name: `Expression ${n}`, exact: true });
+/** Digits of a row's value, and of a point's coordinates as the graph says them. */
+const VALUE_DIGITS = 10;
+const POINT_DIGITS = 5;
 
-async function enter(calculator: Locator, expression: string, n = 1) {
-  const field = row(calculator, n);
-  await field.fill(expression);
-  await field.press('Enter');
-  return field;
+const row = (calculator: Locator, number: number) => calculator.getByRole('textbox', { name: wt('rowLabel', { number }), exact: true });
+const canvas = (calculator: Locator) => calculator.locator('.Wk__graph canvas');
+const menu = (calculator: Locator) => calculator.locator('.WkBar [data-part="menu"]');
+const plain = (text: string) => text.replace(/−/g, '-').replace(/×10\^/, 'e');
+
+/**
+ * Puts rows in from the first on, with Enter between them, as text from elsewhere: the steps are written in the
+ * engine's own notation, which the field reads as it stands. Typed key by key, a fraction would stay open for what
+ * follows it until the right arrow leaves it.
+ */
+async function typeRows(page: Page, calculator: Locator, texts: readonly string[]) {
+  await row(calculator, 1).focus();
+  for (const [index, text] of texts.entries()) {
+    if (index) await page.keyboard.press('Enter');
+    await page.evaluate(line => {
+      const data = new DataTransfer();
+      data.setData('text/plain', line);
+      document.activeElement!.dispatchEvent(new ClipboardEvent('paste', { clipboardData: data, bubbles: true, cancelable: true }));
+    }, text);
+  }
 }
 
-async function readout(field: Locator) {
-  const description = await field.evaluate(element => {
-    const ids = element.getAttribute('aria-describedby')?.split(/\s+/) ?? [];
-    return ids.map(ref => document.getElementById(ref)?.textContent).join(' ');
-  });
-  return Number(description.replace('−', '-').match(/=\s*(-?[\d.]+(?:e[+-]?\d+)?)/i)?.[1]);
+/** The value at the end of a row. */
+async function readout(calculator: Locator, number = 1) {
+  const result = calculator.locator('.WkRow').nth(number - 1).locator('.WkResult');
+  await expect(result).toHaveAttribute('data-value', /\d/);
+  return Number(plain((await result.getAttribute('data-value'))!));
 }
 
 function rounded(value: number, digits: number) {
   return Number(value.toPrecision(digits));
 }
 
+/** Half a unit of the last digit shown. */
+const rounding = (reference: number, digits: number) => (reference === 0 ? 0 : 0.5 * 10 ** (Math.floor(Math.log10(Math.abs(reference))) - digits + 1));
+
+/** The edges of the view, typed in the menu. */
+async function setView(page: Page, calculator: Locator, edges: readonly [number, number, number, number]) {
+  await menu(calculator).click();
+  for (const [index, name] of [words.xFrom, words.xTo, words.yFrom, words.yTo].entries()) {
+    await page.getByRole('textbox', { name, exact: true }).fill(String(rounded(edges[index]!, VALUE_DIGITS)));
+  }
+  await page.keyboard.press('Escape');
+  await expect(canvas(calculator)).toHaveAttribute('data-render', 'done', { timeout: 15_000 });
+}
+
+/** What Tab on the graph says at each dot of the chosen curve: the kind of point and where it is. */
+async function dots(page: Page, calculator: Locator) {
+  await canvas(calculator).focus();
+  const said: { kind: string; x: number; y: number }[] = [];
+  for (let count = 0; count < 40; count += 1) {
+    await page.keyboard.press('Tab');
+    if (!await canvas(calculator).evaluate(element => element === document.activeElement)) break;
+    // A point out of sight is brought into it first, and said once the view rests.
+    await expect(canvas(calculator)).toHaveAttribute('data-render', 'done', { timeout: 15_000 });
+    const text = plain((await calculator.locator('.GraphSurface__live').textContent())!);
+    const match = /^(\w+) of .*: \((-?[\d.e+-]+), (-?[\d.e+-]+)\)$/.exec(text);
+    if (match) said.push({ kind: match[1]!.toLowerCase(), x: Number(match[2]), y: Number(match[3]) });
+  }
+  return said;
+}
+
+async function clear(page: Page, calculator: Locator) {
+  await menu(calculator).click();
+  await page.locator('[data-part="clear"]').click();
+  await expect(calculator.locator('.WkRow')).toHaveCount(1);
+}
+
 test.describe('BC-2 through BC-5 active calculator paths @file', () => {
   test.skip(process.env.APCY_BC_PATHS !== '1', 'Set APCY_BC_PATHS=1 to run this offline qualification suite.');
 
-  for (const form of ['bc-2', 'bc-3', 'bc-4', 'bc-5']) test(`replays ${form} through the standalone graphing calculator`, async ({ page, appUrl }) => {
-    await page.goto(new URL('gallery-calculator.html', appUrl).href);
-    await page.getByRole('group', { name: 'Module calculator policy' }).getByRole('radio', { name: 'Graphing', exact: true }).check();
-    const calculator = page.getByRole('region', { name: 'Calculator workspace' });
-    await calculator.getByRole('radio', { name: 'Radians', exact: true }).check();
+  for (const form of ['bc-2', 'bc-3', 'bc-4', 'bc-5']) test(`replays ${form} through the standalone calculator`, async ({ page, appUrl }) => {
+    test.setTimeout(600_000);
+    await page.goto(new URL('gallery-calculator.html?bare&fresh', appUrl).href);
+    const calculator = page.getByRole('region', { name: words.calculator, exact: true });
+    await expect(calculator.locator('.WkRow')).toHaveCount(1);
+    await menu(calculator).click();
+    await page.getByRole('radio', { name: words.radians, exact: true }).click();
+    await page.keyboard.press('Escape');
 
     const paths = activePaths(form);
     expect(paths.map(item => item.id).sort()).toEqual(Object.keys(expected).filter(key => key.startsWith(`${form}-`)).sort());
@@ -38,87 +93,69 @@ test.describe('BC-2 through BC-5 active calculator paths @file', () => {
       test.info().annotations.push({ type: 'path-step', description: `${id}: ${step.op}` });
       const target = expected[id]!;
       if (step.op === 'table') {
+        // A function's table of values: the x of each line is typed, from the start by the step.
         const { start, step: increment } = limitTable(step.reads);
-        await enter(calculator, step.expr);
-        await calculator.getByLabel('Start x', { exact: true }).fill(String(start));
-        await calculator.getByLabel('Step', { exact: true }).fill(String(increment));
-        await calculator.getByRole('button', { name: 'Update table', exact: true }).click();
-        const rows = calculator.locator('.Graph__table tbody tr');
+        await typeRows(page, calculator, [`f(x)=${step.expr}`]);
+        await calculator.locator('.WkRow').first().locator('[data-part="menu"]').click();
+        await page.getByRole('menuitemradio', { name: words.table, exact: true }).click();
+        const xs = calculator.locator('.WkValues__x');
+        const ys = calculator.locator('.WkValues__y');
         const samples = tableSamples(form, target);
+        const lines = Math.max(...samples.map(sample => sample.row)) + 1;
+        for (let line = 0; line < lines; line += 1) {
+          await xs.nth(line).fill(String(rounded(start + line * increment, VALUE_DIGITS)));
+        }
         let total = 0;
-        for (const { row, x, value } of samples) {
-          const entry = rows.nth(row);
-          await expect(entry.locator('th')).toHaveText(String(x));
-          const cell = entry.locator('td').first();
-          await expect(cell).toHaveText(String(rounded(value, 6)));
-          total += Number(await cell.innerText());
+        for (const { row: line, x, value } of samples) {
+          await expect(xs.nth(line)).toHaveValue(String(x).replace('-', '−'));
+          await expect(ys.nth(line)).toHaveText(/\d/);
+          const shown = Number(plain((await ys.nth(line).innerText()).replace(/\s/g, '')));
+          expect(Math.abs(shown - value), `${id} at ${x}`).toBeLessThanOrEqual(rounding(value, VALUE_DIGITS));
+          total += shown;
         }
         if (form === 'bc-5') expect((total / samples.length).toFixed(3)).toBe(target.toFixed(3));
       } else if (step.op === 'root' || step.op === 'intersect' || step.op === 'plot' || step.op === 'extremum') {
+        const expressions = step.op === 'intersect' ? step.exprs : [step.expr];
+        await typeRows(page, calculator, expressions.map(text => (/[=<>]/.test(text) ? text : `y=${text}`)));
+        await expect(canvas(calculator)).toHaveAttribute('aria-label', /^Graph of /);
         for (const { range: [left, right], kind, features } of graphSearches(id, step)) {
           const value = (s: string) => s === 'pi' ? Math.PI : s === 'pi/2' ? Math.PI / 2 : Number(s);
           for (const { x } of features) {
             expect(x, id).toBeGreaterThanOrEqual(value(left));
             expect(x, id).toBeLessThanOrEqual(value(right));
           }
-          await calculator.getByLabel('x min', { exact: true }).fill(left);
-          await calculator.getByLabel('x max', { exact: true }).fill(right);
           const [yMin, yMax] = verticalWindow(id, step);
-          const bottom = String(yMin);
-          const top = String(yMax);
-          await calculator.getByLabel('y min', { exact: true }).fill(bottom);
-          await calculator.getByLabel('y max', { exact: true }).fill(top);
-          await calculator.getByRole('button', { name: 'Apply bounds', exact: true }).click();
-          await expect(calculator.locator('.Graph__view')).toContainText(
-            `Showing x from ${rounded(value(left), 6)} to ${rounded(value(right), 6)} and y from ${bottom} to ${top}`
-          );
-
-          const expressions = step.op === 'intersect' ? step.exprs : [step.expr];
-          for (const [i, expr] of expressions.entries()) {
-            const field = await enter(calculator, expr, i + 1);
-            if (step.op === 'plot') await expect(field).toHaveAccessibleDescription(/^Graphed as y/);
-          }
-          await expect(calculator.getByRole('img', { name: /Graph of/ })).toHaveAttribute('data-render', 'done');
-          const label = kind === 'intersection' ? 'Intersections' : kind === 'root' ? 'Roots' : 'Maxima and minima';
-          await calculator.getByLabel('Show', { exact: true }).selectOption({ label });
-          const options = calculator.getByRole('listbox', { name: 'Points found' }).getByRole('option');
+          await setView(page, calculator, [value(left), value(right), yMin, yMax]);
+          await expect(canvas(calculator)).toHaveAttribute('aria-label', new RegExp(
+            `x from ${String(rounded(value(left), 4)).replace('-', '−')}\\d* to ${String(rounded(value(right), 4)).replace('-', '−')}\\d*, y from `
+          ));
+          const said = await dots(page, calculator);
           for (const { x, y } of features) {
-            if (id === 'bc-5-mcq-b-q02.2') {
-              const band = calculator.getByRole('listitem').filter({ hasText: /possible root between/ });
-              await expect(band).toHaveCount(1);
-              const bounds = (await band.innerText()).match(/between ([\d.]+) and ([\d.]+)\.$/);
-              const lo = Number(bounds?.[1]);
-              const hi = Number(bounds?.[2]);
-              expect(lo).toBeLessThanOrEqual(x);
-              expect(hi).toBeGreaterThanOrEqual(x);
-              expect(hi - lo).toBeLessThanOrEqual(tolerance('root', x));
-              continue;
-            }
-            await expect.poll(async () => (await options.allTextContents()).some(text => {
-              if ((kind === 'minimum' || kind === 'maximum') && !text.toLowerCase().includes(kind)) return false;
-              const pair = text.replace(/−/g, '-').match(/\(([-\d.]+),\s*([-\d.]+)\)/);
-              return rounded(Number(pair?.[1]), 6) === rounded(x, 6)
-                && (y === undefined || rounded(Number(pair?.[2]), 6) === rounded(y, 6));
-            }), { message: id }).toBe(true);
+            // A point is said with five digits: it is found where the reference is, to the last digit said.
+            const found = said.some(point => point.kind === kind
+              && Math.abs(point.x - x) <= rounding(x, POINT_DIGITS) + tolerance(step.op, x)
+              && (y === undefined || Math.abs(point.y - y) <= rounding(y, POINT_DIGITS) + tolerance(step.op, y)));
+            expect(found, `${id}: ${kind} at ${rounded(x, POINT_DIGITS)} among ${JSON.stringify(said)}`).toBe(true);
           }
         }
         if (step.op === 'plot' && id === 'bc-2-mcq-b-q10.1') {
           const probe = (x: number) => step.expr.replace(/\bx\b/g, `(${x})`);
-          const before = await enter(calculator, probe(target - 0.1));
-          await expect.poll(() => readout(before), { message: `${id} below axis before crossing` }).toBeLessThan(0);
-          const after = await enter(calculator, probe(target + 0.1));
-          await expect.poll(() => readout(after), { message: `${id} above axis after crossing` }).toBeGreaterThan(0);
+          await clear(page, calculator);
+          await typeRows(page, calculator, [probe(target - 0.1), probe(target + 0.1)]);
+          await expect.poll(() => readout(calculator, 1), { message: `${id} below axis before crossing` }).toBeLessThan(0);
+          await expect.poll(() => readout(calculator, 2), { message: `${id} above axis after crossing` }).toBeGreaterThan(0);
         }
       } else {
         for (const { input, reference } of scalarChecks(id, step)) {
-          const field = await enter(calculator, input);
-          // The UI rounds to twelve significant digits. Vitest checks the unrounded value.
-          const rounding = 0.5 * 10 ** (Math.floor(Math.log10(Math.abs(reference))) - 11);
-          await expect.poll(async () => Math.abs(await readout(field) - reference), { message: id })
-            .toBeLessThanOrEqual(tolerance(step.op, reference) + rounding);
+          await typeRows(page, calculator, [input]);
+          // A value is shown with ten digits. Vitest checks the unrounded value.
+          await expect.poll(async () => Math.abs(await readout(calculator) - reference), { message: id })
+            .toBeLessThanOrEqual(tolerance(step.op, reference) + rounding(reference, VALUE_DIGITS));
+          await clear(page, calculator);
         }
+        continue;
       }
-      await calculator.getByRole('button', { name: 'Clear all', exact: true }).click();
+      await clear(page, calculator);
     }
   });
 });
