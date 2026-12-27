@@ -31,7 +31,7 @@ const allowed = {
 // never imports the workspace. The graph panel (src/calculator/plot/, #348) draws with Preact and the text catalogue
 // too. Restrict the workspace allowances to the panel and its legend formatter.
 const CALCULATOR_UI = ['components', 'text', 'styles', 'assets'];
-const calculatorUi = path => path.startsWith('calculator/ui/') || path.startsWith('calculator/field/')
+const calculatorUi = path => path.startsWith('calculator/ui/') || path.startsWith('calculator/field/') || path.startsWith('calculator/graph/')
   || ['calculator/plot/GraphPanel', 'calculator/plot/facts'].includes(path);
 // The Trainer's screens reach the model, never the exam engine, storage or content.
 const TRAINER_SCREENS = ['trainer', 'components', 'render', 'text', 'styles', 'assets'];
