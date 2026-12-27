@@ -490,7 +490,14 @@ export function calculatorGraph() {
   if (!canvas) return null;
   const context = canvas.getContext('2d');
   const pixels = context?.getImageData(0, 0, canvas.width, canvas.height).data;
-  const colours = new Set();
+  const near = (target) => {
+    let count = 0;
+    if (pixels) for (let i = 0; i < pixels.length; i += 4) {
+      const dr = pixels[i] - target[0], dg = pixels[i + 1] - target[1], db = pixels[i + 2] - target[2];
+      if (dr * dr + dg * dg + db * db < 80 * 80) count += 1;
+    }
+    return count;
+  };
   if (pixels) for (let i = 0; i < pixels.length; i += 4) {
     const [r, g, b] = [pixels[i], pixels[i + 1], pixels[i + 2]];
     if (Math.max(r, g, b) - Math.min(r, g, b) > 45) colours.add(`${r},${g},${b}`);
@@ -498,8 +505,14 @@ export function calculatorGraph() {
   return {
     label: canvas.getAttribute('aria-label'),
     live: document.querySelector('.CalcPanel .GraphSurface__live')?.textContent.trim() ?? '',
-    colours: [...colours],
+    curvePixels: { blue: near([0, 93, 190]), pink: near([243, 75, 137]) },
   };
+}
+
+/** Whether the keyboard target stayed in the calculator after a workspace action. */
+export function calculatorFocus() {
+  const active = document.activeElement;
+  return { inPanel: !!active?.closest('.CalcPanel'), label: active?.getAttribute('aria-label') ?? null };
 }
 
 /** Storage round-trip helpers. */

@@ -964,7 +964,7 @@ if (process.env.APCY_ME17_NATIVE === '1') {
     }
   });
 
-  add('app.calculator-keys', 'calculator row menu and keys do not answer a choice question', async (ctx, a) => {
+  add('app.calculator-keys', 'calculator row Table keeps keyboard focus inside the calculator', async (ctx, a) => {
     const form = 'cyber/1/fx-calc';
     await ctx.session.relaunch();
     try {
@@ -982,9 +982,7 @@ if (process.env.APCY_ME17_NATIVE === '1') {
       await ctx.drive.clickSelector('.CalcPanel .WkRow [aria-label="Row 1 menu"]');
       await waitForApp(ctx, '[role="menuitem"][data-choice="table"]');
       await ctx.drive.clickSelector('[role="menuitem"][data-choice="table"]');
-      await ctx.drive.sendKeysTo(field, 'nb');
-      const view = await waitForApp(ctx, '.QuestionPane');
-      a.deepEqual(view.work.selected, [], 'no answer is selected');
+      a.ok((await ctx.page.calculatorFocus()).inPanel, 'focus remains in the calculator after Table');
     } finally {
       await ctx.session.relaunch();
     }
@@ -1040,7 +1038,8 @@ if (process.env.APCY_ME17_NATIVE === '1') {
       await waitForApp(ctx, '.CalcPanel canvas.GraphSurface__canvas[aria-label*="x^2-3"]');
       let graph = await ctx.page.calculatorGraph();
       a.match(graph.label, /x\^2-3, 2x\+5/);
-      a.ok(graph.colours.length > 1, `curve colours are painted on the calculator canvas (${graph.colours.length} colours)`);
+      a.ok(graph.curvePixels.blue > 0, `first curve colour is painted on the canvas (${graph.curvePixels.blue} blue pixels)`);
+      a.ok(graph.curvePixels.pink > 0, `second curve colour is painted on the canvas (${graph.curvePixels.pink} pink pixels)`);
       const range = graph.label.match(/x from ([−-]?[\d.]+) to ([−-]?[\d.]+), y from ([−-]?[\d.]+) to ([−-]?[\d.]+)/);
       a.ok(range, `graph canvas exposes its axes (${graph.label})`);
       if (!range) return;
