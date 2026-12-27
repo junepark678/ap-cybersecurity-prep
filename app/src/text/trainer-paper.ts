@@ -53,6 +53,7 @@ export const paperText = {
   ySquared: 'y squared',
   bar: 'Bar',
   comma: 'Comma',
+  percent: 'Percent',
   less: 'Less than',
   greater: 'Greater than',
   atMost: 'Less than or equal to',

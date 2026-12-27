@@ -189,6 +189,7 @@ describe('what the question gives', () => {
     expect(calculus.map(key => key.id)).toEqual(['x', '7', '8', '9', 'bracket', 'back', 'e', '4', '5', '6', 'minus', 'raise', 'integral', '1', '2', '3', 'plus', 'same', 'ink', '0', 'point', 'over', 'equals', 'enter']);
     expect(sat.map(key => key.id).filter((id, at) => id !== calculus[at].id)).toEqual(['y', 'less']);
     expect(sat.filter((_, at) => at % 6 !== 0)).toEqual(calculus.filter((_, at) => at % 6 !== 0));
+    expect(sat.find(key => key.id === 'over')?.down?.face).toBe('%');
     // No letter of a strip is one a key writes, and none is there twice.
     for (const program of ['bc', 'sat-math'] as const) for (const capitals of [false, true]) {
       const strip = letters(program, capitals);

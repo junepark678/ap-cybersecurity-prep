@@ -57,7 +57,7 @@ export function paperKeys(program: Program): readonly Key<Stroke>[] {
     { id: 'ink', face: { icon: 'pencil' }, name: paperText.write, act: { do: 'ink' }, tone: 'act' },
     digit('0'),
     { id: 'point', face: '.', name: paperText.point, act: put('.'), tone: 'digit', up: sign(',', paperText.comma) },
-    { id: 'over', face: '/', name: paperText.over, act: put(OVER), up: sign('√', paperText.root, put(ROOT)) },
+    { id: 'over', face: '/', name: paperText.over, act: put(OVER), up: sign('√', paperText.root, put(ROOT)), down: sign('%', paperText.percent) },
     { id: 'equals', face: '=', name: paperText.equals, act: put('='), up: sign('→', paperText.arrow), left: sign('<', paperText.less), right: sign('>', paperText.greater), hold: paperText.signs },
     { id: 'enter', face: { icon: 'return' }, name: paperText.enter, act: { do: 'enter' }, tone: 'act' },
   ];

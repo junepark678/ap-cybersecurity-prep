@@ -234,7 +234,9 @@ test('keys write at once, a flick takes the sign it shows while the finger is do
   await flick(page, 'point', 0, -30);
   await flick(page, 'equals', -30, 0);
   await flick(page, 'equals', 30, 0);
-  expect((await kept(page))[3]).toBe('y y ^ 2 › π < ≤ > ≥ , < >');
+  await tap(page, '5');
+  await flick(page, 'over', 0, 30);
+  expect((await kept(page))[3]).toBe('y y ^ 2 › π < ≤ > ≥ , < > 5 %');
   await expect(page.locator('.PaperKeys [data-key="integral"], .PaperKeys [data-key="e"]')).toHaveCount(0);
 });
 
