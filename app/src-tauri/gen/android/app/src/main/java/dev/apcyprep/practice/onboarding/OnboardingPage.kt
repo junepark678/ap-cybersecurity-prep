@@ -156,15 +156,23 @@ fun OnboardingPage(shell: Shell) {
   part.join?.let { FolderQuestion(it, shell) }
 }
 
-/** Which of the steps it is. The mark follows the finger. */
+/** The widest a step is, in a window that is wider: its content then stands in the middle. */
+private val STEP_WIDTH = 560.dp
+
+/** Which of the steps it is, over the edge where the step's words begin. The mark follows the finger. */
 @Composable
 private fun Dots(pager: PagerState) {
   val colours = MaterialTheme.colorScheme
   val said = stringResource(R.string.run_step, pager.currentPage + 1, STEPS)
-  Row(Modifier.padding(horizontal = 24.dp, vertical = 12.dp).clearAndSetSemantics { contentDescription = said }, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-    repeat(STEPS) { step ->
-      val near = 1 - (pager.currentPage + pager.currentPageOffsetFraction - step).absoluteValue.coerceAtMost(1f)
-      Box(Modifier.size(lerp(8.dp, 24.dp, near), 8.dp).background(lerp(colours.outlineVariant, colours.primary, near), CircleShape))
+  Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.TopCenter) {
+    Row(
+      Modifier.widthIn(max = STEP_WIDTH).fillMaxWidth().padding(horizontal = 24.dp, vertical = 12.dp).clearAndSetSemantics { contentDescription = said },
+      horizontalArrangement = Arrangement.spacedBy(6.dp),
+    ) {
+      repeat(STEPS) { step ->
+        val near = 1 - (pager.currentPage + pager.currentPageOffsetFraction - step).absoluteValue.coerceAtMost(1f)
+        Box(Modifier.size(lerp(8.dp, 24.dp, near), 8.dp).background(lerp(colours.outlineVariant, colours.primary, near), CircleShape))
+      }
     }
   }
 }
@@ -173,7 +181,7 @@ private fun Dots(pager: PagerState) {
 private fun Step(title: Int, content: @Composable ColumnScope.() -> Unit) {
   val words = stringResource(title)
   Box(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).semantics { paneTitle = words }, contentAlignment = Alignment.TopCenter) {
-    Column(Modifier.widthIn(max = 560.dp).fillMaxWidth().padding(start = 24.dp, end = 24.dp, top = 28.dp, bottom = 24.dp).navigationBarsPadding()) {
+    Column(Modifier.widthIn(max = STEP_WIDTH).fillMaxWidth().padding(start = 24.dp, end = 24.dp, top = 28.dp, bottom = 24.dp).navigationBarsPadding()) {
       Text(words, Modifier.padding(bottom = 24.dp).semantics { heading() }, style = MaterialTheme.typography.headlineMedium)
       content()
     }
