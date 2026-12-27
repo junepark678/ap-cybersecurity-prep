@@ -85,6 +85,33 @@ describe('the calculator store (#347, #719)', () => {
     expect(store.redo()).toBeNull();
   });
 
+  it('takes a pasted page back in one step: the first line in its row and a row for each of the others', () => {
+    const { store, advance } = setup();
+    store.edit('e1', '7*8');
+    advance(TYPING_BURST_MS);
+    // The field puts the first line into the row, then hands on the others.
+    store.edit('e1', '7*8+y=x^2');
+    const last = store.insertLines('e1', ['a=3', '2*a']);
+    expect(texts(store)).toEqual(['7*8+y=x^2', 'a=3', '2*a']);
+    expect(ids(store)[2]).toBe(last);
+    expect(store.undo()).toMatchObject({ id: 'e1' });
+    expect(texts(store)).toEqual(['7*8']);
+    store.redo();
+    expect(texts(store)).toEqual(['7*8+y=x^2', 'a=3', '2*a']);
+    // Lines that come long after anything was typed in the row are a step of their own, and one.
+    advance(TYPING_BURST_MS);
+    store.insertLines('e1', ['1', '2', '3']);
+    expect(texts(store)).toEqual(['7*8+y=x^2', '1', '2', '3', 'a=3', '2*a']);
+    store.undo();
+    expect(texts(store)).toEqual(['7*8+y=x^2', 'a=3', '2*a']);
+    // What does not fit is left out, and the last row that was made is told.
+    const full = setup();
+    for (let index = 1; index < LIMITS.maxRows - 1; index += 1) full.store.insert();
+    expect(full.store.insertLines('e1', ['1', '2', '3'])).toBe(ids(full.store).find(id => full.store.state.expressions.find(row => row.id === id)!.text === '1'));
+    expect(texts(full.store).filter(text => text)).toEqual(['1']);
+    expect(full.store.insertLines('e1', ['4'])).toBeNull();
+  });
+
   it('starts a new undo step when typing moves to another row or after a checkpoint', () => {
     const { store } = setup();
     store.edit('e1', '1');
@@ -113,6 +140,32 @@ describe('the calculator store (#347, #719)', () => {
     expect(store.state.angle).toBe('degrees');
     store.undo();
     expect(store.state.angle).toBe('radians');
+  });
+
+  it('says that a row or a table went last, until anything else is done to the rows', () => {
+    const { store } = setup();
+    store.edit('e1', 'y=2x+1');
+    const second = store.insert('e1', 'y=x^2')!;
+    store.insert(second, '7*8');
+    expect(store.removedLast).toBe(false);
+    store.removeItem(second);
+    expect(store.removedLast).toBe(true);
+    // The view and what the eye chose are no change of the rows.
+    store.setView({ xMin: -1, xMax: 1, yMin: -1, yMax: 1 });
+    store.setSplit(0.4);
+    expect(store.removedLast).toBe(true);
+    // The first undo is the one that brings the row back.
+    expect(store.undo()).toMatchObject({ id: second });
+    expect(texts(store)).toEqual(['y=2x+1', 'y=x^2', '7*8']);
+    expect(store.removedLast).toBe(false);
+    store.removeItem(second);
+    store.edit('e1', 'y=2x');
+    expect(store.removedLast).toBe(false);
+    store.clear();
+    expect(store.removedLast).toBe(true);
+    store.undo();
+    store.redo();
+    expect(store.removedLast).toBe(false);
   });
 
   it('a new change after an undo drops the redo steps', () => {

@@ -89,11 +89,9 @@ function offersOf(model: RowModel, extra: ReadonlySet<string>): Map<string, Offe
   return offers;
 }
 
-/** Whether a row is a number rather than a curve: a bare expression that does not use x, or uses an x that a row gives a value. */
-function isNumber(row: RowModel['rows'][number], model: RowModel): boolean {
-  if (row.kind !== 'expression') return false;
-  return !row.references.some(reference => reference.name === 'x' && !reference.isCall) || model.definers.has('x');
-}
+/** Whether a row is a number rather than a curve: a bare expression that does not use x. */
+const isNumber = (row: RowModel['rows'][number]): boolean =>
+  row.kind === 'expression' && !row.references.some(reference => reference.name === 'x' && !reference.isCall);
 
 export function readRows(state: CalculatorState, sheet: Sheet, angle: Angle, graph: boolean): Reading {
   const rows = state.expressions;
@@ -119,7 +117,7 @@ export function readRows(state: CalculatorState, sheet: Sheet, angle: Angle, gra
   const defined = [...fits.values()].filter(fit => fit.text !== null);
   const engine: CalculatorExpression[] = [...rows, ...defined.map(fit => ({ id: fit.id, text: fit.text!, visible: false }))];
 
-  const numbers = new Set(model.rows.filter(row => isNumber(row, model)).map(row => row.id));
+  const numbers = new Set(model.rows.filter(isNumber).map(row => row.id));
   const stated = new Set<string>();
   for (const row of model.rows) {
     const parsed = row.parsed;
@@ -196,11 +194,20 @@ export function valuesAt(rows: readonly CalculatorExpression[], angle: Angle, id
 export type Shown =
   | { readonly kind: 'none' }
   | { readonly kind: 'value'; readonly value: number }
+  /** Something only a graph shows (`x = 3`, a circle, a path), where there is none: no fault of the row's. */
+  | { readonly kind: 'graphless' }
   | { readonly kind: 'problem'; readonly failure: Failure };
 
-/** What a row shows of its output: a number, a problem, or nothing (a curve, a definition, a number it only states). */
-export function shownOf(row: CalculatorExpression, output: RowOutput | undefined, curve: boolean, stated: boolean, offered: boolean): Shown {
+/** The kinds of row that have no number of their own: a graph is all that shows them. */
+const DRAWN_ONLY: readonly RowOutput['kind'][] = ['relation', 'parametric', 'polar', 'sequence'];
+
+/**
+ * What a row shows of its output: a number, a problem, or nothing (a curve, a definition, a number it only states).
+ * `graph`: the calculator has one.
+ */
+export function shownOf(row: CalculatorExpression, output: RowOutput | undefined, curve: boolean, stated: boolean, offered: boolean, graph = true): Shown {
   if (!row.text.trim() || curve || !output) return { kind: 'none' };
+  if (!graph && DRAWN_ONLY.includes(output.kind)) return { kind: 'graphless' };
   if (isValue(output.result)) return stated ? { kind: 'none' } : { kind: 'value', value: output.result.value };
   if (isFailure(output.result)) {
     // A letter without a value is offered a slider instead of being called a problem.

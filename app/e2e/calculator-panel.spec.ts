@@ -355,6 +355,89 @@ test('the panel floats where it is dragged, resized or moved by keyboard, stays 
   await expect.poll(() => storedTexts(page)).toEqual(['1+2', '']);
 });
 
+test('a key pressed in the panel goes no further, what is typed on a row\'s cross is typed into the row, and the grip lies in the corner of the rows (#719 M1, Look 2)', async ({ page, appUrl, shot }) => {
+  await open(page, appUrl);
+  await beginPlan(page, TITLE);
+  await startSection(page);
+  const panel = await openPanel(page);
+  // What the page behind would hear, were it listening for a key as the practice questions do.
+  await page.evaluate(() => {
+    const heard: string[] = [];
+    (window as unknown as { heard: string[] }).heard = heard;
+    document.addEventListener('keydown', event => heard.push(event.key));
+  });
+  const heard = () => page.evaluate(() => (window as unknown as { heard: string[] }).heard.splice(0));
+  await commit(panel, 1, '1+2');
+  await commit(panel, 2, '7*8');
+  await page.keyboard.type('integral');
+  await page.keyboard.type('0');
+  // Out of the row at its end: the cross. A digit typed there goes into the row, and Enter makes the next row.
+  await page.keyboard.press('End');
+  const cross = (number: number) => button(panel, wt('deleteRow', { number }));
+  for (let step = 0; step < 6 && !(await cross(3).evaluate(element => element === document.activeElement)); step += 1) await page.keyboard.press('Tab');
+  await expect(cross(3)).toBeFocused();
+  await page.keyboard.type('2');
+  await expect(field(panel, 3)).toBeFocused();
+  await page.keyboard.press('Enter');
+  await expect(panel.locator('.WkRow')).toHaveCount(4);
+  await expect.poll(async () => (await storedTexts(page))?.[2]).toMatch(/^integral\(.*2/);
+  expect((await storedTexts(page))!.slice(0, 2)).toEqual(['1+2', '7*8']);
+  await shot('m1-typed-on-the-cross', 'viewport');
+  // The cross that is reached on purpose deletes with Enter.
+  await field(panel, 2).focus();
+  await page.keyboard.press('Tab');
+  await expect(cross(2)).toBeFocused();
+  await page.keyboard.press('Enter');
+  await expect(panel.locator('.WkRow')).toHaveCount(3);
+  await expect.poll(async () => (await storedTexts(page))?.slice(0, 2)).toEqual(['1+2', expect.stringMatching(/^integral/)]);
+  // Tab in a structure goes to its next place, and after the last the caret is still in the row: Enter there deletes nothing.
+  await field(panel, 3).focus();
+  for (const typed of ['integral', '0', '2', 'x']) {
+    await page.keyboard.type(typed);
+    if (typed !== 'integral') await page.keyboard.press('Tab');
+    await expect(field(panel, 3)).toBeFocused();
+  }
+  await page.keyboard.press('Enter');
+  await expect(panel.locator('.WkRow')).toHaveCount(4);
+  await expect.poll(async () => (await storedTexts(page))?.slice(0, 3)).toEqual(['1+2', expect.stringMatching(/^integral/), 'integral(x,0,2)']);
+  // Letters on a button of the panel are the panel's too.
+  await button(panel, words.closeCalculator).focus();
+  await page.keyboard.type('nk1');
+  await expect(panel).toBeVisible();
+  expect(await heard()).toEqual([]);
+  // A function key is the frame's, as before: F6 goes on to the next region.
+  await page.keyboard.press('F6');
+  await expect(panel.locator(':focus')).toHaveCount(0);
+  await expect(panel).toBeVisible();
+
+  // No strip under the calculator: it ends at the panel's lower edge, with the grip in its corner.
+  await field(panel, 1).focus();
+  await expect(panel.locator('.CalcPanel__foot')).toHaveCount(0);
+  const grip = button(panel, words.resizePanel);
+  const [gripBox, body, list] = [await box(grip), await box(panel.locator('.CalcPanel__body')), await box(panel.locator('.Wk__list'))];
+  expect(Math.abs(list.y + list.height - (body.y + body.height))).toBeLessThanOrEqual(1);
+  expectInside(gripBox, list);
+  expect(body.x + body.width - (gripBox.x + gripBox.width)).toBeLessThanOrEqual(4);
+  expect(body.y + body.height - (gripBox.y + gripBox.height)).toBeLessThanOrEqual(4);
+  await shot('look2-grip-in-the-corner', 'viewport');
+  // The cross of the row with the caret is never under it, however many rows there are.
+  await field(panel, 3).focus();
+  for (let index = 0; index < 12; index += 1) {
+    await page.keyboard.press('End');
+    await page.keyboard.press('Enter');
+    await page.keyboard.type(`${index}+1`);
+  }
+  const last = await panel.locator('.WkRow').count();
+  const [crossBox, gripNow] = [await box(cross(last)), await box(grip)];
+  expect(crossBox.y + crossBox.height).toBeLessThanOrEqual(gripNow.y + 1);
+  await shot('look2-last-row-above-the-grip', 'viewport');
+  // With its keys open the grip lies over them, and still in the panel.
+  await panel.locator('.WkBar [data-part="keypad"]').click();
+  const [pad, over] = [await box(panel.locator('.Wk__pad')), await box(grip)];
+  expect(over.y + over.height).toBeLessThanOrEqual(pad.y + 1);
+  expectInside(over, await box(panel));
+});
+
 test('the five-minute notice leaves the panel inside the band, and expiry closes it and stops every key reaching it', async ({ page, appUrl, shot }) => {
   await page.clock.install();
   await open(page, appUrl);

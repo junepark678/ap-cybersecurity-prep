@@ -208,4 +208,12 @@ class ContractTest {
     nav.leave()
     assertEquals(Place.Skill("sat-rw-boundaries"), nav.top)
   }
+
+  @Test
+  fun `a program has a short name for the launcher, and one that was kept before it had one has its title there`() {
+    val told = wire.decodeFromString(PracticePart.Due.serializer(), """{"id":"sat-rw","title":"Reading and Writing","short":"Reading","due":2}""")
+    assertEquals("Reading", told.short)
+    val kept = wire.decodeFromString(PracticePart.Due.serializer(), """{"id":"sat-rw","title":"Reading and Writing","due":2}""")
+    assertEquals("Reading and Writing", kept.short)
+  }
 }

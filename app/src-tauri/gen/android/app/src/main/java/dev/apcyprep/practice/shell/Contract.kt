@@ -63,7 +63,8 @@ data class PracticePart(
   data class Today(val answers: Int, val right: Int)
 
   @Serializable
-  data class Due(val id: String, val title: String, val due: Int)
+  /** `short`: the name under a shortcut of the launcher. What the app kept before it had one has the title there. */
+  data class Due(val id: String, val title: String, val due: Int, val short: String = title)
 }
 
 @Serializable

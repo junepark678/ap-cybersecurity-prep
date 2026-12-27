@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'preact/hooks';
 import { Icon } from '../../components';
 import { wt } from '../../text/calculator-workspace';
-import { HOLD_MS, PAD, REPEAT_MS, type PadKey, type PadPage } from './pad-keys';
+import { HOLD_MS, padOf, REPEAT_MS, type PadKey, type PadPage } from './pad-keys';
 
 export interface PadProps {
   readonly page: PadPage;
@@ -10,6 +10,8 @@ export interface PadProps {
   readonly onPress: (press: string, held?: boolean) => void;
   /** A tick under the finger: `key` as a key goes down, `hold` as a held key gives its relative. The phone's haptics. */
   readonly onTick?: (kind: 'key' | 'hold') => void;
+  /** The keys have a desktop's room: the numbers have a ninth key to a row. */
+  readonly wide?: boolean;
 }
 
 /** A face as drawn: `^` raises the letters and digits after it. */
@@ -18,6 +20,8 @@ function Face({ face }: { face: string }) {
   return <span class="WkKey__text">{parts.map((part, index) => part.startsWith('^') ? <sup key={index} class="WkKey__raised">{part.slice(1)}</sup> : part)}</span>;
 }
 
+/** A word of four letters is set smaller where the keys are a phone's. */
+const LONG = /^[a-z]{4,}$/;
 const nameOf = (key: { name: PadKey['name']; nameValues?: Record<string, string> }): string => wt(key.name, key.nameValues);
 
 /** What one press of a pointer on a key is doing. */
@@ -34,7 +38,7 @@ interface Press {
  * leaves it; one that deletes or moves acts as it goes down and goes on while held; a long press gives the near
  * relative, shown over the key. The keys never take the focus, so the caret stays where it is typed.
  */
-export function Pad({ page, onPage, onPress, onTick }: PadProps) {
+export function Pad({ page, onPage, onPress, onTick, wide = false }: PadProps) {
   const press = useRef<Press | null>(null);
   const [down, setDown] = useState<string | null>(null);
   const [held, setHeld] = useState<string | null>(null);
@@ -95,8 +99,8 @@ export function Pad({ page, onPage, onPress, onTick }: PadProps) {
   };
 
   return <div class="WkPad" data-page={page} role="group" aria-label={wt('keypad')} onMouseDown={event => event.preventDefault()}>
-    {PAD[page].map((row, index) => <div key={index} class="WkPad__row">
-      {row.map(key => <button key={key.id} type="button" tabIndex={-1} class={`WkKey WkKey--${key.tone}`} data-key={key.id}
+    {padOf(page, wide).map((row, index) => <div key={index} class="WkPad__row">
+      {row.map(key => <button key={key.id} type="button" tabIndex={-1} class={`WkKey WkKey--${key.tone}`} data-key={key.id} data-long={LONG.test(key.face ?? '') ? '' : undefined}
         data-down={down === key.id ? '' : undefined} aria-label={nameOf(key)} aria-pressed={key.page ? key.page === page : undefined}
         onPointerDown={event => begin(key, event)}
         onPointerUp={event => {
@@ -110,7 +114,7 @@ export function Pad({ page, onPage, onPress, onTick }: PadProps) {
         onClick={event => { if (event.detail === 0) act(key); }}>
         <span class="WkKey__face">
           {key.icon ? <Icon icon={key.icon} class="WkKey__icon" /> : <Face face={key.face ?? ''} />}
-          {key.held && !key.held.plain ? <span class="WkKey__more" aria-hidden="true"><Face face={key.held.face} /></span> : null}
+          {key.held && !key.held.plain ? <span class="WkKey__more" aria-hidden="true"><Face face={key.held.mark ?? key.held.face} /></span> : null}
         </span>
         {held === key.id && key.held ? <span class="WkKey__held" aria-hidden="true"><Face face={key.held.face} /></span> : null}
       </button>)}

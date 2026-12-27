@@ -15,3 +15,6 @@ export interface QuestionCalculator {
 
 /** Null where there is no calculator at all. */
 export const QuestionTool = createContext<QuestionCalculator | null>(null);
+
+/** The key that opens and closes it, where no letter is typed. */
+export const CALCULATOR_KEY = 'k';

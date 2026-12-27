@@ -1,10 +1,10 @@
 import { useState } from 'preact/hooks';
 import { homeView, type Viewport } from '../graph';
-import { formatNumber } from '../plot/numbers';
 import { viewportProblem } from '../plot/viewport';
 import { wt } from '../../text/calculator-workspace';
 import type { Angle } from '../types';
 import { Cell, type Typing } from './Cell';
+import { edgeText } from './numbers';
 import { cellNumber } from './reading';
 import { PART } from './parts';
 
@@ -14,9 +14,8 @@ export interface MainMenuProps {
   /** The view of the graph, or null where nothing is drawn: its edges are then not shown. */
   readonly view: { readonly now: Viewport | null; readonly size: { readonly width: number; readonly height: number } } | null;
   readonly onView: (view: Viewport) => void;
-  /** Whether the keypad is open, or null where it is always there (a phone). */
-  readonly keypad: boolean | null;
-  readonly onKeypad: (open: boolean) => void;
+  /** Shows what is drawn: the points of the curves and the tables. */
+  readonly onFit: () => void;
   readonly canClear: boolean;
   readonly onClear: () => void;
   readonly systemKeyboard: boolean;
@@ -27,14 +26,11 @@ const EDGES = ['xMin', 'xMax', 'yMin', 'yMax'] as const;
 type Edge = typeof EDGES[number];
 const EDGE_WORD = { xMin: 'xFrom', xMax: 'xTo', yMin: 'yFrom', yMax: 'yTo' } as const;
 
-/** An edge as it is typed back: six digits, plain text. */
-const edgeText = (value: number): string => formatNumber(value, 6);
-
 /**
- * The one small menu (#717): degrees or radians, the edges of the view, the keypad on a desktop, and Clear. Nothing in
- * it is explained; an edge that cannot be used is marked and changes nothing.
+ * The one small menu (#717): degrees or radians, the edges of the view and the view that shows what is drawn, and
+ * Clear. Nothing in it is explained; an edge that cannot be used is marked and changes nothing.
  */
-export function MainMenu({ angle, onAngle, view, onView, keypad, onKeypad, canClear, onClear, systemKeyboard, onTyping }: MainMenuProps) {
+export function MainMenu({ angle, onAngle, view, onView, onFit, canClear, onClear, systemKeyboard, onTyping }: MainMenuProps) {
   const shown = view ? view.now ?? homeView(view.size) : null;
   const [typed, setTyped] = useState<Record<Edge, string> | null>(null);
   const texts = typed ?? (shown ? { xMin: edgeText(shown.xMin), xMax: edgeText(shown.xMax), yMin: edgeText(shown.yMin), yMax: edgeText(shown.yMax) } : null);
@@ -59,9 +55,7 @@ export function MainMenu({ angle, onAngle, view, onView, keypad, onKeypad, canCl
       <span class="WkMenu__axis" aria-hidden="true">{wt('xAxis')}</span>{cell('xMin')}<span class="WkMenu__to" aria-hidden="true">{wt('to')}</span>{cell('xMax')}
       <span class="WkMenu__axis" aria-hidden="true">{wt('yAxis')}</span>{cell('yMin')}<span class="WkMenu__to" aria-hidden="true">{wt('to')}</span>{cell('yMax')}
     </div> : null}
-    {keypad === null ? null : <button type="button" class="WkMenu__line" role="switch" aria-checked={keypad} data-part={PART.keypad} onClick={() => onKeypad(!keypad)}>
-      <span>{wt('keypad')}</span><span class="WkToggle" aria-hidden="true" />
-    </button>}
+    {texts ? <button type="button" class="WkMenu__line" data-part={PART.zoom} onClick={onFit}>{wt('zoomFit')}</button> : null}
     <button type="button" class="WkMenu__line WkMenu__line--clear" data-part={PART.clear} aria-disabled={canClear ? undefined : 'true'}
       onClick={() => { if (canClear) onClear(); }}>{wt('clear')}</button>
   </div>;

@@ -13,12 +13,16 @@ import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -151,36 +155,46 @@ fun SkillsPage(shell: Shell) {
     if (part == null) return@TabPage
     val shown = remember(part, query, program) { part.units.filter { program == null || it.program == program }.mapNotNull { it.matching(query) } }
     val scale = LocalConfiguration.current.fontScale
-    // As `GridCells.Adaptive` counts them: whether tiles stand side by side, and so have to be even.
-    val beside = (LocalConfiguration.current.screenWidthDp.dp - EDGE * 2 + GAP) / ((TILE_DP * scale).dp + GAP) >= 2f
-    LazyVerticalGrid(
-      columns = GridCells.Adaptive((TILE_DP * scale).dp), state = grid, modifier = Modifier.fillMaxSize().padding(padding),
-      contentPadding = PaddingValues(start = EDGE, end = EDGE, bottom = 24.dp),
-      horizontalArrangement = Arrangement.spacedBy(GAP), verticalArrangement = Arrangement.spacedBy(GAP),
-    ) {
-      val standing = if (selecting) 0 else selected.size
-      if (part.programs.size > 1 || standing > 0) item(key = "programs", span = { GridItemSpan(maxLineSpan) }, contentType = "programs") {
-        Programs(part, program, standing, onAll = { choose(emptySet()) }) { program = it }
-      }
-      if (shown.isEmpty()) item(key = "none", span = { GridItemSpan(maxLineSpan) }, contentType = "none") {
-        Text(
-          stringResource(if (query.isBlank()) R.string.nothing_to_ask else R.string.nothing_found), Modifier.fillMaxWidth().padding(top = 32.dp),
-          color = MaterialTheme.colorScheme.onSurfaceVariant, textAlign = TextAlign.Center,
-        )
-      }
-      for (unit in shown) {
-        val open = unit.skills.filter { it.askable }.map { it.id }
-        stickyHeader(key = "unit ${unit.id}", contentType = "unit") {
-          UnitName(unit.title, selecting = selecting, whole = open.isNotEmpty() && selected.containsAll(open), enabled = open.isNotEmpty()) {
-            choose(if (selected.containsAll(open)) selected - open.toSet() else selected + open)
-          }
+    BoxWithConstraints(Modifier.fillMaxSize().padding(padding)) {
+      // As many tiles side by side as are this wide at least, at the size of type that is set. A row of them is one item
+      // of the list, so that its tiles can be as high as the highest of them.
+      val columns = ((maxWidth - EDGE * 2 + GAP) / ((TILE_DP * scale).dp + GAP)).toInt().coerceAtLeast(1)
+      val beside = columns >= 2
+      LazyVerticalGrid(
+        columns = GridCells.Fixed(1), state = grid, modifier = Modifier.fillMaxSize(),
+        contentPadding = PaddingValues(start = EDGE, end = EDGE, bottom = 24.dp),
+        verticalArrangement = Arrangement.spacedBy(GAP),
+      ) {
+        val standing = if (selecting) 0 else selected.size
+        if (part.programs.size > 1 || standing > 0) item(key = "programs", span = { GridItemSpan(maxLineSpan) }, contentType = "programs") {
+          Programs(part, program, standing, onAll = { choose(emptySet()) }) { program = it }
         }
-        items(unit.skills, key = { it.id }, contentType = { "tile" }) { tile ->
-          Tile(
-            tile, on = tile.id in selected, selecting = selecting, lines = if (beside) 2 else 1,
-            onOpen = { shell.nav.go(Place.Skill(tile.id)) },
-            onSelect = { if (tile.askable) choose(if (tile.id in selected) selected - tile.id else selected + tile.id) },
+        if (shown.isEmpty()) item(key = "none", span = { GridItemSpan(maxLineSpan) }, contentType = "none") {
+          Text(
+            stringResource(if (query.isBlank()) R.string.nothing_to_ask else R.string.nothing_found), Modifier.fillMaxWidth().padding(top = 32.dp),
+            color = MaterialTheme.colorScheme.onSurfaceVariant, textAlign = TextAlign.Center,
           )
+        }
+        for (unit in shown) {
+          val open = unit.skills.filter { it.askable }.map { it.id }
+          stickyHeader(key = "unit ${unit.id}", contentType = "unit") {
+            UnitName(unit.title, selecting = selecting, whole = open.isNotEmpty() && selected.containsAll(open), enabled = open.isNotEmpty()) {
+              choose(if (selected.containsAll(open)) selected - open.toSet() else selected + open)
+            }
+          }
+          items(unit.skills.chunked(columns), key = { it.first().id }, contentType = { "tiles" }) { row ->
+            // As high as the one of them that needs most: a name of three lines beside one of two makes both that high,
+            // and no other row.
+            Row(Modifier.fillMaxWidth().height(IntrinsicSize.Min), horizontalArrangement = Arrangement.spacedBy(GAP)) {
+              for (tile in row) Tile(
+                tile, Modifier.weight(1f).fillMaxHeight(), on = tile.id in selected, selecting = selecting, lines = if (beside) 2 else 1,
+                onOpen = { shell.nav.go(Place.Skill(tile.id)) },
+                onSelect = { if (tile.askable) choose(if (tile.id in selected) selected - tile.id else selected + tile.id) },
+              )
+              // The last row of a unit keeps the width of its tiles.
+              repeat(columns - row.size) { Spacer(Modifier.weight(1f)) }
+            }
+          }
         }
       }
     }
@@ -318,7 +332,7 @@ private fun UnitName(title: String, selecting: Boolean, whole: Boolean, enabled:
  */
 @OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
-private fun Tile(tile: SkillsPart.Tile, on: Boolean, selecting: Boolean, lines: Int, onOpen: () -> Unit, onSelect: () -> Unit) {
+private fun Tile(tile: SkillsPart.Tile, modifier: Modifier, on: Boolean, selecting: Boolean, lines: Int, onOpen: () -> Unit, onSelect: () -> Unit) {
   val colours = MaterialTheme.colorScheme
   // From as it is (0) to selected (1). The corners, the fill and the line follow it where they are drawn, so that
   // nothing is composed again while it moves, and a tile costs one animation.
@@ -330,7 +344,7 @@ private fun Tile(tile: SkillsPart.Tile, on: Boolean, selecting: Boolean, lines: 
     tile.title, tile.band.words(), if (tile.due) stringResource(R.string.due_now) else null, if (tile.star) stringResource(R.string.starred) else null,
   ).joinToString(", ")
   Column(
-    Modifier.fillMaxWidth().heightIn(min = 84.dp)
+    modifier.heightIn(min = 84.dp)
       .graphicsLayer {
         // While taps select, one that has no question to ask stands back.
         alpha = if (selecting && !tile.askable) 0.38f else 1f
@@ -354,7 +368,7 @@ private fun Tile(tile: SkillsPart.Tile, on: Boolean, selecting: Boolean, lines: 
       // says that instead.
       .semantics { if (selecting && !tile.askable) disabled() else if (selecting || on) selected = on }
       .padding(12.dp),
-    verticalArrangement = Arrangement.SpaceBetween,
+    // From the top: in a row that a longer name has made higher, the names begin on one line.
   ) {
     Row(Modifier.clearAndSetSemantics {}, verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
       StrengthMark(tile.band, size = 20.dp)
@@ -374,8 +388,9 @@ private fun Tile(tile: SkillsPart.Tile, on: Boolean, selecting: Boolean, lines: 
     Text(
       tile.title, Modifier.padding(top = 10.dp).semantics { contentDescription = said },
       style = MaterialTheme.typography.titleSmall, color = if (on) colours.onPrimaryContainer else colours.onSurface,
-      // Beside another tile, the room of two lines also for a name of one, at the size of type that is set: the tiles
-      // of a row are even. A tile alone in its row is as high as its name.
+      // Beside another tile, the room of two lines also for a name of one, at the size of type that is set. A name of
+      // three lines makes its row higher, and the row sees to it that its tiles are even. A tile alone in its row is
+      // as high as its name.
       minLines = lines, maxLines = 3, overflow = TextOverflow.Ellipsis,
     )
   }

@@ -3,6 +3,7 @@ import type { PlotEntry } from '../plot/jobs';
 import type { RelationShape } from '../plot/relation';
 import type { Viewport } from '../plot/viewport';
 import { curveLook } from './colours';
+import { linesOf } from './hit';
 import { axisTicks, type AxisTicks } from './ticks';
 import type { GraphTheme } from './types';
 
@@ -28,12 +29,14 @@ const mix = (a: Rgb, b: Rgb, share: number): Rgb => [a[0] + (b[0] - a[0]) * shar
 
 export interface SceneRow { readonly entry: PlotEntry; readonly colour: number; readonly chosen: boolean }
 export interface SceneTable { readonly points: readonly Point[]; readonly colour: number; readonly chosen: boolean }
-/** A point of the chosen curve. */
-export interface SceneDot { readonly x: number; readonly y: number; readonly colour: number; readonly open: boolean }
-/** Coordinates beside a point. `lift`: under a finger, so the words go well above it. */
-export interface SceneLabel { readonly x: number; readonly y: number; readonly text: string; readonly lift?: boolean }
-export interface SceneTrace extends SceneLabel { readonly colour: number }
-export interface SceneNote { readonly text: string; readonly colour: number }
+/** A point of the chosen curve, or a hole of any (`hollow`: a ring). */
+export interface SceneDot { readonly x: number; readonly y: number; readonly colour: number; readonly open: boolean; readonly hollow?: boolean }
+/** Coordinates beside a point. `lift`: under a finger, so the words go well above it. `key` comes back from `paint` when the label has no place. */
+export interface SceneLabel { readonly x: number; readonly y: number; readonly text: string; readonly lift?: boolean; readonly key?: string }
+/** `hollow`: the curve has no value there. */
+export interface SceneTrace extends SceneLabel { readonly colour: number; readonly hollow?: boolean }
+/** A few words at the top left; with a colour, about that row. */
+export interface SceneNote { readonly text: string; readonly colour: number | null }
 
 export interface Scene {
   readonly width: number;
@@ -52,6 +55,7 @@ export interface Scene {
   readonly rows: readonly SceneRow[];
   readonly tables: readonly SceneTable[];
   readonly dots: readonly SceneDot[];
+  /** The newest first. */
   readonly labels: readonly SceneLabel[];
   readonly trace: SceneTrace | null;
   readonly notes: readonly SceneNote[];
@@ -92,8 +96,11 @@ function crisp(at: number, width: number, dpr: number): number {
   return (Math.round(at * dpr - wide / 2) + wide / 2) / dpr;
 }
 
-/** Paints the whole graph. `dpr` is device pixels a CSS pixel; the canvas is `width * dpr` by `height * dpr`. */
-export function paint(ctx: CanvasRenderingContext2D, scene: Scene, dpr: number): void {
+/**
+ * Paints the whole graph. `dpr` is device pixels a CSS pixel; the canvas is `width * dpr` by `height * dpr`. Returns the
+ * keys of the labels that have no place any more (`placeLabels`).
+ */
+export function paint(ctx: CanvasRenderingContext2D, scene: Scene, dpr: number): string[] {
   const { width, height, view, page, ink } = scene;
   const strong = scene.contrast !== 'normal';
   const frame: Frame = {
@@ -117,10 +124,7 @@ export function paint(ctx: CanvasRenderingContext2D, scene: Scene, dpr: number):
   grid(frame, xAxis, yAxis);
   ctx.lineJoin = 'round';
   ctx.lineCap = 'butt';
-  for (const row of scene.rows) {
-    const shape = row.entry.relation;
-    if (shape?.region && shape.fills.length && !shape.coarse) region(frame, shape, row.colour);
-  }
+  regions(frame);
   // The chosen curve last, over the others.
   for (const row of [...scene.rows].sort((a, b) => Number(a.chosen) - Number(b.chosen))) curve(frame, row);
   // The numbers over the curves, each in a halo of the page's colour: a curve through the origin leaves its 0 to read.
@@ -134,9 +138,9 @@ export function paint(ctx: CanvasRenderingContext2D, scene: Scene, dpr: number):
     for (const point of table.points) disc(frame, point.x, point.y, table.chosen ? 5 : 4, frame.colourOf(table.colour), true);
   }
   notes(frame);
-  for (const dot of scene.dots) disc(frame, dot.x, dot.y, dot.open ? 5.5 : 4.5, frame.colourOf(dot.colour), true);
-  if (scene.trace) disc(frame, scene.trace.x, scene.trace.y, 6.5, frame.colourOf(scene.trace.colour), true);
-  labels(frame);
+  for (const dot of scene.dots) disc(frame, dot.x, dot.y, dot.open ? 5.5 : 4.5, frame.colourOf(dot.colour), true, dot.hollow);
+  if (scene.trace) disc(frame, scene.trace.x, scene.trace.y, 6.5, frame.colourOf(scene.trace.colour), true, scene.trace.hollow);
+  return labels(frame);
 }
 
 /** The x axis, with fewer lines when their numbers would run into each other (1000.0005 beside 1000.001). */
@@ -169,7 +173,8 @@ function grid(frame: Frame, xAxis: AxisTicks, yAxis: AxisTicks): void {
 
 /**
  * The numbers of both axes, beside their axis; when an axis is out of sight they stand at the edge it left by. Zero is
- * written once, at the origin.
+ * written once, at the origin. A number a curve passes through stands a little aside, where none does (#720): under its
+ * grid line or over it, right of its tick or left of it; with no such place it is left out.
  */
 function numbers(frame: Frame, xAxis: AxisTicks, yAxis: AxisTicks): void {
   const { ctx, scene, px, py, inks } = frame;
@@ -180,37 +185,58 @@ function numbers(frame: Frame, xAxis: AxisTicks, yAxis: AxisTicks): void {
   ctx.lineWidth = 3;
   ctx.strokeStyle = inks.page;
   ctx.fillStyle = inks.number;
-  const write = (text: string, x: number, y: number): void => {
-    ctx.strokeText(text, x, y);
-    ctx.fillText(text, x, y);
-  };
-  // Under the x axis, held inside the picture.
-  const row = clamp(py(0) + 7, 4, height - type - 4);
   ctx.textBaseline = 'top';
-  ctx.textAlign = 'center';
-  for (const tick of xAxis.ticks) {
-    if (tick.value === 0 && xIn) continue;
-    const half = ctx.measureText(tick.label).width / 2;
-    const at = px(tick.value);
-    if (at - half < 2 || at + half > width - 2) continue;
-    write(tick.label, at, row);
-  }
-  // Left of the y axis, held inside the picture.
+  ctx.textAlign = 'left';
+  // Under the x axis and left of the y axis, held inside the picture.
+  const row = clamp(py(0) + 7, 4, height - type - 4);
   const widest = Math.max(0, ...yAxis.ticks.map(tick => ctx.measureText(tick.label).width));
   const column = clamp(px(0) - 6, widest + 4, width - 4);
-  ctx.textBaseline = 'middle';
-  ctx.textAlign = 'right';
+  // The stretches of line near where the numbers stand, in pixels: four numbers each.
+  const close: number[] = [];
+  const sx = width / (view.xMax - view.xMin), sy = height / (view.yMax - view.yMin);
+  for (const { entry } of scene.rows) {
+    for (const piece of linesOf(entry)) {
+      let ax = (piece[0]! - view.xMin) * sx, ay = (view.yMax - piece[1]!) * sy;
+      for (let at = 2; at < piece.length; at += 2) {
+        const bx = (piece[at]! - view.xMin) * sx, by = (view.yMax - piece[at + 1]!) * sy;
+        if ((Math.max(ax, bx) > column - widest - 4 && Math.min(ax, bx) < column + 4) || (Math.max(ay, by) > row - 4 && Math.min(ay, by) < row + type + 4)) close.push(ax, ay, bx, by);
+        ax = bx;
+        ay = by;
+      }
+    }
+  }
+  /** Writes `text` at the first of the places (left, top) that no line passes through. A number whose own place is cut by the edge is left out. */
+  const write = (text: string, wide: number, places: readonly (readonly [number, number])[]): void => {
+    for (const [left, top] of places) {
+      if (left < 2 || left + wide > width - 2 || top < 2 || top + type > height - 2) {
+        if (left === places[0]![0] && top === places[0]![1]) return;
+        continue;
+      }
+      let clear = true;
+      for (let at = 0; clear && at < close.length; at += 4) {
+        clear = !cut(close[at]!, close[at + 1]!, close[at + 2]!, close[at + 3]!, left - 3, top - 2, left + wide + 3, top + type + 1);
+      }
+      if (!clear) continue;
+      ctx.strokeText(text, left, top);
+      ctx.fillText(text, left, top);
+      return;
+    }
+  };
+  for (const tick of xAxis.ticks) {
+    if (tick.value === 0 && xIn) continue;
+    const wide = ctx.measureText(tick.label).width;
+    const at = px(tick.value);
+    write(tick.label, wide, [[at - wide / 2, row], [at + 5, row], [at - 5 - wide, row]]);
+  }
   for (const tick of yAxis.ticks) {
     if (tick.value === 0 && yIn) continue;
-    const at = py(tick.value);
-    // Not over the numbers of the x axis, and not cut by the edge.
-    if (at < type / 2 + 2 || at > height - type / 2 - 2 || Math.abs(at - (row + type / 2)) < type) continue;
-    write(tick.label, column, at);
+    const at = py(tick.value) - type / 2;
+    // Not over the numbers of the x axis.
+    if (Math.abs(at - row) < type) continue;
+    const left = column - ctx.measureText(tick.label).width;
+    write(tick.label, column - left, [[left, at], [left, at + type / 2 + 5], [left, at - type / 2 - 5]]);
   }
-  if (xIn && yIn && row === py(0) + 7 && column === px(0) - 6) {
-    ctx.textBaseline = 'top';
-    write('0', column, row);
-  }
+  if (xIn && yIn && row === py(0) + 7 && column === px(0) - 6) write('0', 0, [[column - ctx.measureText('0').width, row]]);
 }
 
 /** Lines are cut this far outside the picture, in pixels: a dashed line is not dashed along what nobody sees. */
@@ -330,29 +356,69 @@ function curve(frame: Frame, row: SceneRow): void {
   ctx.setLineDash([]);
 }
 
-/** A shaded region: a light wash of the row's colour and hatching in the row's own direction, so that two regions cross where they overlap. */
-function region(frame: Frame, shape: RelationShape, colour: number): void {
-  const { ctx, scene, px, py } = frame;
-  const { width, height } = scene;
-  const plain = scene.contrast === 'normal';
-  ctx.save();
+/** The outline of everything a relation shades, as the path of the context. */
+function outline(frame: Frame, shape: RelationShape): void {
+  const { ctx, px, py } = frame;
   ctx.beginPath();
   for (const polygon of shape.fills) {
     ctx.moveTo(px(polygon[0]!), py(polygon[1]!));
     for (let at = 2; at < polygon.length; at += 2) ctx.lineTo(px(polygon[at]!), py(polygon[at + 1]!));
     ctx.closePath();
   }
-  ctx.clip();
-  ctx.fillStyle = frame.colourOf(colour);
-  if (plain) {
-    ctx.globalAlpha = scene.theme === 'dark' ? 0.16 : 0.11;
-    ctx.fillRect(0, 0, width, height);
+}
+
+/**
+ * The shaded regions (#720). One region: a clean tint of its colour. Several: each hardly tinted, and the place where all
+ * of them hold in a clear, stronger tint of all their colours. With more contrast and in forced colours there is no tint:
+ * each region is hatched in its row's own direction, so that two regions cross where they overlap.
+ */
+function regions(frame: Frame): void {
+  const { ctx, scene } = frame;
+  const { width, height } = scene;
+  const shaded = scene.rows.filter(({ entry }) => entry.relation?.region && entry.relation.fills.length && !entry.relation.coarse);
+  const dark = scene.theme === 'dark';
+  const wash = (alpha: number): void => {
+    for (const row of shaded) {
+      ctx.fillStyle = frame.colourOf(row.colour);
+      ctx.globalAlpha = alpha;
+      ctx.fillRect(0, 0, width, height);
+    }
+  };
+  if (scene.contrast !== 'normal') {
+    for (const row of shaded) hatch(frame, row.entry.relation!, row.colour);
+    return;
   }
+  for (const row of shaded) {
+    ctx.save();
+    outline(frame, row.entry.relation!);
+    ctx.fillStyle = frame.colourOf(row.colour);
+    ctx.globalAlpha = shaded.length > 1 ? (dark ? 0.07 : 0.05) : dark ? 0.22 : 0.15;
+    ctx.fill();
+    ctx.restore();
+  }
+  if (shaded.length < 2) return;
+  ctx.save();
+  for (const row of shaded) {
+    outline(frame, row.entry.relation!);
+    ctx.clip();
+  }
+  // Every colour once, so thin that together they are as strong as one region alone and a half.
+  wash(1 - (1 - (dark ? 0.34 : 0.25)) ** (1 / shaded.length));
+  ctx.restore();
+}
+
+/** The hatching of one region, for more contrast: lines in the row's own direction. */
+function hatch(frame: Frame, shape: RelationShape, colour: number): void {
+  const { ctx, scene } = frame;
+  const { width, height } = scene;
+  ctx.save();
+  outline(frame, shape);
+  ctx.clip();
   const radians = HATCH[((colour % HATCH.length) + HATCH.length) % HATCH.length]! * Math.PI / 180;
   const along = { x: Math.cos(radians), y: -Math.sin(radians) };
   const across = { x: -along.y, y: along.x };
   const reach = Math.hypot(width, height) / 2 + 12;
-  ctx.globalAlpha = plain ? 0.32 : 0.9;
+  ctx.globalAlpha = 0.9;
   ctx.strokeStyle = frame.colourOf(colour);
   ctx.lineWidth = 1;
   ctx.beginPath();
@@ -408,20 +474,23 @@ function notes(frame: Frame): void {
   let top = 10;
   for (const note of scene.notes.slice(0, 4)) {
     const wide = ctx.measureText(note.text).width;
+    const left = note.colour === null ? 12 : 40;
     ctx.fillStyle = inks.page;
     ctx.globalAlpha = 0.9;
-    ctx.fillRect(8, top - 2, wide + 40, scene.type + 8);
+    ctx.fillRect(8, top - 2, wide + left, scene.type + 8);
     ctx.globalAlpha = 1;
-    ctx.strokeStyle = frame.colourOf(note.colour);
-    ctx.lineWidth = LINE.curve;
-    ctx.setLineDash([...curveLook(note.colour, scene.theme, scene.contrast !== 'normal').dash]);
-    ctx.beginPath();
-    ctx.moveTo(12, top + scene.type / 2 + 2);
-    ctx.lineTo(34, top + scene.type / 2 + 2);
-    ctx.stroke();
-    ctx.setLineDash([]);
+    if (note.colour !== null) {
+      ctx.strokeStyle = frame.colourOf(note.colour);
+      ctx.lineWidth = LINE.curve;
+      ctx.setLineDash([...curveLook(note.colour, scene.theme, scene.contrast !== 'normal').dash]);
+      ctx.beginPath();
+      ctx.moveTo(12, top + scene.type / 2 + 2);
+      ctx.lineTo(34, top + scene.type / 2 + 2);
+      ctx.stroke();
+      ctx.setLineDash([]);
+    }
     ctx.fillStyle = inks.number;
-    ctx.fillText(note.text, 40, top + scene.type / 2 + 2);
+    ctx.fillText(note.text, left, top + scene.type / 2 + 2);
     top += scene.type + 12;
   }
 }
@@ -431,64 +500,68 @@ interface Box { readonly left: number; readonly top: number; readonly width: num
 const overlap = (a: Box, b: Box): number =>
   Math.max(0, Math.min(a.left + a.width, b.left + b.width) - Math.max(a.left, b.left)) * Math.max(0, Math.min(a.top + a.height, b.top + b.height) - Math.max(a.top, b.top));
 
+/** How far a place is from a box; nothing inside it. */
+const away = (box: Box, x: number, y: number): number => Math.hypot(Math.max(box.left - x, 0, x - box.left - box.width), Math.max(box.top - y, 0, y - box.top - box.height));
+
+interface Item { readonly x: number; readonly y: number; readonly width: number; readonly height: number; readonly lift?: boolean }
+
 /**
- * Where the labels go: beside their points, inside the picture, and never on each other. Each label tries the places
- * around its point in turn and takes the one that covers least of the dots of the picture; when a label that is there
- * already is in the way of all of them, it looks further up and down, and when the picture is full it is left out.
- * Exported for its test.
+ * Where the labels go (#720): each beside its own point, inside the picture, never on another label, and only where its own
+ * dot is the nearest of all `dots` to it, so that nobody reads it for a neighbour's. The first item is the newest and takes
+ * its place first; a later one that has no such place is left out (null). The first, with nothing else to give way to it,
+ * takes the place that is least near a neighbour. A label under a finger (`lift`) stands well above it instead, wherever
+ * that is free. Undefined for a point that is out of the picture. Exported for its test.
  */
 export function placeLabels(
-  items: readonly { readonly x: number; readonly y: number; readonly width: number; readonly height: number; readonly lift?: boolean }[], width: number, height: number,
-  dots: readonly { readonly x: number; readonly y: number }[] = []
-): (Box | null)[] {
+  items: readonly Item[], width: number, height: number, dots: readonly { readonly x: number; readonly y: number }[] = []
+): (Box | null | undefined)[] {
   const placed: Box[] = [];
-  return items.map(item => {
-    if (item.x < 0 || item.x > width || item.y < 0 || item.y > height) return null;
-    const near = 10, far = item.lift ? 44 : near;
+  return items.map((item, index) => {
+    if (item.x < 0 || item.x > width || item.y < 0 || item.y > height) return undefined;
+    const near = 10, far = 44, wide = item.width, tall = item.height;
     const spots: (readonly [number, number])[] = item.lift
-      ? [[-item.width / 2, -far - item.height], [far, -item.height / 2], [-far - item.width, -item.height / 2], [-item.width / 2, far]]
-      : [[near, -near - item.height], [near, near], [-near - item.width, -near - item.height], [-near - item.width, near], [-item.width / 2, -near - item.height - 4], [-item.width / 2, near + 4]];
-    // The point itself counts as taken, so that a label pushed in from the edge does not land on its own dot; the
-    // other dots of the picture stay in sight where there is a choice.
-    const marks: Box[] = [{ left: item.x - 7, top: item.y - 7, width: 14, height: 14 }];
-    for (const dot of dots) if (Math.abs(dot.x - item.x) > 1 || Math.abs(dot.y - item.y) > 1) marks.push({ left: dot.x - 6, top: dot.y - 6, width: 12, height: 12 });
-    const at = (dx: number, dy: number): Box => ({
-      left: clamp(item.x + dx, 4, Math.max(4, width - item.width - 4)), top: clamp(item.y + dy, 4, Math.max(4, height - item.height - 4)),
-      width: item.width, height: item.height
-    });
-    const free = (box: Box): boolean => placed.every(other => overlap(box, other) === 0);
+      ? [[-wide / 2, -far - tall], [far, -tall / 2], [-far - wide, -tall / 2], [-wide / 2, far]]
+      // The four corners, then above and below it, further left or right, then its two sides.
+      : [[near, -near - tall], [near, near], [-near - wide, -near - tall], [-near - wide, near],
+        ...[0.5, 0.3, 0.7, 0.15, 0.85].flatMap(share => [[-wide * share, -near - tall - 4], [-wide * share, near + 4]] as const),
+        [near + 4, -tall / 2], [-near - 4 - wide, -tall / 2]];
+    const others = dots.filter(dot => Math.abs(dot.x - item.x) > 1 || Math.abs(dot.y - item.y) > 1);
     let best: Box | null = null;
-    let least = Infinity;
+    let most = -Infinity;
     for (const [dx, dy] of spots) {
-      const box = at(dx, dy);
-      if (!free(box)) continue;
-      const covered = marks.reduce((sum, mark) => sum + overlap(box, mark), 0);
-      if (covered < least) { best = box; least = covered; }
-      if (covered === 0) break;
-    }
-    // Further up and down, to the right, to the left and in the middle, until a free place is found.
-    const rise = item.height + 4;
-    for (let step = 1; !best && step * rise < height; step += 1) {
-      for (const dy of [-step * rise - item.height / 2, step * rise - item.height / 2]) {
-        for (const dx of [near, -near - item.width, -item.width / 2]) {
-          const box = at(dx, dy);
-          if (!best && free(box) && overlap(box, marks[0]!) === 0) best = box;
-        }
-      }
+      const box: Box = {
+        left: clamp(item.x + dx, 4, Math.max(4, width - wide - 4)), top: clamp(item.y + dy, 4, Math.max(4, height - tall - 4)), width: wide, height: tall
+      };
+      if (placed.some(other => overlap(box, other) > 0)) continue;
+      const own = away(box, item.x, item.y);
+      // How much nearer its own dot is than any other; a label on its own dot is as bad as can be.
+      const clear = own >= 7 ? Math.min(far, ...others.map(dot => away(box, dot.x, dot.y))) - own : -far;
+      if (item.lift ? own >= 30 : clear >= 2) { best = box; break; }
+      if (index === 0 && clear > most) { best = box; most = clear; }
     }
     if (best) placed.push(best);
     return best;
   });
 }
 
-function labels(frame: Frame): void {
+/** Draws the labels and returns the keys of those that have no place among the other labels: they are gone. */
+function labels(frame: Frame): string[] {
   const { ctx, scene, px, py, inks } = frame;
-  const all: SceneLabel[] = [...(scene.trace?.text ? [scene.trace] : []), ...scene.labels];
-  if (!all.length) return;
   ctx.font = `${scene.type}px ${scene.family}`;
   const tall = scene.type + 12;
-  const sized = all.map(label => ({ x: px(label.x), y: py(label.y), width: Math.ceil(ctx.measureText(label.text).width) + 16, height: tall, lift: label.lift }));
-  const boxes = placeLabels(sized, scene.width, scene.height, scene.dots.map(dot => ({ x: px(dot.x), y: py(dot.y) })));
+  const sized = (label: SceneLabel): Item & { readonly label: SceneLabel } =>
+    ({ label, x: px(label.x), y: py(label.y), width: Math.ceil(ctx.measureText(label.text).width) + 16, height: tall, lift: label.lift });
+  // A label whose point is out of the picture waits there; the others must have a place among themselves.
+  let shown = scene.labels.map(sized);
+  const trace = scene.trace?.text ? sized(scene.trace) : null;
+  const dots = [...scene.dots, ...scene.labels, ...(scene.trace ? [scene.trace] : [])].map(dot => ({ x: px(dot.x), y: py(dot.y) }));
+  let boxes = placeLabels(shown, scene.width, scene.height, dots);
+  const gone = shown.filter((_, index) => boxes[index] === null).map(item => item.label.key ?? '');
+  // The traced point's label comes before all of them, and one it leaves no room for is only out of sight meanwhile.
+  if (trace) {
+    shown = [trace, ...shown.filter((_, index) => boxes[index])];
+    boxes = placeLabels(shown, scene.width, scene.height, dots);
+  }
   ctx.textAlign = 'left';
   ctx.textBaseline = 'middle';
   for (const [index, box] of boxes.entries()) {
@@ -503,6 +576,7 @@ function labels(frame: Frame): void {
     ctx.lineWidth = 1;
     ctx.stroke();
     ctx.fillStyle = inks.ink;
-    ctx.fillText(all[index]!.text, box.left + 8, box.top + box.height / 2 + 0.5);
+    ctx.fillText(shown[index]!.label.text, box.left + 8, box.top + box.height / 2 + 0.5);
   }
+  return gone;
 }

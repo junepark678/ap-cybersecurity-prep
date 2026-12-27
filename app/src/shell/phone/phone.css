@@ -96,14 +96,18 @@ html.Phone body { overflow-x: clip; background: none; }
 .PhoneChoice--right .PhoneChoice__mark, .PhoneEntry--right .PhoneChoice__mark { border: 0; background: var(--md-right); color: var(--md-surface); }
 .PhoneChoice--wrong .PhoneChoice__mark, .PhoneEntry--wrong .PhoneChoice__mark { border: 0; background: var(--md-error); color: var(--md-surface); }
 /*
- * A choice that is struck out (#714): a line through it, and its words fainter, still to be read. With Strikeout on,
- * each choice has its button at its end, 40 px to the finger, and "Check" stands under the words: the button's room is
- * always there, so the words break the same before and after a choice is made.
+ * A choice that is struck out (#714) is fainter and still to be read. Its words are struck line by line, as words are,
+ * and its letter is left alone. One that holds a formula, a table or a figure has no line over it, which would lie on
+ * a minus sign or on the bar of a fraction: there the circle of its letter is crossed, and nothing else. With
+ * Strikeout on, each choice has its button at its end, 40 px to the finger, and "Check" stands under the words: the
+ * button's room is always there, so the words break the same before and after a choice is made.
  */
 .PhoneChoice--struck .PhoneChoice__answer { opacity: 0.6; }
-.PhoneChoice--struck .PhoneChoice__answer::after {
-  content: ""; position: absolute; top: calc(50% - 1px); left: -4px; right: 0; height: 2px; border-radius: 1px;
-  background: var(--md-on-surface); pointer-events: none;
+.PhoneChoice--struck .PhoneChoice__text:not(:has(.Math, math, table, figure, img, svg, pre)) { text-decoration: line-through; text-decoration-thickness: max(1.5px, 0.08em); }
+.PhoneChoice--struck .PhoneChoice__answer:has(.PhoneChoice__text :is(.Math, math, table, figure, img, svg, pre)) .PhoneChoice__mark { position: relative; }
+.PhoneChoice--struck .PhoneChoice__answer:has(.PhoneChoice__text :is(.Math, math, table, figure, img, svg, pre)) .PhoneChoice__mark::after {
+  content: ""; position: absolute; top: calc(50% - 1px); left: -4px; right: -4px; height: 2px; border-radius: 1px;
+  background: currentColor; transform: rotate(-45deg); pointer-events: none;
 }
 .PhoneChoices--strike .PhoneChoice { display: grid; grid-template-columns: minmax(0, 1fr) auto; justify-content: stretch; }
 .PhoneChoices--strike .PhoneChoice__check, .PhoneChoices--strike .PhoneChoice__said { grid-column: 1 / -1; }

@@ -2,7 +2,7 @@ import { useImperativeHandle, useLayoutEffect, useMemo, useReducer, useRef } fro
 import { NO_NAMES } from '../names';
 import { draw, keyOf } from './draw';
 import {
-  backspace, caretAt, deleteForward, endOf, extend, insertText, isCaret, leap, move, pressKey, rangeOf, remove, selectAll, startOf, tokenAt, typeChar, vertical,
+  backspace, caretAt, deleteForward, endOf, extend, insertText, isCaret, leap, lineOf, linesOf, move, pressKey, rangeOf, remove, selectAll, startOf, tabbed, tokenAt, typeChar, vertical,
   type Place, type State
 } from './edit';
 import './MathField.css';
@@ -64,8 +64,13 @@ export function MathField(props: MathFieldProps) {
     redraw();
     if (changed) latest.current.onText(model.text);
   }
-  const type = (data: string): void => { for (const c of data) take(typeChar(model.state, c), c); };
-  function paste(data: string): void { if (data.trim()) take(insertText(model.state, data, model.names)); }
+  const type = (data: string): void => { for (const c of data) take(typeChar(model.state, c, model.names), c); };
+  function paste(data: string): void {
+    const [first, ...rest] = latest.current.onLines ? linesOf(data) : [data];
+    if (!first?.trim()) return;
+    take(insertText(model.state, first, model.names));
+    if (rest.length) latest.current.onLines!(rest.map(line => lineOf(line, model.names)));
+  }
 
   /** Where the caret stands on the page, sideways. */
   function caretX(): number {
@@ -134,7 +139,7 @@ export function MathField(props: MathFieldProps) {
     press(key) {
       finger.current = false;
       if (COMMANDS.test(key)) command(key);
-      else take(pressKey(model.state, key), key);
+      else take(pressKey(model.state, key, model.names), key);
     }
   }));
 
@@ -195,6 +200,8 @@ export function MathField(props: MathFieldProps) {
   const onKeyDown = (event: KeyboardEvent) => {
     if (event.isComposing || event.altKey) return;
     const control = event.ctrlKey || event.metaKey;
+    const next = event.key === 'Tab' && !control ? tabbed(model.state, event.shiftKey ? -1 : 1) : null;
+    if (next) { event.preventDefault(); finger.current = false; take(next); return; }
     const key = event.key.toLowerCase();
     const named = !control ? event.key
       : key === 'a' ? 'SelectAll' : key === 'z' ? (event.shiftKey ? 'Redo' : 'Undo') : key === 'y' ? 'Redo' : /^(?:Arrow(?:Left|Right)|Backspace|Delete|Home|End)$/.test(event.key) ? event.key : '';

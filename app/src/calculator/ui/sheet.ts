@@ -35,7 +35,7 @@ export interface Item { readonly kind: 'row' | 'table'; readonly id: string }
 export interface Sheet {
   readonly items: readonly Item[];
   readonly tables: readonly DataTable[];
-  /** A row's or table's colour, where it is not the one its id gives (`defaultColour`). */
+  /** A row's or table's colour, where it is not the one its id gives (`defaultColour`): past the sixth it has a line style. */
   readonly colours: Readonly<Record<string, number>>;
   /** The x's typed into the table of a function's row, by row. */
   readonly values: Readonly<Record<string, readonly string[]>>;
@@ -61,11 +61,24 @@ export function defaultColour(id: string): number {
 
 export const colourOf = (sheet: Sheet, id: string): number => sheet.colours[id] ?? defaultColour(id);
 
-/** The colour fewest of `ids` have, the earliest among equals: what a new row or table takes. */
+/** Colours with their line styles: the six, each plain and with one of the five kinds of dashes (`curveLook`). */
+export const COLOUR_NUMBERS = CURVE_COUNT * CURVE_COUNT;
+
+/**
+ * What a new row or table takes: the colour fewest of `ids` have, the earliest among equals, and of it the first number
+ * that none of them has. So six rows have six plain lines, and the seventh has the first colour again with dashes.
+ */
 export function freeColour(sheet: Sheet, ids: readonly string[]): number {
   const used = new Array<number>(CURVE_COUNT).fill(0);
-  for (const id of ids) used[colourOf(sheet, id)]! += 1;
-  return used.indexOf(Math.min(...used));
+  const taken = new Set<number>();
+  for (const id of ids) {
+    const colour = colourOf(sheet, id);
+    used[colour % CURVE_COUNT]! += 1;
+    taken.add(colour);
+  }
+  const hue = used.indexOf(Math.min(...used));
+  for (let number = hue; number < COLOUR_NUMBERS; number += CURVE_COUNT) if (!taken.has(number)) return number;
+  return hue;
 }
 
 function readTable(entry: Record<string, unknown>, id: string): DataTable | null {
@@ -140,7 +153,7 @@ export function readSheet(state: CalculatorState): Sheet {
   const colours: Record<string, number> = {};
   if (isRecord(own?.colours)) {
     for (const [id, colour] of Object.entries(own.colours)) {
-      if (seen.has(id) && Number.isInteger(colour) && (colour as number) >= 0 && (colour as number) < CURVE_COUNT) colours[id] = colour as number;
+      if (seen.has(id) && Number.isInteger(colour) && (colour as number) >= 0 && (colour as number) < COLOUR_NUMBERS) colours[id] = colour as number;
     }
   }
   const values: Record<string, readonly string[]> = {};

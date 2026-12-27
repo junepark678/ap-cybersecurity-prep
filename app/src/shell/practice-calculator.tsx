@@ -1,13 +1,17 @@
 import type { ComponentChildren } from 'preact';
 import { useEffect, useRef, useState } from 'preact/hooks';
 import { CalculatorPanel } from '../calculator/ui';
-import { QuestionTool } from '../screens/trainer';
+import { CALCULATOR_KEY, QuestionTool } from '../screens/trainer';
 import { practiceStore } from './practice-store';
 
 type Held = Pick<Storage, 'getItem' | 'setItem'>;
 export { practiceStore };
 
-/** Gives the question pages below it the calculator. Closing it puts the focus back where it was. */
+/**
+ * Gives the question pages below it the calculator. Closing it puts the focus back where it was. While the focus is in
+ * it, Tab goes round inside it and no key answers the question: Escape, or the calculator's key on one of its buttons,
+ * leaves it.
+ */
 export function PracticeCalculator({ storage, children }: { storage: Held; children: ComponentChildren }) {
   const [store] = useState(() => practiceStore(storage));
   const [open, setOpen] = useState(false);
@@ -27,7 +31,7 @@ export function PracticeCalculator({ storage, children }: { storage: Held; child
     setOpening(true);
     setOpen(true);
   };
-  return <QuestionTool.Provider value={{ open, toggle, buttonRef: button, panel: open ? <CalculatorPanel store={store} onClose={close} autoFocus={opening} /> : null }}>
+  return <QuestionTool.Provider value={{ open, toggle, buttonRef: button, panel: open ? <CalculatorPanel store={store} onClose={close} autoFocus={opening} contained ownKey={CALCULATOR_KEY} /> : null }}>
     {children}
   </QuestionTool.Provider>;
 }

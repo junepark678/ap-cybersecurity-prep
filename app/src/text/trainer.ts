@@ -22,6 +22,8 @@ export const trainerText = {
 } as const;
 
 export const programNames = { cy: 'Cybersecurity', bc: 'Calculus BC', 'sat-rw': 'Reading and Writing', 'sat-math': 'Math' } as const;
+/** Where there is room for ten letters, as under a shortcut of the phone's launcher. */
+export const programShortNames = { cy: 'Cyber', bc: 'Calculus', 'sat-rw': 'Reading', 'sat-math': 'Math' } as const;
 
 /** Fills the `{name}` places of a sentence. */
 export const fill = (sentence: string, values: Record<string, string | number>): string =>

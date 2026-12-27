@@ -1,15 +1,17 @@
 import { describe, expect, it } from 'vitest';
-import { backspace, caretAt, deleteForward, endOf, extend, insertText, leap, move, pressKey, rangeOf, rowAt, selectAll, startOf, typeChar, vertical, type State } from './edit';
+import { namesOf } from '../names';
+import { backspace, caretAt, deleteForward, endOf, extend, insertText, leap, lineOf, linesOf, move, pressKey, rangeOf, rowAt, selectAll, startOf, tabbed, typeChar, vertical, type State } from './edit';
 import { print } from './print';
 import { read } from './read';
 import { char, type Atom, type Row } from './tree';
 
-/** `←` `→` `⌫` `⌦` and `⇤` `⇥` (Home, End) are keys, `⇠` `⇢` with Shift; everything else is typed. */
+/** `⇆` and `↹` are Tab and Shift+Tab, `←` `→` `⌫` `⌦` and `⇤` `⇥` (Home, End) are keys, `⇠` `⇢` with Shift; everything else is typed. */
 function hand(keys: string, from: string | State = ''): State {
   let state = typeof from === 'string' ? caretAt(read(from).row, endOf(read(from).row)) : from;
   for (const key of keys) {
     if (key === '←') state = move(state, -1);
     else if (key === '→') state = move(state, 1);
+    else if (key === '⇆' || key === '↹') state = tabbed(state, key === '⇆' ? 1 : -1) ?? state;
     else if (key === '⇠') state = extend(state, -1);
     else if (key === '⇢') state = extend(state, 1);
     else if (key === '⌫') state = backspace(state);
@@ -104,6 +106,10 @@ describe('moving', () => {
     expect(vertical(hand('←', 'x^2'), 'down')).toEqual({ path: [], at: 2 });
     expect(vertical(hand('←', 'x^2'), 'up')).toBeNull();
   });
+  it.each([
+    ['abs(x-2→+1', 'abs(x-2)+1'], ['sqrt(x-2→+1', 'sqrt(x-2)+1'], ['floor(x-2→+1', 'floor(x-2)+1'], ['x^(1/3→→+1', 'x^(1/3)+1'],
+    ['1/abs(x-2→→+1', '1/abs(x-2)+1'], ['abs(x-2→←+1', 'abs(x-2+1)'], ['|x-2→+1', 'abs(x-2)+1'], ['sin(x-2→+1', 'sin(x-2)+1']
+  ])('right leaves what %s opened, as a closing parenthesis does', (keys, line) => { expect(text(hand(keys))).toBe(line); });
   it('leaps over numbers, names and structures', () => {
     const state = hand('', '12+sqrt(x)');
     expect(leap(state, -1)).toEqual({ path: [], at: 3 });
@@ -127,6 +133,40 @@ describe('a selection', () => {
   });
 });
 
+describe('Tab (#720)', () => {
+  it.each([
+    // The places of an integral as they stand on the paper: from below to above, then what is under it.
+    ['integral⇆', 'integral(,,¦)'], ['integral0⇆2⇆x^2⇆+1', 'integral(x^2,0,2)+1¦'], ['integral0⇆2⇆↹↹', 'integral(,0¦,2)'], ['1+integral0↹', '1+¦integral(,0,)'],
+    ['1/2⇆+x', '1/2+x¦'], ['1/2↹', '(1¦)/2'], ['1/2↹↹', '¦1/2'], ['x^2⇆', 'x^2¦'], ['x^2↹', 'x¦^2'], ['sqrtx⇆', 'sqrt(x)¦'], ['sumk⇆1⇆10⇆k', 'sum(k¦,k,1,10)'],
+    ['integral0⇆2⇆sqrtx^2⇆', 'integral(sqrt(x^2),0,2)¦'], ['x⇆', 'x¦']
+  ])('%s leads to %s', (keys, line) => { expect(shown(hand(keys)).replace(/ /g, '')).toBe(line.replace(/ /g, '')); });
+  it('leaves the field only outside every structure', () => {
+    expect(tabbed(hand('x+1'), 1)).toBeNull();
+    expect(tabbed(hand('1/2⇆'), 1)).toBeNull();
+    expect(tabbed(hand('1/2↹↹'), -1)).toBeNull();
+    expect(tabbed(hand('1/2'), 1)).not.toBeNull();
+  });
+});
+
+describe('what a hand writes (#720)', () => {
+  it.each([
+    // The letter of an integral or of a derivative.
+    ['integral0→x→cos(t^2)dt', 'integral(cos(t^2),0,x,t)'], ['integral0→1→e^t→dt+1', 'integral(e^t,0,1,t)+1'], ['integral0→1→x^2 dx/2', 'integral(x^2,0,1)/2'],
+    ['integral0→1→x^2dx+1', 'integral(x^2,0,1)+1'], ['integral0→1→3dx', 'integral(3,0,1)'], ['integral0→1→a dtheta', 'integral(a,0,1,theta)'], ['integral0→1→r^2 dtheta+1', 'integral(r^2,0,1,theta)+1'], ['d/dtheta(theta^2)', 'derivative(theta^2,,theta)'], ['integral0→1→t dt', 'integral(t,0,1,t)'], ['int0→1→x^2', 'integral(x^2,0,1)'], ['int(x^2,0,1)', 'integral(x^2,0,1)'], ['int_0→2→x', 'integral(x,0,2)'],
+    ['d/dxx^2', 'derivative(x^2)'], ['d/dx(x^2)+1', 'derivative(x^2)+1'], ['d/dt(t^2)', 'derivative(t^2,,t)'], ['2d/dx(x^3)', '2derivative(x^3)'],
+    // The parts of a structure that make no differential.
+    ['1/dx', '1/(dx)'], ['ad/bx', 'ad/(bx)'], ['d/dx⌫', 'd/(dx)'],
+    ["f'(2)", "f'(2)"], ["f''(x)+1", "f''(x)+1"], ["1/f'(2)", "1/f'(2)"], ['f’(2)', "f'(2)"],
+    ['sin^2 x', 'sin(x)^2'], ['log_2 8', 'log_2(8)'], ['sinx+1', 'sin(x+1)'], ['sin^2→x', 'sin(x)^2'], ['log_2→8', 'log_2(8)'], ['sin^2→x+1', 'sin(x+1)^2'],
+    ['50%', '50%'], ['20%*80', '20%*80'], ['(5+5)%', '(5+5)%'], ['1,000/2', '1000/2'], ['12,345,678+1', '12345678+1'], ['(1,200)', '(1,200)'], ['max(1,200)', 'max(1,200)'], ['1,20', '1,20']
+  ])('%s is %s', (keys, line) => { expect(text(hand(keys)).replace(/ /g, '')).toBe(line.replace(/ /g, '')); });
+  it('keeps a d that has a value', () => {
+    const names = namesOf(['d = 3']);
+    const typed = [...'/d'].reduce((state, c) => typeChar(state, c, names), hand('d'));
+    expect(print(typeChar(typed, 'x', names).row, names).text.replace(/ /g, '')).toBe('d/(dx)');
+  });
+});
+
 describe('the keypad', () => {
   const press = (...keys: string[]) => keys.reduce((state, key) => (key === '→' ? move(state, 1) : key === '⌫' ? backspace(state) : pressKey(state, key)), hand(''));
   it.each([
@@ -147,6 +187,15 @@ describe('text from elsewhere', () => {
     expect(text(insertText(hand(''), ' y = x² − 4x +\n 1 '))).toBe('y=x^2-4x+1');
     expect(text(insertText(hand('2*'), '√(2)π'))).toBe('2*sqrt(2)pi');
     expect(text(insertText(selectAll(hand('x')), '1/2'))).toBe('1/2');
+  });
+  it.each([
+    ['|x - 1| + |x|', 'abs(x-1)+abs(x)'], ['||x| - 2|', 'abs(abs(x)-2)'], ['2|x|', '2abs(x)'], ['∣x∣', 'abs(x)'], ['$1,250.50 * 3', '1250.50*3'], ['(1,200)', '(1,200)'], ['max(1,200)', 'max(1,200)'],
+    ['5 – 3 — 1 ‑ 1 － 1', '5-3-1-1-1'], ['x\u00a0+\u20091\u200b', 'x+1'], ['sin x', 'sin(x)'], ['sin^2 x', 'sin(x)^2'], ['log_2 8', 'log_2(8)'], ['ln x + 1', 'ln(x)+1'], ['f’(2)', "f'(2)"],
+    ['arcsin(1)', 'asin(1)'], ['int(x^2, 0, 1)', 'integral(x^2,0,1)'], ['50％', '50%']
+  ])('%s is %s', (from, line) => { expect(text(insertText(hand(''), from)).replace(/ /g, '')).toBe(line); });
+  it('is a row for each line', () => {
+    expect(linesOf('y = x²\r\n\n a = 3\u2028|x|')).toEqual(['y = x²', ' a = 3', '|x|']);
+    expect(lineOf('y = x² − $1,000')).toBe('y=x^2-1000');
   });
 });
 

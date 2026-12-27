@@ -314,8 +314,9 @@ function Asked({ name, view, ending, moved, sets, nextUp, index, items, onPage, 
   };
   // The last question of a set that ends has nothing after it to pull in: a swipe across ends the set as Done does.
   useSwipe(page, () => !writing && free() && !(view.phase === 'checked' && view.last && !nextUp), goOn);
-  // Before the check a swipe across a choice is for that choice. After it, it is the page's.
-  useStrike(page, () => !writing && !!item && !locked && onPage && here(), strike);
+  // Before the check a swipe across a choice is for that choice. After it, it is the page's. One that comes as the
+  // question does was meant for the one before, as a tap is: a second swipe to go on strikes nothing.
+  useStrike(page, () => !writing && !!item && !locked && onPage && !early() && here(), strike);
   const pulled = useArrival(page, !!item || failed || missing);
   useFinish(page);
 
@@ -423,7 +424,7 @@ function Fault({ words, action, onAction, other, onOther }: { words: string; act
 function Reading({ name, piece, nextUp, index, pack, moved, onShown }: {
   name: string; piece: Piece; nextUp: NextUp; index: TrainerIndex; pack: (skill: string) => Promise<TrainerPack>; moved: boolean; onShown: (shown: Shown) => void;
 }) {
-  const { skill, kind } = piece, { sheet, failed } = useSheet(index, pack, skill);
+  const { skill } = piece, { sheet, failed } = useSheet(index, pack, skill);
   const early = useEarly(true);
   const page = useRef<HTMLDivElement>(null);
   const goOn = (): Promise<void> | null => early() ? null : nextUp.sets.next();
@@ -432,7 +433,7 @@ function Reading({ name, piece, nextUp, index, pack, moved, onShown }: {
   useLayoutEffect(() => { onShown({ key: name, loaded: false, settled: sheet !== undefined || failed }); }, [sheet !== undefined, failed]);
   useLayoutEffect(() => { window.scrollTo(0, 0); }, []);
   useFinish(page);
-  const owner: Owner = { id: `sheet-${skill}`, skill }, what = sheet && shortest(sheet, kind);
+  const owner: Owner = { id: `sheet-${skill}`, skill }, what = sheet && shortest(sheet);
   const idea = what && 'idea' in what ? what.idea : null, example = what && 'example' in what ? what.example : null;
   return <div ref={page} class={`PhoneDoc${moved && !pulled ? ' PhoneDoc--in' : ''}`}>
     <p class="PhoneDoc__kicker">{nextText.toRead}</p>

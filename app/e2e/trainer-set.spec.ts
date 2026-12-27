@@ -678,8 +678,22 @@ test('striking out is the exam’s: its button, its row buttons, its keys and it
   await expect(mode).toHaveAttribute('aria-pressed', 'false');
   await expect(page.locator('.ChoiceControl')).toHaveCount(0);
   const rowsBefore = await page.locator('.TrainerChoiceRow').evaluateAll(all => all.map(node => Math.round(node.getBoundingClientRect().height)));
+  // The switch has the corners of the buttons it stands beside, and switched on their blue.
+  const drawn = (selector: string) => page.locator(selector).first().evaluate(node => { const { borderTopLeftRadius: corner, backgroundColor: fill } = getComputedStyle(node); return { corner, fill }; });
+  const beside = await drawn('.TrainerSet__buttons .TrainerButton--quiet');
+  expect((await drawn('.IconButton--eliminator')).corner).toBe(beside.corner);
   await mode.click();
   await expect(mode).toHaveAttribute('aria-pressed', 'true');
+  await page.mouse.move(0, 0);
+  await expect.poll(async () => (await drawn('.IconButton--eliminator')).fill).toBe(await page.evaluate(() => {
+    const probe = document.createElement('i');
+    probe.style.backgroundColor = 'var(--colour-accent)';
+    document.querySelector('.TrainerSet')!.append(probe);
+    const colour = getComputedStyle(probe).backgroundColor;
+    probe.remove();
+    return colour;
+  }));
+  expect((await drawn('.IconButton--eliminator')).corner).toBe(beside.corner);
   await expect(page.locator('.ChoiceControl')).toHaveCount(4);
   await expect(page.getByRole('radiogroup', { name: setText.choices }).locator('[role="radio"]'), 'the group still holds the four').toHaveCount(4);
   // Each control stands beside its row, at its middle, and the page gets no wider.
@@ -695,7 +709,7 @@ test('striking out is the exam’s: its button, its row buttons, its keys and it
   expect(await struck()).toEqual(['b']);
   await expect(undoOf('b')).toBeFocused();
   await expect(undoOf('b')).toHaveText(setText.strikeUndo);
-  await expect(option(page, 'b')).toHaveAccessibleDescription(setText.struck);
+  await expect(option(page, 'b'), 'said after the letter, in the name').toHaveAccessibleName(new RegExp(`^${letter('b')} ${setText.struck} \\S`));
   const look = await row(page, 'b').evaluate(node => {
     const line = getComputedStyle(node.querySelector('.ChoiceRow__strike')!), probe = document.createElement('i');
     probe.style.color = 'var(--colour-eliminated)';

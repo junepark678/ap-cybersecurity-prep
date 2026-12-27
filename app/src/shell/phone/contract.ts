@@ -46,8 +46,8 @@ export interface PracticePart {
   /** Monday to Sunday of this week: whether a question was answered that day. `weekday` is today's place in it. */
   week: boolean[];
   weekday: number;
-  /** The programs in use, with how many of their skills are due. */
-  programs: (ProgramRef & { due: number })[];
+  /** The programs in use, with how many of their skills are due. `short` is the name for a shortcut of the launcher, of ten letters at most: the only label it has. */
+  programs: (ProgramRef & { due: number; short: string })[];
   /**
    * When each skill in use becomes due, in epoch milliseconds, earliest first. 0: it is due. The widget and the reminder
    * (#711) count with it what is due by then, while no engine runs.

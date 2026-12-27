@@ -24,6 +24,8 @@ export interface PadKey {
   /** The near relative, on a long press. */
   readonly held?: {
     readonly face: string; readonly press: string; readonly name: WorkspaceTextKey; readonly nameValues?: Record<string, string>;
+    /** What stands beside the key's own sign, where that is shorter than the relative's face: only what it adds. */
+    readonly mark?: string;
     /** Not drawn in the key's corner: a letter's capital, which every keyboard gives so. */
     readonly plain?: boolean;
   };
@@ -38,6 +40,8 @@ const letter = (value: string): PadKey => ({
   id: `letter-${value}`, face: value, name: 'keyLetter', nameValues: { letter: value }, press: value, tone: 'digit',
   held: { face: value.toUpperCase(), press: value.toUpperCase(), name: 'keyCapital', nameValues: { letter: value }, plain: true }
 });
+/** A letter among the signs: x, y, t and n. */
+const variable = (value: string): PadKey => ({ id: value, face: value, name: 'keyLetter', nameValues: { letter: value }, press: value, tone: 'sign' });
 const sign = (id: string, face: string, name: WorkspaceTextKey, press: string, held?: PadKey['held']): PadKey => ({ id, face, name, press, tone: 'sign', ...(held ? { held } : {}) });
 const page = (to: PadPage, face: string, name: WorkspaceTextKey): PadKey => ({ id: `page-${to}`, face, name, page: to, tone: 'act' });
 
@@ -49,32 +53,38 @@ const NUMBERS = page('numbers', '123', 'pageNumbers');
 const FUNCTIONS = page('functions', 'f(x)', 'pageFunctions');
 const LETTERS = page('letters', 'abc', 'pageLetters');
 
-/** Each page is rows of keys of one width; the letters have ten to a row, the others eight. */
-export const PAD: Readonly<Record<PadPage, readonly (readonly PadKey[])[]>> = {
+const LESS = sign('less', '<', 'keyLess', '<', { face: '≤', press: '<=', name: 'keyAtMost' });
+const GREATER = sign('greater', '>', 'keyGreater', '>', { face: '≥', press: '>=', name: 'keyAtLeast' });
+const DERIVATIVE = sign('derivative', 'd/dx', 'keyDerivative', 'derivative');
+const INTEGRAL = sign('integral', '∫', 'keyIntegral', 'integral');
+
+/** Each page is rows of keys of one width: the numbers and the functions have eight to a row, the letters ten. */
+const PAD: Readonly<Record<PadPage, readonly (readonly PadKey[])[]>> = {
   numbers: [
-    [sign('x', 'x', 'keyLetter', 'x'), sign('y', 'y', 'keyLetter', 'y'), sign('pi', 'π', 'keyPi', 'pi', { face: 'e', press: 'e', name: 'keyE' }),
+    [variable('x'), variable('y'), sign('pi', 'π', 'keyPi', 'pi', { face: 'e', press: 'e', name: 'keyE' }),
       digit('7'), digit('8'), digit('9'), sign('divide', '÷', 'keyDivide', '/'), BACKSPACE],
     [sign('square', 'a^2', 'keySquare', '^2'), sign('power', 'a^b', 'keyPower', '^'), sign('sqrt', '√', 'keySqrt', 'sqrt', { face: '^n√', press: 'nthroot', name: 'keyNthroot' }),
       digit('4'), digit('5'), digit('6'), sign('times', '×', 'keyTimes', '*'), LEFT],
-    [sign('open', '(', 'keyOpen', '('), sign('close', ')', 'keyClose', ')'), sign('less', '<', 'keyLess', '<', { face: '≤', press: '<=', name: 'keyAtMost' }),
+    [sign('open', '(', 'keyOpen', '('), sign('close', ')', 'keyClose', ')'), LESS,
       digit('1'), digit('2'), digit('3'), sign('minus', '−', 'keyMinus', '-'), RIGHT],
     [FUNCTIONS, LETTERS, sign('equals', '=', 'keyEquals', '='),
       digit('0'), sign('point', '.', 'keyPoint', '.'), sign('comma', ',', 'keyComma', ','), sign('plus', '+', 'keyPlus', '+'), ENTER]
   ],
   functions: [
-    [sign('sin', 'sin', 'keySin', 'sin', { face: 'sin^−1', press: 'asin', name: 'keyAsin' }),
-      sign('cos', 'cos', 'keyCos', 'cos', { face: 'cos^−1', press: 'acos', name: 'keyAcos' }),
-      sign('tan', 'tan', 'keyTan', 'tan', { face: 'tan^−1', press: 'atan', name: 'keyAtan' }),
+    [sign('sin', 'sin', 'keySin', 'sin', { face: 'sin^−1', mark: '^−1', press: 'asin', name: 'keyAsin' }),
+      sign('cos', 'cos', 'keyCos', 'cos', { face: 'cos^−1', mark: '^−1', press: 'acos', name: 'keyAcos' }),
+      sign('tan', 'tan', 'keyTan', 'tan', { face: 'tan^−1', mark: '^−1', press: 'atan', name: 'keyAtan' }),
       sign('ln', 'ln', 'keyLn', 'ln'), sign('log', 'log', 'keyLog', 'log'),
       sign('exp', 'e^x', 'keyExp', 'exp', { face: '10^x', press: '10^', name: 'keyTenPower' }),
       sign('abs', '|a|', 'keyAbs', 'abs'), BACKSPACE],
-    [sign('derivative', 'd/dx', 'keyDerivative', 'derivative'), sign('integral', '∫', 'keyIntegral', 'integral'), sign('sum', 'Σ', 'keySum', 'sum'),
+    [DERIVATIVE, INTEGRAL, sign('sum', 'Σ', 'keySum', 'sum'),
       sign('factorial', 'n!', 'keyFactorial', '!'), sign('floor', '⌊a⌋', 'keyFloor', 'floor'),
       sign('min', 'min', 'keyMin', 'min'), sign('max', 'max', 'keyMax', 'max'), LEFT],
-    [sign('less', '<', 'keyLess', '<'), sign('greater', '>', 'keyGreater', '>'), sign('at-most', '≤', 'keyAtMost', '<='), sign('at-least', '≥', 'keyAtLeast', '>='),
-      sign('brace', '{', 'keyBrace', '{'), sign('colon', ':', 'keyColon', ':'), sign('theta', 'θ', 'keyTheta', 'theta'), RIGHT],
-    [NUMBERS, LETTERS, sign('t', 't', 'keyLetter', 't'), sign('n', 'n', 'keyLetter', 'n'), sign('e', 'e', 'keyE', 'e'),
-      sign('open', '(', 'keyOpen', '('), sign('close', ')', 'keyClose', ')'), ENTER]
+    [LESS, GREATER, sign('brace', '{', 'keyBrace', '{'), sign('colon', ':', 'keyColon', ':'), sign('theta', 'θ', 'keyTheta', 'theta'),
+      sign('prime', 'f′', 'keyPrime', '\''), sign('percent', '%', 'keyPercent', '%'), RIGHT],
+    // The standard deviation of a sample, and held, of all there is.
+    [NUMBERS, LETTERS, variable('t'), variable('n'), sign('mean', 'mean', 'keyMean', 'mean'), sign('median', 'med', 'keyMedian', 'median'),
+      sign('stdev', 'sd', 'keyStdev', 'stdev', { face: 'σ', press: 'stdevp', name: 'keyStdevp' }), ENTER]
   ],
   letters: [
     ['q', 'w', 'e', 'r', 't', 'y', 'u', 'i', 'o', 'p'].map(letter),
@@ -84,6 +94,22 @@ export const PAD: Readonly<Record<PadPage, readonly (readonly PadKey[])[]>> = {
       sign('comma', ',', 'keyComma', ','), sign('point', '.', 'keyPoint', '.'), sign('theta', 'θ', 'keyTheta', 'theta'), sign('pi', 'π', 'keyPi', 'pi'), ENTER]
   ]
 };
+
+/**
+ * One more key in each row where the keys have a desktop's room. Beside the numbers stands what calculus is typed with;
+ * beside the functions, what a list is written with, which a phone has among its numbers.
+ */
+const BESIDE: Readonly<Partial<Record<PadPage, { readonly before: number; readonly keys: readonly PadKey[] }>>> = {
+  numbers: { before: 3, keys: [DERIVATIVE, INTEGRAL, GREATER, sign('abs', '|a|', 'keyAbs', 'abs')] },
+  functions: { before: 7, keys: [sign('open', '(', 'keyOpen', '('), sign('close', ')', 'keyClose', ')'), sign('comma', ',', 'keyComma', ','), sign('e', 'e', 'keyE', 'e')] }
+};
+const WIDE = Object.fromEntries(Object.entries(PAD).map(([page, rows]) => {
+  const beside = BESIDE[page as PadPage];
+  return [page, beside ? rows.map((row, index) => [...row.slice(0, beside.before), beside.keys[index]!, ...row.slice(beside.before)]) : rows];
+})) as typeof PAD;
+
+/** The rows of a page; `wide` is the look with a desktop's room, where the numbers and the functions have nine keys to a row. */
+export const padOf = (page: PadPage, wide: boolean): readonly (readonly PadKey[])[] => (wide ? WIDE : PAD)[page];
 
 /** How long a key is held before its relative is given, and before a repeating key goes on, in ms. */
 export const HOLD_MS = 380;

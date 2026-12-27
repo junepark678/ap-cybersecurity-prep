@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { axisTicks, written } from './ticks';
+import { axisTicks, short, written } from './ticks';
 
 const labels = (ticks: ReturnType<typeof axisTicks>): string[] => ticks.ticks.map(tick => tick.label);
 
@@ -65,5 +65,32 @@ describe('the lines of an axis', () => {
     const ticks = axisTicks(-1e9, 1e9, 4000, 2);
     expect(ticks.ticks.length).toBeLessThanOrEqual(200);
     expect(ticks.minor.length).toBeLessThanOrEqual(1000);
+  });
+});
+
+describe('a coordinate as people read it (#720)', () => {
+  it('has five significant digits and never fewer than three decimals', () => {
+    expect(short(18.780234)).toBe('18.780');
+    expect(short(123.456789)).toBe('123.457');
+    expect(short(1.7320508075688772)).toBe('1.7321');
+    expect(short(4.068965517241379)).toBe('4.0690');
+    expect(short(0.0123456)).toBe('0.012346');
+    expect(short(-2999.99987)).toBe('−3000.000');
+    expect(short(12345.6789)).toBe('12345.679');
+  });
+
+  it('leaves whole and short numbers as they are', () => {
+    expect(short(3)).toBe('3');
+    expect(short(2.5)).toBe('2.5');
+    expect(short(-0.125)).toBe('−0.125');
+    expect(short(3000)).toBe('3000');
+    expect(short(0)).toBe('0');
+  });
+
+  it('shows no digit that the engine does not know', () => {
+    expect(short(1.0471975511965976, '1.05')).toBe('1.05');
+    expect(short(2, '2')).toBe('2');
+    expect(short(1.0471975511965976, '1.0471975512')).toBe('1.0472');
+    expect(short(2.5e-9, '2.5e-9')).toBe('2.5×10⁻⁹');
   });
 });

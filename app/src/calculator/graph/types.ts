@@ -76,10 +76,21 @@ export interface GraphSurfaceProps {
 }
 
 export interface GraphHandle {
-  /** Back to the home view (or to `home`), as the Home button does. */
+  /**
+   * Back to the home view (or to `home`), as the Home button does. Where nothing of the rows is in the home view and no
+   * `home` is given, it goes on to what `fit` shows, and the Home button is there to say so.
+   */
   home(): void;
-  /** Shows everything that has a place: the points of the tables and the points found on the curves. Nothing to show: no change. */
+  /**
+   * Zoom to fit (#720): shows the points of the tables and the points of the curves, looked for five times as wide as
+   * the view; where a curve has none, a stretch of it. Nothing to show: no change.
+   */
   fit(): void;
+  /**
+   * Goes to where all the points of this table are, with room around them, x and y each by itself, if none of them is
+   * in the view now. Gives the view it goes to, or null when it stays.
+   */
+  reach(id: string): Viewport | null;
   /** Puts the keyboard on the graph: arrows pan, + and - zoom, 0 goes home, Tab or n goes to the next point. */
   focus(): void;
 }

@@ -14,14 +14,18 @@ private const val PROGRAMS = 2
 internal object Shortcuts {
   fun show(context: Context, told: Last?) {
     val manager = context.getSystemService(ShortcutManager::class.java) ?: return
+    // One label, of about ten letters: a longer one is cut. No long label beside it: the launcher's list under the icon
+    // takes that one where it has one, and cuts it as well ("Reading and Wri…").
     fun shortcut(id: String, label: String, icon: Int, entry: Entry, rank: Int) = ShortcutInfo.Builder(context, id)
       .setShortLabel(label).setIcon(Icon.createWithResource(context, icon)).setIntent(entry.intent(context)).setRank(rank).build()
     val all = if (told == null) emptyList() else buildList {
       add(shortcut("next", context.getString(R.string.next_up), R.drawable.shortcut_start, Entry.Start, size))
-      for ((id, title) in told.practice.programs.take(PROGRAMS)) add(shortcut("program-$id", title, R.drawable.shortcut_start, Entry.Program(id), size))
+      for (program in told.practice.programs.take(PROGRAMS)) {
+        add(shortcut("program-${program.id}", program.short, R.drawable.shortcut_start, Entry.Program(program.id), size))
+      }
       add(shortcut("skills", context.getString(R.string.skills), R.drawable.shortcut_skills, Entry.Skills, size))
     }
-    fun names(shortcuts: List<ShortcutInfo>) = shortcuts.sortedBy { it.rank }.map { it.id to it.shortLabel.toString() }
+    fun names(shortcuts: List<ShortcutInfo>) = shortcuts.sortedBy { it.rank }.map { Triple(it.id, it.shortLabel.toString(), it.longLabel?.toString()) }
     // Out of sight the system counts how often they are set, so only when they are others.
     if (names(manager.dynamicShortcuts) != names(all)) manager.dynamicShortcuts = all
   }

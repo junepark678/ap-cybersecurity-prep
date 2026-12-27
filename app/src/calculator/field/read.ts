@@ -1,5 +1,5 @@
 import { isCall, nameLength, NO_NAMES, rowNames, type Names } from '../names';
-import { box, char, chars, factorStart, isFunction, isWord, STRUCTURES, word, WORDY, type Atom, type Box, type Row, type Spans } from './tree';
+import { box, char, chars, factorStart, isFunction, isWord, stands, STRUCTURES, word, WORDY, type Atom, type Box, type Row, type Spans } from './tree';
 
 interface Piece { readonly kind: 'number' | 'name' | 'sign'; readonly text: string; readonly start: number; readonly end: number; readonly apart: boolean }
 
@@ -12,7 +12,8 @@ function split(text: string, names: Names): Piece[] {
     PIECE.lastIndex = start;
     const match = PIECE.exec(text)!;
     const base = match[3]?.[0] === '_' && list[list.length - 1]?.text === 'log' && !apart;
-    const piece = base ? '_' : match[3] ? match[3].slice(0, nameLength(match[3], names)) : match[0];
+    const name = match[3] && !base ? match[3].slice(0, nameLength(match[3], names)) : '';
+    const piece = base ? '_' : name && !isFunction(name) ? name + PRIMES.exec(text.slice(start + name.length))![0] : name || match[0];
     const end = start + piece.length;
     if (match[1]) apart = true;
     else {
@@ -25,12 +26,15 @@ function split(text: string, names: Names): Piece[] {
 }
 
 const SIGNS: Readonly<Record<string, string>> = { '<=': '≤', '>=': '≥' };
+const PRIMES = /^'*/;
+const ENDS = ['+', '-', '*', '=', '<', '>', '<=', '>=', ',', ':', ')', '}'];
 
 /**
  * A line of the engine's text as a tree, grouped as the parser groups it. It never fails: what the parser would refuse is
  * kept as it stands. `spans` says where each atom and each row was in the text. `names` are those that the rows define.
+ * `byHand` takes `sin x` and `log_2 8` for calls, as they are taken when they are typed.
  */
-export function read(text: string, names: Names = NO_NAMES): { readonly row: Row; readonly spans: Spans } {
+export function read(text: string, names: Names = NO_NAMES, byHand = false): { readonly row: Row; readonly spans: Spans } {
   const known = rowNames(text, names);
   const pieces = split(text, known);
   const spans: Spans = new Map();
@@ -50,19 +54,25 @@ export function read(text: string, names: Names = NO_NAMES): { readonly row: Row
       at += 1;
       const first = pieces[at];
       const base = first?.kind === 'number' || first?.kind === 'name' || next('(') ? bare(one(), here()) : slot([], here());
-      return [mark(word('log'), piece.start, piece.end), mark(box('sub', [base]), start, pieces[at - 1]!.end)];
+      return [mark(word('log'), piece.start, piece.end), mark(box('sub', [base]), start, pieces[at - 1]!.end), ...argument()];
     }
     const low = piece.text.indexOf('_');
     if (low > 0) {
       const base = piece.text.slice(0, low);
-      const inner = letters(piece, low + 1);
-      const sub = mark(box('sub', [mark(inner, piece.start + low + 1, piece.end)]), piece.start + low, piece.end);
+      const plain = piece.text.replace(/'+$/, '');
+      const [end, primes] = [piece.start + plain.length, letters(piece, plain.length)];
+      const inner = letters({ ...piece, text: plain }, low + 1);
+      const sub = mark(box('sub', [mark(inner, piece.start + low + 1, end)]), piece.start + low, end);
       const head = isWord(base) ? [mark(word(base), piece.start, piece.start + low)] : letters({ ...piece, text: base });
-      return [...head, sub];
+      return [...head, sub, ...primes];
     }
     if (!isWord(piece.text)) return letters(piece);
     const structure = STRUCTURES[piece.text];
     const drawn = mark(word(piece.text), piece.start, piece.end);
+    if (!structure && byHand && isFunction(piece.text)) {
+      const raised = next('^') ? one() : [];
+      return [drawn, ...raised, ...argument()];
+    }
     if (!structure || !next('(')) return [drawn];
     const open = pieces[at]!;
     at += 1;
@@ -78,14 +88,29 @@ export function read(text: string, names: Names = NO_NAMES): { readonly row: Row
     const closed = next(')');
     if (closed) at += 1;
     const end = pieces[at - 1]!.end;
-    if (slots.length === structure.order.length) {
+    const count = structure.order.length;
+    const calculus = structure.kind === 'integral' || structure.kind === 'derivative';
+    const letter = calculus && slots.length === count + 1 ? /^[A-Za-z]+$/.exec(text.slice(commas.length ? spans.get(commas[count - 1]!)!.end : 0, closed ? end - 1 : end).trim())?.[0] : undefined;
+    if (letter) slots.pop();
+    if (structure.kind === 'derivative' && slots.length === 1) slots.push(slot([], closed ? end - 1 : end));
+    if (slots.length === count) {
       const placed: Row[] = [];
       structure.order.forEach((to, index) => { placed[to] = slots[index]!; });
-      return [mark(box(structure.kind, placed), piece.start, end)];
+      const said = letter && { letter, used: stands({ t: structure.kind, slots: placed }, letter, known) || undefined };
+      return [mark(box(structure.kind, placed, said || undefined), piece.start, end)];
     }
     // Too few or too many arguments: the call as it is written.
     const inside = slots.flatMap((atoms, index) => (index ? [commas[index - 1]!, ...atoms] : [...atoms]));
     return [drawn, mark(box('paren', [slot(inside, open.end)], closed ? undefined : { soft: true }), open.start, end)];
+  }
+
+  /** What a function without parentheses is of: a product, up to the next sign or function. */
+  function argument(): Atom[] {
+    if (!byHand || at >= pieces.length || next('(') || ENDS.filter(sign => sign !== '-').some(next)) return [];
+    const start = here();
+    const signed = next('-') ? one() : [];
+    const inside = [...signed, ...row(ENDS, true)];
+    return inside.length ? [mark(box('paren', [slot(inside, start)]), start, pieces[at - 1]!.end)] : [];
   }
 
   function paren(): Box {
@@ -149,10 +174,11 @@ export function read(text: string, names: Names = NO_NAMES): { readonly row: Row
     return [mark(char(SIGNS[piece.text] ?? piece.text), piece.start, piece.end)];
   }
 
-  function row(stops: readonly string[]): Atom[] {
+  function row(stops: readonly string[], factor = false): Atom[] {
     const list: Atom[] = [];
     while (at < pieces.length && !stops.some(next)) {
       const piece = pieces[at]!;
+      if (factor && list.length && piece.kind === 'name' && isFunction(piece.text)) break;
       if (next('/')) {
         at += 1;
         const above = list.splice(factorStart(list));

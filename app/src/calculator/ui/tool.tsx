@@ -9,6 +9,7 @@ import {
 import { policyModes, type CalculatorMode, type CalculatorPolicy, type CalculatorState } from './state';
 import { CalculatorStore } from './store';
 import { Calculator } from './Calculator';
+import { nextStop, ownKeyPressed, pageHears } from './keys';
 import './Panel.css';
 
 /**
@@ -236,11 +237,28 @@ export interface CalculatorPanelProps {
   crowded?: boolean;
   /** False where the panel comes without having been asked for: the caret then stays where it is. */
   autoFocus?: boolean;
+  /**
+   * Tab goes round inside the panel: for a page that has no other way out of it than its own keys, and whose keys are
+   * letters. Escape and `ownKey` leave it.
+   */
+  contained?: boolean;
+  /** The page's key for the calculator, a lower-case letter: pressed where nothing is typed, it closes the panel. */
+  ownKey?: string;
 }
+
+/** What Tab stops at inside `panel`, in the order of the document. */
+function stops(panel: HTMLElement): HTMLElement[] {
+  const all = panel.querySelectorAll<HTMLElement>('button, input, select, textarea, a[href], [tabindex]');
+  return [...all].filter(one => one.tabIndex >= 0 && !(one as HTMLButtonElement).disabled && one.getClientRects().length > 0);
+}
+
+/** Whether a key pressed on `target` is typed into it. */
+const typedInto = (target: EventTarget | null): boolean => target instanceof Element && target.matches('input, textarea, select, [contenteditable]');
 
 /**
  * The frame's calculator panel (#347, #350, #719): a non-modal dialog with a title bar, the calculator, and a resize
- * grip. Opening puts the caret in its first row; Escape anywhere in the panel closes it. There are no modes: where the
+ * grip in its corner. Opening puts the caret in its first row; Escape anywhere in the panel closes it. A key pressed in
+ * it goes no further than the panel, but for chords with Ctrl, Alt or the command key and the function keys. There are no modes: where the
  * policy allows no graphing, the calculator has no graph.
  *
  * It opens docked at the right of the content band. Dragging its title bar moves it, and dragging its edges or the grip
@@ -248,7 +266,7 @@ export interface CalculatorPanelProps {
  * on Move panel move it and on Resize panel resize it (Shift for larger steps). It always stays inside the band, and
  * after a move from the keyboard, Dock, or a change of the band's size, the focused control is scrolled into view.
  */
-export function CalculatorPanel({ store, onClose, placement = DOCKED, onPlacement, crowded = false, autoFocus = true }: CalculatorPanelProps) {
+export function CalculatorPanel({ store, onClose, placement = DOCKED, onPlacement, crowded = false, autoFocus = true, contained = false, ownKey }: CalculatorPanelProps) {
   const titleId = 'calculator-panel-title';
   const moveHintId = 'calculator-panel-move-hint';
   const resizeHintId = 'calculator-panel-resize-hint';
@@ -348,10 +366,23 @@ export function CalculatorPanel({ store, onClose, placement = DOCKED, onPlacemen
   return <div class={`CalcPanel CalcPanel--${where}`} ref={panel} role="dialog" aria-modal="false"
     aria-labelledby={titleId} data-placement={where} style={style}
     onKeyDown={event => {
-      if (event.key !== 'Escape' || event.defaultPrevented) return;
-      event.preventDefault();
+      if (event.key === 'Escape') {
+        if (event.defaultPrevented) return;
+        event.preventDefault();
+        event.stopPropagation();
+        onClose();
+        return;
+      }
+      // What is pressed in the panel is the calculator's: the page behind hears only its chords and function keys.
+      if (pageHears(event)) return;
       event.stopPropagation();
-      onClose();
+      if (ownKeyPressed(event, ownKey, typedInto(event.target))) { event.preventDefault(); onClose(); return; }
+      if (!contained || event.key !== 'Tab' || event.defaultPrevented || !panel.current) return;
+      const all = stops(panel.current);
+      const to = nextStop(all.indexOf(event.target as HTMLElement), all.length, event.shiftKey);
+      if (to === null) return;
+      event.preventDefault();
+      all[to]!.focus();
     }}>
     {/* #481: in a band too short for the bar, the workspace and the grip together, this scrolls, so each stays in reach. */}
     <div class="CalcPanel__scroll" onFocusIn={showFocused}>
@@ -374,17 +405,18 @@ export function CalculatorPanel({ store, onClose, placement = DOCKED, onPlacemen
         </span>
       </div>
       <div class="CalcPanel__body">
-        <Calculator store={store} id="calculator-panel" autoFocus={autoFocus} />
+        {/* The grip lies in the corner of the rows or the graph, over the keypad: the last thing Tab comes to. */}
+        <Calculator store={store} id="calculator-panel" autoFocus={autoFocus} corner={movable
+          ? <button type="button" class="CalcPanel__resize" aria-label={calculatorText.resizePanel} aria-describedby={resizeHintId}
+            onKeyDown={keys('resize')} onPointerDown={drag({ x: 1, y: 1 })} onMouseDown={event => event.preventDefault()}>
+            <Icon icon="resize" class="CalcPanel__handleIcon" />
+          </button> : undefined} />
       </div>
-      {movable ? <div class="CalcPanel__foot">
-        <p class="CalcPanel__hint" id={moveHintId}>{calculatorText.moveHint}</p>
-        <p class="CalcPanel__hint" id={resizeHintId}>{calculatorText.resizeHint}</p>
-        <button type="button" class="CalcPanel__resize" aria-label={calculatorText.resizePanel} aria-describedby={resizeHintId}
-          onKeyDown={keys('resize')} onPointerDown={drag({ x: 1, y: 1 })}>
-          <Icon icon="resize" class="CalcPanel__handleIcon" />
-        </button>
-      </div> : null}
     </div>
+    {movable ? <>
+      <p class="CalcPanel__hint" id={moveHintId}>{calculatorText.moveHint}</p>
+      <p class="CalcPanel__hint" id={resizeHintId}>{calculatorText.resizeHint}</p>
+    </> : null}
     {movable && floating ? EDGES.map(([name, edges]) =>
       <span key={name} class={`CalcPanel__edge CalcPanel__edge--${name}`} aria-hidden="true" onPointerDown={drag(edges)} onMouseDown={keepFocus} />) : null}
   </div>;

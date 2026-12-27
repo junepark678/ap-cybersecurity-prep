@@ -51,6 +51,8 @@ export function Slider({ name, value, spec, onValue, onRange, onDone, systemKeyb
     if (event.button !== 0) return;
     event.preventDefault();
     const target = event.currentTarget as HTMLElement;
+    // The arrows go on from where the finger left it.
+    target.focus({ preventScroll: true });
     try { target.setPointerCapture(event.pointerId); } catch { /* the pointer is already gone */ }
     setDragging(true);
     onValue(at(event.clientX));

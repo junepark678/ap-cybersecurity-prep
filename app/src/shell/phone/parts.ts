@@ -1,7 +1,7 @@
 // What each native page shows, made from the learner's state (#706). One function a part of `contract.ts`, each over
 // the model that the desktop's pages read too: nothing about strengths, due dates or numbers is decided here. `host.tsx`
 // calls them and sends what changed. What Settings is told is in `settings.tsx`.
-import { programNames } from '../../text/trainer';
+import { programNames, programShortNames } from '../../text/trainer';
 import { unitNames } from '../../text/trainer-choose';
 import {
   choosable, chosenSkills, hasQuestions, midnight, outlook, readHistory, shiftDay,
@@ -57,7 +57,7 @@ export function practicePart(learner: Learner, { next, open, length, choice }: {
     today: { answers: todays.length, right: todays.filter(({ ok }) => ok).length },
     week: days.map(day => week.some(({ t }) => midnight(t) === day)),
     weekday: days.indexOf(today),
-    programs: programsInUse(learner).map(id => ({ ...programRef(id), due: outlook(state, index, now, { program: id, skills: [] }).due.length })),
+    programs: programsInUse(learner).map(id => ({ ...programRef(id), short: programShortNames[id], due: outlook(state, index, now, { program: id, skills: [] }).due.length })),
     dates: dueDates(learner),
   };
 }

@@ -45,38 +45,33 @@ test('SAT-1 pilot Math tools: reference, regression, calculator modes and SPR', 
   await expect(promptPane(page)).toHaveAttribute('data-item', 'sat-1-m1-q20');
   await expect(promptPane(page)).toContainText('greenhouse sunflower trial');
   await page.getByRole('button', button('Calculator')).press('Enter');
-  const calculator = page.getByRole('region', { name: 'Calculator workspace' });
-  const mode = page.getByRole('dialog', { name: 'Calculator' });
-  await expect(mode.getByRole('radio', { name: 'Scientific', exact: true })).toBeChecked();
-  await mode.getByRole('radio', { name: 'Graphing', exact: true }).check();
-  await expect(calculator).toHaveAttribute('data-mode', 'graphing');
-  await mode.getByRole('radio', { name: 'Scientific', exact: true }).check();
-  await expect(calculator).toHaveAttribute('data-mode', 'scientific');
-  await mode.getByRole('radio', { name: 'Graphing', exact: true }).check();
-  await expect(calculator).toHaveAttribute('data-mode', 'graphing');
-
-  const graph = calculator.locator('canvas.Graph__canvas');
-  const expression = calculator.getByRole('textbox', { name: 'Expression 1', exact: true });
-  await expression.fill('y=3*x+12');
-  await expect(expression).toHaveAccessibleDescription(/^Graphed as y/);
+  // A part that allows both kinds has one calculator: rows, and a graph as soon as a row can be drawn.
+  const calculator = page.getByRole('dialog', { name: 'Calculator' }).locator('.Wk');
+  const graph = calculator.locator('.Wk__graph canvas');
+  await expect(calculator.getByRole('textbox', { name: 'Row 1', exact: true })).toBeFocused();
+  await expect(graph).toHaveCount(0);
+  await page.keyboard.type('y=3*x+12');
   await expect(graph).toHaveAttribute('data-render', 'done');
   await expect(graph).toHaveAccessibleName(/^Graph of/);
-  await expression.clear();
-  await calculator.locator('.CalcFit summary').click();
-  const fit = calculator.getByRole('table', { name: 'Fit paired data' });
+  await calculator.locator('.WkBar [data-part="menu"]').click();
+  await page.locator('[data-part="clear"]').click();
+  await expect(calculator.locator('.WkRow')).toHaveCount(1);
+
+  await calculator.locator('[data-part="add"]').click();
+  await page.getByRole('menuitem', { name: 'Table', exact: true }).click();
   const points = [[1, 14], [2, 18], [3, 20], [4, 26], [5, 28], [6, 31], [7, 32], [8, 35]];
-  for (const [index, [x, y]] of points.entries()) {
-    if (index > 0) await calculator.getByRole('button', button('Add data row')).click();
-    await fit.getByRole('textbox', { name: `Row ${index + 1}, x` }).fill(String(x));
-    await fit.getByRole('textbox', { name: `Row ${index + 1}, y` }).fill(String(y));
+  for (const cell of points.flat()) {
+    await page.keyboard.type(String(cell));
+    await page.keyboard.press('Enter');
   }
-  await calculator.getByText('Predict at x', { exact: true }).locator('..').getByRole('textbox').fill('4.5');
-  const values = calculator.locator('.CalcFit__values dd');
-  await expect(values.nth(0)).toHaveText('3');
-  await expect(values.nth(1)).toHaveText('12');
-  await expect(graph).toHaveAccessibleName(/Fitted curve.*8 data points/);
+  await calculator.locator('[data-part="fit"]').click();
+  await page.getByRole('menuitemradio', { name: 'Line', exact: true }).click();
+  await expect(calculator.locator('[data-part="equation"]')).toContainText('f(x) = 3x + 12');
   await expect(graph).toHaveAttribute('data-render', 'done');
-  await expect(calculator.locator('output')).toHaveText('Predicted y = 25.5');
+  await expect(graph).toHaveAccessibleName(/^Graph of f\(x\)/);
+  await calculator.getByRole('textbox', { name: 'Row 1', exact: true }).focus();
+  await page.keyboard.type('f(4.5)');
+  await expect(calculator.locator('.WkRow').first().locator('.WkResult')).toHaveAttribute('data-value', '25.5');
   if (process.env.APCY_INTEGRATED === '1') {
     const planHash = integratedSatCandidates(process.env.APCY_CANDIDATE_MANIFEST)['sat-1'];
     const candidateId = 'sat/1/sat-1';

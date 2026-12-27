@@ -1,7 +1,9 @@
 import { describe, expect, it } from 'vitest';
 import { readFitTable } from '../fit/state';
+import { curveLook } from '../graph/colours';
 import { readParameters } from '../plot/parameters';
-import { readRows, valuesAt } from './reading';
+import { evaluateRows } from '..';
+import { readRows, shownOf, valuesAt } from './reading';
 import { colourOf, readSheet, withSheet } from './sheet';
 import { readCalculatorState, type CalculatorState } from './state';
 import { CalculatorStore } from './store';
@@ -94,6 +96,51 @@ describe('the workspace kept inside the stored shape of version 1 (#717)', () =>
     expect(colourOf(store.sheet, 'e3')).toBe(2);
   });
 
+  it('goes on past the sixth colour with a number that has a line style, and takes a freed colour first', () => {
+    const { store, saved } = setup();
+    const ids = ['e1', ...Array.from({ length: 9 }, () => store.insert()!)];
+    expect(ids.map(id => colourOf(store.sheet, id))).toEqual([0, 1, 2, 3, 4, 5, 6, 7, 8, 9]);
+    // The seventh has the first colour again and is told from the first by its dashes.
+    expect(curveLook(6, 'light').colour).toBe(curveLook(0, 'light').colour);
+    expect(curveLook(0, 'light').dash).toEqual([]);
+    expect(curveLook(6, 'light').dash.length).toBeGreaterThan(0);
+    // It is read back as it was written.
+    const again = new CalculatorStore({ stored: last(saved), modes: ['graphing'] });
+    expect(ids.map(id => colourOf(again.sheet, id))).toEqual([0, 1, 2, 3, 4, 5, 6, 7, 8, 9]);
+    expect(readRows(again.state, again.sheet, 'radians', true).graphRows.map(row => row.colour)).toEqual([0, 1, 2, 3, 4, 5, 6, 7, 8, 9]);
+    // A plain line that went is taken before another dashed one, and a dashed one before a second kind of dashes.
+    const taken = (id: string): number => colourOf(store.sheet, id);
+    store.removeItem(ids[2]!);
+    expect(taken(store.insert()!)).toBe(2);
+    store.removeItem(ids[7]!);
+    expect(taken(store.insert()!)).toBe(7);
+    expect(taken(store.insert()!)).toBe(10);
+    // A table has a number of the same row.
+    expect(taken(store.addTable()!)).toBe(11);
+    // A number that no line style is written for is not kept.
+    const odd = { ...last(saved), tables: [null, { kind: 'workspace', colours: { e1: 36, e2: 35, e3: -1, e4: 2.5 } }] };
+    const read = readSheet(readCalculatorState(odd, ['graphing']).state);
+    expect([colourOf(read, 'e1'), colourOf(read, 'e2'), colourOf(read, 'e3'), colourOf(read, 'e4')]).toEqual([0, 35, 2, 3]);
+  });
+
+  it('puts the first table in the place of the one empty row, and undo brings the row back', () => {
+    const { store } = setup();
+    const table = store.addTable(null)!;
+    expect(order(store)).toEqual([table]);
+    expect(store.state.expressions).toEqual([]);
+    expect(colourOf(store.sheet, table)).toBe(0);
+    store.undo();
+    expect(order(store)).toEqual(['e1']);
+    // A row with something in it stays, and so does an empty one among others.
+    store.edit('e1', '2+3');
+    const kept = store.addTable(null)!;
+    expect(order(store)).toEqual(['e1', kept]);
+    const { store: other } = setup();
+    const second = other.insert('e1')!;
+    const third = other.addTable(null)!;
+    expect(order(other)).toEqual(['e1', second, third]);
+  });
+
   it('undoes deleting, clearing and reordering, and keeps what the eye chose', () => {
     const { store } = setup();
     store.edit('e1', 'y=x');
@@ -135,7 +182,8 @@ describe('the workspace kept inside the stored shape of version 1 (#717)', () =>
     store.setModel(table, 'linear');
     let added = 0;
     while (store.insert() !== null) added += 1;
-    expect(added).toBe(29);
+    // The table stands where the empty row stood, so it and its curve leave thirty.
+    expect(added).toBe(30);
     expect(store.canInsert).toBe(false);
     expect(store.addTable(null)).toBeNull();
     store.setModel(table, null);
@@ -152,10 +200,11 @@ describe('the workspace kept inside the stored shape of version 1 (#717)', () =>
     expect(store.sheet.tables[0]!.rows).toEqual([['', '']]);
     store.undo();
     expect(store.sheet.tables[0]!.rows).toEqual([['', ''], ['', ''], ['', '5']]);
-    store.setValues('e1');
-    store.setValueCell('e1', 6, '9');
-    expect(store.sheet.values.e1).toEqual(['-2', '-1', '0', '1', '2', '', '9']);
-    store.setValues('e1', null);
+    const row = store.insert(null, 'y=x')!;
+    store.setValues(row);
+    store.setValueCell(row, 6, '9');
+    expect(store.sheet.values[row]).toEqual(['-2', '-1', '0', '1', '2', '', '9']);
+    store.setValues(row, null);
     expect(store.sheet.values).toEqual({});
   });
 });
@@ -176,6 +225,18 @@ describe('what the rows are read as (#717)', () => {
     expect(read(['y=x'], [], false).reading.drawable).toBe(false);
   });
 
+  it('calls what only a graph shows no fault where there is no graph', () => {
+    const shown = (text: string, graph: boolean) => {
+      const { store, reading } = read([text], [], graph);
+      const row = store.state.expressions[0]!;
+      return shownOf(row, evaluateRows(reading.engine)[0], reading.curves.has('e1'), reading.stated.has('e1'), false, graph).kind;
+    };
+    expect(['x = 3', 'y = 2', 'x^2+y^2=4', 'x<3'].map(text => shown(text, false))).toEqual(['graphless', 'graphless', 'graphless', 'graphless']);
+    expect(['x = 3', 'x^2+y^2=4'].map(text => shown(text, true))).toEqual(['none', 'none']);
+    // A number is a number with or without a graph, and a row that cannot be read is a fault in both.
+    expect([shown('2+3', false), shown('2+', false), shown('2+', true)]).toEqual(['value', 'problem', 'problem']);
+  });
+
   it('offers a slider for each letter without a value, and gives the row that states one a slider', () => {
     const { reading } = read(['y=a*x+b', 'a = 1']);
     expect(reading.offers.get('e1')).toEqual([{ name: 'b' }]);
@@ -183,6 +244,13 @@ describe('what the rows are read as (#717)', () => {
     expect([...reading.stated]).toEqual(['e2']);
     expect([...reading.curves]).toEqual([]);
     expect(read(['y=a*x+b', 'a = 1', 'b = 2']).reading.curves.has('e1')).toBe(true);
+  });
+
+  it('gives a slider to a letter only once another row uses it: a constant alone is one line', () => {
+    expect([...read(['a = 2', 'y=ax+b', 'P = 1200']).reading.sliders.keys()]).toEqual(['e1']);
+    expect([...read(['P = 1200', 'a = 5', '7*8']).reading.sliders.keys()]).toEqual([]);
+    // A letter before a bracket is a factor when it has a value.
+    expect([...read(['f = 2', 'f(3)']).reading.sliders.keys()]).toEqual(['e1']);
   });
 
   it('offers each letter of a product written without signs', () => {

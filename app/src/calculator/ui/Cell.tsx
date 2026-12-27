@@ -1,4 +1,5 @@
 import type { Ref } from 'preact';
+import { SIGNS } from '../../text/calculator-workspace';
 
 /** What the keypad types into: the field of a row, or a cell. */
 export interface Typing { press(key: string): void }
@@ -45,14 +46,28 @@ export interface CellProps {
   readonly invalid?: boolean;
 }
 
+/** A cell shows the minus of a row; what is kept, and what is given on, has the one of a keyboard. */
+const shown = (text: string): string => text.replace(/-/g, SIGNS.minus);
+const kept = (text: string): string => text.replace(/−/g, '-');
+
 const KEYBOARD = { shown: 'decimal', hidden: 'none' } as const;
 const PLAIN = { autoComplete: 'off', autoCapitalize: 'off', autoCorrect: 'off', spellcheck: false, enterKeyHint: 'next' } as const;
 
 /** A number typed into a table, a slider's end or an edge of the view. */
 export function Cell({ value, onValue, label, systemKeyboard, onTyping, onEnter, onEdge, onBlur, onFocus, class: extra, maxLength = 64, inputRef, invalid }: CellProps) {
-  return <input ref={inputRef} class={`WkCell${extra ? ` ${extra}` : ''}`} value={value} aria-label={label} aria-invalid={invalid ? 'true' : undefined}
+  return <input ref={inputRef} class={`WkCell${extra ? ` ${extra}` : ''}`} value={shown(value)} aria-label={label} aria-invalid={invalid ? 'true' : undefined}
     maxLength={maxLength} {...PLAIN} inputMode={systemKeyboard ? KEYBOARD.shown : KEYBOARD.hidden}
-    onInput={event => onValue(event.currentTarget.value)}
+    onInput={event => {
+      const input = event.currentTarget;
+      const text = shown(input.value);
+      if (text !== input.value) {
+        // One sign for one sign: the caret stays where it is.
+        const [start, end] = [input.selectionStart, input.selectionEnd];
+        input.value = text;
+        input.setSelectionRange(start, end);
+      }
+      onValue(kept(text));
+    }}
     onFocus={event => {
       const input = event.currentTarget;
       onTyping({ press: key => pressInput(input, key, onEnter) });

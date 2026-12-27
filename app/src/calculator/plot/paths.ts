@@ -78,6 +78,8 @@ export interface PathShape {
   readonly range: PathRange;
   /** Connected pieces, flat `[x0, y0, x1, y1, ...]`. No piece spans a jump, a place with no value, or a withheld interval. Empty when `coarse`. */
   readonly segments: readonly (readonly number[])[];
+  /** The parameter at every point of `segments`, piece by piece (#720): what a traced point and a crossing are read at. */
+  readonly params: readonly (readonly number[])[];
   /** Points evaluated, for the text and for the tests of the limit. */
   readonly samples: number;
   /** Ascending parameter values where the path has no value or jumps: a piece ends or starts there. At most `PATHS.maxListed`. */
@@ -92,7 +94,7 @@ export interface PathShape {
 /** A shape for a path that could not be drawn at all. */
 export const failedPath = (failure: Failure, range: PathRange | null = null): PathShape => ({
   range: range ?? { from: 0, to: 0, fromClosed: true, toClosed: true, written: false },
-  segments: [], samples: 0, gaps: [], unresolved: [], coarse: false, ends: [], failure
+  segments: [], params: [], samples: 0, gaps: [], unresolved: [], coarse: false, ends: [], failure
 });
 
 type Sample = PathPoint | null;
@@ -223,6 +225,7 @@ export function* samplePath(path: PathSource, spec: SampleSpec, allowance: Budge
 
   leaves.sort((x, y) => x.lo - y.lo || x.hi - y.hi);
   const segments: number[][] = [];
+  const params: number[][] = [];
   let current: number[] | null = null;
   let end = -1;
   const gaps: number[] = [];
@@ -234,7 +237,9 @@ export function* samplePath(path: PathSource, spec: SampleSpec, allowance: Budge
       else {
         current = [leaf.a!.x, leaf.a!.y, leaf.b!.x, leaf.b!.y];
         segments.push(current);
+        params.push([parameterAt(leaf.lo)]);
       }
+      params[params.length - 1]!.push(parameterAt(leaf.hi));
       end = leaf.hi;
       continue;
     }
@@ -262,7 +267,7 @@ export function* samplePath(path: PathSource, spec: SampleSpec, allowance: Budge
   if (first && startAt) ends.push({ at: 'start', parameter: range.from, x: startAt.x, y: startAt.y, closed: range.fromClosed });
   if (last && endAt) ends.push({ at: 'end', parameter: range.to, x: endAt.x, y: endAt.y, closed: range.toClosed });
   return {
-    range, segments: coarse ? [] : segments, samples, gaps: coarse ? [] : gaps, unresolved: coarse ? [] : unresolved, coarse,
+    range, segments: coarse ? [] : segments, params: coarse ? [] : params, samples, gaps: coarse ? [] : gaps, unresolved: coarse ? [] : unresolved, coarse,
     ends: coarse ? [] : ends, failure: null
   };
 }

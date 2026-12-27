@@ -1,7 +1,7 @@
 export { TrainerLayout, Page, Button, Notice, type Destination } from './layout';
 export { StartScreen } from './start/StartScreen';
 export { SetScreen, type SetScreenProps } from './set/SetScreen';
-export { QuestionTool, type QuestionCalculator } from './set/tool';
+export { CALCULATOR_KEY, QuestionTool, type QuestionCalculator } from './set/tool';
 export { Sheets } from './sheets/Sheets';
 export { createSheetMemory, leaveSheets, type SheetMemory } from './sheets/memory';
 export { isInSet, isSheetPlace, type SheetPlace } from './sheets/places';

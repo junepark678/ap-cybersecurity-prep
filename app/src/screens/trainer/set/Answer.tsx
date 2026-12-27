@@ -68,7 +68,9 @@ export function Choices({ item, order, selected, locked, verdict, onChoose, stru
         {choiceBox({
           block: 'TrainerChoice', scope, option: option.id, checked: chosen, struck: out, tabIndex: index === stop ? 0 : -1,
           badge: mark === 'right' ? <Icon icon="check" /> : mark === 'wrong' ? <Icon icon="close" /> : choiceLetter(index),
-          describedBy: verdict && chosen ? verdict.id : mark === 'right' ? `${scope}--tag` : out ? `${scope}--state` : undefined,
+          // Said after the letter, as a part of the name, as on the phone: a name is always read, a description not.
+          state: out ? `${scope}--state` : undefined,
+          describedBy: verdict && chosen ? verdict.id : mark === 'right' ? `${scope}--tag` : undefined,
           boxRef: element => { boxes.current[index] = element; },
           onKeyDown: event => {
             // Enter on the chosen option goes on to the check, and after it to the next question.

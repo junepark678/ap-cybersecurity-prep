@@ -34,6 +34,20 @@ export function numberText(value: number, digits = DIGITS): string {
   return shown.exponent === null ? shown.digits : `${shown.digits}×10^${signed(String(shown.exponent))}`;
 }
 
+/**
+ * An edge of the graph's view as it is typed back, with the keyboard's minus: four digits, or the whole number where
+ * it is as short as that anyway, so that an edge that was typed reads as it was typed.
+ */
+export function edgeText(value: number): string {
+  const plain = (digits: number): string => {
+    const rounded = Number(value.toPrecision(digits)) + 0;
+    const size = Math.abs(rounded);
+    return size !== 0 && (size >= 1e9 || size < 1e-5) ? rounded.toExponential().replace('e+', 'e') : String(rounded);
+  };
+  const whole = plain(15);
+  return whole.replace(/^-|\.|e.*$/g, '').replace(/^0+/, '').length <= 6 ? whole : plain(4);
+}
+
 /** A fraction in lowest terms; `top` carries the sign. */
 export interface Fraction { readonly top: number; readonly bottom: number }
 

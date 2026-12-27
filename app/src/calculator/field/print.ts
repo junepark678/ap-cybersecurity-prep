@@ -1,5 +1,5 @@
 import { isCall, NO_NAMES, rowNames, type Names } from '../names';
-import { callOf, INVERSE, isFunction, nameOf, tokens, type Atom, type Box, type Row, type Spans } from './tree';
+import { callOf, INVERSE, isFunction, nameOf, saidLetter, tokens, type Atom, type Box, type Row, type Spans } from './tree';
 
 /** Text with the places of what it was made of. */
 interface Out { readonly text: string; readonly marks: readonly (readonly [Atom | Row, number, number])[] }
@@ -76,7 +76,7 @@ function parts(row: Row, names: Names): Part[] {
       } else add(isFunction(atom.name) ? 'function' : 'constant', mark(atom, plain(atom.name)));
     } else if (kind === 'post') {
       const under = base();
-      add('unit', join(under?.out ?? '', mark(atom, plain('!'))), under?.head);
+      add('unit', join(under?.out ?? '', mark(atom, letters([atom], names))), under?.head);
       list[list.length - 1] = { ...list[list.length - 1]!, tail: false };
     } else if (atom.t === 'pow') {
       const under = base();
@@ -174,7 +174,10 @@ function boxed(atom: Box, names: Names): Out {
     }
     default: {
       const { name, order } = callOf(atom.t)!;
-      return join(`${name}(`, ...order.flatMap((slot, index) => (index ? [',', inner(slots[slot]!, names)] : [inner(slots[slot]!, names)])), ')');
+      const letter = saidLetter(atom, names);
+      // A derivative with no place is the one at its own letter.
+      const nowhere = atom.t === 'derivative' && !slots[1]!.length;
+      return join(`${name}(`, ...order.flatMap((slot, index) => (index ? [nowhere && !letter ? '' : ',', inner(slots[slot]!, names)] : [inner(slots[slot]!, names)])), letter && `,${letter}`, ')');
     }
   }
 }
