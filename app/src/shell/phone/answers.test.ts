@@ -434,3 +434,80 @@ describe('the time of a question is the time it was on screen', () => {
     expect(times(app).map(([, ms]) => ms)).toEqual([30_000, 50_000]);
   });
 });
+
+describe('what Start goes on with', () => {
+  const given = { kind: 'choice', given: 'a', ok: false } as const;
+
+  it('goes on with the set that already practises what was chosen, after Next up was changed for minutes', async () => {
+    const app = await begun();
+    app.at('practice');
+    app.at('skills');
+    await settle();
+    app.send({ type: 'practise', program: null, skills: [SKILL], now: true });
+    app.at('question');
+    await vi.waitFor(() => { expect(app.up.view()).toMatchObject({ phase: 'question', plan: { skills: [SKILL] } }); });
+    await app.up.check(given);
+    const first = asked(app.up.view());
+    app.at('practice');
+    await settle();
+    app.send({ type: 'length', length: 5 });
+    await vi.waitFor(() => { expect(app.parts.practice).toMatchObject({ length: 5, open: true }); });
+    app.send({ type: 'start' });
+    app.at('question');
+    await vi.waitFor(() => { expect(app.sets.view()).toMatchObject({ phase: 'question', plan: first.plan, n: 2 }); });
+    expect(app.log('set_start')).toMatchObject([{ set: first.plan.set, skills: [SKILL] }]);
+    expect(app.log('set_end')).toEqual([]);
+  });
+
+  it('begins with what was chosen since the open set was left, also after the app was started again', async () => {
+    const before = await begun();
+    before.at('practice');
+    await settle();
+    before.send({ type: 'length', length: 5 });
+    await vi.waitFor(() => { expect(before.parts.practice!.length).toBe(5); });
+    before.send({ type: 'start' });
+    before.at('question');
+    await vi.waitFor(() => { expect(before.sets.view().phase).toBe('question'); });
+    await before.sets.check(given);
+    const first = asked(before.sets.view());
+    before.at('practice');
+    await vi.waitFor(() => { expect(before.parts.practice!.open).toBe(true); });
+    now += 60_000;
+    before.at('skills');
+    before.send({ type: 'practise', program: null, skills: [SKILL] });
+    before.at('practice');
+    await vi.waitFor(() => { expect(before.parts.practice).toMatchObject({ open: false, choice: { skills: 1 } }); });
+
+    const app = await phone(before.native, 'practice');
+    expect(app.parts.practice).toMatchObject({ open: false, choice: { skills: 1 }, next: { id: SKILL } });
+    app.send({ type: 'start' });
+    app.at('question');
+    await vi.waitFor(() => { expect(app.sets.view()).toMatchObject({ phase: 'question', plan: { mode: 'quick', skills: [SKILL] } }); });
+    expect(app.log('set_end')).toMatchObject([{ set: first.plan.set, reason: 'left' }]);
+  });
+
+  it('goes on with a set of a skill\'s page that was left, until something else is chosen after it', async () => {
+    const before = await begun();
+    before.at('practice');
+    await settle();
+    before.send({ type: 'length', length: 5 });
+    await vi.waitFor(() => { expect(before.parts.practice!.length).toBe(5); });
+    await drillOn(before, SKILL);
+    await before.sets.check(given);
+    const first = asked(before.sets.view());
+    before.at('skill', SKILL);
+    before.at('skills');
+    before.at('practice');
+    await vi.waitFor(() => { expect(before.parts.practice!.open).toBe(true); });
+
+    const app = await phone(before.native, 'practice');
+    expect(app.parts.practice!.open).toBe(true);
+    now += 60_000;
+    app.send({ type: 'practise', program: 'sat-rw', skills: [] });
+    await vi.waitFor(() => { expect(app.parts.practice).toMatchObject({ open: false, choice: { program: { id: 'sat-rw' } } }); });
+    app.send({ type: 'start' });
+    app.at('question');
+    await vi.waitFor(() => { expect(app.sets.view()).toMatchObject({ phase: 'question', plan: { mode: 'quick', program: 'sat-rw' } }); });
+    expect(app.log('set_end')).toMatchObject([{ set: first.plan.set, reason: 'left' }]);
+  });
+});

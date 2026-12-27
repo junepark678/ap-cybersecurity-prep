@@ -31,7 +31,7 @@ export { numberProblem, optionOrder } from './set/question';
 export { useItem } from './set/SetScreen';
 export { shortest } from './next/piece';
 export { useSheet } from './sheets/view';
-export { choosable, chosenSkills, keepChoice, type Choice } from './start/choice';
+export { choosable, chosenAt, chosenSkills, keepChoice, type Choice } from './start/choice';
 export { activityWeeks } from './activity/activity';
 export { FEW, inSeconds, numbersOf, percent, shareOf, SLOW, TEST_SECONDS, weakestOf, windowStart } from './activity/numbers';
 export { ProgressPage } from './activity/ProgressPage';

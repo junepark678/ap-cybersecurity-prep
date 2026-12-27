@@ -56,6 +56,9 @@ function noted(note: Note): Dated | null {
   return null;
 }
 
+/** When something was last chosen on this device. Null: never, or not as this version keeps it. */
+export const chosenAt = (note: Note): number | null => noted(note)?.t ?? null;
+
 /** The skills that can be chosen, in the order of the curriculum: of a program that is on, and with a question to ask. */
 export const choosable = (state: LearnerState, index: TrainerIndex): Skill[] =>
   index.skills.filter(({ id, program }) => state.prefs.programs[program].on && hasQuestions(index, state, id));

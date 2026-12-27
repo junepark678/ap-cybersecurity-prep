@@ -2,11 +2,11 @@
 // keeps the Trainer running under them, tells them what to show (`contract.ts`), does what they ask, and draws the one
 // thing the web view still shows: the document of a question or a sheet. docs/android-ui.md says how a page uses it.
 import { render } from 'preact';
-import { choiceNote, createItems, createSheetMemory, emptyWords, keepChoice, nextSet, type Items } from '../../screens/trainer';
+import { choiceNote, chosenAt, createItems, createSheetMemory, emptyWords, keepChoice, nextSet, type Items } from '../../screens/trainer';
 import { checksNow } from '../../trainer/focus';
 import { hasPrefs, prefsChange } from '../../trainer/prefs';
 import type { Resumable, SetController } from '../../trainer/set';
-import type { LearnerState, NewEvent, Program, TrainerIndex } from '../../trainer/types';
+import type { LearnerState, NewEvent, OpenSet, Program, TrainerIndex } from '../../trainer/types';
 import { openPlacement } from '../placement';
 import type { TrainerBackend } from '../trainer-host';
 import { appVersion } from '../version';
@@ -92,8 +92,6 @@ export function mountPhone(element: HTMLElement, shell: PhoneShell, open: () => 
   let placing = false;
   /** The first run is being ended: its page stays until the question is there. */
   let beginning = false;
-  /** Something else was chosen to practise: Start begins with it, and does not go on with the set left open. */
-  let anew = false;
   let toldDrawn = false;
   let queued = false;
   /** Where the question stood when a sheet took its place. */
@@ -162,8 +160,19 @@ export function mountPhone(element: HTMLElement, shell: PhoneShell, open: () => 
   /** The learner has not begun: nothing was answered, and no question waits that was only looked at. */
   const isNewcomer = (known: Learner): boolean => isFresh(known, backend!.log.dev) && !(nextOn() && backend!.next!.up.waiting());
   const choiceOf = ({ state, index, lines }: Learner) => nextSet(state, index, lines, backend!.choice ?? OWN_NOTE, { minutes: minutesOf(state) });
+  /**
+   * Something else was chosen to practise than the set left open asks for: Start begins with that, and does not go on
+   * with the set. It is read from what is kept, so that it holds after the app was started again. A set of Start is
+   * told by what it practises. A set of a skill's page or a focus session practises nothing that is chosen, and gives
+   * way to what was chosen after its last record.
+   */
+  function passedBy(known: Learner, { plan, lastT }: OpenSet): boolean {
+    const { program, skills } = choiceOf(known);
+    if (plan.mode === 'quick') return plan.program !== program || plan.skills.length !== skills.length || !plan.skills.every(skill => skills.includes(skill));
+    return (chosenAt(backend!.choice ?? OWN_NOTE) ?? 0) > lastT;
+  }
   /** The set left open that Start goes on with, a focus session too (#708). Not after something else was chosen. */
-  const openSet = (): Resumable | null => nextOn() || anew ? null : resumable;
+  const openSet = (known: Learner): Resumable | null => nextOn() || !resumable || passedBy(known, resumable) ? null : resumable;
 
   /** The skill that Start begins with. */
   function nextSkill(known: Learner): string | null {
@@ -178,7 +187,7 @@ export function mountPhone(element: HTMLElement, shell: PhoneShell, open: () => 
       // Its question is not there yet, or could not be opened: what a set of this choice would begin with.
       return sets.ahead(choiceOf(known))?.skill ?? null;
     }
-    return openSet()?.coming?.skill ?? sets.ahead(choiceOf(known))?.skill ?? null;
+    return openSet(known)?.coming?.skill ?? sets.ahead(choiceOf(known))?.skill ?? null;
   }
 
   function questionNow(known: Learner): QuestionPart | null {
@@ -222,7 +231,7 @@ export function mountPhone(element: HTMLElement, shell: PhoneShell, open: () => 
       summary: summaryNow(known),
     };
     if (ready) parts.practice = practicePart(known, {
-      next: nextSkill(known), open: !!levelNow() || !!openSet(), length: nextOn() ? 0 : minutesOf(known.state), choice: choiceOf(known),
+      next: nextSkill(known), open: !!levelNow() || !!openSet(known), length: nextOn() ? 0 : minutesOf(known.state), choice: choiceOf(known),
     });
     if (at.page === 'skills' || at.page === 'skill') parts.skills = skillsPart(known, choiceOf(known));
     if (at.page === 'skill' && at.skill) parts.skill = skillPart(known, at.skill, sessionOn(known, at.skill));
@@ -351,7 +360,7 @@ export function mountPhone(element: HTMLElement, shell: PhoneShell, open: () => 
 
   /**
    * Puts what Start begins with on the question page. `other`: what is practised was chosen with this tap, and an open
-   * set of something else gives way to it, as it does after `practise` (`anew`). Rejects when nothing could be asked.
+   * set of something else gives way to it, as it does after `practise` (`passedBy`). Rejects when nothing could be asked.
    */
   async function ask(known: Learner, other = false) {
     const next = backend!.next!, sets = backend!.sets!, level = levelNow();
@@ -390,9 +399,8 @@ export function mountPhone(element: HTMLElement, shell: PhoneShell, open: () => 
     // A set that cannot be put back now is left as it is. One whose time was up has ended, and the next one begins.
     if (left && !goes && sets.view().phase !== 'ended') throw new Error('the set was not resumed');
     // What was entered in the open set is not lost to the new choice: that set goes on, and gives way at the Start after.
-    if (goes && (!(other || anew) || entered(sets))) return;
+    if (goes && (!(other || passedBy(known, left)) || entered(sets))) return;
     if (!await sets.start(choiceOf(known))) throw new Error('no set was started');
-    anew = false;
   }
   /** Runs `work`, which puts a question on its page. One at a time. */
   async function starts(work: () => Promise<void>, again: () => void) {
@@ -590,7 +598,6 @@ export function mountPhone(element: HTMLElement, shell: PhoneShell, open: () => 
       case 'placement': return void placement(intent.program);
       case 'practise':
         keepChoice(backend!.choice ?? OWN_NOTE, known.lines, known.now, choiceFor(known, intent.program, intent.skills));
-        anew = true;
         // At once: as Start does after a choice, which ends the set that finds the level too.
         if (intent.now) return void start(true);
         // Something else is chosen, which ends it, unless it holds what was entered: then it goes on at Start.
