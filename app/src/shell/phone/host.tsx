@@ -31,7 +31,7 @@ const OPEN_MS = 1000;
 /** The length that stands where the goals hold one the phone does not offer. */
 const USUAL_MINUTES = 5;
 
-interface At { page: PhonePage; skill: string | null; serial: number; trap?: string | null }
+interface At { page: PhonePage; skill: string | null; serial: number; trap?: string | null; over?: boolean }
 /**
  * Kept on this phone: the set on the question page, where that is not Next up's. The system may close the app under
  * it, and the page then comes back with that set, and with what was entered in it.
@@ -109,8 +109,6 @@ export function mountPhone(element: HTMLElement, shell: PhoneShell, open: () => 
   const memory = createSheetMemory();
   /** The `serial` whose sheet is all there. */
   let readFor = -1;
-  /** The sheet on screen was opened over a question, whose set it belongs to. */
-  let inSet = false;
   /** The sheet whose page was just left, which stays in the web view while that page moves away. */
   let leaving: { sheet: At; timer: ReturnType<typeof setTimeout> } | null = null;
   /** The set of a skill's page that gave way to Next up, or is over: the question page is Next up's again. */
@@ -324,7 +322,7 @@ export function mountPhone(element: HTMLElement, shell: PhoneShell, open: () => 
   }
   /** Keeps which set is on the question page, or under a sheet that is read over it. Next up keeps its own question. */
   function keepShown() {
-    const view = at.page === 'question' || (at.page === 'sheet' && inSet) ? running()?.view() : null;
+    const view = onQuestion() ? running()?.view() : null;
     const set = view && view.phase !== 'idle' && view.phase !== 'ended' && !asksNext() ? view.plan.set : null;
     if (set !== shownSet) shownNote.write(shownSet = set);
   }
@@ -334,10 +332,9 @@ export function mountPhone(element: HTMLElement, shell: PhoneShell, open: () => 
    * Opened anew, the app begins as Start does: the page is Next up's, and the set keeps it only with what was entered.
    */
   async function putBack({ state }: Learner) {
-    const { sets, log } = backend!, set = shownSet, sheet = at.page === 'sheet';
-    if (!set || (at.page !== 'question' && !sheet)) return;
+    const { sets, log } = backend!, set = shownSet;
+    if (!set || !onQuestion()) return;
     if (state.openSets.get(log.dev)?.plan.set === set && await sets!.resume()) {
-      inSet ||= sheet;
       if (!restored && nextOn() && !entered(sets!)) {
         past = set;
         void sets!.setHidden(true);
@@ -362,7 +359,7 @@ export function mountPhone(element: HTMLElement, shell: PhoneShell, open: () => 
     if (items?.of !== known.index) items = { of: known.index, items: createItems(known.index, backend!.pack) };
     const { pack, log, clock: time } = backend!, onRead = ({ skill, rev }: { skill: string; rev: number }, ms: number) => log.append({ type: 'sheet', skill, rev, ms });
     const sheet = at.page === 'sheet' ? at : leaving?.sheet;
-    if (sheet?.skill) return render(<SheetDocument key={sheet.serial} skill={sheet.skill} trap={sheet.trap ?? null} inSet={inSet} index={known.index} pack={pack} memory={memory} clock={time}
+    if (sheet?.skill) return render(<SheetDocument key={sheet.serial} skill={sheet.skill} trap={sheet.trap ?? null} inSet={!!sheet.over} index={known.index} pack={pack} memory={memory} clock={time}
       checks={(of, asOf) => checksNow(of, known.state, known.index, asOf, resumable)} onChecks={of => beginOwn((now, engine) => quickChecks(now, engine, of, time), true)} onRead={onRead}
       onShown={now => { readFor = now ? sheet.serial : -1; publish(); }} />, element);
     // One for each way of asking: what a question remembers of itself does not pass to the other.
@@ -375,8 +372,14 @@ export function mountPhone(element: HTMLElement, shell: PhoneShell, open: () => 
       onShown={now => { shown = now; publish(); }}>{question}</FocusDocument> : question, element);
   }
 
-  /** Whether the time of the set on the question page runs: on that page, and on a sheet that is read over it. */
-  const timed = (): boolean => !document.hidden && (at.page === 'question' || (at.page === 'sheet' && inSet));
+  /**
+   * The learner is at the question: on its page, or on a sheet that is read over it. The phone says which sheet is
+   * (`at.over`), from the stack that it keeps when the system closes the app. The sheet then belongs to the question's
+   * set: its time counts for the question, and it offers no quick checks.
+   */
+  const onQuestion = (): boolean => at.page === 'question' || (at.page === 'sheet' && !!at.over);
+  /** Whether the time of the set on the question page runs. */
+  const timed = (): boolean => !document.hidden && onQuestion();
   /**
    * The clock of a question runs while that question is on screen. Two can be alive: the one of Next up waits while a
    * set of a skill's page, a focus session or the set that finds the level has the question page, and none of that
@@ -659,11 +662,9 @@ export function mountPhone(element: HTMLElement, shell: PhoneShell, open: () => 
     if (to.page !== 'question') blank = false;
     if (leaving) clearTimeout(leaving.timer);
     leaving = null;
-    if (to.page === 'sheet' && from.page !== 'sheet') {
-      inSet = from.page === 'question';
-      // The question keeps its place while a sheet is read over it.
-      scrolled = shown && { key: shown.key, top: window.scrollY };
-    } else if (to.page === 'question' && from.page === 'sheet') window.scrollTo(0, 0);
+    // The question keeps its place while a sheet is read over it.
+    if (to.page === 'sheet' && from.page !== 'sheet') scrolled = shown && { key: shown.key, top: window.scrollY };
+    else if (to.page === 'question' && from.page === 'sheet') window.scrollTo(0, 0);
     // Under a page without a document the sheet stays until that page has covered it.
     else if (from.page === 'sheet' && to.page !== 'sheet') leaving = { sheet: from, timer: setTimeout(() => { leaving = null; window.scrollTo(0, 0); publish(); }, LEAVING_MS) };
     if (to.page !== 'question' && to.page !== 'level' && !levelNow()) placing = false;

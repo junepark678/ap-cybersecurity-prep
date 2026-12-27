@@ -335,8 +335,12 @@ export interface Look {
 }
 
 export type Intent =
-  /** Where the learner is now. `serial` counts up, and `document.serial` answers it. `skill`: the one that is open. `trap`: the trap a sheet opens at. */
-  | { type: 'at'; page: PhonePage; skill: string | null; serial: number; trap?: string | null }
+  /**
+   * Where the learner is now. `serial` counts up, and `document.serial` answers it. `skill`: the one that is open. `trap`:
+   * the trap a sheet opens at. `over`: the question page lies under this one, as under a sheet that is read over a
+   * question. The phone says it from its stack, which the system keeps when it closes the app.
+   */
+  | { type: 'at'; page: PhonePage; skill: string | null; serial: number; trap?: string | null; over?: boolean }
   | ({ type: 'look' } & Look)
   /** The system had closed the app, and it is open again where it was: the question page shows the set it showed. Sent before the first `at`. */
   | { type: 'restored' }
@@ -399,9 +403,9 @@ export function readIntent(message: string): Intent | null {
   const given = read as Record<string, unknown>;
   switch (given.type) {
     case 'at': {
-      const { page, skill = null, serial, trap = null } = given;
+      const { page, skill = null, serial, trap = null, over = false } = given;
       return (PAGES as readonly unknown[]).includes(page) && (skill === null || isText(skill)) && Number.isSafeInteger(serial) && (trap === null || isText(trap))
-        ? { type: 'at', page: page as PhonePage, skill, serial: serial as number, trap } : null;
+        && typeof over === 'boolean' ? { type: 'at', page: page as PhonePage, skill, serial: serial as number, trap, over } : null;
     }
     case 'look': {
       const { dark, colors, insets } = given as Partial<Look>;

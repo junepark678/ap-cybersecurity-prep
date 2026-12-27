@@ -338,7 +338,7 @@ data class Insets(val top: Float, val right: Float, val bottom: Float, val left:
 sealed interface Intent {
   @Serializable
   @SerialName("at")
-  data class At(val page: String, val skill: String?, val serial: Int, val trap: String? = null) : Intent
+  data class At(val page: String, val skill: String?, val serial: Int, val trap: String? = null, val over: Boolean = false) : Intent
 
   @Serializable
   @SerialName("look")

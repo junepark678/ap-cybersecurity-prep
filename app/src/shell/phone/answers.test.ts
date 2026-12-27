@@ -168,10 +168,39 @@ describe('after the system has closed the app', () => {
     const first = asked(before.sets.view());
     before.at('sheet', SKILL);
     await settle();
-    const app = await phone(before.native, 'sheet', true);
+    const app = await phone(before.native, 'sheet', true, { skill: SKILL, over: true });
     app.at('question');
     await vi.waitFor(() => { expect(app.sets.view()).toMatchObject({ phase: 'question', plan: first.plan, pick: first.pick }); });
     await vi.waitFor(() => { expect(app.parts.question?.skill.id).toBe(SKILL); });
+  });
+
+  it('keeps the sheet that was read over the question of Next up with that question: its time counts, and it offers no quick checks', async () => {
+    const before = await begun();
+    const first = asked(before.up.view());
+    before.tap('[data-option="a"]');
+    await settle();
+    time.now += 3_000;
+    before.at('sheet', first.pick.skill);
+    await settle();
+    expect(before.root.querySelector('.PhoneDoc__end .PhoneButton')).toBeNull();
+    await before.up.setHidden(true);
+    before.root.remove();
+    // The phone's stack says that the sheet lies over the question. No set of its own was on that page.
+    const app = await phone(before.native, 'sheet', true, { skill: first.pick.skill, over: true });
+    await vi.waitFor(() => { expect(app.root.querySelector('.PhoneDoc--sheet')?.childElementCount).toBeTruthy(); });
+    await settle(30);
+    expect(app.root.querySelector('.PhoneDoc__end .PhoneButton')).toBeNull();
+    time.now += 20_000;
+    app.at('question');
+    await settle(30);
+    expect(app.up.view()).toMatchObject({ phase: 'question', pick: first.pick, text: 'a' });
+    time.now += 2_000;
+    app.tap('button.PhoneChoice__check');
+    await settle();
+    expect(app.log('answer')).toMatchObject([{ item: first.pick.item, ms: 25_000 }]);
+    // The same sheet from the page of its skill is read for itself.
+    const apart = await phone(before.native, 'sheet', true, { skill: first.pick.skill, over: false });
+    await vi.waitFor(() => { expect(apart.root.querySelector('.PhoneDoc__end .PhoneButton')).toBeTruthy(); });
   });
 });
 

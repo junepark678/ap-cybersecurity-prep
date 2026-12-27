@@ -91,9 +91,9 @@ class Shell(private val context: Context, saved: Bundle?, private val onDrawn: (
   val parts: Parts get() = bridge.parts
 
   private var serials = 0
-  val nav = Navigator(saved?.getString(STACK)) { place ->
+  val nav = Navigator(saved?.getString(STACK)) { place, over ->
     serials += 1
-    bridge.send(Intent.At(place.page, place.skill, serials, place.trap))
+    bridge.send(Intent.At(place.page, place.skill, serials, place.trap, over))
     serials
   }
 

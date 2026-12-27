@@ -40,20 +40,33 @@ let later = 0;
 /** Long enough for what the engine does in turn to be done. */
 export const settle = (ms = 15) => new Promise(done => { setTimeout(done, ms); });
 
-/** The app started on `native` with `page` on screen, as the phone starts it. `restored`: the system had closed it there. */
-export async function phone(native: Device = device(), page: PhonePage = 'onboarding', restored = false) {
+/**
+ * The app started on `native` with `page` on screen, as the phone starts it. `restored`: the system had closed it there.
+ * `sheet`: the skill of the sheet it starts on, and whether that lies over the question page.
+ */
+export async function phone(native: Device = device(), page: PhonePage = 'onboarding', restored = false, sheet: { skill: string; over: boolean } | null = null) {
   const backend = await openBackend(loader, native, localStorage);
   const parts: Told = {}, signals: Signal[] = [];
   const root = document.body.appendChild(document.createElement('div'));
-  let serial = 1;
+  let serial = 1, under = !!sheet?.over;
   mountPhone(root, {
-    hello: () => JSON.stringify([...restored ? [{ type: 'restored' }] : [], { type: 'at', page, skill: null, serial }].map(intent => JSON.stringify(intent))),
+    // As `Bridge.kt` says it: where the phone stands, and then what waited.
+    hello: () => JSON.stringify([{ type: 'at', page, skill: sheet?.skill ?? null, serial, over: under }, ...restored ? [{ type: 'restored' }] : []].map(intent => JSON.stringify(intent))),
     snapshot: message => { Object.assign(parts, (JSON.parse(message) as Snapshot).parts); },
     signal: message => { signals.push(JSON.parse(message) as Signal); },
   }, async () => backend);
   const send = (intent: Intent) => { window.phoneEngine!.receive(JSON.stringify(intent)); };
-  /** Where the phone is now. Returns the serial that the document of that page answers with. */
-  const at = (to: PhonePage, skill: string | null = null): number => { send({ type: 'at', page: to, skill, serial: ++serial }); return serial; };
+  let last = page;
+  /**
+   * Where the phone is now. Returns the serial that the document of that page answers with. A sheet lies over the
+   * question page when it was opened from there, as the phone's stack has it.
+   */
+  const at = (to: PhonePage, skill: string | null = null): number => {
+    under = to === 'sheet' && (last === 'question' || (last === 'sheet' && under));
+    last = to;
+    send({ type: 'at', page: to, skill, serial: ++serial, over: under });
+    return serial;
+  };
   const log = (type: string) => backend.log.lines().filter(line => line.type === type).map(({ raw }) => JSON.parse(raw) as Record<string, unknown>);
   await vi.waitFor(() => { expect(parts.practice).toBeTruthy(); });
   /** Holds the next write to the store until `release` is called, as slow storage does. */

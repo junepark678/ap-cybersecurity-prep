@@ -93,7 +93,10 @@ shell.send(Intent.Practise(program = null, skills = listOf(id)))
 `retry`, `practise`, `drill`, `focus`, `clock`, `pass`, `flag`, `program`, `exam`,
 `placement`, `begin`, and those of Settings (below), of which `star` is also a
 skill's page's. The shell sends `at`
-and `look` itself. The engine reads an intent in `readIntent` (`contract.ts`),
+and `look` itself. With `at` it says whether the question page lies under the
+place (`over`, from the stack in `Navigator`): a sheet that is read over a
+question belongs to that question, also after the system had closed the app
+there. The engine reads an intent in `readIntent` (`contract.ts`),
 which turns away anything it does not know, and acts on it in `act`
 (`host.tsx`). An intent sent before the engine is up waits for it.
 

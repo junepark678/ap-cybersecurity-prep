@@ -90,12 +90,12 @@ class SettingsTest {
   @Test
   fun `the pages under Settings are kept over a restart, what is read among them`() {
     var told = 0
-    val nav = Navigator(null) { ++told }
+    val nav = Navigator(null) { _, _ -> ++told }
     nav.go(Place.Settings)
     nav.go(Place.Sync)
     nav.go(Place.Read("rust/12", "serde"))
     nav.admit()
-    val again = Navigator(nav.save()) { ++told }
+    val again = Navigator(nav.save()) { _, _ -> ++told }
     assertEquals(Place.Read("rust/12", "serde"), again.top)
     assertEquals(true, again.top.document)
     assertEquals("read", again.top.page)

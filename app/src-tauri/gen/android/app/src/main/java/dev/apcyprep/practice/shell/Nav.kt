@@ -152,11 +152,12 @@ private const val PEEK = 0.3f
 
 /**
  * The one back stack of the app (#706), and the move between two places while it lasts. The engine hears of each place
- * that is reached through `tell`, which returns the serial of what it said.
+ * that is reached through `tell`, which returns the serial of what it said. `over`: the question page lies under that
+ * place, as under a sheet that is read over a question. The stack says so, also after the system had closed the app.
  *
  * A page calls `go` and `back`. The rest is for the shell, which draws the move.
  */
-class Navigator(saved: String?, private val tell: (Place) -> Int) {
+class Navigator(saved: String?, private val tell: (place: Place, over: Boolean) -> Int) {
   private val stack = mutableStateListOf<Place>().apply {
     val kept = saved?.let { runCatching { wire.decodeFromString(ListSerializer(Place.serializer()), it) }.getOrNull() }
     addAll(kept?.takeIf { it.firstOrNull()?.tab == true || it == listOf(Place.Onboarding) } ?: listOf(Place.Practice))
@@ -190,8 +191,11 @@ class Navigator(saved: String?, private val tell: (Place) -> Int) {
   var awaited by mutableStateOf<Pair<Place, Int>?>(null)
     private set
 
+  /** Tells the engine of `place`, which lies over `under`. */
+  private fun say(place: Place, under: List<Place> = stack.dropLast(1)): Int = tell(place, !place.tab && Place.Question in under)
+
   /** The serial of what the engine was last told. */
-  var serial = tell(top)
+  var serial = say(top)
     private set
 
   fun save(): String = wire.encodeToString(ListSerializer(Place.serializer()), stack.toList())
@@ -202,7 +206,7 @@ class Navigator(saved: String?, private val tell: (Place) -> Int) {
   /** Opens a page over this one, or changes to a tab. A page with a document comes once the document is drawn. */
   fun go(place: Place) {
     if (place == top || awaited != null) return
-    serial = tell(place)
+    serial = say(place, instead ?: stack)
     if (place.document) awaited = place to serial else arrive(place)
   }
 
@@ -245,7 +249,7 @@ class Navigator(saved: String?, private val tell: (Place) -> Int) {
     instead = null
     reached = if (top.tab) Move.TAB else Move.POP
     if (stack.size > 1) stack.removeAt(stack.size - 1) else stack[0] = to
-    serial = tell(to)
+    serial = say(to)
     return true
   }
 
@@ -261,7 +265,7 @@ class Navigator(saved: String?, private val tell: (Place) -> Int) {
     if (awaited == null) return
     awaited = null
     instead = null
-    serial = tell(top)
+    serial = say(top)
   }
 
   /** Puts `places` in the place of the stack without a move, as when the app opens at a question. */
@@ -272,7 +276,7 @@ class Navigator(saved: String?, private val tell: (Place) -> Int) {
     stack += places
     shown = top
     toward = null
-    serial = tell(top)
+    serial = say(top)
   }
 
   /** Draws the move to the top of the stack. Called by the shell whenever the top changes. */

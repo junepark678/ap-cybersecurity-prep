@@ -82,7 +82,7 @@ class ContractTest {
     val sent: List<Intent> = listOf(
       Intent.At("question", null, 3),
       Intent.At("skill", "sat-rw-boundaries", 4),
-      Intent.At("sheet", "sat-rw-boundaries", 5, "comma-splice"),
+      Intent.At("sheet", "sat-rw-boundaries", 5, "comma-splice", over = true),
       Intent.Look(true, mapOf("primary" to "#ffb5a0", "surface" to "#1a110f"), Insets(0f, 0f, 24f, 0f)),
       Intent.Restored,
       Intent.Length(10),
@@ -121,12 +121,36 @@ class ContractTest {
   }
 
   @Test
+  fun `a sheet says whether it is read over a question, also after the system had closed the app`() {
+    val told = mutableListOf<Pair<Place, Boolean>>()
+    val sheet = Place.Sheet("sat-rw-boundaries")
+    val nav = Navigator(null) { place, over -> told += place to over; told.size }
+    nav.go(Place.Question)
+    nav.admit()
+    nav.go(sheet)
+    nav.admit()
+    assertEquals(listOf(Place.Practice to false, Place.Question to false, sheet to true), told)
+    // The stack that the system kept says it again.
+    told.clear()
+    Navigator(nav.save()) { place, over -> told += place to over; told.size }
+    assertEquals(listOf(sheet to true), told)
+    // From the page of its skill it lies over no question, and neither does the question that Back leads to.
+    told.clear()
+    nav.back()
+    nav.back()
+    nav.go(Place.Skills)
+    nav.go(Place.Skill("sat-rw-boundaries"))
+    nav.go(sheet)
+    assertEquals(listOf(Place.Question to false, Place.Practice to false, Place.Skills to false, Place.Skill("sat-rw-boundaries") to false, sheet to false), told)
+  }
+
+  @Test
   fun `the back stack is kept over a restart`() {
     var told = 0
-    val nav = Navigator(null) { ++told }
+    val nav = Navigator(null) { _, _ -> ++told }
     nav.go(Place.Skills)
     nav.go(Place.Settings)
-    val again = Navigator(nav.save()) { ++told }
+    val again = Navigator(nav.save()) { _, _ -> ++told }
     assertEquals(Place.Settings, again.top)
     assertEquals(Place.Skills, again.below)
     assertEquals(true, again.back())
@@ -137,10 +161,10 @@ class ContractTest {
 
   @Test
   fun `the first run gives way to its question, over Practice, and the question to what was found`() {
-    val nav = Navigator(null) { 1 }
+    val nav = Navigator(null) { _, _ -> 1 }
     nav.open(listOf(Place.Onboarding))
     assertEquals(false, nav.canGoBack)
-    assertEquals(Place.Onboarding, Navigator(nav.save()) { 1 }.top)
+    assertEquals(Place.Onboarding, Navigator(nav.save()) { _, _ -> 1 }.top)
     nav.replace(Place.Question, under = listOf(Place.Practice))
     nav.admit()
     assertEquals(Place.Question to Place.Practice, nav.top to nav.below)
@@ -153,7 +177,7 @@ class ContractTest {
   @Test
   fun `a question that could not be started does not come, and one that is over goes back`() {
     val told = mutableListOf<Place>()
-    val nav = Navigator(null) { told += it; told.size }
+    val nav = Navigator(null) { place, _ -> told += place; told.size }
     // Start on Practice: the question's page waits for its document, and the engine says that there is none.
     nav.go(Place.Question)
     assertEquals(Place.Question, nav.awaited?.first)

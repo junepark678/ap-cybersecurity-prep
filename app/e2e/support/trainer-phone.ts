@@ -40,14 +40,20 @@ export function history(): string {
 }
 
 export const LOOK: Intent = { type: 'look', dark: false, colors: { primary: '#4a5c92', surface: '#faf8ff' }, insets: { top: 0, right: 0, bottom: 24, left: 0 } };
-let serial = 0;
+let serial = 0, last: PhonePage = 'practice', under = false;
+/** Whether the question page lies under `page`, as the phone's stack has it: under a sheet that was opened from it. */
+function over(page: PhonePage): boolean {
+  under = page === 'sheet' && (last === 'question' || (last === 'sheet' && under));
+  last = page;
+  return under;
+}
 /** The phone is at that page, or at that of a skill, or at its sheet opened at a trap. Each has the next `serial`. */
-export const at = (page: PhonePage): Intent => ({ type: 'at', page, skill: null, serial: ++serial });
-export const on = (page: PhonePage, skill: string, trap: string | null = null): Intent => ({ type: 'at', page, skill, serial: ++serial, trap });
+export const at = (page: PhonePage): Intent => ({ type: 'at', page, skill: null, serial: ++serial, over: over(page) });
+export const on = (page: PhonePage, skill: string, trap: string | null = null): Intent => ({ type: 'at', page, skill, serial: ++serial, trap, over: over(page) });
 /** The `serial` of the place the phone was last said to be at. */
 export const lastSerial = (): number => serial;
 /** Before each test: the phone counts its places from the start. */
-export const restart = (): void => { serial = 0; };
+export const restart = (): void => { serial = 0; last = 'practice'; under = false; };
 
 /**
  * A phone with a history on it, before the app is opened: the page is given the shell, and `first` is what the native
