@@ -171,6 +171,7 @@ export function Paper({ program, stem, asked, lines, onLines, calculator, calcul
   const parts = useMemo(() => givens(stem, ON_KEYS[program]), [stem, program]);
   const first = useMemo(() => lastFormula(parts), [parts]);
   const sheet = useRef<HTMLDivElement>(null), root = useRef<HTMLDivElement>(null), page = useRef<HTMLDivElement>(null), words = useRef<HTMLDivElement>(null);
+  const atEnd = useRef(true);
   const zoom = useTextZoom(root);
   const live = all[all.length - 1];
 
@@ -191,13 +192,17 @@ export function Paper({ program, stem, asked, lines, onLines, calculator, calcul
     if (kept.current !== all) { kept.current = all; onLines(all); }
     // What is being written stays in sight.
     const box = sheet.current;
-    if (box) box.scrollTop = box.scrollHeight;
+    if (box) { box.scrollTop = box.scrollHeight; atEnd.current = true; }
     fit();
   }, [all]);
   // The room changes without a key: the calculator comes and goes, the phone is turned, a face arrives late.
   useLayoutEffect(() => {
     if (typeof ResizeObserver === 'undefined' || !page.current || !words.current) return undefined;
-    const sizes = new ResizeObserver(fit);
+    const sizes = new ResizeObserver(() => {
+      const box = sheet.current;
+      if (box && atEnd.current) box.scrollTop = box.scrollHeight;
+      fit();
+    });
     sizes.observe(page.current);
     sizes.observe(words.current);
     return () => sizes.disconnect();
@@ -253,7 +258,10 @@ export function Paper({ program, stem, asked, lines, onLines, calculator, calcul
         const drawn = (event.target as Element).closest('.Math'), part = drawn && givenAt(parts, drawn);
         if (part) take(part);
       }}>{asked}</div>
-      <div ref={sheet} class="Paper__sheet" role="group" aria-label={paperText.sheet}>
+      <div ref={sheet} class="Paper__sheet" role="group" aria-label={paperText.sheet} onScroll={event => {
+        const box = event.currentTarget;
+        atEnd.current = box.scrollHeight - box.scrollTop - box.clientHeight <= 4;
+      }}>
         {all.map((line, at) => <Row key={at} line={line} n={at + 1} live={at === all.length - 1} onPiece={piece => { onTick(); write(now => repeat(now, piece)); }} />)}
       </div>
       {calculating ? desk.graph : inking ? <InkArea pending={unwritten} caret={() => sheet.current?.querySelector('.PaperCaret')?.getBoundingClientRect() ?? null} onInk={(ink: Ink) => write(line => put(line, ink))}
