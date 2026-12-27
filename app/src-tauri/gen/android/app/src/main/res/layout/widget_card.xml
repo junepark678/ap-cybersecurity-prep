@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- The widget from two cells of height: NextUpWidget.kt fills it. As it stands here it is the launcher's preview. -->
+<!-- The widget where it has room for two lines and a button under them: NextUpWidget.kt fills it. As it stands here it is the launcher's preview. -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:id="@android:id/background"
     android:theme="@style/Theme.Outside"
@@ -38,6 +38,8 @@
                 android:layout_height="wrap_content"
                 android:ellipsize="end"
                 android:fontFamily="sans-serif-medium"
+                android:hyphenationFrequency="normal"
+                android:includeFontPadding="false"
                 android:maxLines="2"
                 android:text="@string/next_up"
                 android:textColor="?attr/colorOnSurface"

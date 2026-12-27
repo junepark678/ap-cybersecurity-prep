@@ -16,9 +16,15 @@ import android.widget.RemoteViews
 import dev.apcyprep.practice.R
 import dev.apcyprep.practice.shell.Band
 
-/** From this width in dp a widget one row high has room for the word on its button. */
+/** From this width in dp a widget one row high has room for the word on its button, unless the text is much enlarged. */
 private const val WIDE = 270f
 private const val NARROW = 180f
+
+/** The title where the widget is two rows high, in sp. */
+private const val LARGE = 22f
+
+/** The height of a line of the card's title, which is set without the font's padding. */
+private const val TIGHT = 1.18f
 
 /**
  * The widget: the next skill with its strength, what is due, and Start (#711). It is drawn again after each answer
@@ -60,12 +66,19 @@ class NextUpWidget : AppWidgetProvider() {
 
     /** One layout for each size from which it fits, with the text as large as the system's setting makes it. */
     private fun sizes(context: Context, told: Told?, now: Long): Map<SizeF, RemoteViews> {
-      fun line(sp: Float) = 1.35f * TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_SP, sp, context.resources.displayMetrics) / context.resources.displayMetrics.density
+      fun line(sp: Float, room: Float = 1.35f) = room * TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_SP, sp, context.resources.displayMetrics) / context.resources.displayMetrics.density
       return buildMap {
         // Of those that fit the launcher takes the nearest in size, so each height is there in both widths.
-        for (width in listOf(NARROW, WIDE)) for (lines in 1..2) {
-          put(SizeF(width, 8 + lines * line(14f) + line(12f)), row(context, told, now, width == WIDE, lines))
-          put(SizeF(width, 76 + lines * line(16f) + line(14f)), card(context, told, now, lines))
+        for (width in listOf(NARROW, WIDE)) {
+          for (lines in 1..2) {
+            put(SizeF(width, 8 + lines * line(14f) + line(12f)), row(context, told, now, width == WIDE && line(14f) < 26, lines))
+            put(SizeF(width, 76 + lines * line(16f, TIGHT) + line(14f)), card(context, told, now, lines))
+          }
+          if (Build.VERSION.SDK_INT >= 31) put(SizeF(width, 76 + 3 * line(LARGE, TIGHT) + line(14f)), card(context, told, now, 3).apply {
+            setTextViewTextSize(R.id.title, TypedValue.COMPLEX_UNIT_SP, LARGE)
+            setViewLayoutWidth(R.id.mark, 48f, TypedValue.COMPLEX_UNIT_DIP)
+            setViewLayoutHeight(R.id.mark, 48f, TypedValue.COMPLEX_UNIT_DIP)
+          })
         }
       }
     }
