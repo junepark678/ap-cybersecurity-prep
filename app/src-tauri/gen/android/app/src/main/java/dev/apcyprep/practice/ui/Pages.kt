@@ -7,6 +7,7 @@ import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.text.TextAutoSize
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -25,6 +26,7 @@ import androidx.compose.ui.layout.onPlaced
 import androidx.compose.ui.layout.positionInRoot
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.sp
 import dev.apcyprep.practice.R
 import dev.apcyprep.practice.shell.Place
 import dev.apcyprep.practice.shell.Shell
@@ -72,7 +74,7 @@ fun DocumentPage(shell: Shell, title: String, actions: @Composable RowScope.() -
   val bar by animateColorAsState(if (shell.documentScrolled) colours.surfaceContainer else colours.surface, label = "bar")
   Column(Modifier.fillMaxSize()) {
     TopAppBar(
-      title = { Text(title, maxLines = 1, overflow = TextOverflow.Ellipsis) },
+      title = { BarTitle(title) },
       navigationIcon = { IconButton(onClick = { shell.nav.back() }) { Icon(Icons.Back, stringResource(R.string.back)) } },
       actions = actions,
       colors = TopAppBarDefaults.topAppBarColors(containerColor = bar),
@@ -90,13 +92,19 @@ fun SubPage(shell: Shell, title: String, actions: @Composable RowScope.() -> Uni
     modifier = Modifier.fillMaxSize().nestedScroll(scroll.nestedScrollConnection),
     topBar = {
       TopAppBar(
-        title = { Text(title, maxLines = 1, overflow = TextOverflow.Ellipsis) },
+        title = { BarTitle(title) },
         navigationIcon = { IconButton(onClick = { shell.nav.back() }) { Icon(Icons.Back, stringResource(R.string.back)) } },
         actions = actions, scrollBehavior = scroll,
       )
     },
     content = content,
   )
+}
+
+/** The name of a page beside Back. A long one, as many skills have, is set smaller before it is cut. */
+@Composable
+private fun BarTitle(title: String) {
+  Text(title, maxLines = 1, overflow = TextOverflow.Ellipsis, autoSize = TextAutoSize.StepBased(minFontSize = 14.sp, maxFontSize = 22.sp, stepSize = 1.sp))
 }
 
 /** What a page that is not built yet shows: nothing but its bars. */

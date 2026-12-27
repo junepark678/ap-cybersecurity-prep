@@ -192,8 +192,9 @@ function Asked({ name, view, ending, moved, sets, nextUp, items, onPage, restore
     if (!onPage || early() || !shown || unsaved || ending) return;
     void sets.next();
   }
+  // From the menu of the page, which takes two taps to reach: no slip is meant for the question before.
   actions.pass = () => {
-    if (!item || locked || !onPage || early()) return;
+    if (!item || locked || !onPage) return;
     setProblem(null);
     void sets.dontKnow(item.answer.kind);
   };
@@ -235,7 +236,7 @@ function Asked({ name, view, ending, moved, sets, nextUp, items, onPage, restore
           {given === undefined ? null : <span class="PhoneChoice__mark" aria-hidden="true"><Icon icon={ok ? 'check' : 'close'} /></span>}
           <input ref={field} class="PhoneEntry__field" id={`${item.id}-answer`} type="text" aria-label={setText.answer} aria-invalid={problem ? true : undefined} aria-describedby={`${item.id}-answer--help`}
             {...PLAIN_FIELD} inputMode={answer.kind === 'short' ? answer.keyboard : PLAIN_FIELD.inputMode}
-            maxLength={64} value={entry} readOnly={locked} onInput={event => { setProblem(null); void sets.type(event.currentTarget.value); }} />
+            maxLength={64} placeholder={setText.answer} value={given === null ? setText.notKnown : entry} readOnly={locked} onInput={event => { setProblem(null); void sets.type(event.currentTarget.value); }} />
           {answer.kind === 'numeric' && answer.unit ? <span class="PhoneEntry__unit">{answer.unit}</span> : null}
           {locked ? null : <button type="submit" class="PhoneButton" data-idle={answered ? undefined : ''}>{setText.check}</button>}
         </div>
@@ -243,7 +244,7 @@ function Asked({ name, view, ending, moved, sets, nextUp, items, onPage, restore
           {problem ? problem.words : given === undefined ? answer.kind === 'short' ? answer.format : null
             : ok ? null : fill(setText.rightAnswer, { answer: [answer.accept[0], answer.kind === 'numeric' && answer.unit].filter(Boolean).join(' ') })}
         </p>
-        {feedback ? <Sentence item={item} id="feedback" words={feedback} /> : null}
+        {feedback ? <div class="PhoneEntry__said"><Sentence item={item} id="feedback" words={feedback} /></div> : null}
       </form>}
       {answer.kind === 'choice' && problem ? <p class="PhoneEntry__help" role="status">{problem.words}</p> : null}
       {given !== undefined ? <section class="PhoneDoc__explanation" aria-label={setText.explanation}>
