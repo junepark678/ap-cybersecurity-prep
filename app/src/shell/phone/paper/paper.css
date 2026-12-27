@@ -158,7 +158,7 @@ html.Phone--beside.Phone--paper { overflow-y: auto; }
 html.Phone--beside.Phone--paper .PhoneDoc, html.Phone--beside .PhoneDoc--desk { box-sizing: border-box; width: 50%; padding-bottom: calc(24px + var(--phone-inset-bottom, 0px)); }
 html.Phone--beside :is(.Paper, .PaperDesk) { left: 50%; border-left: 1px solid var(--md-outline-variant); }
 html.Phone--beside :is(.Paper, .PaperDesk) .PhoneKeys { padding-left: 6px; }
-html.Phone--beside :is(.Paper__sheet, .PaperGiven, .PaperCalc__rows) { padding-left: 12px; }
+html.Phone--beside :is(.Paper__sheet, .PaperCalc__rows) { padding-left: 12px; }
 html.Phone--beside .PaperCalc { border-radius: 0; }
 /* The keys of a number answer stay under the question. */
 html.Phone--beside.Phone--paper .PhonePad { right: 50%; }
