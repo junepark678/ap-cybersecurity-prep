@@ -402,7 +402,7 @@ function Asked({ name, view, ending, moved, sets, nextUp, index, items, onPage, 
       </div> : null}
     </> : null}
   </div>
-  {!paper ? null : writing && item ? <paper.Paper stem={typeset(item.stem)} lines={scratch} calculator={tool} calculating={calculating} onCalculator={() => setCalculating(on => !on)}
+  {!paper ? null : writing && item ? <paper.Paper stem={typeset(item.stem)} asked={<Content item={item} id="asked" blocks={item.stem} />} lines={scratch} calculator={tool} calculating={calculating} onCalculator={() => setCalculating(on => !on)}
     onWhole={() => { setCalculating(false); setLayer('whole'); }} onTick={tick} onLines={lines => { setScratch(lines); notes.keep(name, { paper: lines }); }} />
     : calculating ? <paper.CalculatorAlone onTick={tick} /> : null}
   {numbers ? <div class="PhonePad"><Keys keys={NUMBER_KEYS} columns={4} label={setText.answer} onAct={number} onTick={tick} /></div> : null}</>;

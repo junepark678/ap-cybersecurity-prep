@@ -346,8 +346,10 @@ html.Phone body { overflow-x: clip; background: none; }
 .PhoneKey--word .PhoneKey__face { font-size: calc(14px * min(var(--phone-zoom, 1), 1.15) / var(--phone-zoom, 1)); }
 .PhoneKey__face .Icon { width: 22px; height: 22px; }
 .PhoneKey__sign { position: absolute; color: var(--md-on-surface-variant); font: 400 calc(10px * var(--zoom) / var(--phone-zoom, 1))/1 var(--font-ui); pointer-events: none; }
-.PhoneKey__sign--up { top: 4px; left: 0; right: 0; text-align: center; }
-.PhoneKey__sign--down { bottom: 3px; left: 0; right: 0; text-align: center; }
+/* A sign stands clear of the letter, by 2px and more at every text size: a tall letter under a sign alone stands a little lower. */
+.PhoneKey__sign--up { top: 2px; left: 0; right: 0; text-align: center; }
+.PhoneKey__sign--down { bottom: 2px; left: 0; right: 0; text-align: center; }
+.PhoneKey--low .PhoneKey__face { box-sizing: border-box; padding-top: 4px; }
 .PhoneKey__sign--left { left: 5px; top: 50%; translate: 0 -50%; }
 .PhoneKey__sign--right { right: 5px; top: 50%; translate: 0 -50%; }
 .PhoneKey__more { position: absolute; inset: 50% auto auto 50%; width: 1px; height: 1px; margin: 0; padding: 0; border: 0; overflow: hidden; clip-path: inset(50%); pointer-events: none; }
@@ -398,6 +400,10 @@ html.Phone--pad .PhoneDoc { padding-bottom: calc(238px + var(--phone-inset-botto
 html.Phone--short .PhoneKeys { gap: 4px; padding-top: 4px; }
 html.Phone--short .PhoneKey { --phone-key: 36px; }
 html.Phone--short .PhonePad .PhoneKeys { --phone-key: 36px; }
+/* There the letters are smaller too, so that the signs keep their room. */
+html.Phone--short .PhoneKey__face { font-size: calc(17px * var(--zoom) / var(--phone-zoom, 1)); }
+html.Phone--short .PhoneKey--word .PhoneKey__face { font-size: calc(13px * min(var(--phone-zoom, 1), 1.15) / var(--phone-zoom, 1)); }
+html.Phone--short .PhoneKey__sign { font-size: calc(9px * var(--zoom) / var(--phone-zoom, 1)); }
 html.Phone--short .PhoneKey__sign--up { top: 1px; }
 html.Phone--short .PhoneKey__sign--down { bottom: 1px; }
 html.Phone--short.Phone--pad .PhoneDoc { padding-bottom: calc(190px + var(--phone-inset-bottom, 0px)); }

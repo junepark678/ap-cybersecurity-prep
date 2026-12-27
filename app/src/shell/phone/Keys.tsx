@@ -148,7 +148,7 @@ export function Keys<Act>({ keys, columns, label, class: look = '', onAct, onTic
     {keys.map(key => {
       if (key.gap) return <span key={key.id} style={{ gridColumn: `span ${key.span ?? 1}` }} />;
       const shown = pop?.id === key.id ? pop.way : null;
-      return <div key={key.id} class={`PhoneKey${key.tone ? ` PhoneKey--${key.tone}` : ''}${key.small ? ' PhoneKey--word' : ''}${key.idle ? ' PhoneKey--idle' : ''}`} data-key={key.id}
+      return <div key={key.id} class={`PhoneKey${key.tone ? ` PhoneKey--${key.tone}` : ''}${key.small ? ' PhoneKey--word' : ''}${key.idle ? ' PhoneKey--idle' : ''}${key.up && !key.down ? ' PhoneKey--low' : ''}`} data-key={key.id}
         style={key.span ? { gridColumn: `span ${key.span}` } : undefined}>
         <button type="button" class="PhoneKey__face" tabIndex={-1} aria-label={key.name} aria-disabled={key.idle || undefined}>{face(key.face)}</button>
         {WAYS.map(way => key[way] ? <span key={way} class={`PhoneKey__sign PhoneKey__sign--${way}`} aria-hidden="true">{key[way].face}</span> : null)}

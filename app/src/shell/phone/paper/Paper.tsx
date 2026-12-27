@@ -1,8 +1,10 @@
 // The scratch paper of a question on the phone (#721): the learner's own lines over the keys, with the question as
 // one line between them. It lies over the question's page and is worked with one thumb. It writes down, and nothing
 // else: no line is ever computed, checked, completed or corrected, and nothing comes from the calculator by itself.
+import type { ComponentChildren } from 'preact';
 import { useLayoutEffect, useMemo, useRef, useState } from 'preact/hooks';
 import { Icon } from '../../../components';
+import { ATOM_ATTRIBUTE } from '../../../render/dom-contract';
 import { mathElement, speak } from '../../../render/math';
 import { fill } from '../../../text/trainer';
 import { paperText } from '../../../text/trainer-paper';
@@ -18,6 +20,8 @@ import { back, bracket, OUT, put, raise, raising, read, repeat, same, UP, type I
 export interface PaperProps {
   /** The question's own words, for its line. */
   stem: readonly Block[];
+  /** Those words as the question's page draws them. They stand at the top of the paper while the lines leave them room. */
+  asked: ComponentChildren;
   /** What was written before. The last line is the one being written. */
   lines: readonly Line[];
   onLines: (lines: readonly Line[]) => void;
@@ -34,6 +38,15 @@ export interface PaperProps {
 
 /** How long a finger rests on the question's line before the whole question shows under it. */
 const PEEK_MS = 200;
+/** What is kept free between the question's words and the first line under them. */
+const CLEAR = 12;
+/** Once the words have gone, this much more must be free before they come back: a line that grows and shrinks by a fraction does not make them come and go. */
+const SPARE = 20;
+/** The formula of the question that stands drawn in `drawn`: by its source, or by how it is read. */
+const givenAt = (parts: readonly Given[], drawn: Element): Given | undefined => {
+  const source = drawn.getAttribute(ATOM_ATTRIBUTE)?.replace(/\s+/g, ''), label = drawn.querySelector('math')?.getAttribute('aria-label');
+  return parts.find(part => part.kind === 'formula' && (part.tex === source || (!!label && speak(part.node) === label)));
+};
 const said = (pieces: readonly Piece[]): string => pieces.map(piece => piece.node ? speak(piece.node) : paperText.ink).join(' ') || paperText.empty;
 
 function Drawn({ piece }: { piece: Piece }) {
@@ -69,7 +82,7 @@ function Row({ line, n, live, onPiece }: { line: Line; n: number; live: boolean;
 }
 
 /** The question as one line: what it gives can be tapped to write it. Held, the whole question shows; a tap beside what it gives opens it. */
-function Asked({ parts, onPut, onWhole, onPeek }: { parts: readonly Given[]; onPut: (line: Line, part: Given) => void; onWhole: () => void; onPeek: (on: boolean) => void }) {
+function Asked({ parts, onPut, onWhole, onPeek }: { parts: readonly Given[]; onPut: (part: Given) => void; onWhole: () => void; onPeek: (on: boolean) => void }) {
   const hold = useRef<{ timer: ReturnType<typeof setTimeout>; x: number; peeked: boolean } | null>(null);
   const done = () => {
     const held = hold.current;
@@ -95,7 +108,7 @@ function Asked({ parts, onPut, onWhole, onPeek }: { parts: readonly Given[]; onP
       if (looked.current) { looked.current = false; return; }
       const chip = (event.target as Element).closest<HTMLElement>('[data-given]');
       const part = chip && parts[Number(chip.dataset.given)];
-      if (part && part.kind !== 'words' && part.line) onPut(part.line, part); else if (!chip) onWhole();
+      if (part) onPut(part); else if (!chip) onWhole();
     }}>
     <button type="button" class="PaperGiven__whole" aria-label={paperText.whole}><Icon icon="chevron-up" /></button>
     {parts.map((part, at) => part.kind === 'words' ? <span key={at} class="PaperGiven__words">{part.text}</span>
@@ -107,24 +120,43 @@ function Asked({ parts, onPut, onWhole, onPeek }: { parts: readonly Given[]; onP
   </div>;
 }
 
-export function Paper({ stem, lines, onLines, calculator, calculating, onCalculator, onWhole, onTick }: PaperProps) {
+export function Paper({ stem, asked, lines, onLines, calculator, calculating, onCalculator, onWhole, onTick }: PaperProps) {
   const [all, setAll] = useState<readonly Line[]>(() => lines.length ? lines : [[]]);
   const [peek, setPeek] = useState(false);
   /** Writing with a finger is on. */
   const [inking, setInking] = useState(false);
   const parts = useMemo(() => givens(stem), [stem]);
   const first = useMemo(() => lastFormula(parts), [parts]);
-  const sheet = useRef<HTMLDivElement>(null), root = useRef<HTMLDivElement>(null);
+  const sheet = useRef<HTMLDivElement>(null), root = useRef<HTMLDivElement>(null), page = useRef<HTMLDivElement>(null), words = useRef<HTMLDivElement>(null);
   useTextZoom(root);
   const live = all[all.length - 1];
 
+  /** The question's words stand over the lines: whole, or not at all. */
+  const [room, setRoom] = useState(false);
+  const fit = () => {
+    const box = sheet.current, top = words.current, whole = page.current;
+    if (!box || !top || !whole) return;
+    const first = box.firstElementChild, last = box.lastElementChild;
+    const written = first && last ? last.getBoundingClientRect().bottom - first.getBoundingClientRect().top : 0;
+    const free = whole.clientHeight - top.offsetHeight - written - CLEAR;
+    setRoom(was => top.offsetHeight > 0 && free >= (was ? 0 : SPARE));
+  };
   const kept = useRef(all);
   useLayoutEffect(() => {
     if (kept.current !== all) { kept.current = all; onLines(all); }
     // What is being written stays in sight.
     const box = sheet.current;
     if (box) box.scrollTop = box.scrollHeight;
+    fit();
   }, [all]);
+  // The room changes without a key: the calculator comes and goes, the phone is turned, a face arrives late.
+  useLayoutEffect(() => {
+    if (typeof ResizeObserver === 'undefined' || !page.current || !words.current) return undefined;
+    const sizes = new ResizeObserver(fit);
+    sizes.observe(page.current);
+    sizes.observe(words.current);
+    return () => sizes.disconnect();
+  }, []);
 
   const write = (change: (line: Line, above: Line | null) => Line) => setAll(now => {
     const line = now[now.length - 1], next = change(line, now.length > 1 ? now[now.length - 2] : first);
@@ -151,12 +183,23 @@ export function Paper({ stem, lines, onLines, calculator, calculating, onCalcula
 
   /** A touch of the writing finger that wrote nothing: a piece of an older line under it is written again. */
   const touched = (x: number, y: number): boolean => {
-    const piece = document.elementsFromPoint(x, y).find(under => under.matches('button.PaperPiece')) as HTMLElement | undefined;
+    const piece = document.elementsFromPoint(x, y).find(under => under.matches('button.PaperPiece, .Paper__asked .Math')) as HTMLElement | undefined;
     piece?.click();
     return !!piece;
   };
+  /** A formula of the question, tapped where it stands in the words or in the line. */
+  const take = (part: Given) => {
+    if (part.kind === 'words' || !part.line) return;
+    const line = part.line;
+    onTick();
+    if (!calculating) write(now => repeat(now, line)); else if (part.kind === 'number') desk.type(line.join(''));
+  };
   return <div ref={root} class={`Paper${peek ? ' Paper--peek' : ''}${inking ? ' Paper--ink' : ''}${calculating ? ' Paper--calc' : ''}`}>
-    <div class="Paper__page">
+    <div ref={page} class="Paper__page">
+      <div ref={words} class={`Paper__asked${room ? '' : ' Paper__asked--away'}`} onClick={event => {
+        const drawn = (event.target as Element).closest('.Math'), part = drawn && givenAt(parts, drawn);
+        if (part) take(part);
+      }}>{asked}</div>
       <div ref={sheet} class="Paper__sheet" role="group" aria-label={paperText.sheet}>
         {all.map((line, at) => <Row key={at} line={line} n={at + 1} live={at === all.length - 1} onPiece={piece => { onTick(); write(now => repeat(now, piece)); }} />)}
       </div>
@@ -165,10 +208,7 @@ export function Paper({ stem, lines, onLines, calculator, calculating, onCalcula
     </div>
     <div class="Paper__given">
       {/* With the calculator on the desk a number of the question goes into it. Nothing but a number does. */}
-      <Asked parts={parts} onWhole={onWhole} onPeek={setPeek} onPut={(line, part) => {
-        onTick();
-        if (!calculating) write(now => repeat(now, line)); else if (part.kind === 'number') desk.type(line.join(''));
-      }} />
+      <Asked parts={parts} onWhole={onWhole} onPeek={setPeek} onPut={take} />
       {calculator ? <button type="button" class="Paper__tool" aria-label={setText.calculator} aria-pressed={calculating} onClick={onCalculator}><Icon icon="calculator" /></button> : null}
     </div>
     {calculating ? desk.panel : <Keys keys={inking ? INK_KEYS : keys} columns={6} label={paperText.keys} class="PaperKeys" onAct={stroke} onTick={onTick} />}

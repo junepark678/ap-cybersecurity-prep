@@ -147,10 +147,12 @@ describe('what the question gives', () => {
     expect(tex('\\sqrt[3]{x}')).toBeNull();
   });
 
-  it('is the formulas of the question, each once, or its words with their numbers', () => {
+  it('is the formulas of the question, each once, then its letters that no key writes, or its words with their numbers', () => {
     const formulas = givens([{ type: 'paragraph', text: 'If \\(h(x) = f(g(x))\\), what is \\(h\'(2)\\)? Here \\(h(x) = f(g(x))\\).' }, { type: 'math-display', tex: 'y = 2' }]);
-    expect(formulas.map(part => part.kind === 'formula' && part.line ? shown(part.line) : '')).toEqual(['h (x) = f (g(x))', "h' (2)", 'y = 2']);
+    expect(formulas.map(part => part.kind === 'formula' && part.line ? shown(part.line) : '')).toEqual(['h (x) = f (g(x))', "h' (2)", 'y = 2', 'h', 'f', 'g', "'", 'y']);
     expect(lastFormula(formulas)).toEqual(keys('y = 2'));
+    // A letter that is a formula of the question already is there once, and x is on its key.
+    expect(givens([{ type: 'paragraph', text: 'If \\(6t + 1 = 19\\), what is \\(t\\)? And \\(x\\)?' }]).map(part => part.kind === 'formula' && part.line ? shown(part.line) : '')).toEqual(['6 t + 1 = 19', 't', 'x']);
     const words = givens([{ type: 'paragraph', text: 'A mover charges $45 plus $0.30 a mile. Mia paid $1,072.' }]);
     expect(words.map(part => part.kind === 'number' ? `[${part.line.join('')}]` : part.kind === 'words' ? part.text : '')).toEqual(['A mover charges $', '[45]', ' plus $', '[0.30]', ' a mile. Mia paid $', '[1072]', '.']);
   });

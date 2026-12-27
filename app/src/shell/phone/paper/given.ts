@@ -86,8 +86,8 @@ export function written(node: MathNode): string[] | null {
 
 /** A part of the question's line. */
 export type Given =
-  /** A formula. `line` is null where the keys cannot write it: it is drawn from `node`, and a tap does nothing. */
-  | { readonly kind: 'formula'; readonly node: MathNode; readonly line: Line | null }
+  /** A formula. `line` is null where the keys cannot write it: it is drawn from `node`, and a tap does nothing. `tex` is its source without its spaces. */
+  | { readonly kind: 'formula'; readonly node: MathNode; readonly line: Line | null; readonly tex: string }
   | { readonly kind: 'number'; readonly text: string; readonly line: Line }
   | { readonly kind: 'words'; readonly text: string };
 
@@ -98,9 +98,22 @@ const wordsOf = (text: unknown): string | null => typeof text === 'string' ? tex
 
 const NUMBER = /\d[\d,]*(?:\.\d+)?|\.\d+/g;
 
+/** The letters the keys of the paper write themselves. */
+const ON_KEYS = new Set(['x', 'u', 'v', 'e', 'd', 'π']);
+/** The single letters of a formula that no key writes, and the prime where it has one, in the order they come. */
+function signsOf(node: MathNode, found: Set<string>): void {
+  if (node.t === 'mi' && [...node.text].length === 1 && !ON_KEYS.has(node.text)) found.add(node.text);
+  else if (isPrime(node)) found.add(PRIME);
+  for (const held of Object.values(node) as unknown[]) {
+    for (const inner of Array.isArray(held) ? held.flat() as unknown[] : [held]) {
+      if (typeof inner === 'object' && inner !== null && 't' in inner) signsOf(inner as MathNode, found);
+    }
+  }
+}
+
 /**
- * The question as one line: its formulas, each once, in the order they come; or, where it has none, its words with
- * the numbers in them. Tables, figures and diagrams are not in it: the whole question shows them.
+ * The question as one line: its formulas, each once, in the order they come, and after them its letters that the
+ * keys do not have; or, where it has no formula, its words with the numbers in them. Tables, figures and diagrams are not in it: the whole question shows them.
  */
 export function givens(stem: readonly Block[]): Given[] {
   const formulas: Given[] = [], seen = new Set<string>(), words: string[] = [];
@@ -109,7 +122,7 @@ export function givens(stem: readonly Block[]): Given[] {
     if (seen.has(key)) return;
     seen.add(key);
     const parsed = parseTex(tex);
-    if (parsed.ok) formulas.push({ kind: 'formula', node: parsed.node, line: written(parsed.node) });
+    if (parsed.ok) formulas.push({ kind: 'formula', node: parsed.node, line: written(parsed.node), tex: key });
   };
   for (const block of stem) {
     const said = block.type === 'paragraph' ? wordsOf(block.text) : null;
@@ -119,7 +132,15 @@ export function givens(stem: readonly Block[]): Given[] {
       for (const segment of split.segments) { if (segment.kind === 'math') take(segment.tex); else words.push(segment.text); }
     } else if ((block.type === 'math-inline' || block.type === 'math-display') && typeof block.tex === 'string') take(block.tex);
   }
-  if (formulas.length) return formulas;
+  if (formulas.length) {
+    // The letters of the question that the keys do not have, and the prime, are each a tap away after its formulas.
+    const signs = new Set<string>();
+    for (const formula of formulas) if (formula.kind === 'formula') signsOf(formula.node, signs);
+    for (const sign of signs) {
+      if (!seen.has(sign)) formulas.push({ kind: 'formula', node: sign === PRIME ? { t: 'mo', text: PRIME, role: 'ord' } : { t: 'mi', text: sign }, line: [sign], tex: sign });
+    }
+    return formulas;
+  }
   const parts: Given[] = [], text = words.join(' ').replace(/\s+/g, ' ').trim();
   let at = 0;
   for (const found of text.matchAll(NUMBER)) {

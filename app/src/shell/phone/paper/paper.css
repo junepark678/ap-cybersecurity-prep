@@ -11,6 +11,19 @@ html.Phone--paper { overflow: hidden; }
   color: var(--md-on-surface); font: 400 16px/24px var(--font-ui);
 }
 .Paper__page { position: relative; flex: 1 1 0; min-height: 46px; display: flex; flex-direction: column; }
+/*
+ * The question's words at the top, quiet, in the size its page has them, for as long as the lines leave them room
+ * (`Paper.tsx`). They never move a line: they go in one step when the room is needed, and come back when it is there.
+ */
+.Paper__asked {
+  position: absolute; inset: 0 0 auto; z-index: 1; box-sizing: border-box;
+  padding: 4px calc(16px + var(--phone-inset-right, 0px)) 0 calc(16px + var(--phone-inset-left, 0px));
+  color: var(--md-on-surface-variant); transition: opacity 160ms linear;
+}
+.Paper__asked--away { visibility: hidden; opacity: 0; transition: none; }
+.Paper__asked .Blocks { --type-reading: 16px; --line-stem: 24px; font-family: var(--font-ui); }
+.Paper__asked .Math:active { border-radius: 6px; background: var(--md-secondary-container); }
+html.Phone--beside .Paper__asked { display: none; }
 .Paper__sheet {
   flex: 1 1 0; min-height: 0; display: flex; flex-direction: column; overflow: hidden auto; overscroll-behavior: contain;
   padding: 8px calc(16px + var(--phone-inset-right, 0px)) 4px calc(16px + var(--phone-inset-left, 0px));
@@ -38,7 +51,7 @@ button.PaperPiece:active { background: var(--md-surface-container-highest); colo
 /* Ink: what a finger wrote, on the line with what was typed, and the place over the paper where it writes. */
 .PaperInk { flex: none; display: block; overflow: visible; fill: none; stroke: currentColor; stroke-linecap: round; stroke-linejoin: round; }
 .PaperInkArea {
-  position: absolute; inset: 0; width: 100%; height: 100%; overflow: hidden; touch-action: none;
+  position: absolute; inset: 0; z-index: 1; width: 100%; height: 100%; overflow: hidden; touch-action: none;
   fill: none; stroke: var(--md-on-surface); stroke-linecap: round; stroke-linejoin: round;
   user-select: none; -webkit-user-select: none; -webkit-touch-callout: none;
 }
@@ -78,6 +91,7 @@ button.PaperPiece:active { background: var(--md-surface-container-highest); colo
 
 @media (prefers-reduced-motion: reduce) {
   .PaperCaret, .Paper--in .Paper__sheet, .Paper__given, .Paper > .PhoneKeys { animation: none; }
+  .Paper__asked { transition: none; }
 }
 
 
