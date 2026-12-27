@@ -46,3 +46,9 @@ export { resetEvent, standing, total } from './goals/reset';
 export { messages } from './sync/messages';
 export { holdings, listed } from './sync/setup';
 export type { ListedPack } from './sync/packs';
+// For the phone's sheet page and focus session (#708, `shell/phone/Sheet.tsx`, `shell/phone/skills.ts`).
+export { NoSheet, SheetBody } from './sheets/SheetBody';
+export { ExampleList, MoreExamples } from './sheets/MoreExamples';
+export { openSheet, type OpenSheet } from './sheets/memory';
+export { loadSheet } from './sheets/view';
+export { choiceOf } from './start/choice';

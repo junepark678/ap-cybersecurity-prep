@@ -55,6 +55,9 @@
     <string name="done">Done</string>
     <!-- Where a list or a count is empty, on Progress and in Settings. -->
     <string name="none">None</string>
+    <!-- On the grid of skills, on a skill's page and on Progress. -->
+    <string name="all">All</string>
+    <string name="practise">Practise</string>
     <string name="band_new">New</string>
     <string name="band_shaky">Shaky</string>
     <string name="band_building">Building</string>

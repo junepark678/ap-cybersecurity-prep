@@ -2,10 +2,13 @@
 // the model that the desktop's pages read too: nothing about strengths, due dates or numbers is decided here. `host.tsx`
 // calls them and sends what changed. What Settings is told is in `settings.tsx`.
 import { programNames } from '../../text/trainer';
+import { unitNames } from '../../text/trainer-choose';
 import {
   choosable, chosenSkills, hasQuestions, midnight, outlook, readHistory, shiftDay,
   type Choice,
 } from '../../screens/trainer';
+import { FOCUS_MINUTES } from '../../trainer/focus';
+import { dueReason } from '../../trainer/model';
 import { programsWithQuestions } from '../../trainer/picker';
 import { dueDates } from './outside';
 import type { AnswerEvent, LearnerState, Line, Pick, Program, TrainerIndex } from '../../trainer/types';
@@ -59,22 +62,29 @@ export function practicePart(learner: Learner, { next, open, length, choice }: {
   };
 }
 
-export function questionPart(learner: Learner, { pick, canPass, canFlag, unsaved, count = null }: { pick: Pick; canPass: boolean; canFlag: boolean; unsaved: boolean; count?: QuestionPart['count'] }): QuestionPart {
+export function questionPart(learner: Learner, { pick, canPass, canFlag, unsaved, count = null, trap = null, clock = null }: {
+  pick: Pick; canPass: boolean; canFlag: boolean; unsaved: boolean; count?: QuestionPart['count']; trap?: string | null; clock?: QuestionPart['clock'];
+}): QuestionPart {
   const { index, state } = learner;
   return {
     skill: skillRef(learner, pick.skill), canPass, canFlag, flagged: state.flagged.has(pick.item),
-    sheet: index.sheets.some(sheet => sheet.skill === pick.skill), unsaved, count,
+    sheet: index.sheets.some(sheet => sheet.skill === pick.skill), unsaved, count, trap, clock,
   };
 }
 
+/** "Unit 6: Integration and accumulation", where the bank has only the number. */
+const unitTitle = ({ group, group_title: title }: { group: string; group_title: string }): string => unitNames[group] ? `${title}: ${unitNames[group]}` : title;
+const isDue = ({ state, now }: Learner, id: string): boolean => { const known = state.skills.get(id); return !!known && !!dueReason(known, now); };
+
 export function skillsPart(learner: Learner, choice: Choice): SkillsPart {
-  const { index, state } = learner, used = programsInUse(learner);
+  const { index, state } = learner, used = programsInUse(learner), stars = new Set(state.prefs.stars);
   const units = new Map<string, SkillsPart['units'][number]>();
-  for (const { id, group, group_title: title, program } of index.skills) {
+  for (const skill of index.skills) {
+    const { id, group, program } = skill;
     if (!used.includes(program)) continue;
-    const unit = units.get(group) ?? { id: group, title, program, skills: [] };
+    const unit = units.get(group) ?? { id: group, title: unitTitle(skill), program, skills: [] };
     units.set(group, unit);
-    unit.skills.push(skillRef(learner, id));
+    unit.skills.push({ ...skillRef(learner, id), due: isDue(learner, id), star: stars.has(id), askable: hasQuestions(index, state, id) });
   }
   // Everything is no list: a skill that is added later is then part of it.
   const chosen = choice.program || choice.skills.length ? [...chosenSkills(choice, choosable(state, index))] : [];
@@ -85,7 +95,7 @@ export function skillsPart(learner: Learner, choice: Choice): SkillsPart {
 const LAST = 10;
 
 /** Null for a skill that this copy of the app does not know. */
-export function skillPart(learner: Learner, id: string): SkillPart | null {
+export function skillPart(learner: Learner, id: string, open = false): SkillPart | null {
   const { index, state, lines } = learner, skill = index.skills.find(known => known.id === id), known = state.skills.get(id);
   if (!skill || !known) return null;
   const counted = readHistory(lines, index, id).answers.filter(answer => answer.skill === id && answer.counts);
@@ -93,5 +103,8 @@ export function skillPart(learner: Learner, id: string): SkillPart | null {
     ...skillRef(learner, id), program: programRef(skill.program), answers: known.n, right: known.n - known.misses,
     last: counted.slice(-LAST).map(({ ok }) => ok), dueAt: known.dueAt,
     sheet: index.sheets.some(sheet => sheet.skill === id), askable: hasQuestions(index, state, id),
+    unit: unitTitle(skill), due: isDue(learner, id), star: state.prefs.stars.includes(id),
+    // As the desktop proposes a skill for a session: one with a sheet and questions.
+    focus: index.sheets.some(sheet => sheet.skill === id) && index.pools[id]?.length ? [...FOCUS_MINUTES] : [], open,
   };
 }

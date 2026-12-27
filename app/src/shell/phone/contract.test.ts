@@ -81,7 +81,7 @@ function snapshot(): Snapshot {
       settings: settingsBase(known, PHONE, syncPart(SYNC_READY, 'android', PHONE, known.lines, known.now), [], '0.1.0'),
       onboarding: { ...onboardingPart(known, null), join: { state: 'off', devices: [{ name: 'desk', answers: 512 }], title: null, words: null } },
       level: levelPart(placed()),
-      document: { serial: 4 },
+      document: { serial: 4, skill: null, title: null },
     },
   };
 }
@@ -121,7 +121,7 @@ it('keeps to a length the phone offers', () => {
 
 it('reads every intent as the phone writes it', () => {
   const written = read('intents.json') as Intent[];
-  expect(new Set(written.map(({ type }) => type))).toEqual(new Set(['at', 'look', 'length', 'start', 'start-in', 'retry', 'practise', 'pass', 'flag', 'program', 'exam', 'placement', 'begin']));
+  expect(new Set(written.map(({ type }) => type))).toEqual(new Set(['at', 'look', 'length', 'start', 'start-in', 'retry', 'practise', 'drill', 'focus', 'clock', 'pass', 'flag', 'program', 'exam', 'placement', 'begin']));
   for (const intent of written) expect(readIntent(JSON.stringify(intent))).toEqual(intent);
 });
 
@@ -131,6 +131,8 @@ it.each([
   '{"type":"look","dark":true,"colors":{"primary":"red"},"insets":{"top":0,"right":0,"bottom":0,"left":0}}',
   '{"type":"look","dark":true,"colors":{},"insets":{"top":0,"right":0,"bottom":-1,"left":0}}',
   '{"type":"length","length":2}', '{"type":"start-in","program":null}', '{"type":"practise","program":"art","skills":[]}', '{"type":"practise","program":null,"skills":[1]}',
+  '{"type":"at","page":"sheet","skill":"a","serial":1,"trap":7}', '{"type":"practise","program":null,"skills":[],"now":1}',
+  '{"type":"drill"}', '{"type":"focus","skill":"a","minutes":0}', '{"type":"focus","skill":"a"}', '{"type":"clock","shown":"no"}',
   '{"type":"flag","reason":"boring","on":true}', '{"type":"program","program":"cy","on":"yes"}', '{"type":"exam","program":"cy","date":"13 March"}',
   '{"type":"placement","program":"art"}',
   '{"type":"begin","programs":["cy"],"exams":[{"program":"cy","date":"soon"}],"placement":true}',
@@ -140,7 +142,7 @@ it.each([
 
 it('names in the fixtures every signal the engine sends', () => {
   const sent = read('signals.json') as Signal[];
-  expect(new Set(sent.map(({ type }) => type))).toEqual(new Set(['haptic', 'drawn', 'leave', 'begun', 'placed', 'ended', 'fault']));
+  expect(new Set(sent.map(({ type }) => type))).toEqual(new Set(['haptic', 'drawn', 'leave', 'begun', 'placed', 'ended', 'fault', 'open']));
   expect(sent.flatMap(signal => signal.type === 'haptic' ? [signal.kind] : [])).toEqual(['choose', 'right', 'wrong']);
   expect(sent.flatMap(signal => signal.type === 'fault' ? [signal.kind] : [])).toEqual(['open', 'start', 'save']);
 });

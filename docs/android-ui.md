@@ -8,8 +8,8 @@ of a sheet. Desktop and browser are as they were.
 
 State of the seams: **the bridge, the window and the file layout stand and are
 pushed.** Practice, Question, the first run, the page of the level, Progress, and
-Settings with the pages under it are real. Skills and Skill are stubs with their
-data already arriving.
+Settings with the pages under it are real, and so are Skills, a skill's page,
+its sheet and the focus session (#708, below).
 
 ## Where things are
 
@@ -23,6 +23,8 @@ data already arriving.
 | The engine under the screens | `app/src/shell/phone/host.tsx` |
 | What the first run and the level are told | `app/src/shell/phone/first-run.ts` |
 | The document of a question, and its stylesheet | `app/src/shell/phone/Question.tsx`, `phone.css` |
+| The document of a sheet and of a focus session | `app/src/shell/phone/Sheet.tsx` |
+| What the pages of skills ask of the engine | `app/src/shell/phone/skills.ts` |
 | Fixtures both sides read | `app/src/shell/phone/fixtures/` |
 | The window, the web view, navigation | `shell/Shell.kt`, `shell/Nav.kt`, `shell/Bridge.kt` |
 | Theme, icons, list row, section title, strength mark, page frames | `ui/` |
@@ -78,16 +80,19 @@ shell.send(Intent.Practise(program = null, skills = listOf(id)))
 ```
 
 `Intent` in `Contract.kt` lists them: `at`, `look`, `length`, `start`, `start-in`,
-`retry`, `practise`, `pass`, `flag`, `program`, `exam`, `placement`, `begin`, and
-those of Settings (below). The shell sends `at`
+`retry`, `practise`, `drill`, `focus`, `clock`, `pass`, `flag`, `program`, `exam`,
+`placement`, `begin`, and those of Settings (below), of which `star` is also a
+skill's page's. The shell sends `at`
 and `look` itself. The engine reads an intent in `readIntent` (`contract.ts`),
 which turns away anything it does not know, and acts on it in `act`
 (`host.tsx`). An intent sent before the engine is up waits for it.
 
 The engine answers with a new part, never with a return value. What happens
 once and is no state comes as a **signal**: `haptic`, `drawn`, `leave` (the
-document's page is over: the shell goes back) and `fault` (something could not
-be opened, started or saved: the shell shows a snackbar with "Try again", which
+document's page is over: the shell goes back), `ended` (the set is over: the
+shell shows `summary` in the question's place), `open` (the document leads on to
+the question page: the shell opens it) and `fault` (something could not be
+opened, started or saved: the shell shows a snackbar with "Try again", which
 sends `retry`). A page does not handle signals.
 
 ## The first run, and finding the level
@@ -141,11 +146,10 @@ There is one web view. `DocumentPage(shell, title, actions)` draws the bar and
 leaves the room under it, and the shell puts the web view there. A page never
 touches the web view.
 
-- The place must say `document = true` (`Place.Question`, `Place.Skill`).
+- The place must say `document = true` (`Place.Question`, `Place.Sheet`).
 - The engine draws the document for the place it was told with `at`: in
-  `draw` in `host.tsx`. `Question.tsx` is the one that exists. The sheet of a
-  skill is an empty `<div class="PhoneDoc PhoneDoc--skill">` there, for the
-  Skill page's author.
+  `draw` in `host.tsx`. `Question.tsx` is the question's and `Sheet.tsx` the
+  sheet's.
 - A page with a document arrives when the engine has said that it is drawn
   (`document.serial`), or after 250 ms.
 - The document scrolls as the page itself (the root of the web page), so the
@@ -181,6 +185,35 @@ later comes from `practice.dates`, the times at which the skills become due.
   `ReminderRow(shell)` is its row in Settings.
 - The two permissions are the reminder's. `check-android-config.mjs` and
   `dev.sh` name them, and refuse any other.
+
+## Skills, a skill, its sheet and the focus session
+
+The grid (`skills/SkillsPage.kt`) keeps two things apart. What is practised is
+the **choice**: the engine's, sent with `practise` the moment it changes, and
+told back in `skills.chosen`. **Selecting** is a state of the page: a long press
+on a tile or on a unit's name begins it, the bar then counts and holds Practise
+(`practise` with `now`), and Back ends it and keeps the choice. Outside it a tap
+opens a skill, and a chip names the choice and clears it.
+
+A skill's page (`skill/SkillPage.kt`) is native and has no document. It sends
+`star`, `drill` (a set on this one skill, which changes no choice) and `focus`
+with the minutes, or with `null` to go on with the session that `skill.open`
+says was left. Read opens `Place.Sheet(id)`.
+
+`Place.Sheet(id, trap)` is the sheet as a page (`skill/SheetPage.kt`): the
+title comes in `document.title`, and `trap` is the trap to open at, which the
+question's menu takes from `question.trap`. Over a question the sheet belongs
+to that set: its time runs on, nothing is written, and no quick checks are
+offered. From a skill's page the reading is written once all steps are shown
+and the end was on screen, and its quick checks begin a set and ask the phone
+for the question page with the signal `open`.
+
+A focus session is a set, and the question page shows it: its sheet first, then
+its questions, with `question.clock` in the bar (`skill/FocusClock.kt`; a tap
+sends `clock`). Such a set, and one begun on a skill's page, has the question
+page also where Next up is on, until it is over or the app is closed. Back
+leaves it open, and the skill's page then offers to go on with a session. Its
+end is the page of `summary`, where Again begins one more of the same.
 
 ## Shared pieces
 

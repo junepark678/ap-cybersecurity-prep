@@ -82,7 +82,9 @@
    "count": {
     "n": 3,
     "of": 12
-   }
+   },
+   "trap": null,
+   "clock": null
   },
   "summary": {
    "answers": 3,
@@ -124,17 +126,26 @@
       {
        "id": "sat-rw-i-01",
        "title": "Central Ideas and Details",
-       "band": "new"
+       "band": "new",
+       "due": true,
+       "star": false,
+       "askable": true
       },
       {
        "id": "sat-rw-i-02",
        "title": "Inferences",
-       "band": "new"
+       "band": "new",
+       "due": false,
+       "star": false,
+       "askable": false
       },
       {
        "id": "sat-rw-i-03",
        "title": "Command of Evidence",
-       "band": "new"
+       "band": "new",
+       "due": true,
+       "star": false,
+       "askable": false
       }
      ]
     },
@@ -146,17 +157,26 @@
       {
        "id": "sat-rw-c-01",
        "title": "Words in Context",
-       "band": "solid"
+       "band": "solid",
+       "due": false,
+       "star": false,
+       "askable": true
       },
       {
        "id": "sat-rw-c-02",
        "title": "Text Structure and Purpose",
-       "band": "shaky"
+       "band": "shaky",
+       "due": true,
+       "star": false,
+       "askable": false
       },
       {
        "id": "sat-rw-c-03",
        "title": "Cross-Text Connections",
-       "band": "building"
+       "band": "building",
+       "due": true,
+       "star": false,
+       "askable": true
       }
      ]
     },
@@ -168,12 +188,18 @@
       {
        "id": "sat-rw-e-01",
        "title": "Rhetorical Synthesis",
-       "band": "building"
+       "band": "building",
+       "due": true,
+       "star": false,
+       "askable": false
       },
       {
        "id": "sat-rw-e-02",
        "title": "Transitions",
-       "band": "new"
+       "band": "new",
+       "due": true,
+       "star": false,
+       "askable": false
       }
      ]
     },
@@ -185,12 +211,18 @@
       {
        "id": "sat-rw-s-01",
        "title": "Boundaries",
-       "band": "new"
+       "band": "new",
+       "due": true,
+       "star": false,
+       "askable": false
       },
       {
        "id": "sat-rw-s-02",
        "title": "Form, Structure, and Sense",
-       "band": "new"
+       "band": "new",
+       "due": false,
+       "star": false,
+       "askable": false
       }
      ]
     },
@@ -202,27 +234,42 @@
       {
        "id": "sat-m-a-01",
        "title": "Linear equations in one variable",
-       "band": "building"
+       "band": "building",
+       "due": false,
+       "star": false,
+       "askable": true
       },
       {
        "id": "sat-m-a-02",
        "title": "Linear functions",
-       "band": "building"
+       "band": "building",
+       "due": true,
+       "star": false,
+       "askable": true
       },
       {
        "id": "sat-m-a-03",
        "title": "Linear equations in two variables",
-       "band": "solid"
+       "band": "solid",
+       "due": false,
+       "star": false,
+       "askable": false
       },
       {
        "id": "sat-m-a-04",
        "title": "Systems of two linear equations in two variables",
-       "band": "solid"
+       "band": "solid",
+       "due": true,
+       "star": false,
+       "askable": false
       },
       {
        "id": "sat-m-a-05",
        "title": "Linear inequalities in one or two variables",
-       "band": "solid"
+       "band": "solid",
+       "due": true,
+       "star": false,
+       "askable": false
       }
      ]
     },
@@ -234,22 +281,34 @@
       {
        "id": "sat-m-am-01",
        "title": "Nonlinear functions",
-       "band": "new"
+       "band": "new",
+       "due": false,
+       "star": false,
+       "askable": true
       },
       {
        "id": "sat-m-am-02",
        "title": "Nonlinear equations in one variable",
-       "band": "solid"
+       "band": "solid",
+       "due": false,
+       "star": false,
+       "askable": false
       },
       {
        "id": "sat-m-am-03",
        "title": "Systems of equations in two variables",
-       "band": "new"
+       "band": "new",
+       "due": false,
+       "star": false,
+       "askable": false
       },
       {
        "id": "sat-m-am-04",
        "title": "Equivalent expressions",
-       "band": "solid"
+       "band": "solid",
+       "due": true,
+       "star": false,
+       "askable": false
       }
      ]
     },
@@ -261,37 +320,58 @@
       {
        "id": "sat-m-pda-01",
        "title": "Ratios, rates, proportional relationships, and units",
-       "band": "new"
+       "band": "new",
+       "due": false,
+       "star": false,
+       "askable": false
       },
       {
        "id": "sat-m-pda-02",
        "title": "Percentages",
-       "band": "solid"
+       "band": "solid",
+       "due": true,
+       "star": false,
+       "askable": false
       },
       {
        "id": "sat-m-pda-03",
        "title": "One-variable data (distributions and measures of center and spread)",
-       "band": "building"
+       "band": "building",
+       "due": true,
+       "star": false,
+       "askable": false
       },
       {
        "id": "sat-m-pda-04",
        "title": "Two-variable data (models and scatterplots)",
-       "band": "shaky"
+       "band": "shaky",
+       "due": true,
+       "star": false,
+       "askable": false
       },
       {
        "id": "sat-m-pda-05",
        "title": "Probability and conditional probability",
-       "band": "building"
+       "band": "building",
+       "due": true,
+       "star": false,
+       "askable": false
       },
       {
        "id": "sat-m-pda-06",
        "title": "Inference from sample statistics and margin of error",
-       "band": "solid"
+       "band": "solid",
+       "due": true,
+       "star": false,
+       "askable": false
       },
       {
        "id": "sat-m-pda-07",
        "title": "Evaluating statistical claims (observational studies and experiments)",
-       "band": "solid"
+       "band": "solid",
+       "due": false,
+       "star": false,
+       "askable": false
       }
      ]
     },
@@ -303,462 +383,696 @@
       {
        "id": "sat-m-gt-01",
        "title": "Area and volume",
-       "band": "new"
+       "band": "new",
+       "due": false,
+       "star": false,
+       "askable": false
       },
       {
        "id": "sat-m-gt-02",
        "title": "Lines, angles, and triangles",
-       "band": "shaky"
+       "band": "shaky",
+       "due": true,
+       "star": false,
+       "askable": false
       },
       {
        "id": "sat-m-gt-03",
        "title": "Right triangles and trigonometry",
-       "band": "new"
+       "band": "new",
+       "due": false,
+       "star": false,
+       "askable": false
       },
       {
        "id": "sat-m-gt-04",
        "title": "Circles",
-       "band": "building"
+       "band": "building",
+       "due": true,
+       "star": true,
+       "askable": false
       }
      ]
     },
     {
      "id": "bc-u1",
-     "title": "Unit 1",
+     "title": "Unit 1: Limits and continuity",
      "program": "bc",
      "skills": [
       {
        "id": "bc-u1-limit-algebraic",
        "title": "Limits of algebraic expressions",
-       "band": "building"
+       "band": "building",
+       "due": false,
+       "star": false,
+       "askable": false
       },
       {
        "id": "bc-u1-continuity",
        "title": "Continuity at a point and on an interval",
-       "band": "shaky"
+       "band": "shaky",
+       "due": true,
+       "star": false,
+       "askable": false
       },
       {
        "id": "bc-u1-ivt",
        "title": "Intermediate Value Theorem",
-       "band": "new"
+       "band": "new",
+       "due": false,
+       "star": false,
+       "askable": false
       },
       {
        "id": "bc-u1-limit-graph-table",
        "title": "Limits read from a graph or a table",
-       "band": "shaky"
+       "band": "shaky",
+       "due": true,
+       "star": false,
+       "askable": false
       },
       {
        "id": "bc-u1-asymptotes",
        "title": "Limits at infinity and asymptotes",
-       "band": "new"
+       "band": "new",
+       "due": false,
+       "star": false,
+       "askable": false
       },
       {
        "id": "bc-u1-squeeze",
        "title": "Squeeze theorem and standard trigonometric limits",
-       "band": "shaky"
+       "band": "shaky",
+       "due": false,
+       "star": false,
+       "askable": false
       }
      ]
     },
     {
      "id": "bc-u2",
-     "title": "Unit 2",
+     "title": "Unit 2: Differentiation",
      "program": "bc",
      "skills": [
       {
        "id": "bc-u2-product-quotient",
        "title": "Product and quotient rules",
-       "band": "solid"
+       "band": "solid",
+       "due": false,
+       "star": false,
+       "askable": false
       },
       {
        "id": "bc-u2-definition",
        "title": "Derivative as a limit of difference quotients",
-       "band": "new"
+       "band": "new",
+       "due": false,
+       "star": false,
+       "askable": false
       },
       {
        "id": "bc-u2-average-vs-instant",
        "title": "Average and instantaneous rate of change",
-       "band": "solid"
+       "band": "solid",
+       "due": false,
+       "star": false,
+       "askable": false
       },
       {
        "id": "bc-u2-basic-rules",
        "title": "Power, sum and exponential rules",
-       "band": "building"
+       "band": "building",
+       "due": true,
+       "star": false,
+       "askable": false
       },
       {
        "id": "bc-u2-differentiability",
        "title": "Differentiability and continuity",
-       "band": "new"
+       "band": "new",
+       "due": true,
+       "star": false,
+       "askable": false
       },
       {
        "id": "bc-u2-tangent-line",
        "title": "Tangent line equations",
-       "band": "building"
+       "band": "building",
+       "due": true,
+       "star": false,
+       "askable": false
       }
      ]
     },
     {
      "id": "bc-u3",
-     "title": "Unit 3",
+     "title": "Unit 3: Composite and implicit differentiation",
      "program": "bc",
      "skills": [
       {
        "id": "bc-u3-chain",
        "title": "Chain rule",
-       "band": "solid"
+       "band": "solid",
+       "due": false,
+       "star": false,
+       "askable": true
       },
       {
        "id": "bc-u3-implicit",
        "title": "Implicit differentiation",
-       "band": "shaky"
+       "band": "shaky",
+       "due": false,
+       "star": false,
+       "askable": true
       },
       {
        "id": "bc-u3-inverse",
        "title": "Derivatives of inverse functions",
-       "band": "shaky"
+       "band": "shaky",
+       "due": true,
+       "star": false,
+       "askable": false
       },
       {
        "id": "bc-u3-inverse-trig",
        "title": "Derivatives of inverse trigonometric functions",
-       "band": "building"
+       "band": "building",
+       "due": true,
+       "star": false,
+       "askable": false
       },
       {
        "id": "bc-u3-higher-order",
        "title": "Higher-order derivatives",
-       "band": "building"
+       "band": "building",
+       "due": true,
+       "star": false,
+       "askable": false
       },
       {
        "id": "bc-u3-rule-selection",
        "title": "Choosing among differentiation rules",
-       "band": "new"
+       "band": "new",
+       "due": true,
+       "star": false,
+       "askable": false
       }
      ]
     },
     {
      "id": "bc-u4",
-     "title": "Unit 4",
+     "title": "Unit 4: Contextual differentiation",
      "program": "bc",
      "skills": [
       {
        "id": "bc-u4-lhospital",
        "title": "Indeterminate forms and L'Hospital's rule",
-       "band": "building"
+       "band": "building",
+       "due": true,
+       "star": false,
+       "askable": false
       },
       {
        "id": "bc-u4-related-rates",
        "title": "Related rates",
-       "band": "new"
+       "band": "new",
+       "due": false,
+       "star": false,
+       "askable": false
       },
       {
        "id": "bc-u4-rate-meaning",
        "title": "Meaning of a derivative in context",
-       "band": "solid"
+       "band": "solid",
+       "due": true,
+       "star": false,
+       "askable": false
       },
       {
        "id": "bc-u4-linearization",
        "title": "Local linearization and tangent-line estimates",
-       "band": "solid"
+       "band": "solid",
+       "due": true,
+       "star": false,
+       "askable": false
       },
       {
        "id": "bc-u4-rectilinear-motion",
        "title": "Position, velocity and acceleration on a line",
-       "band": "solid"
+       "band": "solid",
+       "due": false,
+       "star": false,
+       "askable": false
       }
      ]
     },
     {
      "id": "bc-u5",
-     "title": "Unit 5",
+     "title": "Unit 5: Analytical applications of differentiation",
      "program": "bc",
      "skills": [
       {
        "id": "bc-u5-graph-connections",
        "title": "Connecting the graphs of f, f prime and f double prime",
-       "band": "solid"
+       "band": "solid",
+       "due": true,
+       "star": false,
+       "askable": false
       },
       {
        "id": "bc-u5-concavity",
        "title": "Concavity and inflection points",
-       "band": "solid"
+       "band": "solid",
+       "due": true,
+       "star": false,
+       "askable": false
       },
       {
        "id": "bc-u5-mvt",
        "title": "Mean Value Theorem",
-       "band": "shaky"
+       "band": "shaky",
+       "due": true,
+       "star": false,
+       "askable": false
       },
       {
        "id": "bc-u5-first-derivative",
        "title": "First derivative test and monotonicity",
-       "band": "shaky"
+       "band": "shaky",
+       "due": true,
+       "star": false,
+       "askable": false
       },
       {
        "id": "bc-u5-evt-critical",
        "title": "Extreme Value Theorem and critical points",
-       "band": "new"
+       "band": "new",
+       "due": false,
+       "star": false,
+       "askable": false
       },
       {
        "id": "bc-u5-optimization",
        "title": "Optimization",
-       "band": "new"
+       "band": "new",
+       "due": true,
+       "star": false,
+       "askable": false
       },
       {
        "id": "bc-u5-implicit-behavior",
        "title": "Behavior of implicitly defined curves",
-       "band": "solid"
+       "band": "solid",
+       "due": true,
+       "star": false,
+       "askable": false
       }
      ]
     },
     {
      "id": "bc-u6",
-     "title": "Unit 6",
+     "title": "Unit 6: Integration and accumulation",
      "program": "bc",
      "skills": [
       {
        "id": "bc-u6-ftc-evaluate",
        "title": "Fundamental Theorem and definite integral evaluation",
-       "band": "building"
+       "band": "building",
+       "due": true,
+       "star": false,
+       "askable": true
       },
       {
        "id": "bc-u6-substitution",
        "title": "Substitution",
-       "band": "building"
+       "band": "building",
+       "due": true,
+       "star": false,
+       "askable": false
       },
       {
        "id": "bc-u6-parts",
        "title": "Integration by parts",
-       "band": "new"
+       "band": "new",
+       "due": false,
+       "star": false,
+       "askable": false
       },
       {
        "id": "bc-u6-improper",
        "title": "Improper integrals",
-       "band": "new"
+       "band": "new",
+       "due": false,
+       "star": false,
+       "askable": false
       },
       {
        "id": "bc-u6-integral-properties",
        "title": "Properties of definite integrals",
-       "band": "new"
+       "band": "new",
+       "due": true,
+       "star": false,
+       "askable": false
       },
       {
        "id": "bc-u6-riemann",
        "title": "Riemann and trapezoidal sums",
-       "band": "new"
+       "band": "new",
+       "due": false,
+       "star": false,
+       "askable": false
       },
       {
        "id": "bc-u6-accumulation-function",
        "title": "Accumulation functions",
-       "band": "shaky"
+       "band": "shaky",
+       "due": true,
+       "star": false,
+       "askable": false
       },
       {
        "id": "bc-u6-sum-limit",
        "title": "Definite integral as a limit of sums",
-       "band": "shaky"
+       "band": "shaky",
+       "due": true,
+       "star": false,
+       "askable": false
       },
       {
        "id": "bc-u6-partial-fractions",
        "title": "Partial fractions",
-       "band": "new"
+       "band": "new",
+       "due": true,
+       "star": false,
+       "askable": false
       },
       {
        "id": "bc-u6-algebraic-prep",
        "title": "Algebraic preparation before integrating",
-       "band": "building"
+       "band": "building",
+       "due": false,
+       "star": false,
+       "askable": false
       }
      ]
     },
     {
      "id": "bc-u7",
-     "title": "Unit 7",
+     "title": "Unit 7: Differential equations",
      "program": "bc",
      "skills": [
       {
        "id": "bc-u7-slope-field",
        "title": "Slope fields",
-       "band": "solid"
+       "band": "solid",
+       "due": false,
+       "star": false,
+       "askable": false
       },
       {
        "id": "bc-u7-separable",
        "title": "Separable differential equations",
-       "band": "shaky"
+       "band": "shaky",
+       "due": true,
+       "star": false,
+       "askable": false
       },
       {
        "id": "bc-u7-logistic",
        "title": "Logistic models",
-       "band": "shaky"
+       "band": "shaky",
+       "due": true,
+       "star": false,
+       "askable": false
       },
       {
        "id": "bc-u7-euler",
        "title": "Euler's method",
-       "band": "new"
+       "band": "new",
+       "due": false,
+       "star": false,
+       "askable": false
       },
       {
        "id": "bc-u7-model-verify",
        "title": "Verifying a solution of a differential equation",
-       "band": "new"
+       "band": "new",
+       "due": true,
+       "star": false,
+       "askable": false
       },
       {
        "id": "bc-u7-exponential-model",
        "title": "Exponential growth and decay models",
-       "band": "new"
+       "band": "new",
+       "due": true,
+       "star": false,
+       "askable": false
       }
      ]
     },
     {
      "id": "bc-u8",
-     "title": "Unit 8",
+     "title": "Unit 8: Applications of integration",
      "program": "bc",
      "skills": [
       {
        "id": "bc-u8-average-value",
        "title": "Average value of a function",
-       "band": "shaky"
+       "band": "shaky",
+       "due": true,
+       "star": false,
+       "askable": false
       },
       {
        "id": "bc-u8-area",
        "title": "Area between curves",
-       "band": "shaky"
+       "band": "shaky",
+       "due": true,
+       "star": false,
+       "askable": false
       },
       {
        "id": "bc-u8-volume-revolution",
        "title": "Volumes of revolution",
-       "band": "shaky"
+       "band": "shaky",
+       "due": true,
+       "star": false,
+       "askable": false
       },
       {
        "id": "bc-u8-motion-integral",
        "title": "Motion from velocity by integration",
-       "band": "new"
+       "band": "new",
+       "due": false,
+       "star": false,
+       "askable": false
       },
       {
        "id": "bc-u8-volume-cross-section",
        "title": "Volumes by cross sections",
-       "band": "shaky"
+       "band": "shaky",
+       "due": true,
+       "star": false,
+       "askable": false
       },
       {
        "id": "bc-u8-arc-length",
        "title": "Arc length of a smooth planar curve",
-       "band": "solid"
+       "band": "solid",
+       "due": false,
+       "star": false,
+       "askable": false
       },
       {
        "id": "bc-u8-net-change",
        "title": "Net change and accumulated amount",
-       "band": "new"
+       "band": "new",
+       "due": false,
+       "star": false,
+       "askable": false
       }
      ]
     },
     {
      "id": "bc-u9",
-     "title": "Unit 9",
+     "title": "Unit 9: Parametric, vector and polar functions",
      "program": "bc",
      "skills": [
       {
        "id": "bc-u9-parametric-derivative",
        "title": "Derivatives of parametric curves",
-       "band": "shaky"
+       "band": "shaky",
+       "due": true,
+       "star": false,
+       "askable": false
       },
       {
        "id": "bc-u9-vector-calculus",
        "title": "Vector-valued functions",
-       "band": "building"
+       "band": "building",
+       "due": true,
+       "star": false,
+       "askable": false
       },
       {
        "id": "bc-u9-polar-derivative",
        "title": "Slopes of polar curves",
-       "band": "building"
+       "band": "building",
+       "due": true,
+       "star": false,
+       "askable": false
       },
       {
        "id": "bc-u9-planar-motion",
        "title": "Planar motion (velocity, speed and distance)",
-       "band": "solid"
+       "band": "solid",
+       "due": true,
+       "star": false,
+       "askable": false
       },
       {
        "id": "bc-u9-polar-area",
        "title": "Area enclosed by a polar curve",
-       "band": "new"
+       "band": "new",
+       "due": true,
+       "star": false,
+       "askable": false
       },
       {
        "id": "bc-u9-parametric-second",
        "title": "Second derivatives of parametric curves",
-       "band": "building"
+       "band": "building",
+       "due": false,
+       "star": false,
+       "askable": false
       },
       {
        "id": "bc-u9-parametric-arc-length",
        "title": "Arc length of a parametric curve",
-       "band": "shaky"
+       "band": "shaky",
+       "due": true,
+       "star": false,
+       "askable": false
       },
       {
        "id": "bc-u9-polar-area-between",
        "title": "Area between polar curves",
-       "band": "solid"
+       "band": "solid",
+       "due": false,
+       "star": false,
+       "askable": false
       }
      ]
     },
     {
      "id": "bc-u10",
-     "title": "Unit 10",
+     "title": "Unit 10: Infinite sequences and series",
      "program": "bc",
      "skills": [
       {
        "id": "bc-u10-geometric",
        "title": "Geometric series",
-       "band": "new"
+       "band": "new",
+       "due": true,
+       "star": false,
+       "askable": false
       },
       {
        "id": "bc-u10-alternating",
        "title": "Alternating series test",
-       "band": "shaky"
+       "band": "shaky",
+       "due": true,
+       "star": false,
+       "askable": false
       },
       {
        "id": "bc-u10-interval",
        "title": "Radius and interval of convergence",
-       "band": "solid"
+       "band": "solid",
+       "due": true,
+       "star": false,
+       "askable": false
       },
       {
        "id": "bc-u10-comparison",
        "title": "Comparison tests",
-       "band": "solid"
+       "band": "solid",
+       "due": true,
+       "star": false,
+       "askable": false
       },
       {
        "id": "bc-u10-taylor-series",
        "title": "Taylor and Maclaurin series",
-       "band": "new"
+       "band": "new",
+       "due": false,
+       "star": false,
+       "askable": false
       },
       {
        "id": "bc-u10-series-operations",
        "title": "Series by substitution, differentiation and integration",
-       "band": "shaky"
+       "band": "shaky",
+       "due": true,
+       "star": false,
+       "askable": false
       },
       {
        "id": "bc-u10-taylor-polynomial",
        "title": "Taylor polynomials and approximation",
-       "band": "shaky"
+       "band": "shaky",
+       "due": true,
+       "star": false,
+       "askable": false
       },
       {
        "id": "bc-u10-series-basics",
        "title": "Sequences, partial sums and the divergence test",
-       "band": "new"
+       "band": "new",
+       "due": false,
+       "star": false,
+       "askable": false
       },
       {
        "id": "bc-u10-integral-p",
        "title": "Integral test and p-series",
-       "band": "building"
+       "band": "building",
+       "due": true,
+       "star": false,
+       "askable": false
       },
       {
        "id": "bc-u10-ratio",
        "title": "Ratio test",
-       "band": "building"
+       "band": "building",
+       "due": true,
+       "star": false,
+       "askable": false
       },
       {
        "id": "bc-u10-absolute-conditional",
        "title": "Absolute and conditional convergence",
-       "band": "building"
+       "band": "building",
+       "due": false,
+       "star": false,
+       "askable": false
       },
       {
        "id": "bc-u10-alt-error",
        "title": "Alternating series error bound",
-       "band": "new"
+       "band": "new",
+       "due": true,
+       "star": false,
+       "askable": false
       },
       {
        "id": "bc-u10-lagrange",
        "title": "Lagrange error bound",
-       "band": "solid"
+       "band": "solid",
+       "due": true,
+       "star": false,
+       "askable": false
       }
      ]
     },
@@ -770,27 +1084,42 @@
       {
        "id": "cy-1-1",
        "title": "Understanding Social Engineering",
-       "band": "new"
+       "band": "new",
+       "due": false,
+       "star": false,
+       "askable": true
       },
       {
        "id": "cy-1-2",
        "title": "Suspicious Website Logins",
-       "band": "new"
+       "band": "new",
+       "due": false,
+       "star": false,
+       "askable": true
       },
       {
        "id": "cy-1-3",
        "title": "Best Practices for Public Networks",
-       "band": "building"
+       "band": "building",
+       "due": true,
+       "star": false,
+       "askable": false
       },
       {
        "id": "cy-1-4",
        "title": "AI-Based Cybersecurity Attacks",
-       "band": "solid"
+       "band": "solid",
+       "due": true,
+       "star": true,
+       "askable": false
       },
       {
        "id": "cy-1-5",
        "title": "Leveraging AI in Cyber Defense",
-       "band": "new"
+       "band": "new",
+       "due": false,
+       "star": false,
+       "askable": false
       }
      ]
     },
@@ -802,22 +1131,34 @@
       {
        "id": "cy-2-1",
        "title": "Cyber Foundations",
-       "band": "building"
+       "band": "building",
+       "due": false,
+       "star": false,
+       "askable": false
       },
       {
        "id": "cy-2-2",
        "title": "Physical Vulnerabilities and Attacks",
-       "band": "shaky"
+       "band": "shaky",
+       "due": true,
+       "star": false,
+       "askable": false
       },
       {
        "id": "cy-2-3",
        "title": "Protecting Physical Spaces",
-       "band": "building"
+       "band": "building",
+       "due": true,
+       "star": false,
+       "askable": false
       },
       {
        "id": "cy-2-4",
        "title": "Detecting Physical Attacks",
-       "band": "building"
+       "band": "building",
+       "due": true,
+       "star": false,
+       "askable": false
       }
      ]
     },
@@ -829,27 +1170,42 @@
       {
        "id": "cy-3-1",
        "title": "Network Vulnerabilities and Attacks",
-       "band": "building"
+       "band": "building",
+       "due": true,
+       "star": false,
+       "askable": false
       },
       {
        "id": "cy-3-2",
        "title": "Protecting Networks: Managerial Controls and Wireless Security",
-       "band": "solid"
+       "band": "solid",
+       "due": false,
+       "star": false,
+       "askable": false
       },
       {
        "id": "cy-3-3",
        "title": "Protecting Networks: Segmentation",
-       "band": "new"
+       "band": "new",
+       "due": false,
+       "star": false,
+       "askable": false
       },
       {
        "id": "cy-3-4",
        "title": "Protecting Networks: Firewalls",
-       "band": "new"
+       "band": "new",
+       "due": true,
+       "star": false,
+       "askable": true
       },
       {
        "id": "cy-3-5",
        "title": "Detecting Network Attacks",
-       "band": "new"
+       "band": "new",
+       "due": false,
+       "star": false,
+       "askable": false
       }
      ]
     },
@@ -861,22 +1217,34 @@
       {
        "id": "cy-4-1",
        "title": "Device Vulnerabilities and Attacks",
-       "band": "new"
+       "band": "new",
+       "due": true,
+       "star": false,
+       "askable": false
       },
       {
        "id": "cy-4-2",
        "title": "Authentication",
-       "band": "new"
+       "band": "new",
+       "due": false,
+       "star": false,
+       "askable": false
       },
       {
        "id": "cy-4-3",
        "title": "Protecting Devices",
-       "band": "building"
+       "band": "building",
+       "due": true,
+       "star": false,
+       "askable": false
       },
       {
        "id": "cy-4-4",
        "title": "Detecting Attacks on Devices",
-       "band": "new"
+       "band": "new",
+       "due": false,
+       "star": false,
+       "askable": false
       }
      ]
     },
@@ -888,32 +1256,50 @@
       {
        "id": "cy-5-1",
        "title": "Application and Data Vulnerabilities and Attacks",
-       "band": "new"
+       "band": "new",
+       "due": true,
+       "star": false,
+       "askable": false
       },
       {
        "id": "cy-5-2",
        "title": "Protecting Applications and Data: Managerial Controls and Access Controls",
-       "band": "solid"
+       "band": "solid",
+       "due": true,
+       "star": false,
+       "askable": false
       },
       {
        "id": "cy-5-3",
        "title": "Protecting Stored Data with Cryptography",
-       "band": "building"
+       "band": "building",
+       "due": true,
+       "star": false,
+       "askable": false
       },
       {
        "id": "cy-5-4",
        "title": "Asymmetric Cryptography",
-       "band": "new"
+       "band": "new",
+       "due": true,
+       "star": false,
+       "askable": false
       },
       {
        "id": "cy-5-5",
        "title": "Protecting Applications",
-       "band": "new"
+       "band": "new",
+       "due": false,
+       "star": false,
+       "askable": false
       },
       {
        "id": "cy-5-6",
        "title": "Detecting Attacks on Data and Applications",
-       "band": "new"
+       "band": "new",
+       "due": true,
+       "star": false,
+       "askable": false
       }
      ]
     }
@@ -939,7 +1325,16 @@
    ],
    "dueAt": 1798264130082,
    "sheet": true,
-   "askable": true
+   "askable": true,
+   "unit": "Unit 3: Composite and implicit differentiation",
+   "due": false,
+   "star": false,
+   "focus": [
+    15,
+    25,
+    45
+   ],
+   "open": false
   },
   "progress": {
    "programs": [
@@ -2049,7 +2444,9 @@
    ]
   },
   "document": {
-   "serial": 4
+   "serial": 4,
+   "skill": null,
+   "title": null
   }
  }
 }

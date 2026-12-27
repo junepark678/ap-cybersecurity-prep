@@ -58,6 +58,9 @@ private fun Band.polygon(): RoundedPolygon = when (this) {
   Band.BUILDING -> MaterialShapes.Clover4Leaf
 }
 
+/** The ways from one shape to another, made once: a grid draws over a hundred marks. Read and written while composing only. */
+private val morphs = HashMap<Pair<Band, Band>, Morph>()
+
 /**
  * A skill's strength as a shape, never as colour alone: a ring (new), a burst (shaky), a four-leaf shape (building), a
  * full circle (solid). When the strength changes while the mark is on screen, one shape turns into the other.
@@ -80,7 +83,7 @@ fun StrengthMark(band: Band, modifier: Modifier = Modifier, size: Dp = 24.dp, ti
     Band.BUILDING -> colours.tertiary
     Band.SOLID -> colours.primary
   }
-  val morph = remember(from, band) { Morph(from.polygon(), band.polygon()) }
+  val morph = remember(from, band) { morphs.getOrPut(from to band) { Morph(from.polygon(), band.polygon()) } }
   val path = remember { Path() }
   val words = band.words()
   Canvas(modifier.size(size).semantics { contentDescription = words }) {

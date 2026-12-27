@@ -1,7 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <!-- Progress (#709). The numbers and the names come from the engine. -->
-    <string name="all">All</string>
     <string name="first_try">Right on the first try</string>
     <string name="percent">%1$d%%</string>
     <string name="no_number">–</string>
@@ -15,8 +14,7 @@
     <string name="change_same">No clear change</string>
     <string name="change_numbers">%1$d%% → %2$d%%, same skills and levels</string>
     <string name="weakest">Weakest</string>
-    <string name="practise">Practise</string>
-    <string name="right_of">%1$d of %2$d</string>
+    <string name="n_of">%1$d of %2$d</string>
     <string name="none_yet">Too few answers</string>
     <string name="time_per_question">Time per question</string>
     <string name="seconds">%1$d s</string>

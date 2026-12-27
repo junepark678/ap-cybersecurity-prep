@@ -50,16 +50,25 @@ fun TabPage(shell: Shell, at: Place, title: String, actions: @Composable RowScop
   Scaffold(
     modifier = Modifier.fillMaxSize().nestedScroll(scroll.nestedScrollConnection),
     topBar = { TopAppBar(title = { Text(title) }, actions = actions, scrollBehavior = scroll) },
-    bottomBar = {
-      NavigationBar {
-        for ((place, name, icon) in TABS) NavigationBarItem(
-          selected = place == at, onClick = { shell.nav.go(place) },
-          icon = { Icon(icon, contentDescription = null) }, label = { Text(stringResource(name)) },
-        )
-      }
-    },
+    bottomBar = { TabBar(shell, at) },
     content = content,
   )
+}
+
+/** A top page whose top bar is its own, as a search field is, or the bar of a selection. The navigation bar is the same. */
+@Composable
+fun TabPage(shell: Shell, at: Place, topBar: @Composable () -> Unit, content: @Composable (PaddingValues) -> Unit) {
+  Scaffold(modifier = Modifier.fillMaxSize(), topBar = topBar, bottomBar = { TabBar(shell, at) }, content = content)
+}
+
+@Composable
+private fun TabBar(shell: Shell, at: Place) {
+  NavigationBar {
+    for ((place, name, icon) in TABS) NavigationBarItem(
+      selected = place == at, onClick = { shell.nav.go(place) },
+      icon = { Icon(icon, contentDescription = null) }, label = { Text(stringResource(name)) },
+    )
+  }
 }
 
 /**

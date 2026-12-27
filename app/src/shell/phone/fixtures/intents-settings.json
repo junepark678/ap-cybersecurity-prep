@@ -1,6 +1,6 @@
 [
- {"type": "at", "page": "sync", "skill": null, "serial": 5},
- {"type": "at", "page": "read", "skill": null, "serial": 6},
+ {"type": "at", "page": "sync", "skill": null, "serial": 5, "trap": null},
+ {"type": "at", "page": "read", "skill": null, "serial": 6, "trap": null},
  {"type": "placement", "program": "sat-rw"},
  {"type": "sync", "act": "choose"},
  {"type": "sync", "act": "accept"},

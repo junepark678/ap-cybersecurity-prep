@@ -5,7 +5,9 @@ import { expect, test } from './fixtures.ts';
 import { appRoot } from './support/paths.ts';
 import type {} from './support/trainer-native.ts';
 import type { Intent, Parts, PhonePage, Signal } from '../src/shell/phone/contract.ts';
+import { fill } from '../src/text/trainer.ts';
 import { setText } from '../src/text/trainer-set.ts';
+import { sheetText } from '../src/text/trainer-sheets.ts';
 import { skillsText } from '../src/text/trainer-skills.ts';
 
 /**
@@ -388,11 +390,19 @@ test('Progress is told its numbers, and what it gives to practise begins a new s
   expect(views[0]!.weeks.slice(-1)).toEqual([{ from: '2027-01-11', right: 8, answers: 15, percent: 53 }]);
   expect(days.slice(-5).map(({ day, questions }) => [day, questions])).toEqual([['2027-01-11', 15], ['2027-01-12', 0], ['2027-01-13', 0], ['2027-01-14', 0], ['2027-01-15', 0]]);
 
-  await send(page, { type: 'practise', program: null, skills: ['bc-u3-chain'] });
-  await part(page, 'practice', practice => !practice.open);
-  await start(page);
+  // Practise beside Weakest begins at once, as the grid's does.
+  await send(page, { type: 'practise', program: null, skills: ['bc-u3-chain'], now: true });
+  await send(page, at('question'));
   expect((await part(page, 'question', question => question.skill.id === 'bc-u3-chain')).skill.id).toBe('bc-u3-chain');
   expect(await own(page, 'set_start')).toHaveLength(2);
+
+  // What the grid chooses without Practise waits for Start, which begins with it and not with the set left open.
+  await send(page, at('practice'));
+  await send(page, { type: 'practise', program: null, skills: ['bc-u3-implicit'] });
+  await part(page, 'practice', practice => !practice.open);
+  await start(page);
+  expect((await part(page, 'question', question => question.skill.id === 'bc-u3-implicit')).skill.id).toBe('bc-u3-implicit');
+  expect(await own(page, 'set_start')).toHaveLength(3);
 });
 
 test('a question left open is there when the app is opened again at it', async ({ page, appUrl }) => {
@@ -474,4 +484,270 @@ test('a shortcut starts in its program, and Start goes on after an answered ques
   await expect(asked(page)).toBeVisible();
   expect(await stem(page)).not.toBe(words);
   expect(await own(page, 'answer')).toHaveLength(given);
+});
+
+// ---- Skills, a skill, its sheet and the focus session (#708) -----------------------------------------------------------
+
+const CHAIN = 'bc-u3-chain', MINUTE = 60_000;
+const on = (page: PhonePage, skill: string, trap: string | null = null): Intent => ({ type: 'at', page, skill, serial: ++serial, trap });
+const tile = (skills: Parts['skills'], id: string) => skills.units.flatMap(unit => unit.skills).find(skill => skill.id === id)!;
+const button = (page: Page, name: string) => page.getByRole('button', { name, exact: true });
+/** Time goes by on the page, in steps that the clock of a set takes. */
+async function pass(page: Page, minutes: number) {
+  for (let left = minutes; left > 0; left -= 4) { await page.clock.fastForward(Math.min(4, left) * MINUTE); await page.clock.runFor(1100); }
+}
+/** Answers, and goes on to what follows. */
+async function answerOn(page: Page) {
+  await answer(page);
+  await next(page).click();
+  await expect(verdict(page)).toHaveCount(0);
+}
+
+test('the grid is told what is starred and what can be asked, a star is written, and what is selected is what Practise asks', async ({ page, appUrl }) => {
+  await phone(page, appUrl);
+  await part(page, 'practice');
+  await send(page, at('skills'));
+  const skills = await part(page, 'skills');
+  expect(tile(skills, CHAIN)).toMatchObject({ askable: true, star: false, band: expect.not.stringMatching(/^new$/) });
+  expect(tile(skills, 'cy-1-3'), 'a skill without a question').toMatchObject({ askable: false, band: 'new', due: false });
+  expect(skills.units.find(unit => unit.id === 'bc-u6')?.title, 'a unit that has only a number is named').toMatch(/^Unit 6: \S/);
+  expect(skills.chosen).toEqual([]);
+
+  await send(page, { type: 'star', skill: CHAIN, on: true });
+  await part(page, 'skills', now => tile(now, CHAIN).star);
+  expect(await own(page, 'prefs')).toEqual([expect.objectContaining({ stars: { [CHAIN]: true } })]);
+
+  // A long press and a tap: the selection is the choice at once, and stays when the page is left.
+  await send(page, { type: 'practise', program: null, skills: [CHAIN, 'bc-u3-implicit'] });
+  expect((await part(page, 'skills', now => now.chosen.length > 0)).chosen).toEqual([CHAIN, 'bc-u3-implicit']);
+  // Practise in the bar begins with it.
+  await send(page, { type: 'practise', program: null, skills: [CHAIN], now: true });
+  await send(page, at('question'));
+  await expect(asked(page)).toBeVisible();
+  expect((await part(page, 'question', question => question.canPass)).skill.id).toBe(CHAIN);
+  await answerOn(page);
+  expect((await part(page, 'question', question => question.canPass)).skill.id, 'nothing else is asked').toBe(CHAIN);
+  expect(await own(page, 'answer')).toEqual([expect.objectContaining({ skill: CHAIN })]);
+
+  // The cross in the bar: everything again.
+  await send(page, at('skills'));
+  await send(page, { type: 'practise', program: null, skills: [] });
+  await part(page, 'skills', now => now.chosen.length === 0);
+});
+
+test('a skill’s page is told its record, and Practise there asks that skill alone without changing the choice', async ({ page, appUrl }) => {
+  await phone(page, appUrl);
+  await part(page, 'practice');
+  await send(page, on('skill', CHAIN));
+  const skill = await part(page, 'skill', now => now.id === CHAIN);
+  expect(skill).toMatchObject({ title: 'Chain rule', star: false, sheet: true, focus: [15, 25, 45] });
+  expect(skill.unit).toMatch(/^Unit 3: \S/);
+  expect(skill.last).toHaveLength(3);
+
+  await send(page, { type: 'drill', skill: CHAIN });
+  await send(page, at('question'));
+  await expect(asked(page)).toBeVisible();
+  expect((await part(page, 'question', question => question.canPass))).toMatchObject({ skill: { id: CHAIN }, clock: null });
+  expect(await own(page, 'set_start')).toEqual([expect.objectContaining({ mode: 'skill', skills: [CHAIN] })]);
+  await answerOn(page);
+  expect((await part(page, 'question', question => question.canPass)).skill.id).toBe(CHAIN);
+
+  // Left open, it waits: the page of the skill shows the answer, and the grid has no choice.
+  await send(page, on('skill', CHAIN));
+  expect((await part(page, 'skill', now => now.last.length === 4)).id).toBe(CHAIN);
+  await send(page, at('skills'));
+  expect((await part(page, 'skills')).chosen).toEqual([]);
+  // Start on Practice is Next up again, whose first answer ends the set of the skill.
+  await send(page, at('practice'));
+  await part(page, 'practice');
+  await start(page);
+  await answer(page);
+  await expect.poll(() => own(page, 'set_end')).toEqual([expect.objectContaining({ set: (await own(page, 'set_start'))[0].set })]);
+  expect((await told(page)).signals).not.toContainEqual({ type: 'leave' });
+});
+
+test('a sheet is a page of its own: steps one by one, further examples, its reading written once, and quick checks that open the question page', async ({ page, appUrl }) => {
+  await phone(page, appUrl);
+  await part(page, 'practice');
+  await send(page, on('sheet', CHAIN));
+  expect(await part(page, 'document', document => document.serial === serial)).toMatchObject({ skill: CHAIN, title: 'Chain rule' });
+  await expect(page.locator('.Sheet__idea')).toBeVisible();
+  await expect(page.locator('.SheetExample__try, .Sheet__more > p'), 'no sentence explains the page').toBeHidden();
+
+  // It is read once its steps are shown and its end was on screen.
+  await pass(page, 1);
+  await button(page, sheetText.firstStep).click();
+  await expect(page.locator('.SheetSteps li')).toHaveCount(1);
+  await page.waitForTimeout(SETTLED);
+  expect(await own(page, 'sheet'), 'a step is not shown yet').toEqual([]);
+  await page.locator('.SheetExample__buttons .TrainerButton').first().click();
+  await expect(page.locator('.SheetSteps li')).toHaveCount(2);
+  await expect(page.locator('.SheetExample__answer')).toBeVisible();
+  await button(page, fill(sheetText.answerChecks, { count: 2 })).scrollIntoViewIfNeeded();
+  await expect.poll(() => own(page, 'sheet')).toEqual([expect.objectContaining({ skill: CHAIN, rev: 1 })]);
+  expect((await own(page, 'sheet'))[0].ms).toBeGreaterThanOrEqual(MINUTE);
+
+  await button(page, sheetText.moreExamples).click();
+  await page.locator('.SheetMore__open').nth(1).click();
+  await expect(page.locator('.SheetMore .SheetExample__prompt')).toBeVisible();
+  await expect(page.locator('.SheetMore .SheetExample__prompt'), 'what a tap opened is brought into view').toBeInViewport();
+
+  await button(page, fill(sheetText.answerChecks, { count: 2 })).click();
+  await signalled(page, { type: 'open', page: 'question' });
+  await send(page, at('question'));
+  await expect(asked(page)).toBeVisible();
+  expect((await part(page, 'question', question => question.canPass)).skill.id).toBe(CHAIN);
+  expect(await own(page, 'set_start')).toEqual([expect.objectContaining({ mode: 'skill', skills: [CHAIN] })]);
+  // Both are answered: the set is over, also where Next up is on, and its page says what it came to. Back from that is
+  // the sheet, which offers them no more.
+  await answerOn(page);
+  await answer(page);
+  await next(page).click();
+  await signalled(page, { type: 'ended' });
+  expect(await part(page, 'summary')).toMatchObject({ answers: 2, skills: [expect.objectContaining({ id: CHAIN })] });
+  await send(page, at('summary'));
+  await send(page, on('sheet', CHAIN));
+  await expect(page.locator('.Sheet__idea')).toBeVisible();
+  await expect(button(page, fill(sheetText.answerChecks, { count: 2 }))).toHaveCount(0);
+  await expect(page.locator('.SheetSteps li'), 'the sheet is as it was left').toHaveCount(2);
+  expect(await own(page, 'sheet')).toHaveLength(1);
+});
+
+test('Read about it opens the sheet over the question at the trap the answer ran into, and the question stands where it was', async ({ page, appUrl }) => {
+  await phone(page, appUrl);
+  await part(page, 'practice');
+  await send(page, { type: 'drill', skill: CHAIN });
+  await send(page, at('question'));
+  // Wrong answers, until one runs into a trap that the sheet names.
+  let trap: string | null = null;
+  for (let n = 0; n < 6; n++) {
+    await expect(asked(page)).toBeVisible();
+    await part(page, 'question', question => question.canPass);
+    const choice = page.locator('.PhoneChoice').last();
+    if (await choice.count()) {
+      await choice.click();
+      await page.waitForTimeout(SETTLED);
+      await choice.locator('.PhoneChoice__answer').click();
+    } else {
+      await page.locator('.PhoneEntry__field').fill('0');
+      await page.locator('.PhoneEntry .PhoneButton').click();
+    }
+    await expect(verdict(page)).toBeVisible();
+    await page.waitForTimeout(SETTLED);
+    trap = (await part(page, 'question', question => !question.canPass)).trap ?? null;
+    if (trap !== null) break;
+    await next(page).click();
+    await expect(verdict(page)).toHaveCount(0);
+  }
+  expect(trap, 'a wrong answer of the bank names a trap').not.toBeNull();
+  const words = await stem(page), answers = (await own(page, 'answer')).length;
+  await page.evaluate(() => window.scrollTo(0, 120));
+  const top = await page.evaluate(() => window.scrollY);
+
+  await send(page, on('sheet', CHAIN, trap));
+  await part(page, 'document', document => document.serial === serial && document.skill === CHAIN);
+  await expect(page.locator('.Sheet__traps')).toBeVisible();
+  await expect(page.locator(`.SheetTrap--yours[data-trap="${trap}"]`)).toBeInViewport();
+  await expect(page.locator('.PhoneDoc__end'), 'nothing is begun over a question').toHaveCount(0);
+  await pass(page, 1);
+  await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
+  await page.waitForTimeout(SETTLED);
+  expect(await own(page, 'sheet'), 'what is read over a question is part of its set').toEqual([]);
+
+  await send(page, at('question'));
+  await expect(verdict(page)).toBeVisible();
+  expect(await stem(page)).toBe(words);
+  await expect.poll(() => page.evaluate(() => window.scrollY)).toBe(top);
+  expect(await own(page, 'answer')).toHaveLength(answers);
+  expect(await own(page, 'set_start')).toHaveLength(1);
+});
+
+test('a focus session: the sheet, the quick checks, questions under a clock, and at its time five more minutes or the end', async ({ page, appUrl }) => {
+  test.setTimeout(60_000);
+  await phone(page, appUrl);
+  await part(page, 'practice');
+  await send(page, { type: 'focus', skill: CHAIN, minutes: 15 });
+  await send(page, at('question'));
+  await expect(page.locator('.Sheet__idea')).toBeVisible();
+  expect(await part(page, 'question', question => !!question.clock)).toMatchObject({ skill: { id: CHAIN }, canPass: false, sheet: false, clock: { runs: true, shown: true } });
+  expect(await own(page, 'set_start')).toEqual([expect.objectContaining({ mode: 'focus', minutes: 15, skills: [CHAIN] })]);
+  await part(page, 'document', document => document.serial === serial);
+
+  await pass(page, 1);
+  await button(page, sheetText.allSteps).click();
+  await button(page, fill(sheetText.goToChecks, { count: 2 })).scrollIntoViewIfNeeded();
+  await expect.poll(() => own(page, 'sheet'), 'the sheet of a session is read as any other').toEqual([expect.objectContaining({ skill: CHAIN })]);
+  await page.waitForTimeout(SETTLED);
+  await button(page, fill(sheetText.goToChecks, { count: 2 })).click();
+  await expect(asked(page)).toBeVisible();
+  const clock = (await part(page, 'question', question => question.canPass)).clock!;
+  expect(clock.left).toBeLessThanOrEqual(14 * MINUTE);
+  expect(clock.left).toBeGreaterThan(13 * MINUTE);
+
+  // The clock is put away, and that is kept.
+  await send(page, { type: 'clock', shown: false });
+  await part(page, 'question', question => question.clock?.shown === false);
+  await answerOn(page);
+  await answerOn(page);
+
+  // Back goes to the page of the skill, where the time stands still. The session is open there and is gone on with.
+  const words = await stem(page);
+  await send(page, on('skill', CHAIN));
+  expect((await part(page, 'question', question => question.clock?.runs === false)).clock!.shown).toBe(false);
+  const before = (await part(page, 'question')).clock!.left;
+  expect((await part(page, 'skill', skill => skill.id === CHAIN && skill.open)).open).toBe(true);
+  await pass(page, 3);
+  await send(page, { type: 'focus', skill: CHAIN, minutes: null });
+  await send(page, at('question'));
+  await expect(asked(page)).toBeVisible();
+  expect(await stem(page)).toBe(words);
+  const after = (await part(page, 'question', question => question.clock?.runs === true)).clock!.left;
+  expect(before - after).toBeLessThan(MINUTE);
+  expect(await own(page, 'set_start')).toHaveLength(1);
+
+  // The app is opened again at the question, as it is where Next up is on: that is Next up's question, as after Start.
+  // The session waits on the page of its skill, and goes on from there as it was.
+  await page.evaluate(first => sessionStorage.setItem('e2e:hello', first), JSON.stringify([LOOK, at('question')].map(intent => JSON.stringify(intent))));
+  await page.reload();
+  await expect(asked(page)).toBeVisible();
+  expect((await part(page, 'question', question => question.canPass)).clock ?? null).toBeNull();
+  await send(page, on('skill', CHAIN));
+  expect((await part(page, 'skill', skill => skill.id === CHAIN && skill.open)).open).toBe(true);
+  await send(page, { type: 'focus', skill: CHAIN, minutes: null });
+  await send(page, at('question'));
+  await part(page, 'question', question => question.clock?.runs === true);
+  await expect(asked(page)).toBeVisible();
+  expect(await stem(page)).toBe(words);
+  expect((await part(page, 'question', question => question.canPass)).clock).toMatchObject({ runs: true, shown: false });
+  expect(await own(page, 'set_start')).toHaveLength(1);
+
+  // The question that is open when the time runs out can be finished. Then the choice.
+  await pass(page, 16);
+  await answer(page);
+  await next(page).click();
+  await expect(page.getByRole('heading', { name: sheetText.timeUp })).toBeVisible();
+  expect(await part(page, 'question', question => question.clock?.left === 0)).toMatchObject({ canPass: false, clock: { runs: false } });
+  await page.waitForTimeout(SETTLED);
+  await button(page, fill(sheetText.addMinutes, { minutes: 5 })).click();
+  await expect(asked(page)).toBeVisible();
+  expect((await part(page, 'question', question => question.canPass)).clock!.left).toBeGreaterThan(4 * MINUTE);
+  await pass(page, 6);
+  await answer(page);
+  await next(page).click();
+  await expect(page.getByRole('heading', { name: sheetText.timeUp })).toBeVisible();
+  await page.waitForTimeout(SETTLED);
+  await button(page, sheetText.stop).click();
+  await signalled(page, { type: 'ended' });
+  await expect.poll(() => own(page, 'set_end')).toEqual([expect.objectContaining({ reason: 'time' })]);
+  expect(await part(page, 'summary')).toMatchObject({ answers: 4, skills: [expect.objectContaining({ id: CHAIN })] });
+  await send(page, at('practice'));
+  expect((await part(page, 'practice', practice => practice.today.answers === 4)).next).toBeTruthy();
+
+  // Again on the page of what it came to: a session as long as that one, not what Start begins otherwise.
+  await send(page, at('summary'));
+  await send(page, { type: 'start' });
+  await send(page, at('question'));
+  await expect(page.locator('.Sheet__idea')).toBeVisible();
+  await expect.poll(() => own(page, 'set_start')).toEqual([1, 2].map(() => expect.objectContaining({ mode: 'focus', minutes: 15, skills: [CHAIN] })));
+  await expect.poll(async () => (await told(page)).parts.summary ?? null).toBeNull();
 });

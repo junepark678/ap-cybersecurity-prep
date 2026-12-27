@@ -111,8 +111,7 @@ private fun Weakest(shell: Shell, view: ProgressPart.View) {
     SectionTitle(stringResource(R.string.weakest), Modifier.weight(1f).alignByBaseline())
     if (ready.isNotEmpty()) TextButton(
       onClick = {
-        shell.send(Intent.Practise(program = null, skills = ready))
-        shell.send(Intent.Start)
+        shell.send(Intent.Practise(program = null, skills = ready, now = true))
         shell.nav.go(Place.Question)
       },
       modifier = Modifier.alignByBaseline(),
@@ -124,7 +123,7 @@ private fun Weakest(shell: Shell, view: ProgressPart.View) {
     ListRow(
       skill.title, onClick = { shell.nav.go(Place.Skill(skill.id)) }, edge = EDGE,
       leading = { StrengthMark(skill.band) },
-      trailing = { Value(stringResource(R.string.right_of, skill.right, skill.answers), said) },
+      trailing = { Value(stringResource(R.string.n_of, skill.right, skill.answers), said) },
     )
   }
 }
@@ -192,8 +191,8 @@ private fun Mistakes(shell: Shell, view: ProgressPart.View) {
   }
 }
 
-/** The sheet of the skill at this trap. #708 has the sheet as a place of its own: then `Place.Sheet(mistake.id, mistake.trap)`. */
-private fun sheetOf(mistake: ProgressPart.Mistake): Place = Place.Skill(mistake.id)
+/** The sheet of the skill, opened at this trap. */
+private fun sheetOf(mistake: ProgressPart.Mistake): Place = Place.Sheet(mistake.id, mistake.trap)
 
 /** What stands where there is nothing to list, and the numbers behind a bar. */
 @Composable

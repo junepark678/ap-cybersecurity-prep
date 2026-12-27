@@ -22,6 +22,7 @@ import kotlinx.serialization.builtins.ListSerializer
 sealed interface Place {
   val page: String
   val skill: String? get() = null
+  val trap: String? get() = null
   val document: Boolean get() = false
   val tab: Boolean get() = false
 
@@ -64,6 +65,14 @@ sealed interface Place {
   @SerialName("skill")
   data class Skill(val id: String) : Place {
     override val page get() = "skill"
+    override val skill get() = id
+  }
+
+  /** The sheet of a skill, as a document. `trap`: the trap of the sheet it opens at, as "Read about it" after a wrong answer does. */
+  @Serializable
+  @SerialName("sheet")
+  data class Sheet(val id: String, override val trap: String? = null) : Place {
+    override val page get() = "sheet"
     override val skill get() = id
     override val document get() = true
   }

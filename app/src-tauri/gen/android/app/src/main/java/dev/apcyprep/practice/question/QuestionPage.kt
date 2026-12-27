@@ -24,6 +24,7 @@ import dev.apcyprep.practice.shell.Intent
 import dev.apcyprep.practice.shell.Place
 import dev.apcyprep.practice.shell.QuestionPart
 import dev.apcyprep.practice.shell.Shell
+import dev.apcyprep.practice.skill.FocusClock
 import dev.apcyprep.practice.ui.DocumentPage
 import dev.apcyprep.practice.ui.Icons
 
@@ -44,6 +45,8 @@ fun QuestionPage(shell: Shell) {
   BackHandler(enabled = unsaved) { asking = true }
   DocumentPage(shell, title, onBack = { if (unsaved) asking = true else shell.nav.back() }, actions = {
     part?.count?.let { Text(stringResource(R.string.count, it.n, it.of), Modifier.padding(start = 8.dp), style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.onSurfaceVariant) }
+    // A focus session shows its time here (#708).
+    part?.clock?.let { FocusClock(shell, it) }
     if (part != null) Menu(shell, part)
   })
   if (asking) AlertDialog(
@@ -89,7 +92,7 @@ private fun Menu(shell: Shell, part: QuestionPart) {
         }) else DropdownMenuItem(text = { Text(stringResource(R.string.flag)) }, enabled = part.canFlag, onClick = { flagging = true })
         DropdownMenuItem(text = { Text(stringResource(R.string.read_about)) }, enabled = part.sheet, onClick = {
           close()
-          shell.nav.go(Place.Skill(part.skill.id))
+          shell.nav.go(Place.Sheet(part.skill.id, part.trap))
         })
       }
     }

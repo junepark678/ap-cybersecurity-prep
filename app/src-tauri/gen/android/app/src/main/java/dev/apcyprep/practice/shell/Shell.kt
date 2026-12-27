@@ -84,7 +84,7 @@ class Shell(private val context: Context, saved: Bundle?, private val onDrawn: (
   private var serials = 0
   val nav = Navigator(saved?.getString(STACK)) { place ->
     serials += 1
-    bridge.send(Intent.At(place.page, place.skill, serials))
+    bridge.send(Intent.At(place.page, place.skill, serials, place.trap))
     serials
   }
 
@@ -186,6 +186,7 @@ class Shell(private val context: Context, saved: Bundle?, private val onDrawn: (
       Signal.Begun -> if (nav.top == Place.Onboarding) nav.replace(Place.Question, under = listOf(Place.Practice))
       Signal.Placed -> if (nav.top == Place.Question) nav.replace(Place.Level)
       Signal.Ended -> if (nav.top == Place.Question) nav.replace(Place.Summary)
+      is Signal.Open -> if (signal.page == Place.Question.page) nav.go(Place.Question)
       is Signal.Fault -> scope.launch {
         val words = context.getString(when (signal.kind) { "open" -> R.string.open_failed; "save" -> R.string.save_failed; else -> R.string.start_failed })
         if (snackbars.showSnackbar(words, context.getString(R.string.try_again), duration = SnackbarDuration.Long) == SnackbarResult.ActionPerformed) send(Intent.Retry)
