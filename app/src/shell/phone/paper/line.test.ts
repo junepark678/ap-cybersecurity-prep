@@ -3,7 +3,7 @@ import { parseTex } from '../../../content/math';
 import { linear } from '../../../render/math';
 import { givens, lastFormula, written } from './given';
 import { letters, ON_KEYS, paperKeys } from './keys';
-import { back, bracket, drawn, put, raise, raising, read, repeat, same, type Line } from './line';
+import { back, bracket, drawn, ended, put, raise, raising, read, repeat, same, type Line } from './line';
 
 /** A line as its keys, one character each unless parted by spaces in brackets. */
 const keys = (text: string): string[] => text.split(' ').filter(Boolean);
@@ -27,6 +27,26 @@ describe('a line of the paper', () => {
     expect(shown(keys('y = 1 / 2 x'))).toBe('y = 1/2 x');
   });
 
+  it('takes d and the letter after it for one piece, over a slash and under it', () => {
+    expect(shown(keys('d y / d x'))).toBe('(dy)/(dx)');
+    expect(shown(keys('2 π r d r / d t'))).toBe('2 pi r (dr)/(dt)');
+    expect(shown(keys('d A / d t = 2 π r d r / d t'))).toBe('(dA)/(dt) = 2 pi r (dr)/(dt)');
+    expect(shown(keys('d ^ 2 y / d x ^ 2'))).toBe('(d^2 y)/(dx^2)');
+    expect(shown(keys('d ^ 2 › y / d x ^ 2 › = 3'))).toBe('(d^2 y)/(dx^2) = 3');
+    expect(shown(keys('d / d x ( x ^ 2 › )'))).toBe('d/(dx) (x^2)');
+    expect(shown(keys('5 d / d t'))).toBe('5 d/(dt)');
+    // While the bottom is empty and while it begins.
+    expect(shown(keys('2 r d r /'))).toBe('2 r (dr)/□');
+    expect(shown(keys('2 r d r / d'))).toBe('2 r (dr)/d');
+    // Over anything else all of it is the top, and a d that is a letter of its own is one.
+    expect(shown(keys('x d x / 2'))).toBe('(xdx)/2');
+    expect(shown(keys('r / d t'))).toBe('r/d t');
+    expect(shown(keys('d / t'))).toBe('d/t');
+    expect(shown(keys('d y / d x / 2'))).toBe('((dy)/(dx))/2');
+    // One over the other, as for a curve given by t.
+    expect(shown(keys('( d y / d t ) / ( d x / d t )'))).toBe('((dy)/(dt))/((dx)/(dt))');
+  });
+
   it('raises one thing after a base, and everything up to the next sign after e', () => {
     expect(shown(keys('x ^ 2 y'))).toBe('x^2 y');
     expect(shown(keys('x ^ − 1 + 2'))).toBe('x^(-1) + 2');
@@ -34,6 +54,10 @@ describe('a line of the paper', () => {
     expect(shown(keys('e ^ 2 x › x'))).toBe('e^(2x) x');
     expect(shown(keys('x ^ ( n + 1 )'))).toBe('x^(n + 1)');
     expect(shown(keys('e ^ 2 x d x'))).toBe('e^(2x) d x');
+    // A function that comes first up there belongs there; one after something is beside the power.
+    expect(shown(keys('e ^ sin x'))).toBe('e^(sin x)');
+    expect(shown(keys('e ^ − ln x + 1'))).toBe('e^(-ln x) + 1');
+    expect(shown(keys('e ^ 2 x sin x'))).toBe('e^(2x) sin x');
   });
 
   it('gives an integral, a sum, a limit and a bar their bounds', () => {
@@ -94,6 +118,20 @@ describe('the keys', () => {
     expect(raising([])).toBe('none');
   });
 
+  it('leave e plain where the next key cannot begin its exponent, and as quick as before where it can', () => {
+    const typed = (text: string): Line => keys(text).reduce<Line>((line, key) => key === 'e' ? put(line, 'e', '^') : key === '^' ? raise(line) : key === '()' ? bracket(line) : put(line, key), []);
+    for (const [pressed, reads] of [
+      ['e + 1', 'e + 1'], ['x = e = 3', 'x = e = 3'], ['( 2 + e )', '(2 + e)'], ['e / 2', 'e/2'], ['e · x', 'e · x'], ['e → 0', 'e -> 0'],
+      ['e , 1', 'e , 1'], ['e ^ − 1', 'e - 1'], ['e e − 1', 'e - 1'], ['e e x', 'e x'], ['e ^ x', 'e x'],
+      ['e − x', 'e^(-x)'], ['e − x + 1', 'e^(-x) + 1'], ['e 2', 'e^2'], ['e 2 ^ x', 'e^2 x'], ['e () x + 1 ()', 'e^(x + 1)'], ['e ^ ^ 2', 'e^2'], ['e − ^ 1', 'e - 1'], ['e − e 2', 'e - e^2'],
+    ] as const) expect(shown(typed(pressed)), pressed).toBe(reads);
+    expect(raising(keys('e ^'))).toBe('leave');
+    // The key takes back what it wrote: the letter alone, then nothing.
+    expect(back(typed('e e'))).toEqual([]);
+    expect(ended(keys('x = e ^'))).toEqual(keys('x = e'));
+    expect(ended(keys('x ^ 2'))).toEqual(keys('x ^ 2'));
+  });
+
   it('open and close a parenthesis with one key', () => {
     expect(bracket(keys('2'))).toEqual(keys('2 ('));
     expect(bracket(keys('2 ( x + 1'))).toEqual(keys('2 ( x + 1 )'));
@@ -135,6 +173,10 @@ describe('the keys', () => {
     expect(shown(repeat(keys('1 2'), keys('3')))).toBe('12 3');
     expect(shown(repeat(keys('x'), keys('1 / y')))).toBe('x 1/y');
     expect(shown(repeat(keys('x +'), keys('1 / y')))).toBe('x + 1/y');
+    // A fraction under a slash or a root, or raised, stays whole.
+    expect(shown(repeat(keys('d y / d t /'), keys('d x / d t')))).toBe('((dy)/(dt))/((dx)/(dt))');
+    expect(shown(repeat(keys('√'), keys('1 / y')))).toBe('sqrt(1/y)');
+    expect(shown(repeat(keys('x ^'), keys('1 / 2')))).toBe('x^(1/2)');
   });
 
   it('copy the rest of the line above', () => {

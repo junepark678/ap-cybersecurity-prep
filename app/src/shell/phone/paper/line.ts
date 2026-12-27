@@ -34,7 +34,7 @@ const CLOSERS = new Set(Object.values(FENCES));
 const BAR = '|';
 const UNDER = new Set(['lim', 'max', 'min']);
 const POSTFIX = new Set(['°', '%', '!']);
-const DIGIT = /^[0-9.]$/, WORD = /^[A-Za-z]{2,}$/;
+const DIGIT = /^[0-9.]$/, WORD = /^[A-Za-z]{2,}$/, LETTER = /^[A-Za-zα-ω]$/;
 export const GAP = '□';
 
 export const isDigit = (token: Token | undefined): boolean => typeof token === 'string' && DIGIT.test(token);
@@ -99,6 +99,15 @@ export function read(line: Line, caret = false): Reading {
     return token !== null && !isOperator(token) && !CLOSERS.has(token) && ![OVER, OUT, UP, DOWN, APART, PRIME].includes(token) && !POSTFIX.has(token) && !stop(token);
   };
   const never = (): boolean => false;
+  /** How many things at the end of `top` are a d with its letter, or a d alone: `dy`, `d²y`, `d`. */
+  const differential = (top: readonly Item[]): number => {
+    const is = (item: Item | undefined, letter: RegExp): boolean => {
+      const node = item?.node?.t === 'scripts' ? item.node.base : item?.node;
+      return node?.t === 'mi' && letter.test(node.text);
+    };
+    const end = top.length - 1;
+    return is(top[end - 1], /^d$/) && is(top[end], LETTER) ? 2 : is(top[end], /^d$/) ? 1 : 0;
+  };
 
   function sequence(at: number, stop: (token: string) => boolean): { items: Item[]; to: number } {
     const items: Item[] = [];
@@ -120,7 +129,16 @@ export function read(line: Line, caret = false): Reading {
       if (token === OVER) {
         const top: Item[] = [];
         while (items.length && items[items.length - 1].kind === 'operand') top.unshift(items.pop()!);
-        const low = begins(at + 1, stop) ? power(at + 1, stop, true) : null;
+        const own = differential(top);
+        let low: { node: MathNode; to: number } | null = begins(at + 1, stop) ? power(at + 1, stop, true) : null;
+        // dy/dx: the d and its letter are one piece, under the line and over it. What stands before them is beside the fraction.
+        if (own && (!low || line[at + 1] === 'd')) {
+          if (low && LETTER.test(text(low.to) ?? '') && !stop(text(low.to)!)) {
+            const letter = power(low.to, stop, false);
+            low = { node: row([low.node, letter.node]), to: letter.to };
+          }
+          items.push(...top.splice(0, top.length - own));
+        }
         const only = top.length === 1 ? top[0].node : null;
         const above = only?.t === 'fenced' && only.open === '(' && only.close === ')' ? only.body : top.length ? row(top.map(item => item.node!)) : gap;
         items.push({ node: { t: 'frac', num: above, den: low?.node ?? gap }, from: top[0]?.from ?? at, to: at = low?.to ?? at + 1, kind: 'operand' });
@@ -151,9 +169,12 @@ export function read(line: Line, caret = false): Reading {
       const sign = text(to);
       if (sign !== null && SIGNS.has(sign)) { nodes.push({ t: 'mo', text: sign, role: 'bin' }); to += 1; }
       // After e everything up to the next sign is raised; after another base, one number, letter or group is.
-      const ends = (token: string): boolean => stop(token) || (base === 'e' && (token === 'd' || token === 'e' || isWord(token) || token in LARGE));
+      // A function is raised where it comes first, `e^(sin x)`, and stands beside the power after something.
       const held: Atom[] = [];
+      let named = true;
+      const ends = (token: string): boolean => stop(token) || (base === 'e' && (token === 'd' || token === 'e' || token in LARGE || UNDER.has(token) || (isWord(token) && !named)));
       while (begins(to, ends)) {
+        named = isWord(line[to]);
         held.push(base === 'e' ? power(to, ends, false) : atom(to, stop));
         to = held[held.length - 1].to;
         if (base !== 'e') break;
@@ -252,8 +273,26 @@ export function read(line: Line, caret = false): Reading {
 
 const last = (line: Line): Token | undefined => line[line.length - 1];
 
-/** One key at the end of the line. */
-export const put = (line: Line, ...tokens: Token[]): Line => [...line, ...tokens];
+/** Where the exponent of an e that ends the line begins, while it holds nothing but a minus. -1 where there is none. */
+function unraised(line: Line): number {
+  const at = line.length - (last(line) === '−' ? 2 : 1);
+  return line[at] === UP && line[at - 1] === 'e' ? at : -1;
+}
+/** The line without an exponent of e that nothing was written in: the letter is then the number. */
+export function ended(line: Line): Line {
+  const at = unraised(line);
+  return at < 0 ? line : [...line.slice(0, at), ...line.slice(at + 1)];
+}
+/** What cannot begin an exponent after e: it stands beside the letter. A minus can. */
+const beside = (token: Token, next: Token | undefined, signed: boolean): boolean => isInk(token) || (token === '−' ? signed : isOperator(token))
+  || token === OVER || token === PRIME || token === 'd' || token === 'e' || POSTFIX.has(token) || CLOSERS.has(token) || token in LARGE || UNDER.has(token) || (token === BAR && next === DOWN);
+
+/** One key at the end of the line. e comes with its exponent: a second tap leaves the letter plain. */
+export function put(line: Line, ...tokens: Token[]): Line {
+  const at = unraised(line), signed = last(line) === '−';
+  if (at < 0 || !beside(tokens[0], tokens[1], signed)) return [...line, ...tokens];
+  return !signed && tokens.length === 2 && tokens[0] === 'e' && tokens[1] === UP ? ended(line) : [...ended(line), ...tokens];
+}
 
 /** The line ends in something that the next thing would multiply. */
 function standsAlone(line: Line): boolean {
@@ -268,8 +307,11 @@ function standsAlone(line: Line): boolean {
  */
 export function repeat(line: Line, piece: Line): Line {
   const open = read(piece).inside.length;
+  const closed = [...piece, ...Array.from({ length: open }, () => OUT)];
+  // Under a slash or a root, and raised, a fraction is one thing.
+  if (piece.includes(OVER) && [OVER, ROOT, UP].includes(last(line) as string)) return [...line, '(', ...closed, ')'];
   const apart = standsAlone(line) && (piece.includes(OVER) || (isDigit(last(line)) && isDigit(piece[0]))) && piece[0] !== APART;
-  return [...line, ...(apart ? [APART] : []), ...piece, ...Array.from({ length: open }, () => OUT)];
+  return apart ? [...line, APART, ...closed] : put(line, ...closed);
 }
 
 /** Takes back the last key. Null where there is none. */
@@ -288,6 +330,7 @@ export function back(line: Line): Line | null {
 /** What the key for raising does now: it raises, gives bounds to the sign before it, or leaves what is raised or lowered. */
 export function raising(line: Line): 'raise' | 'bounds' | 'leave' | 'none' {
   const [innermost] = read(line).inside;
+  if (unraised(line) >= 0) return 'leave';
   if (innermost) return innermost.empty && !(innermost.bound && innermost.way === 'raised') ? 'none' : 'leave';
   const end = last(line);
   if (end === undefined || isInk(end)) return 'none';
@@ -301,6 +344,7 @@ export function raise(line: Line): Line {
   if (way === 'raise') return [...line, UP];
   if (way === 'bounds') return [...line, DOWN];
   if (way === 'none') return line;
+  if (unraised(line) >= 0) return ended(line);
   const [innermost] = read(line).inside;
   if (innermost.empty) return line.slice(0, -1);
   // What was opened in it is closed with it.
@@ -374,5 +418,5 @@ export function same(above: Line, line: Line): Line {
   let seen = 0, from = -1;
   above.forEach((token, at) => { if (token === '=' && seen++ === signs && from < 0) from = at; });
   if (last(line) === '=') from = above.lastIndexOf('=') + 1;
-  return from < 0 ? line : [...line, ...above.slice(from)];
+  return from < 0 ? line : put(line, ...above.slice(from));
 }
