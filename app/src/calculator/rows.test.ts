@@ -41,22 +41,19 @@ describe('variables and one-argument functions across rows', () => {
     expect(valueOf(results.mixed!)).toBeCloseTo(16 + Math.sin(3), 12);
   });
 
-  it('lets a parameter shadow a function of the same name when it is called, not just when it is read', () => {
+  it('lets a parameter shadow a function of the same name before parentheses, not just when it is read', () => {
     const results = byId(evaluateRows(rows('x(t)=42', 'f(x)=x(3)', 'f(2)')));
     expect(results.r0).toEqual({ defined: { kind: 'function', name: 'x', parameter: 't' } });
-    // x is the number 2 inside f: calling it is the same mistake as calling a variable, with the same hint.
-    expectFailure(results.r1!, 'unknownName', { start: 5, end: 6 });
-    expectFailure(results.r2!, 'unknownName', { start: 0, end: 4 });
-    expect(results.r1).toMatchObject({ message: expect.stringContaining('x*(...)') });
-    expect(results.r2).toMatchObject({ message: expect.stringContaining('write x*(...) to multiply') });
+    // x is the number 2 inside f, and a number multiplies the parentheses after it.
+    expect(results.r2).toEqual({ value: 6 });
   });
 
-  it('a shadowed call is no dependency, and writing the multiplication out works', () => {
+  it('a parameter before parentheses is no dependency', () => {
     const results = byId(evaluateRows(rows('x(t)=42', 'g(x)=x*(3)', 'g(2)', 'h(x)=x(x)', 'x=h(1)')));
     expect(results.r2).toEqual({ value: 6 });
-    expectFailure(results.r3!, 'unknownName', { start: 5, end: 6 });
-    // `x=h(1)` is a variable and `x(t)=42` a function: two definitions of x make the name ambiguous, which is its own failure.
-    expect(results.r4).toMatchObject({ code: 'unknownName' });
+    expect(results.r3).toEqual({ defined: { kind: 'function', name: 'h', parameter: 'x' } });
+    // The x in h is its parameter, so it does not matter that two rows define an x.
+    expect(results.r4).toEqual({ value: 1 });
     expect(results.r0).toEqual({ defined: { kind: 'function', name: 'x', parameter: 't' } });
   });
 
@@ -95,9 +92,8 @@ describe('definition rows', () => {
 
 describe('names that do not resolve', () => {
   it.each<[string[], number, string, number, number]>([
-    [['a=zz+1'], 0, 'unknownName', 2, 4],
-    [['f(x)=x+zz'], 0, 'unknownName', 7, 9],
-    [['a=1', 'a(3)'], 1, 'unknownName', 0, 1], // a variable is not a function
+    [['a=zz+1'], 0, 'unknownName', 2, 3],
+    [['f(x)=x+zz'], 0, 'unknownName', 7, 8],
     [['f(x)=x', 'f+1'], 1, 'unknownName', 0, 1], // a function is not a value
     [['f(x)=x', 'f(1,2)'], 1, 'arity', 0, 6],
     [['f(x)=x', 'f()'], 1, 'arity', 0, 3],
@@ -132,7 +128,7 @@ describe('errors travel along dependencies', () => {
     const results = byId(evaluateRows(rows('a=1/0', 'f(x)=x+a', 'f(1)', 'g(x)=x+zz', 'g(2)')));
     expectFailure(results.r1!, 'divisionByZero', { start: 7, end: 8 });
     expectFailure(results.r2!, 'divisionByZero', { start: 0, end: 4 });
-    expectFailure(results.r3!, 'unknownName', { start: 7, end: 9 });
+    expectFailure(results.r3!, 'unknownName', { start: 7, end: 8 });
     expectFailure(results.r4!, 'unknownName', { start: 0, end: 4 });
   });
 

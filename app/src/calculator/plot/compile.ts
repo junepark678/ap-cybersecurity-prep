@@ -3,6 +3,7 @@ import { MathFailure } from '../errors';
 import { evaluateRow, evaluateWith, type Binding, type Budget, type EvalContext } from '../evaluator';
 import { BUILTINS } from '../functions';
 import { LIMITS } from '../limits';
+import type { Names } from '../names';
 import { parseRow, type ParseOutcome } from '../parser';
 import { assertUniqueIds, planRowModel, type AnalyzedRow, type RowModel } from '../row-model';
 import { finish } from '../scheduler';
@@ -149,12 +150,12 @@ const NOWHERE: Span = { start: 0, end: 0 };
  * (`f(x) = x + y` beside `y = 2` is x + 2). The graph also draws it as the equation it states (#376): with `coordinates` set,
  * such a row is read as that relation instead, for the model the drawing of those rows is checked against.
  */
-function bareAsDefinition(coordinates = false): (text: string) => ParseOutcome {
+function bareAsDefinition(coordinates = false): (text: string, names: Names) => ParseOutcome {
   let row = 0;
-  return text => {
+  return (text, names) => {
     const name = `${HIDDEN}${row}`;
     row += 1;
-    const outcome = parseRow(text);
+    const outcome = parseRow(text, names);
     if (!outcome.ok) return outcome;
     const relation = coordinates && outcome.row.kind === 'variable' ? relationOf(outcome.row) : null;
     if (relation) return { ok: true, row: { kind: 'relation', comparison: relation } };

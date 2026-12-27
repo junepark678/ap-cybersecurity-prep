@@ -18,5 +18,7 @@ it.each([
   ['derivative(x^3, 2)', 'the derivative of x cubed, at x equals 2, end derivative'],
   ['{x<0:-x,4}', 'piecewise: minus x, if x is less than 0; 4, otherwise; end piecewise'],
   ['e^(2x)', 'e to the power 2 x, end power'],
+  ['xy(x+1)', 'x y open paren x plus 1 close paren'],
+  ['log_2(x)', 'log sub 2 of x'],
   ['', '']
 ])('%s is said as %s', (text, said) => { expect(words(read(text).row)).toBe(said); });

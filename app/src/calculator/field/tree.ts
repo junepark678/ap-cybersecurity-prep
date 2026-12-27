@@ -1,4 +1,5 @@
 import { BUILTINS, CONSTANTS } from '../functions';
+import { nameLength, NO_NAMES, type Names } from '../names';
 
 /**
  * What a field holds (#715): a row of atoms. A char is one character as the engine's text has it (`≤` and `≥` stand for
@@ -77,8 +78,8 @@ export interface Token {
 const NUMBER = /(?:\d+\.?\d*|\.\d+)(?:[eE][+-]?\d+)?/y;
 const NAME = /[A-Za-z_][A-Za-z0-9_]*/y;
 
-/** The tokens of a row. A subscript belongs to the name before it. */
-export function tokens(row: Row): Token[] {
+/** The tokens of a row, with letters that are no name one by one. A subscript belongs to the name before it. */
+export function tokens(row: Row, names: Names = NO_NAMES): Token[] {
   const text = row.map(atom => (atom.t === 'char' && atom.c.length === 1 ? atom.c : '\0')).join('');
   const list: Token[] = [];
   for (let at = 0; at < row.length;) {
@@ -88,9 +89,10 @@ export function tokens(row: Row): Token[] {
     if (atom.t === 'word') kind = 'word';
     else if (atom.t !== 'char') kind = 'box';
     else {
-      const matched = (pattern: RegExp) => { pattern.lastIndex = at; return pattern.exec(text)?.[0].length ?? 0; };
-      const number = matched(NUMBER);
-      const name = matched(NAME);
+      const matched = (pattern: RegExp) => { pattern.lastIndex = at; return pattern.exec(text)?.[0] ?? ''; };
+      const number = matched(NUMBER).length;
+      const run = matched(NAME);
+      const name = run && nameLength(run, names);
       kind = number ? 'number' : name ? 'name' : atom.c === ' ' ? 'space' : atom.c === '!' ? 'post' : 'operator';
       to = at + (number || name || 1);
     }
@@ -100,6 +102,10 @@ export function tokens(row: Row): Token[] {
   }
   return list;
 }
+
+/** The name a token stands for, without its subscript. */
+export const nameOf = (row: Row, { from, to }: Token): string =>
+  row.slice(from, to).map(atom => (atom.t === 'char' ? atom.c : atom.t === 'word' ? atom.name : '')).join('');
 
 /** Where the factor that ends the row begins: after the last operator. `2x` in `1+2x` is one factor. */
 export function factorStart(row: Row): number {

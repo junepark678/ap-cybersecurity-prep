@@ -1,7 +1,8 @@
 import { INDEXED_CALLS, mentionsName, PATH_PARAMETER, type CallNode, type Comparison, type ComparisonOp, type Node, type ParsedRow, type Piece } from './ast';
 import { CalcFailure } from './errors';
-import { BUILTINS, CONSTANTS, isReservedName } from './functions';
+import { BUILTINS, CONSTANTS, isReservedName, LOG_BASE } from './functions';
 import { LIMITS } from './limits';
+import { isCall, rowNames, type Names } from './names';
 import { tokenize, type Token, type TokenKind } from './tokenizer';
 import type { Failure, Span } from './types';
 
@@ -41,15 +42,17 @@ const STARTS_OPERAND: ReadonlySet<TokenKind> = new Set<TokenKind>(['number', 'na
  * `f(x)=...`, or a relation such as `y < 2x + 1`, `x^2 + y^2 = 25` or `1 < x < 3` (#376). A row that starts `name =` is
  * always a definition, so `a = 2` and `y = 2x + 1` keep their meaning; the graph also draws a definition of `x` or `y`
  * (`relationOf`). Applies the per-row limits of ADR 0004 (characters, syntax nodes, depth). Spans in the result and in any
- * failure are offsets into `text`. Never throws.
+ * failure are offsets into `text`. Never throws. `names` are those the other rows define (`namesOf`): `ab` is a product unless
+ * a row defines it, and so is `a(b + c)` unless `a` is a function.
  */
-export function parseRow(text: string): ParseOutcome {
+export function parseRow(text: string, names?: Names): ParseOutcome {
   try {
     if (text.length > LIMITS.maxCharacters) {
       throw new CalcFailure('limitExceeded', { start: LIMITS.maxCharacters, end: text.length },
         `A row can have at most ${LIMITS.maxCharacters} characters.`);
     }
-    return { ok: true, row: new RowParser(tokenize(text)).parse() };
+    const known = rowNames(text, names);
+    return { ok: true, row: new RowParser(tokenize(text, known), known).parse() };
   } catch (error) {
     if (error instanceof CalcFailure) return { ok: false, failure: error.toFailure() };
     throw error;
@@ -75,7 +78,7 @@ class RowParser {
   private nodeCount = 0;
   private readonly sequenceCalls: CallNode[] = [];
 
-  constructor(private readonly tokens: readonly Token[]) {}
+  constructor(private readonly tokens: readonly Token[], private readonly names: Names) {}
 
   parse(): ParsedRow {
     const row = this.parseRow();
@@ -202,12 +205,12 @@ class RowParser {
       this.position = 5;
       return { kind: 'function', name: first.text, nameSpan: first.span, parameter: third.text, parameterSpan: third.span };
     }
-    this.rejectMalformedFunctionHead();
+    this.rejectMalformedFunctionHead(this.calls(first, second));
     return null;
   }
 
-  /** `f(x, y) = ...` and `f(2) = ...` look like definitions but are not ones this calculator has. */
-  private rejectMalformedFunctionHead(): void {
+  /** `f(x, y) = ...` and `f(2) = ...` look like definitions but are not ones this calculator has. `x(x - 3) = 0` is a product. */
+  private rejectMalformedFunctionHead(called: boolean): void {
     let depth = 0;
     let commas = 0;
     for (let i = 1; i < this.tokens.length; i += 1) {
@@ -219,9 +222,13 @@ class RowParser {
         if (this.tokens[i + 1]?.kind !== '=') return;
         const span = { start: this.tokens[2]!.span.start, end: token.span.start };
         if (commas > 0) throw new CalcFailure('arity', span, 'A user function takes exactly one parameter.');
-        throw new CalcFailure('syntax', span, 'A function definition needs a single parameter name, as in f(x)=x^2.');
+        if (called) throw new CalcFailure('syntax', span, 'A function definition needs a single parameter name, as in f(x)=x^2.');
       } else if (token.kind === ',' && depth === 1) commas += 1;
     }
+  }
+
+  private calls(name: Token, open: Token): boolean {
+    return isCall(name.text, this.names, open.span.start > name.span.end);
   }
 
   private reserve(token: Token): void {
@@ -257,7 +264,9 @@ class RowParser {
       case 'number':
         return this.make({ type: 'number', value: token.value!, span: token.span, literal: token.text });
       case 'name':
-        return this.peek().kind === '(' ? this.parseCall(token, depth) : this.make({ type: 'name', name: token.text, span: token.span });
+        if (this.peek().kind === '_') return this.parseLogarithm(token, depth);
+        // A name that is no function multiplies the parentheses after it, as a number does.
+        return this.peek().kind === '(' && this.calls(token, this.peek()) ? this.parseCall(token, depth) : this.make({ type: 'name', name: token.text, span: token.span });
       case '(': {
         const inner = this.parseExpression(0, this.enter(depth, token));
         const close = this.expect(')');
@@ -275,6 +284,23 @@ class RowParser {
       default:
         throw this.unexpected(token);
     }
+  }
+
+  /** `log_2(x)`, `log_b(x)`, `log_(1/2)(x)`: the base is one number, one name or a group. */
+  private parseLogarithm(name: Token, depth: number): Node {
+    this.position += 1;
+    const token = this.peek();
+    if (token.kind !== 'number' && token.kind !== 'name' && token.kind !== '(') throw this.unexpected(token);
+    this.position += 1;
+    let base: Node;
+    if (token.kind === '(') {
+      const group = this.parseExpression(0, this.enter(depth, token));
+      base = { ...group, span: { start: token.span.start, end: this.expect(')').span.end } };
+    } else base = this.make(token.kind === 'number' ? { type: 'number', value: token.value!, span: token.span, literal: token.text } : { type: 'name', name: token.text, span: token.span });
+    const open = this.expect('(');
+    const x = this.parseExpression(0, this.enter(depth, open));
+    const close = this.expect(')');
+    return this.make<CallNode>({ type: 'call', name: LOG_BASE, nameSpan: name.span, args: [x, base], span: { start: name.span.start, end: close.span.end } });
   }
 
   private parseCall(name: Token, depth: number): Node {

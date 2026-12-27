@@ -4,6 +4,9 @@ import type { Angle } from './types';
 /** Constants of ADR 0004 section 2. They cannot be redefined. */
 export const CONSTANTS: ReadonlyMap<string, number> = new Map([['pi', Math.PI], ['e', Math.E]]);
 
+/** The function of `log_2(x)`, with the arguments x and 2. */
+export const LOG_BASE = 'log base';
+
 export interface BuiltinFunction {
   readonly minArgs: number;
   readonly maxArgs: number;
@@ -36,6 +39,8 @@ export const BUILTINS: ReadonlyMap<string, BuiltinFunction> = new Map<string, Bu
   ['exp', unary(Math.exp)],
   ['ln', unary(x => Math.log(positive(x, 'ln')))],
   ['log', unary(x => Math.log10(positive(x, 'log')))],
+  // `log_2(x)`: the parser puts the base second. No row can spell this name.
+  [LOG_BASE, { minArgs: 2, maxArgs: 2, usesAngle: false, apply: ([x, base]) => logarithm(x!, base!) }],
   ['sin', unary((x, angle) => (reliableAngle(x, angle, 'sin'), angle === 'degrees' ? sinDegrees(x) : Math.sin(x)), true)],
   ['cos', unary((x, angle) => (reliableAngle(x, angle, 'cos'), angle === 'degrees' ? cosDegrees(x) : Math.cos(x)), true)],
   ['tan', unary((x, angle) => (reliableAngle(x, angle, 'tan'), angle === 'degrees' ? tanDegrees(x) : tanRadians(x)), true)],
@@ -53,6 +58,16 @@ export const isReservedName = (name: string): boolean => CONSTANTS.has(name) || 
 function positive(x: number, name: string): number {
   if (x <= 0) throw new MathFailure('invalidDomain', `${name} is only defined for positive numbers.`);
   return x;
+}
+
+/** Exact where the base has a whole power that is x: log_3(243) is 5. */
+function logarithm(x: number, base: number): number {
+  positive(x, 'log');
+  if (base <= 0 || base === 1) throw new MathFailure('invalidDomain', 'The base of a logarithm is a positive number other than 1.', 1);
+  if (base === 10) return Math.log10(x);
+  if (base === 2) return Math.log2(x);
+  const value = Math.log(x) / Math.log(base);
+  return Math.pow(base, Math.round(value)) === x ? Math.round(value) : value;
 }
 
 function unitInterval(x: number, name: string): number {

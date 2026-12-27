@@ -1,4 +1,5 @@
 import { useImperativeHandle, useLayoutEffect, useMemo, useReducer, useRef } from 'preact/hooks';
+import { NO_NAMES } from '../names';
 import { draw, keyOf } from './draw';
 import {
   backspace, caretAt, deleteForward, endOf, extend, insertText, isCaret, leap, move, pressKey, rangeOf, remove, selectAll, startOf, tokenAt, typeChar, vertical,
@@ -25,8 +26,13 @@ interface KeyState { readonly shiftKey?: boolean; readonly word?: boolean }
  * whose value is the formula in words. The box never edits anything itself: every key is turned into a step on the tree.
  */
 export function MathField(props: MathFieldProps) {
-  const { text, label, problem = null, systemKeyboard = true, id, describedBy, ref } = props;
-  const model = useMemo(() => new FieldModel(text), []);
+  const { text, names = NO_NAMES, label, problem = null, systemKeyboard = true, id, describedBy, ref } = props;
+  const model = useMemo(() => new FieldModel(text, names), []);
+  const given = useRef(names);
+  if (given.current !== names) {
+    given.current = names;
+    model.rename(names);
+  }
   const seen = useRef(text);
   if (seen.current !== text) {
     seen.current = text;
@@ -59,7 +65,7 @@ export function MathField(props: MathFieldProps) {
     if (changed) latest.current.onText(model.text);
   }
   const type = (data: string): void => { for (const c of data) take(typeChar(model.state, c), c); };
-  function paste(data: string): void { if (data.trim()) take(insertText(model.state, data)); }
+  function paste(data: string): void { if (data.trim()) take(insertText(model.state, data, model.names)); }
 
   /** Where the caret stands on the page, sideways. */
   function caretX(): number {
@@ -82,7 +88,7 @@ export function MathField(props: MathFieldProps) {
     switch (key) {
       case 'ArrowLeft': case 'ArrowRight': {
         const direction = key === 'ArrowLeft' ? -1 : 1;
-        if (word) to(leap(state, direction));
+        if (word) to(leap(state, direction, model.names));
         else take(shiftKey ? extend(state, direction) : move(state, direction));
         return true;
       }
@@ -95,9 +101,9 @@ export function MathField(props: MathFieldProps) {
       case 'SelectAll': take(selectAll(state)); return true;
       case 'Backspace':
         if (!row.length) latest.current.onEmptyBackspace?.();
-        else take(word && isCaret(state) ? remove({ row, anchor: state.head, head: leap(state, -1) }) : backspace(state));
+        else take(word && isCaret(state) ? remove({ row, anchor: state.head, head: leap(state, -1, model.names) }) : backspace(state));
         return true;
-      case 'Delete': take(word && isCaret(state) ? remove({ row, anchor: state.head, head: leap(state, 1) }) : deleteForward(state)); return true;
+      case 'Delete': take(word && isCaret(state) ? remove({ row, anchor: state.head, head: leap(state, 1, model.names) }) : deleteForward(state)); return true;
       case 'Enter': latest.current.onEnter?.(); return true;
       case 'Undo': case 'Redo': {
         const changed = model.step(key === 'Undo' ? 'undo' : 'redo');
@@ -161,7 +167,7 @@ export function MathField(props: MathFieldProps) {
   const onMouseDown = (event: MouseEvent) => {
     event.preventDefault();
     if (event.button !== 0 || finger.current) return;
-    if (event.detail === 2) take(tokenAt(model.state));
+    if (event.detail === 2) take(tokenAt(model.state, model.names));
     else if (event.detail > 2) take(selectAll(model.state));
   };
   /** A finger puts the caret where it is lifted, so that it can scroll the line or the page first. */
@@ -171,7 +177,7 @@ export function MathField(props: MathFieldProps) {
     finger.current = true;
     input.current!.focus({ preventScroll: true });
     const at = caretAt(model.state.row, under(event));
-    take(event.detail === 2 ? tokenAt(at) : at);
+    take(event.detail === 2 ? tokenAt(at, model.names) : at);
   };
   const onGripDown = (event: PointerEvent) => {
     event.stopPropagation();
@@ -205,7 +211,7 @@ export function MathField(props: MathFieldProps) {
     else if (event.inputType === 'insertText' && event.data) { finger.current = false; type(event.data); }
     else if (/^insert(?:FromDrop|ReplacementText)$/.test(event.inputType)) paste(event.dataTransfer?.getData('text/plain') ?? event.data ?? '');
   };
-  const said = words(model.state.row);
+  const said = words(model.state.row, model.names);
   const restore = () => { if (input.current!.value !== said) input.current!.value = said; };
   const onCompositionEnd = (event: CompositionEvent) => { type(event.data); restore(); };
   const onClip = (event: ClipboardEvent) => {
@@ -304,7 +310,7 @@ export function MathField(props: MathFieldProps) {
     <div ref={scroller} class="MathField__line" onScroll={() => { edges(); if (!grip.current!.hidden) over.current(); }}>
       <div ref={sheet} class="MathField__sheet">
         <div ref={chosen} class="MathField__chosen" hidden />
-        {draw(model.state.row)}
+        {draw(model.state.row, model.names)}
         <div ref={place} class="MathField__problem" hidden />
         <div ref={caret} class="MathField__caret" hidden />
       </div>

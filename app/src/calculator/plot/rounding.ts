@@ -1,7 +1,7 @@
 import type { Node, NumberNode } from '../ast';
 import { MathFailure } from '../errors';
 import { literalRatio, type Binding, type Budget } from '../evaluator';
-import { BUILTINS, CONSTANTS, factorial, power } from '../functions';
+import { BUILTINS, CONSTANTS, factorial, LOG_BASE, power } from '../functions';
 import type { Angle } from '../types';
 
 /**
@@ -280,6 +280,13 @@ function builtin(name: string, args: readonly Bounded[], angle: Angle): Bounded 
     case 'exp': return rounded(value, Math.abs(value) * Math.exp(e) * e, a === 0 && e === 0);
     case 'ln': return rounded(value, e === 0 ? 0 : e / Math.max(0, (a - e) * (1 - U)), a === 1 && e === 0);
     case 'log': return rounded(value, e === 0 ? 0 : e / (Math.max(0, (a - e) * (1 - U)) * Math.LN10), a === 1 && e === 0);
+    // ln x / ln b: each logarithm rounds, then the quotient. A base that is not exact gets no bound.
+    case LOG_BASE: {
+      const base = args[1]!;
+      if (base.error > 0) throw new Stop(false);
+      const scale = Math.abs(Math.log(base.value));
+      return rounded(value, (e === 0 ? 0 : e / (Math.max(0, (a - e) * (1 - U)) * scale)) + 4 * U * Math.abs(value), a === 1 && e === 0);
+    }
     case 'sin': return rounded(value, perUnit * (Math.abs(Math.cos(a * perUnit)) + perUnit * e + turned) * e + turned, a === 0 && e === 0);
     case 'cos': return rounded(value, perUnit * (Math.abs(Math.sin(a * perUnit)) + perUnit * e + turned) * e + turned, a === 0 && e === 0);
     case 'tan': {
@@ -364,6 +371,11 @@ function estimatedBuiltin(name: string, args: readonly Bounded[], angle: Angle):
     case 'exp': return estimatedRounded(value, Math.abs(value) * e);
     case 'ln': return estimatedRounded(value, e / Math.abs(a));
     case 'log': return estimatedRounded(value, e / (Math.abs(a) * Math.LN10));
+    case LOG_BASE: {
+      const base = args[1]!;
+      if (base.error > 0) throw new Stop(false);
+      return estimatedRounded(value, e / (Math.abs(a * Math.log(base.value))) + 2 * U * Math.abs(value));
+    }
     case 'sin': return estimatedRounded(value, perUnit * Math.abs(Math.cos(a * perUnit)) * e + turned);
     case 'cos': return estimatedRounded(value, perUnit * Math.abs(Math.sin(a * perUnit)) * e + turned);
     case 'tan': return estimatedRounded(value, (1 + value * value) * (perUnit * e + turned));

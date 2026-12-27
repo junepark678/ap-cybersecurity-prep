@@ -34,6 +34,23 @@ test.describe('calculator field', () => {
     await expect(page.locator('.MathField msqrt')).toHaveCount(0);
   });
 
+  test('draws letters as a product until a row makes them a name', async ({ page, appUrl }) => {
+    await openLab(page, appUrl, ['2ratex', 'x', 'x (1/2)', 'x(x-3)']);
+    await expect(box(page)).toHaveValue('2 r a t e x');
+    await box(page, 1).focus();
+    await page.keyboard.press('Control+a');
+    await page.keyboard.type('rate=3');
+    await expect(box(page)).toHaveValue('2 rate x');
+    await page.keyboard.press('Control+a');
+    await page.keyboard.type('xe^x');
+    await expect(box(page)).toHaveValue('2 r a t e x');
+    await expect(line(page, 1)).toHaveText('xe^x');
+    // A fraction after a letter has no dot and no parentheses, and keeps its text.
+    await expect(page.locator('.FieldLab__row').nth(2).locator('mo')).toHaveCount(0);
+    await expect(line(page, 2)).toHaveText('x (1/2)');
+    await expect(box(page, 3)).toHaveValue('x open paren x minus 3 close paren');
+  });
+
   test('puts the caret where the pointer goes and selects by dragging', async ({ page, appUrl }) => {
     await openLab(page, appUrl, ['(x^2+1)/(2x-3)+sqrt(x)', 'y = x + 1']);
     const top = await at(page, '0.0:3', 0.9);

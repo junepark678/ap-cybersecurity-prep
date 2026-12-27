@@ -1,6 +1,7 @@
 import { calculatorFieldText as own } from '../../text/calculator-field';
 import { fillMath, mathFunctions, mathSpeech, mathWords } from '../../text/math';
-import { INVERSE, isFunction, tokens, type Atom, type Box, type Row } from './tree';
+import { isCall, NO_NAMES, type Names } from '../names';
+import { INVERSE, isFunction, nameOf, tokens, type Atom, type Box, type Row, type Token } from './tree';
 
 const SIGNS: Readonly<Record<string, string>> = { '*': '⋅', '-': '−' };
 const sign = (c: string): string => mathWords[SIGNS[c] ?? c] ?? c;
@@ -16,51 +17,58 @@ const wordName = (name: string): string => (name === 'pi' ? mathWords['π']! : n
 const simple = (row: Row): boolean => tokens(row).length === 1 && row.every(atom => atom.t === 'char' || atom.t === 'word');
 
 /** A row in the words a screen reader says, in reading order. */
-export function words(row: Row): string {
-  return speak(row).replace(/ {2,}/g, ' ').replace(/ ([,;])/g, '$1').trim();
+export function words(row: Row, names: Names = NO_NAMES): string {
+  return speak(row, names).replace(/ {2,}/g, ' ').replace(/ ([,;])/g, '$1').trim();
 }
 
-const slot = (row: Row): string => (row.length ? speak(row) : own.blank);
+const slot = (row: Row, names: Names): string => (row.length ? speak(row, names) : own.blank);
 
-function speak(row: Row): string {
+function speak(row: Row, names: Names): string {
   const list: string[] = [];
   let calls = false;
-  for (const { kind, from, to } of tokens(row)) {
+  for (const token of tokens(row, names)) {
+    const { kind, from, to } = token;
     const atom = row[from]!;
     const called = calls;
-    calls = kind === 'name' || (atom.t === 'word' && isFunction(atom.name)) || (calls && atom.t === 'pow');
+    calls = (kind === 'name' && isCall(spelled(row, token), names)) || (atom.t === 'word' && isFunction(atom.name)) || (calls && atom.t === 'pow');
     if (kind === 'space') continue;
     if (kind === 'number') list.push(letters(row.slice(from, to)));
-    else if (kind === 'name') list.push(name(row.slice(from, to)));
+    else if (kind === 'name') list.push(name(row.slice(from, to), names));
     else if (atom.t === 'word') list.push(wordName(atom.name));
     else if (atom.t === 'char') list.push(sign(atom.c));
     else if (atom.t === 'pow' && row[from - 1]?.t === 'word' && letters(atom.slots[0]!) === '-1') list.push(fillMath(own.inverse, { name: list.pop()! }));
-    else if (atom.t === 'pow') list.push(power(list.pop() ?? own.blank, atom.slots[0]!));
+    else if (atom.t === 'pow') list.push(power(list.pop() ?? own.blank, atom.slots[0]!, names));
     else if (atom.t === 'paren' && called) {
       const body = atom.slots[0]!;
-      list.push(fillMath(simple(body) ? own.call : own.callGroup, { name: list.pop()!, body: slot(body) }));
-    } else list.push(box(atom as Box));
+      list.push(fillMath(simple(body) ? own.call : own.callGroup, { name: list.pop()!, body: slot(body, names) }));
+    } else list.push(box(atom as Box, names));
   }
   return list.join(' ');
 }
 
-function name(atoms: readonly Atom[]): string {
+/** A name with its subscript, as the engine has it. */
+const spelled = (row: Row, token: Token): string => {
+  const last = row[token.to - 1];
+  return nameOf(row, token) + (last?.t === 'sub' ? '_' : '');
+};
+
+function name(atoms: readonly Atom[], names: Names): string {
   const last = atoms[atoms.length - 1]!;
   const base = atoms[0]!.t === 'word' ? wordName(atoms[0]!.name) : named(letters(atoms));
   if (last.t !== 'sub') return base;
   const sub = last.slots[0]!;
-  return fillMath(simple(sub) || !sub.length ? mathSpeech.subscript : mathSpeech.subscriptEnd, { base, sub: slot(sub) });
+  return fillMath(simple(sub) || !sub.length ? mathSpeech.subscript : mathSpeech.subscriptEnd, { base, sub: slot(sub, names) });
 }
 
-function power(base: string, raised: Row): string {
+function power(base: string, raised: Row, names: Names): string {
   const text = letters(raised);
   if (raised.length === 1 && text === '2') return fillMath(mathSpeech.squared, { base });
   if (raised.length === 1 && text === '3') return fillMath(mathSpeech.cubed, { base });
-  return fillMath(simple(raised) || !raised.length ? mathSpeech.power : mathSpeech.powerEnd, { base, sup: slot(raised) });
+  return fillMath(simple(raised) || !raised.length ? mathSpeech.power : mathSpeech.powerEnd, { base, sup: slot(raised, names) });
 }
 
-function box({ t, slots }: Box): string {
-  const said = slots.map(slot);
+function box({ t, slots }: Box, names: Names): string {
+  const said = slots.map(row => slot(row, names));
   switch (t) {
     case 'frac': return fillMath(slots.every(simple) ? mathSpeech.simpleFraction : mathSpeech.fraction, { num: said[0]!, den: said[1]! });
     case 'sqrt': return fillMath(mathSpeech.squareRoot, { body: said[0]! });

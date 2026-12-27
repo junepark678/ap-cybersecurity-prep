@@ -1,3 +1,4 @@
+import { NO_NAMES, type Names } from '../names';
 import { read } from './read';
 import {
   box, callOf, char, chars, factorStart, isBox, isChar, isEmpty, isFunction, isWord, LETTER, RELATION, STRUCTURES, tokens, word, WORDY,
@@ -464,11 +465,11 @@ function apart(row: Row, key: string): string {
 }
 
 /** Text put in from elsewhere, read as the engine reads it. */
-export function insertText(state: State, text: string): State {
+export function insertText(state: State, text: string, names: Names = NO_NAMES): State {
   const line = [...text.replace(/\s+/g, ' ').trim()].map(c => (NAMED[c] ? ` ${NAMED[c]} ` : RAISED[c] ? `^${RAISED[c]}` : c === '[' || c === ']' ? c : SAME[c] ?? c)).join('')
     .replace(/≤/g, '<=').replace(/≥/g, '>=');
   const base = isCaret(state) ? state : remove(state);
-  const next = put({ row: base.row, place: base.head }, read(line).row);
+  const next = put({ row: base.row, place: base.head }, read(line, names).row);
   return caretAt(next.row, next.place, { back: bareState(state) });
 }
 
@@ -573,9 +574,9 @@ export function extend(state: State, direction: -1 | 1): State {
 }
 
 /** One number, name or structure left or right, for a key with Ctrl. */
-export function leap(state: State, direction: -1 | 1): Place {
+export function leap(state: State, direction: -1 | 1, names: Names = NO_NAMES): Place {
   const row = rowAt(state.row, state.head.path);
-  const list = tokens(row).filter(token => token.kind !== 'space');
+  const list = tokens(row, names).filter(token => token.kind !== 'space');
   const token = direction < 0 ? list.filter(({ from }) => from < state.head.at).pop() : list.find(({ to }) => to > state.head.at);
   if (token) return { path: state.head.path, at: direction < 0 ? token.from : token.to };
   return state.head.path.length ? parent(state.head, direction > 0) : state.head;
@@ -603,9 +604,9 @@ export function vertical(state: State, direction: 'up' | 'down'): { readonly pat
 }
 
 /** The number, name or structure at a gap, for a double click. */
-export function tokenAt(state: State): State {
+export function tokenAt(state: State, names: Names = NO_NAMES): State {
   const { path, at } = state.head;
-  const list = tokens(rowAt(state.row, path)).filter(({ kind }) => kind !== 'space');
+  const list = tokens(rowAt(state.row, path), names).filter(({ kind }) => kind !== 'space');
   const token = list.find(({ from, to }) => from <= at && at < to) ?? list.find(({ to }) => to === at);
   return token ? { row: state.row, anchor: { path, at: token.from }, head: { path, at: token.to } } : state;
 }

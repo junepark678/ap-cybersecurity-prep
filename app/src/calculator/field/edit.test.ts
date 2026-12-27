@@ -58,7 +58,10 @@ describe('typing', () => {
     ['{x<0:-x,0<=x<2:x^2,4}', '{x<0:-x,0<=x<2:x^2,4}'], ['{-x,x<0,4}', '{x<0:-x,4}'],
     // Groups close where `)` is typed, and a stray one takes what stands before it.
     ['2(x+1)(x-1)', '2(x+1)(x-1)'], ['x+1)/2', '(x+1)/2'], ['y=x+1)', 'y=(x+1)'], ['x+1⇤(⇥)*2', '(x+1)*2'], ['1+2x⇤(→→→)', '(1+2)x'], ['2x⇤→(→+1)', '2(x+1)'],
-    ['1.5e3', '1.5e3'], ['3!', '3!'], ['2−1×3', '2-1*3'], ['x²+1', 'x^2+1'], ['√2→π', 'sqrt(2)pi'], ['x (x-3)', 'x*(x-3)'], ['x y', 'x y'], ['3 $', '3$']
+    ['1.5e3', '1.5e3'], ['3!', '3!'], ['2−1×3', '2-1*3'], ['x²+1', 'x^2+1'], ['√2→π', 'sqrt(2)pi'], ['x (x-3)', 'x(x-3)'], ['x y', 'x y'],
+    // Letters that are no name multiply; `f` with no row is still a function.
+    ['xy', 'xy'], ['2xsin(x)', '2x sin(x)'], ['axb', 'axb'], ['xe^x', 'xe^x'], ['x(x-3)', 'x(x-3)'], ['a(b+c)^2', 'a(b+c)^2'], ['x^ab', 'x^(ab)'], ['1/ab', '1/(ab)'], ['f(x)', 'f(x)'], ['h (x)', 'h (x)'],
+    ['log_b(x)', 'log_b(x)'], ['log_(1/2)(x)', 'log_(1/2)(x)'], ['log_10(100)', 'log_10(100)'], ['3 $', '3$']
   ])('%s is %s', (keys, line) => { expect(text(hand(keys))).toBe(line); });
 });
 
