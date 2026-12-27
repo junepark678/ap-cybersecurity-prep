@@ -13,7 +13,8 @@ import { PART } from './parts';
 export interface TableHandlers {
   readonly onCell: (id: string, row: number, column: 0 | 1, text: string) => void;
   readonly onFocus: (id: string) => void;
-  readonly onBlur: (id: string) => void;
+  /** `left`: the caret went out of the table, and not to another of its cells. */
+  readonly onBlur: (id: string, left: boolean) => void;
   readonly onDot: (id: string) => void;
   readonly onDotDown: (id: string, event: PointerEvent) => void;
   readonly onDelete: (id: string) => void;
@@ -102,7 +103,7 @@ export function Table({ table, number, colour, caret, fit, systemKeyboard, handl
         <span class="WkRow__dotMark" />
       </button>
       <div class="WkTable" role="group" aria-label={wt('tableLabel', { number })}
-        onFocusCapture={() => handlers.onFocus(table.id)} onBlurCapture={() => handlers.onBlur(table.id)}>
+        onFocusCapture={() => handlers.onFocus(table.id)} onBlurCapture={event => handlers.onBlur(table.id, !(event.relatedTarget instanceof Node && event.currentTarget.contains(event.relatedTarget)))}>
         <span class="WkTable__head" aria-hidden="true">{wt('x')}</span>
         <span class="WkTable__head" aria-hidden="true">{wt('y')}</span>
         {lines.map((pair, row) => ([0, 1] as const).map(column => <Cell key={`${row}:${column}`} class="WkTable__cell" value={pair[column]}
@@ -118,7 +119,8 @@ export function Table({ table, number, colour, caret, fit, systemKeyboard, handl
       </div>
     </div>
     <div class="WkRow__under WkTable__fit">
-      <button type="button" class="WkChip WkChip--word" data-part={PART.fit} aria-haspopup="menu" onClick={event => handlers.onFit(table.id, event.currentTarget)}>
+      <button type="button" class="WkChip WkChip--word" data-part={PART.fit} aria-haspopup="menu"
+        onMouseDown={event => event.preventDefault()} onClick={event => handlers.onFit(table.id, event.currentTarget)}>
         {table.model === null ? wt('fit') : wt(MODEL_WORD[table.model])}
         <Icon icon="chevron-down" class="WkChip__more" />
       </button>

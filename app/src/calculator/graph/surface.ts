@@ -246,6 +246,18 @@ export class Surface {
     if (target && this.sized) this.glideTo(target, MS.home, false);
   }
 
+  /** Goes to where all the points of a table are, if none of them is in the view. The view it goes to, or null. */
+  reach(id: string): Viewport | null {
+    const table = this.props.points?.find(candidate => candidate.id === id);
+    if (!table?.visible || !this.sized) return null;
+    const view = this.glide ? this.glide.to : this.view;
+    const seen = (point: { readonly x: number; readonly y: number }): boolean =>
+      point.x >= view.xMin && point.x <= view.xMax && point.y >= view.yMin && point.y <= view.yMax;
+    const target = table.points.some(seen) ? null : viewAround(table.points);
+    if (target) this.glideTo(target, MS.home, false);
+    return target;
+  }
+
   // Size
 
   private readonly remeasure = (): void => this.measure();

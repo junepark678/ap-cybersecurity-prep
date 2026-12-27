@@ -172,6 +172,142 @@ test.describe('calculator workspace', () => {
     expect(state.tables[1]).toMatchObject({ kind: 'paired-data', id: 't1', rows: [['1', '2'], ['2', '4'], ['3', '6']], model: 'linear', fit: true });
   });
 
+  for (const motion of ['no-preference', 'reduce'] as const) {
+    test(`brings the points of a new table into the view as the caret leaves it, until the view is moved by hand (motion: ${motion})`, async ({ page, appUrl, shot }) => {
+      await page.emulateMedia({ reducedMotion: motion });
+      await open(page, appUrl, { query: '&look=exam' });
+      const canvas = graph(page).locator('canvas');
+      const view = async () => JSON.parse((await canvas.getAttribute('data-view'))!) as { xMin: number; xMax: number; yMin: number; yMax: number };
+      const settled = () => expect(canvas).toHaveAttribute('data-render', 'done', { timeout: 15_000 });
+      const table = async (cells: readonly string[]) => {
+        await part(page, 'add').click();
+        await page.getByRole('menuitem', { name: words.table, exact: true }).click();
+        for (const cell of cells) {
+          await page.keyboard.type(cell);
+          await page.keyboard.press('Enter');
+        }
+      };
+      const holds = (now: { xMin: number; xMax: number; yMin: number; yMax: number }, points: readonly (readonly [number, number])[]) =>
+        points.every(([x, y]) => x > now.xMin && x < now.xMax && y > now.yMin && y < now.yMax);
+      const points = [[1, 52], [3, 61], [5, 70]] as const;
+
+      await table(points.flat().map(String));
+      await settled();
+      // While the caret is in the table nothing moves under the hand that types.
+      const home = await view();
+      expect(home.yMax).toBeLessThan(52);
+      if (motion === 'no-preference') await shot('table-out-of-view', page.locator('.Wk'));
+      await box(page, 1).focus();
+      await expect.poll(async () => holds(await view(), points)).toBe(true);
+      await settled();
+      // With room around them, x and y each by itself: the scales are not the same any more.
+      const around = await view();
+      expect(around.xMin).toBeGreaterThan(0);
+      expect(around.xMax).toBeLessThan(6);
+      expect(around.yMin).toBeGreaterThan(45);
+      expect(around.yMax).toBeLessThan(75);
+      await expect.poll(async () => (await stored(page))?.viewport).toEqual(around);
+      if (motion === 'no-preference') await shot('table-in-view', page.locator('.Wk'));
+
+      // A fit chosen while the points are seen moves nothing.
+      await part(page, 'fit').click();
+      await page.getByRole('menuitemradio', { name: words.linear, exact: true }).click();
+      await expect(part(page, 'equation')).toContainText('f(x) = 4.5x + 47.5');
+      await settled();
+      expect(await view()).toEqual(around);
+
+      // The way back to the usual view stays, and after it the view is the learner's: the table moves it no more.
+      await canvas.focus();
+      await page.keyboard.press('0');
+      await expect.poll(async () => (await view()).yMax).toBeLessThan(52);
+      await settled();
+      const cell = page.locator('.WkTable__cell').first();
+      await cell.focus();
+      await box(page, 1).focus();
+      await part(page, 'fit').click();
+      await page.getByRole('menuitemradio', { name: words.quadratic, exact: true }).click();
+      await settled();
+      expect((await view()).yMax).toBeLessThan(52);
+
+      // A table begun after that is new again, and a fit chosen from its cell brings it into the view as leaving does.
+      await table(['200', '300']);
+      await part(page.locator('.WkRow--table').nth(1), 'fit').click();
+      await page.getByRole('menuitemradio', { name: words.linear, exact: true }).click();
+      await expect.poll(async () => holds(await view(), [[200, 300]])).toBe(true);
+    });
+  }
+
+  test('shows the minus of a row in a cell and keeps the one of the keyboard', async ({ page, appUrl }) => {
+    await open(page, appUrl, { query: '&look=exam', seed: seedOf(['f(x)=x^2-3']) });
+    await part(page, 'add').click();
+    await page.getByRole('menuitem', { name: words.table, exact: true }).click();
+    const cells = page.locator('.WkTable__cell');
+    for (const cell of ['-2', '-3.5']) {
+      await page.keyboard.type(cell);
+      await page.keyboard.press('Enter');
+    }
+    await expect(cells.nth(0)).toHaveValue('−2');
+    await expect(cells.nth(1)).toHaveValue('−3.5');
+    expect((await stored(page))!.tables[1]).toMatchObject({ rows: [['-2', '-3.5']] });
+    // The caret stays where it is as the sign is changed under it.
+    await cells.nth(0).focus();
+    await page.keyboard.press('Home');
+    await page.keyboard.press('Delete');
+    await page.keyboard.type('-1');
+    await page.keyboard.type('4');
+    await expect(cells.nth(0)).toHaveValue('−142');
+    // Either minus put in from elsewhere is kept as the one of the keyboard.
+    await cells.nth(1).fill('−7e-3');
+    await expect(cells.nth(1)).toHaveValue('−7e−3');
+    expect((await stored(page))!.tables[1]).toMatchObject({ rows: [['-142', '-7e-3']] });
+    // The edges of the view are cells too.
+    await part(page, 'menu').click();
+    const from = page.getByRole('textbox', { name: words.xFrom, exact: true });
+    await expect(from).toHaveValue('−10');
+    await from.fill('-4');
+    await expect(from).toHaveValue('−4');
+    await expect.poll(async () => ((await stored(page))?.viewport as { xMin: number } | null)?.xMin).toBe(-4);
+  });
+
+  test('gives the caret back to its row when a menu is put away, and to the button only when a key opened the menu from there', async ({ page, appUrl }) => {
+    await open(page, appUrl, { query: '&look=exam' });
+    await typeRows(page, ['1+2']);
+    const menu = page.getByRole('dialog', { name: words.menu, exact: true });
+    // By the pointer: the caret never left the row, and Escape gives it the keys again.
+    await part(page, 'menu').click();
+    await expect(menu).toBeVisible();
+    await page.keyboard.press('Escape');
+    await expect(menu).toHaveCount(0);
+    await expect(box(page, 1)).toBeFocused();
+    await page.keyboard.type('+3');
+    await expect(result(page, 1)).toHaveAttribute('data-value', '6');
+    // After something in the menu was used, too.
+    await part(page, 'menu').click();
+    await page.getByRole('radio', { name: words.degrees, exact: true }).click();
+    await page.keyboard.press('Escape');
+    await expect(box(page, 1)).toBeFocused();
+    await part(page, 'add').click();
+    await expect(page.getByRole('menuitem', { name: words.expression, exact: true })).toBeFocused();
+    await page.keyboard.press('Escape');
+    await expect(box(page, 1)).toBeFocused();
+    // By a key on the button: back to the button.
+    await part(page, 'menu').focus();
+    await page.keyboard.press('Enter');
+    await expect(menu).toBeVisible();
+    await page.keyboard.press('Escape');
+    await expect(menu).toHaveCount(0);
+    await expect(part(page, 'menu')).toBeFocused();
+    // From a cell of a table, the fit's menu gives the caret back to that cell.
+    await part(page, 'add').click();
+    await page.getByRole('menuitem', { name: words.table, exact: true }).click();
+    await page.keyboard.type('5');
+    const cell = page.locator('.WkTable__cell').first();
+    await part(page, 'fit').click();
+    await expect(page.getByRole('menuitemradio', { name: words.linear, exact: true })).toBeFocused();
+    await page.keyboard.press('Escape');
+    await expect(cell).toBeFocused();
+  });
+
   test('undoes deleting, clearing and moving, by the offer and by the keys', async ({ page, appUrl }) => {
     await open(page, appUrl, { query: '&look=exam', seed: seedOf(['y=x', '1+1', '2+2']) });
     await box(page, 2).focus();
