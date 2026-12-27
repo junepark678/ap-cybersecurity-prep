@@ -34,7 +34,6 @@ test('a name the calculator does not know has no value and offers none for its l
 });
 
 test('infinity is a sign, and an integral up to it has a value only where it has one', async ({ page, appUrl }) => {
-  await page.setViewportSize({ width: 960, height: 540 });
   await type(page, appUrl);
   const integral = async (integrand: string) => {
     await page.keyboard.type('int1');
@@ -46,9 +45,9 @@ test('infinity is a sign, and an integral up to it has a value only where it has
   };
   await integral('1/x^2');
   await integral('1/x');
-  await expect(line(page, 2)).toContainText('∞');
-  await expect(result(page, 2)).toContainText('1');
-  await expect(line(page, 3)).toContainText(wt('noAnswer'));
-  await expect(result(page, 3)).toHaveCount(0);
+  await expect(line(page, 1)).toContainText('∞');
+  await expect(result(page, 1)).toContainText('1');
+  await expect(line(page, 2)).toContainText(wt('noAnswer'));
+  await expect(result(page, 2)).toHaveCount(0);
   await expect(chips(page)).toHaveCount(0);
 });
