@@ -18,7 +18,7 @@
         <item quantity="other">%1$d questions</item>
     </plurals>
     <string name="run_start">From the start</string>
-    <string name="run_computer">I use it on my computer</string>
+    <string name="run_computer">Choose sync folder</string>
     <string name="run_folder">Use this folder?</string>
     <string name="run_folder_yes">Use</string>
     <string name="run_folder_other">Choose another</string>

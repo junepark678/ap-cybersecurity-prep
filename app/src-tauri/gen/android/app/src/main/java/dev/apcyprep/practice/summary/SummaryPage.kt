@@ -35,13 +35,16 @@ import dev.apcyprep.practice.ui.StrengthMark
 import dev.apcyprep.practice.ui.SubPage
 import kotlinx.coroutines.delay
 
+private val EDGE = 16.dp
+
 /** The page has come before the marks turn: its move takes this long (`Nav.kt`), and a moment more. */
 private const val TURN_MS = 500L
 
 /**
  * What the set that has just ended came to (#706): how many were right, and the skills that were asked, each with its
- * strength. It takes the place of the question, as `onboarding/LevelPage.kt` does at the end of a placement, and is
- * laid out as that page is. Reads `parts.summary`.
+ * strength and how many of its answers were right. A tap on a skill opens it, and Back comes back here. It takes the
+ * place of the question, as `onboarding/LevelPage.kt` does at the end of a placement, and is laid out as that page is.
+ * Reads `parts.summary`.
  */
 @Composable
 fun SummaryPage(shell: Shell) {
@@ -52,17 +55,26 @@ fun SummaryPage(shell: Shell) {
   LaunchedEffect(shell.parts.heard, part == null) { if (shell.parts.heard && part == null) shell.nav.back() }
   SubPage(shell, stringResource(R.string.summary)) { padding ->
     val told = part ?: return@SubPage
-    Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(padding).padding(start = 16.dp, end = 16.dp, bottom = 24.dp)) {
+    Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(padding).padding(bottom = 24.dp)) {
       val said = stringResource(R.string.summary_right, told.right, told.answers)
-      Column(Modifier.padding(top = 8.dp, bottom = 12.dp).clearAndSetSemantics {
+      Column(Modifier.padding(start = EDGE, end = EDGE, top = 8.dp, bottom = 12.dp).clearAndSetSemantics {
         contentDescription = said
         heading()
       }) {
         Text(stringResource(R.string.summary_count, told.right, told.answers), style = MaterialTheme.typography.displayMedium)
         Text(stringResource(R.string.right), style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
       }
-      for (skill in told.skills) ListRow(skill.title, leading = { Turned(skill) })
-      Row(Modifier.align(Alignment.End).padding(top = 20.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+      // As wide as the window, so that the touch shows from edge to edge.
+      for (skill in told.skills) {
+        val right = stringResource(R.string.summary_right, skill.right, skill.answers)
+        ListRow(skill.title, edge = EDGE, onClick = { shell.nav.go(Place.Skill(skill.id)) }, leading = { Turned(skill) }, trailing = {
+          Text(
+            stringResource(R.string.summary_count, skill.right, skill.answers), Modifier.clearAndSetSemantics { contentDescription = right },
+            style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant,
+          )
+        })
+      }
+      Row(Modifier.align(Alignment.End).padding(top = 20.dp, end = EDGE), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
         TextButton(onClick = {
           shell.send(Intent.Start)
           shell.nav.replace(Place.Question)

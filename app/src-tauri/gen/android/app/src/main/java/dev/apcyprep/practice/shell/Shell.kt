@@ -9,43 +9,65 @@ import android.os.SystemClock
 import android.view.HapticFeedbackConstants
 import android.view.View
 import android.webkit.WebView
+import android.graphics.Bitmap
+import android.graphics.Canvas
+import android.view.RoundedCorner
+import androidx.activity.BackEventCompat
 import androidx.activity.compose.PredictiveBackHandler
+import androidx.compose.animation.core.CubicBezierEasing
 import androidx.compose.animation.core.FastOutSlowInEasing
-import androidx.compose.foundation.background
+import androidx.compose.animation.core.animateIntAsState
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.ime
 import androidx.compose.foundation.layout.navigationBars
-import androidx.compose.foundation.layout.navigationBarsPadding
+import androidx.compose.foundation.layout.union
+import androidx.compose.foundation.layout.windowInsetsPadding
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.layout.safeDrawing
+import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarDuration
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.SnackbarResult
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.mutableStateMapOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveableStateHolder
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.snapshotFlow
+import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clipToBounds
+import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.draw.drawWithContent
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.FilterQuality
+import androidx.compose.ui.graphics.GraphicsLayerScope
+import androidx.compose.ui.graphics.ImageBitmap
+import androidx.compose.ui.graphics.RectangleShape
+import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.layout.layout
+import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalLayoutDirection
+import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.unit.Constraints
+import androidx.compose.ui.unit.IntOffset
+import androidx.compose.ui.unit.IntSize
+import androidx.compose.ui.unit.dp
 import androidx.compose.ui.viewinterop.AndroidView
 import androidx.compose.ui.zIndex
 import dev.apcyprep.practice.R
@@ -59,8 +81,11 @@ import dev.apcyprep.practice.ui.lookOf
 import java.time.LocalDate
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.MainScope
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
+import kotlin.math.abs
 import kotlin.math.roundToInt
+import kotlin.math.sign
 import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.withContext
@@ -80,6 +105,16 @@ private const val AWAY_MS = 30 * 60_000L
 /** The longest a page with a document waits for it. Then it comes without, and the document a moment later. */
 private const val DOCUMENT_MS = 250L
 
+/** How often the document is measured while a snackbar is there. */
+private const val ROOM_MS = 200L
+
+/**
+ * Where what the document holds ends, in pixels from the top of the web view: the end of its page without the room
+ * the page leaves under its last line.
+ */
+private const val CONTENT_END = "(function(){var d=document.querySelector('.PhoneDoc')||document.body;" +
+  "return (d.getBoundingClientRect().bottom-parseFloat(getComputedStyle(d).paddingBottom))*devicePixelRatio})()"
+
 /**
  * What the native screens stand on (#706): the wire to the engine, the place the learner is at, and the web view that
  * shows a document. One for the activity. A page gets it as its only argument: it reads `parts`, calls `send` and
@@ -91,10 +126,42 @@ class Shell(private val context: Context, saved: Bundle?, private val onDrawn: (
   val parts: Parts get() = bridge.parts
 
   private var serials = 0
-  val nav = Navigator(saved?.getString(STACK)) { place, over ->
+  val nav: Navigator = Navigator(saved?.getString(STACK)) { place, over ->
+    // Before the engine draws the document of the new place into the one web view.
+    if (serials > 0) picture(place)
     serials += 1
     bridge.send(Intent.At(place.page, place.skill, serials, place.trap, over))
     serials
+  }
+
+  /**
+   * What the document of a place looked like when the page of another document came over it, and where it began: there
+   * is one web view, and a Back gesture shows the page behind. Null when no such page lies under another.
+   */
+  var under by mutableStateOf<Under?>(null)
+    private set
+
+  class Under(val place: Place, val picture: ImageBitmap, val top: Int)
+
+  /** The engine is told of `next`: the document on screen is kept as a picture where the page of `next` comes over it. */
+  private fun picture(next: Place) {
+    val from = nav.top
+    val view = web
+    val top = topOf(from)
+    if (from == next || !from.document || !next.document || view == null || view.width == 0 || view.height == 0 || top < 0) return
+    // At half the size: it is seen dimmed, behind a page, for the time of a gesture.
+    val bitmap = Bitmap.createBitmap(view.width / 2, view.height / 2, Bitmap.Config.ARGB_8888)
+    val canvas = Canvas(bitmap)
+    canvas.scale(0.5f, 0.5f)
+    canvas.translate(-view.scrollX.toFloat(), -view.scrollY.toFloat())
+    if (runCatching { view.draw(canvas) }.isSuccess) under = Under(from, bitmap.asImageBitmap(), top)
+  }
+
+  /** The picture is done with when its page is on screen again, or gone. So is what is known of a page that is gone. */
+  internal fun forget() {
+    tops.keys.retainAll { nav.holds(it) || it == nav.shown }
+    val kept = under ?: return
+    if (!nav.holds(kept.place) || (nav.shown == kept.place && nav.toward == null)) under = null
   }
 
   /** What is said under everything else, as news or as a fault: a snackbar. Nothing slides in above what is read. */
@@ -109,10 +176,39 @@ class Shell(private val context: Context, saved: Bundle?, private val onDrawn: (
     private set
 
   /**
-   * Where the document begins under the bar of its page, in pixels from the top of the window. `DocumentPage` sets it.
-   * Until it has, the document stays under the pages: in the first frame of the app it would lie over the bar.
+   * Where the document begins under the bar of each page that has one, in pixels from the top of the window.
+   * `DocumentPage` says it. Until one has, the document stays under the pages: in the first frame of the app it would
+   * lie over the bar. A page that has not said it yet has the document where the last one had it.
    */
-  var documentTop by mutableIntStateOf(-1)
+  private val tops = mutableStateMapOf<Place, Int>()
+  private var lastTop by mutableIntStateOf(-1)
+
+  fun placed(place: Place?, top: Int) {
+    lastTop = top
+    if (place != null) tops[place] = top
+  }
+
+  fun topOf(place: Place?): Int = tops[place] ?: lastTop
+
+  /** How far the document is lifted, in pixels, while a snackbar would lie over it. */
+  var documentLift by mutableIntStateOf(0)
+    private set
+
+  /**
+   * A snackbar takes `strip` pixels at the bottom of the window, or none. It never lies over the document, where Next
+   * and Check are: the document rises as far as what it holds reaches into those pixels, and comes down after.
+   */
+  fun makeRoom(strip: Int) {
+    val view = web
+    if (strip <= 0 || view == null) {
+      documentLift = 0
+      return
+    }
+    view.evaluateJavascript(CONTENT_END) { said ->
+      val end = said?.toFloatOrNull() ?: return@evaluateJavascript
+      documentLift = (end - (view.height - strip)).roundToInt().coerceIn(0, strip)
+    }
+  }
 
   private val kept = context.getSharedPreferences(KEPT, Context.MODE_PRIVATE)
   private val main = Handler(Looper.getMainLooper())
@@ -267,10 +363,62 @@ class Shell(private val context: Context, saved: Bundle?, private val onDrawn: (
 /** How far a page that comes over another has still to go, from 1 (not there) to 0 (there): quick at first, then slowing. */
 private fun ahead(rest: Float): Float = 1f - FastOutSlowInEasing.transform(1f - rest)
 
+/** Under a Back gesture a page shrinks by this much of its size, and keeps this far from the edge it is pulled to. */
+private const val SHRINK = 0.15f
+private val MARGIN = 8.dp
+
+/** The page behind stands this far aside while the gesture lasts, and is this much darker, in light and in dark. */
+private val ASIDE = 96.dp
+private const val DIM_LIGHT = 0.2f
+private const val DIM_DARK = 0.8f
+
+/** How the rest of the way goes once the finger has let go: most of it at once. */
+private val LET_GO = CubicBezierEasing(0.05f, 0.7f, 0.1f, 1f)
+
+/** How much of what the gesture did to the page behind is left, from 1 while the finger is down to 0 when the page is there. */
+private fun left(nav: Navigator): Float = 1f - LET_GO.transform(nav.fraction.value)
+
+/**
+ * A page under a Back gesture, as the system's own pages stand under one (measured on Android 17's Settings): the page
+ * that goes shrinks towards the edge the finger pulls it to, with the corners of the display, and moves up and down
+ * with the finger in the room that leaves; the page behind is as small, stands aside, and comes to its place when the
+ * finger lets go, while the other fades away to the side.
+ */
+private fun GraphicsLayerScope.pulled(nav: Navigator, goes: Boolean, corner: Float) {
+  val pull = nav.pull.value
+  val f = nav.fraction.value
+  val rest = left(nav)
+  val small = 1f - SHRINK * pull
+  val margin = MARGIN.toPx() * pull
+  val room = (size.height * (1f - small) / 2f - margin).coerceAtLeast(0f)
+  val far = (abs(nav.drift) / (size.height / 2f)).coerceAtMost(1f)
+  val drift = sign(nav.drift) * (1f - (1f - far) * (1f - far)) * room
+  if (goes) {
+    scaleX = small
+    scaleY = small
+    translationX = (if (nav.fromRight) 0f else size.width * (1f - small) / 2f - margin) + size.width * 0.3f * (1f - rest)
+    translationY = drift
+    alpha = (1f - f / 0.5f).coerceIn(0f, 1f)
+  } else {
+    val scale = 1f - SHRINK * pull * rest
+    scaleX = scale
+    scaleY = scale
+    translationX = -ASIDE.toPx() * rest
+    translationY = drift * rest
+  }
+  val round = corner * (pull * 4f).coerceAtMost(1f) * (if (goes) 1f else rest)
+  clip = round > 0f
+  shape = if (round > 0f) RoundedCornerShape(round) else RectangleShape
+}
+
+/** The place of the page that is being drawn. */
+val LocalPlace = staticCompositionLocalOf<Place?> { null }
+
 /**
  * The app: the pages of the back stack, the web view where a page shows a document, and the snackbar over both.
  * `page` draws one place. It is the only thing a new page is added to.
  */
+@OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
 fun PhoneApp(shell: Shell, dark: Boolean, page: @Composable (Place) -> Unit) {
   val context = LocalContext.current
@@ -301,7 +449,7 @@ fun PhoneApp(shell: Shell, dark: Boolean, page: @Composable (Place) -> Unit) {
     }
     PredictiveBackHandler(enabled = nav.canGoBack) { progress ->
       try {
-        progress.collect { nav.peek(it.progress) }
+        progress.collect { nav.peek(it.progress, it.swipeEdge == BackEventCompat.EDGE_RIGHT, it.touchY) }
         nav.back()
       } catch (stopped: CancellationException) {
         withContext(NonCancellable) { nav.unpeek() }
@@ -310,18 +458,48 @@ fun PhoneApp(shell: Shell, dark: Boolean, page: @Composable (Place) -> Unit) {
     }
 
     val holder = rememberSaveableStateHolder()
+    // How high the snackbar is while one is there, in pixels.
+    var told by androidx.compose.runtime.remember { mutableIntStateOf(0) }
     val from = nav.shown
     val to = nav.toward
+    // A Back gesture leads this move: the pages stand as `pulled` says.
+    val gesture = nav.gestured && to != null
     val scrim = MaterialTheme.colorScheme.scrim
-    Box(Modifier.fillMaxSize().background(MaterialTheme.colorScheme.surface)) {
+    val dim = if (look.dark) DIM_DARK else DIM_LIGHT
+    // The corners of the display, which a page under a gesture has. A display that names none has square ones.
+    val view = LocalView.current
+    val corner = androidx.compose.runtime.remember(view, configuration) {
+      (if (Build.VERSION.SDK_INT >= 31) view.rootWindowInsets?.getRoundedCorner(RoundedCorner.POSITION_TOP_LEFT)?.radius else null)?.toFloat() ?: with(density) { 16.dp.toPx() }
+    }
+    LaunchedEffect(nav.shown, nav.toward, nav.top) { shell.forget() }
+    // A page that Back has left begins anew when it is opened again. A tab keeps where it was, and so does a page that
+    // another lies over.
+    val seen = androidx.compose.runtime.remember { mutableSetOf<Place>() }
+    LaunchedEffect(nav.shown, nav.toward) {
+      seen += listOfNotNull(nav.shown, nav.toward)
+      if (nav.toward == null) for (left in seen.filter { !it.tab && !nav.holds(it) }) {
+        holder.removeState(wire.encodeToString(Place.serializer(), left))
+        seen -= left
+      }
+    }
+    // Behind two pages that are smaller than the window is the ground of the page behind, as dark as that page is: the
+    // status bar stays readable over it, as over the system's.
+    val ground = MaterialTheme.colorScheme.surface
+    Box(Modifier.fillMaxSize().drawBehind {
+      drawRect(ground)
+      if (gesture) drawRect(Color.Black, alpha = dim * left(nav))
+    }) {
       // The page that lies over the other one in this move: the one that came, or the one that goes.
-      val over = if (to == null) null else if (nav.move == Move.PUSH) to else if (nav.move == Move.POP) from else null
+      val over = if (to == null) null else if (gesture) from else if (nav.move == Move.PUSH) to else if (nav.move == Move.POP) from else null
       for (place in listOfNotNull(from, to).distinct()) key(place) {
         val upper = place == over
+        // The document of a page that another document's page lies over is a picture until it is the web view's again.
+        val kept = shell.under?.takeIf { it.place == place }
         Box(
           Modifier.fillMaxSize().zIndex(if (upper || to == null) 2f else if (place == to) 1f else 0f).graphicsLayer {
             val f = nav.fraction.value
             when {
+              gesture -> pulled(nav, goes = upper, corner)
               over == null && to != null -> {
                 // A tab gives way to a tab: one fades out, then the other in.
                 alpha = if (place == from) (1f - f / 0.35f).coerceIn(0f, 1f) else ((f - 0.35f) / 0.65f).coerceIn(0f, 1f)
@@ -331,25 +509,46 @@ fun PhoneApp(shell: Shell, dark: Boolean, page: @Composable (Place) -> Unit) {
             }
           }.drawWithContent {
             drawContent()
-            // What lies under a page that comes over it goes dark as it is covered.
-            if (over != null && !upper) drawRect(scrim, alpha = 0.3f * (1f - ahead(if (nav.move == Move.PUSH) 1f - nav.fraction.value else nav.fraction.value)))
+            if (kept != null && gesture && !upper) drawImage(
+              kept.picture, dstOffset = IntOffset(0, kept.top), dstSize = IntSize(kept.picture.width * 2, kept.picture.height * 2), filterQuality = FilterQuality.Low,
+            )
+            // What lies under a page that comes over it goes dark as it is covered, and the page behind a gesture is dark until it comes.
+            if (gesture) {
+              if (!upper) drawRect(Color.Black, alpha = dim * left(nav))
+            } else if (over != null && !upper) drawRect(scrim, alpha = 0.3f * (1f - ahead(if (nav.move == Move.PUSH) 1f - nav.fraction.value else nav.fraction.value)))
           },
-        ) { holder.SaveableStateProvider(wire.encodeToString(Place.serializer(), place)) { page(place) } }
+        ) { holder.SaveableStateProvider(wire.encodeToString(Place.serializer(), place)) { CompositionLocalProvider(LocalPlace provides place) { page(place) } } }
       }
 
       val web = shell.web
       if (web != null) {
         // The document belongs to the page that has one. It moves with that page, and lies under every page without.
-        val owner = listOfNotNull(to, from).firstOrNull { it.document }
-        val both = from.document && to?.document == true
+        // Under a Back gesture it is the document of the page that goes, until the move is over.
+        val owner = if (gesture && from.document) from else listOfNotNull(to, from).firstOrNull { it.document }
+        val both = !gesture && from.document && to?.document == true
         val active = owner != null && to == null
         val ime = WindowInsets.ime.getBottom(density)
+        val begins = shell.topOf(owner)
+        // A snackbar has the bottom of the window to itself while it is there. What the document holds can grow or be
+        // scrolled meanwhile, so it is measured again and again.
+        LaunchedEffect(told, active, ime, below) {
+          val strip = if (active && told > 0) told + maxOf(ime, below) else 0
+          shell.makeRoom(strip)
+          while (strip > 0) {
+            delay(ROOM_MS)
+            shell.makeRoom(strip)
+          }
+        }
+        val lift by animateIntAsState(shell.documentLift, MaterialTheme.motionScheme.defaultSpatialSpec(), label = "lift")
         AndroidView(
           factory = { web },
           modifier = Modifier
-            .zIndex(if (owner == null || shell.documentTop < 0) -1f else if (both || owner == over || to == null) 3f else 1.5f)
+            .zIndex(if (owner == null || begins < 0) -1f else if (both || owner == over || to == null) 3f else 1.5f)
+            // Under a Back gesture the document is part of its page: it shrinks and moves as the page does, about the
+            // middle of the window.
+            .graphicsLayer { if (gesture && owner != null) pulled(nav, goes = owner == over, corner) }
             .layout { measurable, constraints ->
-              val top = shell.documentTop.coerceAtLeast(0)
+              val top = begins.coerceAtLeast(0)
               val placeable = measurable.measure(Constraints.fixed(constraints.maxWidth, (constraints.maxHeight - top - ime).coerceAtLeast(0)))
               layout(constraints.maxWidth, constraints.maxHeight) { placeable.place(0, top) }
             }
@@ -358,8 +557,9 @@ fun PhoneApp(shell: Shell, dark: Boolean, page: @Composable (Place) -> Unit) {
             .clipToBounds()
             .graphicsLayer {
               val f = nav.fraction.value
+              translationY = -lift.toFloat()
               translationX = when {
-                owner == null || both || to == null -> 0f
+                owner == null || both || to == null || gesture -> 0f
                 owner == over -> size.width * ahead(if (nav.move == Move.PUSH) 1f - f else f)
                 over != null -> -size.width * 0.2f * (1f - ahead(if (nav.move == Move.PUSH) 1f - f else f))
                 else -> 0f
@@ -372,7 +572,11 @@ fun PhoneApp(shell: Shell, dark: Boolean, page: @Composable (Place) -> Unit) {
           },
         )
       }
-      SnackbarHost(shell.snackbars, Modifier.align(Alignment.BottomCenter).navigationBarsPadding().zIndex(4f))
+      // Over the keyboard too, where there is one.
+      SnackbarHost(
+        shell.snackbars,
+        Modifier.align(Alignment.BottomCenter).windowInsetsPadding(WindowInsets.navigationBars.union(WindowInsets.ime)).zIndex(4f).onSizeChanged { told = it.height },
+      )
     }
   }
 }

@@ -68,7 +68,8 @@ Rules that follow from how the parts are sent:
   the `Place.Skill(id)` you draw before you show it.
 - `summary` is there from the end of a set with a length in minutes, of a set
   on one skill or of a focus session, until the next set begins. Next up has no end, and so has none. The set that finds the
-  level has `level` and its own page (#707).
+  level has `level` and its own page (#707). Each of its skills has the number
+  of `answers` and how many were `right`; a tap on the row opens the skill.
 - `practice.choice` says what is practised while that is not everything: one
   program, or a number of skills. `practise` with nothing chosen ends it.
 - Names of programs and skills come in the parts. The phone holds no list of
@@ -174,6 +175,17 @@ predictive Back gesture and the moves between pages are the shell's. The stack
 survives the system closing the app. `shell.nav.replace(place)` opens a page in
 the place of this one.
 
+Under a Back gesture the pages stand as the system's own do (`pulled` in
+`Shell.kt`, measured on films of Settings): the page follows the finger at
+once, shrinks toward the other side with the corners of the display, and the
+page behind shows beside it, darker, and comes when the finger lets go. A
+page needs nothing for it. A document under another document's page is a
+picture of itself meanwhile (`Shell.picture`).
+
+What a page remembers with `rememberSaveable` (where a list was scrolled to)
+lasts while the page is on the stack, and for a tab. A page that Back has left
+begins anew.
+
 Use the frames in `ui/Pages.kt`: `TabPage` (the three tabs with the navigation
 bar), `SubPage` (a page with Back), `DocumentPage` (a bar and the document).
 A page that must ask before it is left gives `DocumentPage` its own `onBack`
@@ -260,6 +272,16 @@ There is one web view. `DocumentPage(shell, title, actions)` draws the bar and
 leaves the room under it, and the shell puts the web view there. A page never
 touches the web view.
 
+The bar of a document is its own: the name in one size (`titleMedium`) on up
+to two lines. What stands with the name, as the number of a question or the
+time that is left, is the `note`: beside the name, or under it where the
+window is narrow for the size of type (`under` says which).
+
+A snackbar never lies over the document, where Next and Check are: while one
+is there, the shell lifts the document by as much as what it holds reaches
+into the snackbar's strip (`Shell.makeRoom`). Confirm what the learner did
+with `shell.snackbars` and an action that takes it back, as the flag does.
+
 - The place must say `document = true` (`Place.Question`, `Place.Sheet`).
 - The engine draws the document for the place it was told with `at`: in
   `draw` in `host.tsx`. `Question.tsx` is the question's and `Sheet.tsx` the
@@ -340,9 +362,9 @@ end is the page of `summary`, where Again begins one more of the same.
 
 ## Shared pieces
 
-`ui/Pieces.kt`: `StrengthMark(band)` (the strength as a shape: ring, burst,
-four-leaf, circle; it morphs when the band changes, and says its name to
-TalkBack), `SectionTitle`, `ListRow` (with `edge` it reaches the sides of the
+`ui/Pieces.kt`: `StrengthMark(band)` (the strength as a shape: a ring of
+dashes, burst, four-leaf, circle; it morphs when the band changes, and says its
+name to TalkBack; the widget has the same shapes in `res/drawable/mark_*.xml`), `SectionTitle`, `ListRow` (with `edge` it reaches the sides of the
 screen and its ripple with it; `lines` is how many its title may take).
 `ui/Icons.kt` holds the icons as paths:
 Material's icon library is not in the build. `ui/Theme.kt` is the theme:

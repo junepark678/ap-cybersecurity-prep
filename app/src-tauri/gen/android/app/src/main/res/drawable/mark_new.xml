@@ -1,12 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- The strength marks of ui/Pieces.kt, for the widget: a ring, new. -->
+<!-- The strength marks of ui/Pieces.kt, for the widget: a ring of eight dashes, new. -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="24dp"
     android:height="24dp"
     android:viewportWidth="24"
     android:viewportHeight="24">
     <path
-        android:pathData="M12,2.99a9.01,9.01 0 1,0 0,18.02a9.01,9.01 0 1,0 0,-18.02z"
+        android:pathData="M22.50,9.48A10.8,10.8 0 0,1 22.50,14.52M21.21,17.64A10.8,10.8 0 0,1 17.64,21.21M14.52,22.50A10.8,10.8 0 0,1 9.48,22.50M6.36,21.21A10.8,10.8 0 0,1 2.79,17.64M1.50,14.52A10.8,10.8 0 0,1 1.50,9.48M2.79,6.36A10.8,10.8 0 0,1 6.36,2.79M9.48,1.50A10.8,10.8 0 0,1 14.52,1.50M17.64,2.79A10.8,10.8 0 0,1 21.21,6.36"
         android:strokeColor="?attr/colorOutline"
-        android:strokeWidth="2" />
+        android:strokeWidth="2.4" />
 </vector>

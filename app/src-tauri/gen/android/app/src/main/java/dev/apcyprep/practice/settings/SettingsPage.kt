@@ -89,7 +89,8 @@ fun SettingsPage(shell: Shell) {
 
       Group(stringResource(R.string.progress))
       SettingRow(stringResource(R.string.sync), value = part.sync.lines.firstOrNull()?.short(), onClick = { shell.nav.go(Place.Sync) })
-      SettingRow(stringResource(R.string.packs), value = packsWords(part), onClick = { shell.nav.go(Place.Packs) })
+      // Packs are dropped into the sync folder: while it holds none, there is nothing to open.
+      if (part.packs.isNotEmpty()) SettingRow(stringResource(R.string.packs), value = packsWords(part), onClick = { shell.nav.go(Place.Packs) })
       SettingRow(stringResource(R.string.reset_progress), onClick = { shell.nav.go(Place.Reset) })
 
       Group(stringResource(R.string.about))
@@ -129,22 +130,14 @@ internal val NOT_READY = setOf("review", "checking", "off", "withdrawn", "denied
 
 /** What the row of the packs says: those that did not load before those that are on their way, then how many there are. */
 @Composable
-private fun packsWords(part: SettingsPart): String? {
+private fun packsWords(part: SettingsPart): String {
   val packs = part.packs
-  val trouble = part.sync.lines.firstOrNull()?.takeIf { it.state in NOT_READY }
-  // Without a folder there are none. "Off" would read as a switch of the packs.
-  if (packs.isEmpty() && trouble != null) return when (trouble.state) {
-    "checking" -> null
-    "off" -> stringResource(R.string.none)
-    else -> trouble.short()
-  }
   val refused = packs.count(PackRow::isRefused)
   val arriving = packs.count { it.arriving }
   return when {
     refused > 0 -> pluralStringResource(R.plurals.packs_row_refused, refused, refused)
     arriving > 0 -> pluralStringResource(R.plurals.packs_row_arriving, arriving, arriving)
-    packs.isNotEmpty() -> pluralStringResource(R.plurals.packs_row_loaded, packs.size, packs.size)
-    else -> stringResource(R.string.none)
+    else -> pluralStringResource(R.plurals.packs_row_loaded, packs.size, packs.size)
   }
 }
 
@@ -232,9 +225,11 @@ private fun PlacementRow(programs: List<SettingsPart.Placement>, onStart: (Strin
   @Composable
   fun SettingsPart.Placement.words(): String =
     done?.let { stringResource(R.string.done_of, it, questions) } ?: pluralStringResource(R.plurals.questions, questions, questions)
+  // How long it is stands once, in the row, where it is the same for every program. Otherwise the menu says it.
+  val same = programs.takeIf { all -> all.isNotEmpty() && all.all { it.done == null && it.questions == all.first().questions } }?.first()
   Box {
     SettingRow(
-      stringResource(R.string.find_level), value = programs.singleOrNull()?.words(), enabled = programs.isNotEmpty(),
+      stringResource(R.string.find_level), value = same?.words(), enabled = programs.isNotEmpty(),
       onClick = { programs.singleOrNull()?.let { onStart(it.id) } ?: run { choosing = true } },
     )
     // Under the words of the row, not against the side of the screen.
@@ -243,7 +238,7 @@ private fun PlacementRow(programs: List<SettingsPart.Placement>, onStart: (Strin
         text = {
           Column {
             Text(program.title)
-            Text(program.words(), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            if (same == null) Text(program.words(), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
           }
         },
         onClick = {
