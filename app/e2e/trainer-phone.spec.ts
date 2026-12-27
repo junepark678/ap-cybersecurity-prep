@@ -677,6 +677,38 @@ test('a sheet is a page of its own: steps one by one, further examples, its read
   expect(await own(page, 'sheet')).toHaveLength(1);
 });
 
+test('Check on what is no number says so and leaves the field as it is, to be typed in again', async ({ page, appUrl }) => {
+  await phone(page, appUrl);
+  await part(page, 'practice');
+  await send(page, { type: 'drill', skill: CHAIN });
+  await send(page, at('question'));
+  // On to the first question that asks for a number.
+  const field = page.locator('.PhoneEntry__field');
+  for (let n = 0; n < 12; n++) {
+    await expect(asked(page)).toBeVisible();
+    await part(page, 'question', question => question.canPass);
+    if (await field.count()) break;
+    await answer(page);
+    await next(page).click();
+    await expect(verdict(page)).toHaveCount(0);
+  }
+  const before = (await own(page, 'answer')).length;
+  await field.click();
+  await field.pressSequentially('ab');
+  await page.locator('.PhoneEntry .PhoneButton').click();
+  await expect(page.locator('.PhoneEntry__help')).toContainText(/number/i);
+  // The keyboard of a phone stays with the field that has the focus.
+  await expect(field).toBeFocused();
+  await expect(field).toHaveValue('ab');
+  await expect(verdict(page)).toHaveCount(0);
+  expect(await own(page, 'answer')).toHaveLength(before);
+  await field.fill('0');
+  await page.locator('.PhoneEntry .PhoneButton').click();
+  await expect(verdict(page)).toBeVisible();
+  await expect(field, 'the answer is taken, and the keyboard would cover what is said of it').not.toBeFocused();
+  expect(await own(page, 'answer')).toHaveLength(before + 1);
+});
+
 test('Read about it opens the sheet over the question at the trap the answer ran into, and the question stands where it was', async ({ page, appUrl }) => {
   await phone(page, appUrl);
   await part(page, 'practice');

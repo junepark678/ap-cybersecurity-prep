@@ -181,7 +181,11 @@ function Asked({ name, view, ending, moved, sets, nextUp, items, onPage, restore
     if (!answered) return setProblem({ words: kind === 'choice' ? setText.chooseFirst : setText.typeFirst });
     // A phone keyboard adds a space after a word.
     const given = entry.trim(), grade = gradeAnswer(item.answer, given);
-    if (grade.status === 'not-a-number') return setProblem({ words: item.answer.kind === 'numeric' ? numberProblem(item.answer.entry, given) : setText.typeFirst });
+    if (grade.status === 'not-a-number') {
+      // It is to be typed again: the field keeps the keyboard.
+      field.current?.focus();
+      return setProblem({ words: item.answer.kind === 'numeric' ? numberProblem(item.answer.entry, given) : setText.typeFirst });
+    }
     setProblem(null);
     void sets.check({ kind, given, ok: grade.status === 'right' });
   }
@@ -241,7 +245,8 @@ function Asked({ name, view, ending, moved, sets, nextUp, items, onPage, restore
             {...PLAIN_FIELD} inputMode={answer.kind === 'short' ? answer.keyboard : PLAIN_FIELD.inputMode}
             maxLength={64} placeholder={setText.answer} value={given === null ? setText.notKnown : entry} readOnly={locked} onInput={event => { setProblem(null); void sets.type(event.currentTarget.value); }} />
           {answer.kind === 'numeric' && answer.unit ? <span class="PhoneEntry__unit">{answer.unit}</span> : null}
-          {locked ? null : <button type="submit" class="PhoneButton" data-idle={answered ? undefined : ''}>{setText.check}</button>}
+          {/* A tap on Check leaves the field what it is: one that was typed in keeps its keyboard until the answer is taken. */}
+          {locked ? null : <button type="submit" class="PhoneButton" data-idle={answered ? undefined : ''} onMouseDown={event => event.preventDefault()}>{setText.check}</button>}
         </div>
         <p class="PhoneEntry__help" id={`${item.id}-answer--help`}>
           {problem ? problem.words : given === undefined ? answer.kind === 'short' ? answer.format : null
