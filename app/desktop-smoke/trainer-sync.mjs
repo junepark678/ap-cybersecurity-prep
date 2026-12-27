@@ -262,7 +262,11 @@ class Phone extends Side {
     await sleep(1200);
     return { by: 'the grid', skills: chosen.map(({ words }) => words) };
   }
-  async chooseAll() { await this.go('Start'); await this.app.press(/^\d+ skills?$/); }
+  /** By the chip on Practice, which is gone where a set of everything has begun on the desktop since. */
+  async chooseAll() {
+    const chip = (await this.go('Start')).find(({ words }) => /^\d+ skills?$/.test(words));
+    if (chip) { device.touch(chip); await sleep(600); }
+  }
 
   // ---- What its pages say
   /** The words of the Sync page over its rows, or null away from it. */
