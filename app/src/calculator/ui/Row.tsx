@@ -66,6 +66,8 @@ export interface RowProps {
   readonly caret: boolean;
   /** The mark of a problem is drawn: the row was left, or nothing was typed for a moment. */
   readonly marked: boolean;
+  /** False for the one empty row of an empty calculator: there is nothing to take away. */
+  readonly removable: boolean;
   readonly kind: RowOutput['kind'] | undefined;
   readonly asFraction: boolean;
   readonly slider: { readonly row: ParameterRow; readonly spec: ParameterSpec } | undefined;
@@ -83,7 +85,7 @@ export interface RowProps {
  * One row (#717): its dot, the formula, and at its right end the number it has. Under it, whatever belongs to it: the
  * slider of the letter it states, the letters it lacks, its table of values, or a few words once it was left unfinished.
  */
-export function Row({ row, number, idPrefix, colour, curve, shown, caret, marked, kind, asFraction, slider, offers, isFunction, values, systemKeyboard, handlers, itemRef }: RowProps) {
+export function Row({ row, number, idPrefix, colour, curve, shown, caret, marked, removable, kind, asFraction, slider, offers, isFunction, values, systemKeyboard, handlers, itemRef }: RowProps) {
   const fieldId = `${idPrefix}-field-${row.id}`;
   const noteId = `${idPrefix}-note-${row.id}`;
   const wordsId = `${idPrefix}-words-${row.id}`;
@@ -115,7 +117,7 @@ export function Row({ row, number, idPrefix, colour, curve, shown, caret, marked
       <div class="WkRow__tools">
         {caret && isFunction ? <button type="button" class="WkTool" data-part={PART.menu} aria-label={wt('rowMenu', { number })} aria-haspopup="menu"
           onMouseDown={event => event.preventDefault()} onClick={event => handlers.onMenu(row.id, event.currentTarget)}><Icon icon="more" /></button> : null}
-        {caret ? <button type="button" class="WkTool" data-part={PART.delete} aria-label={wt('deleteRow', { number })}
+        {caret && removable ? <button type="button" class="WkTool" data-part={PART.delete} aria-label={wt('deleteRow', { number })}
           onMouseDown={event => event.preventDefault()} onClick={() => handlers.onDelete(row.id)}><Icon icon="close" /></button> : null}
       </div>
     </div>
@@ -145,6 +147,7 @@ export function Row({ row, number, idPrefix, colour, curve, shown, caret, marked
         ])}
       </div>
     </div> : null}
+    <span class="WkRow__away" aria-hidden="true"><Icon icon="trash" /></span>
     {words ? <p class="WkRow__words" id={wordsId} data-part={PART.words}>{words}</p> : null}
   </li>;
 }

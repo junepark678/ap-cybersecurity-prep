@@ -19,6 +19,7 @@
     --wk-accent: var(--colour-accent);
     --wk-on-accent: var(--colour-page);
     --wk-danger: var(--colour-danger);
+    --wk-on-danger: var(--colour-page);
     --wk-toast: var(--colour-ink);
     --wk-on-toast: var(--colour-page);
     --wk-pad: var(--colour-sheet-body);
@@ -57,6 +58,7 @@
     --wk-accent: var(--md-primary);
     --wk-on-accent: var(--md-on-primary);
     --wk-danger: var(--md-error);
+    --wk-on-danger: var(--md-on-error);
     --wk-toast: var(--md-inverse-surface);
     --wk-on-toast: var(--md-inverse-on-surface);
     --wk-pad: var(--md-surface-container-high);
@@ -75,9 +77,11 @@
     --wk-tool: 40px;
     --wk-choice: 48px;
     --wk-thumb: 20px;
-    /* The field's caret and selection, and the ring of the focus, are the phone's too. */
+    /* The field's caret and selection, the graph's page and ink, and the ring of the focus are the phone's too. */
     --colour-accent: var(--md-primary);
     --colour-focus: var(--md-primary);
+    --colour-page: var(--md-surface);
+    --colour-ink: var(--md-on-surface);
   }
   /* In the dark the keys are lighter than the ground they stand on, as the system's keyboard has them. */
   .Wk[data-look="phone"][data-theme="dark"] {
@@ -86,7 +90,8 @@
     --wk-key-sign: var(--md-surface-container-high);
   }
   .Wk[data-pad="beside"] { grid-template: "main pad" minmax(0, 1fr) / minmax(0, 1fr) var(--wk-pad-width); }
-  .Wk button { font: inherit; color: inherit; }
+  /* Without weight of its own, so that every button below sets its size and ink in one class. */
+  :where(.Wk) button { font: inherit; color: inherit; }
   .Wk sup { font-size: 0.7em; line-height: 0; vertical-align: 0.5em; }
 
   /* Rows and graph: side by side, or the graph above. The rows come first in the document either way. */
@@ -130,16 +135,20 @@
   .Wk__notice { display: flex; align-items: center; justify-content: space-between; margin: 0; padding: 0 4px 0 16px; background: var(--wk-soft); color: var(--wk-quiet); }
 
   /* The rows. The list scrolls by itself; nothing else in the calculator does. */
-  .Wk__list { flex: 1 1 0; min-height: 0; margin: 0; padding: 0 0 8px; list-style: none; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; }
+  .Wk__list { flex: 1 1 0; min-height: 0; margin: 0; padding: 0 0 8px; list-style: none; overflow: hidden auto; overscroll-behavior: contain; scrollbar-width: thin; }
   .WkRow { position: relative; border-bottom: 1px solid var(--wk-hair); background: var(--wk-page); transform: translateX(var(--wk-swipe, 0)); touch-action: pan-y; }
-  .WkRow[data-caret] { background: var(--wk-soft); }
+  /* Over its neighbours: the grip under the field's caret hangs below the row. */
+  .WkRow[data-caret] { z-index: 1; background: var(--wk-soft); }
   .Wk__list[data-carrying] .WkRow { transition: transform 140ms ease; }
   .Wk__list[data-carrying] .WkRow[data-carried] { z-index: 2; transition: none; box-shadow: var(--wk-shadow); background: var(--wk-raised); }
   /* Carried away by a finger: what it uncovers says what will happen. */
-  .WkRow[data-swiping]::after, .WkRow[data-leaving]::after {
-    content: ""; position: absolute; top: 0; bottom: 0; left: 100%; width: 100vw; background: var(--wk-danger); opacity: 0.25;
+  .WkRow__away {
+    position: absolute; top: 0; bottom: 0; left: 100%; display: none; align-items: center; width: 100vw; padding-left: 14px;
+    background: color-mix(in srgb, var(--wk-danger) 30%, var(--wk-page)); color: var(--wk-on-danger); transition: background-color 120ms;
   }
-  .WkRow[data-away]::after, .WkRow[data-leaving]::after { opacity: 1; }
+  .WkRow__away .Icon { width: 20px; height: 20px; }
+  .WkRow[data-swiping] > .WkRow__away, .WkRow[data-leaving] > .WkRow__away { display: flex; }
+  .WkRow[data-away] > .WkRow__away, .WkRow[data-leaving] > .WkRow__away { background: var(--wk-danger); }
   .WkRow:not([data-swiping]) { transition: transform 140ms ease; }
   .WkRow[data-leaving] { transform: translateX(-100%); }
   .Wk__list[data-carrying] .WkRow:not([data-swiping]) { transition: transform 140ms ease; }
@@ -276,6 +285,7 @@
   .Wk[data-look="phone"] .WkKey[data-down] .WkKey__face { border-radius: calc(var(--wk-key-radius) * 2); }
   .WkKey__icon { width: 20px; height: 20px; }
   .Wk[data-look="phone"] .WkKey__icon { width: 24px; height: 24px; }
+  .WkKey__text { white-space: nowrap; }
   .WkKey__raised { font-size: 0.68em; }
   /* The relative a long press gives: small in the corner, and large over the key while it is given. */
   .WkKey__more { position: absolute; top: 3px; right: 5px; color: var(--wk-quiet); font-size: 11px; line-height: 1; }

@@ -229,6 +229,16 @@ export function Calculator({ store, look = 'exam', dark = false, ownKeyboard = l
     if (field) { field.focus(request.place); return; }
     list.current?.querySelector<HTMLInputElement>(`[data-table="${CSS.escape(request.id)}"] [data-cell="0:0"]`)?.focus();
   });
+  // The row with the caret stays in sight: as the caret goes to it, and as the keypad or the graph takes room.
+  const rowsHeight = layout?.rows.height;
+  useLayoutEffect(() => {
+    const holder = list.current;
+    const line = caret ? holder?.querySelector<HTMLElement>(`[data-row="${CSS.escape(caret)}"], [data-table="${CSS.escape(caret)}"]`) : null;
+    if (!holder || !line || line.dataset.table !== undefined) return;
+    const top = line.getBoundingClientRect().top - holder.getBoundingClientRect().top + holder.scrollTop;
+    if (top < holder.scrollTop) holder.scrollTop = top;
+    else if (top + line.offsetHeight > holder.scrollTop + holder.clientHeight) holder.scrollTop = top + line.offsetHeight - holder.clientHeight;
+  }, [caret, rowsHeight, items.length]);
   const focusItem = (id: string, place: Parameters<MathFieldHandle['focus']>[0] = 'end') => { wanted.current = { id, place }; setCaret(id); };
 
   useEffect(() => {
@@ -627,7 +637,7 @@ export function Calculator({ store, look = 'exam', dark = false, ownKeyboard = l
             const xs = sheet.values[row.id];
             return <Row key={row.id} row={row} number={index + 1} idPrefix={idPrefix} colour={colour(row.id)} curve={curve}
               shown={shownOf(row, output, curve, reading.stated.has(row.id), offers.length > 0)} caret={caret === row.id}
-              marked={focused !== row.id || quiet} kind={output?.kind} asFraction={sheet.fractions.includes(row.id)}
+              marked={focused !== row.id || quiet} removable={items.length > 1 || row.text !== ''} kind={output?.kind} asFraction={sheet.fractions.includes(row.id)}
               slider={reading.sliders.get(row.id)} offers={curve ? [] : offers} isFunction={reading.functions.has(row.id)}
               values={xs && reading.functions.has(row.id) ? { xs, ys: valuesAt(reading.engine, state.angle, row.id, xs) } : undefined}
               systemKeyboard={!ownKeyboard} handlers={rowHandlers} />;

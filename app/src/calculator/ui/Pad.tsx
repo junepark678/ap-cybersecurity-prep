@@ -15,7 +15,7 @@ export interface PadProps {
 /** A face as drawn: `^` raises the letters and digits after it. */
 function Face({ face }: { face: string }) {
   const parts = face.split(/(\^[A-Za-z0-9−]+)/).filter(Boolean);
-  return <>{parts.map((part, index) => part.startsWith('^') ? <sup key={index} class="WkKey__raised">{part.slice(1)}</sup> : <span key={index}>{part}</span>)}</>;
+  return <span class="WkKey__text">{parts.map((part, index) => part.startsWith('^') ? <sup key={index} class="WkKey__raised">{part.slice(1)}</sup> : part)}</span>;
 }
 
 const nameOf = (key: { name: PadKey['name']; nameValues?: Record<string, string> }): string => wt(key.name, key.nameValues);
@@ -110,7 +110,7 @@ export function Pad({ page, onPage, onPress, onTick }: PadProps) {
         onClick={event => { if (event.detail === 0) act(key); }}>
         <span class="WkKey__face">
           {key.icon ? <Icon icon={key.icon} class="WkKey__icon" /> : <Face face={key.face ?? ''} />}
-          {key.held ? <span class="WkKey__more" aria-hidden="true"><Face face={key.held.face} /></span> : null}
+          {key.held && !key.held.plain ? <span class="WkKey__more" aria-hidden="true"><Face face={key.held.face} /></span> : null}
         </span>
         {held === key.id && key.held ? <span class="WkKey__held" aria-hidden="true"><Face face={key.held.face} /></span> : null}
       </button>)}

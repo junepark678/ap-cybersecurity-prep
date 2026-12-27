@@ -22,7 +22,11 @@ export interface PadKey {
   readonly press?: FieldCommand | (string & {});
   readonly page?: PadPage;
   /** The near relative, on a long press. */
-  readonly held?: { readonly face: string; readonly press: string; readonly name: WorkspaceTextKey; readonly nameValues?: Record<string, string> };
+  readonly held?: {
+    readonly face: string; readonly press: string; readonly name: WorkspaceTextKey; readonly nameValues?: Record<string, string>;
+    /** Not drawn in the key's corner: a letter's capital, which every keyboard gives so. */
+    readonly plain?: boolean;
+  };
   /** Goes on while the key is held: deleting and moving. */
   readonly repeats?: boolean;
   /** How the key is painted: digits are the lightest, what acts is the strongest. */
@@ -32,7 +36,7 @@ export interface PadKey {
 const digit = (value: string): PadKey => ({ id: `digit-${value}`, face: value, name: 'keyLetter', nameValues: { letter: value }, press: value, tone: 'digit' });
 const letter = (value: string): PadKey => ({
   id: `letter-${value}`, face: value, name: 'keyLetter', nameValues: { letter: value }, press: value, tone: 'digit',
-  held: { face: value.toUpperCase(), press: value.toUpperCase(), name: 'keyCapital', nameValues: { letter: value } }
+  held: { face: value.toUpperCase(), press: value.toUpperCase(), name: 'keyCapital', nameValues: { letter: value }, plain: true }
 });
 const sign = (id: string, face: string, name: WorkspaceTextKey, press: string, held?: PadKey['held']): PadKey => ({ id, face, name, press, tone: 'sign', ...(held ? { held } : {}) });
 const page = (to: PadPage, face: string, name: WorkspaceTextKey): PadKey => ({ id: `page-${to}`, face, name, page: to, tone: 'act' });
