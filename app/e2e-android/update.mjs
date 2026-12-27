@@ -18,7 +18,7 @@ import { engine, openBank, yearRecord } from './year.mjs';
 const [oldApk, newApk, bankDir, out, ...only] = process.argv.slice(2);
 if (!out) throw new Error('usage: ANDROID_SERIAL=emulator-5554 node e2e-android/update.mjs OLD.apk NEW.apk BANK OUT [next-up|set]');
 const phone = openDevice(out), bank = openBank(bankDir), app = openApp(phone, { bank });
-const { sh, own, find, tap, touch, screen, shot } = phone;
+const { sh, find, tap, touch, screen, shot } = phone;
 const FOLDER = '/sdcard/Documents/apcy-sync', OTHER = 'c3c3c3c3c3c3c3c3';
 const report = { old: about(oldApk), new: about(newApk), cases: {} };
 function about(apk) { return { sha256: createHash('sha256').update(readFileSync(apk)).digest('hex'), bytes: statSync(apk).size }; }

@@ -43,6 +43,9 @@ export function openApp(phone, { bank = null, serial = process.env.ANDROID_SERIA
   const words = async () => (await nodes()).map(node => node.words).filter(Boolean);
   const has = (all, wanted, kind) => all.find(node => (typeof wanted === 'string' ? node.words === wanted : wanted.test(node.words)) && (!kind || node.kind === kind));
 
+  /** A tab, and not a button of the page with the same word: the lowest of them. */
+  const tab = (all, name) => all.filter(({ words }) => words === name).sort((a, b) => b.box[1] - a.box[1])[0];
+
   /** Which page it is, by what only that page has. */
   function place(all) {
     if (!all.length) return 'elsewhere';
@@ -67,6 +70,7 @@ export function openApp(phone, { bank = null, serial = process.env.ANDROID_SERIA
 
   /** Scrolls the page until a node with those words is clear of the bars, and gives it. */
   async function reveal(wanted, { kind, turns = 12 } = {}) {
+    origin = null;
     let before = '';
     for (let left = turns, way = 1; left; left -= 1) {
       const all = await nodes(), [, , width, height] = all[0].box;
@@ -86,6 +90,8 @@ export function openApp(phone, { bank = null, serial = process.env.ANDROID_SERIA
 
   /** To a tab, to Settings or to Sync, from anywhere but the first run. */
   async function go(name) {
+    // The document may still hold a question under a native page.
+    origin = null;
     for (let left = 12; left; left -= 1) {
       const all = await nodes(), here = place(all);
       if (here === name) return all;
@@ -94,7 +100,7 @@ export function openApp(phone, { bank = null, serial = process.env.ANDROID_SERIA
       if (here === 'nothing yet' || here === 'elsewhere') { if (here === 'elsewhere' && phone.front() !== PACKAGE) phone.launch(); await sleep(500); continue; }
       if (here === 'Settings' && name === 'Sync') { await press('Sync'); continue; }
       const want = name === 'Sync' || name === 'Settings' ? 'Settings' : name;
-      if (TABS.includes(here)) phone.touch(has(all, want === 'Settings' && here !== 'Practice' ? 'Practice' : want));
+      if (TABS.includes(here)) phone.touch(want === 'Settings' && here === 'Practice' ? has(all, want) : tab(all, want === 'Settings' ? 'Practice' : want));
       else phone.key('BACK');
       await sleep(700);
     }
@@ -121,13 +127,13 @@ export function openApp(phone, { bank = null, serial = process.env.ANDROID_SERIA
   /** The part of the screen where a finger reaches the document. */
   const view = () => { screen ??= size(); return { top: 330, bottom: screen.height - 90, ...screen }; };
 
-  /** Touches the part of the document that `of` finds in what `look` gives, after scrolling to it. */
-  async function touch(of) {
+  /** Touches the part of the document that `of` finds in what `look` gives, after scrolling to it. `then`: a command for the moment the finger is up. */
+  async function touch(of, then = '') {
     for (let left = 14; left; left -= 1) {
       const seen = await look(), box = seen && of(seen);
       if (!box) return false;
       const { top, bottom, height } = view(), [x, y] = middle(box);
-      if (y > top && y < bottom) { sh(`input tap ${x} ${y}`); return true; }
+      if (y > top && y < bottom) { sh(`input tap ${x} ${y}${then && `; ${then}`}`); return true; }
       await scroll(Math.max(-0.45, Math.min(0.45, y / height - 0.5)));
     }
     throw new Error('a part of the question did not come into view');
@@ -194,9 +200,9 @@ export function openApp(phone, { bank = null, serial = process.env.ANDROID_SERIA
     return entry;
   }
   /** Checks what is entered: a second tap on the chosen answer, or the button beside the field. */
-  async function check() {
+  async function check(then) {
     const seen = await look();
-    if (seen.options.length) { await sleep(SETTLED); await touch(({ options }) => options.find(({ chosen }) => chosen)?.box); } else await touch(now => now.check);
+    if (seen.options.length) { await sleep(SETTLED); await touch(({ options }) => options.find(({ chosen }) => chosen)?.box, then); } else await touch(now => now.check, then);
   }
   let menu = null;
   /** "I don't know", in the menu of the question's page. */
@@ -287,7 +293,7 @@ export function openApp(phone, { bank = null, serial = process.env.ANDROID_SERIA
   }
 
   return {
-    evaluate, nodes, words, draft, place, at, until, reveal, press, go, look, toQuestion, goOn, enter, check, pass, verdict, answer, firstRun, length, chooseFolder, skills, close: drop,
+    evaluate, nodes, words, draft, place, at, until, reveal, press, go, look, touch, toQuestion, goOn, enter, check, pass, verdict, answer, firstRun, length, chooseFolder, skills, close: drop,
     /** After the app was closed or the screen turned: nothing that was measured holds. */
     forget() { drop(); screen = null; menu = null; },
   };

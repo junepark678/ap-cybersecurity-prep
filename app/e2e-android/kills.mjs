@@ -91,13 +91,13 @@ const YEAR = {
   'flagged questions': settings('Flagged questions'),
   'question packs': settings('Question packs'),
   'reset progress': settings('Reset progress'),
-  licences: settings('Licences'),
+  licenses: settings('Licenses'),
   'a question': () => question(),
   'a question of a set': () => question(10),
   'a question, an answer chosen': entered,
   'a verdict': async () => { await question(); await app.answer('wrong'); await sleep(800); },
-  // With Next up as the length a session gives way to it once the app was closed, and waits on the page of its skill.
-  'a focus session': async () => { await app.length(10); await skill(); await tap('Focus'); await tap(/^15 min$|^Continue$/); await find('Key idea'); },
+  // With Next up as the length, whose own question waits meanwhile.
+  'a focus session': async () => { await app.length('Next up'); await skill(); await tap('Focus'); await tap(/^15 min$|^Continue$/); await find('Key idea'); },
 };
 
 const report = {};

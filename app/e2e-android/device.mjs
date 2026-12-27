@@ -66,12 +66,18 @@ export function openDevice(out, serial = process.env.ANDROID_SERIAL) {
       sh(`su 0 sh -c 'rm -rf ${base}/trainer; cp -r ${there}/trainer ${base}/ && chown -R ${owner}:${owner} ${base}/trainer && chmod -R u=rwX,go= ${base}/trainer && restorecon -RF ${base}/trainer'; rm -rf ${there}`);
     } finally { rmSync(held, { recursive: true, force: true }); }
   }
+  /** One file of the shared storage, whole at once. */
+  function putFile(path, text) {
+    const held = mkdtempSync(join(tmpdir(), 'apcy-file-')), there = '/sdcard/Download/apcy-file';
+    writeFileSync(join(held, 'file'), text);
+    try { adb(['push', join(held, 'file'), there]); sh(`mkdir -p ${dirname(path)}; mv ${there} ${path}`); } finally { rmSync(held, { recursive: true, force: true }); }
+  }
   /** Every private file of the record, by path below the private folder. */
   const recordFiles = () => new Map(own('find trainer -type f').split('\n').filter(Boolean).sort().map(path => [path, own(`cat ${path}`)]));
   const versionOf = () => { const text = sh(`dumpsys package ${PACKAGE}`); return { name: /versionName=(\S+)/.exec(text)?.[1], code: Number(/versionCode=(\d+)/.exec(text)?.[1]) }; };
 
   return {
-    adb, sh, own, putRecord, recordFiles, versionOf, screen, find, touch, tap,
+    adb, sh, own, putRecord, putFile, recordFiles, versionOf, screen, find, touch, tap,
     key: name => sh(`input keyevent KEYCODE_${name}`),
     /** The picture is of the whole screen, with the system's bars. */
     async shot(name) {
