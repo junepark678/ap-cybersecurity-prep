@@ -4,6 +4,7 @@
  {"type": "look", "dark": true, "colors": {"primary": "#ffb5a0", "surface": "#1a110f"}, "insets": {"top": 0, "right": 0, "bottom": 24, "left": 0}},
  {"type": "length", "length": 10},
  {"type": "start"},
+ {"type": "start-in", "program": "sat-math"},
  {"type": "retry"},
  {"type": "practise", "program": null, "skills": ["sat-rw-boundaries", "sat-rw-transitions"]},
  {"type": "practise", "program": "sat-math", "skills": []},

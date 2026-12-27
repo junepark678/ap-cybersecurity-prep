@@ -4,11 +4,10 @@ import { isNew, listed, messages, placementLength, readHistory, type Review, typ
 import { fill } from '../../text/trainer';
 import { unitNames } from '../../text/trainer-choose';
 import { syncText } from '../../text/trainer-sync';
-import { programsWithQuestions } from '../../trainer/picker';
 import { PLACEMENT_QUESTIONS } from '../../trainer/placement';
 import type { Program, SetPlan, TrainerIndex } from '../../trainer/types';
 import type { Join, LevelPart, OnboardingPart } from './contract';
-import { programRef, programsInUse, type Learner } from './parts';
+import { programRef, programsHere, programsInUse, type Learner } from './parts';
 
 /** Nothing was answered yet, here or elsewhere, and no goals have come from another device, `dev` being this one. */
 export const isFresh = ({ lines, state }: Learner, dev: string): boolean =>
@@ -48,7 +47,7 @@ export function joinPart(sync: Pick<SyncSetup, 'view' | 'platform' | 'log'>, now
 
 export function onboardingPart({ index, now }: Learner, sync: SyncSetup | null, beginning = false): OnboardingPart {
   return {
-    programs: programsWithQuestions(index).map(id => ({ ...programRef(id), questions: placementLength(index, id) })),
+    programs: programsHere(index).map(id => ({ ...programRef(id), questions: placementLength(index, id) })),
     placement: PLACEMENT_QUESTIONS, beginning, join: sync && joinPart(sync, now),
   };
 }
@@ -60,7 +59,7 @@ export function levelPart({ index, lines }: Learner): LevelPart | null {
   const last = placementSet(lines);
   if (!last) return null;
   const given = readHistory(lines, index, last).answers.filter(({ answer, repeated, voided }) => answer?.set === last && !repeated && !voided);
-  const programs = programsWithQuestions(index).map(program => ({ ...programRef(program), units: unitsOf(index, program, given) })).filter(({ units }) => units.length);
+  const programs = programsHere(index).map(program => ({ ...programRef(program), units: unitsOf(index, program, given) })).filter(({ units }) => units.length);
   return programs.length ? { programs } : null;
 }
 

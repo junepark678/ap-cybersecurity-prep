@@ -842,25 +842,6 @@ test('the number box says what to give for a decimal that does not end, as its k
   }
 });
 
-test('a set that the phone closed with nothing left to ask opens at its end, not at Start', async ({ page, appUrl }) => {
-  await page.clock.install();
-  await page.goto(new URL('gallery-trainer.html', appUrl).href);
-  await page.getByRole('button', { name: /^Start 5 minutes/ }).click();
-  for (const n of [1, 2, 3]) {
-    await expect(heading(page, n)).toBeVisible();
-    await expect(button(page, setText.dontKnow)).toBeEnabled();
-    await page.clock.fastForward(110_000);
-    await button(page, setText.dontKnow).click();
-    await expect(next(page)).toHaveText(n < 3 ? setText.next : setText.finish);
-    await settle(page);
-    if (n < 3) await next(page).click();
-  }
-  await page.addInitScript(() => { window.TrainerPhone = { inSet: () => true, at: () => {}, ready: () => {}, leave: () => {} }; });
-  await page.reload();
-  await expect(page.getByRole('heading', { name: fill(skillsText.result, { right: 0, count: 3 }) })).toBeFocused();
-  expect(await records(page, 'set_end')).toEqual([expect.objectContaining({ reason: 'time' })]);
-});
-
 test('the built page asks a question, keeps the answer over a reload and stays within the policy', async ({ page, appUrl }) => {
   const violations = await recordCspViolations(page);
   await page.goto(new URL('gallery-trainer.html', appUrl).href);

@@ -55,7 +55,7 @@ afterEach(() => { vi.restoreAllMocks(); });
 describe('the first run', () => {
   it('asks for programs and says how many questions each has', async () => {
     const { parts } = await start();
-    expect(parts.onboarding!.programs.map(({ id }) => id)).toEqual(['cy', 'bc', 'sat-rw', 'sat-math']);
+    expect(parts.onboarding!.programs.map(({ id }) => id)).toEqual(['sat-rw', 'sat-math', 'bc', 'cy']);
     expect(parts.onboarding!.join).toMatchObject({ state: 'off' });
   });
 
@@ -143,7 +143,7 @@ describe('finding the level', () => {
     phone.at('level');
     await vi.waitFor(() => { expect(phone.parts.level).toBeTruthy(); });
     const { programs } = phone.parts.level!;
-    expect(programs.map(({ id }) => id)).toEqual(['cy', 'bc', 'sat-rw', 'sat-math']);
+    expect(programs.map(({ id }) => id)).toEqual(['sat-rw', 'sat-math', 'bc', 'cy']);
     expect(programs.flatMap(({ units }) => units.flatMap(({ answers }) => answers))).toHaveLength(of);
     phone.send({ type: 'start' });
     phone.at('question');
@@ -172,6 +172,25 @@ describe('finding the level', () => {
     again.send({ type: 'practise', program: 'cy', skills: [] });
     await vi.waitFor(() => { expect(again.parts.practice).toMatchObject({ open: false, next: { program: { id: 'cy' } } }); });
     expect(events(again, 'set_end')).toMatchObject([{ reason: 'left' }]);
+  });
+
+  it('goes on after an answered question that was left, and gives way to a program tapped on Practice', async () => {
+    const phone = await start(), sets = phone.backend.sets!;
+    phone.at('onboarding');
+    phone.send(begin(true, 'cy', 'bc'));
+    await told(phone, 'begun');
+    phone.at('question');
+    await sets.check({ kind: 'choice', given: 'a', ok: true });
+    phone.at('practice');
+    phone.at('question');
+    phone.send({ type: 'start' });
+    await vi.waitFor(() => { expect(phone.parts.question?.count?.n).toBe(2); });
+    phone.at('practice');
+    phone.at('question');
+    phone.send({ type: 'start-in', program: 'bc' });
+    await vi.waitFor(() => { expect(phone.parts.question).toMatchObject({ count: null, skill: { id: expect.stringMatching(/^bc-/) as unknown } }); });
+    expect(events(phone, 'set_end')).toMatchObject([{ reason: 'left' }]);
+    expect(phone.signals.map(({ type }) => type)).not.toContain('leave');
   });
 
   it('begins again for one program from Settings', async () => {

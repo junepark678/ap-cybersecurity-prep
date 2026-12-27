@@ -6,6 +6,7 @@
  {"type": "leave"},
  {"type": "begun"},
  {"type": "placed"},
+ {"type": "ended"},
  {"type": "fault", "kind": "open"},
  {"type": "fault", "kind": "start"},
  {"type": "fault", "kind": "save"}

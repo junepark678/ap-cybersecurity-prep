@@ -8,11 +8,13 @@ import { afterAll, beforeAll, expect, it } from 'vitest';
 import { DEVICE, NOW } from '../../testing/trainer-learners';
 import { lineWriter, syntheticLog } from '../../testing/trainer-log';
 import { foldLearner } from '../../trainer/model';
-import type { TrainerIndex } from '../../trainer/types';
+import type { SetView } from '../../trainer/set';
+import type { AnswerEvent, TrainerIndex } from '../../trainer/types';
 import { CONTRACT_VERSION, FLAG_REASONS, LENGTHS, PAGES, PARTS, readIntent, type Intent, type Signal, type Snapshot } from './contract';
 import { minutesOf } from './host';
 import { levelPart, onboardingPart } from './first-run';
 import { practicePart, progressPart, questionPart, settingsPart, skillPart, skillsPart, type Learner } from './parts';
+import { summaryPart } from './summary';
 
 const fixture = (name: string) => resolve(import.meta.dirname, 'fixtures', name);
 const read = (name: string): unknown => JSON.parse(readFileSync(fixture(name), 'utf8'));
@@ -41,6 +43,13 @@ function placed(): Learner {
   return { ...known, lines };
 }
 
+/** The end of a made-up set of three answers on one skill, the last of them in the learner's lines. */
+function ended({ lines }: Learner, skill: string): Extract<SetView, { phase: 'ended' }> {
+  const last = lines.filter(({ type, raw }) => type === 'answer' && raw.includes(`"${skill}"`)).map(({ raw }) => JSON.parse(raw) as AnswerEvent).pop()!;
+  const answers = [true, false, true].map((ok, k) => ({ item: `${last.item}-${k}`, skill, d: last.d, ok, why: last.why }));
+  return { phase: 'ended', plan: { set: last.set, mode: 'quick', minutes: 5, program: null, skills: [] }, reason: 'time', answers, ms: 300_000, saved: 'saved' };
+}
+
 function snapshot(): Snapshot {
   const known = learner(), { state } = known;
   // The weakest skill that this bank has a question for.
@@ -49,8 +58,9 @@ function snapshot(): Snapshot {
   return {
     v: CONTRACT_VERSION,
     parts: {
-      practice: practicePart(known, { next: met, open: false, length: 0 }),
+      practice: practicePart(known, { next: met, open: false, length: 0, choice: { program: 'sat-rw', skills: [] } }),
       question: questionPart(known, { pick: { item: item.id, rev: 1, skill: met, why: 'weak' }, canPass: true, canFlag: true, unsaved: false, count: { n: 3, of: 12 } }),
+      summary: summaryPart(known, foldLearner, ended(known, met)),
       skills: skillsPart(known, { program: null, skills: [met] }),
       skill: skillPart(known, met),
       progress: progressPart(known),
@@ -71,7 +81,11 @@ it('sends the snapshot of the fixture, every part of it', () => {
 });
 
 it('fills the parts with what a page shows', () => {
-  const { practice, skills, progress, settings, skill } = snapshot().parts;
+  const { practice, skills, progress, settings, skill, summary } = snapshot().parts;
+  expect(practice!.choice).toEqual({ program: { id: 'sat-rw', title: 'Reading and Writing' }, skills: 0 });
+  expect(practice!.programs.map(({ title }) => title), 'the programs in the order of the phone').toEqual(['Reading and Writing', 'Math', 'Calculus BC', 'Cybersecurity']);
+  expect(skills!.units.map(({ program }) => program).filter((program, k, all) => program !== all[k - 1])).toEqual(['sat-rw', 'sat-math', 'bc', 'cy']);
+  expect(summary).toMatchObject({ answers: 3, right: 2, skills: [{ id: skill!.id, band: skill!.band }] });
   expect(practice!.week).toHaveLength(7);
   expect(practice!.week[practice!.weekday]).toBe(practice!.today.answers > 0);
   expect(practice!.programs.map(({ id }) => id)).toEqual(settings!.programs.filter(({ on }) => on).map(({ id }) => id));
@@ -93,7 +107,7 @@ it('keeps to a length the phone offers', () => {
 
 it('reads every intent as the phone writes it', () => {
   const written = read('intents.json') as Intent[];
-  expect(new Set(written.map(({ type }) => type))).toEqual(new Set(['at', 'look', 'length', 'start', 'retry', 'practise', 'pass', 'flag', 'program', 'exam', 'placement', 'folder', 'begin']));
+  expect(new Set(written.map(({ type }) => type))).toEqual(new Set(['at', 'look', 'length', 'start', 'start-in', 'retry', 'practise', 'pass', 'flag', 'program', 'exam', 'placement', 'folder', 'begin']));
   for (const intent of written) expect(readIntent(JSON.stringify(intent))).toEqual(intent);
 });
 
@@ -102,7 +116,7 @@ it.each([
   '{"type":"at","page":"home","skill":null,"serial":1}', '{"type":"at","page":"skill","skill":7,"serial":1}', '{"type":"at","page":"skill","skill":"a","serial":1.5}',
   '{"type":"look","dark":true,"colors":{"primary":"red"},"insets":{"top":0,"right":0,"bottom":0,"left":0}}',
   '{"type":"look","dark":true,"colors":{},"insets":{"top":0,"right":0,"bottom":-1,"left":0}}',
-  '{"type":"length","length":2}', '{"type":"practise","program":"art","skills":[]}', '{"type":"practise","program":null,"skills":[1]}',
+  '{"type":"length","length":2}', '{"type":"start-in","program":null}', '{"type":"practise","program":"art","skills":[]}', '{"type":"practise","program":null,"skills":[1]}',
   '{"type":"flag","reason":"boring","on":true}', '{"type":"program","program":"cy","on":"yes"}', '{"type":"exam","program":"cy","date":"13 March"}',
   '{"type":"placement","program":"art"}', '{"type":"folder","act":"delete"}',
   '{"type":"begin","programs":["cy"],"exams":[{"program":"cy","date":"soon"}],"placement":true}',
@@ -112,7 +126,7 @@ it.each([
 
 it('names in the fixtures every signal the engine sends', () => {
   const sent = read('signals.json') as Signal[];
-  expect(new Set(sent.map(({ type }) => type))).toEqual(new Set(['haptic', 'drawn', 'leave', 'begun', 'placed', 'fault']));
+  expect(new Set(sent.map(({ type }) => type))).toEqual(new Set(['haptic', 'drawn', 'leave', 'begun', 'placed', 'ended', 'fault']));
   expect(sent.flatMap(signal => signal.type === 'haptic' ? [signal.kind] : [])).toEqual(['choose', 'right', 'wrong']);
   expect(sent.flatMap(signal => signal.type === 'fault' ? [signal.kind] : [])).toEqual(['open', 'start', 'save']);
 });

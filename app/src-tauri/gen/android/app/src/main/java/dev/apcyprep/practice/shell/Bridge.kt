@@ -23,6 +23,7 @@ import kotlinx.serialization.json.jsonPrimitive
 class Parts {
   var practice by mutableStateOf<PracticePart?>(null)
   var question by mutableStateOf<QuestionPart?>(null)
+  var summary by mutableStateOf<SummaryPart?>(null)
   var skills by mutableStateOf<SkillsPart?>(null)
   var skill by mutableStateOf<SkillPart?>(null)
   var progress by mutableStateOf<ProgressPart?>(null)
@@ -50,6 +51,7 @@ class Parts {
     }
     read("practice", PracticePart.serializer()) { practice = it }
     read("question", QuestionPart.serializer()) { question = it }
+    read("summary", SummaryPart.serializer()) { summary = it }
     read("skills", SkillsPart.serializer()) { skills = it }
     read("skill", SkillPart.serializer()) { skill = it }
     read("progress", ProgressPart.serializer()) { progress = it }

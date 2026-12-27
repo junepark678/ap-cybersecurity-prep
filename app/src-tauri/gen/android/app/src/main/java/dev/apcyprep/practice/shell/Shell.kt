@@ -173,6 +173,7 @@ class Shell(private val context: Context, saved: Bundle?, private val onDrawn: (
       Signal.Leave -> if (nav.top.document) nav.back()
       Signal.Begun -> if (nav.top == Place.Onboarding) nav.replace(Place.Question, under = listOf(Place.Practice))
       Signal.Placed -> if (nav.top == Place.Question) nav.replace(Place.Level)
+      Signal.Ended -> if (nav.top == Place.Question) nav.replace(Place.Summary)
       is Signal.Fault -> scope.launch {
         val words = context.getString(when (signal.kind) { "open" -> R.string.open_failed; "save" -> R.string.save_failed; else -> R.string.start_failed })
         if (snackbars.showSnackbar(words, context.getString(R.string.try_again), duration = SnackbarDuration.Long) == SnackbarResult.ActionPerformed) send(Intent.Retry)

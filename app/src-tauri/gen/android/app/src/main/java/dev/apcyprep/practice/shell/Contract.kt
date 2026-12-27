@@ -44,7 +44,12 @@ data class PracticePart(
   val week: List<Boolean>,
   val weekday: Int,
   val programs: List<Due>,
+  val choice: Choice? = null,
 ) {
+  /** What is practised where that is not everything: one program, or so many skills. */
+  @Serializable
+  data class Choice(val program: ProgramRef?, val skills: Int)
+
   @Serializable
   data class Next(val id: String, val title: String, val band: Band, val program: ProgramRef)
 
@@ -67,6 +72,13 @@ data class QuestionPart(
 ) {
   @Serializable
   data class Count(val n: Int, val of: Int)
+}
+
+@Serializable
+data class SummaryPart(val answers: Int, val right: Int, val skills: List<Skill>) {
+  /** `band` after the set, `before` it. */
+  @Serializable
+  data class Skill(val id: String, val title: String, val band: Band, val before: Band)
 }
 
 @Serializable
@@ -172,6 +184,11 @@ sealed interface Signal {
   @SerialName("placed")
   data object Placed : Signal
 
+  /** The set on the question page is over, and `summary` says what it came to. */
+  @Serializable
+  @SerialName("ended")
+  data object Ended : Signal
+
   /** What a tap could not do: `open` the learner's record, `start` a set, `save` an answer. */
   @Serializable
   @SerialName("fault")
@@ -200,6 +217,11 @@ sealed interface Intent {
   @Serializable
   @SerialName("start")
   data object Start : Intent
+
+  /** A program's launcher shortcut. */
+  @Serializable
+  @SerialName("start-in")
+  data class StartIn(val program: String) : Intent
 
   /** "Try again", after a fault. */
   @Serializable

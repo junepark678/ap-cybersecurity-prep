@@ -1,13 +1,16 @@
 package dev.apcyprep.practice.question
 
+import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.padding
+import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -27,7 +30,7 @@ import dev.apcyprep.practice.ui.Icons
 /**
  * The question: the skill's name in the bar, and the document under it, which holds the question, its answers with
  * Check inside the chosen one, the verdict, the explanation and Next. What is not an answer is in the menu. Reads
- * `parts.question`. The document is src/shell/phone/Question.tsx.
+ * `parts.question`. The document is src/shell/phone/Question.tsx. A set that ends here gives way to `SummaryPage`.
  */
 @Composable
 fun QuestionPage(shell: Shell) {
@@ -35,10 +38,26 @@ fun QuestionPage(shell: Shell) {
   // The name stays while one question gives way to the next, or to the page before.
   var title by remember { mutableStateOf("") }
   if (part != null) title = part.skill.title
-  DocumentPage(shell, title, actions = {
+  // Back from an answer that is not saved asks first: the arrow, the button and the gesture alike.
+  val unsaved = part?.unsaved == true
+  var asking by remember { mutableStateOf(false) }
+  BackHandler(enabled = unsaved) { asking = true }
+  DocumentPage(shell, title, onBack = { if (unsaved) asking = true else shell.nav.back() }, actions = {
     part?.count?.let { Text(stringResource(R.string.count, it.n, it.of), Modifier.padding(start = 8.dp), style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.onSurfaceVariant) }
     if (part != null) Menu(shell, part)
   })
+  if (asking) AlertDialog(
+    onDismissRequest = { asking = false },
+    title = { Text(stringResource(R.string.leave_unsaved)) },
+    text = { Text(stringResource(R.string.unsaved)) },
+    confirmButton = { TextButton(onClick = { asking = false }) { Text(stringResource(R.string.stay)) } },
+    dismissButton = {
+      TextButton(onClick = {
+        asking = false
+        shell.nav.back()
+      }) { Text(stringResource(R.string.leave)) }
+    },
+  )
 }
 
 @Composable

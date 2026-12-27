@@ -53,6 +53,13 @@ sealed interface Place {
     override val document get() = true
   }
 
+  /** What the set that has just ended came to. */
+  @Serializable
+  @SerialName("summary")
+  data object Summary : Place {
+    override val page get() = "summary"
+  }
+
   @Serializable
   @SerialName("skill")
   data class Skill(val id: String) : Place {
