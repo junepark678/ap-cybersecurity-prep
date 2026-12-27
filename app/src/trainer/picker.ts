@@ -206,7 +206,8 @@ export function nextPick(
   };
 
   if (plan.mode === 'placement') {
-    const turn = plan.program && placementTurn(state, index, plan.program, done, available);
+    const programs = plan.program ? [plan.program] : programsWithQuestions(index).filter(program => state.prefs.programs[program].on);
+    const turn = programs.length ? placementTurn(state, index, programs, done, available) : null;
     return turn ? pick(turn.skill, turn.level, 'placement') : null;
   }
 

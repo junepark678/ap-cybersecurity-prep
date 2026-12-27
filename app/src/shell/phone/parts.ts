@@ -3,19 +3,19 @@
 // calls them and sends what changed.
 import { programNames } from '../../text/trainer';
 import {
-  choosable, chosenSkills, hasQuestions, inSeconds, isoDay, middleOf, midnight, outlook, placementLength, readHistory, shiftDay, TEST_SECONDS,
+  choosable, chosenSkills, hasQuestions, inSeconds, isoDay, middleOf, midnight, outlook, readHistory, shiftDay, TEST_SECONDS,
   type Choice, type SyncView,
 } from '../../screens/trainer';
 import { programsWithQuestions } from '../../trainer/picker';
 import type { AnswerEvent, LearnerState, Line, Pick, Program, TrainerIndex } from '../../trainer/types';
 import type {
-  Length, OnboardingPart, PracticePart, ProgramRef, ProgressPart, ProgressView, QuestionPart, SettingsPart, SkillPart, SkillRef, SkillsPart
+  Length, PracticePart, ProgramRef, ProgressPart, ProgressView, QuestionPart, SettingsPart, SkillPart, SkillRef, SkillsPart
 } from './contract';
 
 /** The learner as the parts read them: the questions, the log's lines folded, and the time. */
 export interface Learner { index: TrainerIndex; state: LearnerState; lines: readonly Line[]; now: number }
 
-const programRef = (id: Program): ProgramRef => ({ id, title: programNames[id] });
+export const programRef = (id: Program): ProgramRef => ({ id, title: programNames[id] });
 /** The programs that have questions and are switched on. */
 export const programsInUse = ({ index, state }: Learner): Program[] => programsWithQuestions(index).filter(id => state.prefs.programs[id].on);
 
@@ -49,11 +49,11 @@ export function practicePart(learner: Learner, { next, open, length }: { next: s
   };
 }
 
-export function questionPart(learner: Learner, { pick, canPass, canFlag, unsaved }: { pick: Pick; canPass: boolean; canFlag: boolean; unsaved: boolean }): QuestionPart {
+export function questionPart(learner: Learner, { pick, canPass, canFlag, unsaved, count = null }: { pick: Pick; canPass: boolean; canFlag: boolean; unsaved: boolean; count?: QuestionPart['count'] }): QuestionPart {
   const { index, state } = learner;
   return {
     skill: skillRef(learner, pick.skill), canPass, canFlag, flagged: state.flagged.has(pick.item),
-    sheet: index.sheets.some(sheet => sheet.skill === pick.skill), unsaved,
+    sheet: index.sheets.some(sheet => sheet.skill === pick.skill), unsaved, count,
   };
 }
 
@@ -119,9 +119,4 @@ export function settingsPart({ index, state }: Learner, sync: SyncView | null, v
     sync: { state: sync?.review ? 'review' : folder === 'off' ? 'off' : sync?.pass?.error ? 'fault' : 'on', at: sync?.pass?.passedAt ?? null },
     version,
   };
-}
-
-export function onboardingPart({ index }: Learner): OnboardingPart {
-  const programs = programsWithQuestions(index);
-  return { programs: programs.map(programRef), placement: Math.max(...programs.map(program => placementLength(index, program))) };
 }

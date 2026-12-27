@@ -187,7 +187,7 @@ describe('a set', () => {
     const { open, of } = device();
     const set = open();
     await set.start(quick);
-    expect(await set.start({ ...quick, mode: 'placement' })).toBe(false);
+    expect(await set.start({ ...quick, mode: 'skill', skills: ['none'] })).toBe(false);
     expect([of('set_start').length, of('set_end').length]).toEqual([1, 0]);
   });
 

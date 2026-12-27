@@ -5,13 +5,14 @@ import { readFileSync, writeFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { runInNewContext } from 'node:vm';
 import { afterAll, beforeAll, expect, it } from 'vitest';
-import { NOW } from '../../testing/trainer-learners';
-import { syntheticLog } from '../../testing/trainer-log';
+import { DEVICE, NOW } from '../../testing/trainer-learners';
+import { lineWriter, syntheticLog } from '../../testing/trainer-log';
 import { foldLearner } from '../../trainer/model';
 import type { TrainerIndex } from '../../trainer/types';
 import { CONTRACT_VERSION, FLAG_REASONS, LENGTHS, PAGES, PARTS, readIntent, type Intent, type Signal, type Snapshot } from './contract';
 import { minutesOf } from './host';
-import { onboardingPart, practicePart, progressPart, questionPart, settingsPart, skillPart, skillsPart, type Learner } from './parts';
+import { levelPart, onboardingPart } from './first-run';
+import { practicePart, progressPart, questionPart, settingsPart, skillPart, skillsPart, type Learner } from './parts';
 
 const fixture = (name: string) => resolve(import.meta.dirname, 'fixtures', name);
 const read = (name: string): unknown => JSON.parse(readFileSync(fixture(name), 'utf8'));
@@ -31,6 +32,15 @@ function learner(): Learner {
   return { index, state: foldLearner(lines, index), lines, now: NOW };
 }
 
+/** The same learner after a set that found the level. */
+function placed(): Learner {
+  const known = learner(), set = 'f'.repeat(32), write = lineWriter(1_000_000);
+  const units = [...new Map(index.skills.filter(({ id }) => index.pools[id]?.length).map(skill => [skill.group, skill])).values()];
+  const lines = [...known.lines, write(DEVICE, { type: 'set_start', t: NOW, set, mode: 'placement', minutes: 5, program: null, skills: [] }),
+    ...units.map(({ id }, k) => write(DEVICE, { type: 'answer', t: NOW + k, set, n: k + 1, item: index.pools[id][0].id, rev: 1, skill: id, d: 'm', kind: 'choice', given: 'a', ok: k % 3 !== 1, ms: 1000, why: 'placement' }))];
+  return { ...known, lines };
+}
+
 function snapshot(): Snapshot {
   const known = learner(), { state } = known;
   // The weakest skill that this bank has a question for.
@@ -40,12 +50,13 @@ function snapshot(): Snapshot {
     v: CONTRACT_VERSION,
     parts: {
       practice: practicePart(known, { next: met, open: false, length: 0 }),
-      question: questionPart(known, { pick: { item: item.id, rev: 1, skill: met, why: 'weak' }, canPass: true, canFlag: true, unsaved: false }),
+      question: questionPart(known, { pick: { item: item.id, rev: 1, skill: met, why: 'weak' }, canPass: true, canFlag: true, unsaved: false, count: { n: 3, of: 12 } }),
       skills: skillsPart(known, { program: null, skills: [met] }),
       skill: skillPart(known, met),
       progress: progressPart(known),
       settings: settingsPart(known, null, '0.1.0'),
-      onboarding: onboardingPart(known),
+      onboarding: { ...onboardingPart(known, null), join: { state: 'holds', devices: [{ name: 'desk', answers: 512 }], title: null, words: null } },
+      level: levelPart(placed()),
       document: { serial: 4 },
     },
   };
@@ -82,7 +93,7 @@ it('keeps to a length the phone offers', () => {
 
 it('reads every intent as the phone writes it', () => {
   const written = read('intents.json') as Intent[];
-  expect(new Set(written.map(({ type }) => type))).toEqual(new Set(['at', 'look', 'length', 'start', 'retry', 'practise', 'pass', 'flag', 'program', 'exam', 'begin']));
+  expect(new Set(written.map(({ type }) => type))).toEqual(new Set(['at', 'look', 'length', 'start', 'retry', 'practise', 'pass', 'flag', 'program', 'exam', 'placement', 'folder', 'begin']));
   for (const intent of written) expect(readIntent(JSON.stringify(intent))).toEqual(intent);
 });
 
@@ -93,6 +104,7 @@ it.each([
   '{"type":"look","dark":true,"colors":{},"insets":{"top":0,"right":0,"bottom":-1,"left":0}}',
   '{"type":"length","length":2}', '{"type":"practise","program":"art","skills":[]}', '{"type":"practise","program":null,"skills":[1]}',
   '{"type":"flag","reason":"boring","on":true}', '{"type":"program","program":"cy","on":"yes"}', '{"type":"exam","program":"cy","date":"13 March"}',
+  '{"type":"placement","program":"art"}', '{"type":"folder","act":"delete"}',
   '{"type":"begin","programs":["cy"],"exams":[{"program":"cy","date":"soon"}],"placement":true}',
 ])('acts on nothing it does not know: %s', message => {
   expect(readIntent(message)).toBeNull();
@@ -100,7 +112,7 @@ it.each([
 
 it('names in the fixtures every signal the engine sends', () => {
   const sent = read('signals.json') as Signal[];
-  expect(new Set(sent.map(({ type }) => type))).toEqual(new Set(['haptic', 'drawn', 'leave', 'fault']));
+  expect(new Set(sent.map(({ type }) => type))).toEqual(new Set(['haptic', 'drawn', 'leave', 'begun', 'placed', 'fault']));
   expect(sent.flatMap(signal => signal.type === 'haptic' ? [signal.kind] : [])).toEqual(['choose', 'right', 'wrong']);
   expect(sent.flatMap(signal => signal.type === 'fault' ? [signal.kind] : [])).toEqual(['open', 'start', 'save']);
 });

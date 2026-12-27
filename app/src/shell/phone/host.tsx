@@ -2,17 +2,19 @@
 // keeps the Trainer running under them, tells them what to show (`contract.ts`), does what they ask, and draws the one
 // thing the web view still shows: the document of a question or a sheet. docs/android-ui.md says how a page uses it.
 import { render } from 'preact';
-import { choiceNote, createItems, emptyWords, isNew, keepChoice, nextSet, type Items } from '../../screens/trainer';
-import type { NewPrefs } from '../../trainer/prefs';
+import { choiceNote, createItems, emptyWords, keepChoice, nextSet, type Items } from '../../screens/trainer';
+import { hasPrefs, prefsChange, type NewPrefs } from '../../trainer/prefs';
 import type { Resumable, SetController } from '../../trainer/set';
-import type { LearnerState, TrainerIndex } from '../../trainer/types';
+import type { LearnerState, Program, TrainerIndex } from '../../trainer/types';
+import { openPlacement } from '../placement';
 import type { TrainerBackend } from '../trainer-host';
 import { appVersion } from '../version';
 import {
   CONTRACT_VERSION, LENGTHS, PARTS, readIntent,
   type Intent, type Length, type Look, type Parts, type PhonePage, type PhoneShell, type QuestionPart, type Signal, type Snapshot,
 } from './contract';
-import { onboardingPart, practicePart, progressPart, questionPart, settingsPart, skillPart, skillRef, skillsPart, type Learner } from './parts';
+import { isFresh, levelPart, onboardingPart, placementOf } from './first-run';
+import { practicePart, progressPart, questionPart, settingsPart, skillPart, skillRef, skillsPart, type Learner } from './parts';
 import { QuestionDocument, type Shown } from './Question';
 import './phone.css';
 
@@ -52,6 +54,13 @@ export function mountPhone(element: HTMLElement, shell: PhoneShell, open: () => 
   /** "Try again" does this. */
   let again: (() => void) | null = null;
   let starting = false;
+  /**
+   * The question page shows the set that finds the level, whatever the length on Practice. It ends by its questions, and
+   * its last one stays there until the learner has gone on from the page of what was found.
+   */
+  let placing = false;
+  /** The first run is being ended: its page stays until the question is there. */
+  let beginning = false;
   let toldDrawn = false;
   let queued = false;
   /** Where the question stood when a sheet took its place. */
@@ -76,8 +85,17 @@ export function mountPhone(element: HTMLElement, shell: PhoneShell, open: () => 
     return { index, state: folded.state, lines: backend.log.lines(), now: backend.clock() };
   }
   const nextOn = (): boolean => !!backend?.next?.device.on();
-  /** The set that the question page drives: Next up's, or a set of so many minutes. */
-  const running = (): SetController | null => backend && (nextOn() ? backend.next!.up.sets : backend.sets);
+  /** The question page asks one question after another, with no set to see. */
+  const asksNext = (): boolean => nextOn() && !placing;
+  /** The set that the question page drives: Next up's, or a set of so many minutes or questions. */
+  const running = (): SetController | null => backend && (asksNext() ? backend.next!.up.sets : backend.sets);
+  /** The question of that set, while it goes on. */
+  function levelNow() {
+    const view = placing ? backend!.sets!.view() : null;
+    return view?.phase === 'question' || view?.phase === 'checked' ? view : null;
+  }
+  /** The learner has not begun: nothing was answered, and no question waits that was only looked at. */
+  const isNewcomer = (known: Learner): boolean => isFresh(known, backend!.log.dev) && !(nextOn() && backend!.next!.up.waiting());
   const choiceOf = ({ state, index, lines }: Learner) => nextSet(state, index, lines, backend!.choice ?? OWN_NOTE, { minutes: minutesOf(state) });
   /** The set left open that Start goes on with. A focus session has no page here: a new set takes its place. */
   const openSet = (): Resumable | null => !nextOn() && resumable && resumable.plan.mode !== 'focus' ? resumable : null;
@@ -86,6 +104,8 @@ export function mountPhone(element: HTMLElement, shell: PhoneShell, open: () => 
   function nextSkill(known: Learner): string | null {
     const { sets, next } = backend!;
     if (!sets) return null;
+    const level = levelNow();
+    if (level) return level.pick.skill;
     if (nextOn()) {
       const view = next!.up.sets.view();
       if (view.phase === 'question' || view.phase === 'checked') return view.pick.skill;
@@ -101,9 +121,10 @@ export function mountPhone(element: HTMLElement, shell: PhoneShell, open: () => 
     if (view?.phase === 'question' || view?.phase === 'checked') return questionPart(known, {
       pick: view.pick, canPass: view.phase === 'question' && !!shown?.loaded, canFlag: !!shown?.loaded,
       unsaved: view.phase === 'checked' && view.saved === 'failed',
+      count: view.plan.mode === 'placement' ? { n: view.n, of: Math.max(view.n, placementOf(known, view.plan.program)) } : null,
     });
     if (view?.phase !== 'reading') return null;
-    return { skill: skillRef(known, view.skill), canPass: false, canFlag: false, flagged: false, sheet: known.index.sheets.some(sheet => sheet.skill === view.skill), unsaved: false };
+    return { skill: skillRef(known, view.skill), canPass: false, canFlag: false, flagged: false, sheet: known.index.sheets.some(sheet => sheet.skill === view.skill), unsaved: false, count: null };
   }
 
   // ---- What the phone is told -------------------------------------------------------------------------------------------
@@ -113,14 +134,15 @@ export function mountPhone(element: HTMLElement, shell: PhoneShell, open: () => 
     const known = learner();
     if (!known) return {};
     const parts: Sent = {
-      onboarding: isNew(known.lines, known.state) ? onboardingPart(known) : null,
+      onboarding: beginning || isNewcomer(known) ? onboardingPart(known, backend!.sync ?? null) : null,
       question: questionNow(known),
     };
-    if (ready) parts.practice = practicePart(known, { next: nextSkill(known), open: !!openSet(), length: nextOn() ? 0 : minutesOf(known.state) });
+    if (ready) parts.practice = practicePart(known, { next: nextSkill(known), open: !!levelNow() || !!openSet(), length: nextOn() ? 0 : minutesOf(known.state) });
     if (at.page === 'skills' || at.page === 'skill') parts.skills = skillsPart(known, choiceOf(known));
     if (at.page === 'skill' && at.skill) parts.skill = skillPart(known, at.skill);
     if (at.page === 'progress') parts.progress = progressPart(known);
     if (at.page === 'settings') parts.settings = settingsPart(known, backend!.sync?.view() ?? null, appVersion);
+    if (at.page === 'level') parts.level = levelPart(known);
     if (drawnFor === at.serial) parts.document = { serial: at.serial };
     return parts;
   }
@@ -171,8 +193,8 @@ export function mountPhone(element: HTMLElement, shell: PhoneShell, open: () => 
     // The sheet of a skill is its page's author's to draw. Until then the page stands empty.
     if (at.page === 'skill') return render(<div class="PhoneDoc PhoneDoc--skill" />, element);
     // One for each way of asking: what a question remembers of itself does not pass to the other.
-    const way = nextOn() ? 'next' : 'set', onPage = at.page === 'question';
-    render(<QuestionDocument key={way} sets={sets} nextUp={nextOn() ? backend!.next!.up : null} index={known.index} items={items.items} pack={backend!.pack}
+    const way = asksNext() ? 'next' : placing ? 'level' : 'set', onPage = at.page === 'question';
+    render(<QuestionDocument key={way} sets={sets} nextUp={asksNext() ? backend!.next!.up : null} index={known.index} items={items.items} pack={backend!.pack}
       onPage={onPage} ready={ready} empty={emptyWords(known.state, known.index)} restore={scrolled} actions={actions}
       onShown={now => { shown = now; publish(); }} onSignal={signal} onLeave={() => signal({ type: 'leave' })} />, element);
   }
@@ -190,8 +212,10 @@ export function mountPhone(element: HTMLElement, shell: PhoneShell, open: () => 
     if (known && backend?.sets) {
       const { next, sets } = backend;
       try {
-        if (!nextOn()) resumable = await sets.resumable();
-        else if (!isNew(known.lines, known.state) || next!.up.waiting()) await next!.up.open(choiceOf(known));
+        await resumePlacement(known);
+        if (placing) { /* It goes on before anything else. */ }
+        else if (!nextOn()) resumable = await sets.resumable();
+        else if (!isNewcomer(known)) await next!.up.open(choiceOf(known));
       } catch { /* Start says what it could not do. */ }
     }
     ready = true;
@@ -199,31 +223,101 @@ export function mountPhone(element: HTMLElement, shell: PhoneShell, open: () => 
     publish();
   }
 
-  async function start() {
-    const known = learner();
-    if (!known || !backend?.sets || starting) return;
+  /** Puts what Start begins with on the question page. Rejects when it could not. */
+  async function ask(known: Learner) {
+    const next = backend!.next!, sets = backend!.sets!;
+    // The set that finds the level is on the page already. An answer in it that could not be saved is tried once more.
+    if (levelNow()) return sets.retry();
+    placing = false;
+    if (nextOn()) {
+      await next.up.open(choiceOf(known));
+      // Who begins with it need not be told later that it is on.
+      return void next.device.news();
+    }
+    // An answer that could not be saved is tried once more first: no set starts over it.
+    await sets.retry();
+    const left = await sets.resumable();
+    const begun = left && left.plan.mode !== 'focus' ? await sets.resume() || sets.view().phase === 'ended' : await sets.start(choiceOf(known));
+    if (!begun) throw new Error('no set was started');
+  }
+  /** Runs `work`, which puts a question on its page. One at a time. */
+  async function starts(work: () => Promise<void>, again: () => void) {
+    if (starting) return;
     starting = true;
     try {
-      const { next, sets } = backend;
-      if (nextOn()) {
-        await next!.up.open(choiceOf(known));
-        // Who begins with it need not be told later that it is on.
-        next!.device.news();
-      } else {
-        // An answer that could not be saved is tried once more first: no set starts over it.
-        await sets.retry();
-        const left = await sets.resumable();
-        const begun = left && left.plan.mode !== 'focus' ? await sets.resume() || sets.view().phase === 'ended' : await sets.start(choiceOf(known));
-        if (!begun) throw new Error('no set was started');
-      }
+      await work();
     } catch {
-      fail('start', () => { void start(); });
+      fail('start', again);
       signal({ type: 'leave' });
     } finally {
       starting = false;
       clock();
       publish();
     }
+  }
+  async function start() {
+    const known = learner();
+    if (known && backend?.sets) await starts(() => ask(known), () => { void start(); });
+  }
+
+  // ---- Finding the level (#707) ------------------------------------------------------------------------------------------
+
+  /** Puts the set that finds the level in `program` on the question page, or in the programs that are on. Rejects when it could not. */
+  async function askLevel(program: Program | null) {
+    placing = true;
+    if (await openPlacement(backend!, program).catch(() => false)) return endPlacement();
+    placing = false;
+    throw new Error('no set was started');
+  }
+  async function placement(program: Program | null) {
+    if (backend?.sets) await starts(() => askLevel(program), () => { void placement(program); });
+  }
+  /** One that was left open goes on when the app comes back to it. */
+  async function resumePlacement({ state }: Learner) {
+    const { sets, log } = backend!;
+    // Asked first without a look at the set itself: the look can close one of Next up, which wants to see it itself.
+    if (placing || state.openSets.get(log.dev)?.plan.mode !== 'placement' || (await sets!.resumable())?.plan.mode !== 'placement') return;
+    placing = await sets!.resume() || sets!.view().phase === 'ended';
+    endPlacement();
+  }
+  /** With its last answer the page of what was found takes the place of the question. */
+  function endPlacement() {
+    const view = backend!.sets!.view();
+    if (!placing || view.phase !== 'ended' || view.saved === 'saving') return;
+    if (at.page === 'question') signal({ type: view.answers.length ? 'placed' : 'leave' });
+    else placing = false;
+  }
+
+  // ---- The first run (#707) ----------------------------------------------------------------------------------------------
+
+  /** Saves what was chosen, and puts the first question on its page. The first run stays where it is until both are done. */
+  async function begin(intent: Extract<Intent, { type: 'begin' }>) {
+    if (beginning) return;
+    beginning = true;
+    const retry = () => { void begin(intent); };
+    const failed = (kind: 'save' | 'start') => {
+      beginning = false;
+      fail(kind, retry);
+      publish();
+    };
+    const { log } = backend!, { programs: before } = learner()!.state.prefs, programs = { ...before };
+    for (const id of Object.keys(programs) as Program[])
+      programs[id] = { on: intent.programs.includes(id), exam: intent.exams.find(({ program }) => program === id)?.date ?? null };
+    // Said in full once, also where it is what already holds: a later version may ask about a program that was never named.
+    // Tried again after the question failed to come, it is there already.
+    const { prefs } = learner()!.state;
+    try {
+      if (!hasPrefs(log.lines()) || prefsChange(prefs, { ...prefs, programs })) await log.append({ type: 'prefs', programs });
+    } catch { return failed('save'); }
+    try {
+      if (intent.placement) await askLevel(intent.programs.length === 1 ? intent.programs[0] : null);
+      else await ask(learner()!);
+    } catch { return failed('start'); }
+    beginning = false;
+    ready = true;
+    signal({ type: 'begun' });
+    clock();
+    publish();
   }
 
   async function setLength(length: Length) {
@@ -264,6 +358,7 @@ export function mountPhone(element: HTMLElement, shell: PhoneShell, open: () => 
     // The question keeps its place while a sheet is read over it.
     if (to.page === 'skill' && from.page !== 'skill') scrolled = shown && { key: shown.key, top: window.scrollY };
     else if (to.page !== 'skill' && from.page === 'skill') window.scrollTo(0, 0);
+    if (to.page !== 'question' && to.page !== 'level' && !levelNow()) placing = false;
     // Back on Practice: what was answered has changed what comes next.
     if (to.page === 'practice' && from.page !== 'practice') void prepare();
     clock();
@@ -285,17 +380,22 @@ export function mountPhone(element: HTMLElement, shell: PhoneShell, open: () => 
       case 'length': return void setLength(intent.length);
       case 'pass': return actions.pass?.();
       case 'flag': return flag(intent);
+      case 'placement': return void placement(intent.program);
+      case 'folder': {
+        const { sync } = backend!;
+        return void (intent.act === 'choose' ? sync?.choose() : intent.act === 'accept' ? sync?.accept() : sync?.stop());
+      }
       case 'practise':
+        // Something else is chosen, which ends it.
+        if (placing) {
+          placing = false;
+          void backend!.sets!.end();
+        }
         keepChoice(backend!.choice ?? OWN_NOTE, known.lines, known.now, { program: intent.program, skills: intent.skills });
         return void prepare();
       case 'program': return savePrefs({ type: 'prefs', programs: { [intent.program]: { on: intent.on } } });
       case 'exam': return savePrefs({ type: 'prefs', programs: { [intent.program]: { exam: intent.date } } });
-      // Finding the level is the first run's to begin: this keeps what was chosen.
-      case 'begin': return savePrefs({
-        type: 'prefs',
-        programs: Object.fromEntries(Object.keys(known.state.prefs.programs).map(id =>
-          [id, { on: intent.programs.some(program => program === id), exam: intent.exams.find(({ program }) => program === id)?.date ?? null }])),
-      });
+      case 'begin': return void begin(intent);
     }
   }
 
@@ -318,6 +418,10 @@ export function mountPhone(element: HTMLElement, shell: PhoneShell, open: () => 
       opened.next?.up.sets.subscribe(publish);
       opened.sets?.subscribe(() => {
         const view = opened.sets!.view();
+        if (placing) {
+          if (!starting && !beginning) endPlacement();
+          return publish();
+        }
         // A set of so many minutes is over: its page has nothing left to show. What only a focus session shows ends here.
         if (!nextOn() && at.page === 'question' && view.phase === 'ended' && view.saved === 'saved') signal({ type: 'leave' });
         else if (!nextOn() && (view.phase === 'reading' || view.phase === 'spare' || view.phase === 'timeup')) void opened.sets!.end();
