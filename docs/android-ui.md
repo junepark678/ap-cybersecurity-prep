@@ -164,7 +164,9 @@ for the question page with the signal `open`.
 A focus session is a set, and the question page shows it: its sheet first, then
 its questions, with `question.clock` in the bar (`skill/FocusClock.kt`; a tap
 sends `clock`). Such a set, and one begun on a skill's page, has the question
-page also where Next up is on, until it is over. Back leaves it open.
+page also where Next up is on, until it is over or the app is closed. Back
+leaves it open, and the skill's page then offers to go on with a session. Its
+end is the page of `summary`, where Again begins one more of the same.
 
 ## Shared pieces
 

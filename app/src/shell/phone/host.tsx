@@ -261,8 +261,6 @@ export function mountPhone(element: HTMLElement, shell: PhoneShell, open: () => 
     if (known && backend?.sets) {
       const { next, sets } = backend;
       try {
-        // Opened again at a session, or at a set of a skill's page: its page shows that, also where Next up is on.
-        if (!ready && nextOn() && at.page === 'question' && (known.state.openSets.get(backend.log.dev)?.plan.mode ?? 'quick') !== 'quick') await sets.resume();
         if (!nextOn()) resumable = await sets.resumable();
         // Also for who has not begun: Practice names what Start opens, and a question that waits writes nothing. It may
         // have to wait for a pack that comes with the first look into the sync folder, and Practice does not wait for that.

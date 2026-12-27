@@ -625,12 +625,21 @@ test('a focus session: the sheet, the quick checks, questions under a clock, and
   expect(before - after).toBeLessThan(MINUTE);
   expect(await own(page, 'set_start')).toHaveLength(1);
 
-  // The system closed the app in the session: it is there when the app is opened again at its page.
+  // The app is opened again at the question, as it is where Next up is on: that is Next up's question, as after Start.
+  // The session waits on the page of its skill, and goes on from there as it was.
   await page.evaluate(first => sessionStorage.setItem('e2e:hello', first), JSON.stringify([LOOK, at('question')].map(intent => JSON.stringify(intent))));
   await page.reload();
   await expect(asked(page)).toBeVisible();
+  expect((await part(page, 'question', question => question.canPass)).clock ?? null).toBeNull();
+  await send(page, on('skill', CHAIN));
+  expect((await part(page, 'skill', skill => skill.id === CHAIN && skill.open)).open).toBe(true);
+  await send(page, { type: 'focus', skill: CHAIN, minutes: null });
+  await send(page, at('question'));
+  await part(page, 'question', question => question.clock?.runs === true);
+  await expect(asked(page)).toBeVisible();
   expect(await stem(page)).toBe(words);
   expect((await part(page, 'question', question => question.canPass)).clock).toMatchObject({ runs: true, shown: false });
+  expect(await own(page, 'set_start')).toHaveLength(1);
 
   // The question that is open when the time runs out can be finished. Then the choice.
   await pass(page, 16);
