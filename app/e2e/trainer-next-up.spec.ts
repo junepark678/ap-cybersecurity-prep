@@ -280,7 +280,7 @@ test('the desk has its keys: a number, Enter and Enter', async ({ page, appUrl }
   for (let n = 1; n <= 3; n++) {
     await question(page);
     await page.waitForTimeout(SETTLED);
-    if (n === 2) await page.keyboard.press('d');
+    if (n === 2) await page.keyboard.press('n');
     else {
       await page.keyboard.press('1');
       await page.keyboard.press('Enter');

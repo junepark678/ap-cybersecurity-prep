@@ -6,7 +6,7 @@ import { setText } from '../../../text/trainer-set';
 import { gradeAnswer } from '../../../trainer/grade';
 import type { TrainerItem } from '../../../trainer/types';
 import { Content, Sentence } from './Content';
-import type { Choice } from './question';
+import { choiceLetter, type Choice } from './question';
 
 type Typed = Extract<TrainerItem['answer'], { kind: 'numeric' | 'short' }>;
 
@@ -42,8 +42,8 @@ export interface ChoicesProps {
 }
 
 /**
- * The options as one radio group, with the exam's radios and keys. After the check each row keeps its place: the one
- * chosen carries the verdict with its feedback, and the right one is marked.
+ * The options as one radio group, with the exam's radios and keys, and its letters by the place on the screen. After the
+ * check each row keeps its place: the one chosen carries the verdict with its feedback, and the right one is marked.
  */
 export function Choices({ item, order, selected, locked, verdict, onChoose }: ChoicesProps) {
   const boxes = useRef<(HTMLDivElement | null)[]>([]);
@@ -57,7 +57,7 @@ export function Choices({ item, order, selected, locked, verdict, onChoose }: Ch
         {mark === 'right' && !chosen ? <p class="TrainerChoiceRow__tag" id={`${scope}--tag`}>{setText.rightChoice}</p> : null}
         {choiceBox({
           block: 'TrainerChoice', scope, option: option.id, checked: chosen, tabIndex: index === stop ? 0 : -1,
-          badge: mark === 'right' ? <Icon icon="check" /> : mark === 'wrong' ? <Icon icon="close" /> : index + 1,
+          badge: mark === 'right' ? <Icon icon="check" /> : mark === 'wrong' ? <Icon icon="close" /> : choiceLetter(index),
           describedBy: verdict && chosen ? verdict.id : mark === 'right' ? `${scope}--tag` : undefined,
           boxRef: element => { boxes.current[index] = element; },
           onKeyDown: event => {

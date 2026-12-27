@@ -72,9 +72,9 @@ A question whose answer is a number takes a whole number, a decimal or a
 fraction. If a decimal does not end, give a fraction, or as many places as the
 line under the field says.
 
-With a keyboard, **1** to **4** choose an answer, **Enter** checks and goes on,
-**D** is **I don’t know** and **F** flags the question. While you type an answer,
-only **Enter** works. A flagged question is not asked again.
+With a keyboard, **A** to **D** or **1** to **4** choose an answer, **Enter**
+checks and goes on, **N** is **I don’t know** and **F** flags the question. While
+you type an answer, only **Enter** works. A flagged question is not asked again.
 
 There are two ways to go on, and the switch **Next up** at the top of **Start**
 chooses between them.

@@ -219,14 +219,15 @@ function Question({ view, title, sets, items, skill, keys, ending, onFlag, onLea
     const target = event.target instanceof Element ? event.target : null;
     if (target?.closest('input, textarea, select')) return;
     const key = shortcut(event);
-    const option = order[Number(key) - 1];
+    // A to D, or 1 to 4, by the place on the screen.
+    const option = order[/^[a-z]$/.test(key) ? key.charCodeAt(0) - 97 : Number(key) - 1];
     if (key === 'enter') {
       if (target?.closest('button, summary, a')) return;
       goOn();
     } else if (option && !locked) {
       choose(option.id);
       body.current?.querySelector<HTMLElement>(`[data-option="${option.id}"]`)?.focus();
-    } else if (key === 'd') dontKnow();
+    } else if (key === 'n') dontKnow();
     else if (key === 'f' && item) setFlagging(open => !open);
     else return;
     event.preventDefault();
@@ -271,7 +272,7 @@ function Question({ view, title, sets, items, skill, keys, ending, onFlag, onLea
           onKeyDown={event => { if (event.repeat) event.preventDefault(); }} onClick={goOn}>
           {missing ? flow ? setText.next : setText.leave : failed ? trainerText.tryAgain : saving ? setText.saving : !shown ? setText.check : finish && !flow ? setText.finish : setText.next}
         </button>
-        {flow && failed ? <Button onClick={flow.onPass}>{nextText.another}</Button> : shown || failed || missing ? null : <button type="button" class="TrainerButton TrainerButton--quiet" aria-keyshortcuts="D" aria-disabled={!item || saving || undefined} onClick={dontKnow}>{setText.dontKnow}</button>}
+        {flow && failed ? <Button onClick={flow.onPass}>{nextText.another}</Button> : shown || failed || missing ? null : <button type="button" class="TrainerButton TrainerButton--quiet" aria-keyshortcuts="N" aria-disabled={!item || saving || undefined} onClick={dontKnow}>{setText.dontKnow}</button>}
         {item?.answer.kind === 'choice' ? <p class="TrainerSet__problem" role="status">{problem?.words}</p> : null}
         {next && shown && !saving ? <Coming skill={next.skill} why={why} /> : null}
       </div>

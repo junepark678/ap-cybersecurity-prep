@@ -572,7 +572,7 @@ test('the whole set works by keyboard, and the keys do nothing while typing', as
   await page.keyboard.press('Enter');
   await expect(heading(page, 2)).toBeFocused();
   await settle(page);
-  await page.keyboard.press('d');
+  await page.keyboard.press('n');
   await expect(announcer(page)).toHaveText(setText.notKnown);
   expect((await records(page, 'answer'))[1]).toMatchObject({ given: null, ok: false, kind: 'choice' });
 
@@ -611,9 +611,50 @@ test('the whole set works by keyboard, and the keys do nothing while typing', as
 
 test('the letters work with a Korean keyboard layout on', async ({ page, appUrl }) => {
   await open(page, appUrl, [CHOICE]);
-  await page.evaluate(() => document.body.dispatchEvent(new KeyboardEvent('keydown', { key: 'ㅇ', code: 'KeyD', bubbles: true, cancelable: true })));
+  const press = (key: string, code: string) => page.evaluate(([key, code]) => { document.body.dispatchEvent(new KeyboardEvent('keydown', { key, code, bubbles: true, cancelable: true })); }, [key, code]);
+  await press('ㄴ', 'KeyS');
+  await expect(page.locator('[data-option][aria-checked="true"]'), 'a letter that names no choice chooses none').toHaveCount(0);
+  await press('ㅊ', 'KeyC');
+  await expect(page.locator('[data-option]').nth(2)).toHaveAttribute('aria-checked', 'true');
+  await press('ㅜ', 'KeyN');
   await expect(announcer(page)).toHaveText(setText.notKnown);
 });
+
+test('each choice has its letter, by its place on the screen, and the letter or the digit chooses it', async ({ page, appUrl }) => {
+  await open(page, appUrl, [CHOICE, NUMERIC, CHOICE]);
+  const options = page.locator('[data-option]');
+  await expect(page.locator('.TrainerChoice__badge')).toHaveText(['A', 'B', 'C', 'D']);
+  await expect(options.nth(2)).toHaveAccessibleName(/^C /);
+  for (const [key, place] of [['b', 1], ['D', 3], ['1', 0], ['c', 2], ['4', 3], ['a', 0]] as const) {
+    await page.keyboard.press(key);
+    await expect(options.nth(place), key).toHaveAttribute('aria-checked', 'true');
+    await expect(options.nth(place), key).toBeFocused();
+  }
+  // No letter past the last choice does anything, and a letter with Ctrl is the browser's.
+  await page.keyboard.press('e');
+  await page.keyboard.press('Control+b');
+  await expect(options.first()).toHaveAttribute('aria-checked', 'true');
+  expect(await records(page, 'answer')).toEqual([]);
+  await expect(button(page, setText.dontKnow)).toHaveAttribute('aria-keyshortcuts', 'N');
+  const first = await options.first().getAttribute('data-option');
+  await page.keyboard.press('Enter');
+  await expect(page.locator('.TrainerVerdict')).toBeVisible();
+  expect(await records(page, 'answer')).toEqual([expect.objectContaining({ given: first })]);
+  // After the check the mark takes the letter's place in the row that was chosen and in the right one.
+  await expect(page.locator('.TrainerChoiceRow--other .TrainerChoice__badge').first()).toHaveText(/^[A-D]$/);
+  await expect(page.locator('.TrainerChoiceRow--right .TrainerChoice__badge .Icon--check')).toBeVisible();
+  await settle(page);
+  await page.keyboard.press('Enter');
+  await expect(heading(page, 2)).toBeFocused();
+  await settle(page);
+  // A question with a field has no choices to name: D is no longer "I don't know", N is.
+  await page.keyboard.press('d');
+  await page.keyboard.press('a');
+  await expect(announcer(page)).toHaveText('');
+  await page.keyboard.press('n');
+  await expect(announcer(page)).toHaveText(setText.notKnown);
+});
+
 
 test('the next question is there within 100 ms when its pack is loaded, and says that it loads otherwise', async ({ page, appUrl }) => {
   await open(page, appUrl, [CHOICE, 'x-fxtrainer-002', LONG]);
