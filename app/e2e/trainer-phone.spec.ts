@@ -22,13 +22,51 @@ async function start(page: Page) {
   await expect(asked(page)).toBeVisible();
   await part(page, 'question', question => question.canPass);
 }
-/** A finger across the document, to the left. */
-const swipe = (page: Page) => page.evaluate(() => {
-  for (const [type, x, y] of [['touchstart', 300, 400], ['touchend', 90, 412]] as const) {
+/**
+ * A finger across the document, `by` px to the left in `ms`, and let go there unless it is to `hold`. `letGo` takes a
+ * finger that was held off where it is.
+ */
+const pull = (page: Page, by: number, { ms = 240, hold = false, letGo = false } = {}) => page.evaluate(async how => {
+  const fire = (type: string, x: number, y: number) => {
     const event = new Event(type, { bubbles: true }), touch = [{ clientX: x, clientY: y }];
     Object.defineProperties(event, { touches: { value: type === 'touchend' ? [] : touch }, changedTouches: { value: touch } });
     document.body.dispatchEvent(event);
+  };
+  const steps = Math.max(3, Math.round(how.ms / 16));
+  if (!how.letGo) {
+    fire('touchstart', 320, 400);
+    for (let n = 1; n <= steps; n++) {
+      await new Promise(done => setTimeout(done, how.ms / steps));
+      fire('touchmove', 320 - how.by * n / steps, 400 + 4 * n / steps);
+    }
   }
+  if (!how.hold) fire('touchend', 320 - how.by, 404);
+}, { by, ms, hold, letGo });
+/** A finger across the document, to the left, far enough to go on. */
+const swipe = (page: Page) => pull(page, 210);
+/** How far the document stands to the side of its place, in px. */
+const aside = (page: Page) => page.locator('.PhoneDoc').first().evaluate(doc => new DOMMatrix(getComputedStyle(doc).transform).m41);
+/** What a frame shows: how far the picture of the page that leaves stands aside, and the page itself, if it is seen. */
+interface Frame { ghost: number | null; doc: number | null }
+type Watched = Window & { strip?: Frame[] };
+/** Looks at every frame from now on. */
+const watch = (page: Page) => page.evaluate(() => {
+  const frames: Frame[] = [], seen = window as Watched;
+  const aside = (box: Element | null) => box && new DOMMatrix(getComputedStyle(box).transform).m41;
+  const look = () => {
+    if (seen.strip !== frames) return;
+    const doc = document.querySelector('.PhoneDoc:not(.PhoneGhost *)');
+    frames.push({ ghost: aside(document.querySelector('.PhoneGhost')), doc: doc && getComputedStyle(doc).visibility === 'visible' ? aside(doc) : null });
+    requestAnimationFrame(look);
+  };
+  seen.strip = frames;
+  look();
+});
+/** The frames since `watch`. */
+const watched = (page: Page) => page.evaluate(() => {
+  const seen = window as Watched, frames = seen.strip ?? [];
+  delete seen.strip;
+  return frames;
 });
 /** Goes on until a question with answers to choose from is asked. */
 async function untilChoice(page: Page) {
@@ -80,6 +118,113 @@ test('Practice is told, Start opens a question, and three answers follow by tap,
 
   await send(page, at('practice'));
   expect((await part(page, 'practice', ({ today }) => today.answers === 3)).week[practice.weekday]).toBe(true);
+});
+
+test('an answered question is under the finger: let go early it comes back, pulled far or thrown it brings the next one', async ({ page, appUrl }) => {
+  await phone(page, appUrl);
+  await start(page);
+  let words = await stem(page);
+
+  // Before the answer a swipe does nothing.
+  await pull(page, 210, { hold: true });
+  expect(await aside(page), 'a question that is not answered stays where it is').toBe(0);
+  await pull(page, 210, { letGo: true });
+  await page.waitForTimeout(SETTLED);
+  expect(await stem(page)).toBe(words);
+  expect(await own(page, 'answer')).toHaveLength(0);
+
+  // Under a third of the screen, and slowly: the page went with the finger, and comes back.
+  await answer(page);
+  await pull(page, 110, { ms: 400, hold: true });
+  const held = await aside(page);
+  expect(held, 'the page follows the finger').toBeLessThan(-70);
+  expect(held).toBeGreaterThanOrEqual(-110);
+  await pull(page, 110, { letGo: true });
+  await expect.poll(() => aside(page), 'let go early, the page comes back').toBe(0);
+  await page.waitForTimeout(SETTLED);
+  expect(await stem(page)).toBe(words);
+  await expect(verdict(page)).toBeVisible();
+
+  // Past a third: the next question comes beside it as one strip, and nothing of the old one stays.
+  await pull(page, 210, { ms: 400, hold: true });
+  await watch(page);
+  await pull(page, 210, { letGo: true });
+  await expect(verdict(page)).toHaveCount(0);
+  await expect.poll(() => stem(page)).not.toBe(words);
+  await expect(page.locator('.PhoneGhost')).toHaveCount(0);
+  await expect.poll(() => aside(page)).toBe(0);
+  const frames = await watched(page), width = page.viewportSize()!.width;
+  expect(frames.filter(({ ghost }) => ghost !== null).length, 'the page that leaves is seen on its way out').toBeGreaterThan(3);
+  expect(frames.filter(({ ghost, doc }) => ghost !== null && doc !== null).length, 'and the next one beside it').toBeGreaterThan(3);
+  // Without the page that leaves, a page that stands to the right has nothing beside it.
+  expect(frames.filter(({ ghost, doc }) => ghost === null && (doc === null || doc > 0)), 'no frame is empty').toEqual([]);
+  // WebKit reads each of the two where it is at that instant, and not where the frame shows them: a few px apart.
+  expect(frames.filter(({ ghost, doc }) => ghost !== null && doc !== null && Math.abs(doc - ghost - width) > 12), 'the two are one strip').toEqual([]);
+  expect(await page.locator('.PhoneDoc--in').count(), 'a question that was pulled in has no other way in').toBe(0);
+  expect(await page.evaluate(() => window.scrollY)).toBe(0);
+
+  // A short throw goes on too.
+  words = await stem(page);
+  await answer(page);
+  await pull(page, 70, { ms: 50 });
+  await expect(verdict(page)).toHaveCount(0);
+  await expect.poll(() => stem(page)).not.toBe(words);
+  await expect(page.locator('.PhoneGhost')).toHaveCount(0);
+
+  // Where the phone shows no movement the page does not follow, and a swipe just changes it.
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  words = await stem(page);
+  await answer(page);
+  await pull(page, 210, { hold: true });
+  expect(await aside(page), 'no movement is shown').toBe(0);
+  await pull(page, 210, { letGo: true });
+  await expect(verdict(page)).toHaveCount(0);
+  await expect.poll(() => stem(page)).not.toBe(words);
+  await expect(page.locator('.PhoneGhost')).toHaveCount(0);
+  expect(await own(page, 'answer')).toHaveLength(3);
+});
+
+test('a question that is pulled away while storage is slow goes on once, and no tap of the slide answers the one that follows', async ({ page, appUrl }) => {
+  await phone(page, appUrl);
+  await start(page);
+  await answer(page);
+  const first = await stem(page), spot = (await asked(page).boundingBox())!, button = (await next(page).boundingBox())!;
+  // Every write waits from here on, as on storage that is busy.
+  await page.evaluate(() => {
+    const shell = window as unknown as { __TAURI_INTERNALS__: { invoke(command: string, sent: unknown): Promise<unknown> }; release(): void };
+    const internals = shell.__TAURI_INTERNALS__, invoke = internals.invoke.bind(internals);
+    const held = new Promise<void>(done => { shell.release = done; });
+    internals.invoke = async (command, sent) => {
+      if (/_(append|replace)$/.test(command)) await held;
+      return invoke(command, sent);
+    };
+  });
+  await swipe(page);
+  // While it is on its way: a second swipe, a tap where Next was, and two where an answer was.
+  await swipe(page);
+  await page.mouse.click(button.x + button.width / 2, button.y + button.height / 2);
+  await page.mouse.click(spot.x + spot.width / 2, spot.y + spot.height / 2);
+  await page.mouse.click(spot.x + spot.width / 2, spot.y + spot.height / 2);
+  await page.evaluate(() => { (window as unknown as { release(): void }).release(); });
+  await page.mouse.click(spot.x + spot.width / 2, spot.y + spot.height / 2);
+  await page.mouse.click(spot.x + spot.width / 2, spot.y + spot.height / 2);
+  // The question that follows is there, once: it has no answer, and the one before has its one.
+  await expect(page.locator('.PhoneGhost')).toHaveCount(0);
+  await expect(verdict(page)).toHaveCount(0);
+  await expect.poll(() => stem(page)).not.toBe(first);
+  await expect.poll(() => aside(page)).toBe(0);
+  await page.waitForTimeout(SETTLED);
+  expect(await own(page, 'answer')).toHaveLength(1);
+  const second = await stem(page);
+  await expect(page.locator('.PhoneChoice--chosen'), 'nor is one chosen for it').toHaveCount(0);
+  await answer(page);
+  expect(await stem(page), 'the answer is given to the question that is on the page').toBe(second);
+  expect(await own(page, 'answer')).toEqual([expect.objectContaining({ n: 1 }), expect.objectContaining({ n: 2 })]);
+  await page.waitForTimeout(SETTLED);
+  await swipe(page);
+  await expect(verdict(page)).toHaveCount(0);
+  await expect.poll(() => stem(page)).not.toBe(second);
+  expect(await own(page, 'answer')).toHaveLength(2);
 });
 
 test('on a new phone the first run leads to a question of what was chosen, and no answer is written before one is given', async ({ page, appUrl }) => {
@@ -530,6 +675,38 @@ test('a sheet is a page of its own: steps one by one, further examples, its read
   await expect(button(page, fill(sheetText.answerChecks, { count: 2 }))).toHaveCount(0);
   await expect(page.locator('.SheetSteps li'), 'the sheet is as it was left').toHaveCount(2);
   expect(await own(page, 'sheet')).toHaveLength(1);
+});
+
+test('Check on what is no number says so and leaves the field as it is, to be typed in again', async ({ page, appUrl }) => {
+  await phone(page, appUrl);
+  await part(page, 'practice');
+  await send(page, { type: 'drill', skill: CHAIN });
+  await send(page, at('question'));
+  // On to the first question that asks for a number.
+  const field = page.locator('.PhoneEntry__field');
+  for (let n = 0; n < 12; n++) {
+    await expect(asked(page)).toBeVisible();
+    await part(page, 'question', question => question.canPass);
+    if (await field.count()) break;
+    await answer(page);
+    await next(page).click();
+    await expect(verdict(page)).toHaveCount(0);
+  }
+  const before = (await own(page, 'answer')).length;
+  await field.click();
+  await field.pressSequentially('ab');
+  await page.locator('.PhoneEntry .PhoneButton').click();
+  await expect(page.locator('.PhoneEntry__help')).toContainText(/number/i);
+  // The keyboard of a phone stays with the field that has the focus.
+  await expect(field).toBeFocused();
+  await expect(field).toHaveValue('ab');
+  await expect(verdict(page)).toHaveCount(0);
+  expect(await own(page, 'answer')).toHaveLength(before);
+  await field.fill('0');
+  await page.locator('.PhoneEntry .PhoneButton').click();
+  await expect(verdict(page)).toBeVisible();
+  await expect(field, 'the answer is taken, and the keyboard would cover what is said of it').not.toBeFocused();
+  expect(await own(page, 'answer')).toHaveLength(before + 1);
 });
 
 test('Read about it opens the sheet over the question at the trap the answer ran into, and the question stands where it was', async ({ page, appUrl }) => {

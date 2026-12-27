@@ -38,19 +38,25 @@ html.Phone body { overflow-x: clip; background: none; }
 
 .PhoneDoc {
   box-sizing: border-box;
-  padding: 4px calc(20px + var(--phone-inset-right, 0px)) calc(24px + var(--phone-inset-bottom, 0px)) calc(20px + var(--phone-inset-left, 0px));
+  /* The edge of every page of the phone: the native ones have it in dp. */
+  --phone-edge: 16px;
+  padding: 4px calc(var(--phone-edge) + var(--phone-inset-right, 0px)) calc(24px + var(--phone-inset-bottom, 0px)) calc(var(--phone-edge) + var(--phone-inset-left, 0px));
   color: var(--md-on-surface);
   font: 400 16px/24px var(--font-ui);
   overflow-wrap: anywhere;
 }
-/* The next question comes from where the swipe went. */
+/* The next question comes from where a swipe would go. One that was pulled in by a finger comes with the page that
+   leaves, whose picture lies over the window until it is gone (`swipe.ts`). */
 .PhoneDoc--in { animation: PhoneDocIn 240ms cubic-bezier(0.05, 0.7, 0.1, 1) both; }
 @keyframes PhoneDocIn { from { opacity: 0; transform: translateX(40px); } }
+.PhoneGhost { position: fixed; inset: 0; z-index: 1; overflow: hidden; pointer-events: none; }
 /* Not the paragraphs of a question's own text: their gaps are the content's (Blocks.css), in a layer under this file. */
 .PhoneDoc p:where(:not(.Blocks *)) { margin: 0; }
 .PhoneDoc .Blocks { --type-reading: 16px; --line-stem: 24px; font-family: var(--font-ui); }
 .PhoneDoc__passage { margin-bottom: 20px; padding-bottom: 20px; border-bottom: 1px solid var(--md-outline-variant); }
-.PhoneDoc__passage .Blocks { --type-reading: 18px; --line-stem: 29px; font-family: var(--font-reading); }
+/* What is read before the question is in the reading face, at the size of the question: its letters are wide, and a
+   size larger it stood over the question that is asked about it. */
+.PhoneDoc__passage .Blocks { --type-reading: 16px; --line-stem: 26px; font-family: var(--font-reading); }
 .PhoneDoc__stem { margin-bottom: 14px; }
 .PhoneDoc__note { padding-top: 20px; color: var(--md-on-surface-variant); }
 .PhoneDoc__kicker { margin-bottom: 12px !important; color: var(--md-on-surface-variant); font-size: 14px; font-weight: 500; line-height: 20px; }
@@ -130,6 +136,83 @@ html.Phone body { overflow-x: clip; background: none; }
 
 .PhoneSteps { display: grid; gap: 12px; margin: 12px 0; padding-left: 24px; }
 .PhoneSteps__why .Blocks { --type-reading: 14px; --line-stem: 20px; color: var(--md-on-surface-variant); }
+
+/*
+ * What the exam's renderers draw (`render/`), as a phone shows it. Their own styles are the desktop's and stay as
+ * they are: what differs here is under `.Phone`. `finish.ts` marks what the renderers do not mark themselves.
+ */
+/*
+ * Something wider than the page scrolls sideways in its own box, and fades out at the side where it goes on, as a row
+ * of the system does: a table, code, a log, a formula. Nothing is cut at a border and so looks whole.
+ */
+.Phone :is(.Blocks__scroll, .Math__scroll, .Math__inline, .Flow__label, .PlanFigure__scroll)[data-overflow] { --phone-fade: 28px; box-shadow: none; }
+.Phone :is(.Blocks__scroll, .Math__scroll, .Math__inline, .Flow__label, .PlanFigure__scroll)[data-overflow="end"] {
+  -webkit-mask-image: linear-gradient(to left, transparent, #000 var(--phone-fade)); mask-image: linear-gradient(to left, transparent, #000 var(--phone-fade));
+}
+.Phone :is(.Blocks__scroll, .Math__scroll, .Math__inline, .Flow__label, .PlanFigure__scroll)[data-overflow="start"] {
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 var(--phone-fade)); mask-image: linear-gradient(to right, transparent, #000 var(--phone-fade));
+}
+.Phone :is(.Blocks__scroll, .Math__scroll, .Math__inline, .Flow__label, .PlanFigure__scroll)[data-overflow="start end"] {
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 var(--phone-fade), #000 calc(100% - var(--phone-fade)), transparent);
+  mask-image: linear-gradient(to right, transparent, #000 var(--phone-fade), #000 calc(100% - var(--phone-fade)), transparent);
+}
+/* Row numbers stay at the left while their rows move: they do not fade, and what passes under them shows that there is more. */
+.Phone :is(.Log__rows, .Table__scroll--numbered)[data-overflow="start"] { -webkit-mask-image: none; mask-image: none; }
+.Phone :is(.Log__rows, .Table__scroll--numbered)[data-overflow="start end"] {
+  -webkit-mask-image: linear-gradient(to left, transparent, #000 var(--phone-fade)); mask-image: linear-gradient(to left, transparent, #000 var(--phone-fade));
+}
+/*
+ * A table takes the page's width before it scrolls: its cells stand closer, and where that is not enough the words of
+ * its cells go on in the next line (`finish.ts` marks the table and the cells that hold words). Numbers, formulas and
+ * code stay whole, so a table of many numbers still scrolls. Code and logs are a size smaller, which shows three more
+ * characters of a line and no more: most lines are longer than any readable size could fit.
+ */
+.Phone .Blocks { --cell-pad-x: 6px; --type-code: 13px; --line-code: 20px; }
+.Phone .Table__scroll[data-wrap] .Table__table { width: auto; }
+.Phone .Table__scroll[data-wrap] [data-prose] { white-space: normal; }
+.Phone :is(.Code, .Log__rows, .Table__scroll, .Message) { border-radius: 12px; }
+
+/*
+ * A formula at arm's length. The engine sets the parts of a fraction in a line, and every exponent, index and limit,
+ * at six tenths of the formula's size, and what stands inside those at a half: 10 px and 8 px on a phone. Here the top
+ * and bottom of a fraction in a line are 13 px, an exponent, index or limit 12 px, and nothing inside them is under
+ * 11 px; the line grows as it must. A fraction on a line of its own keeps its full size, as one written to be large
+ * does. What stands deeper is sized from these by the engine, as before.
+ */
+.Phone .Math { --phone-math-part: 13px; --phone-math-least: 11px; }
+.Phone .Math :where(msub, msup, msubsup, munder, munderover, mover:not([accent]), mroot) > :not(:first-child) { font-size: max(0.71em, var(--phone-math-least)); }
+.Phone .Math--display mfrac > * { font-size: inherit; }
+.Phone .Math--inline mfrac > *, .Phone .Math :where(mtable) mfrac > * { font-size: max(0.76em, var(--phone-math-part)); }
+.Phone .Math mfrac mfrac > *,
+.Phone .Math :where(msub, msup, msubsup, munder, munderover, mover:not([accent]), mroot) > mfrac:where(:not(:first-child)) > *,
+.Phone .Math :where(msub, msup, msubsup, munder, munderover, mover:not([accent]), mroot) > :where(:not(:first-child)) mfrac > * {
+  font-size: max(0.76em, var(--phone-math-least));
+}
+.Phone .Math mfrac[displaystyle="false"] > * { font-size: max(0.76em, var(--phone-math-least)); }
+.Phone .Math mfrac[displaystyle="true"] > * { font-size: inherit; }
+/* Words inside a formula are in the formula's face: the reading face beside it is another weight and another width. */
+.Phone .Math mtext { font-family: inherit; }
+/*
+ * The rows of a function given in pieces stand apart, and the brace stands off them. The phone's text size enlarges
+ * letters and no length in em, so the room between them is multiplied by it (`finish.ts` tells the page how much).
+ */
+.Phone .Math .Math__table--cases > mtr > mtd { padding-top: calc(0.35em * var(--phone-zoom, 1)); padding-bottom: calc(0.35em * var(--phone-zoom, 1)); }
+.Phone .Math .Math__table--cases > mtr > mtd:first-child { padding-left: calc(0.3em * var(--phone-zoom, 1)); }
+.Phone .Math .Math__table--cases > mtr > mtd + mtd { padding-left: calc(1.25em * var(--phone-zoom, 1)); }
+
+/*
+ * A figure begins at the edge of the text and stands on the page's own ground: its white is the page's colour, and in
+ * the dark it is drawn light on dark, with every hue as it was, so that a curve the question calls red is red.
+ * Every figure of the bank is a drawing of ours: lines, curves, shaded regions. The page gives the ground that the
+ * drawing is mixed with, also while it moves under a finger.
+ */
+.PhoneDoc { background: var(--md-surface); }
+.Phone .PlanFigure__scroll { padding: 0; }
+.Phone :is(.PlanFigure__image, .Figure__image) { mix-blend-mode: multiply; }
+.Phone--dark :is(.PlanFigure__image, .Figure__image) { filter: invert(1) hue-rotate(180deg); mix-blend-mode: screen; }
+/* The caption is small text under the drawing, not a heading. One that only repeats the question (`finish.ts`) is for a screen reader, as the description is. */
+.Phone :is(.PlanFigure__caption, .Figure .Blocks__caption) { margin-top: 8px; color: var(--md-on-surface-variant); font: 400 14px/20px var(--font-ui); }
+.Phone :is(.PlanFigure__caption[data-echo], .PlanFigure__description) { position: absolute; width: 1px; height: 1px; margin: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
 /*
  * A sheet (#708): the desktop's own parts (`screens/trainer/sheets`), in the phone's colours and in the sizes of a

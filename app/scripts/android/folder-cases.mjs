@@ -52,6 +52,8 @@ export async function connect(serial = process.env.ANDROID_SERIAL) {
 
   /** The value of `expression` in the page, awaited. */
   async function evaluate(expression) {
+    // A closed socket takes a message and never answers.
+    if (socket.readyState !== WebSocket.OPEN) throw new Error('the page went away');
     const id = ++sent;
     const reply = new Promise(answer => waiting.set(id, answer));
     socket.send(JSON.stringify({ id, method: 'Runtime.evaluate', params: { expression, awaitPromise: true, returnByValue: true } }));

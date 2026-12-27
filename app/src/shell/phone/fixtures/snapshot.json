@@ -95,7 +95,9 @@
      "id": "bc-u3-implicit",
      "title": "Implicit differentiation",
      "band": "shaky",
-     "before": "new"
+     "before": "new",
+     "answers": 3,
+     "right": 2
     }
    ]
   },

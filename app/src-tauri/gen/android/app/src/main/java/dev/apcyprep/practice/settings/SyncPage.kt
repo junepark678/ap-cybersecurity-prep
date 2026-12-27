@@ -130,7 +130,7 @@ private fun FaultLine(line: SyncLine, part: SyncPart, act: (String) -> Unit) {
           else -> R.string.sync_io_fault
         },
       )
-      "$cause ${stringResource(if (line.state == "ownStorage") R.string.sync_not_imported else R.string.sync_safe)}"
+      if (line.state == "ownStorage") "$cause ${stringResource(R.string.sync_not_imported)}" else cause
     }
   }
   val action = when {

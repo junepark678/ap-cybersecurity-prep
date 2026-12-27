@@ -387,6 +387,30 @@ describe('the choice', () => {
     }
   });
 
+  it('comes back after a restart to the question that another choice had put in the place of the running set\'s', async () => {
+    const { open, start, of, wait, index } = device();
+    let { nextUp } = await open();
+    await nextUp.sets.check(wrong);
+    await nextUp.sets.next();
+    const { pick: running, plan } = at(nextUp.sets, 'question');
+    const other: SetChoice = { ...all, program: index.skills.find(({ id }) => id === running.skill)!.program === 'sat-rw' ? 'cy' : 'sat-rw' };
+    await nextUp.open(other);
+    const { pick } = at(nextUp.sets, 'question');
+    expect(pick.item).not.toBe(running.item);
+    wait(9_000);
+    await nextUp.sets.setHidden(true);
+    wait(HOUR);
+    ({ nextUp } = start());
+    await nextUp.open(other);
+    await nextUp.sets.setHidden(false);
+    // The one that was on screen, with the time it was looked at, and not another of that choice.
+    expect(at(nextUp.sets, 'question')).toMatchObject({ pick, n: 1 });
+    wait(2_000);
+    await nextUp.sets.check(wrong);
+    expect(of('answer')[1]).toMatchObject({ item: pick.item, ms: 11_000 });
+    expect(of('set_end')).toMatchObject([{ set: plan.set }]);
+  });
+
   it.each([false, true])('adds up the time of a question over the times it came back before its answer (the app killed in between: %s)', async killed => {
     const { open, start, of, wait, index } = device();
     let { nextUp } = await open();

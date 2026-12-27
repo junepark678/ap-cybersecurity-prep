@@ -3,6 +3,8 @@ package dev.apcyprep.practice.settings
 import android.text.format.DateFormat
 import androidx.compose.animation.Crossfade
 import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.calculateEndPadding
+import androidx.compose.foundation.layout.calculateStartPadding
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyListScope
@@ -24,6 +26,7 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
@@ -45,7 +48,16 @@ import java.util.Date
 @Composable
 private fun ListPage(shell: Shell, title: String, content: LazyListScope.() -> Unit) {
   SubPage(shell, title) { padding ->
-    LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(top = padding.calculateTopPadding(), bottom = padding.calculateBottomPadding() + 24.dp), content = content)
+    // The sides too: on its side the phone has its camera there, or the system's buttons.
+    val direction = LocalLayoutDirection.current
+    LazyColumn(
+      Modifier.fillMaxSize(),
+      contentPadding = PaddingValues(
+        start = padding.calculateStartPadding(direction), top = padding.calculateTopPadding(),
+        end = padding.calculateEndPadding(direction), bottom = padding.calculateBottomPadding() + 24.dp,
+      ),
+      content = content,
+    )
   }
 }
 
@@ -147,8 +159,8 @@ fun FlagsPage(shell: Shell) {
 }
 
 /**
- * Reset: everything, or one skill. Each asks first and says what stops counting: a reset reaches every device and
- * cannot be taken back.
+ * Reset: everything, or one skill. Each asks first and says what stops counting: a reset reaches every device that is
+ * synced with and cannot be taken back.
  */
 @Composable
 fun ResetPage(shell: Shell) {
@@ -180,7 +192,10 @@ fun ResetPage(shell: Shell) {
     onDismissRequest = { asking = null },
     title = { Text(if (skill == null) stringResource(R.string.reset_ask_all) else stringResource(R.string.reset_ask, skill.title)) },
     text = {
-      val will = stringResource(if (skill == null) R.string.reset_will_all else R.string.reset_will_skill, standingWords(answers, mocks))
+      // Other devices are named only while there is a folder that reaches them.
+      val synced = shell.parts.settings?.sync?.state != "off"
+      val words = if (skill == null) { if (synced) R.string.reset_will_all else R.string.reset_here_all } else if (synced) R.string.reset_will_skill else R.string.reset_here_skill
+      val will = stringResource(words, standingWords(answers, mocks))
       Text(if (mocks > 0) "$will ${stringResource(R.string.reset_mocks)}" else will)
     },
     confirmButton = {

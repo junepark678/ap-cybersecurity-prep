@@ -68,7 +68,10 @@ Rules that follow from how the parts are sent:
   the `Place.Skill(id)` you draw before you show it.
 - `summary` is there from the end of a set with a length in minutes, of a set
   on one skill or of a focus session, until the next set begins. Next up has no end, and so has none. The set that finds the
-  level has `level` and its own page (#707).
+  level has `level` and its own page (#707). Each of its skills has the number
+  of `answers` and how many were `right`; a tap on the row opens the skill.
+  The row of a set's one skill has no count: it is the count of the set, which
+  stands above it.
 - `practice.choice` says what is practised while that is not everything: one
   program, or a number of skills. `practise` with nothing chosen ends it.
 - Names of programs and skills come in the parts. The phone holds no list of
@@ -134,7 +137,10 @@ program's row on Practice sends it, and so does a program's shortcut (#711).
 ## The first run, and finding the level
 
 `onboarding` is there until something was answered, here or on another device,
-or a question of Next up waits, or goals have come from another device. The
+or what is practised has been said (the `prefs` that `begin` writes, or goals
+that have come from another device), or a question of Next up waits. Once the
+first run is done it does not come again, whatever is chosen before the first
+answer, a length in minutes too, and also after the app was closed. The
 shell opens the first run while it is there and goes to Practice when it goes
 away (`Shell.direct`), so progress that arrives ends it by itself. What is
 chosen in it is kept on the phone (`onboarding/FirstRun.kt`) and written to the
@@ -174,6 +180,17 @@ predictive Back gesture and the moves between pages are the shell's. The stack
 survives the system closing the app. `shell.nav.replace(place)` opens a page in
 the place of this one.
 
+Under a Back gesture the pages stand as the system's own do (`pulled` in
+`Shell.kt`, measured on films of Settings): the page follows the finger at
+once, shrinks toward the other side with the corners of the display, and the
+page behind shows beside it, darker, and comes when the finger lets go. A
+page needs nothing for it. A document under another document's page is a
+picture of itself meanwhile (`Shell.picture`).
+
+What a page remembers with `rememberSaveable` (where a list was scrolled to)
+lasts while the page is on the stack, and for a tab. A page that Back has left
+begins anew.
+
 Use the frames in `ui/Pages.kt`: `TabPage` (the three tabs with the navigation
 bar), `SubPage` (a page with Back), `DocumentPage` (a bar and the document).
 A page that must ask before it is left gives `DocumentPage` its own `onBack`
@@ -211,6 +228,19 @@ for the arrow and a `BackHandler` for the button and the gesture, as
   on Practice. Which set the question page shows is one note (`onPage`),
   set by whatever puts a set there: Start, a skill's page, a sheet's quick
   checks, and the app that comes back.
+- Seen again on Practice, the engine looks once more at what Start begins
+  (`prepare`): a set that was left for half a day is over by then, and the
+  card names the set that Start begins and not the one that was open. That
+  holds for the set that finds the level too. A set of a skill's page that
+  waits under the question of Next up ends after half a day with the answer
+  that Next up gets: the page stays with that answer, and no page of what
+  the old set came to takes its place (`ended`). After the last answer of
+  the set that finds the level the card names what Next up asks next, and a
+  Start that finds nothing to ask (every program off) leaves the question
+  page also while that set is open.
+- The question of Next up that another choice had put in the place of the
+  running set's comes back after a restart (`next-up.ts`, `noted`): the one
+  that was on screen, with its time, and not another of that choice.
 - After the renderer of the web view is gone, crashed or taken by the system
   for its memory: Wry's client does not answer that, which would end the app,
   so `EngineClient` stands in front of it (`MainActivity.setContentView`).
@@ -246,6 +276,39 @@ away 3000`, then Home, wait, and open the app again.
 There is one web view. `DocumentPage(shell, title, actions)` draws the bar and
 leaves the room under it, and the shell puts the web view there. A page never
 touches the web view.
+
+The bar of a document is its own: the name in one size (`titleMedium`) on up
+to two lines. What stands with the name, as the number of a question or the
+time that is left, is the `note`: beside the name, or under it where the
+window is narrow for the size of type (`under` says which). The card of
+Practice has the name on two lines, and an ellipsis for what is longer.
+
+Pages go edge to edge. Under the three buttons of the system the system draws
+its own ground (`isNavigationBarContrastEnforced`), so that a list or a
+document that scrolls there does not shine through them; with gestures there
+is none, and the page goes on under the line. On its side the phone has the
+camera at one side and, with three buttons, their bar at the other: every bar,
+list and page keeps clear of both (`pageEdges` and `topEdges` in
+`ui/Pages.kt`: the system's bars and the display cutout). A bar or a list that
+a page lays out itself takes `topEdges`, or the padding of its scaffold on all
+four sides. The document has the same from `look` (`insets`).
+
+The screen stays on at a question and at a sheet, which a focus session is
+made of, while the app is in view and in use (#543): the engine asks for it
+(`awake` in `host.tsx`, `holdScreen`), and lets it go on every other page.
+The wish is kept with the app and not with a window (`MainActivity.keepAwake`):
+Android makes the activity again after some changes of the system, as from
+three buttons to gestures, and the plugin still holds the first one.
+
+Check on an entry that is no number says so under the field, and the field
+keeps the focus and with it the keyboard: a tap on Check does not take the
+focus from it (`Question.tsx`). Once an answer is taken the field lets go, so
+that the keyboard does not cover what is said of it.
+
+A snackbar never lies over the document, where Next and Check are: while one
+is there, the shell lifts the document by as much as what it holds reaches
+into the snackbar's strip (`Shell.makeRoom`). Confirm what the learner did
+with `shell.snackbars` and an action that takes it back, as the flag does.
 
 - The place must say `document = true` (`Place.Question`, `Place.Sheet`).
 - The engine draws the document for the place it was told with `at`: in
@@ -327,9 +390,9 @@ end is the page of `summary`, where Again begins one more of the same.
 
 ## Shared pieces
 
-`ui/Pieces.kt`: `StrengthMark(band)` (the strength as a shape: ring, burst,
-four-leaf, circle; it morphs when the band changes, and says its name to
-TalkBack), `SectionTitle`, `ListRow` (with `edge` it reaches the sides of the
+`ui/Pieces.kt`: `StrengthMark(band)` (the strength as a shape: a ring of
+dashes, burst, four-leaf, circle; it morphs when the band changes, and says its
+name to TalkBack; the widget has the same shapes in `res/drawable/mark_*.xml`), `SectionTitle`, `ListRow` (with `edge` it reaches the sides of the
 screen and its ripple with it; `lines` is how many its title may take).
 `ui/Icons.kt` holds the icons as paths:
 Material's icon library is not in the build. `ui/Theme.kt` is the theme:
@@ -394,6 +457,24 @@ the engine does with one, and it needs no emulator.
 change to a part shows as a change to that file. `ContractTest.kt` reads every
 part strictly: a field that the phone does not know fails it.
 
+The app as a learner has it is driven by `app/e2e-android/` on an emulator, a release build too: `app.mjs` finds native
+pages by their words and looks at the document through the web view's debugging port, which an emulator of the kind
+userdebug opens for every app; every touch is the system's. The words are looked up by their names in `res/values/`
+(`words.mjs`), so a changed word needs nothing, and a name that is gone fails with that name. Drive a build of the same
+checkout. The document's buttons and choices are found by their classes.
+
+| Driver | What it proves |
+| --- | --- |
+| `walk.mjs BANK OUT` | A picture of each page in light and in dark, the words on it, and what stays fixed while it scrolls |
+| `phone.mjs OUT [CHECK...]` | A kill at the moment of an answer, the keyboard, Back, the bars and the camera, turning, half a screen, large text, the screen staying on, the reading order, the folder picker |
+| `kills.mjs APK BANK OUT [PAGE...]` | Each kind of page after the system closed the app, and after a kill in front |
+| `update.mjs OLD NEW BANK OUT` | The update over the release before, with the record of a year |
+| `cold-start.mjs OLD NEW BANK OUT` | The times of a cold start of two builds in turns |
+| `no-network.mjs APK BANK OUT` | Permissions, receivers, and no socket |
+
+`BANK` is the folder of the compiled bank that the build holds. Phone and desktop together: `tools/trainer-sync-proof.sh`.
+Results: [verification/phone-ui.md](verification/phone-ui.md).
+
 What a page shows to TalkBack: `adb shell uiautomator dump`. While a native
 page covers the document, the document is not in it.
 
@@ -409,7 +490,8 @@ engine's side is `app/src/shell/phone/settings.tsx`.
 
 - **One part for all of them.** `settings` is sent while the learner is on any of these pages (`SETTINGS_PAGES`). The
   lists of one page come only on that page: `starred` (Stars), `flagged` (Flags), `reset` (Reset), `licences`
-  (Licenses).
+  (Licenses). A flagged question goes by the name of its skill, one that is made from a template too (its id is the
+  template's with its own number after it), and by its id only when it is gone from the bank.
 - **Sync.** `settings.sync` is what `messages()` of `screens/trainer/sync/` decided, as keys: `lines` holds one
   `SyncLine` per thing it says, in its order, and `SyncPage.kt` words each. The phone decides nothing: which lines
   there are, which need attention and which button goes with a fault are the engine's. `sync` sends an act (`choose`,
