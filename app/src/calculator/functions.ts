@@ -4,6 +4,11 @@ import type { Angle } from './types';
 /** Constants of ADR 0004 section 2. They cannot be redefined. */
 export const CONSTANTS: ReadonlyMap<string, number> = new Map([['pi', Math.PI], ['e', Math.E]]);
 
+/** The name of ∞ and what a hand writes for it (#720). Only a bound of an integral takes it: it is no number. */
+export const ENDLESS = 'infinity';
+const ENDLESS_NAMES: ReadonlySet<string> = new Set([ENDLESS, 'inf']);
+export const isEndless = (name: string): boolean => ENDLESS_NAMES.has(name);
+
 /** The function of `log_2(x)`, with the arguments x and 2. */
 export const LOG_BASE = 'log base';
 
@@ -47,9 +52,16 @@ export const BUILTINS: ReadonlyMap<string, BuiltinFunction> = new Map<string, Bu
   ['sin', unary((x, angle) => (reliableAngle(x, angle, 'sin'), angle === 'degrees' ? sinDegrees(x) : Math.sin(x)), true)],
   ['cos', unary((x, angle) => (reliableAngle(x, angle, 'cos'), angle === 'degrees' ? cosDegrees(x) : Math.cos(x)), true)],
   ['tan', unary((x, angle) => (reliableAngle(x, angle, 'tan'), angle === 'degrees' ? tanDegrees(x) : tanRadians(x)), true)],
+  ['sec', unary((x, angle) => (reliableAngle(x, angle, 'sec'), 1 / cosine(x, angle)), true)],
+  ['csc', unary((x, angle) => (reliableAngle(x, angle, 'csc'), 1 / sine(x, angle)), true)],
+  ['cot', unary((x, angle) => (reliableAngle(x, angle, 'cot'), (angle === 'degrees' ? cosDegrees(x) : Math.cos(x)) / sine(x, angle)), true)],
   ['asin', unary((x, angle) => fromRadians(Math.asin(unitInterval(x, 'asin')), angle), true)],
   ['acos', unary((x, angle) => fromRadians(Math.acos(unitInterval(x, 'acos')), angle), true)],
   ['atan', unary((x, angle) => fromRadians(Math.atan(x), angle), true)],
+  ['asec', unary((x, angle) => fromRadians(Math.acos(unitInterval(1 / x, 'asec')), angle), true)],
+  ['acsc', unary((x, angle) => fromRadians(Math.asin(unitInterval(1 / x, 'acsc')), angle), true)],
+  // Between 0 and pi, as calculus has it: it falls without a jump.
+  ['acot', unary((x, angle) => fromRadians(x === 0 ? Math.PI / 2 : Math.atan(1 / x) + (x < 0 ? Math.PI : 0), angle), true)],
   ['floor', unary(Math.floor)],
   ['mean', list(1, values => mean(values))],
   ['median', list(1, values => median(values))],
@@ -59,11 +71,11 @@ export const BUILTINS: ReadonlyMap<string, BuiltinFunction> = new Map<string, Bu
   ['max', { minArgs: 2, maxArgs: Infinity, usesAngle: false, apply: args => Math.max(...args) }]
 ]);
 
-/** Names a row may not define: constants and built-in functions. */
-export const isReservedName = (name: string): boolean => CONSTANTS.has(name) || BUILTINS.has(name);
+/** Names a row may not define: constants, ∞ and built-in functions. */
+export const isReservedName = (name: string): boolean => CONSTANTS.has(name) || BUILTINS.has(name) || isEndless(name);
 
-/** Functions whose name a row may still give a value: `mean = 86.6` was one before `mean(...)` was there. */
-export const ALSO_VALUES: ReadonlySet<string> = new Set(['mean', 'median', 'stdev', 'stdevp']);
+/** Functions whose name a row may still give a value: `mean = 86.6` was one before `mean(...)` was there, and `sec = 30` seconds. */
+export const ALSO_VALUES: ReadonlySet<string> = new Set(['mean', 'median', 'stdev', 'stdevp', 'sec', 'csc', 'cot']);
 
 /** Added with compensation, so the mean of a list does not depend on its order in the last digit. */
 function total(values: readonly number[]): number {
@@ -189,12 +201,29 @@ function reliableAngle(x: number, angle: Angle, name: string): void {
  * is exact, so the multiple of pi/2 below is never too large for it.
  */
 function tanRadians(x: number): number {
-  const multiple = Math.round(x / (Math.PI / 2));
-  if (Math.abs(multiple) % 2 === 1) {
-    const distance = (x - multiple * HALF_PI_HIGH) - multiple * HALF_PI_LOW;
-    if (Math.abs(distance) <= 2 * ulp(x)) throw new MathFailure('invalidDomain', 'tan is undefined');
-  }
+  if (atQuarterTurn(x, 1)) throw new MathFailure('invalidDomain', 'tan is undefined');
   return Math.tan(x);
+}
+
+/** Whether x is a whole number of quarter turns, an odd one (`parity` 1) or an even one (0), as near as a double can be. */
+function atQuarterTurn(x: number, parity: 0 | 1): boolean {
+  const multiple = Math.round(x / (Math.PI / 2));
+  const distance = (x - multiple * HALF_PI_HIGH) - multiple * HALF_PI_LOW;
+  return Math.abs(multiple) % 2 === parity && Math.abs(distance) <= (x === 0 ? 0 : 2 * ulp(x));
+}
+
+/** What sec, csc and cot divide by: a cosine or a sine that is not 0. */
+function cosine(x: number, angle: Angle): number {
+  if (angle === 'radians' && atQuarterTurn(x, 1)) throw new MathFailure('invalidDomain', 'undefined there');
+  return nonzero(angle === 'degrees' ? cosDegrees(x) : Math.cos(x));
+}
+function sine(x: number, angle: Angle): number {
+  if (angle === 'radians' && atQuarterTurn(x, 0)) throw new MathFailure('invalidDomain', 'undefined there');
+  return nonzero(angle === 'degrees' ? sinDegrees(x) : Math.sin(x));
+}
+function nonzero(value: number): number {
+  if (value === 0) throw new MathFailure('invalidDomain', 'undefined there');
+  return value;
 }
 
 /** Spacing of doubles at `x` (x is not zero here). */
