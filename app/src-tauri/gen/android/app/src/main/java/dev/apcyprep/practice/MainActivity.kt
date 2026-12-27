@@ -161,11 +161,15 @@ class MainActivity : TauriActivity() {
     shell.returned()
   }
 
-  /** Edge to edge, with the bars' icons in the colour that shows on the page. */
+  /**
+   * Edge to edge, with the bars' icons in the colour that shows on the page. Under the three buttons of the system the
+   * system draws its own ground, so that what scrolls there does not shine through them. The line of the gestures has
+   * none, and the page goes on under it.
+   */
   private fun bars(dark: Boolean) {
     val style = if (dark) SystemBarStyle.dark(Color.TRANSPARENT) else SystemBarStyle.light(Color.TRANSPARENT, Color.TRANSPARENT)
     enableEdgeToEdge(style, style)
-    if (Build.VERSION.SDK_INT >= 29) window.isNavigationBarContrastEnforced = false
+    if (Build.VERSION.SDK_INT >= 29) window.isNavigationBarContrastEnforced = true
   }
 
   /**

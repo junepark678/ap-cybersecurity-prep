@@ -101,7 +101,8 @@ private fun Next(part: PracticePart, onStart: () -> Unit) {
   val under = LocalConfiguration.current.fontScale > 1.3f
   val start: @Composable () -> Unit = { Button(onClick = onStart) { Text(stringResource(if (part.open) R.string.resume else R.string.start)) } }
   // The room of a name of two lines and the program under it, at the size of type that is set, also for a name of one
-  // line: what stands under the card does not move from one skill to the next. A name of three lines is not cut.
+  // line: what stands under the card does not move from one skill to the next. A longer name ends in an ellipsis, and
+  // the bar of its question has it in full.
   val type = MaterialTheme.typography
   val room = with(LocalDensity.current) { type.titleMedium.lineHeight.toDp() * 2 + type.bodyMedium.lineHeight.toDp() }
   Column(
@@ -115,7 +116,7 @@ private fun Next(part: PracticePart, onStart: () -> Unit) {
       }
       StrengthMark(next.band, size = 40.dp, tint = colours.onPrimaryContainer)
       Column(Modifier.weight(1f)) {
-        Text(next.title, color = colours.onPrimaryContainer, style = MaterialTheme.typography.titleMedium, maxLines = 3, overflow = TextOverflow.Ellipsis)
+        Text(next.title, color = colours.onPrimaryContainer, style = MaterialTheme.typography.titleMedium, maxLines = 2, overflow = TextOverflow.Ellipsis)
         Text(next.program.title, color = colours.onPrimaryContainer, style = MaterialTheme.typography.bodyMedium)
       }
       if (!under) start()

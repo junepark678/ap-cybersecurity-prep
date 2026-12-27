@@ -64,15 +64,17 @@ fun SummaryPage(shell: Shell) {
         Text(stringResource(R.string.summary_count, told.right, told.answers), style = MaterialTheme.typography.displayMedium)
         Text(stringResource(R.string.right), style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
       }
-      // As wide as the window, so that the touch shows from edge to edge.
+      // As wide as the window, so that the touch shows from edge to edge. The one skill of a set has the count of the
+      // set, which stands above it: it is said once.
+      val alone = told.skills.size == 1
       for (skill in told.skills) {
         val right = stringResource(R.string.summary_right, skill.right, skill.answers)
-        ListRow(skill.title, edge = EDGE, onClick = { shell.nav.go(Place.Skill(skill.id)) }, leading = { Turned(skill) }, trailing = {
+        ListRow(skill.title, edge = EDGE, onClick = { shell.nav.go(Place.Skill(skill.id)) }, leading = { Turned(skill) }, trailing = if (alone) null else ({
           Text(
             stringResource(R.string.summary_count, skill.right, skill.answers), Modifier.clearAndSetSemantics { contentDescription = right },
             style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant,
           )
-        })
+        }))
       }
       Row(Modifier.align(Alignment.End).padding(top = 20.dp, end = EDGE), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
         TextButton(onClick = {
