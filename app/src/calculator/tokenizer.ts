@@ -1,4 +1,5 @@
 import { CalcFailure } from './errors';
+import { KEPT } from './kept';
 import { nameLength, type Names } from './names';
 import type { Span } from './types';
 
@@ -39,6 +40,14 @@ export function tokenize(text: string, names?: Names): Token[] {
       // `1.2.3` would otherwise read as 1.2 times .3.
       if (text[end] === '.') throw new CalcFailure('syntax', { start: end, end: end + 1 }, "A number cannot contain a second '.'.");
       tokens.push({ kind: 'number', text: numberMatch, span: { start: position, end }, value: Number(numberMatch) });
+      position = end;
+      continue;
+    }
+    const kept = match(KEPT, text, position);
+    if (kept) {
+      const digits = kept.slice(4, -1);
+      const end = position + kept.length;
+      tokens.push({ kind: 'number', text: digits, span: { start: position, end }, value: Number(digits) });
       position = end;
       continue;
     }

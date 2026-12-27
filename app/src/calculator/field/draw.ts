@@ -1,5 +1,6 @@
 import { h, type VNode } from 'preact';
 import { calculatorFieldText as words } from '../../text/calculator-field';
+import { keptShown, keptValue } from '../kept';
 import { NO_NAMES, type Names } from '../names';
 import type { Step } from './edit';
 import { INVERSE, isBox, isChar, isFunction, LETTER, letterOf, nameOf, RELATION, tokens, type Atom, type Box, type Row, type Token } from './tree';
@@ -99,6 +100,8 @@ function atoms(row: Row, where: Where): VNode[] {
         else if (on?.sub) { list.push(m('msubsup', null, drawn, on.sub, script)); base = { drawn: list[list.length - 1]! }; }
         else add(m('msup', null, drawn, script));
       } else if (atom.t === 'word') {
+        const kept = keptValue(atom.name);
+        if (kept !== null) { add(result(kept, name(at))); continue; }
         if (operand && isFunction(atom.name)) list.push(gap(THIN));
         const inverse = INVERSES.get(atom.name);
         const upright = m('mi', { mathvariant: NORMAL, 'data-atom': inverse ? undefined : name(at) }, inverse ?? atom.name);
@@ -130,6 +133,17 @@ function atoms(row: Row, where: Where): VNode[] {
     operand = token.kind !== 'operator' && token.kind !== 'space';
   }
   return list;
+}
+
+/** The result of another row: its first digits, one thing for the caret. With a sign or a power of ten it is in parentheses, as it is computed. */
+function result(value: number, name: string): VNode {
+  const { digits, exponent } = keptShown(value);
+  const signed = digits.startsWith('−');
+  const parts = [signed && m('mo', { form: 'prefix', lspace: ZERO, rspace: ZERO }, '−'), m('mn', null, signed ? digits.slice(1) : digits),
+    exponent !== null && m('mo', { lspace: ZERO, rspace: ZERO }, '⋅'),
+    exponent !== null && m('msup', null, m('mn', null, '10'), m('mn', null, String(exponent).replace('-', '−')))];
+  return signed || exponent !== null ? m('mrow', { 'data-atom': name }, fence('(', 'prefix', false), ...parts, fence(')', 'postfix', false))
+    : m('mrow', { 'data-atom': name }, ...parts);
 }
 
 const equals = (): VNode[] => [gap(ROOM.relation[1]), m('mo', { lspace: ZERO, rspace: ZERO }, '='), gap(ROOM.relation[1])];
