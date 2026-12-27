@@ -1,15 +1,15 @@
 // What each native page shows, made from the learner's state (#706). One function a part of `contract.ts`, each over
 // the model that the desktop's pages read too: nothing about strengths, due dates or numbers is decided here. `host.tsx`
-// calls them and sends what changed.
+// calls them and sends what changed. What Settings is told is in `settings.tsx`.
 import { programNames } from '../../text/trainer';
 import {
   choosable, chosenSkills, hasQuestions, inSeconds, isoDay, middleOf, midnight, outlook, placementLength, readHistory, shiftDay, TEST_SECONDS,
-  type Choice, type SyncView,
+  type Choice,
 } from '../../screens/trainer';
 import { programsWithQuestions } from '../../trainer/picker';
 import type { AnswerEvent, LearnerState, Line, Pick, Program, TrainerIndex } from '../../trainer/types';
 import type {
-  Length, OnboardingPart, PracticePart, ProgramRef, ProgressPart, ProgressView, QuestionPart, SettingsPart, SkillPart, SkillRef, SkillsPart
+  Length, OnboardingPart, PracticePart, ProgramRef, ProgressPart, ProgressView, QuestionPart, SkillPart, SkillRef, SkillsPart
 } from './contract';
 
 /** The learner as the parts read them: the questions, the log's lines folded, and the time. */
@@ -110,15 +110,6 @@ export function progressPart(learner: Learner): ProgressPart {
     };
   };
   return { programs: used.map(programRef), views: [view(null), ...used.map(view)] };
-}
-
-export function settingsPart({ index, state }: Learner, sync: SyncView | null, version: string): SettingsPart {
-  const folder = sync?.pass?.folder ?? 'off';
-  return {
-    programs: programsWithQuestions(index).map(id => ({ ...programRef(id), ...state.prefs.programs[id] })),
-    sync: { state: sync?.review ? 'review' : folder === 'off' ? 'off' : sync?.pass?.error ? 'fault' : 'on', at: sync?.pass?.passedAt ?? null },
-    version,
-  };
 }
 
 export function onboardingPart({ index }: Learner): OnboardingPart {

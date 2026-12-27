@@ -71,7 +71,8 @@ private fun tuned(colour: Int, to: Color): Color {
 /** The phone's look: its own colours from Android 12 on, ours below. Not composable, so that the window has it before anything is drawn. */
 fun lookOf(context: Context, dark: Boolean): Look {
   val scheme = when {
-    Build.VERSION.SDK_INT >= 31 -> if (dark) dynamicDarkColorScheme(context) else dynamicLightColorScheme(context)
+    // Ours too where Settings turned the wallpaper's colours off.
+    Build.VERSION.SDK_INT >= 31 && Appearance.wallpaper -> if (dark) dynamicDarkColorScheme(context) else dynamicLightColorScheme(context)
     dark -> FixedDark
     else -> FixedLight
   }

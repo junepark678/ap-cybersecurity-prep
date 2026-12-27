@@ -71,6 +71,52 @@ sealed interface Place {
   data object Onboarding : Place {
     override val page get() = "onboarding"
   }
+
+  // Settings (#710): the sync folder, and the pages behind the other rows.
+
+  @Serializable
+  @SerialName("sync")
+  data object Sync : Place {
+    override val page get() = "sync"
+  }
+
+  @Serializable
+  @SerialName("packs")
+  data object Packs : Place {
+    override val page get() = "packs"
+  }
+
+  @Serializable
+  @SerialName("stars")
+  data object Stars : Place {
+    override val page get() = "stars"
+  }
+
+  @Serializable
+  @SerialName("flags")
+  data object Flags : Place {
+    override val page get() = "flags"
+  }
+
+  @Serializable
+  @SerialName("reset")
+  data object Reset : Place {
+    override val page get() = "reset"
+  }
+
+  @Serializable
+  @SerialName("licences")
+  data object Licences : Place {
+    override val page get() = "licences"
+  }
+
+  /** Something to read, as a document: how sync is set up (`sync`), or the licence with this key, under its name. */
+  @Serializable
+  @SerialName("read")
+  data class Read(val what: String, val title: String? = null) : Place {
+    override val page get() = "read"
+    override val document get() = true
+  }
 }
 
 /** How one place gives way to another: a page comes over the one below, goes back off it, or a tab takes a tab's place. */

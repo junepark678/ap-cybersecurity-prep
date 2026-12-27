@@ -11,6 +11,8 @@ export interface Message {
   action?: { act: Act; name: string };
   /** The learner has to know, so Start says it as well. */
   attention: boolean;
+  /** What the words were filled with, for a screen that words the state itself: the other device, how many, and when it last answered. */
+  about?: { name: string | null; count?: number; at?: number };
 }
 
 const DAY = 86_400_000;
@@ -36,9 +38,9 @@ export function when(t: number, now: number): string {
 export function messages(view: SyncView, platform: SyncSetup['platform'], now: number): Message[] {
   const { pass, review } = view;
   const found: Message[] = [];
-  const say = (state: Message['state'], act?: Act, attention = !!act, values: Record<string, string | number> = {}): void => {
+  const say = (state: Message['state'], act?: Act, attention = !!act, values: Record<string, string | number> = {}, about?: Message['about']): void => {
     const { words, short, action } = syncStates[state] as { words: string; short: string; action?: string };
-    found.push({ state, words: fill(words, values), short, attention, ...(act && action ? { action: { act, name: action } } : {}) });
+    found.push({ state, words: fill(words, values), short, attention, ...(about ? { about } : {}), ...(act && action ? { action: { act, name: action } } : {}) });
   };
 
   if (view.unsaved) say('unsaved', 'retry');
@@ -55,18 +57,18 @@ export function messages(view: SyncView, platform: SyncSetup['platform'], now: n
   if (now < FIRST_BUILD || (view.lastOwn !== null && now < view.lastOwn - LATE)) say('clock', undefined, true);
   if (pass && !review && pass.folder !== 'off') {
     if (pass.unsynced && !pass.error) say('unsynced');
-    for (const { name, gap } of pass.devices) if (gap) say(gap === 1 ? 'gapOne' : 'gap', undefined, false, { name: name ?? syncText.another, count: gap });
+    for (const { name, gap } of pass.devices) if (gap) say(gap === 1 ? 'gapOne' : 'gap', undefined, false, { name: name ?? syncText.another, count: gap }, { name, count: gap });
     if (pass.newer) say('newer');
     if (!found.length && view.waiting) say('waiting');
     // Lines held here that the folder lacks: it is not whole, though nothing is wrong and nothing is asked of the learner.
     if (!found.length && pass.lacking.length) {
-      const name = pass.devices.find(({ dev }) => dev === pass.lacking[0])?.name ?? syncText.another;
-      say(pass.lacking.length === 1 ? 'lacks' : 'lacksMany', undefined, false, { name, count: pass.lacking.length });
+      const name = pass.devices.find(({ dev }) => dev === pass.lacking[0])?.name ?? null;
+      say(pass.lacking.length === 1 ? 'lacks' : 'lacksMany', undefined, false, { name: name ?? syncText.another, count: pass.lacking.length }, { name, count: pass.lacking.length });
     }
     if (!found.length) {
       const last = pass.devices.reduce<{ name: string | null; t: number } | null>((best, { name, lastAnswer }) =>
         lastAnswer !== null && lastAnswer > (best?.t ?? 0) ? { name, t: lastAnswer } : best, null);
-      if (last) say('readyFrom', undefined, false, { name: last.name ?? syncText.another, when: when(last.t, now) });
+      if (last) say('readyFrom', undefined, false, { name: last.name ?? syncText.another, when: when(last.t, now) }, { name: last.name, at: last.t });
       else say('ready');
     }
   }

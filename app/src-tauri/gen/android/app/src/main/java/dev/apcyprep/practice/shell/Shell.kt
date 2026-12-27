@@ -47,6 +47,7 @@ import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.viewinterop.AndroidView
 import androidx.compose.ui.zIndex
 import dev.apcyprep.practice.R
+import dev.apcyprep.practice.ui.Appearance
 import dev.apcyprep.practice.ui.Look
 import dev.apcyprep.practice.ui.TrainerTheme
 import dev.apcyprep.practice.ui.colors
@@ -192,7 +193,7 @@ fun PhoneApp(shell: Shell, dark: Boolean, page: @Composable (Place) -> Unit) {
   val context = LocalContext.current
   // Read again when the system changes its colours or its mode: both arrive as a new configuration.
   val configuration = LocalConfiguration.current
-  val look = androidx.compose.runtime.remember(configuration, dark) { lookOf(context, dark) }
+  val look = androidx.compose.runtime.remember(configuration, dark, Appearance.wallpaper) { lookOf(context, dark) }
   val nav = shell.nav
 
   TrainerTheme(look) {

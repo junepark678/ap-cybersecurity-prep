@@ -5,13 +5,15 @@ import { readFileSync, writeFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { runInNewContext } from 'node:vm';
 import { afterAll, beforeAll, expect, it } from 'vitest';
-import { NOW } from '../../testing/trainer-learners';
+import { NOW, PHONE } from '../../testing/trainer-learners';
 import { syntheticLog } from '../../testing/trainer-log';
 import { foldLearner } from '../../trainer/model';
 import type { TrainerIndex } from '../../trainer/types';
 import { CONTRACT_VERSION, FLAG_REASONS, LENGTHS, PAGES, PARTS, readIntent, type Intent, type Signal, type Snapshot } from './contract';
 import { minutesOf } from './host';
-import { onboardingPart, practicePart, progressPart, questionPart, settingsPart, skillPart, skillsPart, type Learner } from './parts';
+import { onboardingPart, practicePart, progressPart, questionPart, skillPart, skillsPart, type Learner } from './parts';
+import { settingsBase, syncPart } from './settings';
+import { SYNC_READY } from '../../testing/phone-settings';
 
 const fixture = (name: string) => resolve(import.meta.dirname, 'fixtures', name);
 const read = (name: string): unknown => JSON.parse(readFileSync(fixture(name), 'utf8'));
@@ -44,7 +46,7 @@ function snapshot(): Snapshot {
       skills: skillsPart(known, { program: null, skills: [met] }),
       skill: skillPart(known, met),
       progress: progressPart(known),
-      settings: settingsPart(known, null, '0.1.0'),
+      settings: settingsBase(known, PHONE, syncPart(SYNC_READY, 'android', PHONE, known.lines, known.now), [], '0.1.0'),
       onboarding: onboardingPart(known),
       document: { serial: 4 },
     },

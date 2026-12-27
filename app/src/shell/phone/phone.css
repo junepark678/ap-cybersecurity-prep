@@ -125,3 +125,15 @@ html.Phone body { background: none; }
   .PhoneDoc--in { animation: none; }
   .PhoneChoice, .PhoneChoice__mark, .PhoneButton { transition: none; }
 }
+
+/* Something to read from Settings (#710): how sync is set up, or the text of a licence. */
+.PhoneRead { padding-top: 8px; }
+.PhoneRead h2 { margin: 24px 0 8px; color: var(--md-on-surface); font: 500 16px/24px var(--font-ui); }
+.PhoneRead h2:first-child { margin-top: 8px; }
+.PhoneRead p + p { margin-top: 12px; }
+.PhoneRead ol { margin: 12px 0 0; padding-left: 24px; }
+.PhoneRead li + li { margin-top: 12px; }
+.PhoneRead code { padding: 1px 4px; border-radius: 4px; background: var(--md-surface-container-high); font: inherit; font-weight: 500; }
+.PhoneRead__lead { color: var(--md-on-surface-variant); font-size: 14px; line-height: 20px; }
+/* A licence keeps its lines: a long one scrolls sideways under the finger, and the page itself only up and down. */
+.PhoneRead pre { margin: 16px 0 0; padding: 12px; border-radius: 12px; background: var(--md-surface-container-low); font: 400 12px/18px "Roboto Mono", monospace; overflow-x: auto; overflow-wrap: normal; white-space: pre; }

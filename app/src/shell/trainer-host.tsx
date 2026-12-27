@@ -316,7 +316,7 @@ async function startSet(sets: SetController, nav: TrainerNav, choice: Omit<SetPl
 }
 
 /** Goes on with the open placement of that program, or begins one. A set with nothing left to ask ends as it is continued. */
-async function openPlacement({ sets, log }: TrainerBackend, program: Program): Promise<boolean> {
+export async function openPlacement({ sets, log }: TrainerBackend, program: Program): Promise<boolean> {
   if (!sets) return false;
   await sets.retry();
   const plan = (await sets.resumable())?.plan;
