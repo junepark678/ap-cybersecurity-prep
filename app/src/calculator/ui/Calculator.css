@@ -317,6 +317,7 @@
   .Wk[data-look="phone"] .WkKey[data-down] .WkKey__face { border-radius: calc(var(--wk-key-radius) * 2); }
   .WkKey__icon { width: 20px; height: 20px; }
   .Wk[data-look="phone"] .WkKey__icon { width: 24px; height: 24px; }
+  .Wk[data-look="phone"] .WkKey[data-long] .WkKey__face { font-size: calc(14px * var(--wk-text) * var(--wk-key-text)); }
   .WkKey__text { white-space: nowrap; }
   .WkKey__raised { font-size: 0.68em; }
   /* The relative a long press gives: small beside the key's own sign, never across it, and large over the key while it is given. */

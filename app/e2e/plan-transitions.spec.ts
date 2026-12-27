@@ -725,8 +725,9 @@ test('a table, its fit and a row that asks it survive leaving and resuming a tim
   const timer = page.getByRole('timer', { name: 'Time remaining' });
   await expect(timer).toContainText('38:00');
   const calculator = page.locator('.Wk');
-  const row = page.getByRole('textbox', { name: wt('rowLabel', { number: 1 }), exact: true });
-  const answer = calculator.locator('.WkRow').first().locator('.WkResult');
+  // The first table takes the place of the empty row (#719 C9), so the row that asks the fit is the second.
+  const row = page.getByRole('textbox', { name: wt('rowLabel', { number: 2 }), exact: true });
+  const answer = calculator.locator('.WkRow').nth(1).locator('.WkResult');
   const cells = calculator.locator('.WkRow--table input');
   const equation = calculator.locator('[data-part="equation"]');
   const canvas = calculator.locator('.Wk__graph canvas');
@@ -741,7 +742,9 @@ test('a table, its fit and a row that asks it survive leaving and resuming a tim
   await calculator.locator('[data-part="fit"]').click();
   await page.getByRole('menuitemradio', { name: workspaceText.linear, exact: true }).click();
   await expect(equation).toContainText('f(x) = 2x');
-  await row.focus();
+  await calculator.locator('[data-part="add"]').click();
+  await page.getByRole('menuitem', { name: workspaceText.expression, exact: true }).click();
+  await expect(row).toBeFocused();
   await page.keyboard.type('f(5)');
   await expect(answer).toHaveAttribute('data-value', '8');
   await expect(canvas).toHaveAttribute('aria-label', /^Graph of /);

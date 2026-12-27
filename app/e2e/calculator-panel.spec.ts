@@ -390,6 +390,16 @@ test('a key pressed in the panel goes no further, what is typed on a row\'s cros
   await page.keyboard.press('Enter');
   await expect(panel.locator('.WkRow')).toHaveCount(3);
   await expect.poll(async () => (await storedTexts(page))?.slice(0, 2)).toEqual(['1+2', expect.stringMatching(/^integral/)]);
+  // Tab in a structure goes to its next place, and after the last the caret is still in the row: Enter there deletes nothing.
+  await field(panel, 3).focus();
+  for (const typed of ['integral', '0', '2', 'x']) {
+    await page.keyboard.type(typed);
+    if (typed !== 'integral') await page.keyboard.press('Tab');
+    await expect(field(panel, 3)).toBeFocused();
+  }
+  await page.keyboard.press('Enter');
+  await expect(panel.locator('.WkRow')).toHaveCount(4);
+  await expect.poll(async () => (await storedTexts(page))?.slice(0, 3)).toEqual(['1+2', expect.stringMatching(/^integral/), 'integral(x,0,2)']);
   // Letters on a button of the panel are the panel's too.
   await button(panel, words.closeCalculator).focus();
   await page.keyboard.type('nk1');

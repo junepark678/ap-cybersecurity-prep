@@ -30,6 +30,8 @@ export interface RowHandlers {
   readonly onOffer: (id: string, name: string) => void;
   /** A slider for every letter the row lacks. */
   readonly onOfferAll: (id: string) => void;
+  /** Lines that were pasted into the row after its first. */
+  readonly onLines: (id: string, lines: readonly string[]) => void;
   readonly onFraction: (id: string) => void;
   readonly onSlide: (id: string, text: string) => void;
   readonly onSlideDone: () => void;
@@ -89,7 +91,8 @@ export function Row({ row, number, idPrefix, colour, dash, curve, shown, caret, 
   const wordsId = `${idPrefix}-words-${row.id}`;
   const described = [noteId, wordsId].join(' ');
   const problem = shown.kind === 'problem' ? shown.failure : null;
-  const words = problem && !caret ? problemWords(problem, row.text, kind ?? 'invalid') : null;
+  // What only a graph shows is no fault where there is none: a few quiet words, and no mark.
+  const words = caret ? null : problem ? problemWords(problem, row.text, kind ?? 'invalid') : shown.kind === 'graphless' ? wt('noGraph') : null;
   const xs = values ? [...values.xs, ...(values.xs.length < VALUE_ROWS ? [''] : [])] : [];
   return <li class="WkRow" ref={itemRef} data-row={row.id} data-caret={caret ? '' : undefined} data-curve={curve ? '' : undefined}
     data-hidden={row.visible ? undefined : ''} data-problem={problem && marked ? problem.code : undefined} data-tools={caret && isFunction && removable ? 2 : undefined}>
@@ -104,6 +107,7 @@ export function Row({ row, number, idPrefix, colour, dash, curve, shown, caret, 
         <MathField id={fieldId} text={row.text} names={names} label={wt('rowLabel', { number })} problem={problem && marked ? problem.span : null}
           systemKeyboard={systemKeyboard} describedBy={described} ref={handle => handlers.fieldRef(row.id, handle)}
           onText={text => handlers.onText(row.id, text)} onEnter={() => handlers.onEnter(row.id)}
+          onLines={lines => handlers.onLines(row.id, lines)}
           onMove={(direction, x) => handlers.onMove(row.id, direction, x)} onEmptyBackspace={() => handlers.onEmptyBackspace(row.id)}
           onFocus={() => handlers.onFocus(row.id)} onBlur={() => handlers.onBlur(row.id)} />
       </div>

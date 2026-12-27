@@ -446,6 +446,12 @@ export function Calculator({ store, look = 'exam', dark = false, ownKeyboard = l
     onMenu(id, from) { openAt({ kind: 'row', id, anchor: anchorOf(from) }, from); },
     onOffer(id, name) { offer(id, [name]); },
     onOfferAll(id) { offer(id, (reading.offers.get(id) ?? []).map(one => one.name)); },
+    onLines(id, lines) {
+      // Each line that was pasted after the first is a row of its own, and the caret ends in the last.
+      let after = id;
+      for (const text of lines) after = store.insert(after, text) ?? after;
+      if (after !== id) focusItem(after);
+    },
     onFraction(id) { store.toggleFraction(id); },
     onSlide(id, text) { store.edit(id, text); },
     onSlideDone() { store.checkpoint(); },
@@ -752,7 +758,7 @@ export function Calculator({ store, look = 'exam', dark = false, ownKeyboard = l
             const offers = reading.offers.get(row.id) ?? [];
             const xs = sheet.values[row.id];
             return <Row key={row.id} row={row} number={index + 1} idPrefix={idPrefix} colour={colour(row.id)} dash={curve ? dashOf(row.id) : undefined} curve={curve}
-              shown={shownOf(row, output, curve, reading.stated.has(row.id), offers.length > 0)} caret={caret === row.id}
+              shown={shownOf(row, output, curve, reading.stated.has(row.id), offers.length > 0, graphAllowed)} caret={caret === row.id}
               marked={focused !== row.id || quiet} removable={items.length > 1 || row.text !== ''} kind={output?.kind} asFraction={sheet.fractions.includes(row.id)}
               slider={reading.sliders.get(row.id)} offers={curve ? [] : offers} isFunction={reading.functions.has(row.id)}
               values={xs && reading.functions.has(row.id) ? { xs, ys: valuesAt(reading.engine, state.angle, row.id, xs) } : undefined}

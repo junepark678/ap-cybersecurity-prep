@@ -2,7 +2,8 @@ import { describe, expect, it } from 'vitest';
 import { readFitTable } from '../fit/state';
 import { curveLook } from '../graph/colours';
 import { readParameters } from '../plot/parameters';
-import { readRows, valuesAt } from './reading';
+import { evaluateRows } from '..';
+import { readRows, shownOf, valuesAt } from './reading';
 import { colourOf, readSheet, withSheet } from './sheet';
 import { readCalculatorState, type CalculatorState } from './state';
 import { CalculatorStore } from './store';
@@ -222,6 +223,18 @@ describe('what the rows are read as (#717)', () => {
     expect(reading.graphRows.map(row => [row.id, row.visible])).toEqual([['e1', true], ['e2', false], ['e3', false]]);
     expect(read(['2+3', 'sqrt(2)']).reading.drawable).toBe(false);
     expect(read(['y=x'], [], false).reading.drawable).toBe(false);
+  });
+
+  it('calls what only a graph shows no fault where there is no graph', () => {
+    const shown = (text: string, graph: boolean) => {
+      const { store, reading } = read([text], [], graph);
+      const row = store.state.expressions[0]!;
+      return shownOf(row, evaluateRows(reading.engine)[0], reading.curves.has('e1'), reading.stated.has('e1'), false, graph).kind;
+    };
+    expect(['x = 3', 'y = 2', 'x^2+y^2=4', 'x<3'].map(text => shown(text, false))).toEqual(['graphless', 'graphless', 'graphless', 'graphless']);
+    expect(['x = 3', 'x^2+y^2=4'].map(text => shown(text, true))).toEqual(['none', 'none']);
+    // A number is a number with or without a graph, and a row that cannot be read is a fault in both.
+    expect([shown('2+3', false), shown('2+', false), shown('2+', true)]).toEqual(['value', 'problem', 'problem']);
   });
 
   it('offers a slider for each letter without a value, and gives the row that states one a slider', () => {

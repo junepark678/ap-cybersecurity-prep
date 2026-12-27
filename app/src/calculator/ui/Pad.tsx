@@ -20,6 +20,8 @@ function Face({ face }: { face: string }) {
   return <span class="WkKey__text">{parts.map((part, index) => part.startsWith('^') ? <sup key={index} class="WkKey__raised">{part.slice(1)}</sup> : part)}</span>;
 }
 
+/** A word of four letters is set smaller where the keys are a phone's. */
+const LONG = /^[a-z]{4,}$/;
 const nameOf = (key: { name: PadKey['name']; nameValues?: Record<string, string> }): string => wt(key.name, key.nameValues);
 
 /** What one press of a pointer on a key is doing. */
@@ -98,7 +100,7 @@ export function Pad({ page, onPage, onPress, onTick, wide = false }: PadProps) {
 
   return <div class="WkPad" data-page={page} role="group" aria-label={wt('keypad')} onMouseDown={event => event.preventDefault()}>
     {padOf(page, wide).map((row, index) => <div key={index} class="WkPad__row">
-      {row.map(key => <button key={key.id} type="button" tabIndex={-1} class={`WkKey WkKey--${key.tone}`} data-key={key.id}
+      {row.map(key => <button key={key.id} type="button" tabIndex={-1} class={`WkKey WkKey--${key.tone}`} data-key={key.id} data-long={LONG.test(key.face ?? '') ? '' : undefined}
         data-down={down === key.id ? '' : undefined} aria-label={nameOf(key)} aria-pressed={key.page ? key.page === page : undefined}
         onPointerDown={event => begin(key, event)}
         onPointerUp={event => {

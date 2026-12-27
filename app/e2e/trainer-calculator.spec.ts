@@ -117,7 +117,8 @@ test('Tab stays in the calculator, and no key pressed in it answers the question
   await expect(page.getByRole('button', { name: setText.dontKnow, exact: true })).toBeEnabled();
   await expect(row(page, 1)).toBeFocused();
   const typed = () => page.evaluate(key => (JSON.parse(localStorage.getItem(key) ?? 'null') as { expressions: { text: string }[] }).expressions.map(({ text }) => text), KEY);
-  expect((await typed())[0]).toMatch(/^integral\(.*pi.*sin\(x\)/);
+  // Tab went from one place of the integral to the next: all of it is in the row.
+  await expect.poll(async () => (await typed())[0]).toBe('integral(sin(x),0,pi)');
   await shot('m1-tab-stays', 'viewport');
 
   // Tab goes round inside the panel, both ways.

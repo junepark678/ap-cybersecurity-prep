@@ -566,6 +566,15 @@ test.describe('calculator workspace', () => {
         }));
         expect(faults, at).toEqual([]);
         expect(await page.locator('.WkKey__more').count(), at).toBeGreaterThan(2);
+        // And no sign is wider than its key.
+        const wide = await page.locator('.WkKey').evaluateAll(keys => keys.flatMap(one => {
+          const face = one.querySelector('.WkKey__face')!.getBoundingClientRect();
+          return [...one.querySelectorAll('.WkKey__face > *')].some(sign => {
+            const box = sign.getBoundingClientRect();
+            return box.left < face.left + 1 || box.right > face.right - 1;
+          }) ? [(one as HTMLElement).dataset.key] : [];
+        }));
+        expect(wide, at).toEqual([]);
         if (width !== 360) await shot(`s1-${look}-${width}-${name}`, page.locator('.WkPad'));
       }
     }
@@ -833,5 +842,101 @@ test.describe('calculator workspace', () => {
     await open(page, appUrl, { query: '&look=exam&rule=scientific', seed: seedOf(['1+1']) });
     await part(page.locator('.WkBar'), 'menu').click();
     await expect(part(page, 'zoom')).toHaveCount(0);
+  });
+
+  // What the engine and the field of #720 brought.
+
+  test('makes a row of each line that is pasted, with the caret in the last (#720)', async ({ page, appUrl }) => {
+    await open(page, appUrl, { query: '&look=exam', seed: seedOf(['', '7*8']) });
+    await box(page, 1).focus();
+    await box(page, 1).evaluate(element => {
+      const data = new DataTransfer();
+      data.setData('text/plain', 'y = x²\n\na = 3\n2 × a');
+      element.dispatchEvent(new ClipboardEvent('paste', { clipboardData: data, bubbles: true, cancelable: true }));
+    });
+    await expect.poll(() => texts(page)).toEqual(['y=x^2', 'a=3', '2*a', '7*8']);
+    await expect(box(page, 3)).toBeFocused();
+    await expect(result(page, 3)).toHaveAttribute('data-value', '6');
+    await expect(line(page, 1)).toHaveAttribute('data-curve', '');
+    // One line is typed into the row as it was before.
+    await box(page, 4).focus();
+    await page.keyboard.press('End');
+    await box(page, 4).evaluate(element => {
+      const data = new DataTransfer();
+      data.setData('text/plain', '+1');
+      element.dispatchEvent(new ClipboardEvent('paste', { clipboardData: data, bubbles: true, cancelable: true }));
+    });
+    await expect.poll(() => texts(page)).toEqual(['y=x^2', 'a=3', '2*a', '7*8+1']);
+  });
+
+  test('has keys for the mean, the median, the deviations, percent and the prime (#720)', async ({ page, appUrl, shot }) => {
+    await open(page, appUrl, { query: '&look=exam', seed: seedOf(['f(x)=x^3', '']) });
+    await part(page.locator('.WkBar'), 'keypad').click();
+    await key(page, 'page-functions').click();
+    await box(page, 2).focus();
+    for (const [name, spoken] of [['mean', words.keyMean], ['median', words.keyMedian], ['stdev', words.keyStdev], ['percent', words.keyPercent], ['prime', words.keyPrime]] as const) {
+      await expect(key(page, name)).toHaveAccessibleName(spoken);
+    }
+    const hold = async (name: string) => {
+      const at = (await key(page, name).boundingBox())!;
+      await page.mouse.move(at.x + at.width / 2, at.y + at.height / 2);
+      await page.mouse.down();
+      await expect(key(page, name).locator('.WkKey__held')).toBeVisible();
+      await page.mouse.up();
+    };
+    const rows: readonly (readonly [() => Promise<void>, string, string])[] = [
+      [async () => { await key(page, 'mean').click(); await page.keyboard.type('1,2,6'); }, 'mean(1,2,6)', '3'],
+      [async () => { await key(page, 'median').click(); await page.keyboard.type('1,2,6'); }, 'median(1,2,6)', '2'],
+      [async () => { await key(page, 'stdev').click(); await page.keyboard.type('2,4'); }, 'stdev(2,4)', '1.414213562'],
+      [async () => { await hold('stdev'); await page.keyboard.type('2,4'); }, 'stdevp(2,4)', '1'],
+      [async () => { await page.keyboard.type('200*15'); await key(page, 'percent').click(); }, '200*15%', '30'],
+      [async () => { await page.keyboard.type('f'); await key(page, 'prime').click(); await page.keyboard.type('(2)'); }, 'f\'(2)', '12']
+    ];
+    for (const [index, [type, text, value]] of rows.entries()) {
+      await type();
+      await expect.poll(async () => (await texts(page))![index + 1], text).toBe(text);
+      await expect(result(page, index + 2), text).toHaveAttribute('data-value', value);
+      await page.keyboard.press('End');
+      await page.keyboard.press('Enter');
+    }
+    await shot('keys-of-a-list', 'viewport');
+    // The comparisons that are also so are a long press away.
+    await hold('less');
+    await expect.poll(async () => (await texts(page))![7]).toBe('<=');
+    // Nine keys to a row here, with the brackets and the comma of a list; a phone has eight, and those among its numbers.
+    const sizes = () => page.locator('.WkPad__row').evaluateAll(all => all.map(one => [one.children.length, one.scrollWidth <= one.clientWidth]));
+    expect(await sizes()).toEqual([[9, true], [9, true], [9, true], [9, true]]);
+    await expect(key(page, 'comma')).toBeVisible();
+    await open(page, appUrl, { query: '&look=phone', width: 360, height: 640 });
+    await key(page, 'page-functions').click();
+    expect(await sizes()).toEqual([[8, true], [8, true], [8, true], [8, true]]);
+    for (const name of ['mean', 'median', 'stdev', 'percent', 'prime']) await expect(key(page, name)).toBeVisible();
+    await key(page, 'mean').click();
+    await key(page, 'page-numbers').click();
+    for (const name of ['digit-1', 'comma', 'digit-2', 'comma', 'digit-6']) await key(page, name).click();
+    await expect.poll(async () => (await texts(page))![0]).toBe('mean(1,2,6)');
+    await expect(result(page, 1)).toHaveAttribute('data-value', '3');
+    await shot('keys-of-a-list-phone', 'viewport');
+  });
+
+  test('says of a row that only a graph shows that it needs one, and calls it no fault (#720)', async ({ page, appUrl, shot }) => {
+    await open(page, appUrl, { query: '&look=exam&rule=scientific', seed: seedOf(['x = 3', 'x^2+y^2=4', '2+', '7*8']) });
+    await box(page, 4).focus();
+    for (const number of [1, 2]) {
+      await expect(part(line(page, number), 'words')).toHaveText(words.noGraph);
+      await expect(part(line(page, number), 'mark')).toHaveCount(0);
+      await expect(line(page, number)).not.toHaveAttribute('data-problem');
+      await expect(line(page, number).locator('[aria-invalid="true"]')).toHaveCount(0);
+    }
+    // A row that cannot be read is a fault as before.
+    await expect(part(line(page, 3), 'mark')).toBeVisible();
+    await expect(result(page, 4)).toHaveAttribute('data-value', '56');
+    await shot('needs-a-graph', 'viewport');
+    // With a graph the same rows are drawn, and nothing is said.
+    await open(page, appUrl, { query: '&look=exam' });
+    await typeRows(page, ['x=3', 'x^2+y^2=4', '']);
+    await expect(graph(page)).toBeVisible();
+    await expect(line(page, 1)).toHaveAttribute('data-curve', '');
+    await expect(part(page, 'words')).toHaveCount(0);
   });
 });
