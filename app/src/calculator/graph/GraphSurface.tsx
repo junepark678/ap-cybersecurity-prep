@@ -37,6 +37,7 @@ export function GraphSurface(props: GraphSurfaceProps) {
   useImperativeHandle(props.ref, () => ({
     home: () => surface.current?.home(),
     fit: () => surface.current?.fit(),
+    reach: id => surface.current?.reach(id) ?? null,
     focus: () => canvas.current?.focus({ preventScroll: true })
   }), []);
 

@@ -760,7 +760,7 @@ test('a table, its fit and a row that asks it survive leaving and resuming a tim
   await expect(timer).toContainText('38:00');
   expect(await stored()).toEqual(before);
   await expect(cells.nth(0)).toHaveValue('0');
-  await expect(cells.nth(1)).toHaveValue('-2');
+  await expect(cells.nth(1)).toHaveValue('−2');
   await expect(cells.nth(5)).toHaveValue('2');
   await expect(equation).toContainText('f(x) = 2x');
   await expect(answer).toHaveAttribute('data-value', '8');

@@ -106,6 +106,10 @@ describe('moving', () => {
     expect(vertical(hand('←', 'x^2'), 'down')).toEqual({ path: [], at: 2 });
     expect(vertical(hand('←', 'x^2'), 'up')).toBeNull();
   });
+  it.each([
+    ['abs(x-2→+1', 'abs(x-2)+1'], ['sqrt(x-2→+1', 'sqrt(x-2)+1'], ['floor(x-2→+1', 'floor(x-2)+1'], ['x^(1/3→→+1', 'x^(1/3)+1'],
+    ['1/abs(x-2→→+1', '1/abs(x-2)+1'], ['abs(x-2→←+1', 'abs(x-2+1)'], ['|x-2→+1', 'abs(x-2)+1'], ['sin(x-2→+1', 'sin(x-2)+1']
+  ])('right leaves what %s opened, as a closing parenthesis does', (keys, line) => { expect(text(hand(keys))).toBe(line); });
   it('leaps over numbers, names and structures', () => {
     const state = hand('', '12+sqrt(x)');
     expect(leap(state, -1)).toEqual({ path: [], at: 3 });

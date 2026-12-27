@@ -19,14 +19,23 @@ to unrounded values. Evaluation and derivative errors are relative, at most
 root and intersection coordinates up to 1e-8. The extremum coordinate
 limit is 1e-6. No uncertainty band is added to those tolerances.
 
-The second check enters the same steps through the public controls of the
-standalone calculator. It types the authored search bounds, verifies the
-visible viewport and checks the selected point type and coordinate at six
-significant digits. Scalar readings allow for rounding to twelve significant
-digits. BC-2 B10 specifies no interval, so both checks use the window from −1 to 2
+The second check types the same steps into the standalone calculator key by
+key, as a student does. Typed so, a fraction stays open for what follows it
+until the right arrow leaves it: a step is written with brackets around the
+fraction, `(a/b)+c`, or with the fraction last, `c+a/b`. BC-4 B05 and B13 and
+BC-5 B01 are not written so yet in their second step and give another value
+when typed; the check puts these three in as text, as a paste does, and names
+them in `READ_OTHERWISE_TYPED`. The check types the authored search bounds as the edges of
+the view in the calculator's menu and reads the view from the graph's label.
+It then goes through the dots of the curve with **Tab**: each reference point
+must be said, by its kind, to the five digits a point is said with. A row's
+value is shown with ten digits, and the check allows for that rounding.
+BC-2 B10 specifies no interval, so both checks use the window from −1 to 2
 and test that the value is negative before the zero and positive after it.
 The Playwright report identifies each step by question, part and operation.
-BC-3 B01 sets the table start to −0.003 and the step to 0.002. Both checks
+For a table the step is written as `f(x)=…` and the row's menu gives its table
+of values; the x of each line is typed, from the start by the step. BC-3 B01
+starts at −0.003 with a step of 0.002. Both checks
 inspect the rows at −0.001 and 0.001. The numerical reference for these rows
 is `sin(0.005)/0.007`, so the test distinguishes the finite samples from the
 limiting value. BC-3 B09 must locate a maximum within the revenue search

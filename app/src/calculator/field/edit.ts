@@ -668,6 +668,16 @@ export function move(state: State, direction: -1 | 1): State {
   if (next) return caretAt(state.row, settle(state.row, { path: head.path, at: head.at + direction }, direction));
   const outer = around(caret);
   if (!outer) return caretAt(state.row, head);
+  if (direction > 0 && outer.atom.t === 'paren' && outer.atom.how === 'text') {
+    // The parentheses of `abs(x-2` said where the bars end: right leaves both, as `)` does.
+    const flat = dissolve(caret, here(caret), here(caret).length);
+    const holder = around(flat);
+    const whole = holder && here(flat).length === here(caret).length;
+    if (whole && (script(holder.atom) || holder.atom.slots.length === 1 || holder.atom.held || (holder.atom.t === 'root' && holder.slot === 1))) {
+      const out = leave(flat);
+      return caretAt(out.row, out.place);
+    }
+  }
   const beside = outer.slot + direction;
   if (outer.atom.slots[beside]) {
     const step = head.path[head.path.length - 1]!;

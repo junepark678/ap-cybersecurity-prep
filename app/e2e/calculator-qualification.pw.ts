@@ -43,26 +43,33 @@ async function panel(page: Page) {
   return page.getByRole('dialog', { name: 'Calculator' });
 }
 
+/** The calculator of a host: on its bench, or in the panel of a timed part that allows a graph. */
 async function open(page: Page, appUrl: string, host: Host): Promise<Locator> {
   if (host === 'standalone') {
-    await page.goto(new URL('gallery-calculator.html?policy=graphing', appUrl).href);
-    return page.locator('.Calc');
+    await page.goto(new URL('gallery-calculator.html?bare', appUrl).href);
+    return page.locator('.Wk');
   }
   await page.goto(appUrl);
   await beginPlan(page, title, 'Standard');
   await startSection(page);
   await expect(promptPane(page)).toHaveAttribute('data-item', 'fx-calc-m1-q01');
+  // A part without graphing: a row has its value, and a row in x draws nothing.
   const scientific = await panel(page);
-  await expect(scientific).toHaveAttribute('data-mode', 'scientific');
-  await scientific.locator('.CalcRow__input').first().fill('2^10');
-  await expect(scientific.locator('.CalcRow__result').first()).toHaveText('= 1024');
+  await expect(scientific.getByRole('textbox', { name: 'Row 1', exact: true })).toBeFocused();
+  await page.keyboard.type('2^10');
+  await expect(scientific.locator('.WkResult').first()).toHaveAttribute('data-value', '1024');
+  await page.keyboard.press('Enter');
+  await page.keyboard.type('y=x');
+  await expect(scientific.locator('.Wk__graph')).toHaveCount(0);
+  await page.keyboard.press('Backspace');
+  await page.keyboard.press('Backspace');
+  await page.keyboard.press('Backspace');
+  await page.keyboard.press('Backspace');
+  await expect(scientific.locator('.WkRow')).toHaveCount(1);
   await page.keyboard.press('Escape');
   await endSection(page);
   await startSection(page);
-  const graphing = await panel(page);
-  await graphing.locator('.Segmented__option').filter({ hasText: /^Graphing$/ }).click();
-  await expect(graphing).toHaveAttribute('data-mode', 'graphing');
-  return graphing;
+  return panel(page);
 }
 
 async function attach(info: TestInfo, name: string, data: unknown) {
@@ -258,15 +265,26 @@ for (const host of ['standalone', 'timed'] as const) {
     const timer = page.getByRole('timer', { name: 'Time remaining' });
     if (host === 'timed') await promptPane(page).getByRole('radio', { name: 'C C' }).click();
     const before = host === 'timed' ? await timer.innerText() : null;
-    const field = () => calc.locator('.CalcRow__input').first();
-    const result = () => calc.locator('.CalcRow__result').first();
-    const canvas = () => calc.locator('canvas[data-render]');
-    await field().fill('1/0');
-    await expect(calc.locator('.CalcRow__input').first()).toHaveAttribute('aria-invalid', 'true');
-    await field().fill('6*7');
-    await field().press('Enter');
-    await expect(result()).toHaveText('= 42');
-    await calc.getByRole('button', { name: 'Zoom in', exact: true }).press('Enter');
+    const field = () => calc.getByRole('textbox', { name: 'Row 1', exact: true });
+    const result = () => calc.locator('.WkRow').first().locator('.WkResult');
+    const canvas = () => calc.locator('.Wk__graph canvas');
+    /** Writes the first row anew. */
+    const write = async (text: string) => {
+      await field().focus();
+      await page.keyboard.press('ControlOrMeta+a');
+      await page.keyboard.type(text);
+    };
+    await write('1/0');
+    await page.keyboard.press('ArrowRight');
+    await expect(field()).toHaveAttribute('aria-invalid', 'true');
+    await write('6*7');
+    await expect(result()).toHaveAttribute('data-value', '42');
+    await write('y=x');
+    await expect(canvas()).toHaveAttribute('data-render', 'done');
+    const wide = JSON.parse((await canvas().getAttribute('data-view'))!).xMax as number;
+    await canvas().focus();
+    await page.keyboard.press('+');
+    await expect.poll(async () => JSON.parse((await canvas().getAttribute('data-view'))!).xMax as number).toBeLessThan(wide);
     await expect(canvas()).toHaveAttribute('data-render', 'done');
     if (host === 'timed') {
       const resize = calc.getByRole('button', { name: calculatorText.resizePanel, exact: true });
@@ -280,7 +298,7 @@ for (const host of ['standalone', 'timed'] as const) {
     await expect(canvas()).toHaveAttribute('data-render', 'done');
     const timings = await field().evaluate(async node => {
       const input = node as HTMLInputElement;
-      const graph = input.closest('.Calc')!.querySelector('canvas[data-render]')!;
+      const graph = input.closest('.Wk')!.querySelector('.Wk__graph canvas')!;
       const until = async (check: () => boolean) => {
         const start = performance.now();
         while (!check()) {
@@ -289,30 +307,32 @@ for (const host of ['standalone', 'timed'] as const) {
         }
         return performance.now() - start;
       };
+      // The whole row is replaced by text from elsewhere, as a paste over everything does.
       const change = (value: string) => {
-        input.value = value;
-        input.dispatchEvent(new Event('input', { bubbles: true }));
+        input.dispatchEvent(new KeyboardEvent('keydown', { key: 'a', ctrlKey: true, bubbles: true, cancelable: true }));
+        const data = new DataTransfer();
+        data.setData('text/plain', value);
+        input.dispatchEvent(new ClipboardEvent('paste', { clipboardData: data, bubbles: true, cancelable: true }));
       };
       const frame = () => new Promise(requestAnimationFrame);
-      for (const source of ['sin(5000*x)', 'tan(x)', '1/(x-2)^2']) {
+      for (const source of ['y=sin(5000*x)', 'y=tan(x)', 'y=1/(x-2)^2']) {
         change(source);
         await frame();
       }
       const graphStart = performance.now();
-      change('x^2-2');
+      change('y=x^2-2');
       await frame();
-      const legend = graph.closest('.Graph')!.querySelector('.Graph__legend')!;
-      await until(() => graph.getAttribute('data-render') === 'done' && legend.textContent!.includes('x^2-2'));
+      await until(() => graph.getAttribute('data-render') === 'done' && graph.getAttribute('aria-label')!.includes('x^2-2'));
       const graphMs = performance.now() - graphStart;
-      change('sin(4999*x)');
+      change('y=sin(4999*x)');
       await frame();
       const keyboardStart = performance.now();
       change('19+23');
-      await until(() => input.closest('.CalcRow')!.querySelector('.CalcRow__result')?.textContent?.trim() === '= 42');
+      await until(() => input.closest('.WkRow')!.querySelector('.WkResult')?.getAttribute('data-value') === '42');
       return { graphMs, keyboardMs: performance.now() - keyboardStart };
     });
     await attach(info, 'interaction-latency', timings);
-    await expect(field()).toHaveValue('19+23');
+    await expect(result()).toHaveAttribute('data-value', '42');
     if (host === 'timed') {
       await expect(timer).not.toHaveText(before!);
       const saved = await savedPlans(page);
@@ -327,15 +347,14 @@ for (const host of ['standalone', 'timed'] as const) {
     } else {
       await page.reload();
     }
-    await expect(field()).toHaveValue('19+23');
-    await expect(result()).toHaveText('= 42');
+    await expect(result()).toHaveAttribute('data-value', '42');
   });
 }
 
 test('ME1.7 installed timed plan transitions', async ({ page, appUrl }, info) => {
   await page.clock.install();
   const calc = await open(page, appUrl, 'timed');
-  await expect(calc.locator('.CalcRow__result').first()).toHaveText('= 1024');
+  await expect(calc.locator('.WkResult').first()).toHaveAttribute('data-value', '1024');
   // Expire the switchable part with the calculator open, then exercise off/keep/clear from the real files.
   await page.clock.fastForward(600_000);
   await expect(calc).toHaveCount(0);
@@ -349,15 +368,17 @@ test('ME1.7 installed timed plan transitions', async ({ page, appUrl }, info) =>
   await startSection(page);
   await expect(promptPane(page)).toHaveAttribute('data-item', 'fx-calc-m4-q01');
   const kept = await panel(page);
-  await expect(kept).toHaveAttribute('data-mode', 'graphing');
-  await expect(kept.locator('.CalcRow__input').first()).toHaveValue('2^10');
+  await expect(kept.locator('.WkResult').first()).toHaveAttribute('data-value', '1024');
   await page.keyboard.press('Escape');
   await endSection(page);
   await startSection(page);
   await expect(promptPane(page)).toHaveAttribute('data-item', 'fx-calc-m5-q01');
   const cleared = await panel(page);
-  await expect(cleared).toHaveAttribute('data-mode', 'graphing');
-  await expect(cleared.locator('.CalcRow__input').first()).toHaveValue('');
+  await expect(cleared.locator('.WkRow')).toHaveCount(1);
+  await expect(cleared.locator('.WkResult')).toHaveCount(0);
+  // A part with a graph draws a row in x.
+  await page.keyboard.type('y=x');
+  await expect(cleared.locator('.Wk__graph canvas')).toHaveAttribute('data-render', 'done');
   await attach(info, 'transitions', await savedPlans(page));
 });
 
