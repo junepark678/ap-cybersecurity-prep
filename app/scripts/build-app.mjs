@@ -114,6 +114,11 @@ export async function buildApp({ release, loadExams, extraFixturePlans = [], com
     if (policy(calculatorHtml) !== policy(indexHtml)) throw new Error('gallery-calculator.html must carry the same Content-Security-Policy meta as index.html');
     await writeFile(resolve(dist, 'gallery-calculator.html'), calculatorHtml);
     await bundle('src/gallery/calculator-lab.tsx', 'gallery-calculator.js');
+    // The field lab (#715): the calculator's field alone, in the exam's look and in the phone's.
+    const fieldHtml = await readFile('gallery-field.html', 'utf8');
+    if (policy(fieldHtml) !== policy(indexHtml)) throw new Error('gallery-field.html must carry the same Content-Security-Policy meta as index.html');
+    await writeFile(resolve(dist, 'gallery-field.html'), fieldHtml);
+    await bundle('src/gallery/field-lab.tsx', 'gallery-field.js');
     // The plan lab (#341): the v2 fixture forms through the subject view, the frame and the score providers.
     const planHtml = await readFile('gallery-plan.html', 'utf8');
     if (policy(planHtml) !== policy(indexHtml)) throw new Error('gallery-plan.html must carry the same Content-Security-Policy meta as index.html');
