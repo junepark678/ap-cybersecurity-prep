@@ -374,7 +374,8 @@ function Asked({ name, view, ending, moved, sets, nextUp, index, items, onPage, 
             maxLength={ENTRY_LENGTH} placeholder={setText.answer} value={given === null ? setText.notKnown : entry} readOnly={locked} onInput={event => { setProblem(null); void sets.type(event.currentTarget.value); }} />
           {answer.kind === 'numeric' && answer.unit ? <span class="PhoneEntry__unit">{answer.unit}</span> : null}
           {/* A tap on Check leaves the field what it is: one that was typed in keeps its keyboard until the answer is taken. */}
-          {locked ? null : <button type="submit" class="PhoneButton" data-idle={answered ? undefined : ''} onMouseDown={event => event.preventDefault()}>{setText.check}</button>}
+          {/* While the number's keys are open, Check is on them: it is not said twice. */}
+          {locked || numbers ? null : <button type="submit" class="PhoneButton" data-idle={answered ? undefined : ''} onMouseDown={event => event.preventDefault()}>{setText.check}</button>}
         </div>
         <p class="PhoneEntry__help" id={`${item.id}-answer--help`}>
           {problem ? problem.words : given === undefined ? answer.kind === 'short' ? answer.format : null
@@ -404,7 +405,7 @@ function Asked({ name, view, ending, moved, sets, nextUp, index, items, onPage, 
       </div> : null}
     </> : null}
   </div>
-  {!paper ? null : writing && item ? <paper.Paper stem={typeset(item.stem)} asked={<Content item={item} id="asked" blocks={item.stem} />} lines={scratch} calculator={tool} calculating={calculating} onCalculator={() => setCalculating(on => !on)}
+  {!paper ? null : writing && item && (program === 'sat-math' || program === 'bc') ? <paper.Paper program={program} stem={typeset(item.stem)} asked={<Content item={item} id="asked" blocks={item.stem} />} lines={scratch} calculator={tool} calculating={calculating} onCalculator={() => setCalculating(on => !on)}
     onWhole={() => { setCalculating(false); setLayer('whole'); }} onTick={tick} onLines={lines => { setScratch(lines); notes.keep(name, { paper: lines }); }} />
     : calculating ? <paper.CalculatorAlone onTick={tick} /> : null}
   {numbers ? <div class="PhonePad"><Keys keys={NUMBER_KEYS} columns={4} label={setText.answer} onAct={number} onTick={tick} /></div> : null}</>;

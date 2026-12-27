@@ -84,6 +84,16 @@ button.PaperPiece:active { background: var(--md-surface-container-highest); colo
 .PaperGiven__chip:active { background: var(--md-secondary-container); }
 /* One that the keys cannot write is read, and not tapped. */
 .PaperGiven__chip--shown { background: none; padding: 0 4px; }
+/* More of a held key's kind, in the line's place: one letter or sign each, wide enough for a thumb. */
+.PaperGiven--more { gap: 4px; padding-left: var(--phone-inset-left, 0px); }
+/* The signs of `=` stand at its side of the line. */
+.PaperGiven--signs { justify-content: flex-end; padding-right: 6px; -webkit-mask-image: none; mask-image: none; }
+.PaperGiven__chip--one { justify-content: center; min-width: 36px; min-height: 36px; padding: 0 6px; font-size: calc(17px * min(var(--phone-zoom, 1), 1.3) / var(--phone-zoom, 1)); }
+.PaperGiven__case {
+  position: sticky; left: 0; z-index: 1; flex: none; align-self: stretch; min-width: 46px; margin: 0; padding: 0 8px; border: 0; background: var(--md-surface);
+  color: var(--md-on-surface-variant); font: 500 calc(12px * min(var(--phone-zoom, 1), 1.3) / var(--phone-zoom, 1))/1 var(--font-ui); letter-spacing: 0.04em;
+}
+.PaperGiven__case[aria-pressed="true"] { color: var(--md-primary); }
 
 /* The question shows through for as long as a finger rests on its line. */
 .Paper--peek .Paper__page, .Paper--peek .PhoneKeys { visibility: hidden; }

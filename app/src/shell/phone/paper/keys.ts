@@ -15,31 +15,71 @@ const put = (...tokens: string[]): Stroke => ({ put: tokens });
 const sign = (face: string, name: string, act: Stroke = put(face)): Flick<Stroke> => ({ face, name, act });
 const digit = (n: string, extra: Partial<Key<Stroke>> = {}): Key<Stroke> => ({ id: n, face: n, name: n, act: put(n), tone: 'digit', ...extra });
 
-export const PAPER_KEYS: readonly Key<Stroke>[] = [
-  { id: 'x', face: 'x', name: 'x', act: put('x'), up: sign('x²', paperText.xSquared, put('x', UP, '2', OUT)), left: sign('u', 'u'), right: sign('v', 'v'), down: sign('dx', paperText.dx, put('d', 'x')) },
-  digit('7'), digit('8'), digit('9'),
-  { id: 'bracket', face: '( )', name: paperText.parenthesis, act: { do: 'bracket' }, left: sign('(', paperText.opens), right: sign(')', paperText.closes) },
-  { id: 'back', face: { icon: 'backspace' }, name: paperText.back, act: { do: 'back' }, repeat: true, tone: 'act' },
+/** The programs whose questions are worked out on paper. */
+export type Program = 'sat-math' | 'bc';
 
-  { id: 'e', face: 'e', name: paperText.eTo, act: put('e', UP), up: sign('ln', paperText.log), right: sign('π', paperText.pi) },
-  digit('4'), digit('5'), digit('6'),
-  { id: 'minus', face: '−', name: paperText.minus, act: put('−'), up: sign('·', paperText.times) },
-  { id: 'raise', face: '^', name: paperText.raise, act: { do: 'raise' } },
+const x = (extra: Partial<Key<Stroke>>): Key<Stroke> => ({ id: 'x', face: 'x', name: 'x', act: put('x'), up: sign('x²', paperText.xSquared, put('x', UP, '2', OUT)), hold: paperText.letters, ...extra });
+/** The three keys above the pencil are the program's own. Every other key stands where it stands in both, so that the thumb learns one board. */
+const OWN: Readonly<Record<Program, readonly Key<Stroke>[]>> = {
+  bc: [
+    x({ left: sign('u', 'u'), right: sign('y', 'y'), down: sign('dx', paperText.dx, put('d', 'x')) }),
+    { id: 'e', face: 'e', name: paperText.eTo, act: put('e', UP), up: sign('ln', paperText.log), right: sign('π', paperText.pi) },
+    { id: 'integral', face: '∫', name: paperText.integral, act: put('∫'), up: sign('∣₀¹', paperText.between, put('|', DOWN)), right: sign('d', 'd') },
+  ],
+  'sat-math': [
+    x({ right: sign('|', paperText.bar) }),
+    { id: 'y', face: 'y', name: 'y', act: put('y'), up: sign('y²', paperText.ySquared, put('y', UP, '2', OUT)), right: sign('π', paperText.pi), hold: paperText.letters },
+    { id: 'less', face: '<', name: paperText.less, act: put('<'), up: sign('≤', paperText.atMost), right: sign('>', paperText.greater), down: sign('≥', paperText.atLeast) },
+  ],
+};
 
-  { id: 'integral', face: '∫', name: paperText.integral, act: put('∫'), up: sign('∣₀¹', paperText.between, put('|', DOWN)), right: sign('d', 'd') },
-  digit('1'),
-  digit('2', { up: sign('□²', paperText.squared, { power: '2' }) }),
-  digit('3', { up: sign('□³', paperText.cubed, { power: '3' }) }),
-  { id: 'plus', face: '+', name: paperText.plus, act: put('+'), up: sign('±', paperText.plusMinus) },
-  { id: 'same', face: paperText.same, name: paperText.sameAbove, act: { do: 'same' }, tone: 'act', small: true },
+/** The keys of a program's paper. */
+export function paperKeys(program: Program): readonly Key<Stroke>[] {
+  const [first, second, third] = OWN[program];
+  return [
+    first,
+    digit('7'), digit('8'), digit('9'),
+    { id: 'bracket', face: '( )', name: paperText.parenthesis, act: { do: 'bracket' }, left: sign('(', paperText.opens), right: sign(')', paperText.closes) },
+    { id: 'back', face: { icon: 'backspace' }, name: paperText.back, act: { do: 'back' }, repeat: true, tone: 'act' },
 
-  { id: 'ink', face: { icon: 'pencil' }, name: paperText.write, act: { do: 'ink' }, tone: 'act' },
-  digit('0'),
-  { id: 'point', face: '.', name: paperText.point, act: put('.'), tone: 'digit' },
-  { id: 'over', face: '/', name: paperText.over, act: put(OVER), up: sign('√', paperText.root, put(ROOT)) },
-  { id: 'equals', face: '=', name: paperText.equals, act: put('='), up: sign('→', paperText.arrow) },
-  { id: 'enter', face: { icon: 'return' }, name: paperText.enter, act: { do: 'enter' }, tone: 'act' },
-];
+    second,
+    digit('4'), digit('5'), digit('6'),
+    { id: 'minus', face: '−', name: paperText.minus, act: put('−'), up: sign('·', paperText.times) },
+    { id: 'raise', face: '^', name: paperText.raise, act: { do: 'raise' } },
+
+    third,
+    digit('1'),
+    digit('2', { up: sign('□²', paperText.squared, { power: '2' }) }),
+    digit('3', { up: sign('□³', paperText.cubed, { power: '3' }) }),
+    { id: 'plus', face: '+', name: paperText.plus, act: put('+'), up: sign('±', paperText.plusMinus) },
+    { id: 'same', face: paperText.same, name: paperText.sameAbove, act: { do: 'same' }, tone: 'act', small: true },
+
+    { id: 'ink', face: { icon: 'pencil' }, name: paperText.write, act: { do: 'ink' }, tone: 'act' },
+    digit('0'),
+    { id: 'point', face: '.', name: paperText.point, act: put('.'), tone: 'digit', up: sign(',', paperText.comma) },
+    { id: 'over', face: '/', name: paperText.over, act: put(OVER), up: sign('√', paperText.root, put(ROOT)) },
+    { id: 'equals', face: '=', name: paperText.equals, act: put('='), up: sign('→', paperText.arrow), left: sign('<', paperText.less), right: sign('>', paperText.greater), hold: paperText.signs },
+    { id: 'enter', face: { icon: 'return' }, name: paperText.enter, act: { do: 'enter' }, tone: 'act' },
+  ];
+}
+
+/** The letters a key writes by itself or by a flick, in each program: the question's line and the letters held open leave them out. */
+export const ON_KEYS: Readonly<Record<Program, ReadonlySet<string>>> = {
+  bc: new Set(['x', 'u', 'y', 'e', 'd', 'π']),
+  'sat-math': new Set(['x', 'y', 'π']),
+};
+
+/**
+ * Any letter without the pencil: holding `x` (or `y`) shows these in the place of the question's line, the usual
+ * ones first. Calculus begins with the constant of an integral and the letter that left its key.
+ */
+const USUAL = ['a', 'b', 'c', 'd', 'h', 'k', 'm', 'n', 'p', 'r', 't', 'θ'], REST = ['f', 'g', 'w', 's', 'z', 'i', 'j', 'l', 'o', 'q', 'u', 'v', 'e', 'α', 'β', 'λ', 'μ', 'σ'];
+export function letters(program: Program, capitals: boolean): readonly string[] {
+  const all = [...(program === 'bc' ? ['C', 'v'] : []), ...USUAL, ...REST].filter((letter, at, list) => !ON_KEYS[program].has(letter) && list.indexOf(letter) === at);
+  return capitals ? [...new Set(all.map(letter => letter === 'θ' ? 'Δ' : /^[a-z]$/.test(letter) ? letter.toUpperCase() : null).filter((letter): letter is string => letter !== null))] : all;
+}
+/** The signs that `=` holds: the ones that are no flick away come first. */
+export const SIGNS: readonly string[] = ['≤', '≥', '≠', '≈', '<', '>'];
 
 /** While a finger writes: back to the keys, and the two that a line needs. They stand where they stand among the keys. */
 export const INK_KEYS: readonly Key<Stroke>[] = [

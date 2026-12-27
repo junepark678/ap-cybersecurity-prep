@@ -540,21 +540,33 @@ the native bar: `app/src/shell/phone/paper/` and `Question.tsx`.
   work, and at its end the calculator's icon where `calculatorFor(program, item)` gives one. A tap opens the paper;
   the icon opens the calculator over the question.
 - **The paper, from the bottom up.** The keys (`paper/keys.ts`: four rows of six, a flick for the signs around a key);
-  the question as one line (`given.ts`: its formulas, or its words with their numbers; a tap writes one, a hold shows
-  the whole question for as long as the finger rests, the arrow opens the whole question low on the screen to be
-  answered); the lines, the one being written large. While the lines leave room, the question's words stand at the
-  top as its page draws them, whole or not at all.
+  the question as one line (`given.ts`: its lone letters that have no key, then its numbers of two digits and more,
+  then its formulas, or its words with their numbers; a tap writes one, a hold shows the whole question for as long
+  as the finger rests, the arrow opens the whole question low on the screen to be answered); the lines, the one
+  being written large. While the lines leave room, the question's words stand at the top as its page draws them,
+  whole or not at all.
+- **Keys by program** (`paperKeys(program)`). The digits, the operators and the right-hand column stand in the same
+  places in both. The three keys above the pencil are the program's: `x`, `e`, `∫` in Calculus (`y`, `u`, `dx`, `ln`,
+  `π`, `d` and the bounds bar by a flick), and `x`, `y`, `<` in SAT Math (`x²`, `y²`, `π`, `|`, `≤`, `>`, `≥` by a
+  flick). `=` has `<` and `>` by a flick in both.
+- **Any letter, any relation.** Holding `x` or `y` puts the letters in the place of the question's line (`letters()`:
+  the usual ones first, without those that have a key; "ABC" turns them into capitals), and holding `=` puts
+  `≤ ≥ ≠ ≈ < >` there. A tap writes one and the question's line is back; any key, or the same hold again, puts them
+  away. A screen reader has a button for each on the key.
 - **Lines** are the paper's own model (`paper/line.ts`): the keys that were typed and the strokes that were drawn, in
   order, read into the question's formula renderer. It is not the calculator's field: a line holds ink between typed
   pieces, any sign, unfinished and wrong things, and is written from left to right with no caret to steer. The one
   key for parentheses closes one that is open and holds something and opens one otherwise, and opens one after the
   name of a function (`f(g(x))`); a flick from it writes the one or the other outright. A line with a fraction is
-  taller; parentheses around what is a letter high are drawn a letter high, as the question's are.
+  taller; parentheses around what is a letter high are drawn a letter high, as the question's are. A minus after
+  ink is set as a sign, close to what follows it: what the finger wrote cannot be told.
 - **Ink** (`paper/Ink.tsx`): ✎ turns the paper into a place to write large with a finger. The ink shrinks onto the
   line after 620 ms, or 2,200 ms for a wide drawing. A stroke from the side of the screen is the system's.
 - **The calculator** (`paper/Calculator.tsx`) mounts `MathField`, `useLines`/`LineValue`, `CalculatorStore` and
   `GraphSurface` of `app/src/calculator`. Up to three rows; what is typed stays on the device (`apcy:calculator`,
-  `shell/practice-store.ts`, the same place as the desktop's).
+  `shell/practice-store.ts`, the same place as the desktop's). It opens with the caret in an empty row at the end,
+  a new one where the last holds something. The graph is there while the caret is in a row that draws, with all
+  rows that draw in it: a graph that was kept does not come up over the paper by itself.
 - **Keys** (`Keys.tsx`) are one component for the paper, the calculator and the keys of a number answer. A key with
   no flick is taken when the finger touches it, one with flicks when it leaves or when the next finger comes down.
   Each key sends the signal `haptic` with `key`, which the phone plays as the keyboard's tick
@@ -563,6 +575,7 @@ the native bar: `app/src/shell/phone/paper/` and `Question.tsx`.
   would let it fall on the page that comes to stand there.
 - **A number answer** is typed on the app's keys (`.PhonePad`): the field has `inputmode="none"` and is still a real
   field for a keyboard that is plugged in, a paste and a screen reader. A short text answer keeps the system's keyboard.
+  While the number keys are open, Check is on them and the field has none.
 - **Back.** The part `question` has `layers`: how many things lie over the question's page (number keys, calculator,
   whole question, paper). While it is above 0, `QuestionPage.kt` takes the system's Back with a
   `PredictiveBackHandler` and sends the intent `back` (`pull` with how far, `done`, `stop`); the document takes one

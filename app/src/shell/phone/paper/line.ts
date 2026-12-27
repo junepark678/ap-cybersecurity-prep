@@ -110,7 +110,8 @@ export function read(line: Line, caret = false): Reading {
       if (token === OUT) { if (last) last.to = at + 1; at += 1; continue; }
       if (token === APART) { items.push({ node: null, from: at, to: at += 1, kind: 'apart' }); continue; }
       if (isOperator(token)) {
-        const sign = SIGNS.has(token) && (!last || last.kind === 'operator' || last.kind === 'sign' || last.kind === 'large' || last.kind === 'apart');
+        // A minus after ink: nobody can tell whether the finger wrote a letter or a relation, so it is set as a sign, close to what follows.
+        const sign = SIGNS.has(token) && (!last || last.kind === 'operator' || last.kind === 'sign' || last.kind === 'large' || last.kind === 'apart' || (last.kind === 'ink' && token === '−'));
         const node: MathNode = { t: 'mo', text: token === SLASH ? '/' : token, role: role(token) };
         // Alone in a row, a sign is set close to what it signs.
         items.push({ node: sign ? { t: 'row', items: [node] } : node, from: at, to: at += 1, kind: sign ? 'sign' : 'operator' });

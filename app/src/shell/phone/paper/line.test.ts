@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { parseTex } from '../../../content/math';
 import { linear } from '../../../render/math';
 import { givens, lastFormula, written } from './given';
+import { letters, ON_KEYS, paperKeys } from './keys';
 import { back, bracket, drawn, put, raise, raising, read, repeat, same, type Line } from './line';
 
 /** A line as its keys, one character each unless parted by spaces in brackets. */
@@ -67,6 +68,9 @@ describe('a line of the paper', () => {
     const ink = { ink: [[0, 0, 4, -8]] };
     expect(shown([...keys('x ='), ink, ...keys('+ 1')])).toBe('x = ink + 1');
     expect(read([...keys('2'), ink, ...keys('/ 3')]).pieces.map(piece => piece.to - piece.from)).toEqual([1, 1, 2]);
+    // A minus after ink is a sign with no room after it; a plus is still between two things.
+    expect(read([...keys('n'), ink, ...keys('− 6')]).pieces.map(piece => piece.operator)).toEqual([false, false, false, false]);
+    expect(read([...keys('n'), ink, ...keys('+ 6')]).pieces.map(piece => piece.operator)).toEqual([false, false, true, false]);
   });
 });
 
@@ -164,13 +168,34 @@ describe('what the question gives', () => {
     expect(tex('\\sqrt[3]{x}')).toBeNull();
   });
 
-  it('is the formulas of the question, each once, then its letters that no key writes, or its words with their numbers', () => {
-    const formulas = givens([{ type: 'paragraph', text: 'If \\(h(x) = f(g(x))\\), what is \\(h\'(2)\\)? Here \\(h(x) = f(g(x))\\).' }, { type: 'math-display', tex: 'y = 2' }]);
-    expect(formulas.map(part => part.kind === 'formula' && part.line ? shown(part.line) : '')).toEqual(['h (x) = f (g(x))', "h' (2)", 'y = 2', 'h', 'f', 'g', "'", 'y']);
-    expect(lastFormula(formulas)).toEqual(keys('y = 2'));
-    // A letter that is a formula of the question already is there once, and x is on its key.
-    expect(givens([{ type: 'paragraph', text: 'If \\(6t + 1 = 19\\), what is \\(t\\)? And \\(x\\)?' }]).map(part => part.kind === 'formula' && part.line ? shown(part.line) : '')).toEqual(['6 t + 1 = 19', 't', 'x']);
-    const words = givens([{ type: 'paragraph', text: 'A mover charges $45 plus $0.30 a mile. Mia paid $1,072.' }]);
-    expect(words.map(part => part.kind === 'number' ? `[${part.line.join('')}]` : part.kind === 'words' ? part.text : '')).toEqual(['A mover charges $', '[45]', ' plus $', '[0.30]', ' a mile. Mia paid $', '[1072]', '.']);
+  it('begins with the letters that have no key, then the numbers of two digits and more, then the formulas, each once; or it is the words with their numbers', () => {
+    const line = (parts: ReturnType<typeof givens>): string[] => parts.map(part => part.kind === 'number' ? `[${part.line.join('')}]` : part.kind === 'formula' && part.line ? shown(part.line) : part.kind === 'words' ? part.text : '');
+    const stem = [{ type: 'paragraph', text: 'If \\(h(x) = f(g(x))\\), what is \\(h\'(2)\\)? Here \\(h(x) = f(g(x))\\).' }, { type: 'math-display', tex: 'y = 25' }];
+    // Neither program has a key for h, f or g; both write y themselves.
+    expect(line(givens(stem, ON_KEYS.bc))).toEqual(['h', 'f', 'g', "'", '[25]', 'h (x) = f (g(x))', "h' (2)", 'y = 25']);
+    expect(line(givens(stem, ON_KEYS['sat-math']))).toEqual(line(givens(stem, ON_KEYS.bc)));
+    expect(lastFormula(givens(stem, ON_KEYS.bc))).toEqual(keys('y = 2 5'));
+    // A letter that is a formula of the question is there once, at the beginning; x is on its key; one digit is a key away.
+    expect(line(givens([{ type: 'paragraph', text: 'If \\(6t + 1 = 19\\), what is \\(t\\)? And \\(x\\)? There are 450 of them, and 7.' }], ON_KEYS['sat-math']))).toEqual(['t', '[19]', '[450]', '6 t + 1 = 19']);
+    // Calculus writes e itself; SAT Math is given it.
+    const growth = [{ type: 'math-display', tex: 'P = 3e^{2t}' }];
+    expect(line(givens(growth, ON_KEYS.bc)).slice(0, -1)).toEqual(['P', 't']);
+    expect(line(givens(growth, ON_KEYS['sat-math'])).slice(0, -1)).toEqual(['P', 'e', 't']);
+    expect(line(givens([{ type: 'paragraph', text: 'A mover charges $45 plus $0.30 a mile. Mia paid $1,072.' }], ON_KEYS['sat-math']))).toEqual(['A mover charges $', '[45]', ' plus $', '[0.30]', ' a mile. Mia paid $', '[1072]', '.']);
+  });
+
+  it('gives each program its own three keys and every other key the same place', () => {
+    const calculus = paperKeys('bc'), sat = paperKeys('sat-math');
+    expect(calculus.map(key => key.id)).toEqual(['x', '7', '8', '9', 'bracket', 'back', 'e', '4', '5', '6', 'minus', 'raise', 'integral', '1', '2', '3', 'plus', 'same', 'ink', '0', 'point', 'over', 'equals', 'enter']);
+    expect(sat.map(key => key.id).filter((id, at) => id !== calculus[at].id)).toEqual(['y', 'less']);
+    expect(sat.filter((_, at) => at % 6 !== 0)).toEqual(calculus.filter((_, at) => at % 6 !== 0));
+    // No letter of a strip is one a key writes, and none is there twice.
+    for (const program of ['bc', 'sat-math'] as const) for (const capitals of [false, true]) {
+      const strip = letters(program, capitals);
+      expect(new Set(strip).size).toBe(strip.length);
+      if (!capitals) expect(strip.filter(letter => ON_KEYS[program].has(letter))).toEqual([]);
+    }
+    expect(letters('bc', false).slice(0, 4)).toEqual(['C', 'v', 'a', 'b']);
+    expect(letters('sat-math', false).slice(0, 12)).toEqual(['a', 'b', 'c', 'd', 'h', 'k', 'm', 'n', 'p', 'r', 't', 'θ']);
   });
 });

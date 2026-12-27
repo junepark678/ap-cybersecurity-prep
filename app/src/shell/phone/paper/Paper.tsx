@@ -14,10 +14,12 @@ import './paper.css';
 import { givens, lastFormula, type Block, type Given } from './given';
 import { calculatorStore, useCalculator } from './Calculator';
 import { InkArea, Written, type Pending } from './Ink';
-import { INK_KEYS, PAPER_KEYS, type Stroke } from './keys';
+import { INK_KEYS, letters, ON_KEYS, paperKeys, SIGNS, type Program, type Stroke } from './keys';
 import { back, bracket, drawn, OUT, put, raise, raising, read, repeat, same, UP, type Ink, type Line, type Piece } from './line';
 
 export interface PaperProps {
+  /** Whose question it is: three of the keys are the program's own. */
+  program: Program;
   /** The question's own words, for its line. */
   stem: readonly Block[];
   /** Those words as the question's page draws them. They stand at the top of the paper while the lines leave them room. */
@@ -131,12 +133,29 @@ function Asked({ parts, zoom, onPut, onWhole, onPeek }: { parts: readonly Given[
   </div>;
 }
 
-export function Paper({ stem, asked, lines, onLines, calculator, calculating, onCalculator, onWhole, onTick }: PaperProps) {
+/**
+ * More of a key's kind, in the place of the question's line while it is wanted: any letter after `x` was held, the
+ * relations after `=` was. A tap writes one and the question's line is back.
+ */
+function Strip({ kind, program, onPut }: { kind: 'letters' | 'signs'; program: Program; onPut: (sign: string) => void }) {
+  const [capitals, setCapitals] = useState(false);
+  const all = kind === 'signs' ? SIGNS : letters(program, capitals);
+  return <div class={`PaperGiven PaperGiven--more${kind === 'signs' ? ' PaperGiven--signs' : ''}`} role="group" aria-label={kind === 'signs' ? paperText.signs : paperText.letters}>
+    {kind === 'letters' ? <button type="button" class="PaperGiven__case" aria-label={paperText.capitals} aria-pressed={capitals} onClick={() => setCapitals(on => !on)}>{capitals ? paperText.lower : paperText.upper}</button> : null}
+    {all.map(sign => <button key={sign} type="button" class="PaperGiven__chip PaperGiven__chip--one" aria-label={fill(paperText.repeat, { piece: sign })} onClick={() => onPut(sign)}>
+      <span class="Math Math--inline" aria-hidden="true">{mathElement(kind === 'signs' ? { t: 'mo', text: sign, role: 'rel' } : { t: 'mi', text: sign }, { display: false, label: '' })}</span>
+    </button>)}
+  </div>;
+}
+
+export function Paper({ program, stem, asked, lines, onLines, calculator, calculating, onCalculator, onWhole, onTick }: PaperProps) {
   const [all, setAll] = useState<readonly Line[]>(() => lines.length ? lines : [[]]);
   const [peek, setPeek] = useState(false);
   /** Writing with a finger is on. */
   const [inking, setInking] = useState(false);
-  const parts = useMemo(() => givens(stem), [stem]);
+  /** What a held key shows in the place of the question's line. */
+  const [more, setMore] = useState<'letters' | 'signs' | null>(null);
+  const parts = useMemo(() => givens(stem, ON_KEYS[program]), [stem, program]);
   const first = useMemo(() => lastFormula(parts), [parts]);
   const sheet = useRef<HTMLDivElement>(null), root = useRef<HTMLDivElement>(null), page = useRef<HTMLDivElement>(null), words = useRef<HTMLDivElement>(null);
   const zoom = useTextZoom(root);
@@ -176,6 +195,8 @@ export function Paper({ stem, asked, lines, onLines, calculator, calculating, on
     return next === line ? now : [...now.slice(0, -1), next];
   });
   function stroke(key: Stroke) {
+    // Any key ends what a held key showed.
+    setMore(null);
     if ('put' in key) return write(line => put(line, ...key.put));
     if ('power' in key) return write(line => raising(line) === 'raise' ? put(line, UP, key.power, OUT) : line);
     switch (key.do) {
@@ -196,8 +217,8 @@ export function Paper({ stem, asked, lines, onLines, calculator, calculating, on
 
   const desk = useCalculator(calculatorStore(), { open: calculating, onTick });
   const way = raising(live);
-  const keys = useMemo<readonly Key<Stroke>[]>(() => PAPER_KEYS.map(key => key.id !== 'raise' ? key
-    : { ...key, face: way === 'leave' ? '↘' : key.face, name: way === 'leave' ? paperText.leave : way === 'bounds' ? paperText.bounds : paperText.raise, idle: way === 'none' }), [way]);
+  const keys = useMemo<readonly Key<Stroke>[]>(() => paperKeys(program).map(key => key.id !== 'raise' ? key
+    : { ...key, face: way === 'leave' ? '↘' : key.face, name: way === 'leave' ? paperText.leave : way === 'bounds' ? paperText.bounds : paperText.raise, idle: way === 'none' }), [way, program]);
 
   /** A touch of the writing finger that wrote nothing: a piece of an older line under it is written again. */
   const touched = (x: number, y: number): boolean => {
@@ -226,10 +247,11 @@ export function Paper({ stem, asked, lines, onLines, calculator, calculating, on
     </div>
     <div class="Paper__given">
       {/* With the calculator on the desk a number of the question goes into it. Nothing but a number does. */}
-      <Asked parts={parts} zoom={zoom} onWhole={onWhole} onPeek={setPeek} onPut={take} />
+      {more && !calculating && !inking ? <Strip kind={more} program={program} onPut={sign => { onTick(); write(line => put(line, sign)); setMore(null); }} />
+        : <Asked parts={parts} zoom={zoom} onWhole={onWhole} onPeek={setPeek} onPut={take} />}
       {calculator ? <button type="button" class="Paper__tool" aria-label={setText.calculator} aria-pressed={calculating} onClick={onCalculator}><Icon icon="calculator" /></button> : null}
     </div>
-    {calculating ? desk.panel : <Keys keys={inking ? INK_KEYS : keys} columns={6} label={paperText.keys} class="PaperKeys" onAct={stroke} onTick={onTick} />}
+    {calculating ? desk.panel : <Keys keys={inking ? INK_KEYS : keys} columns={6} label={paperText.keys} class="PaperKeys" onAct={stroke} onTick={onTick} onHold={id => setMore(now => { const kind = id === 'equals' ? 'signs' : 'letters'; return now === kind ? null : kind; })} />}
   </div>;
 }
 

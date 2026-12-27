@@ -102,6 +102,13 @@ export const verdict = (page: Page) => page.locator('.PhoneDoc__explanation');
 export const next = (page: Page) => page.locator('.PhoneDoc__end .PhoneButton');
 export const stem = (page: Page) => page.locator('.PhoneDoc__stem').innerText();
 
+/** Check of a typed answer: on the keys of a number while they are open, and in the field otherwise. It is there once. */
+export async function check(page: Page) {
+  const there = page.locator('.PhonePad [data-key="check"], .PhoneEntry .PhoneButton');
+  await expect(there).toHaveCount(1);
+  await there.click();
+}
+
 /** Answers by one tap on an answer and one more on it, or by typing a 1. */
 export async function answer(page: Page) {
   await expect(asked(page)).toBeVisible();
@@ -113,7 +120,7 @@ export async function answer(page: Page) {
     await choice.locator('.PhoneChoice__answer').click();
   } else {
     await page.locator('.PhoneEntry__field').fill('1');
-    await page.locator('.PhoneEntry .PhoneButton').click();
+    await check(page);
   }
   await expect(verdict(page)).toBeVisible();
   await page.waitForTimeout(SETTLED);

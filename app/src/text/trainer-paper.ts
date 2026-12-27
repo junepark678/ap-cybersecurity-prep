@@ -1,11 +1,14 @@
 /**
- * The words of the scratch paper and the calculator on the phone (#721, #718). Three are seen: `paper`, `same` on its
- * key and `ans` on the calculator's. The others name the keys, the lines and the question's line for a screen reader.
+ * The words of the scratch paper and the calculator on the phone (#721, #718). Seen are `paper`, `same` on its key, `ans` on
+ * the calculator's, and `upper` and `lower` on the key for capitals. The others name the keys, the lines and the question's line for a screen reader.
  */
 export const paperText = {
   paper: 'Scratch paper',
   same: 'same',
   ans: 'ans',
+  /** On the key that turns the letters held open into capitals, and back. */
+  upper: 'ABC',
+  lower: 'abc',
 
   open: 'Scratch paper: {line}',
   sheet: 'Your lines',
@@ -47,6 +50,16 @@ export const paperText = {
   pi: 'pi',
   log: 'Natural log',
   dx: 'd x',
+  ySquared: 'y squared',
+  bar: 'Bar',
+  comma: 'Comma',
+  less: 'Less than',
+  greater: 'Greater than',
+  atMost: 'Less than or equal to',
+  atLeast: 'Greater than or equal to',
+  letters: 'Letters',
+  signs: 'More signs',
+  capitals: 'Capital letters',
 
   lastAnswer: 'The answer of the row above',
   calculatorKeys: 'Calculator keys',

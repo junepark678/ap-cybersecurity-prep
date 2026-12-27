@@ -78,9 +78,21 @@ async function kept(page: Page): Promise<string[]> {
     return paper.map(line => line.map(token => typeof token === 'string' ? token : '✎').join(' '));
   });
 }
+/** The strip of letters, or of signs, that a held key puts in the place of the question's line. */
+const more = (page: Page) => page.locator('.PaperGiven--more');
+const signs = (page: Page) => more(page).locator('.PaperGiven__chip').evaluateAll(chips => chips.map(chip => chip.textContent!.trim()));
+/** A finger rests on a key until it shows what it holds, and is lifted where it was. */
+async function hold(page: Page, id: string) {
+  await flickTo(page, id, 0, 0);
+  await page.clock.runFor(400);
+  await expect(more(page)).toBeVisible();
+  await page.mouse.up();
+}
 const layers = async (page: Page, count: number) => { await part(page, 'question', question => (question.layers ?? 0) === count); };
 const back = (page: Page) => send(page, { type: 'back', move: 'done', by: 1 });
 const ticks = async (page: Page) => (await told(page)).signals.filter((signal: Signal) => signal.type === 'haptic' && signal.kind === 'key').length;
+/** The calculator's row with the caret: which one, and what is in it. */
+const here = (page: Page) => page.locator('.PaperCalc__row').evaluateAll(rows => { const place = rows.findIndex(row => row.classList.contains('PaperCalc__row--here')); return { place, text: rows[place]?.querySelector('.PaperCalc__field')?.textContent?.trim() ?? null }; });
 /** What the calculator has worked out has been drawn. */
 async function worked(page: Page) {
   await page.clock.runFor(700);
@@ -122,7 +134,7 @@ test('Calculus without a calculator has the paper and no calculator', async ({ p
   await expect(page.locator('.Paper__tool')).toHaveCount(0);
 });
 
-test('keys write at once, a flick takes the sign it shows while the finger is down, a held key shows its signs, and each key ticks', async ({ page, appUrl }) => {
+test('keys write at once, a flick takes the sign it shows while the finger is down, a held key shows its signs and any letter, and each key ticks', async ({ page, appUrl }) => {
   await drill(page, appUrl, CHOICES);
   await openPaper(page);
   await layers(page, 1);
@@ -143,15 +155,27 @@ test('keys write at once, a flick takes the sign it shows while the finger is do
   await flick(page, 'x', 30, 0);
   await flick(page, 'over', 0, -30);
   await tap(page, '2');
-  expect((await kept(page))[1]).toBe('x ^ 2 › ± v √ 2');
+  expect((await kept(page))[1]).toBe('x ^ 2 › ± | √ 2');
 
-  // Held, a key shows all its signs around it; let go where it was, it writes itself.
+  // Held, a key shows all its signs around it, and `x` the letters in the place of the question's line. Let go where
+  // it was, it writes nothing: the letter that is tapped is written, and the question's line is back.
   await page.mouse.move(...await center(page, '.PaperKeys [data-key="x"]'));
   await page.mouse.down();
   await page.clock.runFor(400);
-  await expect(page.locator('.PaperKeys [data-key="x"] .PhoneKey__around .PhoneKey__pop')).toHaveText(['x²', 'u', 'v', 'dx']);
+  await expect(page.locator('.PaperKeys [data-key="x"] .PhoneKey__around .PhoneKey__pop')).toHaveText(['x²', '|']);
+  await expect(more(page)).toBeVisible();
   await page.mouse.up();
-  expect((await kept(page))[1]).toBe('x ^ 2 › ± v √ 2 x');
+  expect((await kept(page))[1]).toBe('x ^ 2 › ± | √ 2');
+  expect((await signs(page)).slice(0, 12)).toEqual(['a', 'b', 'c', 'd', 'h', 'k', 'm', 'n', 'p', 'r', 't', 'θ']);
+  expect(await signs(page), 'a letter that has a key is not said twice').not.toContain('x');
+  const strip = (await more(page).boundingBox())!, keys = (await page.locator('.PaperKeys').boundingBox())!;
+  expect(Math.abs(strip.y + strip.height - keys.y), 'the letters lie on the keys, under the thumb').toBeLessThan(2);
+  const ticked = await ticks(page);
+  await more(page).locator('.PaperGiven__chip').nth(1).click();
+  expect((await kept(page))[1]).toBe('x ^ 2 › ± | √ 2 b');
+  expect(await ticks(page)).toBe(ticked + 1);
+  await expect(more(page)).toHaveCount(0);
+  await expect(page.locator('.PaperGiven__whole')).toBeVisible();
 
   // Delete takes back the last key, and an empty line gives way to the one above.
   await type(page, Array<string>(8).fill('back'));
@@ -168,6 +192,79 @@ test('keys write at once, a flick takes the sign it shows while the finger is do
   await flick(page, 'bracket', 30, 0);
   await tap(page, 'bracket');
   expect((await kept(page))[1]).toBe('( x ( 2 ) )');
+
+  // Capitals are one tap more. `=` holds the signs that are no flick away.
+  await tap(page, 'enter');
+  await hold(page, 'y');
+  await more(page).locator('.PaperGiven__case').click();
+  await expect(more(page).locator('.PaperGiven__case')).toHaveAttribute('aria-pressed', 'true');
+  expect((await signs(page)).slice(0, 4)).toEqual(['A', 'B', 'C', 'D']);
+  await more(page).locator('.PaperGiven__chip').first().click();
+  await hold(page, 'equals');
+  expect(await signs(page)).toEqual(['≤', '≥', '≠', '≈', '<', '>']);
+  await expect(more(page).locator('.PaperGiven__case')).toHaveCount(0);
+  await more(page).locator('.PaperGiven__chip').nth(2).click();
+  // Any key puts the letters away, and a flick from the held key is still a flick.
+  await hold(page, 'x');
+  await tap(page, '2');
+  await expect(more(page)).toHaveCount(0);
+  // Held once more, the key puts them away again and nothing is written.
+  await hold(page, 'x');
+  await flickTo(page, 'x', 0, 0);
+  await page.clock.runFor(400);
+  await expect(more(page)).toHaveCount(0);
+  await page.mouse.up();
+  await flickTo(page, 'x', 0, 0);
+  await page.clock.runFor(400);
+  await expect(more(page)).toBeVisible();
+  await page.mouse.move(...(await center(page, '.PaperKeys [data-key="x"]')).map((at, way) => at - 30 * way) as [number, number], { steps: 3 });
+  await page.mouse.up();
+  await expect(more(page)).toHaveCount(0);
+  expect((await kept(page))[2]).toBe('A ≠ 2 x ^ 2 ›');
+
+  // SAT Math: `y` and the inequalities have keys of their own, and no key is for an integral.
+  await tap(page, 'enter');
+  await tap(page, 'y');
+  await flick(page, 'y', 0, -30);
+  await flick(page, 'y', 30, 0);
+  await tap(page, 'less');
+  await flick(page, 'less', 0, -30);
+  await flick(page, 'less', 30, 0);
+  await flick(page, 'less', 0, 30);
+  await flick(page, 'point', 0, -30);
+  await flick(page, 'equals', -30, 0);
+  await flick(page, 'equals', 30, 0);
+  expect((await kept(page))[3]).toBe('y y ^ 2 › π < ≤ > ≥ , < >');
+  await expect(page.locator('.PaperKeys [data-key="integral"], .PaperKeys [data-key="e"]')).toHaveCount(0);
+});
+
+test('Calculus has its own three keys above the pencil, and every other key where it is in SAT Math', async ({ page, appUrl }) => {
+  const places = () => page.locator('.PaperKeys .PhoneKey').evaluateAll(keys => Object.fromEntries(keys.map(key => { const box = key.getBoundingClientRect(); return [(key as HTMLElement).dataset.key!, [Math.round(box.left), Math.round(box.top)]]; })));
+  await drill(page, appUrl, CHOICES);
+  await openPaper(page);
+  const sat = await places();
+  await back(page);
+  await send(page, { type: 'drill', skill: NO_TOOL });
+  await expect(asked(page)).toBeVisible();
+  await part(page, 'question', question => question.canPass);
+  await openPaper(page);
+  const bc = await places();
+  expect(Object.keys(bc).filter(id => !(id in sat))).toEqual(['e', 'integral']);
+  expect(Object.keys(sat).filter(id => !(id in bc))).toEqual(['y', 'less']);
+  for (const id of Object.keys(bc).filter(id => id in sat)) expect(bc[id], id).toEqual(sat[id]);
+  expect([bc.e, bc.integral]).toEqual([sat.y, sat.less]);
+
+  await flick(page, 'x', 30, 0);
+  await flick(page, 'x', -30, 0);
+  await flick(page, 'x', 0, 30);
+  await flick(page, 'e', 30, 0);
+  await flick(page, 'equals', -30, 0);
+  await flick(page, 'equals', 30, 0);
+  expect(await kept(page)).toEqual(['y u d x π < >']);
+  // The constant of an integral and the letter that left its key come first.
+  await hold(page, 'x');
+  expect((await signs(page)).slice(0, 4)).toEqual(['C', 'v', 'a', 'b']);
+  expect(await signs(page)).not.toContain('u');
 });
 
 test('a line with a fraction is taller and stands clear of the lines over and under it, and low parentheses stand close', async ({ page, appUrl }) => {
@@ -228,6 +325,9 @@ test('the question is a line over the keys: its formulas are written by a tap, h
   await openPaper(page);
   const chip = page.locator('.PaperGiven__chip:not(.PaperGiven__chip--shown)').first();
   await expect(chip).toBeVisible();
+  // Its lone letters that have no key come first, then its numbers, then its formulas.
+  const kinds = await page.locator('.PaperGiven__chip').evaluateAll(chips => chips.map(chip => { const said = chip.getAttribute('aria-label')!.replace(/^Write /, ''); return /^[a-zA-Z]$/.test(said) ? 0 : /^[\d.]+$/.test(said) ? 1 : 2; }));
+  expect(kinds).toEqual([0, 2]);
   await chip.click();
   expect((await kept(page))[0].length).toBeGreaterThan(0);
 
@@ -380,11 +480,14 @@ test('the calculator lies over the question and over the paper, keeps what was t
   await worked(page);
   await expect(page.locator('.PaperCalc__row').nth(0).locator('.PaperCalc__end')).toHaveText('=35');
   await expect(page.locator('.PaperCalc__row').nth(1).locator('.PaperCalc__end')).toHaveText('=7');
-  // A row that draws a curve has its graph. There are three rows: with the fourth the first one goes.
+  // The graph is there while the caret is in a row that draws. There are three rows: with the fourth the first one goes.
   await flick(page, 'x', 0, -30, '.CalcKeys');
-  await type(page, ['minus', '3', 'enter'], '.CalcKeys');
+  await type(page, ['minus', '3'], '.CalcKeys');
   await worked(page);
   await expect(page.locator('.PaperGraph')).toBeVisible();
+  await tap(page, 'enter', '.CalcKeys');
+  await worked(page);
+  await expect(page.locator('.PaperGraph')).toHaveCount(0);
   await expect(page.locator('.PaperCalc__row')).toHaveCount(3);
   // The row that is written in is whole and in sight under two rows with a fraction.
   expect(await page.locator('.PaperCalc__rows').evaluate(rows => { const here = rows.querySelector('.PaperCalc__row--here')!.getBoundingClientRect(), box = rows.getBoundingClientRect(); return here.top >= box.top - 1 && here.bottom <= box.bottom + 1; })).toBe(true);
@@ -402,6 +505,16 @@ test('the calculator lies over the question and over the paper, keeps what was t
   await layers(page, 2);
   await worked(page);
   await expect(page.locator('.PaperCalc__end').filter({ hasText: /^=7$/ })).toHaveCount(1);
+  // The graph that was kept does not cover the paper: the caret is in an empty row, and the lines are in sight.
+  await expect(page.locator('.PaperGraph')).toHaveCount(0);
+  await expect(page.locator('.PaperLine--live')).toBeVisible();
+  expect(await here(page)).toEqual({ place: 2, text: '' });
+  // In the row that draws, the graph is there again.
+  await page.locator('.PaperCalc__row').nth(1).locator('.PaperCalc__field').click();
+  await worked(page);
+  await expect(page.locator('.PaperGraph')).toBeVisible();
+  await page.locator('.PaperCalc__row').nth(2).locator('.PaperCalc__field').click();
+  await expect(page.locator('.PaperGraph')).toHaveCount(0);
   expect(await kept(page)).toEqual(['5 x =']);
   expect(await page.evaluate(() => localStorage.getItem('apcy:calculator'))).toContain('35/5');
   // Back: the calculator, then the paper.
@@ -419,6 +532,20 @@ test('the calculator lies over the question and over the paper, keeps what was t
   await page.locator('.PaperRow__tool').click();
   await worked(page);
   await expect(page.locator('.PaperCalc__end').filter({ hasText: /^=7$/ })).toHaveCount(1);
+  // Opened again after something was left in the last row, it has a new empty row to work in.
+  await type(page, ['2', '0'], '.CalcKeys');
+  await flick(page, 'over', 0, 30, '.CalcKeys');
+  await flick(page, 'minus', 0, -30, '.CalcKeys');
+  await type(page, ['8', '0'], '.CalcKeys');
+  await worked(page);
+  await back(page);
+  await expect(page.locator('.PaperDesk')).toHaveCount(0);
+  await page.locator('.PaperRow__tool').click();
+  await worked(page);
+  await expect(page.locator('.PaperCalc__row')).toHaveCount(3);
+  expect(await here(page)).toEqual({ place: 2, text: '' });
+  await expect(page.locator('.PaperCalc__end').filter({ hasText: /^=16$/ })).toHaveCount(1);
+  await expect(page.locator('.PaperGraph')).toHaveCount(0);
 });
 
 test('a number answer is typed on the app’s own keys, with a keyboard that is plugged in as before, and the system’s keyboard stays away', async ({ page, appUrl }) => {
@@ -426,10 +553,15 @@ test('a number answer is typed on the app’s own keys, with a keyboard that is 
   const field = page.locator('.PhoneEntry__field'), pad = page.locator('.PhonePad');
   await expect(pad).toHaveCount(0);
   await expect(field).toHaveAttribute('inputmode', 'none');
+  const said = page.locator('.PhoneEntry .PhoneButton');
+  await expect(said).toHaveCount(1);
   await field.click();
   await expect(pad).toBeVisible();
   await moved(page);
   await layers(page, 1);
+  // Check is said once: while the keys are open it is on them, and the field has none.
+  await expect(said).toHaveCount(0);
+  await expect(pad.locator('[data-key="check"]')).toBeVisible();
   await type(page, ['minus', '3', 'over', '4', 'back', '2'], '.PhonePad');
   await expect(field).toHaveValue('-3/2');
   await expect(field).toBeFocused();
@@ -447,6 +579,7 @@ test('a number answer is typed on the app’s own keys, with a keyboard that is 
   await expect(pad).toHaveCount(0);
   await layers(page, 0);
   await expect(field).toHaveValue('-3/25.5');
+  await expect(said).toHaveCount(1);
   await field.click();
   await moved(page);
   await field.fill('');
@@ -503,6 +636,13 @@ test('every key has a name, the signs of a flick are keys of their own for a scr
   await page.locator('.PaperKeys [data-key="x"] .PhoneKey__more[data-way="up"]').evaluate(sign => (sign as HTMLElement).click());
   expect(await kept(page)).toEqual(['2 x ^ 2 ›']);
   await expect(page.locator('.PaperLine--live')).toHaveAccessibleName(/^Writing: 2 x squared/);
+  // What a held key opens is a key of its own for a screen reader too, and the letters are buttons with their names.
+  expect(await page.locator('.PaperKeys .PhoneKey__more[data-hold]').evaluateAll(more => more.map(key => key.getAttribute('aria-label')))).toEqual([paperText.letters, paperText.letters, paperText.signs]);
+  await page.locator('.PaperKeys [data-key="y"] .PhoneKey__more[data-hold]').evaluate(key => (key as HTMLElement).click());
+  await expect(page.locator('.PaperGiven--more')).toHaveAccessibleName(paperText.letters);
+  await expect(page.locator('.PaperGiven--more').getByRole('button', { name: paperText.capitals })).toHaveAttribute('aria-pressed', 'false');
+  await page.locator('.PaperGiven--more').getByRole('button', { name: 'Write k', exact: true }).evaluate(key => (key as HTMLElement).click());
+  expect(await kept(page)).toEqual(['2 x ^ 2 › k']);
   await expect(page.locator('.PaperGiven')).toHaveAccessibleName(paperText.given);
   // The question under the paper is not reached while the paper lies over it.
   expect(await page.locator('.PhoneDoc').evaluate(doc => (doc as HTMLElement).inert)).toBe(true);

@@ -98,25 +98,32 @@ const wordsOf = (text: unknown): string | null => typeof text === 'string' ? tex
 
 const NUMBER = /\d[\d,]*(?:\.\d+)?|\.\d+/g;
 
-/** The letters the keys of the paper write themselves. */
-const ON_KEYS = new Set(['x', 'u', 'v', 'e', 'd', 'π']);
-/** The single letters of a formula that no key writes, and the prime where it has one, in the order they come. */
-function signsOf(node: MathNode, found: Set<string>): void {
-  if (node.t === 'mi' && [...node.text].length === 1 && !ON_KEYS.has(node.text)) found.add(node.text);
-  else if (isPrime(node)) found.add(PRIME);
+/** A number that a chip saves keys for: two digits and more. One digit is a key away already. */
+const SHORT = /^(?:\d[\d,]*(?:\.\d+)?|\.\d+)$/;
+const digitsOf = (number: string): string[] => [...number].filter(c => c !== ',' && c !== ' ');
+/** As many numbers as the line begins with: more would push the formulas out of the thumb's reach. */
+const NUMBERS = 6;
+
+/** The single letters of a formula, the prime where it has one, and its numbers, in the order they come. */
+function signsOf(node: MathNode, letters: Set<string>, numbers: Set<string>): void {
+  if (node.t === 'mi' && [...node.text].length === 1) letters.add(node.text);
+  else if (isPrime(node)) letters.add(PRIME);
+  else if (node.t === 'mn' && SHORT.test(node.text)) numbers.add(digitsOf(node.text).join(''));
   for (const held of Object.values(node) as unknown[]) {
     for (const inner of Array.isArray(held) ? held.flat() as unknown[] : [held]) {
-      if (typeof inner === 'object' && inner !== null && 't' in inner) signsOf(inner as MathNode, found);
+      if (typeof inner === 'object' && inner !== null && 't' in inner) signsOf(inner as MathNode, letters, numbers);
     }
   }
 }
 
 /**
- * The question as one line: its formulas, each once, in the order they come, and after them its letters that the
- * keys do not have; or, where it has no formula, its words with the numbers in them. Tables, figures and diagrams are not in it: the whole question shows them.
+ * The question as one line. With formulas it begins with what is quickest to take: its letters that have no key
+ * (`onKeys` are the ones that have), then its numbers of two digits and more, then the formulas, each once, in the
+ * order they come. Without a formula it is its words with the numbers in them. Tables, figures and diagrams are not
+ * in it: the whole question shows them.
  */
-export function givens(stem: readonly Block[]): Given[] {
-  const formulas: Given[] = [], seen = new Set<string>(), words: string[] = [];
+export function givens(stem: readonly Block[], onKeys: ReadonlySet<string>): Given[] {
+  const formulas: Extract<Given, { kind: 'formula' }>[] = [], seen = new Set<string>(), words: string[] = [];
   const take = (tex: string) => {
     const key = tex.replace(/\s+/g, '');
     if (seen.has(key)) return;
@@ -132,22 +139,28 @@ export function givens(stem: readonly Block[]): Given[] {
       for (const segment of split.segments) { if (segment.kind === 'math') take(segment.tex); else words.push(segment.text); }
     } else if ((block.type === 'math-inline' || block.type === 'math-display') && typeof block.tex === 'string') take(block.tex);
   }
+  const text = words.join(' ').replace(/\s+/g, ' ').trim();
   if (formulas.length) {
-    // The letters of the question that the keys do not have, and the prime, are each a tap away after its formulas.
-    const signs = new Set<string>();
-    for (const formula of formulas) if (formula.kind === 'formula') signsOf(formula.node, signs);
-    for (const sign of signs) {
-      if (!seen.has(sign)) formulas.push({ kind: 'formula', node: sign === PRIME ? { t: 'mo', text: PRIME, role: 'ord' } : { t: 'mi', text: sign }, line: [sign], tex: sign });
+    const letters = new Set<string>(), numbers = new Set<string>();
+    for (const formula of formulas) signsOf(formula.node, letters, numbers);
+    // The numbers of the words too: a word problem gives most of its numbers there.
+    for (const found of text.matchAll(NUMBER)) numbers.add(digitsOf(found[0].replace(/[,.]+$/, '')).join(''));
+    const first: Given[] = [];
+    for (const letter of letters) {
+      if (!onKeys.has(letter)) first.push({ kind: 'formula', node: letter === PRIME ? { t: 'mo', text: PRIME, role: 'ord' } : { t: 'mi', text: letter }, line: [letter], tex: letter });
     }
-    return formulas;
+    for (const number of [...numbers].filter(number => number.length > 1).slice(0, NUMBERS)) first.push({ kind: 'number', text: number, line: [...number] });
+    // A formula that is one letter or one number stands at the beginning already, or on a key.
+    const alone = (node: MathNode): boolean => (node.t === 'mi' && [...node.text].length === 1) || node.t === 'mn';
+    return [...first, ...formulas.filter(formula => !alone(formula.node))];
   }
-  const parts: Given[] = [], text = words.join(' ').replace(/\s+/g, ' ').trim();
+  const parts: Given[] = [];
   let at = 0;
   for (const found of text.matchAll(NUMBER)) {
     // A comma or a point that ends a sentence is not the number's.
     const number = found[0].replace(/[,.]+$/, '');
     if (found.index > at) parts.push({ kind: 'words', text: text.slice(at, found.index) });
-    parts.push({ kind: 'number', text: number, line: [...number].filter(c => c !== ',') });
+    parts.push({ kind: 'number', text: number, line: digitsOf(number) });
     at = found.index + number.length;
   }
   if (at < text.length) parts.push({ kind: 'words', text: text.slice(at) });

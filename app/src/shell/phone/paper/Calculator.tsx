@@ -48,7 +48,7 @@ const KEYS: readonly Key<Press>[] = [
   { id: 'pi', face: 'π', name: wt('keyPi'), act: press('pi'), up: sign('e', wt('keyE'), press('e')) },
   digit('0'),
   { id: 'point', face: '.', name: wt('keyPoint'), act: press('.'), tone: 'digit' },
-  { id: 'over', face: '/', name: wt('keyDivide'), act: press('/'), up: sign('√', wt('keySqrt'), press('sqrt')) },
+  { id: 'over', face: '/', name: wt('keyDivide'), act: press('/'), up: sign('√', wt('keySqrt'), press('sqrt')), down: sign('%', wt('keyPercent'), press('%')) },
   { id: 'equals', face: '=', name: wt('keyEquals'), act: press('=') },
   { id: 'enter', face: { icon: 'return' }, name: wt('keyEnter'), act: press('Enter'), tone: 'act' },
 ];
@@ -97,7 +97,16 @@ export function useCalculator(store: CalculatorStore, { open, onTick }: { /** It
 
   // The caret is in the row that is written in, from the first frame and after a row came or went.
   const wanted = useRef<string | null>(null);
-  useLayoutEffect(() => { if (open) wanted.current = here; }, [open]);
+  // It is opened to work something out: the caret goes into an empty row at the end, a new one where the last holds
+  // something. What was kept stands over it, and a graph that was kept does not come up over the paper by itself.
+  useLayoutEffect(() => {
+    if (!open) return;
+    const last = shown[shown.length - 1];
+    if (!last.text.trim()) return go(last.id);
+    if (expressions.length >= ROWS) store.removeItem(expressions[0].id);
+    const made = store.insert(last.id);
+    go(made ?? last.id);
+  }, [open]);
   useLayoutEffect(() => {
     if (wanted.current === null || !open) return;
     fields.current.get(wanted.current)?.focus('end');
@@ -140,7 +149,8 @@ export function useCalculator(store: CalculatorStore, { open, onTick }: { /** It
   }
   const has = lines.slice(0, at).some(line => line.shown.kind === 'value');
   const keys = has ? KEYS : KEYS.map(key => key.id === 'ans' ? { ...key, idle: true } : key);
-  const curve = lines.find((line, k) => line.curve && k === at) ?? lines.find(line => line.curve);
+  // The graph is there while the caret is in a row that draws. All rows that draw are in it then.
+  const curve = lines[at]?.curve ? lines[at] : undefined;
 
   return {
     panel: <div ref={panel} class="PaperCalc" data-theme={theme}>
