@@ -181,18 +181,22 @@ test('Check comes beside the words or under them: the words break as before, and
   await expect(verdict(page)).toBeVisible();
 });
 
-test('a set that is gone on with begins with the question that Practice names', async ({ page, appUrl }) => {
+test('a length in minutes begins a set of its own over what Next up asked, with the question that Practice names', async ({ page, appUrl }) => {
   await phone(page, appUrl);
   await part(page, 'practice');
-  // An answer under Next up, then a length in minutes: its set is the open one.
+  // An answer under Next up, then a length in minutes: with nothing entered, what Next up asked is over.
   await start(page);
   await answer(page);
   await send(page, at('practice'));
   await send(page, { type: 'length', length: 5 });
-  const practice = await part(page, 'practice', practice => practice.length === 5 && practice.open);
+  const practice = await part(page, 'practice', practice => practice.length === 5 && !practice.open && !!practice.next);
+  expect(await own(page, 'set_end')).toEqual([expect.objectContaining({ reason: 'left' })]);
   await start(page);
   const question = await part(page, 'question', question => question.canPass);
   expect(question.skill.id, 'the card named what Start opens').toBe(practice.next!.id);
+  // The set of minutes is a new one, and shows how much of them is left.
+  expect(question).toMatchObject({ own: true, clock: { runs: true, shown: true } });
+  expect((await own(page, 'set_start')).map(({ minutes }) => minutes)).toHaveLength(2);
   await expect(verdict(page)).toHaveCount(0);
 
   // An answered question of a set in minutes is done with, too.
