@@ -96,7 +96,7 @@ button.PaperPiece:active { background: var(--md-surface-container-highest); colo
 @keyframes PaperKeysIn { from { transform: translateY(100%); } }
 
 @media (prefers-reduced-motion: reduce) {
-  .PaperCaret, .Paper--in .Paper__sheet, .Paper__given, .Paper > .PhoneKeys { animation: none; }
+  .PaperCaret, .Paper__sheet, .Paper__given, .Paper > .PhoneKeys { animation: none; }
   .Paper__asked { transition: none; }
 }
 
@@ -151,6 +151,9 @@ html.Phone--beside.Phone--paper .PhonePad { right: 50%; }
 
 html.Phone--short .Paper__given { height: 40px; }
 html.Phone--short .PaperCalc__rows { max-height: 88px; }
+/* Short, with the calculator on the paper: its rows give way first, down to one, and then the paper's line. The keys never. */
+html.Phone--short .Paper .PaperCalc__rows { max-height: clamp(44px, calc(var(--phone-height, 100vh) - 108px - 144px * min(var(--phone-zoom, 1), 1.25) - var(--phone-inset-bottom, 0px)), 88px); }
+html.Phone--short .Paper--calc .Paper__page { min-height: 0; overflow: hidden; }
 html.Phone--short .PaperCalc__row { min-height: 40px; }
 html.Phone--short .PaperDesk .PaperGraph { display: none; }
 html.Phone--short .PhoneDoc--desk { padding-bottom: calc(300px + var(--phone-inset-bottom, 0px)); }

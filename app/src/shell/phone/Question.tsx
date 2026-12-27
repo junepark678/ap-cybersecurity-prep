@@ -176,8 +176,8 @@ function Asked({ name, view, ending, moved, sets, nextUp, index, items, onPage, 
   // question can be read from it and answered: `whole`, with the paper under it.
   const program = index.skills.find(({ id }) => id === pick.skill)?.program ?? null;
   const worked = program === 'sat-math' || program === 'bc';
-  // They come in a chunk of their own, when the question is drawn and the page is idle.
-  const paper = usePaper(worked);
+  // They come in a chunk of their own, when the question is drawn and the page is idle: never beside the question's own fetch.
+  const paper = usePaper(worked && !!item);
   const [scratch, setScratch] = useState<readonly Line[]>(() => notes.of(name).paper ?? []);
   const [layer, setLayer] = useState<'paper' | 'whole' | null>(null);
   // The calculator (#718), where the exam this question trains for gives one: over the paper, or over the question.

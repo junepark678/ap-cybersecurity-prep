@@ -357,6 +357,7 @@ test('with animations removed the ink is on the line with no flight, and the key
   await drill(page, appUrl, CHOICES);
   await row(page).click();
   expect(await page.locator('.PaperKeys').evaluate(keys => getComputedStyle(keys).animationName)).toBe('none');
+  expect(await page.locator('.Paper__sheet').evaluate(sheet => getComputedStyle(sheet).animationName)).toBe('none');
   await type(page, ['ink']);
   await page.mouse.move(150, 300);
   await page.mouse.down();
@@ -521,6 +522,20 @@ test('on its side the phone has the question at the left and the paper at the ri
   expect((await sheet()).height).toBeGreaterThanOrEqual((await line()).height);
   const keys = (await page.locator('.PaperKeys').boundingBox())!;
   expect(keys.y + keys.height).toBeLessThanOrEqual(412);
+
+  // A lower screen, with the calculator on the paper: its rows give way, its keys are whole, and the row written in is in sight.
+  await page.setViewportSize({ width: 919, height: 319 });
+  await page.locator('.Paper__tool').click();
+  await moved(page);
+  await type(page, ['3', 'enter', '4', 'enter', '5'], '.CalcKeys');
+  const calc = (await page.locator('.CalcKeys').boundingBox())!, rows = (await page.locator('.PaperCalc__rows').boundingBox())!, here = (await page.locator('.PaperCalc__row--here').boundingBox())!;
+  expect(calc.y + calc.height).toBeLessThanOrEqual(319);
+  expect(here.y).toBeGreaterThanOrEqual(rows.y - 1);
+  expect(here.y + here.height).toBeLessThanOrEqual(rows.y + rows.height + 1);
+  expect((await sheet()).height).toBeGreaterThanOrEqual(40);
+  await page.locator('.Paper__tool').click();
+  await expect(page.locator('.PaperCalc')).toHaveCount(0);
+  await page.setViewportSize({ width: 915, height: 412 });
 
   // Half a screen, upright.
   await page.setViewportSize({ width: 412, height: 430 });

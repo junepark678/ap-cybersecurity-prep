@@ -562,12 +562,15 @@ the native bar: `app/src/shell/phone/paper/` and `Question.tsx`.
   `localStorage` (`apcy:trainer-notes`), with a limit on its size. It is in no record, is not synced, and goes with
   its set. The paper is there after a sheet, after Back, after the app was closed and after the check.
 - **Weight.** Paper and calculator are a script and a stylesheet of their own (`paper.js`, `paper.css`,
-  `scripts/paper-chunk.mjs`), fetched when a math question is drawn and the page is idle (`paper/slot.ts`). What they
-  share with the app comes from the app (`paper/shared.ts`). The build fails if their code is in `app.js`.
+  `scripts/paper-chunk.mjs`), fetched when a math question is drawn and the page is idle (`paper/slot.ts`): after the
+  question's own fetch, never beside it. What they share with the app comes from the app (`paper/shared.ts`). The
+  build fails if their code is in `app.js`.
 - **The room of the page.** In the app's web view `100vh` is 0 and a media query sees a view of no height. So
   `room.ts` tells the root: `--phone-height`, `Phone--short` (half a screen, or a phone on its side: lower keys) and
   `Phone--beside` (a phone on its side: question left, paper right). No style of the phone asks for a height or an
-  orientation in a media query.
+  orientation in a media query. On a short screen with the calculator on the paper, the calculator's rows give way
+  first, down to one, and then the paper's line; the keys are never cut. The keys measure the phone's text size
+  again when the window changes (`useTextZoom`).
 
 In a browser: `app/e2e/trainer-phone-paper.spec.ts`. Units: `paper/line.test.ts`, `set/notes.test.ts`,
 `paper/shared.test.ts`, `room.test.ts`.

@@ -49,7 +49,14 @@ export function textZoom(): number {
 }
 /** Tells the box and what is in it. */
 export function useTextZoom(box: { current: HTMLElement | null }): void {
-  useLayoutEffect(() => { box.current?.style.setProperty('--phone-zoom', String(textZoom())); }, []);
+  useLayoutEffect(() => {
+    // The text size of the phone may change while the box stands: its window is measured anew then.
+    const tell = () => { box.current?.style.setProperty('--phone-zoom', String(textZoom())); };
+    tell();
+    window.addEventListener('resize', tell);
+    document.addEventListener('visibilitychange', tell);
+    return () => { window.removeEventListener('resize', tell); document.removeEventListener('visibilitychange', tell); };
+  }, []);
 }
 
 /**
