@@ -301,6 +301,23 @@ test('the colours and the edges of the phone reach the document, and change whil
   expect(await look()).toEqual({ dark: true, page: 'rgb(18, 19, 24)', primary: '#b4c5ff', under: '0px', scheme: 'dark' });
 });
 
+test('the text of a question keeps the gaps between its paragraphs, and the page’s own lines have none', async ({ page, appUrl }) => {
+  await phone(page, appUrl);
+  await part(page, 'practice');
+  const tops = await page.evaluate(() => {
+    const doc = document.createElement('div');
+    doc.className = 'PhoneDoc';
+    doc.innerHTML = '<div class="Blocks"><p>one</p><p>two</p></div><p>a line of the page</p>';
+    document.body.append(doc);
+    const tops = [...doc.querySelectorAll('p')].map(line => parseFloat(getComputedStyle(line).marginTop));
+    doc.remove();
+    return tops;
+  });
+  expect(tops[0]).toBe(0);
+  expect(tops[1]).toBeGreaterThan(0);
+  expect(tops[2]).toBe(0);
+});
+
 test('what is not an intent is turned away', async ({ page, appUrl }) => {
   await phone(page, appUrl);
   await part(page, 'practice');
