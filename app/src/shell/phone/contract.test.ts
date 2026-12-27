@@ -99,7 +99,7 @@ it('fills the parts with what a page shows', () => {
   expect(practice!.choice).toEqual({ program: { id: 'sat-rw', title: 'Reading and Writing' }, skills: 0 });
   expect(practice!.programs.map(({ title }) => title), 'the programs in the order of the phone').toEqual(['Reading and Writing', 'Math', 'Calculus BC', 'Cybersecurity']);
   expect(skills!.units.map(({ program }) => program).filter((program, k, all) => program !== all[k - 1])).toEqual(['sat-rw', 'sat-math', 'bc', 'cy']);
-  expect(summary).toMatchObject({ answers: 3, right: 2, skills: [{ id: skill!.id, band: skill!.band }] });
+  expect(summary).toMatchObject({ answers: 3, right: 2, skills: [{ id: skill!.id, band: skill!.band, answers: 3, right: 2 }] });
   expect(practice!.week).toHaveLength(7);
   expect(practice!.week[practice!.weekday]).toBe(practice!.today.answers > 0);
   expect(practice!.programs.map(({ id }) => id)).toEqual(settings!.programs.filter(({ on }) => on).map(({ id }) => id));

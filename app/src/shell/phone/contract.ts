@@ -87,8 +87,11 @@ export interface QuestionPart {
 export interface SummaryPart {
   answers: number;
   right: number;
-  /** The skills that were asked, in the order asked. `band` is the strength after the set, `before` the one it began with. */
-  skills: (SkillRef & { before: Band })[];
+  /**
+   * The skills that were asked, in the order asked. `band` is the strength after the set, `before` the one it began
+   * with. `answers` of the set were on this skill, and `right` of those were right.
+   */
+  skills: (SkillRef & { before: Band; answers: number; right: number })[];
 }
 
 export interface SkillsPart {

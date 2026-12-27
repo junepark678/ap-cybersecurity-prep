@@ -90,9 +90,9 @@ data class QuestionPart(
 
 @Serializable
 data class SummaryPart(val answers: Int, val right: Int, val skills: List<Skill>) {
-  /** `band` after the set, `before` it. */
+  /** `band` after the set, `before` it. `right` of the `answers` of the set that were on this skill. */
   @Serializable
-  data class Skill(val id: String, val title: String, val band: Band, val before: Band)
+  data class Skill(val id: String, val title: String, val band: Band, val before: Band, val answers: Int, val right: Int)
 }
 
 @Serializable
