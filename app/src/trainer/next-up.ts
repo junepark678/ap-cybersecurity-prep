@@ -185,11 +185,21 @@ export function createNextUp(deps: SetDeps, note: Note, reading?: Note): { engin
     try { await work(); } finally { held = null; last = null; show(); }
   }
 
+  /**
+   * How long each question that was proposed for the set `set` was looked at before it gave way to another, by item and
+   * revision. One that comes back for that set, as after a choice that was changed and changed back or that asks the
+   * same question, has that time again: the time of its answer is all the time it was on screen.
+   */
+  let looked: { set: string; ms: Record<string, number> } | null = null;
+  const lookedAs = ({ item, rev }: Pick): string => `${item} ${rev}`;
+  const seenNow = ({ seen, since }: Extract<Cover, { kind: 'question' }>): number => seen + (since === null ? 0 : clock() - since);
+
   /** The question on screen is written down, so that a killed app comes back to it. */
-  function keep({ plan, pick, text, seen, since }: Extract<Cover, { kind: 'question' }>) {
-    note.write(JSON.stringify({ plan, pick, text, seen: seen + (since === null ? 0 : clock() - since), at: clock() }));
+  function keep(now: Extract<Cover, { kind: 'question' }>) {
+    const { plan, pick, text } = now;
+    note.write(JSON.stringify({ plan, pick, text, seen: seenNow(now), at: clock(), ...looked?.set === plan.set && { looked: looked.ms } }));
   }
-  function kept(): { plan: SetPlan; pick: Pick; text: string; seen: number; at: number } | null {
+  function kept(): { plan: SetPlan; pick: Pick; text: string; seen: number; at: number; looked?: Record<string, number> } | null {
     try {
       const value = JSON.parse(note.read() ?? 'null') as ReturnType<typeof kept>;
       return value && typeof value.plan.set === 'string' && Array.isArray(value.plan.skills) && typeof value.pick.item === 'string'
@@ -222,9 +232,14 @@ export function createNextUp(deps: SetDeps, note: Note, reading?: Note): { engin
     return pick && { plan, pick: nextPick(asking(learner(), pick), bankOf(pick), plan, [], now) ?? pick };
   }
   function propose(next: { plan: SetPlan; pick: Pick } | null, text = '', seen = 0) {
+    if (cover?.kind === 'question') {
+      if (looked?.set !== cover.plan.set) looked = { set: cover.plan.set, ms: {} };
+      looked.ms[lookedAs(cover.pick)] = seenNow(cover);
+    }
     if (next) {
       levelOf(next.pick);
       void engine.setHidden(true);
+      if (looked?.set === next.plan.set) seen = Math.max(seen, looked.ms[lookedAs(next.pick)] ?? 0);
     }
     set(next && { kind: 'question', ...next, from: clock(), text, seen, since: away ? null : clock(), answer: null, saving: false });
     if (!next) note.write(null);
@@ -357,6 +372,8 @@ export function createNextUp(deps: SetDeps, note: Note, reading?: Note): { engin
     if (note && (note.text || same(note.plan, choice)) && askable(note.pick) && !((learner().seen.get(note.pick.item)?.t ?? 0) > note.at)
       && !begunAs(note.plan.set)) {
       settled = note.plan.set;
+      const before = Object.entries(typeof note.looked === 'object' && note.looked ? note.looked : {}).filter(([, ms]) => Number.isFinite(ms));
+      looked = { set: settled, ms: Object.fromEntries(before) };
       return propose({ plan: note.plan, pick: note.pick }, note.text, note.seen);
     }
     propose(begins([]));

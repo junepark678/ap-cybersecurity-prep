@@ -319,6 +319,99 @@ describe('the choice', () => {
     expect(of('set_start')).toHaveLength(2);
   });
 
+  it('keeps the time that a question was looked at when another choice asks the same question', async () => {
+    const { open, of, wait, index } = device();
+    const { nextUp } = await open(), { sets } = nextUp;
+    const { pick } = at(sets, 'question'), { program } = index.skills.find(({ id }) => id === pick.skill)!;
+    wait(26_384);
+    // Away on another page, where its program is chosen: none of that time is the question's.
+    await sets.setHidden(true);
+    wait(937);
+    await nextUp.open({ ...all, program });
+    await sets.setHidden(false);
+    expect(at(sets, 'question')).toMatchObject({ pick, plan: { program }, n: 1 });
+    wait(27_140);
+    await sets.type('c');
+    wait(1_301);
+    await sets.check(wrong);
+    expect(of('answer')).toMatchObject([{ item: pick.item, ms: 26_384 + 27_140 + 1_301 }]);
+    expect(of('set_start')).toMatchObject([{ program }]);
+  });
+
+  it('counts the time of another question from when it took the place of the one before', async () => {
+    const { open, of, wait, index } = device();
+    const { nextUp } = await open(), { sets } = nextUp;
+    const { pick } = at(sets, 'question'), other = index.skills.find(({ id }) => id === pick.skill)!.program === 'sat-rw' ? 'cy' : 'sat-rw';
+    wait(26_384);
+    await nextUp.open({ ...all, program: other });
+    expect(at(sets, 'question').pick.item).not.toBe(pick.item);
+    wait(5_000);
+    await sets.check(wrong);
+    expect(of('answer')).toMatchObject([{ ms: 5_000 }]);
+  });
+
+  it.each([false, true])('gives a question that gave way to another choice its time again when it comes back (the app killed in between: %s)', async killed => {
+    const { open, start, of, wait, index } = device();
+    let { nextUp } = await open();
+    const { pick, plan } = at(nextUp.sets, 'question'), other: SetChoice = { ...all, program: index.skills.find(({ id }) => id === pick.skill)!.program === 'sat-rw' ? 'cy' : 'sat-rw' };
+    wait(10_000);
+    await nextUp.open(other);
+    const second = at(nextUp.sets, 'question');
+    expect(second.pick.item).not.toBe(pick.item);
+    wait(4_000);
+    if (killed) {
+      // It comes back to the question that was on screen, for the set that is still to begin.
+      await nextUp.sets.setHidden(true);
+      wait(HOUR);
+      ({ nextUp } = start());
+      await nextUp.open(other);
+      await nextUp.sets.setHidden(false);
+      expect(at(nextUp.sets, 'question')).toMatchObject({ pick: second.pick, plan: { set: plan.set } });
+      wait(1_000);
+    }
+    await nextUp.open(all);
+    expect(at(nextUp.sets, 'question')).toMatchObject({ pick, plan: { set: plan.set } });
+    wait(3_000);
+    await nextUp.open(other);
+    wait(2_000);
+    await nextUp.sets.check(wrong);
+    await nextUp.sets.next();
+    // The other one is answered with its own time, and with the set begun the first has no time of before.
+    expect(of('answer')).toMatchObject([{ item: second.pick.item, ms: killed ? 7_000 : 6_000 }]);
+    await nextUp.open(all);
+    const { sets } = nextUp;
+    if (sets.view().phase === 'question' && at(sets, 'question').pick.item === pick.item) {
+      wait(1_500);
+      await sets.check(wrong);
+      expect(of('answer')[1]).toMatchObject({ item: pick.item, ms: 1_500 });
+    }
+  });
+
+  it.each([false, true])('adds up the time of a question over the times it came back before its answer (the app killed in between: %s)', async killed => {
+    const { open, start, of, wait, index } = device();
+    let { nextUp } = await open();
+    const { pick } = at(nextUp.sets, 'question'), other: SetChoice = { ...all, program: index.skills.find(({ id }) => id === pick.skill)!.program === 'sat-rw' ? 'cy' : 'sat-rw' };
+    wait(10_000);
+    await nextUp.open(other);
+    wait(4_000);
+    if (killed) {
+      await nextUp.sets.setHidden(true);
+      wait(HOUR);
+      ({ nextUp } = start());
+      await nextUp.open(other);
+      await nextUp.sets.setHidden(false);
+    }
+    await nextUp.open(all);
+    wait(3_000);
+    await nextUp.open(other);
+    wait(1_000);
+    await nextUp.open(all);
+    expect(at(nextUp.sets, 'question').pick).toEqual(pick);
+    wait(2_000);
+    await nextUp.sets.check(wrong);
+    expect(of('answer')).toMatchObject([{ item: pick.item, ms: 15_000 }]);
+  });
+
   it('changes the question of a set that has not begun, unless something was entered that cannot be saved yet', async () => {
     const { open, log, records } = device();
     const { nextUp } = await open({ ...all, program: 'cy' }), { sets } = nextUp;
