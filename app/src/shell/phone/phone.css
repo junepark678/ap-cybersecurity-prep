@@ -137,5 +137,5 @@ html.Phone body { background: none; }
 .PhoneRead li + li { margin-top: 12px; }
 .PhoneRead code { padding: 1px 4px; border-radius: 4px; background: var(--md-surface-container-high); font: inherit; font-weight: 500; }
 .PhoneRead__lead { color: var(--md-on-surface-variant); font-size: 14px; line-height: 20px; }
-/* A licence keeps its lines: a long one scrolls sideways under the finger, and the page itself only up and down. */
-.PhoneRead pre { margin: 16px 0 0; padding: 12px; border-radius: 12px; background: var(--md-surface-container-low); font: 400 12px/18px "Roboto Mono", monospace; overflow-x: auto; overflow-wrap: normal; white-space: pre; }
+/* A licence keeps its line ends and its indents. A line that is too long for the phone goes on below: nothing is read sideways. */
+.PhoneRead pre { margin: 16px 0 0; padding: 12px; border-radius: 12px; background: var(--md-surface-container-low); font: 400 12px/18px "Roboto Mono", monospace; overflow-wrap: anywhere; white-space: pre-wrap; }

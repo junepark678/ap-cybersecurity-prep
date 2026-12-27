@@ -130,7 +130,12 @@ internal val NOT_READY = setOf("review", "checking", "off", "withdrawn", "denied
 private fun packsWords(part: SettingsPart): String? {
   val packs = part.packs
   val trouble = part.sync.lines.firstOrNull()?.takeIf { it.state in NOT_READY }
-  if (packs.isEmpty() && trouble != null) return if (trouble.state == "checking") null else trouble.short()
+  // Without a folder there are none. "Off" would read as a switch of the packs.
+  if (packs.isEmpty() && trouble != null) return when (trouble.state) {
+    "checking" -> null
+    "off" -> stringResource(R.string.none)
+    else -> trouble.short()
+  }
   val refused = packs.count(PackRow::isRefused)
   val arriving = packs.count { it.arriving }
   return when {
