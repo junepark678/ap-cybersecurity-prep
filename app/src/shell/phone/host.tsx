@@ -8,7 +8,7 @@ import { hasPrefs, prefsChange } from '../../trainer/prefs';
 import type { Resumable, SetController, SetView } from '../../trainer/set';
 import type { LearnerState, NewEvent, OpenSet, Program, SetPlan, TrainerIndex } from '../../trainer/types';
 import { openPlacement } from '../placement';
-import type { TrainerBackend } from '../trainer-host';
+import { holdScreen, type TrainerBackend } from '../trainer-host';
 import { appVersion } from '../version';
 import {
   CONTRACT_VERSION, LENGTHS, PARTS, readIntent,
@@ -171,8 +171,15 @@ export function mountPhone(element: HTMLElement, shell: PhoneShell, open: () => 
     const view = placing ? backend!.sets!.view() : null;
     return view?.phase === 'question' || view?.phase === 'checked' ? view : null;
   }
-  /** The learner has not begun: nothing was answered, and no question waits that was only looked at. */
-  const isNewcomer = (known: Learner): boolean => isFresh(known, backend!.log.dev) && !(nextOn() && backend!.next!.up.waiting());
+  /** The first run has said what is practised, and its question did not come: it stays until "Try again" brings it. */
+  let unbegun = false;
+  /**
+   * The learner has not begun: nothing was answered, nothing is said yet of what is practised, and no question waits
+   * that was only looked at. Once the first run is done it does not come again, whatever is chosen before the first
+   * answer, a length in minutes too, and also after the app was closed: it has written what is practised.
+   */
+  const isNewcomer = (known: Learner): boolean => unbegun
+    || (isFresh(known, backend!.log.dev) && !known.lines.some(({ type }) => type === 'prefs') && !(nextOn() && backend!.next!.up.waiting()));
   const choiceOf = ({ state, index, lines }: Learner) => nextSet(state, index, lines, backend!.choice ?? OWN_NOTE, { minutes: minutesOf(state) });
   /** When the set that was last asked about began, as its first record says. */
   let began: { set: string; t: number } | null = null;
@@ -591,6 +598,7 @@ export function mountPhone(element: HTMLElement, shell: PhoneShell, open: () => 
     const retry = () => { void begin(intent); };
     const failed = (kind: 'save' | 'start') => {
       beginning = false;
+      unbegun = true;
       fail(kind, retry);
       publish();
     };
@@ -608,6 +616,7 @@ export function mountPhone(element: HTMLElement, shell: PhoneShell, open: () => 
       else await ask(learner()!);
     } catch { return failed('start'); }
     beginning = false;
+    unbegun = false;
     ready = true;
     signal({ type: 'begun' });
     clock();
@@ -708,9 +717,26 @@ export function mountPhone(element: HTMLElement, shell: PhoneShell, open: () => 
     for (const [side, size] of Object.entries(insets)) root.style.setProperty(`--phone-inset-${side}`, `${size}px`);
   }
 
+  /** Lets the screen go again, while it is held. */
+  let letGo: (() => void) | null = null;
+  /**
+   * The screen stays on where the learner reads or thinks for longer than a screen waits (#543): at a question and at a
+   * sheet, which a focus session is made of, while the app is in view and in use. Nowhere else.
+   */
+  function awake() {
+    const device = backend?.device, on = !!device && (at.page === 'question' || at.page === 'sheet');
+    if (on === !!letGo) return;
+    if (on) letGo = holdScreen(keep => { void device.keepAwake(keep).catch(() => {}); }, document);
+    else {
+      letGo!();
+      letGo = null;
+    }
+  }
+
   function arrive(to: At) {
     const from = at;
     at = to;
+    awake();
     if (to.page !== 'question') blank = false;
     if (leaving) clearTimeout(leaving.timer);
     leaving = null;
@@ -784,6 +810,7 @@ export function mountPhone(element: HTMLElement, shell: PhoneShell, open: () => 
   function attempt() {
     open().then(opened => {
       backend = opened;
+      awake();
       const changed = () => { version += 1; publish(); };
       opened.log.subscribe(changed);
       opened.bank?.subscribe(changed);

@@ -75,6 +75,29 @@ describe('the first run', () => {
     expect(again.parts.practice!.next).not.toBeNull();
   });
 
+  it('does not come again when a length in minutes is chosen before the first answer, nor after the app was closed then', async () => {
+    const native = device(), phone = await start(native);
+    phone.at('onboarding');
+    phone.send(begin(false, 'sat-rw', 'cy'));
+    await told(phone, 'begun');
+    // Back from the first question, and "5 min" on Practice: Next up, whose question waited, is off.
+    phone.at('practice');
+    phone.send({ type: 'length', length: 5 });
+    await vi.waitFor(() => { expect(phone.parts.practice).toMatchObject({ length: 5 }); });
+    expect(phone.parts.onboarding ?? null).toBeNull();
+    expect(phone.parts.practice!.next).not.toBeNull();
+    for (const length of [0, 10] as const) {
+      phone.send({ type: 'length', length });
+      await vi.waitFor(() => { expect(phone.parts.practice).toMatchObject({ length }); });
+      expect(phone.parts.onboarding ?? null).toBeNull();
+    }
+    expect(events(phone, 'answer')).toHaveLength(0);
+    const again = await start(native);
+    expect(again.parts.onboarding ?? null).toBeNull();
+    expect(again.parts.practice).toMatchObject({ length: 10 });
+    expect(again.parts.practice!.next).not.toBeNull();
+  });
+
   it('stays where it is when the choice cannot be saved, and goes on with "Try again"', async () => {
     const native = device(), phone = await start(native);
     phone.at('onboarding');

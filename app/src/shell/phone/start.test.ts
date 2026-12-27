@@ -830,6 +830,30 @@ describe('a set of a skill\'s page that was left under the question of Next up f
   });
 });
 
+describe('the screen', () => {
+  it('stays on at a question and at a sheet while the app is in view, and nowhere else', async () => {
+    const app = await begun(), { device } = app.native;
+    await vi.waitFor(() => { expect(device.awake).toBe(true); });
+    for (const page of ['practice', 'skills', 'progress', 'settings'] as const) {
+      app.at(page);
+      await vi.waitFor(() => { expect(device.awake, page).toBe(false); });
+    }
+    app.at('skill', SKILL);
+    await settle();
+    expect(device.awake).toBe(false);
+    app.at('sheet', SKILL);
+    await vi.waitFor(() => { expect(device.awake).toBe(true); });
+    app.hide(true);
+    await vi.waitFor(() => { expect(device.awake).toBe(false); });
+    app.hide(false);
+    await vi.waitFor(() => { expect(device.awake).toBe(true); });
+    app.at('skill', SKILL);
+    await vi.waitFor(() => { expect(device.awake).toBe(false); });
+    app.at('question');
+    await vi.waitFor(() => { expect(device.awake).toBe(true); });
+  });
+});
+
 describe('a length and the Start after it, while a write takes its time', () => {
   it.each([false, true])('begins a set of the length that was chosen, with its clock (an answer before: %s)', async answered => {
     const app = await begun();
