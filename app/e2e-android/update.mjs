@@ -148,6 +148,7 @@ async function run(name) {
   note('open question', { item: before.draft.item, given: before.draft.given, nextUp });
 
   phone.update(newApk);
+  app.forget();
   assert.equal(phone.front() === PACKAGE, false, 'the app is not open after the update');
   sh('logcat -c');
   await recorded(`${name}-first-start`, async () => { phone.launch(); });
@@ -212,6 +213,7 @@ async function run(name) {
   await shot(`${name}-new-skills`);
   // The second start opens with nothing new.
   phone.stop();
+  app.forget();
   phone.launch();
   await sleep(4000);
   note('the second start opens at', app.place(await app.nodes()));
