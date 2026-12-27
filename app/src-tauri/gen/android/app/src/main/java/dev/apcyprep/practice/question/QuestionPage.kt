@@ -1,6 +1,7 @@
 package dev.apcyprep.practice.question
 
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.Icon
@@ -12,7 +13,9 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.unit.dp
 import dev.apcyprep.practice.R
 import dev.apcyprep.practice.shell.Intent
 import dev.apcyprep.practice.shell.Place
@@ -33,7 +36,7 @@ fun QuestionPage(shell: Shell) {
   var title by remember { mutableStateOf("") }
   if (part != null) title = part.skill.title
   DocumentPage(shell, title, actions = {
-    part?.count?.let { Text(stringResource(R.string.count, it.n, it.of), style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.onSurfaceVariant) }
+    part?.count?.let { Text(stringResource(R.string.count, it.n, it.of), Modifier.padding(start = 8.dp), style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.onSurfaceVariant) }
     if (part != null) Menu(shell, part)
   })
 }

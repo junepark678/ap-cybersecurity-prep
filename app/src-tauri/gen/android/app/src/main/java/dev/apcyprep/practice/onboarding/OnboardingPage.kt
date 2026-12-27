@@ -27,7 +27,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawing
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.widthIn
-import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.pager.HorizontalPager
 import androidx.compose.foundation.pager.PagerState
@@ -61,7 +60,6 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.LocalConfiguration
@@ -115,7 +113,7 @@ fun OnboardingPage(shell: Shell) {
   // It stays drawn while the page goes away.
   var last by remember { mutableStateOf<OnboardingPart?>(null) }
   shell.parts.onboarding?.let { last = it }
-  val part = last ?: return
+  val part = last ?: return Surface(Modifier.fillMaxSize()) {}
   val context = LocalContext.current
   val run = remember { FirstRun(context) }
   // A program that this version no longer has is not chosen either.
@@ -139,7 +137,8 @@ fun OnboardingPage(shell: Shell) {
     }
   }
 
-  Column(Modifier.fillMaxSize().windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Top + WindowInsetsSides.Horizontal))) {
+  // The web view lies under a page without a document, so the page has a ground of its own.
+  Surface(Modifier.fillMaxSize()) { Column(Modifier.windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Top + WindowInsetsSides.Horizontal))) {
     Dots(pager)
     HorizontalPager(pager, Modifier.weight(1f), userScrollEnabled = chosen.isNotEmpty() && !part.beginning, verticalAlignment = Alignment.Top) { step ->
       when (step) {
@@ -153,7 +152,7 @@ fun OnboardingPage(shell: Shell) {
         }
       }
     }
-  }
+  } }
   part.join?.let { FolderQuestion(it, shell) }
 }
 
@@ -367,7 +366,7 @@ private fun Beginning(part: OnboardingPart, chosen: List<OnboardingPart.Program>
 @Composable
 private fun Way(title: String, support: String?, enabled: Boolean, waits: Boolean, onClick: () -> Unit) {
   val colours = MaterialTheme.colorScheme
-  Surface(onClick = onClick, enabled = enabled, shape = MaterialTheme.shapes.largeIncreased, color = colours.surfaceContainerHigh) {
+  Surface(onClick = onClick, Modifier.semantics { role = Role.Button }, enabled = enabled, shape = MaterialTheme.shapes.largeIncreased, color = colours.surfaceContainerHigh) {
     Row(Modifier.fillMaxWidth().heightIn(min = 72.dp).padding(horizontal = 16.dp, vertical = 12.dp), verticalAlignment = Alignment.CenterVertically) {
       Column(Modifier.weight(1f)) {
         Text(title, style = MaterialTheme.typography.titleMedium)

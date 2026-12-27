@@ -54,7 +54,7 @@ Rules that follow from how the parts are sent:
 - `practice`, `question` and `onboarding` are always current. `onboarding` is
   there exactly while the learner has not begun.
 - `skills`, `skill`, `progress` and `settings` are made only while their page
-  is where the learner is (`skills` also under a `skill` page). On the way back
+  is where the learner is (`skills` also under a `skill` page), and `level` at the end of finding the level. On the way back
   to such a page you see the last one for a moment, then the new one.
 - `skill` is the part of the skill that was open last. Compare `part.id` with
   the `Place.Skill(id)` you draw before you show it.
@@ -170,6 +170,11 @@ and always come with a tick or a cross.
 
 Words: `res/values/strings.xml`. Few of them.
 
+Type follows the system's font size, up to 200%. Look at a page at 1.5
+(`adb shell settings put system font_scale 1.5`): a label in a narrow control
+is cut unless it may shrink (`TextAutoSize`, as the bar title and the length
+buttons do) or wrap.
+
 ## How it is tested
 
 Build and run on an emulator (never a phone: the build is debuggable):
@@ -204,6 +209,17 @@ cd app && npx vitest run src/shell/phone/contract.test.ts     # TypeScript again
 tools/android.sh unit                                          # Kotlin against the same fixtures (after one `dev`)
 cd app && UPDATE_FIXTURES=1 npx vitest run src/shell/phone/contract.test.ts   # after a change to a part
 ```
+
+The engine under the screens, in a browser, with the test in the place of the
+phone (it gives the page `window.PhoneShell`, keeps the parts and sends
+intents):
+
+```sh
+cd app && pnpm build && npx playwright test e2e/trainer-phone.spec.ts --project=chromium-http --project=webkit-http
+```
+
+Add a test there for each intent a page sends. It is the quick way to see what
+the engine does with one, and it needs no emulator.
 
 `snapshot.json` is what the part builders make of a made-up learner, so a
 change to a part shows as a change to that file. `ContractTest.kt` reads every

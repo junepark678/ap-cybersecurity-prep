@@ -20,6 +20,8 @@ import './phone.css';
 
 /** Where the backend was given no note of its own. */
 const OWN_NOTE = choiceNote();
+/** How long Practice waits for the question of Next up before it is shown without. */
+const OPEN_MS = 1000;
 /** The length that stands where the goals hold one the phone does not offer. */
 const USUAL_MINUTES = 5;
 
@@ -110,8 +112,8 @@ export function mountPhone(element: HTMLElement, shell: PhoneShell, open: () => 
       const view = next!.up.sets.view();
       if (view.phase === 'question' || view.phase === 'checked') return view.pick.skill;
       if (view.phase === 'reading') return view.skill;
-      // Nothing is asked of who has not begun until they say so.
-      return next!.up.waiting() ? null : sets.ahead(choiceOf(known))?.skill ?? null;
+      // Its question is not there yet, or could not be opened: what a set of this choice would begin with.
+      return sets.ahead(choiceOf(known))?.skill ?? null;
     }
     return openSet()?.coming?.skill ?? sets.ahead(choiceOf(known))?.skill ?? null;
   }
@@ -215,7 +217,9 @@ export function mountPhone(element: HTMLElement, shell: PhoneShell, open: () => 
         await resumePlacement(known);
         if (placing) { /* It goes on before anything else. */ }
         else if (!nextOn()) resumable = await sets.resumable();
-        else if (!isNewcomer(known)) await next!.up.open(choiceOf(known));
+        // Nobody is asked before the first run has said what of. The question may have to wait for a pack that comes with
+        // the first look into the sync folder, and Practice does not wait for that.
+        else if (!isNewcomer(known)) await Promise.race([next!.up.open(choiceOf(known)), new Promise(done => { setTimeout(done, OPEN_MS); })]);
       } catch { /* Start says what it could not do. */ }
     }
     ready = true;
