@@ -89,16 +89,21 @@ function fences(page: Element, seen: WeakSet<Element>): void {
 
 const ZOOM = '--phone-zoom';
 
+/** A letter that nobody sees, as wide as it is written to be and as tall as the phone sets it. */
+function letter(): HTMLElement {
+  const probe = document.createElement('span');
+  probe.textContent = '0';
+  probe.setAttribute('aria-hidden', 'true');
+  Object.assign(probe.style, { position: 'absolute', top: '0', left: '0', visibility: 'hidden', pointerEvents: 'none', fontSize: '20px', width: '1em', overflow: 'hidden' });
+  return probe;
+}
+
 /**
  * How much larger than written the phone sets its letters. Its web view enlarges the letters alone: a length written
  * in em stays what it is at the size of 1.0. The page is told, for the room that is to grow with the letters.
  */
-function zoom(page: HTMLElement): void {
-  const probe = document.createElement('span');
-  Object.assign(probe.style, { position: 'absolute', visibility: 'hidden', fontSize: '100px', width: '1em' });
-  document.body.append(probe);
+function zoom(page: HTMLElement, probe: HTMLElement): void {
   const { fontSize, width } = getComputedStyle(probe), by = Math.round(100 * parseFloat(fontSize) / parseFloat(width)) / 100;
-  probe.remove();
   const told = by > 0 && Number.isFinite(by) && by !== 1 ? String(by) : '';
   if (page.style.getPropertyValue(ZOOM) !== told) page.style.setProperty(ZOOM, told);
 }
@@ -129,12 +134,17 @@ export function useFinish(root: RefObject<HTMLElement | null>): void {
     const page = root.current;
     if (!page) return undefined;
     const watched = new Map<Element, () => void>(), figures = new WeakSet<Element>(), signs = new WeakSet<Element>();
+    // The letter stands beside the page, where nothing that looks at the page finds it.
+    const probe = letter();
+    document.body.append(probe);
     const sizes = typeof ResizeObserver === 'undefined' ? null : new ResizeObserver(entries => {
-      zoom(page);
+      zoom(page, probe);
       for (const { target } of entries) (watched.get(target) ?? watched.get(target.parentElement!))?.();
     });
+    // Another text size makes the letter taller.
+    sizes?.observe(probe);
     const pass = () => {
-      zoom(page);
+      zoom(page, probe);
       fences(page, signs);
       for (const box of page.querySelectorAll<HTMLElement>(WIDE)) {
         if (watched.has(box)) continue;
@@ -162,6 +172,7 @@ export function useFinish(root: RefObject<HTMLElement | null>): void {
     return () => {
       changes.disconnect();
       sizes?.disconnect();
+      probe.remove();
       for (const [box, mark] of watched) box.removeEventListener('scroll', mark);
     };
   }, []);
