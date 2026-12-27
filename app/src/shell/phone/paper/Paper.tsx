@@ -229,7 +229,12 @@ export function Paper({ program, stem, asked, lines, onLines, calculator, calcul
       case 'back':
         if (repeated && !live.length) return;
         if (unwritten.current?.back()) return undefined;
-        return setAll(now => { const cut = back(now[now.length - 1]); return cut ? [...now.slice(0, -1), cut] : now.length > 1 ? now.slice(0, -1) : now; });
+        return setAll(now => {
+          const cut = back(now[now.length - 1]);
+          if (cut) return [...now.slice(0, -1), cut];
+          if (repeated && now.length > 1) return [...now.slice(0, -1), []];
+          return now.length > 1 ? now.slice(0, -1) : now;
+        });
       case 'ink': return setInking(on => !on);
     }
   }
