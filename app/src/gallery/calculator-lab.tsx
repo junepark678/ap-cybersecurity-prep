@@ -10,7 +10,8 @@ import { Segmented, TextButton } from '../components';
 import { ExamFrame, partTools, type FrameModel } from '../screens/frame';
 import { useShortcuts } from '../shell/keys';
 import { regionShortcuts } from '../shell/sitting-keys';
-import { calculatorLabText as labText } from '../text/calculator-lab';
+import { calculatorBenchText, calculatorLabText as labText } from '../text/calculator-lab';
+import { CalculatorBench } from './calculator-bench';
 
 /**
  * The calculator lab (development builds only, dist/gallery-calculator.html): the shipped calculator workspace of
@@ -134,5 +135,7 @@ function Lab() {
   </main>;
 }
 
-document.title = labText.windowTitle;
-render(<Lab />, document.getElementById('lab')!);
+// `?new` is the bench of the new calculator (#717); everything above is the old one's lab, until #719 takes it away.
+const bench = params.has('new');
+document.title = bench ? calculatorBenchText.windowTitle : labText.windowTitle;
+render(bench ? <CalculatorBench /> : <Lab />, document.getElementById('lab')!);

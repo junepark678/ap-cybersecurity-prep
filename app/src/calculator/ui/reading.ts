@@ -1,0 +1,208 @@
+import { COORDINATES } from '../ast';
+import { fitRows, type FitResult, type FittedModel } from '../fit/fit';
+import { BUILTINS, CONSTANTS } from '../functions';
+import { drawnRows, type GraphPoints, type GraphRow } from '../graph';
+import { parseRow } from '../parser';
+import { compileAll } from '../plot/compile';
+import { defaultSpec, parameterRows, readParameters, type ParameterRow, type ParameterSpec } from '../plot/parameters';
+import { planRowModel, type RowModel } from '../row-model';
+import { finish } from '../scheduler';
+import type { Angle, Failure } from '../types';
+import { colourOf, type DataTable, type Sheet } from './sheet';
+import type { CalculatorExpression, CalculatorState } from './state';
+
+/**
+ * What the workspace reads off the rows before anything is computed (#717): which rows are curves and which are
+ * numbers, which letters have no value yet and can become sliders, which rows a slider moves, and the fitted curves of
+ * the tables. It parses and links the rows and fits the tables; nothing is evaluated or sampled.
+ */
+
+/** A fitted curve of a table, as a row of its own: `f(x) = 1.5x + 0.2`, so that another row can ask for `f(10)`. */
+export interface FitLine {
+  readonly table: string;
+  /** The id of its hidden row in the engine and of its curve in the graph. */
+  readonly id: string;
+  /** The name it defines: the first of f, g, h… that no row uses. */
+  readonly name: string;
+  readonly result: FitResult;
+  /** The definition as the engine reads it, with every digit, or null when there is no fit. */
+  readonly text: string | null;
+}
+
+/** A letter of a row that has no value: a tap gives it one, and a slider. */
+export interface Offer { readonly name: string }
+
+export interface Reading {
+  /** The rows the engine computes: the typed rows, then the fitted curves as definitions. */
+  readonly engine: readonly CalculatorExpression[];
+  /** Rows that are drawn where there is a graph: a row in x, a relation, a path, a sequence. */
+  readonly curves: ReadonlySet<string>;
+  /** Rows that a slider moves, by row. */
+  readonly sliders: ReadonlyMap<string, { readonly row: ParameterRow; readonly spec: ParameterSpec }>;
+  /** Rows whose right side is only a number they state: there is no result to show beside it. */
+  readonly stated: ReadonlySet<string>;
+  readonly offers: ReadonlyMap<string, readonly Offer[]>;
+  readonly fits: ReadonlyMap<string, FitLine>;
+  /** Every row as the graph takes it: numbers are not drawn, and a fit comes with its definition. */
+  readonly graphRows: readonly GraphRow[];
+  readonly graphPoints: readonly GraphPoints[];
+  /** Whether anything can be drawn: a curve, or a point of a table. */
+  readonly drawable: boolean;
+  /** Rows that can be shown as a table of values: functions of x. */
+  readonly functions: ReadonlySet<string>;
+}
+
+const FIT_NAMES = ['f', 'g', 'h', 'p', 'q', 'u', 'v', 'w'];
+export const fitId = (table: string): string => `${table}-fit`;
+
+/** A number as the engine's text, in brackets when it has a sign or an exponent. */
+const literal = (value: number): string => {
+  const text = String(value);
+  return /^[0-9.]+$/.test(text) ? text : `(${text})`;
+};
+
+/** A fitted model as a definition the engine reads, with every digit of its coefficients. */
+export function fitDefinition(name: string, fit: FittedModel): string {
+  if (fit.model === 'linear') return `${name}(x) = ${literal(fit.m)}*x + ${literal(fit.b)}`;
+  if (fit.model === 'quadratic') return `${name}(x) = ${literal(fit.a)}*x^2 + ${literal(fit.b)}*x + ${literal(fit.c)}`;
+  return `${name}(x) = ${literal(fit.a)}*${literal(fit.b)}^x`;
+}
+
+const known = (name: string, model: RowModel): boolean =>
+  model.definers.has(name) || CONSTANTS.has(name) || BUILTINS.has(name) || (COORDINATES as readonly string[]).includes(name);
+
+/** The letters an unknown name is made of, when it is short enough to be a product written without signs (`ax`, `abc`). */
+const lettersOf = (name: string): string[] | null => (/^[a-z]{2,3}$/.test(name) ? [...name] : null);
+
+/** The letters of each row that have no value, in the order they are written. */
+function offersOf(model: RowModel, extra: ReadonlySet<string>): Map<string, Offer[]> {
+  const offers = new Map<string, Offer[]>();
+  const has = (name: string) => known(name, model) || extra.has(name);
+  for (const row of model.rows) {
+    const names: string[] = [];
+    for (const reference of row.references) {
+      if (reference.isCall || reference.shadowed || has(reference.name)) continue;
+      const letters = lettersOf(reference.name);
+      for (const name of letters ?? [reference.name]) if (!has(name) && !names.includes(name)) names.push(name);
+    }
+    if (names.length) offers.set(row.id, names.slice(0, 4).map(name => ({ name })));
+  }
+  return offers;
+}
+
+/**
+ * The text of row `id` with every unknown short name written out as a product (`ax` becomes `a*x`), which is what a
+ * tap on an offered letter does first: the engine reads `ax` as one name.
+ */
+export function spelledOut(rows: readonly CalculatorExpression[], id: string): string {
+  const model = finish(planRowModel(rows, parseRow));
+  const row = model.rows.find(candidate => candidate.id === id);
+  if (!row) return '';
+  let text = row.text;
+  const spans = row.references
+    .filter(reference => !reference.isCall && !reference.shadowed && !known(reference.name, model) && lettersOf(reference.name))
+    .map(reference => reference.span).sort((a, b) => b.start - a.start);
+  for (const span of spans) text = `${text.slice(0, span.start)}${[...text.slice(span.start, span.end)].join('*')}${text.slice(span.end)}`;
+  return text;
+}
+
+/** Whether a row is a number rather than a curve: a bare expression that does not use x, or uses an x that a row gives a value. */
+function isNumber(row: RowModel['rows'][number], model: RowModel): boolean {
+  if (row.kind !== 'expression') return false;
+  return !row.references.some(reference => reference.name === 'x' && !reference.isCall) || model.definers.has('x');
+}
+
+export function readRows(state: CalculatorState, sheet: Sheet, angle: Angle, graph: boolean): Reading {
+  const rows = state.expressions;
+  const model = finish(planRowModel(rows, parseRow));
+
+  // The fits, each under the first name no row and no earlier fit has.
+  const fits = new Map<string, FitLine>();
+  const taken = new Set<string>();
+  const nameFor = (): string => {
+    for (let round = 0; ; round += 1) {
+      for (const letter of FIT_NAMES) {
+        const name = round ? `${letter}${round}` : letter;
+        if (!known(name, model) && !taken.has(name)) { taken.add(name); return name; }
+      }
+    }
+  };
+  for (const table of sheet.tables) {
+    if (table.model === null) continue;
+    const result = fitRows(table.rows, table.model);
+    const name = nameFor();
+    fits.set(table.id, { table: table.id, id: fitId(table.id), name, result, text: result.status === 'fit' ? fitDefinition(name, result.fit) : null });
+  }
+  const defined = [...fits.values()].filter(fit => fit.text !== null);
+  const engine: CalculatorExpression[] = [...rows, ...defined.map(fit => ({ id: fit.id, text: fit.text!, visible: false }))];
+
+  const numbers = new Set(model.rows.filter(row => isNumber(row, model)).map(row => row.id));
+  const stated = new Set<string>();
+  for (const row of model.rows) {
+    const parsed = row.parsed;
+    if (parsed?.kind === 'variable' && (parsed.expression.type === 'number' ||
+        (parsed.expression.type === 'unary' && parsed.expression.operand.type === 'number'))) stated.add(row.id);
+  }
+
+  const ranges = readParameters(state.tables);
+  const sliders = new Map<string, { row: ParameterRow; spec: ParameterSpec }>();
+  for (const row of parameterRows(engine)) {
+    sliders.set(row.id, { row, spec: ranges.find(spec => spec.name === row.name) ?? defaultSpec(row.name, row.value) });
+  }
+
+  const typed: GraphRow[] = rows.map(row => ({
+    kind: 'expression', id: row.id, text: row.text, colour: colourOf(sheet, row.id), visible: row.visible && !numbers.has(row.id)
+  }));
+  // A fit is drawn from its model; its definition is there too, unseen, for the rows that call it.
+  const fitted: GraphRow[] = defined.flatMap((fit): GraphRow[] => {
+    const table = sheet.tables.find(candidate => candidate.id === fit.table)!;
+    return [
+      { kind: 'expression', id: `${fit.id}-name`, text: fit.text!, colour: colourOf(sheet, table.id), visible: false },
+      { kind: 'fit', id: fit.id, text: fit.text!, colour: colourOf(sheet, table.id), visible: table.visible, fit: (fit.result as Extract<FitResult, { status: 'fit' }>).fit }
+    ];
+  });
+  const graphRows = [...typed, ...fitted];
+  const graphPoints: GraphPoints[] = sheet.tables.map(table => ({
+    id: table.id, colour: colourOf(sheet, table.id), visible: table.visible, points: pointsOf(table)
+  }));
+
+  const drawn = graph ? drawnRows(graphRows, angle) : new Set<string>();
+  const curves = new Set(rows.filter(row => drawn.has(row.id) && !numbers.has(row.id)).map(row => row.id));
+  const functions = new Set<string>();
+  if (graph) for (const fn of compileAll(engine, angle)) if (fn.ok && !fn.region && curves.has(fn.id)) functions.add(fn.id);
+
+  return {
+    engine, curves, sliders, stated, offers: offersOf(model, new Set(defined.map(fit => fit.name))), fits, graphRows, graphPoints, functions,
+    drawable: graph && (curves.size > 0 || graphPoints.some(table => table.points.length > 0))
+  };
+}
+
+/** The points of a table that have both numbers. */
+export function pointsOf(table: DataTable): { x: number; y: number }[] {
+  const points: { x: number; y: number }[] = [];
+  for (const [x, y] of table.rows) {
+    const [px, py] = [cellNumber(x), cellNumber(y)];
+    if (px !== null && py !== null) points.push({ x: px, y: py });
+  }
+  return points;
+}
+
+const DECIMAL = /^[+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:e[+-]?\d+)?$/i;
+
+/** The number a cell holds, with a typed or a real minus sign, or null. */
+export function cellNumber(text: string): number | null {
+  const plain = text.trim().replace(/−/g, '-');
+  const value = Number(plain);
+  return DECIMAL.test(plain) && Number.isFinite(value) ? value : null;
+}
+
+/** The values of a function's row at each x of its table: a number, or null where it has none or the cell is no number. */
+export function valuesAt(rows: readonly CalculatorExpression[], angle: Angle, id: string, xs: readonly string[]): (number | null)[] {
+  const fn = compileAll(rows, angle).find(candidate => candidate.id === id);
+  return xs.map(cell => {
+    const x = cellNumber(cell);
+    if (x === null || !fn?.ok) return null;
+    const value: number | Failure = fn.valueAt(x);
+    return typeof value === 'number' && Number.isFinite(value) ? value : null;
+  });
+}

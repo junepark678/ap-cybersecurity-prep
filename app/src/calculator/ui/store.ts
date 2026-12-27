@@ -1,6 +1,11 @@
-import { withFitTable, type FitTableState } from '../fit/state';
-import { adoptParameters, carryParameters } from '../plot/parameters';
+import { CELL_LENGTH, DATA_ROWS, withFitTable, type FitTableState, type Model } from '../fit/state';
+import { adoptParameters, carryParameters, parameterProblem, readParameters, withParameters, type ParameterSpec } from '../plot/parameters';
 import type { Angle } from '../types';
+import {
+  DEFAULT_XS, defaultColour, EMPTY_PAIR, freeColour, nextTableId, orderedRows, readSheet, rowsUsed, VALUE_ROWS, withSheet,
+  type DataTable, type Item, type Sheet
+} from './sheet';
+import { LIMITS } from '../limits';
 import {
   blankExpression, canAddExpression, nextExpressionId, readCalculatorState,
   type CalculatorExpression, type CalculatorMode, type CalculatorState
@@ -58,6 +63,7 @@ export class CalculatorStore {
   private entries: HistoryEntry[] = [];
   private historyKey = 0;
   private reset: boolean;
+  private read: { readonly state: CalculatorState; readonly sheet: Sheet } | null = null;
   private readonly listeners = new Set<() => void>();
   private readonly now: () => number;
   readonly modes: readonly CalculatorMode[];
@@ -76,6 +82,15 @@ export class CalculatorStore {
   get history(): readonly HistoryEntry[] { return this.entries; }
   /** True when the stored value could not be read and a fresh calculator replaced it (ADR 0004 section 5). */
   get resetNotice(): boolean { return this.reset; }
+
+  /** The workspace's part of the state (#717): the order of rows and tables, the tables, colours and what the eye chose. */
+  get sheet(): Sheet {
+    if (this.read?.state !== this.current) this.read = { state: this.current, sheet: readSheet(this.current) };
+    return this.read.sheet;
+  }
+
+  /** Whether another row or table fits: rows, tables and fitted curves together are at most 32 (ADR 0004 section 2). */
+  get canInsert(): boolean { return rowsUsed(this.current, this.sheet) < LIMITS.maxRows; }
 
   subscribe(listener: () => void): () => void {
     this.listeners.add(listener);
@@ -147,6 +162,182 @@ export class CalculatorStore {
     return visible;
   }
 
+  /**
+   * Adds a row after the row or table `after` (or at the end) and returns its id, or null when the calculator is full.
+   * The row takes the colour the fewest rows have.
+   */
+  insert(after: string | null = null, text = ''): string | null {
+    if (!this.canInsert) return null;
+    const sheet = this.sheet;
+    const id = nextExpressionId(this.allIds());
+    const at = after === null ? -1 : sheet.items.findIndex(item => item.id === after);
+    const items = [...sheet.items];
+    items.splice(at < 0 ? items.length : at + 1, 0, { kind: 'row', id });
+    const colour = freeColour(sheet, sheet.items.map(item => item.id));
+    const colours = colour === defaultColour(id) ? sheet.colours : { ...sheet.colours, [id]: colour };
+    const expressions = orderedRows([...this.current.expressions, { ...blankExpression(id), text }], items);
+    this.commit(withSheet(this.current, { ...sheet, items, colours }, expressions), id);
+    return id;
+  }
+
+  /** Adds an empty table after the row or table `after` (or at the end) and returns its id, or null when full. */
+  addTable(after: string | null = null): string | null {
+    if (!this.canInsert) return null;
+    const sheet = this.sheet;
+    const id = nextTableId(this.allTableIds());
+    const at = after === null ? -1 : sheet.items.findIndex(item => item.id === after);
+    const items = [...sheet.items];
+    items.splice(at < 0 ? items.length : at + 1, 0, { kind: 'table', id });
+    const colour = freeColour(sheet, sheet.items.map(item => item.id));
+    const colours = colour === defaultColour(id) ? sheet.colours : { ...sheet.colours, [id]: colour };
+    const table: DataTable = { id, rows: [EMPTY_PAIR, EMPTY_PAIR], model: null, visible: true };
+    this.commit(withSheet(this.current, { ...sheet, items, colours, tables: [...sheet.tables, table] }), id);
+    return id;
+  }
+
+  /**
+   * Deletes the row or table `id` and returns the id of what now stands in its place, else of what stood before it.
+   * Deleting the last thing leaves one empty row, under a new id.
+   */
+  removeItem(id: string): string | null {
+    const sheet = this.sheet;
+    const at = sheet.items.findIndex(item => item.id === id);
+    if (at < 0) return null;
+    let items = sheet.items.filter(item => item.id !== id);
+    let expressions = this.current.expressions.filter(row => row.id !== id);
+    if (!items.length) {
+      const fresh = nextExpressionId(this.allIds());
+      expressions = [blankExpression(fresh)];
+      items = [{ kind: 'row', id: fresh }];
+    }
+    const tables = sheet.tables.filter(table => table.id !== id);
+    this.commit(withSheet(this.current, { ...sheet, items, tables }, expressions), id);
+    return (items[at] ?? items[at - 1])!.id;
+  }
+
+  /** Moves the row or table `id` to place `to` (from 0) among the others. True when it moved. */
+  reorder(id: string, to: number): boolean {
+    const sheet = this.sheet;
+    const from = sheet.items.findIndex(item => item.id === id);
+    const target = Math.max(0, Math.min(sheet.items.length - 1, to));
+    if (from < 0 || from === target) return false;
+    const items: Item[] = [...sheet.items];
+    items.splice(target, 0, ...items.splice(from, 1));
+    this.commit(withSheet(this.current, { ...sheet, items }, orderedRows(this.current.expressions, items)), id);
+    return true;
+  }
+
+  /** Types into one cell of a table. The table grows to hold the cell; rows with nothing in them at its end are let go. */
+  setCell(id: string, row: number, column: 0 | 1, text: string): void {
+    const sheet = this.sheet;
+    const table = sheet.tables.find(candidate => candidate.id === id);
+    if (!table || row < 0 || row >= DATA_ROWS || text.length > CELL_LENGTH) return;
+    const rows = table.rows.map(pair => [...pair] as [string, string]);
+    while (rows.length <= row) rows.push(['', '']);
+    if (rows[row]![column] === text) return;
+    rows[row]![column] = text;
+    while (rows.length > 1 && rows[rows.length - 1]!.every(cell => cell.trim() === '')) rows.pop();
+    const key = `${id}:${row}:${column}`;
+    const at = this.now();
+    const continuing = this.burst?.id === key && at - this.burst.at < TYPING_BURST_MS && this.past.length > 0;
+    this.commit(withSheet(this.current, { ...sheet, tables: sheet.tables.map(candidate => candidate === table ? { ...table, rows } : candidate) }), id, !continuing);
+    this.burst = { id: key, at };
+  }
+
+  /** Fits `model` to a table, or takes its fit away (null). */
+  setModel(id: string, model: Model | null): void {
+    const sheet = this.sheet;
+    const table = sheet.tables.find(candidate => candidate.id === id);
+    if (!table || table.model === model) return;
+    if (model !== null && table.model === null && !this.canInsert) return;
+    this.commit(withSheet(this.current, { ...sheet, tables: sheet.tables.map(candidate => candidate === table ? { ...table, model } : candidate) }), id);
+  }
+
+  /** Shows or hides the points of a table. */
+  togglePoints(id: string): boolean | null {
+    const sheet = this.sheet;
+    const table = sheet.tables.find(candidate => candidate.id === id);
+    if (!table) return null;
+    this.commit(withSheet(this.current, { ...sheet, tables: sheet.tables.map(candidate => candidate === table ? { ...table, visible: !table.visible } : candidate) }), id);
+    return !table.visible;
+  }
+
+  /** Shows a function's row as a table of values, at the x's given or the first five, or puts the table away (null). */
+  setValues(id: string, xs: readonly string[] | null | undefined = undefined): void {
+    const sheet = this.sheet;
+    if (!this.current.expressions.some(row => row.id === id)) return;
+    const values = { ...sheet.values };
+    if (xs === null) delete values[id];
+    else values[id] = (xs ?? DEFAULT_XS).slice(0, VALUE_ROWS).map(cell => cell.slice(0, CELL_LENGTH));
+    if (JSON.stringify(values) === JSON.stringify(sheet.values)) return;
+    this.commit(withSheet(this.current, { ...sheet, values }), id);
+  }
+
+  /** Types an x into the table of a function's row. Empty cells at its end are let go. */
+  setValueCell(id: string, index: number, text: string): void {
+    const xs = [...(this.sheet.values[id] ?? [])];
+    if (index < 0 || index >= VALUE_ROWS) return;
+    while (xs.length <= index) xs.push('');
+    xs[index] = text;
+    while (xs.length && xs[xs.length - 1]!.trim() === '') xs.pop();
+    this.setValues(id, xs);
+  }
+
+  /** Removes everything typed: the rows, the tables and the graph's view. The angle unit and the layout stay. */
+  clear(): string {
+    const sheet = this.sheet;
+    const id = nextExpressionId(this.allIds());
+    const empty: Sheet = { ...sheet, items: [{ kind: 'row', id }], tables: [], colours: {}, values: {}, fractions: [] };
+    this.commit(withSheet({ ...this.current, viewport: null }, empty, [blankExpression(id)]), id);
+    return id;
+  }
+
+  /** Whether anything is typed that Clear would take away. */
+  get clearable(): boolean {
+    return this.current.expressions.some(row => row.text !== '') || this.current.expressions.length > 1 || this.sheet.tables.length > 0;
+  }
+
+  // What the eye chose is kept with the calculator and is not an undo step: undo and redo keep what is open now.
+
+  /** Shows a row's result as a fraction, or as a decimal again. */
+  toggleFraction(id: string): void {
+    const sheet = this.sheet;
+    const fractions = sheet.fractions.includes(id) ? sheet.fractions.filter(other => other !== id) : [...sheet.fractions, id];
+    this.look(withSheet(this.current, { ...sheet, fractions }));
+  }
+
+  /** The graph's share of the room, 0 to 1, or null for the layout's own. */
+  setSplit(split: number | null): void {
+    if (this.sheet.split === split) return;
+    this.look(withSheet(this.current, { ...this.sheet, split }));
+  }
+
+  setKeypad(keypad: boolean): void {
+    if (this.sheet.keypad === keypad) return;
+    this.look(withSheet(this.current, { ...this.sheet, keypad }));
+  }
+
+  /** The part of the plane the graph shows, or null for its home view. */
+  setView(viewport: CalculatorState['viewport']): void {
+    if (JSON.stringify(viewport) === JSON.stringify(this.current.viewport)) return;
+    this.look({ ...this.current, viewport });
+  }
+
+  /** The ends and step of a slider, by the name it moves. One that cannot be used is not kept. */
+  setRange(spec: ParameterSpec): void {
+    if (parameterProblem(spec)) return;
+    const saved = readParameters(this.current.tables).filter(other => other.name !== spec.name);
+    const tables = withParameters(this.current.tables.length ? this.current.tables : [null], [...saved, spec]);
+    if (JSON.stringify(tables) === JSON.stringify(this.current.tables)) return;
+    this.look({ ...this.current, tables });
+  }
+
+  private look(next: CalculatorState): void {
+    this.current = next;
+    this.burst = null;
+    this.changed();
+  }
+
   setAngle(angle: Angle): void {
     if (this.current.angle === angle) return;
     this.commit({ ...this.current, angle }, null);
@@ -213,7 +404,12 @@ export class CalculatorStore {
     // now, and takes the paired data of the step.
     const pairedTables = step.state.tables.slice(1);
     const tables = before.tables.length || pairedTables.length ? carryParameters([before.tables[0] ?? null, ...pairedTables], before.tables) : [];
-    this.current = { ...step.state, mode: before.mode, viewport: before.viewport, tables };
+    const next = { ...step.state, mode: before.mode, viewport: before.viewport, tables };
+    // So are the fractions, the divider's place and the keypad (#717).
+    const open = readSheet(before);
+    const back = readSheet(next);
+    const kept = { ...back, split: open.split, keypad: open.keypad, fractions: open.fractions };
+    this.current = JSON.stringify([back.split, back.keypad, back.fractions]) === JSON.stringify([open.split, open.keypad, open.fractions]) ? next : withSheet(next, kept);
     this.burst = null;
     this.changed();
     return { id: step.about, caret: step.about === null ? null : caretAfter(before, step.state, step.about) };
@@ -242,6 +438,15 @@ export class CalculatorStore {
 
   private indexOf(id: string): number {
     return this.current.expressions.findIndex(item => item.id === id);
+  }
+
+  /** Every table id undo could bring back, and every row id: a table never takes the id of a row. */
+  private allTableIds(): string[] {
+    const all = this.allIds().map(row => row.id);
+    for (const state of [this.current, ...this.past.map(step => step.state), ...this.future.map(step => step.state)]) {
+      for (const table of readSheet(state).tables) all.push(table.id);
+    }
+    return all;
   }
 
   /** Every id in the current state and the undo and redo steps, so a new id never collides with one undo could bring back. */
