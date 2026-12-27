@@ -1,7 +1,9 @@
 package dev.apcyprep.practice.outside
 
+import dev.apcyprep.practice.shell.Band
 import dev.apcyprep.practice.shell.Last
 import dev.apcyprep.practice.shell.PracticePart
+import dev.apcyprep.practice.shell.ProgramRef
 import java.time.LocalDate
 import java.time.LocalTime
 import java.time.ZoneId
@@ -25,6 +27,18 @@ class OutsideTest {
     assertEquals(listOf(2, 3, 4), listOf(999L, 1_000L, 5_000L).map(told::due))
     assertEquals(listOf(1_000L, 2_000L), listOf(500L, 1_000L).map(told::nextDue))
     assertNull(told.nextDue(2_000))
+  }
+
+  @Test
+  fun `what is due stands without the name of a program, which is named only when nothing is due`() {
+    val next = PracticePart.Next("sat-rw-c-01", "Boundaries", Band.BUILDING, ProgramRef("sat-rw", "Reading and Writing"))
+    val told = told(0, listOf(0, 0, 1_000)).let { it.copy(practice = it.practice.copy(next = next)) }
+    val words = { count: Int -> "$count due" }
+    // The count is of every program, so no program stands beside it.
+    assertEquals("2 due", told.support(999, words))
+    assertEquals("3 due", told.support(1_000, words))
+    assertEquals("Reading and Writing", told(0, listOf(5_000)).let { it.copy(practice = it.practice.copy(next = next)) }.support(999, words))
+    assertNull(told(0, listOf(5_000)).support(999, words))
   }
 
   @Test

@@ -92,9 +92,7 @@ class NextUpWidget : AppWidgetProvider() {
 
     private fun card(context: Context, told: Last?, now: Long, lines: Int) = views(context, R.layout.widget_card, told).apply {
       setInt(R.id.title, "setMaxLines", lines)
-      say(R.id.support, told?.practice?.next?.program?.title)
-      // It keeps its place beside the button.
-      setTextViewText(R.id.due, told?.dueWords(context, now))
+      say(R.id.support, told?.support(context, now))
     }
 
     /** What both layouts have: the skill with its mark, and where a tap leads. */

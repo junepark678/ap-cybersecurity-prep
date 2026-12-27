@@ -247,6 +247,9 @@ The widget, the launcher shortcuts and the daily reminder (#711) show the last
 `practice` part, which `Last` keeps in the app's own storage whenever a
 snapshot arrives (above), so none of them needs the engine or a web view. What is due
 later comes from `practice.dates`, the times at which the skills become due.
+Under the next skill stands how many are due (`Last.support`). That counts
+every program, so no program is named beside it. With nothing due the program
+of the skill stands there.
 
 - A tap comes in as an `Entry` (`Outside.kt`), and `Shell.enter` goes to its
   page with a cold and with a warm app. Start sends `start`, a program's

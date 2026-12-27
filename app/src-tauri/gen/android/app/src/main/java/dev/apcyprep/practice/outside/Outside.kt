@@ -17,10 +17,13 @@ fun Last.nextDue(now: Long): Long? = practice.dates.firstOrNull { it > now }
 
 fun Last.practisedOn(today: LocalDate): Boolean = day == today.toEpochDay() && practice.today.answers > 0
 
-/** "6 due · Reading and Writing": what stands under the name of the next skill. */
-fun Last.support(context: Context, now: Long): String = listOfNotNull(dueWords(context, now), practice.next?.program?.title).joinToString(" · ")
+/**
+ * What stands under the name of the next skill: "6 due", which counts the skills of every program and so stands
+ * without the name of one. With nothing due, the program of that skill. `words` says a number of skills that are due.
+ */
+fun Last.support(now: Long, words: (Int) -> String): String? = due(now).takeIf { it > 0 }?.let(words) ?: practice.next?.program?.title
 
-fun Last.dueWords(context: Context, now: Long): String? = due(now).takeIf { it > 0 }?.let { context.resources.getQuantityString(R.plurals.due, it, it) }
+fun Last.support(context: Context, now: Long): String? = support(now) { context.resources.getQuantityString(R.plurals.due, it, it) }
 
 /**
  * What stands outside the app's window: the widget, the launcher shortcuts and the reminder (#711). They show the last
