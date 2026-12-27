@@ -53,6 +53,8 @@
     <string name="right">right</string>
     <string name="again">Again</string>
     <string name="done">Done</string>
+    <!-- Where a list or a count is empty, on Progress and in Settings. -->
+    <string name="none">None</string>
     <string name="band_new">New</string>
     <string name="band_shaky">Shaky</string>
     <string name="band_building">Building</string>

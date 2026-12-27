@@ -108,18 +108,46 @@ data class SkillPart(
 )
 
 @Serializable
-data class ProgressPart(val programs: List<ProgramRef>, val views: List<View>) {
+data class ProgressPart(val programs: List<ProgramRef>, val enough: Int, val views: List<View>, val days: List<Day>) {
   @Serializable
-  data class View(val program: String?, val weeks: List<Week>, val weakest: List<Weak>, val pace: List<Pace>)
+  data class View(
+    val program: String?,
+    val weeks: List<Week>,
+    val change: Change?,
+    val weakest: List<Weak>?,
+    val pace: List<Pace>,
+    val mistakes: List<Mistake>?,
+    val incomplete: Boolean,
+  )
 
   @Serializable
-  data class Week(val from: String, val percent: Int?)
+  data class Week(val from: String, val right: Int, val answers: Int, val percent: Int?)
 
   @Serializable
-  data class Weak(val id: String, val title: String, val band: Band, val right: Int, val answers: Int)
+  data class Change(val verdict: Verdict, val now: Int, val before: Int, val days: Int)
 
   @Serializable
-  data class Pace(val id: String, val title: String, val seconds: Int, val exam: Int?)
+  enum class Verdict {
+    @SerialName("more") MORE,
+    @SerialName("fewer") FEWER,
+    @SerialName("same") SAME,
+  }
+
+  @Serializable
+  data class Weak(val id: String, val title: String, val band: Band, val right: Int, val answers: Int, val askable: Boolean)
+
+  @Serializable
+  data class Pace(val id: String, val title: String, val seconds: Int?, val answers: Int, val before: Int?, val exam: Int, val slow: List<Slow>)
+
+  @Serializable
+  data class Slow(val id: String, val title: String, val seconds: Int)
+
+  /** `id` and `title` are the skill's, whose sheet holds the `trap`. */
+  @Serializable
+  data class Mistake(val id: String, val title: String, val trap: String, val words: String, val times: Int, val chances: Int)
+
+  @Serializable
+  data class Day(val day: String, val questions: Int, val minutes: Int)
 }
 
 // Settings (#710). Its lists come only while the page that shows them is open.

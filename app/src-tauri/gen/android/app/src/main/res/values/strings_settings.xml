@@ -5,7 +5,6 @@
     <string name="display">Display</string>
     <string name="about">About</string>
     <string name="off">Off</string>
-    <string name="none">None</string>
     <string name="exam_date">Exam date</string>
     <string name="no_exam_date">No exam date</string>
     <string name="exam_on">Exam %1$s</string>

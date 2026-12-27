@@ -30,6 +30,11 @@ object Icons {
   val StarOutline = icon("m22 9.2-7.2-.6L12 2 9.2 8.6 2 9.2 7.5 14l-1.7 7 6.2-3.7 6.2 3.7-1.6-7zM12 15.4l-3.8 2.3 1-4.3-3.3-2.9 4.4-.4L12 6.1l1.7 4 4.4.4-3.3 2.9 1 4.3z")
   val Warning = icon("M1 21h22L12 2zm12-3h-2v-2h2zm0-4h-2v-4h2z")
 
+  val Expand = icon("M7.4 8.6 12 13.2l4.6-4.6L18 10l-6 6-6-6z")
+  val Rising = icon("m16 6 2.3 2.3-4.9 4.9-4-4L2 16.6 3.4 18l6-6 4 4 6.3-6.3L22 12V6z", mirrored = true)
+  val Falling = icon("m16 18 2.3-2.3-4.9-4.9-4 4L2 7.4 3.4 6l6 6 4-4 6.3 6.3L22 12v6z", mirrored = true)
+  val Level = icon("m22 12-4-4v3H3v2h15v3z", mirrored = true)
+
   private fun icon(path: String, mirrored: Boolean = false): ImageVector =
     ImageVector.Builder(defaultWidth = 24.dp, defaultHeight = 24.dp, viewportWidth = 24f, viewportHeight = 24f, autoMirror = mirrored)
       .addPath(PathParser().parsePathString(path).toNodes(), pathFillType = PathFillType.EvenOdd, fill = SolidColor(Color.Black))

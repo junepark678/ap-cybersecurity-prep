@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Progress (#709). The numbers and the names come from the engine. -->
+    <string name="all">All</string>
+    <string name="first_try">Right on the first try</string>
+    <string name="percent">%1$d%%</string>
+    <string name="no_number">–</string>
+    <string name="count_when">%1$d of %2$d · %3$s</string>
+    <string name="too_few_when">%1$d of %2$d answers · %3$s</string>
+    <string name="too_few">%1$d of %2$d answers</string>
+    <string name="this_week">This week</string>
+    <string name="last_week">Last week</string>
+    <string name="change_more">More right</string>
+    <string name="change_fewer">Fewer right</string>
+    <string name="change_same">No clear change</string>
+    <string name="change_numbers">%1$d%% → %2$d%%, same skills and levels</string>
+    <string name="weakest">Weakest</string>
+    <string name="practise">Practise</string>
+    <string name="right_of">%1$d of %2$d</string>
+    <string name="none_yet">Too few answers</string>
+    <string name="time_per_question">Time per question</string>
+    <string name="seconds">%1$d s</string>
+    <string name="exam_pace">Exam pace</string>
+    <string name="pace_exam">Exam %1$d s</string>
+    <string name="pace_exam_before">Exam %1$d s · Before %2$d s</string>
+    <string name="mistakes">Repeated mistakes</string>
+    <string name="mistake_count">%1$d of %2$d times · %3$s</string>
+    <string name="mistakes_incomplete">Some questions did not open</string>
+    <string name="days_practised">Days practised</string>
+    <string name="of_days">of %1$d days</string>
+    <plurals name="questions_when">
+        <item quantity="one">question · %1$d min · %2$s</item>
+        <item quantity="other">questions · %1$d min · %2$s</item>
+    </plurals>
+    <!-- Only read aloud. -->
+    <string name="said_week">%1$s, %2$d%%, %3$d of %4$d</string>
+    <string name="said_change">%1$s. %3$d%% in the last %4$d days, %2$d%% before, same skills and levels</string>
+    <string name="said_right">%1$d of %2$d right</string>
+    <plurals name="said_seconds">
+        <item quantity="one">%1$d second</item>
+        <item quantity="other">%1$d seconds</item>
+    </plurals>
+    <string name="said_exam">exam pace %1$s</string>
+    <string name="said_no_days">%1$s, no practice</string>
+    <plurals name="said_day">
+        <item quantity="one">%1$s %2$d question</item>
+        <item quantity="other">%1$s %2$d questions</item>
+    </plurals>
+</resources>

@@ -107,14 +107,30 @@ export interface SkillPart extends SkillRef {
 export interface ProgressView {
   /** Null: every program in use. */
   program: Program | null;
-  /** Right at the first try, in percent, by week, oldest first. `from` is the Monday as YYYY-MM-DD. Null: nothing was answered. */
-  weeks: { from: string; percent: number | null }[];
-  /** The skills with the lowest strength among those answered. */
-  weakest: (SkillRef & { right: number; answers: number })[];
-  /** Seconds for one question, by program, beside the pace of the exam. */
-  pace: (ProgramRef & { seconds: number; exam: number | null })[];
+  /** The answers to questions that were new, by week, oldest first and this week last. `from` is the Monday as YYYY-MM-DD. `percent` is null under `enough` answers. */
+  weeks: { from: string; right: number; answers: number; percent: number | null }[];
+  /** The last `days` days against as many before them, in percent, by questions of the same skills and levels. Null: too few answers to tell. */
+  change: { verdict: 'more' | 'fewer' | 'same'; now: number; before: number; days: number } | null;
+  /** The skills to work on, the weakest first. `askable`: there is a question to ask. Null while no skill has a strength. */
+  weakest: (SkillRef & { right: number; answers: number; askable: boolean })[] | null;
+  /**
+   * The middle time of a question by program, in seconds: now, in the days before, and as the exam gives. Null under
+   * `enough` answers. `slow`: the skills that take longest over what the exam gives.
+   */
+  pace: (ProgramRef & { seconds: number | null; answers: number; before: number | null; exam: number; slow: { id: string; title: string; seconds: number }[] })[];
+  /** The mistakes made more than once, the most often first. `words` is the trap's name on the sheet of its skill. Null while they are looked for. */
+  mistakes: { id: string; title: string; trap: string; words: string; times: number; chances: number }[] | null;
+  /** Some questions did not open, so a mistake may be missing. */
+  incomplete: boolean;
 }
-export interface ProgressPart { programs: ProgramRef[]; views: ProgressView[] }
+export interface ProgressPart {
+  programs: ProgramRef[];
+  /** How many answers a share or a middle time takes. */
+  enough: number;
+  views: ProgressView[];
+  /** Each day from the Monday of the first week to today, as YYYY-MM-DD, of every program. */
+  days: { day: string; questions: number; minutes: number }[];
+}
 
 // Settings (#710). The part is sent while Settings or a page under it is where the learner is. Its lists are for
 // the page that shows them and come only while that page is open.

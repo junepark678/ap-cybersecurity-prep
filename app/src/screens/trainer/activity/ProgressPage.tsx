@@ -15,13 +15,11 @@ import { ProgramFilter } from '../skills/ProgramFilter';
 import { inView } from '../skills/view';
 import { Days, Export } from './Days';
 import { changeWords, countWords, Levels, Mistakes, periodWords, Times, useTraps } from './Parts';
-import { inSeconds, numbersOf, type Numbers } from './numbers';
+import { inSeconds, numbersOf, SLOW, weakestOf, type Numbers } from './numbers';
 import { SkillTable, type TableView } from './SkillTable';
 import './Numbers.css';
 
 const FILTER_GROUP = 'trainer-progress-program';
-const WEAK = 4;
-const SLOW = 3;
 
 /** How the page was left: from which skill's row, if any, scrolled how far, and how the table stood. */
 export interface PageLeft { skill: string | null; scroll: number; view: TableView }
@@ -73,7 +71,7 @@ export function ProgressPage({ state, index, history, now, program, left, notice
   }) ?? [], [numbers, state]);
 
   const mine = index.skills.filter(({ id }) => inside(id)).map(skill => ({ ...skill, ...state.skills.get(skill.id)! }));
-  const weak = mine.filter(({ band, misses }) => misses && (band === 'shaky' || band === 'building')).sort((a, b) => a.strength - b.strength).slice(0, WEAK);
+  const weak = weakestOf(mine);
   const ready = weak.filter(({ id }) => hasQuestions(index, state, id)).map(({ id }) => id);
   const answered = mine.some(({ n }) => n);
 

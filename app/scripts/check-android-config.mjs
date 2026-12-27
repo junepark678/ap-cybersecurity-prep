@@ -89,6 +89,7 @@ export const PROJECT_FILES = [
   `${MAIN}/res/values/colors.xml`,
   `${MAIN}/res/values/strings.xml`,
   `${MAIN}/res/values/strings_onboarding.xml`,
+  `${MAIN}/res/values/strings_progress.xml`,
   `${MAIN}/res/values/strings_settings.xml`,
   `${MAIN}/res/values/themes.xml`,
   `${MAIN}/res/xml/data_extraction_rules.xml`,

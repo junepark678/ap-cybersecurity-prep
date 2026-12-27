@@ -1,6 +1,6 @@
 // The numbers of Progress and of a skill's page: what is counted, and what may be said about it (ADR 0010, C48).
 // Everything here comes from the two periods of `periodsOf`, so every number on the page is about the same weeks.
-import type { Band, Difficulty, Program, TrainerIndex } from '../../../trainer/types';
+import type { Band, Difficulty, Program, SkillState, TrainerIndex } from '../../../trainer/types';
 import { daysBetween, midnight, shiftDay } from '../skills/days';
 import type { Answered, History } from '../skills/history';
 
@@ -16,6 +16,9 @@ const VAGUE = 0.12;
 /** A question that took this long was left lying: `ms` stops there. */
 const LAID_ASIDE = 300_000;
 const BREAK_DAYS = 7;
+/** How many weak skills are named, and how many that take longer than the test gives. */
+const WEAK = 4;
+export const SLOW = 3;
 export const LEVELS: readonly Difficulty[] = ['e', 'm', 'h'];
 /** The seconds a test gives for one question: the length of a part of it by its number of questions. For Calculus, the part without a calculator. */
 export const TEST_SECONDS: Record<Program, number> = { cy: 80, bc: 128, 'sat-rw': 71, 'sat-math': 95 };
@@ -118,6 +121,10 @@ function afterBreak(answers: readonly Answered[], before: History['before']): An
     return counts && previous !== undefined && t - previous >= BREAK_DAYS * 86_400_000;
   });
 }
+
+/** The skills to work on, the weakest first: those with a strength that is not solid, and a wrong answer. A New one is not weak. */
+export const weakestOf = <T extends Pick<SkillState, 'band' | 'misses' | 'strength'>>(skills: readonly T[]): T[] =>
+  skills.filter(({ band, misses }) => misses && (band === 'shaky' || band === 'building')).sort((a, b) => a.strength - b.strength).slice(0, WEAK);
 
 /** The numbers of the skills that `inside` takes, or null when none of them has an answer in the last eight weeks. */
 export function numbersOf(history: History, index: TrainerIndex, inside: (skill: string) => boolean, now: number): Numbers | null {
