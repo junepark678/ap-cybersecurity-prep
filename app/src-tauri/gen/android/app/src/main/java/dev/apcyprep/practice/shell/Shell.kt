@@ -47,6 +47,8 @@ import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.viewinterop.AndroidView
 import androidx.compose.ui.zIndex
 import dev.apcyprep.practice.R
+import dev.apcyprep.practice.outside.Entry
+import dev.apcyprep.practice.outside.Outside
 import dev.apcyprep.practice.ui.Look
 import dev.apcyprep.practice.ui.TrainerTheme
 import dev.apcyprep.practice.ui.colors
@@ -73,7 +75,8 @@ private const val DOCUMENT_MS = 250L
  * `nav`, and never touches the web view.
  */
 class Shell(private val context: Context, saved: Bundle?, private val onDrawn: () -> Unit) {
-  private val bridge = Bridge(::heard)
+  // Not as an effect of the screens: the app may be out of sight when the engine has written the last answer.
+  private val bridge = Bridge(::heard) { Outside.told(context, it) }
   val parts: Parts get() = bridge.parts
 
   private var serials = 0
@@ -104,6 +107,14 @@ class Shell(private val context: Context, saved: Bundle?, private val onDrawn: (
   init {
     // The app opens at the question where Next up was the length when it was last open.
     if (saved == null && kept.getBoolean(AT_QUESTION, false)) nav.open(listOf(Place.Practice, Place.Question))
+  }
+
+  /** Goes where a tap outside the window leads (#711), whatever is open. Before the first run is over there is nowhere to go. */
+  fun enter(entry: Entry) {
+    if (Outside.last(context) == null) return
+    if (entry == Entry.Skills) return nav.open(listOf(Place.Skills))
+    if (nav.top != Place.Question) nav.open(listOf(Place.Practice, Place.Question))
+    send(if (entry is Entry.Program) Intent.StartIn(entry.id) else Intent.Start)
   }
 
   fun save(state: Bundle) = state.putString(STACK, nav.save())

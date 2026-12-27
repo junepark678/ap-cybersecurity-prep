@@ -156,6 +156,7 @@ class Navigator(saved: String?, private val tell: (Place) -> Int) {
 
   /** Puts `places` in the place of the stack without a move, as when the app opens at a question. */
   fun open(places: List<Place>) {
+    awaited = null
     stack.clear()
     stack += places
     shown = top

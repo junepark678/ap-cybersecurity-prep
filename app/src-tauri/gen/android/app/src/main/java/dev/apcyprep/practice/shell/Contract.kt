@@ -44,6 +44,7 @@ data class PracticePart(
   val week: List<Boolean>,
   val weekday: Int,
   val programs: List<Due>,
+  val dates: List<Long> = emptyList(),
 ) {
   @Serializable
   data class Next(val id: String, val title: String, val band: Band, val program: ProgramRef)
@@ -158,6 +159,11 @@ sealed interface Intent {
   @Serializable
   @SerialName("start")
   data object Start : Intent
+
+  /** A program's launcher shortcut. */
+  @Serializable
+  @SerialName("start-in")
+  data class StartIn(val program: String) : Intent
 
   /** "Try again", after a fault. */
   @Serializable

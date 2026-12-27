@@ -83,6 +83,7 @@ class ContractTest {
       Intent.Look(true, mapOf("primary" to "#ffb5a0", "surface" to "#1a110f"), Insets(0f, 0f, 24f, 0f)),
       Intent.Length(10),
       Intent.Start,
+      Intent.StartIn("sat-math"),
       Intent.Retry,
       Intent.Practise(null, listOf("sat-rw-boundaries", "sat-rw-transitions")),
       Intent.Practise("sat-math", emptyList()),

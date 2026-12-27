@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The strength marks of ui/Pieces.kt, for the widget: a ring, new. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <path
+        android:pathData="M12,2.99a9.01,9.01 0 1,0 0,18.02a9.01,9.01 0 1,0 0,-18.02z"
+        android:strokeColor="?attr/colorOutline"
+        android:strokeWidth="2" />
+</vector>
