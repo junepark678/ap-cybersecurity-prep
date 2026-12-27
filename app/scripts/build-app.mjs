@@ -8,6 +8,7 @@ import { basename, dirname, resolve } from 'node:path';
 import { build } from 'esbuild';
 import { rustStd, writeLicences } from './licences.mjs';
 import { catalogueScript, FIXTURE_DISPLAY, FIXTURE_PLANS, planCatalogue, readCompiledPlan, readPlanDisplay } from './plan-catalogue.mjs';
+import { buildPaper, CHUNK_CODE, noDesktopCalculator } from './paper-chunk.mjs';
 import { bankSizes, FIXTURE_BANK, readBank, RELEASE_PROGRAMS, writeBank } from './trainer-packs.mjs';
 
 export async function buildApp({ release, loadExams, extraFixturePlans = [], compiledPlanDirectories = [], releasePlansRoot, isolatedTestRunner = false, includeFixturePlans = true,
@@ -75,6 +76,8 @@ export async function buildApp({ release, loadExams, extraFixturePlans = [], com
     const trainerHtml = await readFile('index-trainer.html', 'utf8');
     await writeFile(resolve(dist, 'gallery-trainer.html'), trainerHtml.replace('"app.css"', '"gallery-trainer.css"').replace('"app.js"', '"gallery-trainer.js"'));
     await bundle('src/main-trainer.tsx', 'gallery-trainer.js');
+    // The phone's scratch paper and calculator, which that page fetches when a math question is drawn (#721).
+    await buildPaper(dist, define);
     const galleryHtml = await readFile('gallery.html', 'utf8');
     const policy = html => /<meta http-equiv="Content-Security-Policy" content="([^"]+)">/i.exec(html)?.[1];
     if (!policy(galleryHtml) || policy(galleryHtml) !== policy(indexHtml)) throw new Error('gallery.html must carry the same Content-Security-Policy meta as index.html');
@@ -298,9 +301,18 @@ async function buildTrainer({ release, releasePrograms, bank, fonts, dist }) {
     onLoad({ filter: /[\\/]content[\\/]generated[\\/]validators\.js$/ },
       async () => ({ contents: await generateValidators(name => name.startsWith('validateTrainer')), loader: 'js' }));
   } };
-  const main = await bundler(dist, { __APCY_RELEASE__: JSON.stringify(release), __APCY_VERSION__: JSON.stringify(appVersion(release)) }, true, [trainerValidators])('src/main-trainer.tsx', 'app.js');
+  const define = { __APCY_RELEASE__: JSON.stringify(release), __APCY_VERSION__: JSON.stringify(appVersion(release)) };
+  const main = await bundler(dist, define, true, [trainerValidators, noDesktopCalculator])('src/main-trainer.tsx', 'app.js');
+  const paper = await buildPaper(dist, define);
   // What is left in the bundle after tree shaking: nothing of the exam engine, its storage, its screens or its words.
   for (const output of Object.values(main.metafile.outputs)) {
+    for (const [name, { bytesInOutput }] of Object.entries(output.inputs)) {
+      if (bytesInOutput && EXAM_CODE.test(name)) throw new Error(`exam code in the Trainer build: ${name}`);
+      // The scratch paper and the calculator come later, in their own chunk (#721): the start does not load them.
+      if (bytesInOutput && CHUNK_CODE.test(name)) throw new Error(`in what the phone loads at its start: ${name}`);
+    }
+  }
+  for (const output of Object.values(paper.metafile.outputs)) {
     for (const [name, { bytesInOutput }] of Object.entries(output.inputs)) {
       if (bytesInOutput && EXAM_CODE.test(name)) throw new Error(`exam code in the Trainer build: ${name}`);
     }

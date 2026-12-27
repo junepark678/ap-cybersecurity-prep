@@ -1,6 +1,7 @@
 package dev.apcyprep.practice.question
 
 import androidx.activity.compose.BackHandler
+import androidx.activity.compose.PredictiveBackHandler
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.offset
@@ -57,6 +58,18 @@ fun QuestionPage(shell: Shell) {
   val unsaved = part?.unsaved == true
   var asking by remember { mutableStateOf(false) }
   BackHandler(enabled = unsaved) { asking = true }
+  // What lies over the question in the document goes first, one at a time: the calculator, the whole question read
+  // from the paper, the paper. It follows the gesture as a page does, and the arrow in the bar does the same.
+  val layers = part?.layers ?: 0
+  PredictiveBackHandler(enabled = layers > 0) { progress ->
+    try {
+      progress.collect { shell.send(Intent.Back("pull", it.progress.coerceIn(0f, 1f))) }
+      shell.send(Intent.Back("done", 1f))
+    } catch (stopped: CancellationException) {
+      shell.send(Intent.Back("stop", 0f))
+      throw stopped
+    }
+  }
   // The reason of a flag that was just set, while the snackbar says so and offers to take it back.
   var confirming by remember { mutableStateOf<String?>(null) }
   val flagged = stringResource(R.string.flagged)
@@ -90,7 +103,7 @@ fun QuestionPage(shell: Shell) {
     // Under the name, its words begin where the name does.
     if (clock?.shown == true) FocusClock(shell, clock, if (under) Modifier.offset(x = (-12).dp) else Modifier)
   }
-  DocumentPage(shell, title, onBack = { if (unsaved) asking = true else shell.nav.back() }, note = note, actions = {
+  DocumentPage(shell, title, onBack = { if (layers > 0) shell.send(Intent.Back("done", 1f)) else if (unsaved) asking = true else shell.nav.back() }, note = note, actions = {
     // Put away, the clock is an icon that brings it back.
     if (clock?.shown == false) FocusClock(shell, clock)
     if (part != null) Menu(shell, part) { confirming = it }

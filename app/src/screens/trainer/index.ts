@@ -30,6 +30,7 @@ export { Content, Sentence, type Owner } from './set/Content';
 export { useEarly, useLate, useSetView } from './set/hooks';
 export { choiceLetter, numberProblem, optionOrder } from './set/question';
 export { afterChoice, afterStrike, strikeKeys, strikeMode, strikes, useStrikeKeys, useStrikeMode } from './set/strike';
+export { notes, type Scratch } from './set/notes';
 export { useItem } from './set/SetScreen';
 export { shortest } from './next/piece';
 export { useSheet } from './sheets/view';

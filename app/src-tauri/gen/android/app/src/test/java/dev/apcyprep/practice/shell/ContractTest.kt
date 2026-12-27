@@ -104,6 +104,9 @@ class ContractTest {
       Intent.Placement(null),
       Intent.Begin(listOf("sat-rw", "sat-math"), listOf(Intent.ExamDate("sat-rw", "2027-03-13")), true),
       Intent.Strikeout(true),
+      Intent.Back("pull", 0.5f),
+      Intent.Back("done", 1f),
+      Intent.Back("stop", 0f),
     )
     val written = wire.encodeToJsonElement(ListSerializer(Intent.serializer()), sent)
     assertEquals(said(strict.parseToJsonElement(fixture("intents.json"))), said(written))
@@ -114,7 +117,7 @@ class ContractTest {
     val read = strict.decodeFromString(ListSerializer(Signal.serializer()), fixture("signals.json"))
     assertEquals(
       listOf(
-        Signal.Haptic("choose"), Signal.Haptic("right"), Signal.Haptic("wrong"), Signal.Drawn, Signal.Leave, Signal.Begun, Signal.Placed, Signal.Ended,
+        Signal.Haptic("choose"), Signal.Haptic("right"), Signal.Haptic("wrong"), Signal.Haptic("key"), Signal.Drawn, Signal.Leave, Signal.Begun, Signal.Placed, Signal.Ended,
         Signal.Fault("open"), Signal.Fault("start"), Signal.Fault("save"), Signal.Open("question"),
       ),
       read,

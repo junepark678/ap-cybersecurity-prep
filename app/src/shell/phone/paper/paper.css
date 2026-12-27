@@ -1,0 +1,136 @@
+/*
+ * The scratch paper on the phone (#721). The paper is the page's own surface, white in the light: the learner's
+ * lines. It fills from the bottom, over the question's line and the keys, so that what is written is where the thumb
+ * is. Sizes are in px: the phone's text zoom scales them.
+ */
+html.Phone--paper { overflow: hidden; }
+.Paper {
+  /* The letters grow with the phone's text size, up to what a line and a key can hold. */
+  --zoom: min(var(--phone-zoom, 1), 1.4);
+  position: fixed; inset: 0; z-index: 3; display: flex; flex-direction: column;
+  color: var(--md-on-surface); font: 400 16px/24px var(--font-ui);
+}
+.Paper__page { position: relative; flex: 1 1 0; min-height: 46px; display: flex; flex-direction: column; }
+.Paper__sheet {
+  flex: 1 1 0; min-height: 0; display: flex; flex-direction: column; overflow: hidden auto; overscroll-behavior: contain;
+  padding: 8px calc(16px + var(--phone-inset-right, 0px)) 4px calc(16px + var(--phone-inset-left, 0px));
+  background: var(--md-surface); touch-action: pan-y;
+}
+/* Lines fill from the bottom, and can still be scrolled back to the first. */
+.Paper__sheet > :first-child { margin-top: auto; }
+.PaperLine {
+  --paper-size: calc(18px * var(--zoom));
+  position: relative; flex: none; display: flex; align-items: center; min-height: calc(34px * var(--zoom)); overflow: auto hidden; scrollbar-width: none;
+  color: var(--md-on-surface-variant); font-size: calc(var(--paper-size) / var(--phone-zoom, 1)); white-space: nowrap;
+}
+.PaperLine::-webkit-scrollbar { display: none; }
+.PaperLine--live { --paper-size: calc(24px * var(--zoom)); min-height: calc(46px * var(--zoom)); color: var(--md-on-surface); }
+.PaperPiece {
+  flex: none; display: inline-flex; align-items: center; min-height: inherit; margin: 0; padding: 0 1px; border: 0; border-radius: 6px;
+  background: none; color: inherit; font: inherit;
+}
+.PaperPiece--sign { padding: 0 0.03em; }
+button.PaperPiece:active { background: var(--md-surface-container-highest); color: var(--md-on-surface); }
+.PaperLine .Math math { font-size: 1em; }
+.PaperCaret { flex: none; width: 2px; height: calc(var(--paper-size) * 1.15); margin-left: 1px; border-radius: 1px; background: var(--md-primary); animation: PaperCaret 1.06s steps(1) infinite; }
+@keyframes PaperCaret { 50% { opacity: 0; } }
+
+/* Ink: what a finger wrote, on the line with what was typed, and the place over the paper where it writes. */
+.PaperInk { flex: none; display: block; overflow: visible; fill: none; stroke: currentColor; stroke-linecap: round; stroke-linejoin: round; }
+.PaperInkArea {
+  position: absolute; inset: 0; width: 100%; height: 100%; overflow: hidden; touch-action: none;
+  fill: none; stroke: var(--md-on-surface); stroke-linecap: round; stroke-linejoin: round;
+  user-select: none; -webkit-user-select: none; -webkit-touch-callout: none;
+}
+
+/* The question as one line, which scrolls to the side. */
+.Paper__given { flex: none; display: flex; align-items: stretch; height: 46px; border-top: 1px solid var(--md-outline-variant); background: var(--md-surface); }
+.PaperGiven {
+  flex: 1; min-width: 0; display: flex; align-items: center; gap: 6px; overflow: auto hidden; scrollbar-width: none; white-space: nowrap;
+  padding: 0 8px 0 calc(4px + var(--phone-inset-left, 0px)); color: var(--md-on-surface-variant); font-size: calc(14px * min(var(--phone-zoom, 1), 1.3) / var(--phone-zoom, 1));
+  touch-action: pan-x; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none;
+}
+.PaperGiven::-webkit-scrollbar { display: none; }
+.PaperGiven__whole, .Paper__tool {
+  flex: none; display: grid; place-items: center; width: 40px; height: 100%; margin: 0; padding: 0; border: 0; background: none; color: var(--md-on-surface-variant);
+}
+.PaperGiven__whole { width: 32px; }
+.PaperGiven__whole .Icon, .Paper__tool .Icon { width: 22px; height: 22px; }
+.Paper__tool { margin-right: var(--phone-inset-right, 0px); }
+.PaperGiven__words { flex: none; }
+.PaperGiven__chip {
+  flex: none; display: inline-flex; align-items: center; height: 32px; margin: 0; padding: 0 10px; border: 0; border-radius: 8px;
+  background: var(--md-surface-container-high); color: var(--md-on-surface); font: 400 calc(15px * min(var(--phone-zoom, 1), 1.3) / var(--phone-zoom, 1))/20px var(--font-ui);
+}
+.PaperGiven__chip:active { background: var(--md-secondary-container); }
+/* One that the keys cannot write is read, and not tapped. */
+.PaperGiven__chip--shown { background: none; padding: 0 4px; }
+
+/* The question shows through for as long as a finger rests on its line. */
+.Paper--peek .Paper__page, .Paper--peek .PhoneKeys { visibility: hidden; }
+/* Opening is one movement: the keys and the question's line come up, and the paper is there. */
+/* It follows a Back gesture a little way down, as a page of the app follows it to the side. */
+.Paper { transform: translateY(calc(var(--phone-back, 0) * 56px)); opacity: calc(1 - var(--phone-back, 0) * 0.35); }
+.Paper__sheet { animation: PaperSheetIn 180ms ease-out both; }
+.Paper__given, .Paper > .PhoneKeys { animation: PaperKeysIn 220ms cubic-bezier(0.05, 0.7, 0.1, 1) both; }
+@keyframes PaperSheetIn { from { opacity: 0; } }
+@keyframes PaperKeysIn { from { transform: translateY(100%); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .PaperCaret, .Paper--in .Paper__sheet, .Paper__given, .Paper > .PhoneKeys { animation: none; }
+}
+
+
+/*
+ * The calculator (#718): a thing put on the desk. It has its own tint, of the phone's primary color, so that it is
+ * never taken for the paper: its rows, with the number at each one's end, over its keys.
+ */
+.PaperCalc {
+  --calc: color-mix(in srgb, var(--md-primary) 22%, var(--md-surface));
+  flex: none; display: flex; flex-direction: column; border-radius: 16px 16px 0 0; background: var(--calc); color: var(--md-on-surface);
+  animation: PaperKeysIn 220ms cubic-bezier(0.05, 0.7, 0.1, 1) both;
+}
+.PaperCalc__rows { display: flex; flex-direction: column; max-height: 132px; overflow: hidden auto; overscroll-behavior: contain; padding: 4px calc(8px + var(--phone-inset-right, 0px)) 0 calc(8px + var(--phone-inset-left, 0px)); }
+.PaperCalc__row { flex: none; display: flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 8px; border-radius: 10px; }
+.PaperCalc__row--here { background: color-mix(in srgb, var(--md-surface) 70%, transparent); }
+.PaperCalc__field { flex: 1; min-width: 0; font-size: calc(20px * min(var(--phone-zoom, 1), 1.3) / var(--phone-zoom, 1)); }
+.PaperCalc__end { flex: none; display: flex; align-items: center; max-width: 55%; color: var(--md-on-surface); font-size: calc(18px * min(var(--phone-zoom, 1), 1.3) / var(--phone-zoom, 1)); }
+.PaperCalc__mark { display: grid; color: var(--md-on-surface-variant); }
+.PaperCalc__mark .Icon { width: 18px; height: 18px; }
+.PaperCalc .CalcKeys { background: none; }
+.CalcKeys .PhoneKey { background: color-mix(in srgb, var(--md-primary) 12%, var(--md-surface)); }
+.CalcKeys .PhoneKey--digit { background: var(--md-surface); }
+.CalcKeys .PhoneKey--act { background: color-mix(in srgb, var(--md-primary) 38%, var(--md-surface)); color: var(--md-on-surface); }
+.CalcKeys .PhoneKey--down { background: color-mix(in srgb, var(--md-primary) 50%, var(--md-surface)); }
+/* Its graph lies over the paper while a row draws one. */
+.PaperGraph { position: absolute; inset: 0; z-index: 1; background: var(--md-surface); }
+/* Over the question, with no paper: it stands at the bottom of the screen, its graph on it, and the question ends over it. */
+.PaperDesk { position: fixed; inset: auto 0 0; z-index: 3; display: flex; flex-direction: column; transform: translateY(calc(var(--phone-back, 0) * 56px)); opacity: calc(1 - var(--phone-back, 0) * 0.35); }
+.PaperDesk .PaperGraph { position: relative; inset: auto; height: min(calc(var(--phone-height, 100vh) * 0.34), 240px); border-top: 1px solid var(--md-outline-variant); }
+.PhoneDoc--desk { padding-bottom: calc(360px + var(--phone-inset-bottom, 0px)); }
+@media (prefers-reduced-motion: reduce) { .PaperCalc { animation: none; } }
+/* While a number answer is typed, the calculator keeps its rows in sight over the number's keys: a result is read and typed. */
+html.Phone--pad .PaperDesk { bottom: calc(211px + var(--phone-inset-bottom, 0px)); }
+html.Phone--pad .PaperDesk :is(.CalcKeys, .PaperGraph) { display: none; }
+html.Phone--pad .PaperDesk .PaperCalc { border-radius: 16px 16px 0 0; padding-bottom: 4px; animation: none; }
+html.Phone--pad .PhoneDoc--desk { padding-bottom: calc(380px + var(--phone-inset-bottom, 0px)); }
+
+/*
+ * A phone on its side (`room.ts`): the question at the left, the paper and the keys at the right. The question is still the
+ * page, and scrolls as it does. Half a screen, or a phone on its side: the keys and the question's line are lower,
+ * and the paper keeps a line at the least.
+ */
+html.Phone--beside.Phone--paper { overflow-y: auto; }
+html.Phone--beside.Phone--paper .PhoneDoc, html.Phone--beside .PhoneDoc--desk { box-sizing: border-box; width: 50%; padding-bottom: calc(24px + var(--phone-inset-bottom, 0px)); }
+html.Phone--beside :is(.Paper, .PaperDesk) { left: 50%; border-left: 1px solid var(--md-outline-variant); }
+html.Phone--beside :is(.Paper, .PaperDesk) .PhoneKeys { padding-left: 6px; }
+html.Phone--beside :is(.Paper__sheet, .PaperGiven, .PaperCalc__rows) { padding-left: 12px; }
+html.Phone--beside .PaperCalc { border-radius: 0; }
+/* The keys of a number answer stay under the question. */
+html.Phone--beside.Phone--paper .PhonePad { right: 50%; }
+
+html.Phone--short .Paper__given { height: 40px; }
+html.Phone--short .PaperCalc__rows { max-height: 88px; }
+html.Phone--short .PaperCalc__row { min-height: 40px; }
+html.Phone--short .PaperDesk .PaperGraph { display: none; }
+html.Phone--short .PhoneDoc--desk { padding-bottom: calc(300px + var(--phone-inset-bottom, 0px)); }

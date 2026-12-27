@@ -17,6 +17,7 @@ import {
 import { isFresh, levelPart, onboardingPart, placementOf } from './first-run';
 import { practicePart, questionPart, skillPart, skillRef, skillsPart, type Learner } from './parts';
 import { createProgress } from './progress';
+import { watchRoom } from './room';
 import { QuestionDocument, type Actions, type Shown } from './Question';
 import { createSettings, SETTINGS_PAGES, type Settings } from './settings';
 import { FocusDocument, isFocus, SheetDocument } from './Sheet';
@@ -68,6 +69,7 @@ export const minutesOf = ({ prefs }: LearnerState): Exclude<Length, 0> =>
 export function mountPhone(element: HTMLElement, shell: PhoneShell, open: () => Promise<TrainerBackend>): void {
   const root = document.documentElement;
   root.classList.add('Phone');
+  watchRoom(root);
 
   let at: At = { page: 'practice', skill: null, serial: 0 };
   let backend: TrainerBackend | null = null;
@@ -101,7 +103,7 @@ export function mountPhone(element: HTMLElement, shell: PhoneShell, open: () => 
   let summed: { set: string; part: SummaryPart | null } | null = null;
   const progress = createProgress(skill => backend!.pack(skill), publish);
   /** What the document does for the menu of its page. */
-  const actions: Actions = { pass: null, asked: null };
+  const actions: Actions = { pass: null, asked: null, back: null };
   /** Settings and the pages under it (#710), once the backend is open. */
   let settings: Settings | null = null;
   // ---- The sheet and the sets of a skill's page (#708) ----
@@ -279,6 +281,7 @@ export function mountPhone(element: HTMLElement, shell: PhoneShell, open: () => 
       unsaved: view.phase === 'checked' && view.saved === 'failed', own: !asksNext(),
       count: view.plan.mode === 'placement' ? { n: view.n, of: Math.max(view.n, placementOf(known, view.plan.program)) } : null,
       trap: trapOf(items?.items, view), clock, strikeout: view.phase === 'question' && shown?.choices ? strikeMode.on() : null,
+      layers: shown?.layers ?? 0,
     });
     // What is read in a focus session is the sheet itself. The stages after its questions have no skill of their own.
     const skill = view.phase === 'reading' ? view.skill : view.phase === 'spare' || view.phase === 'timeup' ? view.plan.skills[0] : null;
@@ -773,6 +776,7 @@ export function mountPhone(element: HTMLElement, shell: PhoneShell, open: () => 
       }
       case 'length': return void setLength(intent.length);
       case 'pass': return actions.pass?.();
+      case 'back': return actions.back?.(intent.move, intent.by);
       case 'strikeout': strikeMode.set(intent.on); return publish();
       case 'flag': return flag(intent);
       case 'placement': return void placement(intent.program);

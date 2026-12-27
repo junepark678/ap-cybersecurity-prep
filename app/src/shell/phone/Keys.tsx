@@ -1,0 +1,162 @@
+// Keys under a thumb (#721): the paper's, the calculator's and the pad for a number answer. A key is taken when the
+// finger leaves it, or when a second finger comes down, so that two thumbs typing fast lose nothing; a key with
+// nothing around it is taken as it is touched. A flick from a key takes one of the small signs around it, and shows
+// which while the finger is still down; holding the key shows them all. Nothing here waits for a click.
+import type { ComponentChildren } from 'preact';
+import { useEffect, useLayoutEffect, useRef, useState } from 'preact/hooks';
+import { Icon, type IconName } from '../../components';
+
+export type Way = 'up' | 'down' | 'left' | 'right';
+export interface Flick<Act> { face: string; name: string; act: Act }
+export interface Key<Act> extends Partial<Record<Way, Flick<Act>>> {
+  id: string;
+  face: string | { icon: IconName };
+  /** What a screen reader calls it. */
+  name: string;
+  act: Act;
+  /** Held down, it is taken again and again. */
+  repeat?: boolean;
+  tone?: 'digit' | 'act' | 'go';
+  /** Its face is a word. */
+  small?: boolean;
+  /** Nothing to do now. */
+  idle?: boolean;
+  /** How many places wide. */
+  span?: number;
+  /** No key: places that stay empty. */
+  gap?: boolean;
+}
+
+/** How far a finger moves before it is a flick, and how long it rests before the signs around the key show. */
+const FLICK_PX = 14, HOLD_MS = 350;
+const REPEAT_MS = 420, EVERY_MS = 70;
+const WAYS: readonly Way[] = ['up', 'left', 'right', 'down'];
+
+interface Press<Act> { pointer: number; key: Key<Act>; box: HTMLElement; x: number; y: number; way: Way | null; taken: boolean; timer: ReturnType<typeof setTimeout> | undefined }
+interface Pop { id: string; way: Way | 'all' }
+
+/**
+ * How much larger than written the phone sets its letters: its web view enlarges the letters alone, and no length.
+ * The keys and the lines of the paper grow with them, up to what fits a key.
+ */
+export function textZoom(): number {
+  const probe = document.createElement('span');
+  Object.assign(probe.style, { position: 'absolute', visibility: 'hidden', fontSize: '20px', width: '1em' });
+  document.body.append(probe);
+  const { fontSize, width } = getComputedStyle(probe), by = parseFloat(fontSize) / parseFloat(width);
+  probe.remove();
+  return by > 0 && Number.isFinite(by) ? Math.round(by * 100) / 100 : 1;
+}
+/** Tells the box and what is in it. */
+export function useTextZoom(box: { current: HTMLElement | null }): void {
+  useLayoutEffect(() => { box.current?.style.setProperty('--phone-zoom', String(textZoom())); }, []);
+}
+
+const face = (shown: string | { icon: IconName }): ComponentChildren => typeof shown === 'string' ? shown : <Icon icon={shown.icon} />;
+
+export function Keys<Act>({ keys, columns, label, class: look = '', onAct, onTick }: {
+  keys: readonly Key<Act>[];
+  columns: number;
+  label: string;
+  /** A class of its own, as the calculator's keys have. */
+  class?: string;
+  onAct: (act: Act) => void;
+  /** A key was taken: the phone ticks. */
+  onTick?: () => void;
+}) {
+  const [pop, setPop] = useState<Pop | null>(null);
+  const down = useRef(new Map<number, Press<Act>>());
+  /** The key that is down and not taken yet. */
+  const open = useRef<Press<Act> | null>(null);
+  const touched = useRef(0);
+  const root = useRef<HTMLDivElement>(null);
+  useTextZoom(root);
+  const act = useRef(onAct), tick = useRef(onTick), list = useRef(keys);
+  act.current = onAct; tick.current = onTick; list.current = keys;
+
+  const take = (press: Press<Act>) => {
+    if (press.taken) return;
+    press.taken = true;
+    clearTimeout(press.timer);
+    const flick = press.way ? press.key[press.way] : undefined;
+    if (press.way && !flick) return;
+    tick.current?.();
+    act.current((flick ?? press.key).act);
+  };
+  const leave = (pointer: number) => {
+    const press = down.current.get(pointer);
+    if (!press) return;
+    clearTimeout(press.timer);
+    press.box.classList.remove('PhoneKey--down');
+    down.current.delete(pointer);
+    if (open.current === press) { open.current = null; setPop(null); }
+  };
+  useEffect(() => () => { for (const press of down.current.values()) clearTimeout(press.timer); }, []);
+
+  function onPointerDown(event: PointerEvent) {
+    const box = (event.target as Element).closest<HTMLElement>('[data-key]');
+    const key = box && list.current.find(({ id }) => id === box.dataset.key);
+    if (!box || !key) return;
+    // The page keeps what has the keyboard's place, and no mouse event follows.
+    event.preventDefault();
+    touched.current = performance.now();
+    // The second finger down completes the first key.
+    if (open.current) { take(open.current); setPop(null); open.current = null; }
+    if (key.idle) return;
+    const press: Press<Act> = { pointer: event.pointerId, key, box, x: event.clientX, y: event.clientY, way: null, taken: false, timer: undefined };
+    down.current.set(event.pointerId, press);
+    box.classList.add('PhoneKey--down');
+    try { box.setPointerCapture(event.pointerId); } catch { /* A pointer that is already gone. */ }
+    if (key.repeat) {
+      tick.current?.();
+      act.current(key.act);
+      press.taken = true;
+      const again = () => { act.current(key.act); press.timer = setTimeout(again, EVERY_MS); };
+      press.timer = setTimeout(again, REPEAT_MS);
+    } else if (WAYS.some(way => key[way])) {
+      open.current = press;
+      press.timer = setTimeout(() => { if (open.current === press && !press.way) setPop({ id: key.id, way: 'all' }); }, HOLD_MS);
+    } else take(press);
+  }
+  function onPointerMove(event: PointerEvent) {
+    const press = down.current.get(event.pointerId);
+    if (!press || press.taken) return;
+    const dx = event.clientX - press.x, dy = event.clientY - press.y;
+    const way: Way | null = Math.hypot(dx, dy) < FLICK_PX ? null : Math.abs(dx) > Math.abs(dy) ? dx < 0 ? 'left' : 'right' : dy < 0 ? 'up' : 'down';
+    if (way === press.way) return;
+    press.way = way;
+    setPop(way && press.key[way] ? { id: press.key.id, way } : null);
+  }
+  function onPointerUp(event: PointerEvent) {
+    const press = down.current.get(event.pointerId);
+    if (press) take(press);
+    leave(event.pointerId);
+  }
+  /** A screen reader and a keyboard press a key with a click, which no finger made. */
+  function onClick(event: MouseEvent) {
+    if (performance.now() - touched.current < 700) return;
+    const box = (event.target as Element).closest<HTMLElement>('[data-key]');
+    const key = box && list.current.find(({ id }) => id === box.dataset.key);
+    if (!key || key.idle) return;
+    const way = (event.target as Element).closest<HTMLElement>('[data-way]')?.dataset.way as Way | undefined;
+    act.current((way ? key[way]! : key).act);
+  }
+
+  return <div ref={root} class={`PhoneKeys ${look}`} role="group" aria-label={label} style={{ '--phone-keys': columns }}
+    onPointerDown={onPointerDown} onPointerMove={onPointerMove} onPointerUp={onPointerUp} onPointerCancel={event => leave(event.pointerId)}
+    onClick={onClick} onContextMenu={event => event.preventDefault()}>
+    {keys.map(key => {
+      if (key.gap) return <span key={key.id} style={{ gridColumn: `span ${key.span ?? 1}` }} />;
+      const shown = pop?.id === key.id ? pop.way : null;
+      return <div key={key.id} class={`PhoneKey${key.tone ? ` PhoneKey--${key.tone}` : ''}${key.small ? ' PhoneKey--word' : ''}${key.idle ? ' PhoneKey--idle' : ''}`} data-key={key.id}
+        style={key.span ? { gridColumn: `span ${key.span}` } : undefined}>
+        <button type="button" class="PhoneKey__face" tabIndex={-1} aria-label={key.name} aria-disabled={key.idle || undefined}>{face(key.face)}</button>
+        {WAYS.map(way => key[way] ? <span key={way} class={`PhoneKey__sign PhoneKey__sign--${way}`} aria-hidden="true">{key[way].face}</span> : null)}
+        {/* The signs around it, for a screen reader, which makes no flick. */}
+        {WAYS.map(way => key[way] ? <button key={way} type="button" class="PhoneKey__more" tabIndex={-1} data-way={way} aria-label={key[way].name} /> : null)}
+        {shown === 'all' ? <span class="PhoneKey__around" aria-hidden="true">{WAYS.map(way => key[way] ? <span key={way} class={`PhoneKey__pop PhoneKey__pop--${way}`}>{key[way].face}</span> : null)}</span>
+          : shown ? <span class="PhoneKey__pop PhoneKey__pop--taken" aria-hidden="true">{key[shown]!.face}</span> : null}
+      </div>;
+    })}
+  </div>;
+}

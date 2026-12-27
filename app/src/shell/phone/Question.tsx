@@ -5,18 +5,24 @@
 // and a second tap just after the page changed does nothing.
 import { useEffect, useLayoutEffect, useRef, useState } from 'preact/hooks';
 import { Icon } from '../../components';
-import { afterChoice, afterStrike, choiceLetter, Content as Drawn, numberProblem, optionOrder, Sentence, shortest, strikes, useEarly, useItem, useLate, useSetView, useSheet, useStrikeMode, type Items, type Owner } from '../../screens/trainer';
+import { afterChoice, afterStrike, choiceLetter, Content as Drawn, notes, numberProblem, optionOrder, Sentence, shortest, strikes, useEarly, useItem, useLate, useSetView, useSheet, useStrikeMode, type Items, type Owner } from '../../screens/trainer';
 import { fill, trainerText } from '../../text/trainer';
+import { paperText } from '../../text/trainer-paper';
 import { nextText } from '../../text/trainer-next';
 import { setText } from '../../text/trainer-set';
 import { sheetText } from '../../text/trainer-sheets';
 import { skillsText } from '../../text/trainer-skills';
+import { calculatorFor } from '../../trainer/calculator';
 import { gradeAnswer } from '../../trainer/grade';
 import type { NextUp, Piece } from '../../trainer/next-up';
 import type { SetController, SetView } from '../../trainer/set';
 import type { TrainerIndex, TrainerPack } from '../../trainer/types';
 import type { Signal } from './contract';
 import { useFinish } from './finish';
+import { Keys, type Key } from './Keys';
+import type { Line } from './paper';
+import { loadPaper, usePaper } from './paper/slot';
+import { useBeside } from './room';
 import { useStrike } from './strike';
 import { still, useArrival, useSwipe } from './swipe';
 import { minus, typeset } from './typeset';
@@ -31,6 +37,8 @@ export interface Shown {
   choices?: boolean;
   /** Nothing more is waited for: the page can be shown. */
   settled: boolean;
+  /** How much lies over the question: the scratch paper, the whole question read from it, the calculator. Back takes one away. */
+  layers?: number;
 }
 
 /** What the menu of the question page asks of the document. */
@@ -39,6 +47,8 @@ export interface Actions {
   pass: (() => void) | null;
   /** The question in the document, while its set is still at it. */
   asked: (() => { item: string; rev: number } | null) | null;
+  /** Back, where something lies over the question: `pull` while the gesture is held, by so much of its way. */
+  back: ((move: 'pull' | 'done' | 'stop', by: number) => void) | null;
 }
 
 export interface QuestionDocumentProps {
@@ -68,8 +78,24 @@ type Running = Extract<SetView, { phase: 'question' | 'checked' }>;
 
 /** A second tap on an answer so soon after the first chose it, and did not mean to check it. */
 const SETTLE_MS = 350;
-/** A number pad has no slash and often no minus sign, so numbers use the whole keyboard. */
-const PLAIN_FIELD = { autoComplete: 'off', autoCapitalize: 'off', autoCorrect: 'off', spellcheck: false, enterkeyhint: 'done', inputMode: 'text' } as const;
+/** A few words are typed on the system's keyboard, with nothing completed or corrected. A number has the page's own keys. */
+const PLAIN_FIELD = { autoComplete: 'off', autoCapitalize: 'off', autoCorrect: 'off', spellcheck: false, enterkeyhint: 'done' } as const;
+const NO_KEYBOARD = 'none';
+/**
+ * The keys of a number answer (#721): what a number is made of, and Check. They come up where the keyboard would, and
+ * the system's keyboard stays away. The field is still a real one: a keyboard that is plugged in, a paste and a
+ * screen reader use it as before, and it accepts what it did.
+ */
+type Digit = { put: string } | { do: 'back' | 'check' };
+const digit = (n: string): Key<Digit> => ({ id: n, face: n, name: n, act: { put: n }, tone: 'digit' });
+const NUMBER_KEYS: readonly Key<Digit>[] = [
+  digit('7'), digit('8'), digit('9'), { id: 'back', face: { icon: 'backspace' }, name: paperText.back, act: { do: 'back' }, repeat: true, tone: 'act' },
+  digit('4'), digit('5'), digit('6'), { id: 'minus', face: '−', name: paperText.minus, act: { put: '-' } },
+  digit('1'), digit('2'), digit('3'), { id: 'over', face: '/', name: paperText.over, act: { put: '/' } },
+  digit('0'), { id: 'point', face: '.', name: paperText.point, act: { put: '.' }, tone: 'digit' },
+  { id: 'check', face: setText.check, name: setText.check, act: { do: 'check' }, tone: 'go', small: true, span: 2 },
+];
+const ENTRY_LENGTH = 64;
 /** A part of a question or of a piece to read, as the phone sets it (`typeset.ts`). */
 const Content = ({ blocks, ...part }: Parameters<typeof Drawn>[0]) => <Drawn {...part} blocks={typeset(blocks)} />;
 
@@ -96,6 +122,9 @@ export function QuestionDocument(props: QuestionDocumentProps) {
   const count = useRef(0), seen = useRef('');
   const key = view ? `${view.plan.set} ${view.n} ${view.pick.item}` : piece ? `read ${piece.skill}` : '';
   if (key !== seen.current) { seen.current = key; if (key) count.current += 1; }
+  // What was noted on the questions of a set goes with the set.
+  const over = now.phase === 'ended' ? now.plan.set : null;
+  useEffect(() => { if (over) notes.drop(over); }, [over]);
   useLayoutEffect(() => { if (!view && !piece) onShown({ key: '', loaded: false, settled: ready }); }, [!view && !piece, ready]);
 
   if (view) return <Asked key={key} name={key} view={view} ending={now.phase === 'ended'} moved={count.current > 1} {...props} />;
@@ -103,7 +132,7 @@ export function QuestionDocument(props: QuestionDocumentProps) {
   return <div class="PhoneDoc">{ready && now.phase === 'idle' ? <p class="PhoneDoc__note">{empty}</p> : null}</div>;
 }
 
-function Asked({ name, view, ending, moved, sets, nextUp, items, onPage, restore, actions, onShown, onSignal, onLeave }: QuestionDocumentProps & {
+function Asked({ name, view, ending, moved, sets, nextUp, index, items, onPage, restore, actions, onShown, onSignal, onLeave }: QuestionDocumentProps & {
   name: string; view: Running;
   /** The end of the set is being written. */
   ending: boolean;
@@ -143,6 +172,61 @@ function Asked({ name, view, ending, moved, sets, nextUp, items, onPage, restore
   const [struck, setStruck] = useState(() => strikes.of(name));
   const buttons = useStrikeMode();
   const keep = (next: readonly string[]) => { strikes.keep(name, next); setStruck(next); };
+  // The scratch paper (#721), where the question is one to work out: in math. It lies over the page, and the whole
+  // question can be read from it and answered: `whole`, with the paper under it.
+  const program = index.skills.find(({ id }) => id === pick.skill)?.program ?? null;
+  const worked = program === 'sat-math' || program === 'bc';
+  // They come in a chunk of their own, when the question is drawn and the page is idle.
+  const paper = usePaper(worked);
+  const [scratch, setScratch] = useState<readonly Line[]>(() => notes.of(name).paper ?? []);
+  const [layer, setLayer] = useState<'paper' | 'whole' | null>(null);
+  // The calculator (#718), where the exam this question trains for gives one: over the paper, or over the question.
+  const tool = !!item && !!program && calculatorFor(program, item);
+  const [calculating, setCalculating] = useState(false);
+  const writing = layer === 'paper', beside = useBeside();
+  const left = useRef(0);
+  useLayoutEffect(() => {
+    const root = document.documentElement;
+    root.classList.toggle('Phone--paper', writing);
+    // Under the paper the question stands at its beginning, for a look at it. Without it, it is where it was left.
+    if (writing) { left.current = window.scrollY; if (!beside) window.scrollTo(0, 0); }
+    else if (layer === 'whole') window.scrollTo(0, root.scrollHeight);
+    else window.scrollTo(0, left.current);
+    return () => root.classList.remove('Phone--paper');
+  }, [layer]);
+  const tick = () => onSignal({ type: 'haptic', kind: 'key' });
+  // A number answer has its own keys while its field has the caret.
+  const [typing, setTyping] = useState(false);
+  const numbers = typing && item?.answer.kind === 'numeric' && !locked && (!writing || beside);
+  const layers = (layer === 'whole' ? 2 : layer ? 1 : 0) + (calculating ? 1 : 0) + (numbers ? 1 : 0);
+  /** Where the caret goes once the field shows what a key changed. */
+  const caret = useRef<number | null>(null);
+  useLayoutEffect(() => {
+    if (caret.current !== null) field.current?.setSelectionRange(caret.current, caret.current);
+    caret.current = null;
+  });
+  useLayoutEffect(() => {
+    document.documentElement.classList.toggle('Phone--pad', numbers);
+    // The keys push the page as a keyboard does: the field stays in sight over them.
+    const line = field.current?.closest('.PhoneEntry'), keys = document.querySelector('.PhonePad');
+    if (numbers && line && keys) {
+      const hidden = line.getBoundingClientRect().bottom + 12 - keys.getBoundingClientRect().top;
+      if (hidden > 0) window.scrollBy({ top: hidden, behavior: 'instant' });
+    }
+    return () => document.documentElement.classList.remove('Phone--pad');
+  }, [numbers]);
+  function number(key: Digit) {
+    const box = field.current;
+    if (!box) return;
+    if ('do' in key && key.do === 'check') return check();
+    const from = box.selectionStart ?? box.value.length, to = box.selectionEnd ?? from, text = box.value;
+    const cut = 'put' in key || from !== to ? from : Math.max(0, from - 1), put = 'put' in key ? key.put : '';
+    const next = text.slice(0, cut) + put + text.slice(to);
+    if (next.length > ENTRY_LENGTH || next === text) return;
+    caret.current = cut + put.length;
+    setProblem(null);
+    void sets.type(next);
+  }
   /** The answer was given on this page, and not found on it when the app came back. */
   const asked = useRef(view.phase === 'question');
   /**
@@ -155,8 +239,8 @@ function Asked({ name, view, ending, moved, sets, nextUp, items, onPage, restore
   };
 
   useLayoutEffect(() => {
-    onShown({ key: name, loaded: !!item, choices: item?.answer.kind === 'choice', settled: !!item || failed || missing });
-  }, [!!item, failed, missing]);
+    onShown({ key: name, loaded: !!item, choices: item?.answer.kind === 'choice', settled: !!item || failed || missing, layers });
+  }, [!!item, failed, missing, layers]);
   // A new question begins at its top. One that a sheet was read over is where it was left.
   useLayoutEffect(() => { window.scrollTo(0, restore?.key === name ? restore.top : 0); }, []);
 
@@ -221,10 +305,17 @@ function Asked({ name, view, ending, moved, sets, nextUp, items, onPage, restore
     void sets.dontKnow(item.answer.kind);
   };
   actions.asked = () => here() ? { item: pick.item, rev: pick.rev } : null;
+  // Back takes away what lies on top: the whole question gives way to the paper, and the paper to the page.
+  actions.back = (move, by) => {
+    document.documentElement.style.setProperty('--phone-back', move === 'pull' ? String(Math.min(1, Math.max(0, by))) : '0');
+    if (move !== 'done') return;
+    // The keys of a number go first, as a keyboard does.
+    if (numbers) field.current?.blur(); else if (calculating) setCalculating(false); else setLayer(now => now === 'whole' ? 'paper' : null);
+  };
   // The last question of a set that ends has nothing after it to pull in: a swipe across ends the set as Done does.
-  useSwipe(page, () => free() && !(view.phase === 'checked' && view.last && !nextUp), goOn);
+  useSwipe(page, () => !writing && free() && !(view.phase === 'checked' && view.last && !nextUp), goOn);
   // Before the check a swipe across a choice is for that choice. After it, it is the page's.
-  useStrike(page, () => !!item && !locked && onPage && here(), strike);
+  useStrike(page, () => !writing && !!item && !locked && onPage && here(), strike);
   const pulled = useArrival(page, !!item || failed || missing);
   useFinish(page);
 
@@ -234,7 +325,10 @@ function Asked({ name, view, ending, moved, sets, nextUp, items, onPage, restore
   const feedback = grade && grade.status === (ok ? 'right' : 'wrong') ? grade.feedback : null;
   const answer = item?.answer;
 
-  return <div ref={page} class={`PhoneDoc${moved && !pulled ? ' PhoneDoc--in' : ''}`}>
+  const words = paper?.lastWords(scratch) ?? null;
+  /** Puts something on the page that the chunk holds: at once where it is there, and as soon as it is where it is not. */
+  const open = (what: () => void) => { what(); if (!paper) void loadPaper(); };
+  return <><div ref={page} class={`PhoneDoc${moved && !pulled ? ' PhoneDoc--in' : ''}${layer === 'whole' ? ' PhoneDoc--low' : ''}${calculating && !writing ? ' PhoneDoc--desk' : ''}`} inert={(writing && !beside) || undefined}>
     <p class="PhoneDoc__announcer" role="status">{given !== undefined ? ok ? setText.right : given === null ? setText.notKnown : setText.wrong : loading ? setText.loading : ''}</p>
     {missing ? <Fault words={nextUp ? nextText.missing : setText.missing} action={nextUp ? setText.next : setText.leave} onAction={() => { if (nextUp) void nextUp.pass(); else onLeave(); }} />
       : failed ? <Fault words={setText.loadFailed} action={trainerText.tryAgain} onAction={retry} other={nextUp ? nextText.another : undefined} onOther={() => { void nextUp?.pass(); }} />
@@ -274,8 +368,8 @@ function Asked({ name, view, ending, moved, sets, nextUp, items, onPage, restore
         <div class="PhoneEntry__line">
           {given === undefined ? null : <span class="PhoneChoice__mark" aria-hidden="true"><Icon icon={ok ? 'check' : 'close'} /></span>}
           <input ref={field} class="PhoneEntry__field" id={`${item.id}-answer`} type="text" aria-label={setText.answer} aria-invalid={problem ? true : undefined} aria-describedby={`${item.id}-answer--help`}
-            {...PLAIN_FIELD} inputMode={answer.kind === 'short' ? answer.keyboard : PLAIN_FIELD.inputMode}
-            maxLength={64} placeholder={setText.answer} value={given === null ? setText.notKnown : entry} readOnly={locked} onInput={event => { setProblem(null); void sets.type(event.currentTarget.value); }} />
+            {...PLAIN_FIELD} inputMode={answer.kind === 'short' ? answer.keyboard : NO_KEYBOARD} onFocus={() => setTyping(true)} onBlur={() => setTyping(false)}
+            maxLength={ENTRY_LENGTH} placeholder={setText.answer} value={given === null ? setText.notKnown : entry} readOnly={locked} onInput={event => { setProblem(null); void sets.type(event.currentTarget.value); }} />
           {answer.kind === 'numeric' && answer.unit ? <span class="PhoneEntry__unit">{answer.unit}</span> : null}
           {/* A tap on Check leaves the field what it is: one that was typed in keeps its keyboard until the answer is taken. */}
           {locked ? null : <button type="submit" class="PhoneButton" data-idle={answered ? undefined : ''} onMouseDown={event => event.preventDefault()}>{setText.check}</button>}
@@ -287,6 +381,13 @@ function Asked({ name, view, ending, moved, sets, nextUp, items, onPage, restore
         {feedback ? <div class="PhoneEntry__said"><Sentence item={item} id="feedback" words={feedback} /></div> : null}
       </form>}
       {answer.kind === 'choice' && problem ? <p class="PhoneEntry__help" role="status">{problem.words}</p> : null}
+      {/* The paper's row, like the top edge of a sheet: it shows the last line where there is work. */}
+      {worked ? <div class="PaperRow">
+        <button type="button" class="PaperRow__open" aria-label={words ? fill(paperText.open, { line: words }) : undefined} onClick={() => open(() => setLayer('paper'))}>
+          <Icon icon="pencil" />{paper && words ? <paper.LastLine lines={scratch} /> : paperText.paper}
+        </button>
+        {tool ? <button type="button" class="PaperRow__tool" aria-label={setText.calculator} aria-pressed={calculating} onClick={() => open(() => setCalculating(on => !on))}><Icon icon="calculator" /></button> : null}
+      </div> : null}
       {given !== undefined ? <section class="PhoneDoc__explanation" aria-label={setText.explanation}>
         <Content item={item} id="explanation" blocks={item.explanation} />
       </section> : null}
@@ -300,7 +401,11 @@ function Asked({ name, view, ending, moved, sets, nextUp, items, onPage, restore
         </button>
       </div> : null}
     </> : null}
-  </div>;
+  </div>
+  {!paper ? null : writing && item ? <paper.Paper stem={typeset(item.stem)} lines={scratch} calculator={tool} calculating={calculating} onCalculator={() => setCalculating(on => !on)}
+    onWhole={() => { setCalculating(false); setLayer('whole'); }} onTick={tick} onLines={lines => { setScratch(lines); notes.keep(name, { paper: lines }); }} />
+    : calculating ? <paper.CalculatorAlone onTick={tick} /> : null}
+  {numbers ? <div class="PhonePad"><Keys keys={NUMBER_KEYS} columns={4} label={setText.answer} onAct={number} onTick={tick} /></div> : null}</>;
 }
 
 /** A question that cannot be shown, and the ways on. */

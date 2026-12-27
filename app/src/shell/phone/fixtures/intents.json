@@ -22,5 +22,8 @@
  {"type": "placement", "program": "sat-math"},
  {"type": "placement", "program": null},
  {"type": "begin", "programs": ["sat-rw", "sat-math"], "exams": [{"program": "sat-rw", "date": "2027-03-13"}], "placement": true},
- {"type": "strikeout", "on": true}
+ {"type": "strikeout", "on": true},
+ {"type": "back", "move": "pull", "by": 0.5},
+ {"type": "back", "move": "done", "by": 1},
+ {"type": "back", "move": "stop", "by": 0}
 ]

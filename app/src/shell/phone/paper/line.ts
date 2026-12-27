@@ -1,0 +1,331 @@
+// A line of the scratch paper (#721): what the learner typed, key by key, and how it is written by hand. The paper
+// never computes, checks or completes anything: a line is read only to be drawn, as the formulas of the question
+// are, and it never reaches the calculator's engine. It is the paper's own small model and not the calculator's
+// field: a line holds ink between what is typed, signs that stand alone (an integral with no bounds, a bar with two,
+// an arrow), and it is written from left to right with one thumb, with no caret to steer through boxes.
+import type { MathNode } from '../../../content/math';
+
+/** Strokes written with a finger: each a run of x, y in the units of the line, whose baseline is y = 0. */
+export interface Ink { readonly ink: readonly (readonly number[])[] }
+/** One key: a digit, a letter, a sign, a name such as `ln`, or one of the marks below. Or ink. */
+export type Token = string | Ink;
+export type Line = readonly Token[];
+
+/** Raises what follows, lowers it, and ends either. */
+export const UP = '^', DOWN = '_', OUT = '›';
+/** A fraction of what stands before it over what follows; a root over what follows. */
+export const OVER = '/', ROOT = '√';
+/** Keeps two things apart that would read as one: `2` and `1/x`. It is not drawn. */
+export const APART = ' ';
+/** A slash that stays a slash. */
+export const SLASH = '∕';
+export const PRIME = '′';
+
+export const isInk = (token: Token | undefined): token is Ink => typeof token === 'object';
+
+const RELATIONS = new Set(['=', '→', '<', '>', '≤', '≥', '≠', '≈', ':', '←', '⇒', '⇔', '≡', '∼', '∝', '∈', '⊥', '∥']);
+const BINARY = new Set(['+', '−', '·', '×', '÷', '±', '∓']);
+const PUNCT = new Set([',', ';', '…', '⋯']);
+const SIGNS = new Set(['+', '−', '±', '∓']);
+/** Whether its bounds stand under and over it. */
+const LARGE: Readonly<Record<string, boolean>> = { '∫': false, '∑': true, '∏': true };
+const FENCES: Readonly<Record<string, string>> = { '(': ')', '[': ']', '⟨': '⟩', '{': '}', '⌊': '⌋', '⌈': '⌉' };
+const CLOSERS = new Set(Object.values(FENCES));
+const BAR = '|';
+const UNDER = new Set(['lim', 'max', 'min']);
+const POSTFIX = new Set(['°', '%', '!']);
+const DIGIT = /^[0-9.]$/, WORD = /^[A-Za-z]{2,}$/;
+export const GAP = '□';
+
+export const isDigit = (token: Token | undefined): boolean => typeof token === 'string' && DIGIT.test(token);
+export const isOperator = (token: Token | undefined): boolean => typeof token === 'string' && (RELATIONS.has(token) || BINARY.has(token) || PUNCT.has(token) || token === SLASH);
+const isWord = (token: Token): boolean => typeof token === 'string' && WORD.test(token);
+/** What bounds are given to: an integral, a sum, a limit. */
+export const takesBounds = (token: Token | undefined): boolean => typeof token === 'string' && (token in LARGE || UNDER.has(token));
+
+/** A piece of a line: what one tap on an older line repeats. */
+export interface Piece {
+  /** Null for ink. */
+  readonly node: MathNode | null;
+  readonly ink?: Ink;
+  /** The tokens it was read from. */
+  readonly from: number;
+  readonly to: number;
+  /** A sign between two things, which has room around it. */
+  readonly operator: boolean;
+}
+
+/** Where the end of a line is, when that is inside something raised or lowered. */
+export interface Inside {
+  readonly way: 'raised' | 'lowered';
+  /** Nothing is in it yet. */
+  readonly empty: boolean;
+  /** It is a bound of an integral, a sum, a limit or a bar, which may hold anything. */
+  readonly bound: boolean;
+  /** A lower bound of something that takes an upper one too. */
+  readonly more: boolean;
+  /** Where its mark stands in the line. */
+  readonly from: number;
+}
+
+export interface Reading {
+  readonly pieces: readonly Piece[];
+  /** Innermost first. */
+  readonly inside: readonly Inside[];
+}
+
+interface Item { node: MathNode | null; ink?: Ink; from: number; to: number; kind: 'operator' | 'sign' | 'operand' | 'large' | 'ink' | 'apart' }
+type Base = 'e' | 'bound' | 'under' | 'other';
+interface Atom { node: MathNode; to: number; base: Base; /** What its parentheses hold, where they can be left out. */ group?: MathNode; kind: Item['kind'] }
+
+const gap: MathNode = { t: 'mi', text: GAP };
+/** Where the next key goes, inside something raised or lowered: a space of no width, which the page finds and marks. */
+export const CARET: MathNode = { t: 'space', em: 0 };
+const row = (nodes: readonly MathNode[]): MathNode => nodes.length === 1 ? nodes[0] : { t: 'row', items: [...nodes] };
+const role = (sign: string): 'rel' | 'bin' | 'punct' | 'ord' => RELATIONS.has(sign) ? 'rel' : BINARY.has(sign) ? 'bin' : PUNCT.has(sign) ? 'punct' : 'ord';
+
+/**
+ * Reads a line as it is written by hand. Nothing in it is ever wrong: a fraction with nothing under it has a gap
+ * there, a parenthesis that is not closed stays open, and a sign with nothing around it stands alone. With `caret`
+ * the end of the line is marked where it lies inside something raised or lowered.
+ */
+export function read(line: Line, caret = false): Reading {
+  const n = line.length;
+  const inside: Inside[] = [];
+  const text = (at: number): string | null => { const token = line[at]; return typeof token === 'string' ? token : null; };
+  /** Something can begin here that a fraction, a root or an exponent takes. */
+  const begins = (at: number, stop: (token: string) => boolean): boolean => {
+    const token = text(at);
+    return token !== null && !isOperator(token) && !CLOSERS.has(token) && ![OVER, OUT, UP, DOWN, APART, PRIME].includes(token) && !POSTFIX.has(token) && !stop(token);
+  };
+  const never = (): boolean => false;
+
+  function sequence(at: number, stop: (token: string) => boolean): { items: Item[]; to: number } {
+    const items: Item[] = [];
+    while (at < n) {
+      const token = line[at];
+      if (isInk(token)) { items.push({ node: null, ink: token, from: at, to: at += 1, kind: 'ink' }); continue; }
+      if (stop(token)) break;
+      const last = items[items.length - 1];
+      if (token === OUT) { if (last) last.to = at + 1; at += 1; continue; }
+      if (token === APART) { items.push({ node: null, from: at, to: at += 1, kind: 'apart' }); continue; }
+      if (isOperator(token)) {
+        const sign = SIGNS.has(token) && (!last || last.kind === 'operator' || last.kind === 'sign' || last.kind === 'large' || last.kind === 'apart');
+        const node: MathNode = { t: 'mo', text: token === SLASH ? '/' : token, role: role(token) };
+        // Alone in a row, a sign is set close to what it signs.
+        items.push({ node: sign ? { t: 'row', items: [node] } : node, from: at, to: at += 1, kind: sign ? 'sign' : 'operator' });
+        continue;
+      }
+      if (token === OVER) {
+        const top: Item[] = [];
+        while (items.length && items[items.length - 1].kind === 'operand') top.unshift(items.pop()!);
+        const low = begins(at + 1, stop) ? power(at + 1, stop, true) : null;
+        const only = top.length === 1 ? top[0].node : null;
+        const above = only?.t === 'fenced' && only.open === '(' && only.close === ')' ? only.body : top.length ? row(top.map(item => item.node!)) : gap;
+        items.push({ node: { t: 'frac', num: above, den: low?.node ?? gap }, from: top[0]?.from ?? at, to: at = low?.to ?? at + 1, kind: 'operand' });
+        continue;
+      }
+      if (CLOSERS.has(token) || token === UP || token === DOWN || token === PRIME || POSTFIX.has(token)) {
+        // With nothing to close, to raise or to mark: as it stands.
+        const shown = token === UP || token === DOWN ? scripted(gap, at, stop) : null;
+        items.push({ node: shown?.node ?? { t: 'mo', text: token, role: CLOSERS.has(token) ? 'fence' : 'ord' }, from: at, to: at = shown?.to ?? at + 1, kind: 'operand' });
+        continue;
+      }
+      const found = power(at, stop, false);
+      items.push({ node: found.node, from: at, to: at = found.to, kind: found.kind });
+    }
+    return { items, to: at };
+  }
+
+  /** What is raised or lowered from `at`, the mark itself. */
+  function scope(at: number, base: Base, stop: (token: string) => boolean): { node: MathNode; to: number } {
+    const way = line[at] === UP ? 'raised' : 'lowered';
+    const nodes: MathNode[] = [];
+    let to = at + 1;
+    if (base === 'bound' || base === 'under') {
+      const held = sequence(to, token => token === OUT);
+      for (const item of held.items) if (item.node) nodes.push(item.node);
+      to = held.to;
+    } else {
+      const sign = text(to);
+      if (sign !== null && SIGNS.has(sign)) { nodes.push({ t: 'mo', text: sign, role: 'bin' }); to += 1; }
+      // After e everything up to the next sign is raised; after another base, one number, letter or group is.
+      const ends = (token: string): boolean => stop(token) || (base === 'e' && (token === 'd' || token === 'e' || isWord(token) || token in LARGE));
+      const held: Atom[] = [];
+      while (begins(to, ends)) {
+        held.push(base === 'e' ? power(to, ends, false) : atom(to, stop));
+        to = held[held.length - 1].to;
+        if (base !== 'e') break;
+      }
+      // One group alone needs no parentheses up there.
+      nodes.push(...(held.length === 1 && held[0].group ? [held[0].group] : held.map(found => found.node)));
+    }
+    const closed = line[to] === OUT;
+    const open = !closed && to === n;
+    if (open) {
+      if (caret && !inside.length) nodes.push(CARET);
+      inside.push({ way, empty: to === at + 1, bound: base === 'bound' || base === 'under', more: base === 'bound' && way === 'lowered', from: at });
+    }
+    return { node: nodes.length ? row(nodes) : gap, to: closed ? to + 1 : to };
+  }
+
+  /** `node` with what is raised and lowered from `at` on. */
+  function scripted(node: MathNode, at: number, stop: (token: string) => boolean, base: Base = 'other'): { node: MathNode; to: number; marked: boolean } {
+    let sub: MathNode | undefined, sup: MathNode | undefined, primes = 0, marked = false;
+    const done = (): MathNode => {
+      const marks: MathNode[] = Array.from({ length: primes }, () => ({ t: 'mo', text: PRIME, role: 'ord' }));
+      const raised = marks.length ? row([...marks, ...(sup ? [sup] : [])]) : sup;
+      return sub || raised ? { t: 'scripts', base: node, ...(sub ? { sub } : {}), ...(raised ? { sup: raised } : {}) } : node;
+    };
+    for (;;) {
+      const token = line[at];
+      if (token === PRIME && !sup) { primes += 1; at += 1; marked = true; continue; }
+      if (token !== UP && token !== DOWN) break;
+      // A second one is of the whole.
+      if (token === UP ? sup : sub) { node = done(); sub = sup = undefined; primes = 0; base = 'other'; }
+      const held = scope(at, base, stop);
+      if (token === UP) sup = held.node; else sub = held.node;
+      at = held.to;
+      marked = true;
+    }
+    return { node: done(), to: at, marked };
+  }
+
+  function atom(at: number, stop: (token: string) => boolean): Atom {
+    const token = line[at] as string;
+    if (DIGIT.test(token)) {
+      let to = at;
+      while (to < n && isDigit(line[to])) to += 1;
+      return { node: { t: 'mn', text: line.slice(at, to).join('') }, to, base: 'other', kind: 'operand' };
+    }
+    const close = FENCES[token];
+    if (close) {
+      const held = sequence(at + 1, inner => inner === close);
+      const closed = line[held.to] === close;
+      const inner = row(held.items.flatMap(item => item.node ? [item.node] : []));
+      return { node: { t: 'fenced', open: token, close: closed ? close : '', body: inner }, to: closed ? held.to + 1 : held.to, base: 'other', kind: 'operand', ...(closed && token === '(' ? { group: inner } : {}) };
+    }
+    if (token === BAR) {
+      // A bar with bounds is where something is taken between them; two bars hold what is between.
+      if (line[at + 1] === UP || line[at + 1] === DOWN) return { node: { t: 'mo', text: BAR, role: 'ord' }, to: at + 1, base: 'bound', kind: 'operand' };
+      const held = sequence(at + 1, inner => inner === BAR);
+      const closed = line[held.to] === BAR;
+      return { node: { t: 'fenced', open: BAR, close: closed ? BAR : '', body: row(held.items.flatMap(item => item.node ? [item.node] : [])) }, to: closed ? held.to + 1 : held.to, base: 'other', kind: 'operand' };
+    }
+    if (token === ROOT) {
+      const under = begins(at + 1, stop) ? power(at + 1, stop, true) : null;
+      return { node: { t: 'sqrt', body: under?.node ?? gap }, to: under?.to ?? at + 1, base: 'other', kind: 'operand' };
+    }
+    if (token in LARGE) return { node: { t: 'mo', text: token, role: 'large', limits: LARGE[token] }, to: at + 1, base: 'bound', kind: 'large' };
+    // A limit is not part of the top of a fraction that follows it, as an integral is not.
+    if (WORD.test(token)) return { node: { t: 'fn', name: token, limits: UNDER.has(token) }, to: at + 1, base: UNDER.has(token) ? 'under' : 'other', kind: UNDER.has(token) ? 'large' : 'operand' };
+    return { node: { t: 'mi', text: token }, to: at + 1, base: token === 'e' ? 'e' : 'other', kind: 'operand' };
+  }
+
+  /** One thing with all that is raised, lowered and marked on it. `bare`: its parentheses are left out where nothing is on them. */
+  function power(at: number, stop: (token: string) => boolean, bare: boolean): Atom {
+    const found = atom(at, stop);
+    const held = scripted(found.node, found.to, stop, found.base);
+    // What follows the marks on a large sign is still its own.
+    let to = held.to;
+    while (text(to) !== null && POSTFIX.has(text(to)!)) to += 1;
+    const after: MathNode[] = line.slice(held.to, to).map(sign => ({ t: 'mo', text: sign as string, role: 'ord' }));
+    const group = held.marked || after.length ? undefined : found.group;
+    const node = bare && group ? group : held.node;
+    return { node: after.length ? row([node, ...after]) : node, to, base: found.base, kind: found.kind, ...(group ? { group } : {}) };
+  }
+
+  const { items } = sequence(0, never);
+  const pieces: Piece[] = [];
+  let from: number | null = null;
+  for (const item of items) {
+    // What keeps two things apart goes with the one after it.
+    if (item.kind === 'apart') { from ??= item.from; continue; }
+    pieces.push({ node: item.node, ...(item.ink ? { ink: item.ink } : {}), from: from ?? item.from, to: item.to, operator: item.kind === 'operator' });
+    from = null;
+  }
+  return { pieces, inside };
+}
+
+// ---- Writing ----------------------------------------------------------------------------------------------------------
+
+const last = (line: Line): Token | undefined => line[line.length - 1];
+
+/** One key at the end of the line. */
+export const put = (line: Line, ...tokens: Token[]): Line => [...line, ...tokens];
+
+/** The line ends in something that the next thing would multiply. */
+function standsAlone(line: Line): boolean {
+  const end = last(line);
+  return end !== undefined && !isInk(end) && !isOperator(end) && !(end in FENCES) && ![UP, DOWN, OVER, ROOT, APART].includes(end);
+}
+
+/**
+ * A piece that is repeated from another line, or from the question. It stays closed: what follows it does not slip
+ * into its exponent. It stands apart from what is before it where the two would read as one: a number after a
+ * number, and a fraction, which would take what stands before it as its top.
+ */
+export function repeat(line: Line, piece: Line): Line {
+  const open = read(piece).inside.length;
+  const apart = standsAlone(line) && (piece.includes(OVER) || (isDigit(last(line)) && isDigit(piece[0]))) && piece[0] !== APART;
+  return [...line, ...(apart ? [APART] : []), ...piece, ...Array.from({ length: open }, () => OUT)];
+}
+
+/** Takes back the last key. Null where there is none. */
+export function back(line: Line): Line | null {
+  if (!line.length) return null;
+  const end = last(line);
+  if (isInk(end)) return end.ink.length > 1 ? [...line.slice(0, -1), { ink: end.ink.slice(0, -1) }] : line.slice(0, -1);
+  let cut = 1;
+  // A mark that only ends something, or keeps two things apart, goes with the key before it.
+  while (cut < line.length && (line[line.length - cut] === OUT || line[line.length - cut] === APART)) cut += 1;
+  // e came with its exponent.
+  if (line[line.length - cut] === UP && line[line.length - cut - 1] === 'e') cut += 1;
+  return line.slice(0, line.length - cut);
+}
+
+/** What the key for raising does now: it raises, gives bounds to the sign before it, or leaves what is raised or lowered. */
+export function raising(line: Line): 'raise' | 'bounds' | 'leave' | 'none' {
+  const [innermost] = read(line).inside;
+  if (innermost) return innermost.empty && !(innermost.bound && innermost.way === 'raised') ? 'none' : 'leave';
+  const end = last(line);
+  if (end === undefined || isInk(end)) return 'none';
+  if (takesBounds(end)) return 'bounds';
+  return isOperator(end) || end in FENCES || end === ROOT || end === OVER || end === APART ? 'none' : 'raise';
+}
+
+/** The key for raising. A lower bound that is left leads to the upper one, and an upper one that is left empty goes. */
+export function raise(line: Line): Line {
+  const way = raising(line);
+  if (way === 'raise') return [...line, UP];
+  if (way === 'bounds') return [...line, DOWN];
+  if (way === 'none') return line;
+  const [innermost] = read(line).inside;
+  if (innermost.empty) return line.slice(0, -1);
+  // What was opened in it is closed with it.
+  let open = 0;
+  for (const token of line.slice(innermost.from + 1)) open += token === '(' ? 1 : token === ')' ? -1 : 0;
+  const closed = [...line, ...Array.from({ length: Math.max(0, open) }, () => ')'), OUT];
+  return innermost.more ? [...closed, UP] : closed;
+}
+
+/** The key for parentheses: it closes one that is open and holds something, and opens one otherwise. */
+export function bracket(line: Line): Line {
+  let open = 0;
+  for (const token of line) open += token === '(' ? 1 : token === ')' ? -1 : 0;
+  const end = last(line);
+  return [...line, open > 0 && end !== '(' && !isOperator(end) ? ')' : '('];
+}
+
+/**
+ * The rest of the line above, from the equals sign that this line has come to: an empty line takes all of it, a line
+ * that ends in its first equals sign what follows the first one above, and so on.
+ */
+export function same(above: Line, line: Line): Line {
+  if (!line.length) return [...above];
+  const signs = line.filter(token => token === '=').length;
+  let seen = 0, from = -1;
+  above.forEach((token, at) => { if (token === '=' && seen++ === signs && from < 0) from = at; });
+  if (last(line) === '=') from = above.lastIndexOf('=') + 1;
+  return from < 0 ? line : [...line, ...above.slice(from)];
+}

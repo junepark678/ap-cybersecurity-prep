@@ -2,6 +2,7 @@
  {"type": "haptic", "kind": "choose"},
  {"type": "haptic", "kind": "right"},
  {"type": "haptic", "kind": "wrong"},
+ {"type": "haptic", "kind": "key"},
  {"type": "drawn"},
  {"type": "leave"},
  {"type": "begun"},

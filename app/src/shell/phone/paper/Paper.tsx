@@ -1,0 +1,189 @@
+// The scratch paper of a question on the phone (#721): the learner's own lines over the keys, with the question as
+// one line between them. It lies over the question's page and is worked with one thumb. It writes down, and nothing
+// else: no line is ever computed, checked, completed or corrected, and nothing comes from the calculator by itself.
+import { useLayoutEffect, useMemo, useRef, useState } from 'preact/hooks';
+import { Icon } from '../../../components';
+import { mathElement, speak } from '../../../render/math';
+import { fill } from '../../../text/trainer';
+import { paperText } from '../../../text/trainer-paper';
+import { setText } from '../../../text/trainer-set';
+import { Keys, useTextZoom, type Key } from '../Keys';
+import './paper.css';
+import { givens, lastFormula, type Block, type Given } from './given';
+import { calculatorStore, useCalculator } from './Calculator';
+import { InkArea, Written } from './Ink';
+import { INK_KEYS, PAPER_KEYS, type Stroke } from './keys';
+import { back, bracket, OUT, put, raise, raising, read, repeat, same, UP, type Ink, type Line, type Piece } from './line';
+
+export interface PaperProps {
+  /** The question's own words, for its line. */
+  stem: readonly Block[];
+  /** What was written before. The last line is the one being written. */
+  lines: readonly Line[];
+  onLines: (lines: readonly Line[]) => void;
+  /** The exam gives a calculator with this question. */
+  calculator: boolean;
+  /** It lies over the keys. */
+  calculating: boolean;
+  /** Puts it there, or away. */
+  onCalculator: () => void;
+  /** The whole question, with its answers. */
+  onWhole: () => void;
+  onTick: () => void;
+}
+
+/** How long a finger rests on the question's line before the whole question shows under it. */
+const PEEK_MS = 200;
+const said = (pieces: readonly Piece[]): string => pieces.map(piece => piece.node ? speak(piece.node) : paperText.ink).join(' ') || paperText.empty;
+
+function Drawn({ piece }: { piece: Piece }) {
+  if (!piece.node) return piece.ink ? <Written ink={piece.ink} /> : null;
+  return <span class="Math Math--inline">{mathElement(piece.node, { display: true, label: speak(piece.node) })}</span>;
+}
+
+/** One line. An older one gives its pieces to be written again. */
+function Row({ line, n, live, onPiece }: { line: Line; n: number; live: boolean; onPiece: (piece: Line) => void }) {
+  const { pieces, inside } = useMemo(() => read(line, live), [line, live]);
+  const box = useRef<HTMLDivElement>(null), mark = useRef<HTMLSpanElement>(null);
+  // Inside something raised or lowered the caret stands where the next key goes: the renderer left a space of no width there.
+  useLayoutEffect(() => {
+    const row = box.current, caret = mark.current;
+    if (!row || !caret) return;
+    const place = inside.length ? row.querySelector('mspace[width="0em"]') : null;
+    if (place) {
+      const at = place.getBoundingClientRect(), from = row.getBoundingClientRect(), size = parseFloat(getComputedStyle(place).fontSize) || 16;
+      caret.style.cssText = `position:absolute;left:${at.left - from.left + row.scrollLeft}px;top:${at.top - from.top - size * 0.82}px;height:${size * 1.05}px`;
+    } else caret.style.cssText = '';
+    // The end of the line is what is being written.
+    row.scrollLeft = row.scrollWidth;
+  }, [line, live]);
+  const words = said(pieces);
+  if (live) return <div ref={box} class="PaperLine PaperLine--live" role="math" aria-label={fill(paperText.writing, { line: words })}>
+    {pieces.map((piece, at) => <span key={at} class={`PaperPiece${piece.operator ? ' PaperPiece--sign' : ''}`} aria-hidden="true"><Drawn piece={piece} /></span>)}
+    <span ref={mark} class="PaperCaret" aria-hidden="true" />
+  </div>;
+  return <div ref={box} class="PaperLine" role="group" aria-label={fill(paperText.line, { n, line: words })}>
+    {pieces.map((piece, at) => <button key={at} type="button" class={`PaperPiece${piece.operator ? ' PaperPiece--sign' : ''}`}
+      aria-label={fill(paperText.repeat, { piece: piece.node ? speak(piece.node) : paperText.ink })} onClick={() => onPiece(line.slice(piece.from, piece.to))}><Drawn piece={piece} /></button>)}
+  </div>;
+}
+
+/** The question as one line: what it gives can be tapped to write it. Held, the whole question shows; a tap beside what it gives opens it. */
+function Asked({ parts, onPut, onWhole, onPeek }: { parts: readonly Given[]; onPut: (line: Line, part: Given) => void; onWhole: () => void; onPeek: (on: boolean) => void }) {
+  const hold = useRef<{ timer: ReturnType<typeof setTimeout>; x: number; peeked: boolean } | null>(null);
+  const done = () => {
+    const held = hold.current;
+    hold.current = null;
+    if (!held) return false;
+    clearTimeout(held.timer);
+    if (held.peeked) onPeek(false);
+    return held.peeked;
+  };
+  /** A finger that looked at the question meant no tap. */
+  const looked = useRef(false);
+  return <div class="PaperGiven" role="group" aria-label={paperText.given}
+    onPointerDown={event => {
+      done();
+      const held = { timer: setTimeout(() => { held.peeked = true; onPeek(true); }, PEEK_MS), x: event.clientX, peeked: false };
+      hold.current = held;
+      looked.current = false;
+    }}
+    onPointerMove={event => { const held = hold.current; if (held && !held.peeked && Math.abs(event.clientX - held.x) > 8) done(); }}
+    onPointerUp={() => { looked.current = done(); }} onPointerCancel={() => { looked.current = done(); }}
+    onContextMenu={event => event.preventDefault()}
+    onClick={event => {
+      if (looked.current) { looked.current = false; return; }
+      const chip = (event.target as Element).closest<HTMLElement>('[data-given]');
+      const part = chip && parts[Number(chip.dataset.given)];
+      if (part && part.kind !== 'words' && part.line) onPut(part.line, part); else if (!chip) onWhole();
+    }}>
+    <button type="button" class="PaperGiven__whole" aria-label={paperText.whole}><Icon icon="chevron-up" /></button>
+    {parts.map((part, at) => part.kind === 'words' ? <span key={at} class="PaperGiven__words">{part.text}</span>
+      : part.kind === 'number' ? <button key={at} type="button" class="PaperGiven__chip" data-given={at} aria-label={fill(paperText.repeat, { piece: part.text })}>{part.text}</button>
+      : <button key={at} type="button" class={`PaperGiven__chip${part.line ? '' : ' PaperGiven__chip--shown'}`} data-given={at} aria-disabled={part.line ? undefined : true}
+        aria-label={part.line ? fill(paperText.repeat, { piece: speak(part.node) }) : speak(part.node)}>
+        <span class="Math Math--inline">{mathElement(part.node, { display: false, label: '' })}</span>
+      </button>)}
+  </div>;
+}
+
+export function Paper({ stem, lines, onLines, calculator, calculating, onCalculator, onWhole, onTick }: PaperProps) {
+  const [all, setAll] = useState<readonly Line[]>(() => lines.length ? lines : [[]]);
+  const [peek, setPeek] = useState(false);
+  /** Writing with a finger is on. */
+  const [inking, setInking] = useState(false);
+  const parts = useMemo(() => givens(stem), [stem]);
+  const first = useMemo(() => lastFormula(parts), [parts]);
+  const sheet = useRef<HTMLDivElement>(null), root = useRef<HTMLDivElement>(null);
+  useTextZoom(root);
+  const live = all[all.length - 1];
+
+  const kept = useRef(all);
+  useLayoutEffect(() => {
+    if (kept.current !== all) { kept.current = all; onLines(all); }
+    // What is being written stays in sight.
+    const box = sheet.current;
+    if (box) box.scrollTop = box.scrollHeight;
+  }, [all]);
+
+  const write = (change: (line: Line, above: Line | null) => Line) => setAll(now => {
+    const line = now[now.length - 1], next = change(line, now.length > 1 ? now[now.length - 2] : first);
+    return next === line ? now : [...now.slice(0, -1), next];
+  });
+  function stroke(key: Stroke) {
+    if ('put' in key) return write(line => put(line, ...key.put));
+    if ('power' in key) return write(line => raising(line) === 'raise' ? put(line, UP, key.power, OUT) : line);
+    switch (key.do) {
+      case 'raise': return write(raise);
+      case 'bracket': return write(bracket);
+      case 'same': return write((line, above) => above ? same(above, line) : line);
+      case 'enter': return setAll(now => now[now.length - 1].length ? [...now, []] : now);
+      // An empty line gives way to the one above it.
+      case 'back': return setAll(now => { const cut = back(now[now.length - 1]); return cut ? [...now.slice(0, -1), cut] : now.length > 1 ? now.slice(0, -1) : now; });
+      case 'ink': return setInking(on => !on);
+    }
+  }
+
+  const desk = useCalculator(calculatorStore(), { open: calculating, onTick });
+  const way = raising(live);
+  const keys = useMemo<readonly Key<Stroke>[]>(() => PAPER_KEYS.map(key => key.id !== 'raise' ? key
+    : { ...key, face: way === 'leave' ? '↘' : key.face, name: way === 'leave' ? paperText.leave : way === 'bounds' ? paperText.bounds : paperText.raise, idle: way === 'none' }), [way]);
+
+  /** A touch of the writing finger that wrote nothing: a piece of an older line under it is written again. */
+  const touched = (x: number, y: number): boolean => {
+    const piece = document.elementsFromPoint(x, y).find(under => under.matches('button.PaperPiece')) as HTMLElement | undefined;
+    piece?.click();
+    return !!piece;
+  };
+  return <div ref={root} class={`Paper${peek ? ' Paper--peek' : ''}${inking ? ' Paper--ink' : ''}${calculating ? ' Paper--calc' : ''}`}>
+    <div class="Paper__page">
+      <div ref={sheet} class="Paper__sheet" role="group" aria-label={paperText.sheet}>
+        {all.map((line, at) => <Row key={at} line={line} n={at + 1} live={at === all.length - 1} onPiece={piece => { onTick(); write(now => repeat(now, piece)); }} />)}
+      </div>
+      {calculating ? desk.graph : inking ? <InkArea caret={() => sheet.current?.querySelector('.PaperCaret')?.getBoundingClientRect() ?? null} onInk={(ink: Ink) => write(line => put(line, ink))}
+        onTap={touched} onScroll={by => { if (sheet.current) sheet.current.scrollTop += by; }} /> : null}
+    </div>
+    <div class="Paper__given">
+      {/* With the calculator on the desk a number of the question goes into it. Nothing but a number does. */}
+      <Asked parts={parts} onWhole={onWhole} onPeek={setPeek} onPut={(line, part) => {
+        onTick();
+        if (!calculating) write(now => repeat(now, line)); else if (part.kind === 'number') desk.type(line.join(''));
+      }} />
+      {calculator ? <button type="button" class="Paper__tool" aria-label={setText.calculator} aria-pressed={calculating} onClick={onCalculator}><Icon icon="calculator" /></button> : null}
+    </div>
+    {calculating ? desk.panel : <Keys keys={inking ? INK_KEYS : keys} columns={6} label={paperText.keys} class="PaperKeys" onAct={stroke} onTick={onTick} />}
+  </div>;
+}
+
+/** The last line of a paper that holds something, as the row under the answers shows it. */
+export function LastLine({ lines }: { lines: readonly Line[] }) {
+  const line = [...lines].reverse().find(held => held.length);
+  if (!line) return null;
+  const { pieces } = read(line);
+  return <span class="PaperRow__line" aria-hidden="true">{pieces.map((piece, at) => <span key={at} class={`PaperPiece${piece.operator ? ' PaperPiece--sign' : ''}`}><Drawn piece={piece} /></span>)}</span>;
+}
+/** That line in words. */
+export const lastWords = (lines: readonly Line[]): string | null => {
+  const line = [...lines].reverse().find(held => held.length);
+  return line ? said(read(line).pieces) : null;
+};
