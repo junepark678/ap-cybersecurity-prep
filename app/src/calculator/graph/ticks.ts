@@ -39,6 +39,9 @@ function lines(low: number, high: number, step: number, label: (index: number) =
 /** Steps of pi that are offered, as [numerator, denominator]; outside them the axis is decimal. */
 const PI_STEPS: readonly (readonly [number, number])[] = [[1, 12], [1, 6], [1, 4], [1, 2], [1, 1], [2, 1], [5, 1], [10, 1], [20, 1], [50, 1], [100, 1]];
 
+/** Steps of degrees that are offered; outside them the axis is decimal. */
+const DEGREE_STEPS: readonly number[] = [15, 30, 45, 90, 180, 360, 720, 1800, 3600];
+
 const gcd = (a: number, b: number): number => (b === 0 ? Math.abs(a) : gcd(b, a % b));
 
 /** 3π/4, −π, 2π. */
@@ -51,12 +54,16 @@ function piLabel(numerator: number, denominator: number): string {
 }
 
 /**
- * The lines of an axis from `low` to `high` that is `pixels` long, about `spacing` pixels apart. With `pi`, multiples of
- * pi where one of the offered steps fits.
+ * The lines of an axis from `low` to `high` that is `pixels` long, about `spacing` pixels apart. With `angles`, multiples of
+ * pi or of 90 degrees where one of the offered steps fits.
  */
-export function axisTicks(low: number, high: number, pixels: number, spacing: number, pi = false): AxisTicks {
+export function axisTicks(low: number, high: number, pixels: number, spacing: number, angles: 'pi' | 'degrees' | null = null): AxisTicks {
   const wanted = (high - low) / Math.max(1, pixels) * spacing;
-  if (pi) {
+  if (angles === 'degrees') {
+    const step = DEGREE_STEPS.find(candidate => candidate >= wanted);
+    if (step && step <= wanted * 3) return lines(low, high, step, index => written(String(index * step)), step === 15 || step === 45 ? 3 : 2);
+  }
+  if (angles === 'pi') {
     const fit = PI_STEPS.find(([n, d]) => n / d * Math.PI >= wanted);
     if (fit && fit[0] / fit[1] * Math.PI <= wanted * 3) {
       const [n, d] = fit;

@@ -10,7 +10,7 @@ export interface Place { readonly x: number; readonly y: number }
 export interface Near extends Place { readonly id: string; readonly distance: number }
 
 /** The lines of a row: a function's curve, a path, or the border of a relation. */
-export const linesOf = (entry: PlotEntry): readonly (readonly number[])[] => entry.curve?.segments ?? entry.path?.segments ?? entry.relation?.boundary ?? [];
+export const linesOf = (entry: PlotEntry | null): readonly (readonly number[])[] => entry?.curve?.segments ?? entry?.path?.segments ?? entry?.relation?.boundary ?? [];
 
 /** Whether a row is a function of x, whose traced point stays above the finger; a path or a border is followed by the nearest place. */
 export const followsX = (entry: PlotEntry): boolean => entry.curve !== null;

@@ -47,7 +47,8 @@ export interface Scene {
   readonly type: number;
   /** `more`: stronger grid and lines. `forced`: the system's two colours only; curves are told apart by their dashes. */
   readonly contrast: 'normal' | 'more' | 'forced';
-  readonly pi: boolean;
+  /** The x axis counts angles: in multiples of pi, or of 90 degrees. */
+  readonly angles: 'pi' | 'degrees' | null;
   readonly rows: readonly SceneRow[];
   readonly tables: readonly SceneTable[];
   readonly dots: readonly SceneDot[];
@@ -138,7 +139,7 @@ function fitted(frame: Frame): AxisTicks {
   const { ctx, scene } = frame;
   ctx.font = `${scene.type}px ${scene.family}`;
   for (let spacing = SPACING; ; spacing *= 1.6) {
-    const axis = axisTicks(scene.view.xMin, scene.view.xMax, scene.width, spacing, scene.pi);
+    const axis = axisTicks(scene.view.xMin, scene.view.xMax, scene.width, spacing, scene.angles);
     const widest = Math.max(0, ...axis.ticks.map(tick => ctx.measureText(tick.label).width));
     if (spacing > SPACING * 6 || widest + 14 <= axis.step / (scene.view.xMax - scene.view.xMin) * scene.width) return axis;
   }
@@ -155,7 +156,8 @@ function grid(frame: Frame, xAxis: AxisTicks, yAxis: AxisTicks): void {
     for (const y of ys) { const at = crisp(py(y), wide, dpr); ctx.moveTo(0, at); ctx.lineTo(width, at); }
     ctx.stroke();
   };
-  rule(inks.minor, 1, xAxis.minor, yAxis.minor);
+  // The lighter lines are a hair: one device pixel where a CSS pixel is two or more.
+  rule(inks.minor, 0.5, xAxis.minor, yAxis.minor);
   rule(inks.grid, 1, xAxis.ticks.map(tick => tick.value), yAxis.ticks.map(tick => tick.value));
   rule(inks.axis, 1.5, view.xMin <= 0 && view.xMax >= 0 ? [0] : [], view.yMin <= 0 && view.yMax >= 0 ? [0] : []);
 }
@@ -178,7 +180,7 @@ function numbers(frame: Frame, xAxis: AxisTicks, yAxis: AxisTicks): void {
     ctx.fillText(text, x, y);
   };
   // Under the x axis, held inside the picture.
-  const row = clamp(py(0) + 5, 4, height - type - 4);
+  const row = clamp(py(0) + 7, 4, height - type - 4);
   ctx.textBaseline = 'top';
   ctx.textAlign = 'center';
   for (const tick of xAxis.ticks) {
@@ -200,7 +202,7 @@ function numbers(frame: Frame, xAxis: AxisTicks, yAxis: AxisTicks): void {
     if (at < type / 2 + 2 || at > height - type / 2 - 2 || Math.abs(at - (row + type / 2)) < type) continue;
     write(tick.label, column, at);
   }
-  if (xIn && yIn && row === py(0) + 5 && column === px(0) - 6) {
+  if (xIn && yIn && row === py(0) + 7 && column === px(0) - 6) {
     ctx.textBaseline = 'top';
     write('0', column, row);
   }
@@ -429,10 +431,15 @@ const overlap = (a: Box, b: Box): number =>
  * around its point in turn and takes the first that touches nothing; when none is free, the one that covers least.
  * Exported for its test.
  */
-export function placeLabels(items: readonly { readonly x: number; readonly y: number; readonly width: number; readonly height: number; readonly lift?: boolean }[], width: number, height: number): (Box | null)[] {
+export function placeLabels(
+  items: readonly { readonly x: number; readonly y: number; readonly width: number; readonly height: number; readonly lift?: boolean }[], width: number, height: number,
+  dots: readonly { readonly x: number; readonly y: number }[] = []
+): (Box | null)[] {
   const placed: Box[] = [];
   return items.map(item => {
     if (item.x < 0 || item.x > width || item.y < 0 || item.y > height) return null;
+    // The other dots of the picture stay in sight where a label has the choice.
+    const others: Box[] = dots.filter(dot => Math.abs(dot.x - item.x) > 1 || Math.abs(dot.y - item.y) > 1).map(dot => ({ left: dot.x - 6, top: dot.y - 6, width: 12, height: 12 }));
     const near = 10, far = item.lift ? 44 : near;
     const spots: (readonly [number, number])[] = item.lift
       ? [[-item.width / 2, -far - item.height], [far, -item.height / 2], [-far - item.width, -item.height / 2], [-item.width / 2, far]]
@@ -446,7 +453,7 @@ export function placeLabels(items: readonly { readonly x: number; readonly y: nu
         left: clamp(item.x + dx, 4, Math.max(4, width - item.width - 4)), top: clamp(item.y + dy, 4, Math.max(4, height - item.height - 4)),
         width: item.width, height: item.height
       };
-      const covered = placed.reduce((sum, other) => sum + overlap(box, other), 0) + overlap(box, dot);
+      const covered = [...placed, ...others].reduce((sum, other) => sum + overlap(box, other), 0) + overlap(box, dot);
       if (covered < least) { best = box; least = covered; }
       if (covered === 0) break;
     }
@@ -462,7 +469,7 @@ function labels(frame: Frame): void {
   ctx.font = `${scene.type}px ${scene.family}`;
   const tall = scene.type + 12;
   const sized = all.map(label => ({ x: px(label.x), y: py(label.y), width: Math.ceil(ctx.measureText(label.text).width) + 16, height: tall, lift: label.lift }));
-  const boxes = placeLabels(sized, scene.width, scene.height);
+  const boxes = placeLabels(sized, scene.width, scene.height, scene.dots.map(dot => ({ x: px(dot.x), y: py(dot.y) })));
   ctx.textAlign = 'left';
   ctx.textBaseline = 'middle';
   for (const [index, box] of boxes.entries()) {
