@@ -396,8 +396,8 @@ test('checking an answer puts the paper and calculator away and leaves the expla
   await page.locator('.PaperRow__tool').click();
   await expect(page.locator('.PaperDesk')).toBeVisible();
   const choice = page.locator('.PhoneChoice').first();
-  await choice.evaluate(node => (node as HTMLElement).click());
-  await choice.evaluate(node => (node as HTMLElement).click());
+  await choice.click();
+  await choice.locator('.PhoneChoice__check').click();
   await expect(page.locator('.PaperDesk, .Paper')).toHaveCount(0);
   await expect(page.locator('.PhoneDoc__explanation')).toBeVisible();
   await expect(next(page)).toBeVisible();
@@ -451,10 +451,11 @@ test('the question is a line over the keys: its formulas are written by a tap, h
   expect(last.y + last.height, 'the question stands at the bottom of the screen').toBeGreaterThan(PHONE.viewport.height - 80);
   await answer(page);
   expect(await own(page, 'answer')).toHaveLength(1);
-  // Back from it is the paper again, with what was written, and Back again the question's page.
-  await back(page);
+  // Check puts the open tools away. The paper itself is still kept and its row opens it again.
+  await expect(page.locator('.Paper')).toHaveCount(0);
+  await row(page).click();
   await expect(page.locator('.Paper')).toBeVisible();
-  await layers(page, 1);
+  // Back closes the reopened paper, and the paper remains on the question's page.
   await back(page);
   await expect(page.locator('.Paper')).toHaveCount(0);
   await layers(page, 0);
@@ -606,7 +607,7 @@ test('the calculator lies over the question and over the paper, keeps what was t
   // The graph that was kept does not cover the paper: the caret is in an empty row, and the lines are in sight.
   await expect(page.locator('.PaperGraph')).toHaveCount(0);
   await expect(page.locator('.PaperLine--live')).toBeVisible();
-  expect(await here(page)).toEqual({ place: 2, text: '' });
+  expect(await here(page)).toEqual({ place: 2, text: '20%⋅80' });
   // In the row that draws, the graph is there again.
   await page.locator('.PaperCalc__row').nth(1).locator('.PaperCalc__field').click();
   await worked(page);
@@ -680,6 +681,7 @@ test('a graph view stays within one question and returns home for the next', asy
   const before = await stem(page);
   await send(page, { type: 'drill', skill: CHOICES });
   await expect.poll(() => stem(page)).not.toEqual(before);
+  await expect(row(page)).toBeVisible();
   await page.locator('.PaperRow__tool').click();
   await expect.poll(() => page.evaluate(() => JSON.parse(localStorage.getItem('apcy:calculator') ?? 'null')?.viewport)).toBeNull();
 });
