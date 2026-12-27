@@ -7,7 +7,7 @@ draws one thing, the **document** of a page, which is the text of a question or
 of a sheet. Desktop and browser are as they were.
 
 State of the seams: **the bridge, the window and the file layout stand and are
-pushed.** Practice and Question are real. Skills, Skill, Progress, Settings and
+pushed.** Practice, Question and Progress are real. Skills, Skill, Settings and
 the first run are stubs with their data already arriving. Until the first run
 is built, a new learner lands on Practice.
 
@@ -18,6 +18,8 @@ is built, a new learner lands on Practice.
 | The contract, engine side | `app/src/shell/phone/contract.ts` |
 | The contract, phone side | `shell/Contract.kt` |
 | What each page is told (pure functions) | `app/src/shell/phone/parts.ts` |
+| What Progress is told: the desktop page's numbers, and the search for repeated mistakes | `app/src/shell/phone/progress.ts` |
+| The little TeX in the name of a mistake, as plain text | `app/src/shell/phone/plain.ts` |
 | The engine under the screens | `app/src/shell/phone/host.tsx` |
 | The document of a question, and its stylesheet | `app/src/shell/phone/Question.tsx`, `phone.css` |
 | Fixtures both sides read | `app/src/shell/phone/fixtures/` |

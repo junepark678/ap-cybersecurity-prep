@@ -250,6 +250,27 @@ test('a length in minutes starts a set that waits under Practice, and its end le
   await part(page, 'practice', practice => !practice.open && practice.today.answers === 2);
 });
 
+test('Progress is told its numbers, and what it gives to practise begins a new set over the one left open', async ({ page, appUrl }) => {
+  await phone(page, appUrl);
+  await part(page, 'practice');
+  await send(page, { type: 'length', length: 10 });
+  await start(page);
+  expect(await own(page, 'set_start')).toHaveLength(1);
+
+  await send(page, at('progress'));
+  // Fifteen answers four days ago, which was the Monday of this week; three on each of five skills.
+  const { views, days } = await part(page, 'progress', ({ views }) => views[0]!.mistakes !== null);
+  expect(views[0]).toMatchObject({ program: null, change: null, incomplete: false });
+  expect(views[0]!.weeks.slice(-1)).toEqual([{ from: '2027-01-11', right: 8, answers: 15, percent: 53 }]);
+  expect(days.slice(-5).map(({ day, questions }) => [day, questions])).toEqual([['2027-01-11', 15], ['2027-01-12', 0], ['2027-01-13', 0], ['2027-01-14', 0], ['2027-01-15', 0]]);
+
+  await send(page, { type: 'practise', program: null, skills: ['bc-u3-chain'] });
+  await part(page, 'practice', practice => !practice.open);
+  await start(page);
+  expect((await part(page, 'question', question => question.skill.id === 'bc-u3-chain')).skill.id).toBe('bc-u3-chain');
+  expect(await own(page, 'set_start')).toHaveLength(2);
+});
+
 test('a question left open is there when the app is opened again at it', async ({ page, appUrl }) => {
   await phone(page, appUrl);
   await part(page, 'practice');
