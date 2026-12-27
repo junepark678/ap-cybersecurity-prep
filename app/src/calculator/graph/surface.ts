@@ -38,6 +38,8 @@ const SLOP = { touch: 7, mouse: 3 } as const;
 const DOUBLE = { ms: 320, px: 28 } as const;
 /** A touch that begins this near the left or right edge of the window is the system's (its Back gesture). */
 const EDGE_PX = 20;
+/** The keys that move the view. */
+const VIEW_KEYS: ReadonlySet<string> = new Set(['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown', '+', '=', '-', '_', '0']);
 /** The view is sampled this much wider on every side while it moves, so that a pan uncovers curve and not page. */
 const WIDER = 0.3;
 const MS = { key: 140, zoom: 220, home: 280, wheel: 130, wheelRest: 160 } as const;
@@ -120,6 +122,8 @@ export class Surface {
   private trace: Traced | null = null;
   private readonly labels = new Map<string, Dot>();
   private readonly dashes = new Map<string, DashMemory>();
+  /** A key moved the view, which is said once it rests. */
+  private viewKeyed = false;
   /** The point the keyboard is on. */
   private keyed: string | null = null;
   private live = '';
@@ -345,6 +349,11 @@ export class Surface {
   private rest(): void {
     this.emit();
     this.want();
+    // After a key the new view is said: there was no hand on the picture to feel it move.
+    if (this.viewKeyed) {
+      this.viewKeyed = false;
+      this.live = graphLine('surfaceView', this.boundsText());
+    }
     this.say();
     this.dirty = true;
     this.ask();
@@ -607,6 +616,11 @@ export class Surface {
     const [a, b] = pair;
     this.fling = null;
     this.glide = null;
+    // A first finger that came down on a curve was the first of two, not a trace.
+    if (this.gesture.kind === 'trace') {
+      this.trace = null;
+      this.dirty = true;
+    }
     this.gesture = { kind: 'pinch', from: this.view, x: (a.x + b.x) / 2, y: (a.y + b.y) / 2, spread: Math.hypot(a.x - b.x, a.y - b.y) };
     this.setMoving();
   }
@@ -628,6 +642,7 @@ export class Surface {
     try { this.canvas.setPointerCapture(event.pointerId); } catch { /* a pointer that is already gone */ }
     this.pointers.set(event.pointerId, { x, y, touch });
     const caught = this.fling !== null || this.glide !== null;
+    this.viewKeyed = false;
     this.fling = null;
     this.glide = null;
     if (this.pointers.size === 2) { this.startPinch(); return; }
@@ -799,6 +814,7 @@ export class Surface {
     if (event.ctrlKey || event.metaKey || event.altKey || !this.sized) return;
     const from = this.glide ? this.glide.to : this.view;
     const pan = event.shiftKey ? 0.5 : PAN_KEY;
+    if (VIEW_KEYS.has(event.key)) this.viewKeyed = true;
     switch (event.key) {
       case 'ArrowLeft': this.glideTo(panByFraction(from, -pan, 0), MS.key, false); break;
       case 'ArrowRight': this.glideTo(panByFraction(from, pan, 0), MS.key, false); break;
@@ -851,6 +867,7 @@ export class Surface {
     }
     const point = list[next]!;
     const dot = this.dotOf(point);
+    this.viewKeyed = false;
     if (this.keyed) this.labels.delete(this.keyed);
     this.keyed = dot.key;
     this.labels.set(dot.key, dot);
@@ -897,11 +914,11 @@ export class Surface {
       label: names.length ? graphLine('surfaceLabel', { rows: names.join(', '), ...bounds }) : graphLine('surfaceLabelEmpty', bounds),
       live: this.live
     };
+    this.canvas.dataset.view = JSON.stringify(this.view);
     const key = JSON.stringify(face);
     if (key === this.lastFace) return;
     this.lastFace = key;
     this.face = face;
-    this.canvas.dataset.view = JSON.stringify(this.view);
     this.onFace(face);
   }
 }

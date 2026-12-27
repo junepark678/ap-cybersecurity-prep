@@ -16,8 +16,9 @@
   .SurfaceLab__input { min-width: 0; height: 34px; padding: 0 8px; border: 1px solid var(--colour-divider); border-radius: 6px; color: inherit; background: var(--colour-page); font: 14px var(--font-code); }
   .SurfaceLab__row--chosen .SurfaceLab__input { border-color: var(--colour-ink); }
   .SurfaceLab__slider { grid-column: 2; }
-  .SurfaceLab__box { box-sizing: border-box; min-width: 160px; min-height: 120px; border: 1px solid var(--colour-divider); }
-  .SurfaceLab__box--free { flex: 1 1 320px; height: 70vh; overflow: hidden; resize: both; }
+  /* The size that is asked for is the graph's own: the border is outside it. */
+  .SurfaceLab__box { box-sizing: content-box; flex: none; min-width: 160px; min-height: 120px; border: 1px solid var(--colour-divider); }
+  .SurfaceLab__box--free { box-sizing: border-box; flex: 1 1 320px; height: 70vh; overflow: hidden; resize: both; }
   .SurfaceLab--phone .GraphSurface { font-size: 13px; }
   .SurfaceLab__state { margin: 0; font: 12px var(--font-code); overflow-wrap: anywhere; }
 }
