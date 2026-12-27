@@ -65,7 +65,7 @@ const checkCalculator = async available => {
   assert.equal(present, available, `calculator policy expected ${available ? 'enabled' : 'off'}`);
   if (available) {
     await clickButton('Calculator');
-    await css('.Calc[data-mode=graphing]');
+    await css('.CalcPanel .Wk .Wk__graph');
     await clickButton('Close calculator');
   }
 };

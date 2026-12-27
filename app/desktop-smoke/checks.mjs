@@ -947,11 +947,10 @@ if (process.env.APCY_ME17_NATIVE === '1') {
       await click('.Setup--plan .Pill--primary');
       await click('.SectionIntro__actions .Pill--primary');
       await click('.ExamFrame__tool--calculator button');
-      const field = '.CalcPanel[data-mode="scientific"] .CalcRow__input';
+      const field = '.CalcPanel .WkRow [role="textbox"][aria-label="Row 1"]';
       await waitForApp(ctx, field);
       await ctx.drive.sendKeysTo(field, '2^10');
-      const view = await waitForApp(ctx, '.CalcRow__result:not(:empty)');
-      a.equal(view.calculatorResult, '= 1024', 'the scientific calculator evaluates keyboard input');
+      await waitForApp(ctx, '.CalcPanel .WkRow .WkResult[data-value="1024"]');
       const added = (await ctx.page.storageKeys(prefix)).filter(key => !before.includes(key));
       a.equal(added.length, 1, 'one new v2 attempt record');
       const values = await ctx.page.storageGet(added);
@@ -960,6 +959,96 @@ if (process.env.APCY_ME17_NATIVE === '1') {
       a.equal(record.snapshot.state.tools.calculator.expressions[0].text, '2^10', 'the attempt saves the expression');
       a.equal(record.snapshot.state.phase.kind, 'item', 'the attempt remains in its timed part');
       a.equal(Number.isFinite(record.snapshot.state.deadline), true, 'the part has a running deadline');
+    } finally {
+      await ctx.session.relaunch();
+    }
+  });
+
+  add('app.calculator-keys', 'calculator row menu and keys do not answer a choice question', async (ctx, a) => {
+    const form = 'cyber/1/fx-calc';
+    await ctx.session.relaunch();
+    try {
+      await ctx.drive.clickSelector(`[data-exam="${form}"] .ExamCard__head button`);
+      await waitForApp(ctx, '.Setup--plan .Pill--primary');
+      await ctx.drive.clickSelector('.Setup--plan .Pill--primary');
+      await waitForApp(ctx, '.SectionIntro__actions .Pill--primary');
+      await ctx.drive.clickSelector('.SectionIntro__actions .Pill--primary');
+      await waitForApp(ctx, '.QuestionPane [role="radio"]');
+      await ctx.drive.clickSelector('.ExamFrame__tool--calculator button');
+      const field = '.CalcPanel .WkRow [role="textbox"][aria-label="Row 1"]';
+      await waitForApp(ctx, field);
+      await ctx.drive.sendKeysTo(field, 'y=x');
+      await waitForApp(ctx, '.CalcPanel .WkRow [aria-label="Row 1 menu"]');
+      await ctx.drive.clickSelector('.CalcPanel .WkRow [aria-label="Row 1 menu"]');
+      await waitForApp(ctx, '[role="menuitem"][data-choice="table"]');
+      await ctx.drive.clickSelector('[role="menuitem"][data-choice="table"]');
+      await ctx.drive.sendKeysTo(field, 'nb');
+      const view = await waitForApp(ctx, '.QuestionPane');
+      a.deepEqual(view.work.selected, [], 'no answer is selected');
+    } finally {
+      await ctx.session.relaunch();
+    }
+  });
+
+  add('app.calculator-graph', 'the calculator draws both exam curves and announces their intersection', async (ctx, a) => {
+    await ctx.session.relaunch();
+    try {
+      await ctx.drive.clickSelector('[data-exam="cyber/1/fx-calc"] .ExamCard__head button');
+      await waitForApp(ctx, '.Setup--plan .Pill--primary');
+      await ctx.drive.clickSelector('.Setup--plan .Pill--primary');
+      await waitForApp(ctx, '.SectionIntro__actions .Pill--primary');
+      await ctx.drive.clickSelector('.SectionIntro__actions .Pill--primary');
+      const endSection = async () => {
+        await waitForApp(ctx, '.Pill--question');
+        await ctx.drive.clickSelector('.Pill--question');
+        await waitForApp(ctx, '.Navigator__foot .Pill--review');
+        await ctx.drive.clickSelector('.Navigator__foot .Pill--review');
+        await waitForApp(ctx, '.ReviewPage .Pill--primary');
+        await ctx.drive.clickSelector('.ReviewPage .Pill--primary');
+        await waitForApp(ctx, '[role="dialog"]');
+        await waitForApp(ctx, '[role="dialog"] input[type="checkbox"]');
+        await ctx.drive.clickSelector('[role="dialog"] input[type="checkbox"]');
+        await waitForApp(ctx, '[role="dialog"] .Dialog__actions .Pill--primary');
+        await ctx.drive.clickSelector('[role="dialog"] .Dialog__actions .Pill--primary');
+      };
+      for (let section = 0; section < 2; section += 1) {
+        await endSection();
+        await waitForApp(ctx, '.SectionIntro__actions .Pill--primary');
+        await ctx.drive.clickSelector('.SectionIntro__actions .Pill--primary');
+      }
+      await endSection();
+      let intro = await ctx.page.appView('.SectionIntro__actions .Pill--primary');
+      if (!intro) {
+        await waitForApp(ctx, '.BreakScreen .Pill--break');
+        await ctx.drive.clickSelector('.BreakScreen .Pill--break');
+        intro = await waitForApp(ctx, '.SectionIntro__actions .Pill--primary');
+      } else {
+        await waitForApp(ctx, '.SectionIntro__actions .Pill--primary');
+      }
+      await ctx.drive.clickSelector('.SectionIntro__actions .Pill--primary');
+      await waitForApp(ctx, '.ExamFrame__tool--calculator button');
+      await ctx.drive.clickSelector('.ExamFrame__tool--calculator button');
+      const first = '.CalcPanel .WkRow [role="textbox"][aria-label="Row 1"]';
+      await waitForApp(ctx, first);
+      await ctx.drive.sendKeysTo(first, 'y=x^2-3');
+      await ctx.drive.clickSelector('.CalcPanel [data-part="add"]');
+      await waitForApp(ctx, '[role="menuitem"][data-choice="expression"]');
+      await ctx.drive.clickSelector('[role="menuitem"][data-choice="expression"]');
+      const second = '.CalcPanel .WkRow [role="textbox"][aria-label="Row 2"]';
+      await waitForApp(ctx, second);
+      await ctx.drive.sendKeysTo(second, 'y=2x+5');
+      await waitForApp(ctx, '.CalcPanel canvas.GraphSurface__canvas[aria-label*="x^2-3"]');
+      let graph = await ctx.page.calculatorGraph();
+      a.match(graph.label, /x\^2-3, 2x\+5/);
+      a.ok(graph.colours.length > 1, `curve colours are painted on the calculator canvas (${graph.colours.length} colours)`);
+      const range = graph.label.match(/x from ([−-]?[\d.]+) to ([−-]?[\d.]+), y from ([−-]?[\d.]+) to ([−-]?[\d.]+)/);
+      a.ok(range, `graph canvas exposes its axes (${graph.label})`);
+      const [xMin, xMax, yMin, yMax] = range.slice(1).map(value => Number(value.replace('−', '-')));
+      const rect = await ctx.drive.elementRect('.CalcPanel canvas.GraphSurface__canvas');
+      await ctx.drive.clickAt(rect.x + (-2 - xMin) / (xMax - xMin) * rect.width, rect.y + (yMax - 1) / (yMax - yMin) * rect.height);
+      await ctx.sleep(150);
+      graph = await ctx.page.calculatorGraph();
+      a.match(graph.live, /Intersection of x\^2-3 and 2x\+5: \(−2, 1\)/);
     } finally {
       await ctx.session.relaunch();
     }

@@ -471,7 +471,7 @@ export function appView(selector) {
       student: text('.Attempt__name', row),
     })),
     notice: text('#home-outcome'),
-    calculatorResult: text('.CalcRow__result'),
+    calculatorResult: document.querySelector('.CalcPanel .WkResult')?.getAttribute('data-value') ?? null,
     dialog: [
       text('[role="dialog"] .Dialog__title'), text('[role="dialog"] .Dialog__body p'),
       text('[role="dialog"] .Dialog__actions .Pill--primary'),
@@ -481,6 +481,24 @@ export function appView(selector) {
       selected: [...question.querySelectorAll('[role="radio"][aria-checked="true"]')].map((option) => option.dataset.option),
       marked: question.querySelector('.QuestionBar__mark button')?.getAttribute('aria-pressed'),
     },
+  };
+}
+
+/** Calculator-owned graph evidence: its accessible label, rendered row markers, live announcement and curve pixels. */
+export function calculatorGraph() {
+  const canvas = document.querySelector('.CalcPanel canvas.GraphSurface__canvas');
+  if (!canvas) return null;
+  const context = canvas.getContext('2d');
+  const pixels = context?.getImageData(0, 0, canvas.width, canvas.height).data;
+  const colours = new Set();
+  if (pixels) for (let i = 0; i < pixels.length; i += 4) {
+    const [r, g, b] = [pixels[i], pixels[i + 1], pixels[i + 2]];
+    if (Math.max(r, g, b) - Math.min(r, g, b) > 45) colours.add(`${r},${g},${b}`);
+  }
+  return {
+    label: canvas.getAttribute('aria-label'),
+    live: document.querySelector('.CalcPanel .GraphSurface__live')?.textContent.trim() ?? '',
+    colours: [...colours],
   };
 }
 
