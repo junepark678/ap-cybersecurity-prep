@@ -37,6 +37,8 @@
     <string name="flag_wrong">The answer is wrong</string>
     <string name="flag_unclear">It is unclear</string>
     <string name="flag_hide">I do not want it again</string>
+    <string name="flagged">Flagged</string>
+    <string name="undo">Undo</string>
     <string name="read_about">Read about it</string>
     <plurals name="skills_chosen">
         <item quantity="one">%1$d skill</item>

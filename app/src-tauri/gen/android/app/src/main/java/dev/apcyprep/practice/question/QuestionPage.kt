@@ -2,19 +2,27 @@ package dev.apcyprep.practice.question
 
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.SnackbarDuration
+import androidx.compose.material3.SnackbarResult
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.compose.runtime.snapshotFlow
+import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.unit.dp
 import dev.apcyprep.practice.R
 import dev.apcyprep.practice.shell.Intent
 import dev.apcyprep.practice.shell.Place
@@ -23,11 +31,18 @@ import dev.apcyprep.practice.shell.Shell
 import dev.apcyprep.practice.skill.FocusClock
 import dev.apcyprep.practice.ui.DocumentPage
 import dev.apcyprep.practice.ui.Icons
+import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.async
+import kotlinx.coroutines.coroutineScope
+import kotlinx.coroutines.flow.dropWhile
+import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.launch
 
 /**
  * The question: the skill's name in the bar, and the document under it, which holds the question, its answers with
- * Check inside the chosen one, the verdict, the explanation and Next. What is not an answer is in the menu. Reads
- * `parts.question`. The document is src/shell/phone/Question.tsx. A set that ends here gives way to `SummaryPage`.
+ * Check inside the chosen one, the verdict, the explanation and Next. What is not an answer is in the menu. A flag is
+ * confirmed by a snackbar that takes it back. Reads `parts.question`. The document is src/shell/phone/Question.tsx.
+ * A set that ends here gives way to `SummaryPage`.
  */
 @Composable
 fun QuestionPage(shell: Shell) {
@@ -40,11 +55,33 @@ fun QuestionPage(shell: Shell) {
   val unsaved = part?.unsaved == true
   var asking by remember { mutableStateOf(false) }
   BackHandler(enabled = unsaved) { asking = true }
-  val count = part?.count?.let { stringResource(R.string.count, it.n, it.of) }
-  DocumentPage(shell, title, onBack = { if (unsaved) asking = true else shell.nav.back() }, note = count, actions = {
+  // The reason of a flag that was just set, while the snackbar says so and offers to take it back.
+  var confirming by remember { mutableStateOf<String?>(null) }
+  val flagged = stringResource(R.string.flagged)
+  val undo = stringResource(R.string.undo)
+  LaunchedEffect(confirming) {
+    val reason = confirming ?: return@LaunchedEffect
+    try {
+      coroutineScope {
+        val shown = async { shell.snackbars.showSnackbar(flagged, undo, duration = SnackbarDuration.Short) }
+        // It goes with its question: Undo would be about another one.
+        val gone = launch {
+          snapshotFlow { shell.parts.question?.flagged == true }.dropWhile { !it }.first { !it }
+          shown.cancel()
+        }
+        val result = try { shown.await() } catch (_: CancellationException) { null }
+        gone.cancel()
+        if (result == SnackbarResult.ActionPerformed) shell.send(Intent.Flag(reason, false))
+      }
+    } finally {
+      if (confirming == reason) confirming = null
+    }
+  }
+  DocumentPage(shell, title, onBack = { if (unsaved) asking = true else shell.nav.back() }, actions = {
+    part?.count?.let { Text(stringResource(R.string.count, it.n, it.of), Modifier.padding(start = 8.dp), style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.onSurfaceVariant) }
     // A focus session shows its time here (#708).
     part?.clock?.let { FocusClock(shell, it) }
-    if (part != null) Menu(shell, part)
+    if (part != null) Menu(shell, part) { confirming = it }
   })
   if (asking) AlertDialog(
     onDismissRequest = { asking = false },
@@ -61,7 +98,7 @@ fun QuestionPage(shell: Shell) {
 }
 
 @Composable
-private fun Menu(shell: Shell, part: QuestionPart) {
+private fun Menu(shell: Shell, part: QuestionPart, onFlagged: (reason: String) -> Unit) {
   var open by remember { mutableStateOf(false) }
   var flagging by remember { mutableStateOf(false) }
   fun close() {
@@ -75,6 +112,7 @@ private fun Menu(shell: Shell, part: QuestionPart) {
         for ((reason, words) in listOf("wrong" to R.string.flag_wrong, "unclear" to R.string.flag_unclear, "hide" to R.string.flag_hide)) {
           DropdownMenuItem(text = { Text(stringResource(words)) }, onClick = {
             shell.send(Intent.Flag(reason, true))
+            onFlagged(reason)
             close()
           })
         }

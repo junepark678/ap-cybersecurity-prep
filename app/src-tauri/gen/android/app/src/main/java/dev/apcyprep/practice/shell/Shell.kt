@@ -11,14 +11,17 @@ import android.view.View
 import android.webkit.WebView
 import androidx.activity.compose.PredictiveBackHandler
 import androidx.compose.animation.core.FastOutSlowInEasing
+import androidx.compose.animation.core.animateIntAsState
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.ime
 import androidx.compose.foundation.layout.navigationBars
-import androidx.compose.foundation.layout.navigationBarsPadding
+import androidx.compose.foundation.layout.union
+import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.layout.safeDrawing
+import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarDuration
@@ -41,6 +44,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.layout.layout
+import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
@@ -113,6 +117,26 @@ class Shell(private val context: Context, saved: Bundle?, private val onDrawn: (
    * Until it has, the document stays under the pages: in the first frame of the app it would lie over the bar.
    */
   var documentTop by mutableIntStateOf(-1)
+
+  /** How far the document is lifted, in pixels, while a snackbar would lie over it. */
+  var documentLift by mutableIntStateOf(0)
+    private set
+
+  /**
+   * A snackbar takes `strip` pixels at the bottom of the window, or none. It never lies over the document, where Next
+   * and Check are: the document rises as far as what it holds reaches into those pixels, and comes down after.
+   */
+  fun makeRoom(strip: Int) {
+    val view = web
+    if (strip <= 0 || view == null) {
+      documentLift = 0
+      return
+    }
+    view.evaluateJavascript("document.body.getBoundingClientRect().bottom * devicePixelRatio") { said ->
+      val end = said?.toFloatOrNull() ?: return@evaluateJavascript
+      documentLift = (end - (view.height - strip)).roundToInt().coerceIn(0, strip)
+    }
+  }
 
   private val kept = context.getSharedPreferences(KEPT, Context.MODE_PRIVATE)
   private val main = Handler(Looper.getMainLooper())
@@ -271,6 +295,7 @@ private fun ahead(rest: Float): Float = 1f - FastOutSlowInEasing.transform(1f - 
  * The app: the pages of the back stack, the web view where a page shows a document, and the snackbar over both.
  * `page` draws one place. It is the only thing a new page is added to.
  */
+@OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
 fun PhoneApp(shell: Shell, dark: Boolean, page: @Composable (Place) -> Unit) {
   val context = LocalContext.current
@@ -310,6 +335,8 @@ fun PhoneApp(shell: Shell, dark: Boolean, page: @Composable (Place) -> Unit) {
     }
 
     val holder = rememberSaveableStateHolder()
+    // How high the snackbar is while one is there, in pixels.
+    var told by androidx.compose.runtime.remember { mutableIntStateOf(0) }
     val from = nav.shown
     val to = nav.toward
     val scrim = MaterialTheme.colorScheme.scrim
@@ -344,6 +371,9 @@ fun PhoneApp(shell: Shell, dark: Boolean, page: @Composable (Place) -> Unit) {
         val both = from.document && to?.document == true
         val active = owner != null && to == null
         val ime = WindowInsets.ime.getBottom(density)
+        // A snackbar has the bottom of the window to itself while it is there.
+        LaunchedEffect(told, active, ime, below) { shell.makeRoom(if (active && told > 0) told + maxOf(ime, below) else 0) }
+        val lift by animateIntAsState(shell.documentLift, MaterialTheme.motionScheme.defaultSpatialSpec(), label = "lift")
         AndroidView(
           factory = { web },
           modifier = Modifier
@@ -358,6 +388,7 @@ fun PhoneApp(shell: Shell, dark: Boolean, page: @Composable (Place) -> Unit) {
             .clipToBounds()
             .graphicsLayer {
               val f = nav.fraction.value
+              translationY = -lift.toFloat()
               translationX = when {
                 owner == null || both || to == null -> 0f
                 owner == over -> size.width * ahead(if (nav.move == Move.PUSH) 1f - f else f)
@@ -372,7 +403,11 @@ fun PhoneApp(shell: Shell, dark: Boolean, page: @Composable (Place) -> Unit) {
           },
         )
       }
-      SnackbarHost(shell.snackbars, Modifier.align(Alignment.BottomCenter).navigationBarsPadding().zIndex(4f))
+      // Over the keyboard too, where there is one.
+      SnackbarHost(
+        shell.snackbars,
+        Modifier.align(Alignment.BottomCenter).windowInsetsPadding(WindowInsets.navigationBars.union(WindowInsets.ime)).zIndex(4f).onSizeChanged { told = it.height },
+      )
     }
   }
 }
