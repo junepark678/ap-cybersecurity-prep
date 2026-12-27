@@ -723,14 +723,30 @@ async function miss(page: Page) {
   await page.waitForTimeout(SETTLED);
 }
 const onward = async (page: Page) => { await page.waitForTimeout(SETTLED); await primary(page).click(); };
+/** Whether the button that goes on says that something is read first. */
+const reads = async (page: Page) => (await primary(page).getAttribute('aria-label'))!.includes(comingText.read);
+/** Misses until the next press brings something to read, which the second miss in a row on a skill does. */
+async function missed(page: Page) {
+  for (let n = 0; n < 8; n++) {
+    await miss(page);
+    if (await reads(page)) return;
+    await onward(page);
+  }
+  throw new Error('nothing came to read');
+}
 
 for (const [host, width, height] of HOSTS) {
-  test(`the first miss of a new skill brings its key idea once, and then a question on it: ${host}`, async ({ page, appUrl }) => {
+  test(`the second miss in a row on a skill brings an example once, and then a question on it: ${host}`, async ({ page, appUrl }) => {
     await page.setViewportSize({ width, height });
     await device(page, { kept: about('cy-1-1', 'cy-1-2'), pieces: true });
     const again = () => page.goto(address(appUrl, host));
     await again();
+    // The first miss brings nothing: its explanation has just been read.
     await miss(page);
+    await expect(primary(page)).not.toHaveAccessibleName(new RegExp(comingText.read));
+    await onward(page);
+    await expect(piece(page)).toHaveCount(0);
+    await missed(page);
     const skill = await coming(page);
     await expect(primary(page)).toHaveAccessibleName(new RegExp(comingText.read));
     await expect(piece(page)).toHaveCount(0);
@@ -740,7 +756,8 @@ for (const [host, width, height] of HOSTS) {
     await onward(page);
     await expect(piece(page)).toContainText(nextText.toRead);
     await expect(title(page)).toHaveText(skill);
-    await expect(piece(page).getByRole('heading', { name: sheetText.keyIdea })).toBeVisible();
+    await expect(piece(page).getByRole('heading', { name: sheetText.example })).toBeVisible();
+    await expect(piece(page).getByRole('heading', { name: sheetText.keyIdea }), 'the key idea is the sheet’s').toHaveCount(0);
     await expect(entry(page), 'it asks nothing').toHaveCount(0);
     await expect(button(page, setText.check)).toHaveCount(0);
     const words = (await piece(page).textContent())!;
@@ -761,7 +778,7 @@ for (const [host, width, height] of HOSTS) {
     expect(await own(page), 'nothing of it is written').toEqual(written);
     expect(await draft()).not.toBe(kept);
 
-    // Missed again, which is twice in a row, it had its piece already.
+    // Missed again, it had its piece already.
     await miss(page);
     await expect(primary(page)).not.toHaveAccessibleName(new RegExp(comingText.read));
     await onward(page);
@@ -774,14 +791,14 @@ test('one press skips what there is to read, and the question is the one that wo
   await page.setViewportSize({ width: 412, height: 915 });
   await device(page, { kept: about('cy-1-1', 'cy-1-2'), pieces: true });
   await page.goto(address(appUrl, 'phone'));
-  await miss(page);
-  const skill = await coming(page), before = await taps(page);
+  await missed(page);
+  const before = await taps(page);
   await onward(page);
   await expect(piece(page)).toBeVisible();
   await page.waitForTimeout(SETTLED);
   await button(page, nextText.skip).click();
-  // The picker leaves a skill alone for a while after a question on it.
-  expect((await question(page)).skill).not.toBe(skill);
+  // Which question that is, is the picker's: after two misses it may well be the same skill (`next-up.test.ts`).
+  await question(page);
   await expect(piece(page)).toHaveCount(0);
   expect(await taps(page) - before).toBe(2);
 });
@@ -813,9 +830,9 @@ test('a long sitting without a right answer has one piece for a skill at most, a
   const seen: string[] = [];
   for (let n = 1; n <= 24; n++) {
     await miss(page);
-    const skill = await coming(page), reads = (await primary(page).getAttribute('aria-label'))!.includes(comingText.read);
+    const skill = await coming(page), read = await reads(page);
     await onward(page);
-    if (reads) {
+    if (read) {
       await expect(piece(page)).toBeVisible();
       seen.push(skill);
       await page.waitForTimeout(SETTLED);
@@ -824,14 +841,14 @@ test('a long sitting without a right answer has one piece for a skill at most, a
     }
     await expect(piece(page)).toHaveCount(0);
   }
-  expect(seen.length).toBeGreaterThan(3);
+  expect(seen.length).toBeGreaterThan(0);
   expect(new Set(seen).size).toBe(seen.length);
   expect(await own(page, 'answer')).toHaveLength(24);
 
   // Switched off over a piece, the set goes on with a question.
   await page.evaluate(() => { localStorage.removeItem('apcy:next-up-read'); });
   await page.goto(address(appUrl, 'phone'));
-  for (let n = 0; n < 12 && !await piece(page).count(); n++) { await miss(page); await onward(page); await page.waitForTimeout(100); }
+  for (let n = 0; n < 24 && !await piece(page).count(); n++) { await miss(page); await onward(page); await page.waitForTimeout(100); }
   await expect(piece(page)).toBeVisible();
   await move(page).click();
   await expect(piece(page)).toHaveCount(0);
@@ -870,14 +887,14 @@ test('one quiet line counts the questions of today', async ({ page, appUrl }) =>
   await expect(line).toHaveText('1 today');
 });
 
-for (const [skill, kind] of [['cy-1-1', 'idea'], ['bc-u3-chain', 'example']] as const) for (const [width, height] of [[360, 640], [412, 915], [960, 540], [1440, 900]] as const) for (const text of [1, 2]) {
+for (const [skill, kind] of [['cy-1-1', 'example-cy'], ['bc-u3-chain', 'example']] as const) for (const [width, height] of [[360, 640], [412, 915], [960, 540], [1440, 900]] as const) for (const text of [1, 2]) {
   test(`the ${kind} to read fits ${width}x${height}${text === 2 ? ' with the text at twice its size' : ''}`, async ({ page, appUrl, shot }) => {
     await page.setViewportSize({ width, height });
     if (text === 2) await page.addInitScript(() => { document.addEventListener('DOMContentLoaded', () => { document.documentElement.style.fontSize = '200%'; }); });
     await device(page, { kept: about(skill), pieces: true });
     await page.goto(address(appUrl, width > 600 ? 'desk' : 'phone'));
-    for (let misses = kind === 'idea' ? 1 : 2; misses > 0; misses--) { await miss(page); await onward(page); }
-    await expect(piece(page).getByRole('heading', { name: kind === 'idea' ? sheetText.keyIdea : sheetText.example })).toBeVisible();
+    for (let misses = 2; misses > 0; misses--) { await miss(page); await onward(page); }
+    await expect(piece(page).getByRole('heading', { name: sheetText.example })).toBeVisible();
     await shot(`next-up-${kind}-${width}x${height}${text === 2 ? '-text200' : ''}`, 'viewport');
     await expectFits(page);
     for (const target of [primary(page), button(page, nextText.skip)]) {
@@ -885,7 +902,8 @@ for (const [skill, kind] of [['cy-1-1', 'idea'], ['bc-u3-chain', 'example']] as 
       await expect(target).toBeInViewport({ ratio: 1 });
     }
     await page.locator('.TrainerPage').evaluate(element => element.scrollTo(0, 0));
-    if (text === 1 && height > 600) await expect(piece(page), 'one screen').toBeInViewport({ ratio: 1 });
+    // An example is about a screen of a phone long: on the smallest one, one with a message to read is a little more.
+    if (text === 1 && height > (kind === 'example' ? 600 : 640)) await expect(piece(page), 'one screen').toBeInViewport({ ratio: 1 });
   });
 }
 

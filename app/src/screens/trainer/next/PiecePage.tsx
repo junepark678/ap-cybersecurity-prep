@@ -17,7 +17,7 @@ import { shortest } from './piece';
 export function PiecePage({ nextUp, piece, index, pack, quiet, bar, notice }: {
   nextUp: NextUp; piece: Piece; index: TrainerIndex; pack: SetScreenProps['pack']; quiet: boolean; bar: ComponentChildren; notice: ComponentChildren;
 }) {
-  const { skill, kind } = piece, loaded = useSheet(index, pack, skill), { sheet } = loaded;
+  const { skill } = piece, loaded = useSheet(index, pack, skill), { sheet } = loaded;
   const title = index.skills.find(({ id }) => id === skill)?.title ?? '';
   const body = useRef<HTMLDivElement>(null), early = useEarly(true);
   useSetClock(nextUp.sets);
@@ -34,7 +34,7 @@ export function PiecePage({ nextUp, piece, index, pack, quiet, bar, notice }: {
     return () => document.removeEventListener('keydown', listen);
   }, []);
 
-  const owner: Owner = { id: `sheet-${skill}`, skill }, what = sheet && shortest(sheet, kind);
+  const owner: Owner = { id: `sheet-${skill}`, skill }, what = sheet && shortest(sheet);
   return <Page title={title} bar={bar} class="TrainerSet TrainerSet--next">
     <div ref={body} class="NextPiece">
       <p class="NextPiece__what"><Icon icon="sheets" />{nextText.toRead}</p>

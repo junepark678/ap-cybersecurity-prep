@@ -30,8 +30,11 @@ export interface NextUp {
   close(): Promise<'set' | 'start' | 'failed'>;
 }
 
-/** Something short to read about a skill that was just missed: its idea at the first miss of a new skill, an example at the second in a row. */
-export interface Piece { skill: string; kind: 'idea' | 'example' }
+/**
+ * Something short to read about a skill that was just missed: an example, at the second miss in a row. The first miss
+ * brings nothing: its explanation has just been read, and the sheet is one tap away.
+ */
+export interface Piece { skill: string; kind: 'example' }
 /** A sitting ends with a pause this long. A skill has one piece in a sitting. */
 const SITTING_MS = 12 * 60 * 60 * 1000;
 
@@ -131,7 +134,8 @@ export function createNextUp(deps: SetDeps, note: Note, reading?: Note): { engin
     if (pieces) return pieces;
     try {
       const { on, had } = JSON.parse(reading?.read() ?? 'null') as Read;
-      pieces = { on: on && typeof on.skill === 'string' && typeof on.of === 'string' ? on : null, had: typeof had === 'object' && had ? had : {} };
+      // A piece of a kind that is no longer shown, as the key idea of a first miss was, is passed over.
+      pieces = { on: on && typeof on.skill === 'string' && typeof on.of === 'string' && on.kind === 'example' ? on : null, had: typeof had === 'object' && had ? had : {} };
     } catch { pieces = { on: null, had: {} }; }
     return pieces;
   }
@@ -248,7 +252,7 @@ export function createNextUp(deps: SetDeps, note: Note, reading?: Note): { engin
     const open = learner().openSets.get(log.dev);
     return open?.plan.set === plan.set ? open.done : [];
   };
-  /** The piece that this answer calls for: the first miss of a skill never asked before, or the second in a row in this sitting. */
+  /** The piece that this answer calls for: it is the second miss in a row on its skill in this sitting. */
   function pieceAfter(now: Checked): Piece | null {
     const { skill } = now.pick, had = read().had[skill];
     if (!reading || now.ok || !deps.index.sheets.some(sheet => sheet.skill === skill) || (had !== undefined && Math.abs(clock() - had) < SITTING_MS)) return null;
@@ -259,7 +263,7 @@ export function createNextUp(deps: SetDeps, note: Note, reading?: Note): { engin
       if (answer.skill === skill) before.push(answer);
     }
     const [, one] = before;
-    return !one ? { skill, kind: 'idea' } : !one.ok && clock() - one.t < SITTING_MS ? { skill, kind: 'example' } : null;
+    return one && !one.ok && clock() - one.t < SITTING_MS ? { skill, kind: 'example' } : null;
   }
   /** What follows the answer on screen, found once for it: neither sync nor the clock changes it under the eye. */
   function upcoming(): Coming | null {

@@ -94,9 +94,10 @@ chooses between them.
 you like, in the middle of a question too: it is there when you come back, with
 what you entered. Looking at a question without touching it counts for nothing.
 
-When you miss the first question on a new skill, or miss a skill twice in a row,
-something short to read comes first: its key idea or an example. It asks nothing
-and is not recorded. On the phone **Next** goes on, to a question on that skill.
+When you miss a skill twice in a row, something short to read comes first: an
+example of it, or its key idea where no example fits one screen. It asks nothing
+and is not recorded. A first miss brings nothing: its explanation has just been
+read, and **Read about it** opens the sheet. On the phone **Next** goes on, to a question on that skill.
 On the computer that is **Next question**, and **Skip** goes straight to another
 question. A skill has one such piece in a sitting. Under each
 explanation a line counts today's questions and how many you had right.

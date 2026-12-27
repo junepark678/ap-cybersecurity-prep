@@ -319,7 +319,7 @@ function Fault({ words, action, onAction, other, onOther }: { words: string; act
 function Reading({ name, piece, nextUp, index, pack, moved, onShown }: {
   name: string; piece: Piece; nextUp: NextUp; index: TrainerIndex; pack: (skill: string) => Promise<TrainerPack>; moved: boolean; onShown: (shown: Shown) => void;
 }) {
-  const { skill, kind } = piece, { sheet, failed } = useSheet(index, pack, skill);
+  const { skill } = piece, { sheet, failed } = useSheet(index, pack, skill);
   const early = useEarly(true);
   const page = useRef<HTMLDivElement>(null);
   const goOn = (): Promise<void> | null => early() ? null : nextUp.sets.next();
@@ -328,7 +328,7 @@ function Reading({ name, piece, nextUp, index, pack, moved, onShown }: {
   useLayoutEffect(() => { onShown({ key: name, loaded: false, settled: sheet !== undefined || failed }); }, [sheet !== undefined, failed]);
   useLayoutEffect(() => { window.scrollTo(0, 0); }, []);
   useFinish(page);
-  const owner: Owner = { id: `sheet-${skill}`, skill }, what = sheet && shortest(sheet, kind);
+  const owner: Owner = { id: `sheet-${skill}`, skill }, what = sheet && shortest(sheet);
   const idea = what && 'idea' in what ? what.idea : null, example = what && 'example' in what ? what.example : null;
   return <div ref={page} class={`PhoneDoc${moved && !pulled ? ' PhoneDoc--in' : ''}`}>
     <p class="PhoneDoc__kicker">{nextText.toRead}</p>
