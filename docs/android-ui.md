@@ -190,6 +190,16 @@ for the arrow and a `BackHandler` for the button and the gesture, as
   app was opened anew, which is a Start: the page is Next up's, and that set
   keeps it only while it holds what was entered or an answer that is not
   saved.
+- After the renderer of the web view is gone, crashed or taken by the system
+  for its memory: Wry's client does not answer that, which would end the app,
+  so `EngineClient` stands in front of it (`MainActivity.setContentView`).
+  A web view can do nothing after it, and Tauri makes its one only once, so
+  the app starts again (`MainActivity.engineGone`). On screen it does so at
+  once with the stack it had, handed over in the intent, and says `restored`
+  as above: the same page, with the same question and what was entered. Out
+  of sight the process only ends, and the system brings the app back from its
+  saved state when it is opened. To try it on an emulator:
+  `adb shell su 0 kill -9 <pid of the sandboxed_process>`.
 
 The first frame has content. `Last.keep` writes the `practice` part to the
 app's own storage whenever a snapshot arrives, and the shell reads it before

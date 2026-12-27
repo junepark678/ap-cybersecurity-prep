@@ -71,6 +71,9 @@ private const val KEPT = "shell"
 private const val AT_QUESTION = "opensAtQuestion"
 private const val BEGUN = "begun"
 
+/** The pages as `Navigator.save` wrote them, as the state that the system hands to a window it makes again. */
+fun savedStack(stack: String): Bundle = Bundle().apply { putString(STACK, stack) }
+
 /** Out of sight for longer than this, the app comes back as it starts. */
 private const val AWAY_MS = 30 * 60_000L
 

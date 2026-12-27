@@ -6,6 +6,8 @@ import android.content.res.Configuration
 import android.graphics.Color
 import android.os.Build
 import android.os.Bundle
+import android.os.Process
+import android.os.SystemClock
 import android.view.Choreographer
 import android.view.Gravity
 import android.view.View
@@ -21,6 +23,7 @@ import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.ui.platform.LocalConfiguration
+import androidx.lifecycle.Lifecycle
 import dev.apcyprep.practice.onboarding.LevelPage
 import dev.apcyprep.practice.onboarding.OnboardingPage
 import dev.apcyprep.practice.outside.Entry
@@ -37,15 +40,27 @@ import dev.apcyprep.practice.settings.SettingsPage
 import dev.apcyprep.practice.settings.StarsPage
 import dev.apcyprep.practice.settings.SyncPage
 import dev.apcyprep.practice.settings.showSettingsFixture
+import dev.apcyprep.practice.shell.EngineClient
 import dev.apcyprep.practice.shell.PhoneApp
 import dev.apcyprep.practice.shell.Place
 import dev.apcyprep.practice.shell.Shell
+import dev.apcyprep.practice.shell.savedStack
 import dev.apcyprep.practice.skill.SheetPage
 import dev.apcyprep.practice.skill.SkillPage
 import dev.apcyprep.practice.skills.SkillsPage
 import dev.apcyprep.practice.summary.SummaryPage
 import dev.apcyprep.practice.ui.Appearance
 import dev.apcyprep.practice.ui.lookOf
+
+/** With which pages the app starts again after the renderer of the web view was gone, and when that was said. */
+private const val AGAIN = "again"
+private const val AGAIN_AT = "againAt"
+/** How long such a start is still that one: the system gives the same intent to a window it makes much later. */
+private const val AGAIN_MS = 10_000L
+/** Gone again so soon after such a start, the renderer does not stay up: the app ends, and does not start for ever. */
+private const val AGAIN_LEAST_MS = 30_000L
+/** What the app's own process may still be writing when the renderer is gone is given this long. */
+private const val GONE_MS = 100L
 
 /** The oldest system WebView the page is built for (scripts/build-app.mjs, `chrome111`). */
 private const val MIN_WEBVIEW_MAJOR = 111
@@ -81,6 +96,9 @@ private fun Page(shell: Shell, place: Place) {
 class MainActivity : TauriActivity() {
   private lateinit var shell: Shell
 
+  /** When this window was made to start the app again after the renderer was gone. Null: it was not. */
+  private var againAt: Long? = null
+
   private val dark: Boolean
     get() = Appearance.dark(resources.configuration.uiMode and Configuration.UI_MODE_NIGHT_MASK == Configuration.UI_MODE_NIGHT_YES)
 
@@ -92,9 +110,14 @@ class MainActivity : TauriActivity() {
 
   override fun onCreate(savedInstanceState: Bundle?) {
     bars(dark)
+    // Started again after the renderer was gone: on the pages it showed, as after the system has closed the app.
+    val since = SystemClock.elapsedRealtime() - intent.getLongExtra(AGAIN_AT, Long.MIN_VALUE / 2)
+    val again = if (savedInstanceState == null && since in 0..AGAIN_MS) intent.getStringExtra(AGAIN) else null
+    if (again != null) againAt = SystemClock.elapsedRealtime()
+    val state = savedInstanceState ?: again?.let(::savedStack)
     // Before Tauri starts: it makes the web view as it does, and the shell takes it.
-    shell = Shell(this, savedInstanceState, ::drawn)
-    if (savedInstanceState == null) Entry.of(intent)?.let(shell::enter)
+    shell = Shell(this, state, ::drawn)
+    if (state == null) Entry.of(intent)?.let(shell::enter)
     super.onCreate(savedInstanceState)
     leaveOnBack()
     // An old system WebView would draw nothing, so say why and show no screen that needs it.
@@ -170,8 +193,32 @@ class MainActivity : TauriActivity() {
   }
 
   // Wry hands its web view over through this call. The shell has it already, and puts it where a document shows.
+  // Wry has given it its client by now, which gets one in front of it for a renderer that is gone.
   override fun setContentView(view: View?) {
-    if (view !is WebView) super.setContentView(view)
+    if (view !is WebView) return super.setContentView(view)
+    view.webViewClient = EngineClient(view.webViewClient, ::engineGone)
+  }
+
+  /**
+   * The renderer of the web view is gone, and the engine with it: it crashed, or the system took it for its memory. A
+   * web view can do nothing after that, and Tauri makes its one only once, so the app starts again. On screen it does so
+   * at once, on the pages it showed: the engine puts the set back that was on the question page, with what was
+   * entered, as after the system has closed the app. Out of sight the app only ends, and the system brings it back in
+   * that same way when it is opened.
+   */
+  private fun engineGone() {
+    val pages = shell.nav.save()
+    window.decorView.postDelayed({
+      val started = againAt
+      val stays = started == null || SystemClock.elapsedRealtime() - started > AGAIN_LEAST_MS
+      if (stays && lifecycle.currentState.isAtLeast(Lifecycle.State.STARTED)) {
+        startActivity(
+          Intent(this, MainActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK)
+            .putExtra(AGAIN, pages).putExtra(AGAIN_AT, SystemClock.elapsedRealtime()),
+        )
+      }
+      Process.killProcess(Process.myPid())
+    }, GONE_MS)
   }
 
   override fun onSaveInstanceState(outState: Bundle) {
