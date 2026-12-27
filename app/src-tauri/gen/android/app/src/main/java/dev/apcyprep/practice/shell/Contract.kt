@@ -74,6 +74,8 @@ data class QuestionPart(
   val flagged: Boolean,
   val sheet: Boolean,
   val unsaved: Boolean,
+  /** The page shows a set of its own, and not the question of Next up: it is not led away from. */
+  val own: Boolean = false,
   val count: Count?,
   val trap: String? = null,
   val clock: Clock? = null,

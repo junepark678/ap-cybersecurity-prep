@@ -5,7 +5,7 @@
 import { describe, expect, it, vi } from 'vitest';
 import type { Program } from '../../trainer/types';
 import type { Length } from './contract';
-import { device, eachTest, index, phone, settle, time, type Phone } from './driver';
+import { begun, device, drillOn, eachTest, index, phone, settle, SKILL, time, type Phone } from './driver';
 
 eachTest();
 
@@ -263,5 +263,33 @@ describe('what the card names is what Start opens', () => {
     expect(app.parts.practice!.next).toBeNull();
     expect(await started(walk)).toBeNull();
     expect(app.root.querySelector('.PhoneDoc__stem')).toBeNull();
+  });
+});
+
+describe('a set of its own on the question page', () => {
+  it('is told to the phone, which does not lead away from it after a long time out of sight', async () => {
+    const app = await begun();
+    expect(app.parts.question, 'the question of Next up').toMatchObject({ own: false });
+    app.at('practice');
+    await settle();
+    await drillOn(app, SKILL);
+    expect(app.parts.question, 'a set of a skill\'s page').toMatchObject({ skill: { id: SKILL }, own: true });
+    // Out of sight for an hour, and seen again: the set is still the one on the page.
+    time.now += 60 * 60_000;
+    await settle();
+    expect(app.parts.question).toMatchObject({ skill: { id: SKILL }, own: true });
+    const sheet = index.sheets.find(({ skill }) => index.pools[skill]?.length)!.skill;
+    app.at('practice');
+    await settle();
+    app.at('skill', sheet);
+    app.send({ type: 'focus', skill: sheet, minutes: 15 });
+    app.at('question');
+    await vi.waitFor(() => { expect(app.parts.question).toMatchObject({ skill: { id: sheet }, own: true }); });
+    // Start from Practice gives the page to Next up again.
+    app.at('practice');
+    await settle();
+    app.send({ type: 'start' });
+    app.at('question');
+    await vi.waitFor(() => { expect(app.parts.question).toMatchObject({ own: false }); });
   });
 });

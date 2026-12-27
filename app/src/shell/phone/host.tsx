@@ -225,7 +225,7 @@ export function mountPhone(element: HTMLElement, shell: PhoneShell, open: () => 
     const clock = clockOf(sets, view, timed());
     if (view.phase === 'question' || view.phase === 'checked') return questionPart(known, {
       pick: view.pick, canPass: view.phase === 'question' && !!shown?.loaded, canFlag: !!shown?.loaded,
-      unsaved: view.phase === 'checked' && view.saved === 'failed',
+      unsaved: view.phase === 'checked' && view.saved === 'failed', own: !asksNext(),
       count: view.plan.mode === 'placement' ? { n: view.n, of: Math.max(view.n, placementOf(known, view.plan.program)) } : null,
       trap: trapOf(items?.items, view), clock,
     });
@@ -233,7 +233,7 @@ export function mountPhone(element: HTMLElement, shell: PhoneShell, open: () => 
     const skill = view.phase === 'reading' ? view.skill : view.phase === 'spare' || view.phase === 'timeup' ? view.plan.skills[0] : null;
     if (!skill) return null;
     const sheet = !isFocus(view) && known.index.sheets.some(listed => listed.skill === skill);
-    return { skill: skillRef(known, skill), canPass: false, canFlag: false, flagged: false, sheet, unsaved: false, count: null, trap: null, clock };
+    return { skill: skillRef(known, skill), canPass: false, canFlag: false, flagged: false, sheet, unsaved: false, own: !asksNext(), count: null, trap: null, clock };
   }
 
   /**

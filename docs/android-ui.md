@@ -166,7 +166,9 @@ for the arrow and a `BackHandler` for the button and the gesture, as
   shell keeps that in a preference (`Shell.remember`), since the engine is not
   up when the window is made. It does so on a cold start, and on a return after
   more than 30 minutes out of sight (`Shell.away`, `Shell.returned`), unless
-  something led elsewhere meanwhile or an answer is not saved.
+  something led elsewhere meanwhile or an answer is not saved. A set of its
+  own on the question page (`question.own`: a focus session, a set of a
+  skill's page, the set that finds the level) is not led away from.
 - A length in minutes: Practice.
 - From a shortcut, the widget or the reminder: where that says (#711).
 - After the system has closed the app: the stack as it was (`Shell.save`),

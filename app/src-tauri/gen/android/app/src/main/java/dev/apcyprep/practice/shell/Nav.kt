@@ -196,6 +196,9 @@ class Navigator(saved: String?, private val tell: (Place) -> Int) {
 
   fun save(): String = wire.encodeToString(ListSerializer(Place.serializer()), stack.toList())
 
+  /** Whether that page is open, on top or under another. */
+  fun holds(place: Place): Boolean = place in stack
+
   /** Opens a page over this one, or changes to a tab. A page with a document comes once the document is drawn. */
   fun go(place: Place) {
     if (place == top || awaited != null) return

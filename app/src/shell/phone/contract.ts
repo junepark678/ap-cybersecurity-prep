@@ -67,6 +67,11 @@ export interface QuestionPart {
   sheet: boolean;
   /** The answer on screen is not saved yet, and leaving would lose it. */
   unsaved: boolean;
+  /**
+   * The page shows a set of its own, as a skill's page, a focus session and the set that finds the level begin one, and
+   * not the question of Next up. The phone does not lead away from it after a long time out of sight.
+   */
+  own: boolean;
   /** Which question it is and of how many, in a set that finds the level: it ends by their number. Null in any other. */
   count: { n: number; of: number } | null;
   /** The trap that the wrong answer on screen ran into, where the sheet names it: "Read about it" then opens the sheet there. */

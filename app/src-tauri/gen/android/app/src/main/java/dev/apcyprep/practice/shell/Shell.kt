@@ -158,13 +158,15 @@ class Shell(private val context: Context, saved: Bundle?, private val onDrawn: (
   /**
    * The app is seen again. After a long time away it opens as it does when it starts: at the question, where Next up is
    * the length, with Practice under it. Not where something else has led it meanwhile, as a shortcut or the widget
-   * does (#711), and not over an answer that is not saved.
+   * does (#711), and not over an answer that is not saved. A focus session, a set of a skill's page and the set that
+   * finds the level stay on the question page, or under what is read over it: coming back shows them.
    */
   fun returned() {
     val since = awayAt ?: return
     awayAt = null
     if (SystemClock.elapsedRealtime() - since < awayMs || led || nav.save() != stackThen || bridge.deaf) return
     if (!kept.getBoolean(AT_QUESTION, false) || parts.question?.unsaved == true) return
+    if (parts.question?.own == true && nav.holds(Place.Question)) return
     if (nav.top != Place.Question) nav.open(listOf(Place.Practice, Place.Question))
     // A question that was answered then gives way to the next one.
     send(Intent.Start)
