@@ -239,3 +239,6 @@ adb shell am start -n dev.apcyprep.practice/.MainActivity --ez fixture true --es
 ```
 
 `sync-…` opens Sync, `packs…`, `stars…`, `flags…`, `reset…` and `licences…` their page, any other name Settings.
+
+Their intents against the real engine, in a browser: `app/e2e/trainer-phone-settings.spec.ts` (run as
+`trainer-phone.spec.ts` above). It has copies of that spec's few helpers, since one spec may not import another.
