@@ -20,6 +20,8 @@ import androidx.compose.material3.ButtonGroupDefaults
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
+import androidx.compose.material3.InputChip
+import androidx.compose.material3.InputChipDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.ToggleButton
@@ -32,6 +34,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.onClick
 import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
@@ -50,7 +53,10 @@ import dev.apcyprep.practice.ui.ListRow
 import dev.apcyprep.practice.ui.StrengthMark
 import dev.apcyprep.practice.ui.TabPage
 
-/** Practice: what comes next with its Start, how long, the week, and the programs with what is due. Reads `parts.practice`. */
+/**
+ * Practice: what comes next with its Start, how long, the week, and the programs with what is due, each of which a tap
+ * practises. Reads `parts.practice`.
+ */
 @Composable
 fun PracticePage(shell: Shell) {
   val part = shell.parts.practice
@@ -58,14 +64,21 @@ fun PracticePage(shell: Shell) {
     IconButton(onClick = { shell.nav.go(Place.Settings) }) { Icon(Icons.Settings, stringResource(R.string.settings)) }
   }) { padding ->
     if (part == null) return@TabPage
-    Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(padding).padding(start = 16.dp, end = 16.dp, top = 4.dp, bottom = 24.dp)) {
-      Next(part) {
-        shell.send(Intent.Start)
-        shell.nav.go(Place.Question)
+    Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(padding).padding(top = 4.dp, bottom = 24.dp)) {
+      Column(Modifier.padding(horizontal = 16.dp)) {
+        Next(part) {
+          shell.send(Intent.Start)
+          shell.nav.go(Place.Question)
+        }
+        Lengths(part.length) { shell.send(Intent.Length(it)) }
+        part.choice?.let { Chosen(it) { shell.send(Intent.Practise(null, emptyList())) } }
+        Week(part)
       }
-      Lengths(part.length) { shell.send(Intent.Length(it)) }
-      Week(part)
-      for (program in part.programs) ListRow(program.title, trailing = {
+      // A program's row practises that program: as wide as the window, so that the touch shows from edge to edge.
+      for (program in part.programs) ListRow(program.title, edge = 16.dp, onClick = {
+        shell.send(Intent.StartIn(program.id))
+        shell.nav.go(Place.Question)
+      }, trailing = {
         if (program.due > 0) Text(
           pluralStringResource(R.plurals.due, program.due, program.due),
           style = MaterialTheme.typography.bodyMedium, fontWeight = FontWeight.Medium,
@@ -121,6 +134,18 @@ private fun Lengths(chosen: Int, onChoose: (Int) -> Unit) {
       }
     }
   }
+}
+
+/** What is practised, while that is not everything: one chip, whose cross goes back to everything. */
+@Composable
+private fun Chosen(choice: PracticePart.Choice, onRemove: () -> Unit) {
+  val name = choice.program?.title ?: pluralStringResource(R.plurals.skills_chosen, choice.skills, choice.skills)
+  val remove = stringResource(R.string.practise_everything)
+  InputChip(
+    selected = true, onClick = onRemove, label = { Text(name) },
+    trailingIcon = { Icon(Icons.Close, null, Modifier.size(InputChipDefaults.IconSize)) },
+    modifier = Modifier.padding(top = 4.dp).semantics { onClick(label = remove, action = null) },
+  )
 }
 
 /** The seven days of this week, the only streak there is. Today holds the number of its answers. */

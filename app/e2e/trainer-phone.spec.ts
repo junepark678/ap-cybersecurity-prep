@@ -8,6 +8,7 @@ import type { Intent, Parts, PhonePage, Signal } from '../src/shell/phone/contra
 import { fill } from '../src/text/trainer.ts';
 import { setText } from '../src/text/trainer-set.ts';
 import { sheetText } from '../src/text/trainer-sheets.ts';
+import { skillsText } from '../src/text/trainer-skills.ts';
 
 /**
  * The engine under the phone's native screens (#706), on the built page over the fakes of the app's native bridge and
@@ -206,6 +207,60 @@ test('a second tap that follows the first at once does not check, and Check insi
   expect(await own(page, 'answer')).toHaveLength(before + 1);
 });
 
+test('Check comes beside the words or under them: the words break as before, and the answer under the finger stays there', async ({ page, appUrl }) => {
+  // Narrow, so that some answers take more than one line.
+  await page.setViewportSize({ width: 320, height: 800 });
+  await phone(page, appUrl);
+  await part(page, 'practice');
+  await start(page);
+  await untilChoice(page);
+  const rows = page.locator('.PhoneChoice');
+  const box = (n: number) => rows.nth(n).evaluate(row => {
+    const { top, bottom } = row.getBoundingClientRect(), check = row.querySelector('.PhoneChoice__check:not(.PhoneChoice__check--gone)')?.getBoundingClientRect();
+    return { top, bottom, words: row.querySelector('.PhoneChoice__text')!.getBoundingClientRect().height, check: check ? { top: check.top, bottom: check.bottom, right: check.right } : null };
+  });
+  for (let n = await rows.count() - 1; n >= 0; n--) {
+    const before = await box(n);
+    await rows.nth(n).locator('.PhoneChoice__text').click();
+    // At once, as a second tap would find it.
+    const after = await box(n);
+    expect(after.top, `answer ${n} stays under the finger`).toBe(before.top);
+    expect(after.words, `the words of answer ${n} break as they did`).toBe(before.words);
+    expect(after.check, `answer ${n} holds Check`).not.toBeNull();
+    expect(after.check!.top).toBeGreaterThanOrEqual(after.top);
+    expect(after.check!.bottom).toBeLessThanOrEqual(after.bottom);
+    await page.waitForTimeout(SETTLED);
+    await expect(page.locator('.PhoneChoice__check')).toHaveCount(1);
+  }
+  // The second tap counts anywhere on the row, also on the button.
+  const { top, bottom, check } = await box(0);
+  await page.mouse.click(check!.right - 4, (top + bottom) / 2);
+  await expect(verdict(page)).toBeVisible();
+});
+
+test('a set that is gone on with begins with the question that Practice names', async ({ page, appUrl }) => {
+  await phone(page, appUrl);
+  await part(page, 'practice');
+  // An answer under Next up, then a length in minutes: its set is the open one.
+  await start(page);
+  await answer(page);
+  await send(page, at('practice'));
+  await send(page, { type: 'length', length: 5 });
+  const practice = await part(page, 'practice', practice => practice.length === 5 && practice.open);
+  await start(page);
+  const question = await part(page, 'question', question => question.canPass);
+  expect(question.skill.id, 'the card named what Start opens').toBe(practice.next!.id);
+  await expect(verdict(page)).toHaveCount(0);
+
+  // An answered question of a set in minutes is done with, too.
+  await answer(page);
+  await send(page, at('practice'));
+  const then = await part(page, 'practice', practice => practice.open && practice.today.answers === 2);
+  await start(page);
+  expect((await part(page, 'question', question => question.canPass)).skill.id).toBe(then.next!.id);
+  await expect(verdict(page)).toHaveCount(0);
+});
+
 test('I don’t know and Flag are done for the menu of the page', async ({ page, appUrl }) => {
   await phone(page, appUrl);
   await part(page, 'practice');
@@ -222,7 +277,7 @@ test('I don’t know and Flag are done for the menu of the page', async ({ page,
   await part(page, 'question', question => !question.flagged);
 });
 
-test('a length in minutes starts a set that waits under Practice, and its end leaves the page', async ({ page, appUrl }) => {
+test('a length in minutes starts a set that waits under Practice, and its end says what it came to', async ({ page, appUrl }) => {
   await phone(page, appUrl);
   await part(page, 'practice');
   await send(page, { type: 'length', length: 5 });
@@ -240,16 +295,58 @@ test('a length in minutes starts a set that waits under Practice, and its end le
 
   // The time is judged at an answer: the one that is given after it ran out is the last, and Next ends the set.
   await answer(page);
+  await expect(next(page)).toHaveText(setText.next);
   await next(page).click();
   await expect(verdict(page)).toHaveCount(0);
   await page.clock.fastForward('06:00');
   await answer(page);
-  expect((await told(page)).signals).not.toContainEqual({ type: 'leave' });
+  expect((await told(page)).signals).not.toContainEqual({ type: 'ended' });
+  expect((await told(page)).parts.summary ?? null).toBeNull();
+  await expect(next(page)).toHaveText(skillsText.done);
   await next(page).click();
-  await signalled(page, { type: 'leave' });
+  await signalled(page, { type: 'ended' });
+  expect((await told(page)).signals).not.toContainEqual({ type: 'leave' });
   await expect.poll(() => own(page, 'set_end')).toHaveLength(1);
+  const answers = await own(page, 'answer'), summary = await part(page, 'summary');
+  expect(summary).toMatchObject({ answers: 2, right: answers.filter(({ ok }) => ok).length });
+  expect(summary.skills.map(({ id }) => id)).toEqual([...new Set(answers.map(({ skill }) => skill))]);
+  for (const skill of summary.skills) expect(skill.title).toBeTruthy();
+  // The page of the summary takes the question's place. It stays what it is while Practice is looked at.
+  await send(page, at('summary'));
   await send(page, at('practice'));
   await part(page, 'practice', practice => !practice.open && practice.today.answers === 2);
+  expect((await told(page)).parts.summary).toEqual(summary);
+
+  // Again: another set of the same kind, and the summary is over.
+  await send(page, at('question'));
+  await send(page, { type: 'start' });
+  await expect(asked(page)).toBeVisible();
+  await expect.poll(() => own(page, 'set_start')).toHaveLength(2);
+  await expect.poll(async () => (await told(page)).parts.summary ?? null).toBeNull();
+});
+
+test('a program’s row practises that program, Practice says so, and the cross goes back to everything', async ({ page, appUrl }) => {
+  await phone(page, appUrl);
+  const practice = await part(page, 'practice');
+  expect(practice.choice).toBeNull();
+  expect(practice.programs.map(({ id }) => id), 'the order of the phone').toEqual(['sat-rw', 'sat-math', 'bc', 'cy'].filter(id => practice.programs.some(program => program.id === id)));
+  const program = practice.programs.find(({ id }) => id !== practice.next!.program.id)!;
+  await send(page, at('question'));
+  await send(page, { type: 'start-in', program: program.id });
+  await expect(asked(page)).toBeVisible();
+  const { skill } = await part(page, 'question', question => question.canPass);
+  await send(page, at('practice'));
+  const chosen = await part(page, 'practice', ({ choice }) => choice !== null);
+  expect(chosen.choice).toEqual({ program: { id: program.id, title: program.title }, skills: 0 });
+  expect(chosen.next).toMatchObject({ id: skill.id, program: { id: program.id } });
+  expect(await own(page, 'answer')).toHaveLength(0);
+
+  // The cross of the chip.
+  await send(page, { type: 'practise', program: null, skills: [] });
+  await part(page, 'practice', ({ choice }) => choice === null);
+  // Skills from the grid.
+  await send(page, { type: 'practise', program: null, skills: ['sat-rw-c-01', 'sat-rw-c-03', 'sat-m-a-01'] });
+  expect((await part(page, 'practice', ({ choice }) => choice !== null)).choice).toEqual({ program: null, skills: 3 });
 });
 
 test('a question left open is there when the app is opened again at it', async ({ page, appUrl }) => {
@@ -280,6 +377,23 @@ test('the colours and the edges of the phone reach the document, and change whil
   expect(await look()).toEqual({ dark: false, page: 'rgb(250, 248, 255)', primary: '#4a5c92', under: '24px', scheme: 'light' });
   await send(page, { type: 'look', dark: true, colors: { primary: '#b4c5ff', surface: '#121318' }, insets: { top: 0, right: 0, bottom: 0, left: 0 } });
   expect(await look()).toEqual({ dark: true, page: 'rgb(18, 19, 24)', primary: '#b4c5ff', under: '0px', scheme: 'dark' });
+});
+
+test('the text of a question keeps the gaps between its paragraphs, and the page’s own lines have none', async ({ page, appUrl }) => {
+  await phone(page, appUrl);
+  await part(page, 'practice');
+  const tops = await page.evaluate(() => {
+    const doc = document.createElement('div');
+    doc.className = 'PhoneDoc';
+    doc.innerHTML = '<div class="Blocks"><p>one</p><p>two</p></div><p>a line of the page</p>';
+    document.body.append(doc);
+    const tops = [...doc.querySelectorAll('p')].map(line => parseFloat(getComputedStyle(line).marginTop));
+    doc.remove();
+    return tops;
+  });
+  expect(tops[0]).toBe(0);
+  expect(tops[1]).toBeGreaterThan(0);
+  expect(tops[2]).toBe(0);
 });
 
 test('what is not an intent is turned away', async ({ page, appUrl }) => {
@@ -404,11 +518,14 @@ test('a sheet is a page of its own: steps one by one, further examples, its read
   await expect(asked(page)).toBeVisible();
   expect((await part(page, 'question', question => question.canPass)).skill.id).toBe(CHAIN);
   expect(await own(page, 'set_start')).toEqual([expect.objectContaining({ mode: 'skill', skills: [CHAIN] })]);
-  // Both are answered: the set is over and the phone goes back to the sheet, which offers them no more.
+  // Both are answered: the set is over, also where Next up is on, and its page says what it came to. Back from that is
+  // the sheet, which offers them no more.
   await answerOn(page);
   await answer(page);
   await next(page).click();
-  await signalled(page, { type: 'leave' });
+  await signalled(page, { type: 'ended' });
+  expect(await part(page, 'summary')).toMatchObject({ answers: 2, skills: [expect.objectContaining({ id: CHAIN })] });
+  await send(page, at('summary'));
   await send(page, on('sheet', CHAIN));
   await expect(page.locator('.Sheet__idea')).toBeVisible();
   await expect(button(page, fill(sheetText.answerChecks, { count: 2 }))).toHaveCount(0);
@@ -531,8 +648,17 @@ test('a focus session: the sheet, the quick checks, questions under a clock, and
   await expect(page.getByRole('heading', { name: sheetText.timeUp })).toBeVisible();
   await page.waitForTimeout(SETTLED);
   await button(page, sheetText.stop).click();
-  await signalled(page, { type: 'leave' });
+  await signalled(page, { type: 'ended' });
   await expect.poll(() => own(page, 'set_end')).toEqual([expect.objectContaining({ reason: 'time' })]);
+  expect(await part(page, 'summary')).toMatchObject({ answers: 4, skills: [expect.objectContaining({ id: CHAIN })] });
   await send(page, at('practice'));
   expect((await part(page, 'practice', practice => practice.today.answers === 4)).next).toBeTruthy();
+
+  // Again on the page of what it came to: a session as long as that one, not what Start begins otherwise.
+  await send(page, at('summary'));
+  await send(page, { type: 'start' });
+  await send(page, at('question'));
+  await expect(page.locator('.Sheet__idea')).toBeVisible();
+  await expect.poll(() => own(page, 'set_start')).toEqual([1, 2].map(() => expect.objectContaining({ mode: 'focus', minutes: 15, skills: [CHAIN] })));
+  await expect.poll(async () => (await told(page)).parts.summary ?? null).toBeNull();
 });

@@ -107,21 +107,23 @@ fun SectionTitle(text: String, modifier: Modifier = Modifier) {
 
 /**
  * A row of a list: 56dp with one line, 72dp with two, and at least that with large text. `leading` and `trailing` are a
- * mark, a number or a control. With `onClick` the whole row is the touch area.
+ * mark, a number or a control. With `onClick` the whole row is the touch area. `edge` is the room at both sides inside
+ * that area, for a row as wide as the window. The title has at most so many `lines`.
  */
 @Composable
 fun ListRow(
   title: String, modifier: Modifier = Modifier, support: String? = null, onClick: (() -> Unit)? = null,
   leading: (@Composable RowScope.() -> Unit)? = null, trailing: (@Composable RowScope.() -> Unit)? = null,
+  edge: Dp = 0.dp, lines: Int = 2,
 ) {
   Row(
     modifier.fillMaxWidth().then(if (onClick != null) Modifier.clickable(onClick = onClick) else Modifier)
-      .heightIn(min = if (support == null) 56.dp else 72.dp).padding(vertical = 8.dp),
+      .heightIn(min = if (support == null) 56.dp else 72.dp).padding(horizontal = edge, vertical = 8.dp),
     verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(16.dp),
   ) {
     leading?.invoke(this)
     Column(Modifier.weight(1f)) {
-      Text(title, style = MaterialTheme.typography.bodyLarge, maxLines = 2, overflow = TextOverflow.Ellipsis)
+      Text(title, style = MaterialTheme.typography.bodyLarge, maxLines = lines, overflow = TextOverflow.Ellipsis)
       if (support != null) Text(support, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
     }
     trailing?.invoke(this)

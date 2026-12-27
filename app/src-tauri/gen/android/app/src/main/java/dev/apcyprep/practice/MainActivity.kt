@@ -29,6 +29,7 @@ import dev.apcyprep.practice.shell.Shell
 import dev.apcyprep.practice.skill.SheetPage
 import dev.apcyprep.practice.skill.SkillPage
 import dev.apcyprep.practice.skills.SkillsPage
+import dev.apcyprep.practice.summary.SummaryPage
 import dev.apcyprep.practice.ui.lookOf
 
 /** The oldest system WebView the page is built for (scripts/build-app.mjs, `chrome111`). */
@@ -42,6 +43,7 @@ private fun Page(shell: Shell, place: Place) {
     Place.Skills -> SkillsPage(shell)
     Place.Progress -> ProgressPage(shell)
     Place.Question -> QuestionPage(shell)
+    Place.Summary -> SummaryPage(shell)
     is Place.Skill -> SkillPage(shell, place)
     is Place.Sheet -> SheetPage(shell, place)
     Place.Settings -> SettingsPage(shell)

@@ -74,17 +74,18 @@ private fun TabBar(shell: Shell, at: Place) {
 /**
  * A page that shows a document: a top bar with Back, and under it the web view down to the bottom of the window. The
  * document is what the engine draws for this place (docs/android-ui.md). Nothing else is fixed, and nothing native lies
- * over the document.
+ * over the document. `onBack` is the arrow of the bar, for a page that asks before it is left: it takes the system's
+ * Back with a `BackHandler` of its own.
  */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun DocumentPage(shell: Shell, title: String, actions: @Composable RowScope.() -> Unit = {}) {
+fun DocumentPage(shell: Shell, title: String, onBack: () -> Unit = { shell.nav.back() }, actions: @Composable RowScope.() -> Unit = {}) {
   val colours = MaterialTheme.colorScheme
   val bar by animateColorAsState(if (shell.documentScrolled) colours.surfaceContainer else colours.surface, label = "bar")
   Column(Modifier.fillMaxSize()) {
     TopAppBar(
       title = { BarTitle(title) },
-      navigationIcon = { IconButton(onClick = { shell.nav.back() }) { Icon(Icons.Back, stringResource(R.string.back)) } },
+      navigationIcon = { IconButton(onClick = onBack) { Icon(Icons.Back, stringResource(R.string.back)) } },
       actions = actions,
       colors = TopAppBarDefaults.topAppBarColors(containerColor = bar),
     )

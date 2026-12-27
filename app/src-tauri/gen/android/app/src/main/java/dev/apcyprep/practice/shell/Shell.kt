@@ -165,6 +165,7 @@ class Shell(private val context: Context, saved: Bundle?, private val onDrawn: (
       is Signal.Haptic -> haptic(signal.kind)
       Signal.Drawn -> onDrawn()
       Signal.Leave -> if (nav.top.document) nav.back()
+      Signal.Ended -> if (nav.top == Place.Question) nav.replace(Place.Summary)
       is Signal.Open -> if (signal.page == Place.Question.page) nav.go(Place.Question)
       is Signal.Fault -> scope.launch {
         val words = context.getString(when (signal.kind) { "open" -> R.string.open_failed; "save" -> R.string.save_failed; else -> R.string.start_failed })
