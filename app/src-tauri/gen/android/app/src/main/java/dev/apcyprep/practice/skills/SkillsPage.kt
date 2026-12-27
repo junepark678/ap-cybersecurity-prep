@@ -22,7 +22,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.statusBarsPadding
+import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.foundation.lazy.grid.GridItemSpan
@@ -214,7 +214,7 @@ private fun Bar(count: Int, selecting: Boolean, raised: Boolean, query: String, 
   val comes = MaterialTheme.motionScheme.defaultEffectsSpec<Float>()
   val goes = MaterialTheme.motionScheme.fastEffectsSpec<Float>()
   Surface(color = fill) {
-    AnimatedContent(selecting, Modifier.statusBarsPadding(), label = "bar", transitionSpec = { fadeIn(comes) togetherWith fadeOut(goes) }) { select ->
+    AnimatedContent(selecting, Modifier.windowInsetsPadding(TopAppBarDefaults.windowInsets), label = "bar", transitionSpec = { fadeIn(comes) togetherWith fadeOut(goes) }) { select ->
       if (select) {
         // The number stays what it was while the bar goes away.
         var shown by remember { mutableStateOf(count) }
