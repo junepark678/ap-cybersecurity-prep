@@ -58,7 +58,7 @@ function Drawn({ piece }: { piece: Piece }) {
 
 /** One line. An older one gives its pieces to be written again. */
 function Row({ line, n, live, onPiece }: { line: Line; n: number; live: boolean; onPiece: (piece: Line) => void }) {
-  const { pieces, inside } = useMemo(() => read(line, live), [line, live]);
+  const { pieces, inside } = useMemo(() => read(line), [line]);
   const box = useRef<HTMLDivElement>(null), mark = useRef<HTMLSpanElement>(null);
   const pointerTook = useRef(false);
   // Inside something raised or lowered the caret stands where the next key goes: the renderer left a space of no width there.

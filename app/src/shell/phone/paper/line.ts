@@ -17,6 +17,11 @@ export const UP = '^', DOWN = '_', OUT = '›';
 export const OVER = '/', ROOT = '√';
 /** Keeps two things apart that would read as one: `2` and `1/x`. It is not drawn. */
 export const APART = ' ';
+/**
+ * Around what a slot of a fraction, a root or a raised place holds, once the caret was put into it (`mend.ts`): it says
+ * where the slot ends, so that anything can be written there. Drawn only where the slot is gone.
+ */
+export const OPEN = '⟮', SHUT = '⟯';
 /** A slash that stays a slash. */
 export const SLASH = '∕';
 export const PRIME = '′';
@@ -29,7 +34,7 @@ const PUNCT = new Set([',', ';', '…', '⋯']);
 const SIGNS = new Set(['+', '−', '±', '∓']);
 /** Whether its bounds stand under and over it. */
 const LARGE: Readonly<Record<string, boolean>> = { '∫': false, '∑': true, '∏': true };
-const FENCES: Readonly<Record<string, string>> = { '(': ')', '[': ']', '⟨': '⟩', '{': '}', '⌊': '⌋', '⌈': '⌉' };
+const FENCES: Readonly<Record<string, string>> = { '(': ')', '[': ']', '⟨': '⟩', '{': '}', '⌊': '⌋', '⌈': '⌉', [OPEN]: SHUT };
 const CLOSERS = new Set(Object.values(FENCES));
 const BAR = '|';
 const UNDER = new Set(['lim', 'max', 'min']);
@@ -68,8 +73,29 @@ export interface Inside {
   readonly from: number;
 }
 
+/** A place in a line that holds part of it: over and under the line of a fraction, under a root, raised, lowered. */
+export interface Slot {
+  readonly kind: 'top' | 'low' | 'under' | 'raised' | 'lowered';
+  /** The tokens it holds: `from` to `to`, where the mark that ends it stands or would stand. */
+  readonly from: number;
+  readonly to: number;
+  /** A bound, which holds anything up to its end. */
+  readonly bound: boolean;
+  /** It is one group in parentheses: they are not drawn, and say where it ends. */
+  readonly grouped: boolean;
+  /** `OUT` ends it. */
+  readonly ended: boolean;
+  /** A lower bound of something that takes an upper one too. */
+  readonly more: boolean;
+}
+/** Where what is drawn came from: the tokens of a letter, a number, a sign; both of a pair of parentheses. */
+export type Origin = readonly [from: number, to: number];
 export interface Reading {
   readonly pieces: readonly Piece[];
+  readonly slots: readonly Slot[];
+  readonly origins: ReadonlyMap<MathNode, Origin>;
+  /** The same for the parentheses that are drawn with what is between them: where they stand, -1 for one that is not there. */
+  readonly fences: ReadonlyMap<MathNode, Origin>;
   /** Innermost first. */
   readonly inside: readonly Inside[];
 }
@@ -78,20 +104,33 @@ interface Item { node: MathNode | null; ink?: Ink; from: number; to: number; kin
 type Base = 'e' | 'bound' | 'under' | 'other';
 interface Atom { node: MathNode; to: number; base: Base; /** What its parentheses hold, where they can be left out. */ group?: MathNode; kind: Item['kind'] }
 
-const gap: MathNode = { t: 'mi', text: GAP };
-/** Where the next key goes, inside something raised or lowered: a space of no width, which the page finds and marks. */
-export const CARET: MathNode = { t: 'space', em: 0 };
 const row = (nodes: readonly MathNode[]): MathNode => nodes.length === 1 ? nodes[0] : { t: 'row', items: [...nodes] };
 const role = (sign: string): 'rel' | 'bin' | 'punct' | 'ord' => RELATIONS.has(sign) ? 'rel' : BINARY.has(sign) ? 'bin' : PUNCT.has(sign) ? 'punct' : 'ord';
 
 /**
  * Reads a line as it is written by hand. Nothing in it is ever wrong: a fraction with nothing under it has a gap
- * there, a parenthesis that is not closed stays open, and a sign with nothing around it stands alone. With `caret`
- * the end of the line is marked where it lies inside something raised or lowered.
+ * there, a parenthesis that is not closed stays open, and a sign with nothing around it stands alone.
  */
-export function read(line: Line, caret = false): Reading {
+export function read(line: Line): Reading {
   const n = line.length;
   const inside: Inside[] = [];
+  const slots: Slot[] = [];
+  const origins = new Map<MathNode, Origin>(), fences = new Map<MathNode, Origin>();
+  /** A letter, a number or a sign with where it came from. */
+  const leaf = (node: MathNode, from: number, to = from + 1): MathNode => { origins.set(node, [from, to]); return node; };
+  /** An empty place, before the token at `at`. */
+  const gap = (at: number): MathNode => leaf({ t: 'mi', text: GAP }, at, at);
+  /** One group in parentheses is all of the slot. */
+  const whole = (from: number, to: number): boolean => {
+    const close = FENCES[text(from) ?? ''];
+    if ((text(from) !== '(' && text(from) !== OPEN) || line[to - 1] !== close) return false;
+    let depth = 0;
+    for (let at = from; at < to; at += 1) {
+      if (line[at] === line[from]) depth += 1; else if (line[at] === close && (depth -= 1) === 0) return at === to - 1;
+    }
+    return false;
+  };
+  const slot = (kind: Slot['kind'], from: number, to: number, more: Partial<Slot> = {}): void => { slots.push({ kind, from, to, bound: false, ended: false, more: false, grouped: whole(from, to), ...more }); };
   const text = (at: number): string | null => { const token = line[at]; return typeof token === 'string' ? token : null; };
   /** Something can begin here that a fraction, a root or an exponent takes. */
   const begins = (at: number, stop: (token: string) => boolean): boolean => {
@@ -121,14 +160,14 @@ export function read(line: Line, caret = false): Reading {
       if (isOperator(token)) {
         // A minus after ink: nobody can tell whether the finger wrote a letter or a relation, so it is set as a sign, close to what follows.
         const sign = SIGNS.has(token) && (!last || last.kind === 'operator' || last.kind === 'sign' || last.kind === 'large' || last.kind === 'apart' || (last.kind === 'ink' && token === '−'));
-        const node: MathNode = { t: 'mo', text: token === SLASH ? '/' : token, role: role(token) };
+        const node = leaf({ t: 'mo', text: token === SLASH ? '/' : token, role: role(token) }, at);
         // Alone in a row, a sign is set close to what it signs.
         items.push({ node: sign ? { t: 'row', items: [node] } : node, from: at, to: at += 1, kind: sign ? 'sign' : 'operator' });
         continue;
       }
       if (token === OVER) {
         const top: Item[] = [];
-        while (items.length && items[items.length - 1].kind === 'operand') top.unshift(items.pop()!);
+        while (items.length && items[items.length - 1].kind === 'operand' && !(top.length && line[at - 1] === SHUT)) top.unshift(items.pop()!);
         const own = differential(top);
         let low: { node: MathNode; to: number } | null = begins(at + 1, stop) ? power(at + 1, stop, true) : null;
         // dy/dx: the d and its letter are one piece, under the line and over it. What stands before them is beside the fraction.
@@ -140,14 +179,17 @@ export function read(line: Line, caret = false): Reading {
           items.push(...top.splice(0, top.length - own));
         }
         const only = top.length === 1 ? top[0].node : null;
-        const above = only?.t === 'fenced' && only.open === '(' && only.close === ')' ? only.body : top.length ? row(top.map(item => item.node!)) : gap;
-        items.push({ node: { t: 'frac', num: above, den: low?.node ?? gap }, from: top[0]?.from ?? at, to: at = low?.to ?? at + 1, kind: 'operand' });
+        const above = only?.t === 'fenced' && only.open === '(' && only.close === ')' ? only.body : top.length ? row(top.map(item => item.node!)) : gap(at);
+        const from = top[0]?.from ?? at, to = low?.to ?? at + 1;
+        slot('top', from, at);
+        slot('low', at + 1, to);
+        items.push({ node: { t: 'frac', num: above, den: low?.node ?? gap(at + 1) }, from, to: at = to, kind: 'operand' });
         continue;
       }
       if (CLOSERS.has(token) || token === UP || token === DOWN || token === PRIME || POSTFIX.has(token)) {
         // With nothing to close, to raise or to mark: as it stands.
-        const shown = token === UP || token === DOWN ? scripted(gap, at, stop) : null;
-        items.push({ node: shown?.node ?? { t: 'mo', text: token, role: CLOSERS.has(token) ? 'fence' : 'ord' }, from: at, to: at = shown?.to ?? at + 1, kind: 'operand' });
+        const shown = token === UP || token === DOWN ? scripted(gap(at), at, stop) : null;
+        items.push({ node: shown?.node ?? leaf({ t: 'mo', text: token === SHUT ? ')' : token, role: CLOSERS.has(token) ? 'fence' : 'ord' }, at), from: at, to: at = shown?.to ?? at + 1, kind: 'operand' });
         continue;
       }
       const found = power(at, stop, false);
@@ -167,7 +209,7 @@ export function read(line: Line, caret = false): Reading {
       to = held.to;
     } else {
       const sign = text(to);
-      if (sign !== null && SIGNS.has(sign)) { nodes.push({ t: 'mo', text: sign, role: 'bin' }); to += 1; }
+      if (sign !== null && SIGNS.has(sign)) { nodes.push(leaf({ t: 'mo', text: sign, role: 'bin' }, to)); to += 1; }
       // After e everything up to the next sign is raised; after another base, one number, letter or group is.
       // A function is raised where it comes first, `e^(sin x)`, and stands beside the power after something.
       const held: Atom[] = [];
@@ -184,27 +226,27 @@ export function read(line: Line, caret = false): Reading {
     }
     const closed = line[to] === OUT;
     const open = !closed && to === n;
+    slot(way, at + 1, to, { bound: base === 'bound' || base === 'under', ended: closed, more: base === 'bound' && way === 'lowered' });
     if (open) {
-      if (caret && inside.every(({ way }) => way === 'under')) nodes.push(CARET);
       inside.push({ way, empty: to === at + 1, bound: base === 'bound' || base === 'under', more: base === 'bound' && way === 'lowered', from: at });
     }
-    return { node: nodes.length ? row(nodes) : gap, to: closed ? to + 1 : to };
+    return { node: nodes.length ? row(nodes) : gap(at + 1), to: closed ? to + 1 : to };
   }
 
   /** `node` with what is raised and lowered from `at` on. */
   function scripted(node: MathNode, at: number, stop: (token: string) => boolean, base: Base = 'other'): { node: MathNode; to: number; marked: boolean } {
-    let sub: MathNode | undefined, sup: MathNode | undefined, primes = 0, marked = false;
+    let sub: MathNode | undefined, sup: MathNode | undefined, primes: number[] = [], marked = false;
     const done = (): MathNode => {
-      const marks: MathNode[] = Array.from({ length: primes }, () => ({ t: 'mo', text: PRIME, role: 'ord' }));
+      const marks = primes.map(from => leaf({ t: 'mo', text: PRIME, role: 'ord' }, from));
       const raised = marks.length ? row([...marks, ...(sup ? [sup] : [])]) : sup;
       return sub || raised ? { t: 'scripts', base: node, ...(sub ? { sub } : {}), ...(raised ? { sup: raised } : {}) } : node;
     };
     for (;;) {
       const token = line[at];
-      if (token === PRIME && !sup) { primes += 1; at += 1; marked = true; continue; }
+      if (token === PRIME && !sup) { primes.push(at); at += 1; marked = true; continue; }
       if (token !== UP && token !== DOWN) break;
       // A second one is of the whole.
-      if (token === UP ? sup : sub) { node = done(); sub = sup = undefined; primes = 0; base = 'other'; }
+      if (token === UP ? sup : sub) { node = done(); sub = sup = undefined; primes = []; base = 'other'; }
       const held = scope(at, base, stop);
       if (token === UP) sup = held.node; else sub = held.node;
       at = held.to;
@@ -218,24 +260,29 @@ export function read(line: Line, caret = false): Reading {
     if (DIGIT.test(token)) {
       let to = at;
       while (to < n && isDigit(line[to])) to += 1;
-      return { node: { t: 'mn', text: line.slice(at, to).join('') }, to, base: 'other', kind: 'operand' };
+      return { node: leaf({ t: 'mn', text: line.slice(at, to).join('') }, at, to), to, base: 'other', kind: 'operand' };
     }
     const close = FENCES[token];
     if (close) {
       const held = sequence(at + 1, inner => inner === close);
       const closed = line[held.to] === close;
-      const inner = row(held.items.flatMap(item => item.node ? [item.node] : []));
-      return { node: { t: 'fenced', open: token, close: closed ? close : '', body: inner }, to: closed ? held.to + 1 : held.to, base: 'other', kind: 'operand', ...(closed && token === '(' ? { group: inner } : {}) };
+      const plain = token === '(' || token === OPEN;
+      const inner = held.items.length || !plain ? row(held.items.flatMap(item => item.node ? [item.node] : [])) : gap(at + 1);
+      const node: MathNode = { t: 'fenced', open: plain ? '(' : token, close: !closed ? '' : plain ? ')' : close, body: held.items.length ? inner : row([]) };
+      fences.set(node, [at, closed ? held.to : -1]);
+      return { node, to: closed ? held.to + 1 : held.to, base: 'other', kind: 'operand', ...(closed && plain ? { group: inner } : {}) };
     }
     if (token === BAR) {
       // A bar with bounds is where something is taken between them; two bars hold what is between.
-      if (line[at + 1] === UP || line[at + 1] === DOWN) return { node: { t: 'mo', text: BAR, role: 'ord' }, to: at + 1, base: 'bound', kind: 'operand' };
+      if (line[at + 1] === UP || line[at + 1] === DOWN) return { node: leaf({ t: 'mo', text: BAR, role: 'ord' }, at), to: at + 1, base: 'bound', kind: 'operand' };
       const held = sequence(at + 1, inner => inner === BAR);
       const closed = line[held.to] === BAR;
-      return { node: { t: 'fenced', open: BAR, close: closed ? BAR : '', body: row(held.items.flatMap(item => item.node ? [item.node] : [])) }, to: closed ? held.to + 1 : held.to, base: 'other', kind: 'operand' };
+      const node: MathNode = { t: 'fenced', open: BAR, close: closed ? BAR : '', body: row(held.items.flatMap(item => item.node ? [item.node] : [])) };
+      fences.set(node, [at, closed ? held.to : -1]);
+      return { node, to: closed ? held.to + 1 : held.to, base: 'other', kind: 'operand' };
     }
     if (token === ROOT) {
-      const grouped = line[at + 1] === '(';
+      const grouped = line[at + 1] === '(' || line[at + 1] === OPEN;
       const held: Atom[] = [];
       let to = at + 1;
       // As under the line of a fraction, a group says where it ends. Without one all that is multiplied stands under the
@@ -246,13 +293,14 @@ export function read(line: Line, caret = false): Reading {
         to = held[held.length - 1].to;
       }
       const closed = !grouped && held.length > 0 && line[to] === OUT;
+      slot('under', at + 1, to, { ended: closed });
       if (!grouped && held.length && !closed && to === n) inside.push({ way: 'under', empty: false, bound: false, more: false, from: at });
-      return { node: { t: 'sqrt', body: held.length ? row(held.map(found => found.node)) : gap }, to: closed ? to + 1 : to, base: 'other', kind: 'operand' };
+      return { node: { t: 'sqrt', body: held.length ? row(held.map(found => found.node)) : gap(at + 1) }, to: closed ? to + 1 : to, base: 'other', kind: 'operand' };
     }
-    if (token in LARGE) return { node: { t: 'mo', text: token, role: 'large', limits: LARGE[token] }, to: at + 1, base: 'bound', kind: 'large' };
+    if (token in LARGE) return { node: leaf({ t: 'mo', text: token, role: 'large', limits: LARGE[token] }, at), to: at + 1, base: 'bound', kind: 'large' };
     // A limit is not part of the top of a fraction that follows it, as an integral is not.
-    if (WORD.test(token)) return { node: { t: 'fn', name: token, limits: UNDER.has(token) }, to: at + 1, base: UNDER.has(token) ? 'under' : 'other', kind: UNDER.has(token) ? 'large' : 'operand' };
-    return { node: { t: 'mi', text: token }, to: at + 1, base: token === 'e' ? 'e' : 'other', kind: 'operand' };
+    if (WORD.test(token)) return { node: leaf({ t: 'fn', name: token, limits: UNDER.has(token) }, at), to: at + 1, base: UNDER.has(token) ? 'under' : 'other', kind: UNDER.has(token) ? 'large' : 'operand' };
+    return { node: leaf({ t: 'mi', text: token }, at), to: at + 1, base: token === 'e' ? 'e' : 'other', kind: 'operand' };
   }
 
   /** One thing with all that is raised, lowered and marked on it. `bare`: its parentheses are left out where nothing is on them. */
@@ -262,7 +310,7 @@ export function read(line: Line, caret = false): Reading {
     // What follows the marks on a large sign is still its own.
     let to = held.to;
     while (text(to) !== null && POSTFIX.has(text(to)!)) to += 1;
-    const after: MathNode[] = line.slice(held.to, to).map(sign => ({ t: 'mo', text: sign as string, role: 'ord' }));
+    const after: MathNode[] = line.slice(held.to, to).map((sign, k) => leaf({ t: 'mo', text: sign as string, role: 'ord' }, held.to + k));
     const group = held.marked || after.length ? undefined : found.group;
     const node = bare && group ? group : held.node;
     return { node: after.length ? row([node, ...after]) : node, to, base: found.base, kind: found.kind, ...(group ? { group } : {}) };
@@ -277,12 +325,12 @@ export function read(line: Line, caret = false): Reading {
     pieces.push({ node: item.node, ...(item.ink ? { ink: item.ink } : {}), from: from ?? item.from, to: item.to, operator: item.kind === 'operator' });
     from = null;
   }
-  return { pieces, inside };
+  return { pieces, slots, origins, fences, inside };
 }
 
 // ---- Writing ----------------------------------------------------------------------------------------------------------
 
-const last = (line: Line): Token | undefined => line[line.length - 1];
+export const last = (line: Line): Token | undefined => line[line.length - 1];
 
 /** Where the exponent of an e that ends the line begins, while it holds nothing but a minus. -1 where there is none. */
 function unraised(line: Line): number {
@@ -406,19 +454,20 @@ function tall(node: MathNode): boolean {
 }
 /**
  * A formula as the paper draws it. Parentheses around what is a letter high are a letter high and stand close to
- * it, as the question's do; around a fraction they grow with it.
+ * it, as the question's do; around a fraction they grow with it. `moved` hears of what it made anew, and from what.
  */
-export function drawn(node: MathNode): MathNode {
+export function drawn(node: MathNode, moved?: (made: MathNode, from: MathNode, side?: 'open' | 'close') => void): MathNode {
+  const inner = (part: MathNode): MathNode => drawn(part, moved);
   switch (node.t) {
-    case 'row': return { ...node, items: node.items.map(drawn) };
-    case 'frac': return { ...node, num: drawn(node.num), den: drawn(node.den) };
-    case 'sqrt': return { ...node, body: drawn(node.body) };
-    case 'scripts': return { ...node, base: drawn(node.base), ...(node.sub ? { sub: drawn(node.sub) } : {}), ...(node.sup ? { sup: drawn(node.sup) } : {}) };
+    case 'row': return { ...node, items: node.items.map(inner) };
+    case 'frac': return { ...node, num: inner(node.num), den: inner(node.den) };
+    case 'sqrt': return { ...node, body: inner(node.body) };
+    case 'scripts': return { ...node, base: inner(node.base), ...(node.sub ? { sub: inner(node.sub) } : {}), ...(node.sup ? { sup: inner(node.sup) } : {}) };
     case 'fenced': {
-      const body = drawn(node.body);
-      if (tall(body)) return { ...node, body };
-      const fence = (text: string): MathNode[] => text ? [{ t: 'mo', text, role: 'fence' }] : [];
-      return { t: 'row', items: [...fence(node.open), ...(body.t === 'row' ? body.items : [body]), ...fence(node.close)] };
+      const body = inner(node.body);
+      if (tall(body)) { const made: MathNode = { ...node, body }; moved?.(made, node); return made; }
+      const fence = (text: string, side: 'open' | 'close'): MathNode[] => { if (!text) return []; const made: MathNode = { t: 'mo', text, role: 'fence' }; moved?.(made, node, side); return [made]; };
+      return { t: 'row', items: [...fence(node.open, 'open'), ...(body.t === 'row' ? body.items : [body]), ...fence(node.close, 'close')] };
     }
     default: return node;
   }
