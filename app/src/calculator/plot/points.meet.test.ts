@@ -269,6 +269,16 @@ describe('functions that take long: an integral, a derivative (M3 and M8)', () =
     expect(of(result, 'minimum')[0]).toMatchObject({ xText: '0', yText: '-3' });
   });
 
+  it('meets a relation, whichever of the two comes first', () => {
+    // x^2/2 meets the circle of radius 6 where x^2 = sqrt(148) - 2.
+    const x = Math.sqrt(Math.sqrt(148) - 2);
+    for (const rows of [['x^2+y^2=36', 'integral(t, 0, x)'], ['integral(t, 0, x)', 'x^2+y^2=36']]) {
+      const points = meets(run(rows));
+      expect(places(points).map(([px, py]) => [+px!.toFixed(4), +py!.toFixed(4)])).toEqual([[+(-x).toFixed(4), +(x * x / 2).toFixed(4)], [+x.toFixed(4), +(x * x / 2).toFixed(4)]]);
+      for (const point of points) expect(Math.abs(Math.abs(point.x) - x)).toBeLessThanOrEqual(point.xError);
+    }
+  });
+
   it('a curve that still grows has no points and no note', () => {
     const compiled = compileAll([{ id: 'r1', text: 'integral(sin(t), 0, x)' }], 'radians');
     const spec = { view: VIEW, columns: 720, height: 420 };

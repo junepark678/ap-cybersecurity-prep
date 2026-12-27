@@ -63,8 +63,8 @@ export const POINTS = {
   maxExtrema: 32,
   /** The steps of a job are `LIMITS.pointsJobSteps`, or with more tasks than this (eight rows and their pairs), as many for each. */
   sharedTasks: 36,
-  /** The steps of one task with a function that takes long in it (`drawn`): its own, not the job's. */
-  longSteps: 2_000_000,
+  /** The steps of one task with a function that takes long in it (`drawn`): not the job's. All such tasks of a job have three times this. */
+  longSteps: 1_000_000,
   /** Noise is never taken as less than this many rounding errors (2^-52) of the values near the point. */
   noiseEpsilons: SAMPLING.touchEpsilons,
   /** What a quadratic fit through seven nearby values leaves over, times this, is the rounding noise. */
@@ -312,6 +312,7 @@ export function* pointsJob(
   });
 
   let tasks = jobs.length;
+  let longLeft = 3 * POINTS.longSteps;
   let left = Math.max(LIMITS.pointsJobSteps, Math.ceil(LIMITS.pointsJobSteps / POINTS.sharedTasks) * tasks);
   const order = new Map(entries.map((entry, index) => [entry.id, index]));
   // By x as printed, so points the check cannot tell apart along x (a minimum at 0 and a root at 0) keep one order at every
@@ -326,9 +327,9 @@ export function* pointsJob(
   for (const [a, b] of jobs) {
     // A function that takes long has steps of its own, as its drawing has: the other rows have none the less for it.
     const long = !!(a.whole || b?.whole);
-    const budget: Budget = { remaining: long ? POINTS.longSteps : Math.min(LIMITS.plotFunctionSteps, Math.floor(left / Math.max(1, tasks))) };
+    const budget: Budget = { remaining: long ? Math.min(POINTS.longSteps, longLeft) : Math.min(LIMITS.plotFunctionSteps, Math.floor(left / Math.max(1, tasks))) };
     tasks -= 1;
-    const granted = long ? 0 : budget.remaining;
+    const granted = budget.remaining;
     const found: Found = { points: [], notes: [] };
     const ids = b ? [a.id, b.id] : [a.id];
     try {
@@ -345,7 +346,8 @@ export function* pointsJob(
       if (!(error instanceof Exhausted)) throw error;
       found.notes.push({ kind: 'unfinished', ids });
     }
-    if (!long) left -= granted - Math.max(0, budget.remaining);
+    const spent = granted - Math.max(0, budget.remaining);
+    if (long) longLeft -= spent; else left -= spent;
     points.push(...found.points);
     notes.push(...found.notes);
     options.each?.(result());
@@ -412,8 +414,8 @@ function* settle(a: Drawn, b: Drawn | null, context: Context, budget: Budget, fo
   const points = found.points.splice(0);
   const along = function* (x: number): Generator<void, number | undefined> {
     // Against a relation there is no slope to take: the point is then known to a column.
-    if (b && !b.fn) return undefined;
-    const p = yield* valueOf(a.fn!, x, budget), q = b ? yield* valueOf(b.fn!, x, budget) : 0;
+    if (!a.fn || (b && !b.fn)) return undefined;
+    const p = yield* valueOf(a.fn, x, budget), q = b ? yield* valueOf(b.fn!, x, budget) : 0;
     return p === undefined || q === undefined ? undefined : p - q;
   };
   for (const point of points) {
@@ -425,7 +427,8 @@ function* settle(a: Drawn, b: Drawn | null, context: Context, budget: Budget, fo
       let most = 0;
       for (const piece of row.curve!.segments) for (let at = 1; at < piece.length; at += 2) most = Math.max(most, Math.abs(piece[at]!));
       off += Math.max(Math.abs(whole - pieced), most * 2 ** -50);
-      if (row === a && !point.kinds.includes('root')) y = whole;
+      // The y of a meeting point is the first function's.
+      if (row === (a.fn ? a : b) && !point.kinds.includes('root')) y = whole;
     }
     if (!known) continue;
     const root = point.kinds.includes('root');
