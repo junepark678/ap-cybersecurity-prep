@@ -81,6 +81,7 @@ import dev.apcyprep.practice.ui.lookOf
 import java.time.LocalDate
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.MainScope
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import kotlin.math.abs
 import kotlin.math.roundToInt
@@ -103,6 +104,9 @@ private const val AWAY_MS = 30 * 60_000L
 
 /** The longest a page with a document waits for it. Then it comes without, and the document a moment later. */
 private const val DOCUMENT_MS = 250L
+
+/** How often the document is measured while a snackbar is there. */
+private const val ROOM_MS = 200L
 
 /**
  * Where what the document holds ends, in pixels from the top of the web view: the end of its page without the room
@@ -515,8 +519,16 @@ fun PhoneApp(shell: Shell, dark: Boolean, page: @Composable (Place) -> Unit) {
         val active = owner != null && to == null
         val ime = WindowInsets.ime.getBottom(density)
         val begins = shell.topOf(owner)
-        // A snackbar has the bottom of the window to itself while it is there.
-        LaunchedEffect(told, active, ime, below) { shell.makeRoom(if (active && told > 0) told + maxOf(ime, below) else 0) }
+        // A snackbar has the bottom of the window to itself while it is there. What the document holds can grow or be
+        // scrolled meanwhile, so it is measured again and again.
+        LaunchedEffect(told, active, ime, below) {
+          val strip = if (active && told > 0) told + maxOf(ime, below) else 0
+          shell.makeRoom(strip)
+          while (strip > 0) {
+            delay(ROOM_MS)
+            shell.makeRoom(strip)
+          }
+        }
         val lift by animateIntAsState(shell.documentLift, MaterialTheme.motionScheme.defaultSpatialSpec(), label = "lift")
         AndroidView(
           factory = { web },
