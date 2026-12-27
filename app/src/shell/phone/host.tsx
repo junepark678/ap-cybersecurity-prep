@@ -32,6 +32,15 @@ const OPEN_MS = 1000;
 const USUAL_MINUTES = 5;
 
 interface At { page: PhonePage; skill: string | null; serial: number; trap?: string | null }
+/**
+ * Kept on this phone: the set on the question page, where that is not Next up's. The system may close the app under
+ * it, and the page then comes back with that set, and with what was entered in it.
+ */
+const SHOWN = 'apcy:phone-question';
+const shownNote = {
+  read(): string | null { try { return localStorage.getItem(SHOWN); } catch { return null; } },
+  write(set: string | null) { try { if (set === null) localStorage.removeItem(SHOWN); else localStorage.setItem(SHOWN, set); } catch { /* It lasts as long as the app is open. */ } },
+};
 /** How long a sheet stays in the web view after its page was left for one without a document: while that page moves away. */
 const LEAVING_MS = 450;
 type Sent = { [Name in keyof Parts]?: Parts[Name] | null };
@@ -108,6 +117,9 @@ export function mountPhone(element: HTMLElement, shell: PhoneShell, open: () => 
   let leaving: { sheet: At; timer: ReturnType<typeof setTimeout> } | null = null;
   /** The set of a skill's page that gave way to Next up, or is over: the question page is Next up's again. */
   let past: string | null = null;
+  /** The set that the question page shows, as the note has it: the one it showed when the app was last closed, until that was looked for. */
+  let shownSet = shownNote.read();
+  let looked = false;
 
   const signal = (what: Signal) => shell.signal(JSON.stringify(what));
   function fail(kind: Extract<Signal, { type: 'fault' }>['kind'], retry: () => void) {
@@ -229,6 +241,7 @@ export function mountPhone(element: HTMLElement, shell: PhoneShell, open: () => 
 
   function flush() {
     queued = false;
+    if (looked) keepShown();
     draw();
     if (drawnFor !== at.serial && settled()) {
       const { serial } = at;
@@ -253,6 +266,22 @@ export function mountPhone(element: HTMLElement, shell: PhoneShell, open: () => 
       toldDrawn = true;
       requestAnimationFrame(() => requestAnimationFrame(() => signal({ type: 'drawn' })));
     }
+  }
+  /** Keeps which set is on the question page, or under a sheet that is read over it. Next up keeps its own question. */
+  function keepShown() {
+    const view = at.page === 'question' || (at.page === 'sheet' && inSet) ? running()?.view() : null;
+    const set = view && view.phase !== 'idle' && view.phase !== 'ended' && !asksNext() ? view.plan.set : null;
+    if (set !== shownSet) shownNote.write(shownSet = set);
+  }
+  /**
+   * The app starts on the question page, as it does after the system has closed it there: the set that was on it is on
+   * it again, before Next up looks for a question of its own. A page whose set is over is left: it never stands empty.
+   */
+  async function putBack({ state }: Learner) {
+    const { sets, log } = backend!, set = shownSet, sheet = at.page === 'sheet';
+    if (!set || (at.page !== 'question' && !sheet)) return;
+    if (state.openSets.get(log.dev)?.plan.set === set && await sets!.resume()) inSet ||= sheet;
+    else if (!nextOn() && at.page === 'question' && sets!.view().phase === 'idle') signal({ type: 'leave' });
   }
   /** Sends what has changed, once for everything that changes in one go. */
   function publish() {
@@ -300,6 +329,7 @@ export function mountPhone(element: HTMLElement, shell: PhoneShell, open: () => 
       const { next, sets } = backend;
       try {
         await resumePlacement(known);
+        if (!looked && !placing) await putBack(known);
         if (placing) { /* It goes on before anything else. */ }
         else if (!nextOn()) resumable = await sets.resumable();
         // Nobody is asked before the first run has said what of. The question may have to wait for a pack that comes with
@@ -308,6 +338,7 @@ export function mountPhone(element: HTMLElement, shell: PhoneShell, open: () => 
       } catch { /* Start says what it could not do. */ }
     }
     ready = true;
+    looked = true;
     clock();
     publish();
   }

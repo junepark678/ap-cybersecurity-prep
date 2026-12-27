@@ -169,6 +169,12 @@ for the arrow and a `BackHandler` for the button and the gesture, as
   something led elsewhere meanwhile or an answer is not saved.
 - A length in minutes: Practice.
 - From a shortcut, the widget or the reminder: where that says (#711).
+- After the system has closed the app: the stack as it was (`Shell.save`). The
+  engine starts anew, and puts the set back that was on the question page, or
+  under a sheet read over it, with what was entered: `host.tsx` keeps that
+  set's id in the web view's storage (`apcy:phone-question`) while the page
+  shows a set that is not Next up's. Next up keeps its own question. A page
+  whose set is over meanwhile is left with `leave`.
 
 The first frame has content. `Last.keep` writes the `practice` part to the
 app's own storage whenever a snapshot arrives, and the shell reads it before

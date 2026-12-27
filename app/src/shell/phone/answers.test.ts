@@ -102,6 +102,8 @@ beforeEach(() => {
   vi.spyOn(Date, 'now').mockImplementation(() => now);
   // The figures of a question are waited for before it is shown.
   vi.stubGlobal('Image', class { onload?: () => void; set src(_: string) { queueMicrotask(() => this.onload?.()); } });
+  // A sheet looks for where its end comes into view.
+  vi.stubGlobal('IntersectionObserver', class { observe() {} disconnect() {} });
   vi.stubGlobal('scrollTo', () => {});
   vi.stubGlobal('scrollBy', () => {});
   vi.stubGlobal('matchMedia', () => ({ matches: true }));
@@ -191,5 +193,88 @@ describe('what was entered stays until it is saved', () => {
     expect(app.sets.view()).toMatchObject({ phase: 'question', plan: first.plan, pick: first.pick, text: 'a' });
     expect(app.parts.question!.count).toMatchObject({ n: 1 });
     expect(app.log('set_end')).toEqual([]);
+  });
+});
+
+describe('after the system has closed the app', () => {
+  it('puts a set of a skill\'s page back on the question page with what was entered, and the next choice goes to it', async () => {
+    const before = await drilling();
+    const first = asked(before.sets.view());
+    await before.sets.type('a');
+    const app = await phone(before.native, 'question');
+    await vi.waitFor(() => { expect(app.sets.view()).toMatchObject({ phase: 'question', plan: first.plan, pick: first.pick, text: 'a' }); });
+    await vi.waitFor(() => { expect(app.parts.question?.skill.id).toBe(SKILL); });
+    await vi.waitFor(() => { expect(app.root.querySelector('[data-option="b"]')).toBeTruthy(); });
+    app.tap('[data-option="b"]');
+    await settle();
+    expect(app.sets.view()).toMatchObject({ phase: 'question', plan: first.plan, text: 'b' });
+    expect(app.log('set_end')).toEqual([]);
+  });
+
+  it('puts a set of so many minutes back at its question, and never says that there is nothing to ask', async () => {
+    const before = await begun();
+    await before.up.check({ kind: 'choice', given: 'a', ok: true });
+    before.at('practice');
+    await settle();
+    before.send({ type: 'length', length: 5 });
+    await vi.waitFor(() => { expect(before.parts.practice!.length).toBe(5); });
+    before.send({ type: 'start' });
+    before.at('question');
+    await vi.waitFor(() => { expect(before.sets.view().phase).toBe('question'); });
+    await before.sets.type('a');
+    const first = asked(before.sets.view());
+    const app = await phone(before.native, 'question');
+    await vi.waitFor(() => { expect(app.sets.view()).toMatchObject({ phase: 'question', plan: first.plan, pick: first.pick, n: first.n, text: 'a' }); });
+    await vi.waitFor(() => { expect(app.parts.question?.skill.id).toBe(first.pick.skill); });
+    expect(app.root.querySelector('.PhoneDoc__note')).toBeNull();
+    expect(app.signals.map(({ type }) => type)).not.toContain('leave');
+  });
+
+  it('leaves the question page when the set that was on it is over, so that it does not stand empty', async () => {
+    const before = await begun();
+    before.at('practice');
+    await settle();
+    before.send({ type: 'length', length: 5 });
+    await vi.waitFor(() => { expect(before.parts.practice!.length).toBe(5); });
+    before.send({ type: 'start' });
+    before.at('question');
+    await vi.waitFor(() => { expect(before.sets.view().phase).toBe('question'); });
+    // Half a day later the set is no longer one to go on with.
+    now += 13 * 3_600_000;
+    const app = await phone(before.native, 'question');
+    await vi.waitFor(() => { expect(app.signals).toContainEqual({ type: 'leave' }); });
+    expect(app.log('set_end')).toMatchObject([{ reason: 'left' }]);
+  });
+
+  it('comes back to the question of Next up with what was entered, also where a set of a skill\'s page had given way to it', async () => {
+    const before = await drilling();
+    const drill = asked(before.sets.view());
+    before.at('skill', SKILL);
+    before.at('skills');
+    before.at('practice');
+    await settle();
+    before.send({ type: 'start' });
+    before.at('question');
+    await vi.waitFor(() => { expect(before.parts.question?.skill.id).toBe(asked(before.up.view()).pick.skill); });
+    const first = asked(before.up.view());
+    expect(first.plan.mode).toBe('quick');
+    const app = await phone(before.native, 'question');
+    await vi.waitFor(() => { expect(app.up.view()).toMatchObject({ phase: 'question', plan: { mode: 'quick' }, pick: first.pick }); });
+    await vi.waitFor(() => { expect(app.parts.question?.skill.id).toBe(first.pick.skill); });
+    // The set of the skill's page is still open on the phone, and is not what the page shows.
+    expect(app.sets.view().phase).toBe('idle');
+    expect(app.log('set_end')).toEqual([]);
+    expect(app.log('set_start')).toMatchObject([{ set: drill.plan.set }]);
+  });
+
+  it('puts the set back under the sheet that was read over its question', async () => {
+    const before = await drilling();
+    const first = asked(before.sets.view());
+    before.at('sheet', SKILL);
+    await settle();
+    const app = await phone(before.native, 'sheet');
+    app.at('question');
+    await vi.waitFor(() => { expect(app.sets.view()).toMatchObject({ phase: 'question', plan: first.plan, pick: first.pick }); });
+    await vi.waitFor(() => { expect(app.parts.question?.skill.id).toBe(SKILL); });
   });
 });
