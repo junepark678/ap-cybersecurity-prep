@@ -169,6 +169,28 @@ html.Phone body { overflow-x: clip; background: none; }
 .Phone :is(.Code, .Log__rows, .Table__scroll, .Message) { border-radius: 12px; }
 
 /*
+ * A formula at arm's length. The engine sets the parts of a fraction in a line, and every exponent, index and limit,
+ * at six tenths of the formula's size, and what stands inside those at a half: 10 px and 8 px on a phone. Here the top
+ * and bottom of a fraction in a line are 13 px, an exponent, index or limit 12 px, and nothing inside them is under
+ * 11 px; the line grows as it must. A fraction on a line of its own keeps its full size, as one written to be large
+ * does. What stands deeper is sized from these by the engine, as before.
+ */
+.Phone .Math { --phone-math-part: 13px; --phone-math-least: 11px; }
+.Phone .Math :where(msub, msup, msubsup, munder, munderover, mover:not([accent]), mroot) > :not(:first-child) { font-size: max(0.71em, var(--phone-math-least)); }
+.Phone .Math--display mfrac > * { font-size: inherit; }
+.Phone .Math--inline mfrac > *, .Phone .Math :where(mtable) mfrac > * { font-size: max(0.76em, var(--phone-math-part)); }
+.Phone .Math mfrac mfrac > *,
+.Phone .Math :where(msub, msup, msubsup, munder, munderover, mover:not([accent]), mroot) > mfrac:where(:not(:first-child)) > *,
+.Phone .Math :where(msub, msup, msubsup, munder, munderover, mover:not([accent]), mroot) > :where(:not(:first-child)) mfrac > * {
+  font-size: max(0.76em, var(--phone-math-least));
+}
+.Phone .Math mfrac[displaystyle="false"] > * { font-size: max(0.76em, var(--phone-math-least)); }
+.Phone .Math mfrac[displaystyle="true"] > * { font-size: inherit; }
+/* The rows of a function given in pieces stand apart, and the brace stands off them. */
+.Phone .Math .Math__table--cases > mtr > mtd { padding-top: 0.35em; padding-bottom: 0.35em; }
+.Phone .Math .Math__table--cases > mtr > mtd:first-child { padding-left: 0.3em; }
+
+/*
  * A figure begins at the edge of the text and stands on the page's own ground: its white is the page's colour, and in
  * the dark it is drawn light on dark, with every hue as it was, so that a curve the question calls red is red.
  * Every figure of the bank is a drawing of ours: lines, curves, shaded regions. The page gives the ground that the
