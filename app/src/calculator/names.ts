@@ -9,12 +9,15 @@ const HEAD = /^\s*([A-Za-z_][A-Za-z0-9_]*)\s*(?:=|\(\s*([A-Za-z_][A-Za-z0-9_]*)\
 const INDEXED = /(?:sum|seq)\s*\(/g;
 const WHOLE_NAME = /^\s*([A-Za-z_][A-Za-z0-9_]*)\s*$/;
 
+/** `xy`, `yx`, `xxy`: always a product of the coordinates, so `xy = 1` is a hyperbola and defines nothing. */
+const COORDINATES_ONLY = /^[xy]{2,}$/;
+
 /** The names that a list of rows defines. Only the beginning of each row is read. */
 export function namesOf(texts: readonly string[]): Names {
   const names = new Map<string, 'value' | 'function'>();
   for (const text of texts.slice(0, LIMITS.maxRows)) {
     const head = text.length > LIMITS.maxCharacters ? null : HEAD.exec(text);
-    if (!head || isReservedName(head[1]!)) continue;
+    if (!head || isReservedName(head[1]!) || COORDINATES_ONLY.test(head[1]!)) continue;
     if (head[2] || !names.has(head[1]!)) names.set(head[1]!, head[2] ? 'function' : 'value');
   }
   return names;
@@ -25,10 +28,10 @@ export function rowNames(text: string, names: Names = NO_NAMES): Names {
   const own = new Map(namesOf([text]));
   for (const [name, kind] of own) if (names.get(name) === 'function' && kind === 'value') own.delete(name);
   const parameter = HEAD.exec(text)?.[2];
-  if (parameter) own.set(parameter, 'value');
+  if (parameter && !COORDINATES_ONLY.test(parameter)) own.set(parameter, 'value');
   for (const call of text.matchAll(INDEXED)) {
     const index = WHOLE_NAME.exec(secondArgument(text, call.index + call[0].length))?.[1];
-    if (index && !names.has(index) && !own.has(index)) own.set(index, 'value');
+    if (index && !COORDINATES_ONLY.test(index) && !names.has(index) && !own.has(index)) own.set(index, 'value');
   }
   return own.size ? new Map([...names, ...own]) : names;
 }

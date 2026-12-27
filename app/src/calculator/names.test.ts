@@ -61,6 +61,17 @@ describe('products without a sign', () => {
     expect(parseRow('f(2) = 4')).toMatchObject({ ok: false, failure: { code: 'syntax' } });
   });
 
+  it('never defines a name of only x and y', () => {
+    for (const text of ['xy = 1', 'xy = x + 2', 'yx = 4', 'xxy = 2']) {
+      expect(parseRow(text), text).toMatchObject({ ok: true, row: { kind: 'relation' } });
+      const [row] = compileAll(rows(text), 'radians');
+      expect(!row!.ok && row!.relation?.form, text).toBe('implicit');
+    }
+    expect(namesOf(['xy = 1', 'yx(t) = t', 'ab = 3', 'x = 2', 'xa = 5'])).toEqual(new Map([['ab', 'value'], ['x', 'value'], ['xa', 'value']]));
+    expect(last('xy = 1', 'x = 3', 'y = 4', 'xy')).toEqual({ value: 12 });
+    expect(parseRow('ab = 3')).toMatchObject({ ok: true, row: { kind: 'variable', name: 'ab' } });
+  });
+
   it('is drawn', () => {
     const [curve, region] = compileAll(rows('xe^x', 'xy < 4'), 'radians');
     expect(curve!.ok && curve!.valueAt(1)).toBeCloseTo(Math.E, 12);
