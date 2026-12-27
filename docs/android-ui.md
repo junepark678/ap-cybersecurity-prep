@@ -537,7 +537,10 @@ the native bar: `app/src/shell/phone/paper/` and `Question.tsx`.
   top as its page draws them, whole or not at all.
 - **Lines** are the paper's own model (`paper/line.ts`): the keys that were typed and the strokes that were drawn, in
   order, read into the question's formula renderer. It is not the calculator's field: a line holds ink between typed
-  pieces, any sign, unfinished and wrong things, and is written from left to right with no caret to steer.
+  pieces, any sign, unfinished and wrong things, and is written from left to right with no caret to steer. The one
+  key for parentheses closes one that is open and holds something and opens one otherwise, and opens one after the
+  name of a function (`f(g(x))`); a flick from it writes the one or the other outright. A line with a fraction is
+  taller; parentheses around what is a letter high are drawn a letter high, as the question's are.
 - **Ink** (`paper/Ink.tsx`): ✎ turns the paper into a place to write large with a finger. The ink shrinks onto the
   line after 620 ms, or 2,200 ms for a wide drawing. A stroke from the side of the screen is the system's.
 - **The calculator** (`paper/Calculator.tsx`) mounts `MathField`, `useLines`/`LineValue`, `CalculatorStore` and
@@ -546,7 +549,9 @@ the native bar: `app/src/shell/phone/paper/` and `Question.tsx`.
 - **Keys** (`Keys.tsx`) are one component for the paper, the calculator and the keys of a number answer. A key with
   no flick is taken when the finger touches it, one with flicks when it leaves or when the next finger comes down.
   Each key sends the signal `haptic` with `key`, which the phone plays as the keyboard's tick
-  (`HapticFeedbackConstants.KEYBOARD_TAP`: silent where the system's touch feedback is off).
+  (`HapticFeedbackConstants.KEYBOARD_TAP`: silent where the system's touch feedback is off). The click that a
+  finger's touch ends in is stopped: a key is taken before it, and what the key put away (the number keys at Check)
+  would let it fall on the page that comes to stand there.
 - **A number answer** is typed on the app's keys (`.PhonePad`): the field has `inputmode="none"` and is still a real
   field for a keyboard that is plugged in, a paste and a screen reader. A short text answer keeps the system's keyboard.
 - **Back.** The part `question` has `layers`: how many things lie over the question's page (number keys, calculator,

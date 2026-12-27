@@ -86,7 +86,14 @@ export function useCalculator(store: CalculatorStore, { open, onTick }: { /** It
   /** Which numbers are shown as fractions. */
   const [fractions, setFractions] = useState<readonly string[]>([]);
   const [view, setView] = useState<Viewport | null>(() => viewOf(viewport));
-  const panel = useRef<HTMLDivElement>(null);
+  const panel = useRef<HTMLDivElement>(null), list = useRef<HTMLDivElement>(null);
+  // The row that is written in is in sight, however tall the rows over it are.
+  useLayoutEffect(() => {
+    const box = list.current, row = box?.querySelector<HTMLElement>('.PaperCalc__row--here');
+    if (!box || !row) return;
+    const low = row.offsetTop + row.offsetHeight - box.clientHeight;
+    if (box.scrollTop < low) box.scrollTop = low; else if (box.scrollTop > row.offsetTop) box.scrollTop = row.offsetTop;
+  });
 
   // The caret is in the row that is written in, from the first frame and after a row came or went.
   const wanted = useRef<string | null>(null);
@@ -137,7 +144,7 @@ export function useCalculator(store: CalculatorStore, { open, onTick }: { /** It
 
   return {
     panel: <div ref={panel} class="PaperCalc" data-theme={theme}>
-      <div class="PaperCalc__rows" role="group" aria-label={paperText.rows}>
+      <div ref={list} class="PaperCalc__rows" role="group" aria-label={paperText.rows}>
         {shown.map((row, k) => {
           const line = lines[k].shown;
           return <div key={row.id} class={`PaperCalc__row${row.id === here ? ' PaperCalc__row--here' : ''}`}>

@@ -158,6 +158,31 @@ test('keys write at once, a flick takes the sign it shows while the finger is do
   expect(await kept(page)).toEqual(['2 x + 3 = 7', '']);
   await tap(page, 'back');
   expect(await kept(page)).toEqual(['2 x + 3 = 7']);
+
+  // The parenthesis key opens and closes by itself; a flick from it writes the one or the other outright.
+  await tap(page, 'enter');
+  await flick(page, 'bracket', -30, 0);
+  await tap(page, 'x');
+  await flick(page, 'bracket', -30, 0);
+  await tap(page, '2');
+  await flick(page, 'bracket', 30, 0);
+  await tap(page, 'bracket');
+  expect((await kept(page))[1]).toBe('( x ( 2 ) )');
+});
+
+test('a line with a fraction is taller and stands clear of the lines over and under it, and low parentheses stand close', async ({ page, appUrl }) => {
+  await drill(page, appUrl, CHOICES);
+  await openPaper(page);
+  await type(page, ['1', '2', 'over', '1', '6', 'equals', '3', 'over', '4', 'enter', '1', '6', 'over', 'bracket', '1', 'minus', '3', 'over', '4', 'bracket', 'enter', 'bracket', 'x', 'minus', '2', 'bracket']);
+  const drawn = await page.locator('.PaperLine').evaluateAll(lines => lines.map(line => {
+    const boxes = [...line.querySelectorAll('math')].map(math => math.getBoundingClientRect());
+    return { top: Math.min(...boxes.map(box => box.top)), bottom: Math.max(...boxes.map(box => box.bottom)) };
+  }));
+  expect(drawn).toHaveLength(3);
+  expect(drawn[1].top - drawn[0].bottom).toBeGreaterThanOrEqual(6);
+  expect(drawn[2].top - drawn[1].bottom).toBeGreaterThanOrEqual(6);
+  // A parenthesis around letters is one letter high: it is not stretched, and so it is not set apart.
+  await expect(page.locator('.PaperLine--live mo[stretchy="false"]')).toHaveText(['(', ')']);
 });
 
 test('two thumbs typing fast lose nothing: the second finger down completes the first key', async ({ page, appUrl }) => {
@@ -360,6 +385,8 @@ test('the calculator lies over the question and over the paper, keeps what was t
   await worked(page);
   await expect(page.locator('.PaperGraph')).toBeVisible();
   await expect(page.locator('.PaperCalc__row')).toHaveCount(3);
+  // The row that is written in is whole and in sight under two rows with a fraction.
+  expect(await page.locator('.PaperCalc__rows').evaluate(rows => { const here = rows.querySelector('.PaperCalc__row--here')!.getBoundingClientRect(), box = rows.getBoundingClientRect(); return here.top >= box.top - 1 && here.bottom <= box.bottom + 1; })).toBe(true);
   await expect(page.locator('.PaperCalc__end').filter({ hasText: /^=35$/ })).toHaveCount(0);
   await back(page);
   await expect(page.locator('.PaperDesk')).toHaveCount(0);
@@ -503,4 +530,35 @@ test('on its side the phone has the question at the left and the paper at the ri
   expect((await line()).y).toBeGreaterThanOrEqual(0);
   await type(page, ['plus', '1']);
   expect(await kept(page)).toEqual(['2 x + 1']);
+});
+
+test.describe('with a finger', () => {
+  test.use({ hasTouch: true });
+
+  test('a finger on Check of the number keys checks the answer, and its touch does not fall on what comes to stand there', async ({ page, appUrl }) => {
+    await drill(page, appUrl, NUMBERS);
+    await openPaper(page);
+    await type(page, ['x', 'equals', '7']);
+    await page.locator('.PaperGiven__whole').click();
+    await moved(page);
+    await page.locator('.PhoneEntry__field').click();
+    await expect(page.locator('.PhonePad')).toBeVisible();
+    await moved(page);
+    // The keys go as Check is touched, and the page comes to stand where they were: the finger's click is not the page's.
+    await page.evaluate(() => {
+      const heard: string[] = [];
+      (window as unknown as { heard: string[] }).heard = heard;
+      document.addEventListener('click', event => { if (!(event.target as Element).closest('.PhoneKeys')) heard.push((event.target as Element).className); });
+    });
+    for (const id of ['7', 'check']) await page.touchscreen.tap(...await center(page, `.PhonePad [data-key="${id}"]`));
+    await expect(verdict(page)).toBeVisible();
+    await expect(page.locator('.PhonePad')).toHaveCount(0);
+    await moved(page);
+    expect(await page.evaluate(() => (window as unknown as { heard: string[] }).heard)).toEqual([]);
+    await expect(page.locator('.Paper')).toHaveCount(0);
+    // A finger still presses what it touches.
+    await page.touchscreen.tap(...await center(page, '.PaperRow__open'));
+    await expect(page.locator('.Paper')).toBeVisible();
+    expect(await page.evaluate(() => (window as unknown as { heard: string[] }).heard)).toHaveLength(1);
+  });
 });

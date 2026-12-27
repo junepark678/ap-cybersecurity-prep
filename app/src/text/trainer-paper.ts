@@ -24,6 +24,8 @@ export const paperText = {
   write: 'Write with a finger',
   typing: 'Keys',
   parenthesis: 'Parenthesis',
+  opens: 'Open parenthesis',
+  closes: 'Close parenthesis',
   raise: 'Exponent',
   leave: 'Leave the exponent',
   bounds: 'Bounds',

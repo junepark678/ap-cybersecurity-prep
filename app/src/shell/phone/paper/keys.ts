@@ -18,7 +18,7 @@ const digit = (n: string, extra: Partial<Key<Stroke>> = {}): Key<Stroke> => ({ i
 export const PAPER_KEYS: readonly Key<Stroke>[] = [
   { id: 'x', face: 'x', name: 'x', act: put('x'), up: sign('x²', paperText.xSquared, put('x', UP, '2', OUT)), left: sign('u', 'u'), right: sign('v', 'v'), down: sign('dx', paperText.dx, put('d', 'x')) },
   digit('7'), digit('8'), digit('9'),
-  { id: 'bracket', face: '( )', name: paperText.parenthesis, act: { do: 'bracket' } },
+  { id: 'bracket', face: '( )', name: paperText.parenthesis, act: { do: 'bracket' }, left: sign('(', paperText.opens), right: sign(')', paperText.closes) },
   { id: 'back', face: { icon: 'backspace' }, name: paperText.back, act: { do: 'back' }, repeat: true, tone: 'act' },
 
   { id: 'e', face: 'e', name: paperText.eTo, act: put('e', UP), up: sign('ln', paperText.log), right: sign('π', paperText.pi) },

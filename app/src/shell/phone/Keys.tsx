@@ -52,6 +52,29 @@ export function useTextZoom(box: { current: HTMLElement | null }): void {
   useLayoutEffect(() => { box.current?.style.setProperty('--phone-zoom', String(textZoom())); }, []);
 }
 
+/**
+ * The click that a finger's touch ends in is nobody's: its key was taken when the finger came down, and by the time
+ * the finger is up something else may stand where the key was. It is stopped before anything hears it.
+ */
+const fingers = new Map<number, number>();
+let listening = false;
+function noClickAfter(event: PointerEvent): void {
+  if (event.pointerType !== 'touch' && event.pointerType !== 'pen') return;
+  const now = performance.now();
+  for (const [finger, began] of fingers) if (now - began > 5000) fingers.delete(finger);
+  fingers.set(event.pointerId, now);
+  if (listening) return;
+  listening = true;
+  window.addEventListener('click', click => {
+    const began = fingers.get((click as PointerEvent).pointerId);
+    if (began === undefined) return;
+    fingers.delete((click as PointerEvent).pointerId);
+    if (performance.now() - began > 5000 || (click.target as Element | null)?.closest?.('.PhoneKeys')) return;
+    click.stopPropagation();
+    click.preventDefault();
+  }, true);
+}
+
 const face = (shown: string | { icon: IconName }): ComponentChildren => typeof shown === 'string' ? shown : <Icon icon={shown.icon} />;
 
 export function Keys<Act>({ keys, columns, label, class: look = '', onAct, onTick }: {
@@ -99,6 +122,7 @@ export function Keys<Act>({ keys, columns, label, class: look = '', onAct, onTic
     if (!box || !key) return;
     // The page keeps what has the keyboard's place, and no mouse event follows.
     event.preventDefault();
+    noClickAfter(event);
     touched.current = performance.now();
     // The second finger down completes the first key.
     if (open.current) { take(open.current); setPop(null); open.current = null; }

@@ -309,12 +309,56 @@ export function raise(line: Line): Line {
   return innermost.more ? [...closed, UP] : closed;
 }
 
-/** The key for parentheses: it closes one that is open and holds something, and opens one otherwise. */
+/** What a parenthesis follows as the name of its function: `f(`, `g′(`, `ln(`. */
+const NAMED = /^(?:[fghFGH]|[a-z]{2,})$/;
+function named(line: Line): boolean {
+  let at = line.length - 1;
+  while (at > 0 && line[at] === PRIME) at -= 1;
+  const token = line[at];
+  return typeof token === 'string' && NAMED.test(token);
+}
+/**
+ * The key for parentheses: it closes one that is open and holds something, and opens one otherwise. After the name
+ * of a function it opens one, as in `f(g(x))`. A flick from the key writes the one or the other outright.
+ */
 export function bracket(line: Line): Line {
   let open = 0;
   for (const token of line) open += token === '(' ? 1 : token === ')' ? -1 : 0;
   const end = last(line);
-  return [...line, open > 0 && end !== '(' && !isOperator(end) ? ')' : '('];
+  return [...line, open > 0 && end !== '(' && !isOperator(end) && !named(line) ? ')' : '('];
+}
+
+/** Whether it stands taller than a letter: a fraction, a sum's sign, a table, or something that holds one. */
+function tall(node: MathNode): boolean {
+  switch (node.t) {
+    case 'frac': case 'binom': case 'table': return true;
+    case 'mo': return node.role === 'large';
+    case 'row': return node.items.some(tall);
+    case 'sqrt': return tall(node.body);
+    case 'scripts': return tall(node.base);
+    case 'fenced': return tall(node.body);
+    case 'accent': return tall(node.base);
+    default: return false;
+  }
+}
+/**
+ * A formula as the paper draws it. Parentheses around what is a letter high are a letter high and stand close to
+ * it, as the question's do; around a fraction they grow with it.
+ */
+export function drawn(node: MathNode): MathNode {
+  switch (node.t) {
+    case 'row': return { ...node, items: node.items.map(drawn) };
+    case 'frac': return { ...node, num: drawn(node.num), den: drawn(node.den) };
+    case 'sqrt': return { ...node, body: drawn(node.body) };
+    case 'scripts': return { ...node, base: drawn(node.base), ...(node.sub ? { sub: drawn(node.sub) } : {}), ...(node.sup ? { sup: drawn(node.sup) } : {}) };
+    case 'fenced': {
+      const body = drawn(node.body);
+      if (tall(body)) return { ...node, body };
+      const fence = (text: string): MathNode[] => text ? [{ t: 'mo', text, role: 'fence' }] : [];
+      return { t: 'row', items: [...fence(node.open), ...(body.t === 'row' ? body.items : [body]), ...fence(node.close)] };
+    }
+    default: return node;
+  }
 }
 
 /**

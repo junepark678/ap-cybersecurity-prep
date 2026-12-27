@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { parseTex } from '../../../content/math';
 import { linear } from '../../../render/math';
 import { givens, lastFormula, written } from './given';
-import { back, bracket, put, raise, raising, read, repeat, same, type Line } from './line';
+import { back, bracket, drawn, put, raise, raising, read, repeat, same, type Line } from './line';
 
 /** A line as its keys, one character each unless parted by spaces in brackets. */
 const keys = (text: string): string[] => text.split(' ').filter(Boolean);
@@ -94,6 +94,23 @@ describe('the keys', () => {
     expect(bracket(keys('2'))).toEqual(keys('2 ('));
     expect(bracket(keys('2 ( x + 1'))).toEqual(keys('2 ( x + 1 )'));
     expect(bracket(keys('2 ( x +'))).toEqual(keys('2 ( x + ('));
+  });
+
+  it('open a parenthesis after the name of a function, inside another one too', () => {
+    let line: Line = keys('f ′');
+    for (const key of ['(', 'g', '(', 'x', '(', '(']) line = key === '(' ? bracket(line) : [...line, key];
+    expect(line).toEqual(keys('f ′ ( g ( x ) )'));
+    expect(bracket(keys('( g ′'))).toEqual(keys('( g ′ ('));
+    expect(bracket(keys('2 ( ln'))).toEqual(keys('2 ( ln ('));
+    expect(bracket(keys('( x'))).toEqual(keys('( x )'));
+  });
+
+  it('draws parentheses a letter high around what is a letter high, and tall ones around a fraction', () => {
+    const drawing = (text: string) => JSON.stringify(drawn(read(keys(text)).pieces[0].node!));
+    expect(drawing('( x − 2 )')).toBe(JSON.stringify({ t: 'row', items: [{ t: 'mo', text: '(', role: 'fence' }, { t: 'mi', text: 'x' }, { t: 'mo', text: '−', role: 'bin' }, { t: 'mn', text: '2' }, { t: 'mo', text: ')', role: 'fence' }] }));
+    expect(drawing('( x ^ 2 › )')).not.toContain('fenced');
+    expect(drawing('( 1 − 3 / 4 )')).toContain('"t":"fenced"');
+    expect(drawing('( x')).not.toContain('fenced');
   });
 
   it('take back one key at a time', () => {

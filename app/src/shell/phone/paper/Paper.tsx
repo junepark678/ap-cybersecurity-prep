@@ -15,7 +15,7 @@ import { givens, lastFormula, type Block, type Given } from './given';
 import { calculatorStore, useCalculator } from './Calculator';
 import { InkArea, Written, type Pending } from './Ink';
 import { INK_KEYS, PAPER_KEYS, type Stroke } from './keys';
-import { back, bracket, OUT, put, raise, raising, read, repeat, same, UP, type Ink, type Line, type Piece } from './line';
+import { back, bracket, drawn, OUT, put, raise, raising, read, repeat, same, UP, type Ink, type Line, type Piece } from './line';
 
 export interface PaperProps {
   /** The question's own words, for its line. */
@@ -51,7 +51,7 @@ const said = (pieces: readonly Piece[]): string => pieces.map(piece => piece.nod
 
 function Drawn({ piece }: { piece: Piece }) {
   if (!piece.node) return piece.ink ? <Written ink={piece.ink} /> : null;
-  return <span class="Math Math--inline">{mathElement(piece.node, { display: true, label: speak(piece.node) })}</span>;
+  return <span class="Math Math--inline">{mathElement(drawn(piece.node), { display: true, label: speak(piece.node) })}</span>;
 }
 
 /** One line. An older one gives its pieces to be written again. */
@@ -94,7 +94,18 @@ function Asked({ parts, onPut, onWhole, onPeek }: { parts: readonly Given[]; onP
   };
   /** A finger that looked at the question meant no tap. */
   const looked = useRef(false);
-  return <div class="PaperGiven" role="group" aria-label={paperText.given}
+  const box = useRef<HTMLDivElement>(null);
+  // A formula taller than the line is drawn smaller and whole: a cut one is never shown.
+  useLayoutEffect(() => {
+    const line = box.current;
+    if (!line) return;
+    for (const chip of line.querySelectorAll<HTMLElement>('.PaperGiven__chip')) {
+      chip.style.removeProperty('zoom');
+      const high = chip.querySelector('math')?.getBoundingClientRect().height ?? 0, room = line.clientHeight - 6;
+      if (high > room) chip.style.setProperty('zoom', String(Math.max(0.55, Math.floor(room / high * 100) / 100)));
+    }
+  }, [parts]);
+  return <div ref={box} class="PaperGiven" role="group" aria-label={paperText.given}
     onPointerDown={event => {
       done();
       const held = { timer: setTimeout(() => { held.peeked = true; onPeek(true); }, PEEK_MS), x: event.clientX, peeked: false };
