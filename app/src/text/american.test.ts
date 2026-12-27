@@ -3,6 +3,7 @@ import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import * as blocksWords from './blocks';
 import * as calculatorWords from './calculator';
+import * as calculatorFieldWords from './calculator-field';
 import * as catalogueWords from './catalogue';
 import * as fitWords from './fit';
 import * as graphWords from './graph';
@@ -41,7 +42,7 @@ function strings(value: unknown, at: string, found: [string, string][]) {
 
 /** The modules of words a learner sees, by file. */
 const MODULES: Record<string, unknown> = {
-  blocks: blocksWords, calculator: calculatorWords, catalogue: catalogueWords, fit: fitWords, graph: graphWords, math: mathWords, reference: referenceWords,
+  blocks: blocksWords, calculator: calculatorWords, 'calculator-field': calculatorFieldWords, catalogue: catalogueWords, fit: fitWords, graph: graphWords, math: mathWords, reference: referenceWords,
   trainer: trainerWords, 'trainer-choose': trainerChooseWords, 'trainer-goals': trainerGoalsWords, 'trainer-licences': trainerLicencesWords,
   'trainer-next': trainerNextWords, 'trainer-packs': trainerPacksWords, 'trainer-progress': trainerProgressWords, 'trainer-set': trainerSetWords, 'trainer-sheets': trainerSheetsWords,
   'trainer-skills': trainerSkillsWords, 'trainer-start': trainerStartWords, 'trainer-sync': trainerSyncWords,
