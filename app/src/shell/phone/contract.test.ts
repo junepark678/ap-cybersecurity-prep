@@ -121,7 +121,7 @@ it('keeps to a length the phone offers', () => {
 
 it('reads every intent as the phone writes it', () => {
   const written = read('intents.json') as Intent[];
-  expect(new Set(written.map(({ type }) => type))).toEqual(new Set(['at', 'look', 'length', 'start', 'start-in', 'retry', 'practise', 'drill', 'focus', 'clock', 'pass', 'flag', 'program', 'exam', 'placement', 'begin']));
+  expect(new Set(written.map(({ type }) => type))).toEqual(new Set(['at', 'look', 'restored', 'length', 'start', 'start-in', 'retry', 'practise', 'drill', 'focus', 'clock', 'pass', 'flag', 'program', 'exam', 'placement', 'begin']));
   for (const intent of written) expect(readIntent(JSON.stringify(intent))).toEqual(intent);
 });
 

@@ -84,6 +84,7 @@ class ContractTest {
       Intent.At("skill", "sat-rw-boundaries", 4),
       Intent.At("sheet", "sat-rw-boundaries", 5, "comma-splice"),
       Intent.Look(true, mapOf("primary" to "#ffb5a0", "surface" to "#1a110f"), Insets(0f, 0f, 24f, 0f)),
+      Intent.Restored,
       Intent.Length(10),
       Intent.Start,
       Intent.StartIn("sat-math"),

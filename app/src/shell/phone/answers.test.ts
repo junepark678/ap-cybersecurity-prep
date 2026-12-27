@@ -39,14 +39,14 @@ let now = 0;
 /** Long enough for what the engine does in turn to be done. */
 const settle = (ms = 15) => new Promise(done => { setTimeout(done, ms); });
 
-/** The app started on `native` with `page` on screen, as the phone starts it, also after the system has closed it. */
-async function phone(native: Device = device(), page: PhonePage = 'onboarding') {
+/** The app started on `native` with `page` on screen, as the phone starts it. `restored`: the system had closed it there. */
+async function phone(native: Device = device(), page: PhonePage = 'onboarding', restored = false) {
   const backend = await openBackend(loader, native, localStorage);
   const parts: Told = {}, signals: Signal[] = [];
   const root = document.body.appendChild(document.createElement('div'));
   let serial = 1;
   mountPhone(root, {
-    hello: () => JSON.stringify([JSON.stringify({ type: 'at', page, skill: null, serial })]),
+    hello: () => JSON.stringify([...restored ? [{ type: 'restored' }] : [], { type: 'at', page, skill: null, serial }].map(intent => JSON.stringify(intent))),
     snapshot: message => { Object.assign(parts, (JSON.parse(message) as Snapshot).parts); },
     signal: message => { signals.push(JSON.parse(message) as Signal); },
   }, async () => backend);
@@ -208,7 +208,7 @@ describe('after the system has closed the app', () => {
     const before = await drilling();
     const first = asked(before.sets.view());
     await before.sets.type('a');
-    const app = await phone(before.native, 'question');
+    const app = await phone(before.native, 'question', true);
     await vi.waitFor(() => { expect(app.sets.view()).toMatchObject({ phase: 'question', plan: first.plan, pick: first.pick, text: 'a' }); });
     await vi.waitFor(() => { expect(app.parts.question?.skill.id).toBe(SKILL); });
     await vi.waitFor(() => { expect(app.root.querySelector('[data-option="b"]')).toBeTruthy(); });
@@ -230,7 +230,7 @@ describe('after the system has closed the app', () => {
     await vi.waitFor(() => { expect(before.sets.view().phase).toBe('question'); });
     await before.sets.type('a');
     const first = asked(before.sets.view());
-    const app = await phone(before.native, 'question');
+    const app = await phone(before.native, 'question', true);
     await vi.waitFor(() => { expect(app.sets.view()).toMatchObject({ phase: 'question', plan: first.plan, pick: first.pick, n: first.n, text: 'a' }); });
     await vi.waitFor(() => { expect(app.parts.question?.skill.id).toBe(first.pick.skill); });
     expect(app.root.querySelector('.PhoneDoc__note')).toBeNull();
@@ -248,7 +248,7 @@ describe('after the system has closed the app', () => {
     await vi.waitFor(() => { expect(before.sets.view().phase).toBe('question'); });
     // Half a day later the set is no longer one to go on with.
     now += 13 * 3_600_000;
-    const app = await phone(before.native, 'question');
+    const app = await phone(before.native, 'question', true);
     await vi.waitFor(() => { expect(app.signals).toContainEqual({ type: 'leave' }); });
     expect(app.log('set_end')).toMatchObject([{ reason: 'left' }]);
   });
@@ -265,7 +265,7 @@ describe('after the system has closed the app', () => {
     await vi.waitFor(() => { expect(before.parts.question?.skill.id).toBe(asked(before.up.view()).pick.skill); });
     const first = asked(before.up.view());
     expect(first.plan.mode).toBe('quick');
-    const app = await phone(before.native, 'question');
+    const app = await phone(before.native, 'question', true);
     await vi.waitFor(() => { expect(app.up.view()).toMatchObject({ phase: 'question', plan: { mode: 'quick' }, pick: first.pick }); });
     await vi.waitFor(() => { expect(app.parts.question?.skill.id).toBe(first.pick.skill); });
     // The set of the skill's page is still open on the phone, and is not what the page shows.
@@ -279,10 +279,41 @@ describe('after the system has closed the app', () => {
     const first = asked(before.sets.view());
     before.at('sheet', SKILL);
     await settle();
-    const app = await phone(before.native, 'sheet');
+    const app = await phone(before.native, 'sheet', true);
     app.at('question');
     await vi.waitFor(() => { expect(app.sets.view()).toMatchObject({ phase: 'question', plan: first.plan, pick: first.pick }); });
     await vi.waitFor(() => { expect(app.parts.question?.skill.id).toBe(SKILL); });
+  });
+});
+
+describe('opened anew at the question, as the app is where Next up is on', () => {
+  it('shows the question of Next up, and leaves the set of a skill\'s page open as Start does', async () => {
+    const before = await drilling();
+    const drill = asked(before.sets.view()), waits = asked(before.up.view());
+    expect(waits.pick.item).not.toBe(drill.pick.item);
+    const app = await phone(before.native, 'question');
+    await vi.waitFor(() => { expect(app.up.view()).toMatchObject({ phase: 'question', plan: { mode: 'quick' }, pick: waits.pick }); });
+    await vi.waitFor(() => { expect(app.parts.question).toMatchObject({ skill: { id: waits.pick.skill } }); });
+    await settle();
+    expect(app.log('set_end')).toEqual([]);
+    // Its first answer is Next up's own, and ends the set that was left.
+    await app.up.check({ kind: 'choice', given: 'a', ok: false });
+    await vi.waitFor(() => { expect(app.log('answer')).toMatchObject([{ item: waits.pick.item }]); });
+    expect(app.log('set_end')).toMatchObject([{ set: drill.plan.set }]);
+  });
+
+  it('shows the set of a skill\'s page while it holds what was entered', async () => {
+    const before = await drilling();
+    const first = asked(before.sets.view());
+    await before.sets.type('a');
+    const app = await phone(before.native, 'question');
+    await vi.waitFor(() => { expect(app.sets.view()).toMatchObject({ phase: 'question', plan: first.plan, pick: first.pick, text: 'a' }); });
+    await vi.waitFor(() => { expect(app.parts.question?.skill.id).toBe(SKILL); });
+    await vi.waitFor(() => { expect(app.root.querySelector('[data-option="b"]')).toBeTruthy(); });
+    app.tap('[data-option="b"]');
+    await settle();
+    expect(app.sets.view()).toMatchObject({ phase: 'question', plan: first.plan, text: 'b' });
+    expect(app.log('set_end')).toEqual([]);
   });
 });
 

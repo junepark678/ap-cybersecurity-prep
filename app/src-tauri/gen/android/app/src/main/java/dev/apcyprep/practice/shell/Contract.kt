@@ -342,6 +342,11 @@ sealed interface Intent {
   @SerialName("look")
   data class Look(val dark: Boolean, val colors: Map<String, String>, val insets: Insets) : Intent
 
+  /** The system had closed the app, and it is open again where it was. */
+  @Serializable
+  @SerialName("restored")
+  data object Restored : Intent
+
   @Serializable
   @SerialName("length")
   data class Length(val length: Int) : Intent

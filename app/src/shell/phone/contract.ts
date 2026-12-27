@@ -332,6 +332,8 @@ export type Intent =
   /** Where the learner is now. `serial` counts up, and `document.serial` answers it. `skill`: the one that is open. `trap`: the trap a sheet opens at. */
   | { type: 'at'; page: PhonePage; skill: string | null; serial: number; trap?: string | null }
   | ({ type: 'look' } & Look)
+  /** The system had closed the app, and it is open again where it was: the question page shows the set it showed. Sent before the first `at`. */
+  | { type: 'restored' }
   | { type: 'length'; length: Length }
   /** Start on Practice: the next question, or the open set. The phone then goes to `question`. */
   | { type: 'start' }
@@ -403,7 +405,7 @@ export function readIntent(message: string): Intent | null {
         ? { type: 'look', dark, colors, insets: { top: sides[0], right: sides[1], bottom: sides[2], left: sides[3] } } : null;
     }
     case 'length': return (LENGTHS as readonly unknown[]).includes(given.length) ? { type: 'length', length: given.length as Length } : null;
-    case 'start': case 'retry': case 'pass': return { type: given.type };
+    case 'start': case 'retry': case 'pass': case 'restored': return { type: given.type };
     case 'start-in': return isProgram(given.program) ? { type: 'start-in', program: given.program } : null;
     case 'practise': {
       const { program = null, skills, now = false } = given;

@@ -126,6 +126,8 @@ class Shell(private val context: Context, saved: Bundle?, private val onDrawn: (
     // What Practice showed last is on screen with the first frame, before the engine has said anything. A tap on it
     // waits for the engine.
     Last.read(context)?.let { parts.practice = it.on(LocalDate.now()) }
+    // The engine puts back what the question page showed. Opened anew, that page is Next up's.
+    if (saved != null) bridge.send(Intent.Restored)
     if (saved == null) {
       // Until the engine has said once that the learner has begun, the app opens at the first run.
       if (!kept.getBoolean(BEGUN, false)) nav.open(listOf(Place.Onboarding))

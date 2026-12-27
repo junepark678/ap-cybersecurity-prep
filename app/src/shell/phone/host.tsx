@@ -118,6 +118,8 @@ export function mountPhone(element: HTMLElement, shell: PhoneShell, open: () => 
   /** The set that the question page shows, as the note has it: the one it showed when the app was last closed, until that was looked for. */
   let shownSet = shownNote.read();
   let looked = false;
+  /** The system had closed the app under the page that it opens with. */
+  let restored = false;
 
   const signal = (what: Signal) => shell.signal(JSON.stringify(what));
   function fail(kind: Extract<Signal, { type: 'fault' }>['kind'], retry: () => void) {
@@ -283,14 +285,20 @@ export function mountPhone(element: HTMLElement, shell: PhoneShell, open: () => 
     if (set !== shownSet) shownNote.write(shownSet = set);
   }
   /**
-   * The app starts on the question page, as it does after the system has closed it there: the set that was on it is on
-   * it again, before Next up looks for a question of its own. A page whose set is over is left: it never stands empty.
+   * The app starts on the question page. After the system has closed it there, the set that was on the page is on it
+   * again, before Next up looks for a question of its own. A page whose set is over is left: it never stands empty.
+   * Opened anew, the app begins as Start does: the page is Next up's, and the set keeps it only with what was entered.
    */
   async function putBack({ state }: Learner) {
     const { sets, log } = backend!, set = shownSet, sheet = at.page === 'sheet';
     if (!set || (at.page !== 'question' && !sheet)) return;
-    if (state.openSets.get(log.dev)?.plan.set === set && await sets!.resume()) inSet ||= sheet;
-    else if (!nextOn() && at.page === 'question' && sets!.view().phase === 'idle') signal({ type: 'leave' });
+    if (state.openSets.get(log.dev)?.plan.set === set && await sets!.resume()) {
+      inSet ||= sheet;
+      if (!restored && nextOn() && !entered(sets!)) {
+        past = set;
+        void sets!.setHidden(true);
+      }
+    } else if (!nextOn() && at.page === 'question' && sets!.view().phase === 'idle') signal({ type: 'leave' });
   }
   /** Sends what has changed, once for everything that changes in one go. */
   function publish() {
@@ -631,7 +639,8 @@ export function mountPhone(element: HTMLElement, shell: PhoneShell, open: () => 
   function receive(message: string) {
     const intent = readIntent(message);
     if (!intent) return;
-    if (backend || intent.type === 'look' || intent.type === 'at' || intent.type === 'retry') act(intent);
+    if (intent.type === 'restored') restored = !looked;
+    else if (backend || intent.type === 'look' || intent.type === 'at' || intent.type === 'retry') act(intent);
     else waiting.push(intent);
   }
 
