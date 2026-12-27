@@ -28,7 +28,7 @@ export { ADDED_PROGRAM, addedUnasked, emptyWords, outlook, startWords } from './
 export { Content, Sentence, type Owner } from './set/Content';
 export { useEarly, useLate, useSetView } from './set/hooks';
 export { choiceLetter, numberProblem, optionOrder } from './set/question';
-export { afterChoice, afterStrike, strikeMode, strikes, useStrikeMode } from './set/strike';
+export { afterChoice, afterStrike, strikeKeys, strikeMode, strikes, useStrikeKeys, useStrikeMode } from './set/strike';
 export { useItem } from './set/SetScreen';
 export { shortest } from './next/piece';
 export { useSheet } from './sheets/view';

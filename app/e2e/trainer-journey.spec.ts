@@ -288,6 +288,28 @@ test('a set started hours after the last one runs, for only time away from it co
   await expect(heading(page, fill(setText.question, { n: 1 }))).toBeVisible();
 });
 
+test('in the exam’s window its keys for striking out reach the Trainer’s question, by the chord and by the fallback', async ({ page, appUrl }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await begin(page, appUrl, 'browser');
+  await start(page).click();
+  let n = 1;
+  while ((await question(page, n)).typed) {
+    await button(page, setText.dontKnow).click();
+    await page.waitForTimeout(SETTLED);
+    await button(page, setText.next).click();
+    n += 1;
+  }
+  await expect(page.locator('.ChoiceControl')).toHaveCount(0);
+  await page.keyboard.press('Control+Alt+Digit2');
+  await expect(page.locator('.ChoiceControl'), 'the key turns the mode on first').toHaveCount(4);
+  await expect(page.locator('.TrainerChoiceRow').nth(1)).toHaveClass(/ChoiceRow--eliminated/);
+  await page.keyboard.press('Control+Comma');
+  await page.keyboard.press('KeyO');
+  await expect(page.locator('.ChoiceControl')).toHaveCount(0);
+  await expect(page.locator('.ChoiceRow--eliminated')).toHaveCount(1);
+  expect((await answers(page)).filter(({ given }) => given !== null)).toEqual([]);
+});
+
 test('inside the app an answer saved by the "Try again" on Start is not written again by the set', async ({ page, appUrl }) => {
   await page.setViewportSize({ width: 412, height: 915 });
   await begin(page, appUrl, 'linux');

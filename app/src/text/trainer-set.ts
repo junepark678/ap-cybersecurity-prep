@@ -40,7 +40,8 @@ export const setText = {
   leaveUnsavedWhy: 'If the app closes before your last answer is saved, that answer is lost.',
   stay: 'Stay',
 
-  /** For a screen reader: the button of a choice while Strikeout is on, and what is said of a struck choice. */
+  /** For a screen reader: the switch for the buttons, the button of a choice while it is on, and what is said of a struck choice. */
+  strikeout: 'Strikeout',
   strikeOut: 'Strike out {letter}',
   bringBack: 'Bring back {letter}',
   struck: 'Struck out',

@@ -1,7 +1,7 @@
 import type { ComponentChildren } from 'preact';
 import { useLayoutEffect, useRef, useState } from 'preact/hooks';
 import { annotationScope, annotationsFor, choiceGestures, type AnnotationStore, type ChoiceContext } from '../../annotations';
-import { choiceBox, Icon, onChoiceKey } from '../../components';
+import { choiceBox, ChoiceControl, onChoiceKey } from '../../components';
 import type { OptionId } from '../../engine';
 import { CONTROLS_ATTRIBUTE, START_ATTRIBUTE, blocksWithSeparateStops } from '../../render';
 import type { HighlightStop } from '../../render/plan';
@@ -71,21 +71,6 @@ export function useChoiceGestureCleanup(exam: string, number: number) {
 
 /** The custom property the choice grid reads for its row count: one row per option letter (#341). */
 const CHOICE_ROWS = '--choice-rows';
-
-/**
- * A row's outer control while elimination mode is on (UI-CHOICE-09, UI-ELM-02, UI-ELM-03): our strike icon button on a
- * choice that stands, the bold underlined text Undo on a struck one. It is its own Tab stop and Enter or Space activates
- * it alone, never the choice beside it (DEC-12). It is one button in both states, so focus stays on it when a press
- * swaps the state, and its name says which choice it acts on.
- */
-function ChoiceControl({ option, struck, onEliminate }: { option: OptionId; struck: boolean; onEliminate: (option: OptionId, eliminated: boolean) => void }) {
-  return <button type="button" data-control={option}
-    class={struck ? 'TextButton TextButton--underlined ChoiceControl ChoiceControl--undo' : 'IconButton IconButton--plain IconButton--choice ChoiceControl'}
-    aria-label={struck ? t('undoElimination', { letter: option }) : t('eliminateChoice', { letter: option })}
-    onClick={() => onEliminate(option, !struck)}>
-    {struck ? <span class="TextButton__label">{text.undo}</span> : <Icon icon="strike" class="IconButton__icon" />}
-  </button>;
-}
 
 /**
  * The four choices as drawn: a radio group whose radios are the boxes of UI-CHOICE-01, each named by its letter and
@@ -160,7 +145,8 @@ export function ChoiceGroup({ question, annotations = {}, editing, exam, selecte
   return <div class="Choices" style={{ [CHOICE_ROWS]: String(letters.length) }} {...{ [CONTROLS_ATTRIBUTE]: '' }}>
     {group}
     {eliminatorMode && onEliminate ? letters.map(option =>
-      <ChoiceControl key={option} option={option} struck={eliminated.includes(option)} onEliminate={onEliminate} />) : null}
+      <ChoiceControl key={option} option={option} struck={eliminated.includes(option)} onEliminate={onEliminate}
+        strike={t('eliminateChoice', { letter: option })} restore={t('undoElimination', { letter: option })} undo={text.undo} />) : null}
     {/* DEC-12, DEC-50: keep the four elimination controls together, then visit highlights in reading order. */}
     {rows.flatMap(({ stops }, index) => stops.map(({ order, label }) =>
       <button key={order} type="button" class="Choices__highlight" style={{ gridRow: String(index + 1) }}

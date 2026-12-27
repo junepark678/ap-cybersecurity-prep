@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { afterChoice, afterStrike, strikeMode, strikes } from './strike';
+import { afterChoice, afterStrike, strikeKeys, strikeMode, strikes } from './strike';
 
 describe('striking a choice out', () => {
   it('keeps to the exam’s rule: choosing brings a struck choice back, and striking the chosen one takes the choice back', () => {
@@ -32,5 +32,23 @@ describe('striking a choice out', () => {
     expect(strikeMode.on()).toBe(true);
     strikeMode.set(false);
     expect(strikeMode.on()).toBe(false);
+  });
+
+  it('hands the exam’s keys to the question that took them, and to none after it gave them back', () => {
+    const pressed: unknown[] = [];
+    expect(strikeKeys.question()).toBeNull();
+    strikeKeys.press('mode');
+    const first = strikeKeys.take('q1', press => pressed.push(['q1', press]));
+    expect(strikeKeys.question()).toBe('q1');
+    strikeKeys.press(2);
+    // The next question takes them before the one that leaves gives them back: that must not take them from it.
+    const second = strikeKeys.take('q2', press => pressed.push(['q2', press]));
+    first();
+    expect(strikeKeys.question()).toBe('q2');
+    strikeKeys.press('mode');
+    second();
+    expect(strikeKeys.question()).toBeNull();
+    strikeKeys.press(0);
+    expect(pressed).toEqual([['q1', 2], ['q2', 'mode']]);
   });
 });

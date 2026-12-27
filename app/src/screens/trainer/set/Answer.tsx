@@ -1,6 +1,6 @@
 import type { Ref } from 'preact';
 import { useRef } from 'preact/hooks';
-import { choiceBox, Icon, onChoiceKey } from '../../../components';
+import { choiceBox, ChoiceControl, Icon, onChoiceKey } from '../../../components';
 import { fill } from '../../../text/trainer';
 import { setText } from '../../../text/trainer-set';
 import { gradeAnswer } from '../../../trainer/grade';
@@ -39,26 +39,36 @@ export interface ChoicesProps {
   /** Set once the verdict is shown. */
   verdict: { given: Given; ok: boolean; id: string; boxRef: Ref<HTMLDivElement> } | null;
   onChoose: (option: string) => void;
+  /** The choices that are struck out (#714): greyed, with a line across the row, as in the exam. */
+  struck?: readonly string[];
+  /** Each row shows the exam's control for striking it out, or Undo. */
+  strikeMode?: boolean;
+  onStrike?: (option: string, struck: boolean) => void;
 }
 
 /**
  * The options as one radio group, with the exam's radios and keys, and its letters by the place on the screen. After the
  * check each row keeps its place: the one chosen carries the verdict with its feedback, and the right one is marked.
+ * A struck row is the exam's (`ChoiceRow`), and so is the control beside each row while striking out is on: the
+ * controls come after the group, so that Tab reaches the chosen answer first.
  */
-export function Choices({ item, order, selected, locked, verdict, onChoose }: ChoicesProps) {
+export function Choices({ item, order, selected, locked, verdict, onChoose, struck = [], strikeMode = false, onStrike }: ChoicesProps) {
   const boxes = useRef<(HTMLDivElement | null)[]>([]);
   const stop = Math.max(0, order.findIndex(({ id }) => id === selected));
-  return <div class="TrainerChoices" role="radiogroup" aria-label={setText.choices} aria-readonly={locked ? 'true' : undefined}>
-    {order.map((option, index) => {
+  const controls = strikeMode && !locked && !!onStrike;
+  return <div class={`TrainerChoices${controls ? ' TrainerChoices--strike' : ''}`} style={{ '--choice-rows': String(order.length) }}>
+    <div class="TrainerChoices__group" role="radiogroup" aria-label={setText.choices} aria-readonly={locked ? 'true' : undefined}>{order.map((option, index) => {
       const scope = `${item.id}-option-${option.id}`;
       const chosen = option.id === selected;
       const mark = !verdict ? null : option.correct ? 'right' : chosen ? 'wrong' : 'other';
-      return <div key={option.id} class={`TrainerChoiceRow${mark ? ` TrainerChoiceRow--${mark}` : ''}`} data-row={option.id}>
+      // The right answer is shown in full, whatever was thought of it before.
+      const out = struck.includes(option.id) && mark !== 'right';
+      return <div key={option.id} class={`TrainerChoiceRow ChoiceRow${mark ? ` TrainerChoiceRow--${mark}` : ''}${out ? ' ChoiceRow--eliminated' : ''}`} data-row={option.id}>
         {mark === 'right' && !chosen ? <p class="TrainerChoiceRow__tag" id={`${scope}--tag`}>{setText.rightChoice}</p> : null}
         {choiceBox({
-          block: 'TrainerChoice', scope, option: option.id, checked: chosen, tabIndex: index === stop ? 0 : -1,
+          block: 'TrainerChoice', scope, option: option.id, checked: chosen, struck: out, tabIndex: index === stop ? 0 : -1,
           badge: mark === 'right' ? <Icon icon="check" /> : mark === 'wrong' ? <Icon icon="close" /> : choiceLetter(index),
-          describedBy: verdict && chosen ? verdict.id : mark === 'right' ? `${scope}--tag` : undefined,
+          describedBy: verdict && chosen ? verdict.id : mark === 'right' ? `${scope}--tag` : out ? `${scope}--state` : undefined,
           boxRef: element => { boxes.current[index] = element; },
           onKeyDown: event => {
             // Enter on the chosen option goes on to the check, and after it to the next question.
@@ -68,9 +78,14 @@ export function Choices({ item, order, selected, locked, verdict, onChoose }: Ch
           onClick: () => { if (!locked) onChoose(option.id); },
           content: <Content item={item} id={`option-${option.id}`} blocks={option.content} />,
         })}
+        {out ? <span class="ChoiceRow__strike" aria-hidden="true" /> : null}
+        {out ? <span id={`${scope}--state`} hidden>{setText.struck}</span> : null}
         {verdict && chosen ? <Verdict item={item} {...verdict} /> : null}
       </div>;
-    })}
+    })}</div>
+    {controls ? order.map((option, index) =>
+      <ChoiceControl key={option.id} option={option.id} struck={struck.includes(option.id)} onEliminate={onStrike} undo={setText.strikeUndo}
+        strike={fill(setText.strikeOut, { letter: choiceLetter(index) })} restore={fill(setText.bringBack, { letter: choiceLetter(index) })} />) : null}
   </div>;
 }
 
