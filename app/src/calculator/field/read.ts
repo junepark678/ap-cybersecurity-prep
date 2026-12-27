@@ -1,17 +1,25 @@
-import { box, char, chars, factorStart, isWord, STRUCTURES, word, WORDY, type Atom, type Box, type Row, type Spans } from './tree';
+import { isCall, nameLength, NO_NAMES, rowNames, type Names } from '../names';
+import { box, char, chars, factorStart, isFunction, isWord, STRUCTURES, word, WORDY, type Atom, type Box, type Row, type Spans } from './tree';
 
 interface Piece { readonly kind: 'number' | 'name' | 'sign'; readonly text: string; readonly start: number; readonly end: number; readonly apart: boolean }
 
-const PIECE = /(\s+)|((?:\d+\.?\d*|\.\d+)(?:[eE][+-]?\d+)?)|([A-Za-z_][A-Za-z0-9_]*)|(<=|>=|[^])/gu;
+const PIECE = /(\s+)|((?:\d+\.?\d*|\.\d+)(?:[eE][+-]?\d+)?)|([A-Za-z_][A-Za-z0-9_]*)|(<=|>=|[^])/uy;
 
-function split(text: string): Piece[] {
+function split(text: string, names: Names): Piece[] {
   const list: Piece[] = [];
   let apart = false;
-  for (const match of text.matchAll(PIECE)) {
-    if (match[1]) { apart = true; continue; }
-    const start = match.index;
-    list.push({ kind: match[2] ? 'number' : match[3] ? 'name' : 'sign', text: match[0], start, end: start + match[0].length, apart });
-    apart = false;
+  for (let start = 0; start < text.length;) {
+    PIECE.lastIndex = start;
+    const match = PIECE.exec(text)!;
+    const base = match[3]?.[0] === '_' && list[list.length - 1]?.text === 'log' && !apart;
+    const piece = base ? '_' : match[3] ? match[3].slice(0, nameLength(match[3], names)) : match[0];
+    const end = start + piece.length;
+    if (match[1]) apart = true;
+    else {
+      list.push({ kind: match[2] ? 'number' : match[3] && !base ? 'name' : 'sign', text: piece, start, end, apart });
+      apart = false;
+    }
+    start = end;
   }
   return list;
 }
@@ -20,10 +28,11 @@ const SIGNS: Readonly<Record<string, string>> = { '<=': '≤', '>=': '≥' };
 
 /**
  * A line of the engine's text as a tree, grouped as the parser groups it. It never fails: what the parser would refuse is
- * kept as it stands. `spans` says where each atom and each row was in the text.
+ * kept as it stands. `spans` says where each atom and each row was in the text. `names` are those that the rows define.
  */
-export function read(text: string): { readonly row: Row; readonly spans: Spans } {
-  const pieces = split(text);
+export function read(text: string, names: Names = NO_NAMES): { readonly row: Row; readonly spans: Spans } {
+  const known = rowNames(text, names);
+  const pieces = split(text, known);
   const spans: Spans = new Map();
   let at = 0;
 
@@ -36,6 +45,13 @@ export function read(text: string): { readonly row: Row; readonly spans: Spans }
 
   /** A name with what belongs to it: its subscript, or the arguments of a structure. */
   function name(piece: Piece): Atom[] {
+    if (piece.text === 'log' && next('_')) {
+      const start = pieces[at]!.start;
+      at += 1;
+      const first = pieces[at];
+      const base = first?.kind === 'number' || first?.kind === 'name' || next('(') ? bare(one(), here()) : slot([], here());
+      return [mark(word('log'), piece.start, piece.end), mark(box('sub', [base]), start, pieces[at - 1]!.end)];
+    }
     const low = piece.text.indexOf('_');
     if (low > 0) {
       const base = piece.text.slice(0, low);
@@ -106,9 +122,8 @@ export function read(text: string): { readonly row: Row; readonly spans: Spans }
     while (next('-') || next('+')) list.push(...one());
     const piece = pieces[at];
     if (!piece || (piece.kind === 'sign' && !'({'.includes(piece.text))) return list;
-    const called = piece.kind === 'name';
     list.push(...one());
-    if (called && next('(')) list.push(paren());
+    if (piece.kind === 'name' && next('(') && isCall(piece.text, known, pieces[at]!.apart)) list.push(paren());
     while (next('^') || next('!')) list.push(...one());
     return list;
   }
@@ -148,10 +163,21 @@ export function read(text: string): { readonly row: Row; readonly spans: Spans }
         continue;
       }
       const before = list[list.length - 1];
+      const start = at;
+      const last = pieces[start - 1];
       const atoms = one();
+      // ` (1/2)` after an operand is a fraction without parentheses: `print` writes it so.
+      const only = atoms[0]?.t === 'paren' && !atoms[0].soft && atoms[0].slots[0]!.length === 1 ? atoms[0].slots[0]![0]! : undefined;
+      if (piece.apart && piece.text === '(' && only?.t === 'frac' && before && !(before.t === 'char' && !WORDY.test(before.c) && before.c !== '!')
+        && !(before.t === 'word' && isFunction(before.name)) && !(last?.kind === 'name' && isCall(last.text, known, true))) {
+        list.push(mark(only, spans.get(atoms[0]!)!.start, spans.get(atoms[0]!)!.end));
+        continue;
+      }
       // A space says something only where two names or numbers would become one, as in `x y`, `2 3` and `2 e`.
       const first = atoms[0];
-      if (piece.apart && before?.t === 'char' && WORDY.test(before.c) && first?.t === 'char' && WORDY.test(first.c)
+      const parted = piece.text === '(' && last?.kind === 'name' && isCall(last.text, known) && !isCall(last.text, known, true);
+      if (piece.apart && parted) list.push(mark(char(' '), last.end, piece.start));
+      else if (piece.apart && before?.t === 'char' && WORDY.test(before.c) && first?.t === 'char' && WORDY.test(first.c)
         && !(pieces[at - 2]?.kind === 'number' && /[A-DF-Za-df-z_]/.test(first.c)))
         list.push(mark(char(' '), spans.get(before)!.end, piece.start));
       list.push(...atoms);

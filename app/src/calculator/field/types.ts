@@ -1,4 +1,5 @@
 import type { Ref } from 'preact';
+import type { Names } from '../names';
 import type { Span } from '../types';
 
 /**
@@ -20,6 +21,11 @@ export type FieldCommand =
 export interface MathFieldProps {
   /** The engine's line of text, as stored. */
   readonly text: string;
+  /**
+   * The names that the rows define: `namesOf` of their texts, or the row model's `names`. Letters that are no name are drawn
+   * as a product, `rate` as one name where a row defines it. Without it, only what the row itself defines is known.
+   */
+  readonly names?: Names;
   /** The line after a change by hand. Not called for what was only opened, so a stored line stays as it was. */
   readonly onText: (text: string) => void;
   readonly onEnter?: () => void;

@@ -1,4 +1,5 @@
 import { LIMITS } from '../limits';
+import { NO_NAMES, rowNames, type Names } from '../names';
 import { caretAt, endOf, rangeOf, rowAt, settled, type Place, type State } from './edit';
 import { print } from './print';
 import { read } from './read';
@@ -15,8 +16,14 @@ export class FieldModel {
   /** Letters and digits typed one after the other are one step. */
   private run = false;
 
-  constructor(text: string) {
-    const { row, spans } = read(text);
+  /** What the rows define, and with it what this row does. */
+  private given: Names;
+  names: Names;
+
+  constructor(text: string, names: Names = NO_NAMES) {
+    this.given = names;
+    this.names = rowNames(text, names);
+    const { row, spans } = read(text, names);
     this.state = caretAt(row, endOf(row));
     this.text = text;
     this.spans = spans;
@@ -24,13 +31,24 @@ export class FieldModel {
 
   /** Another line from outside. The steps before it are gone, since they would bring back something else. */
   replace(text: string): void {
-    const { row, spans } = read(text);
+    this.names = rowNames(text, this.given);
+    const { row, spans } = read(text, this.given);
     this.state = caretAt(row, endOf(row));
     this.text = text;
     this.spans = spans;
     this.past = [];
     this.future = [];
     this.run = false;
+  }
+
+  /** Other names: the line stays, and is read again where it now means something else than is drawn. */
+  rename(names: Names): void {
+    this.given = names;
+    this.names = rowNames(this.text, names);
+    const printed = print(this.state.row, names);
+    if (printed.text === this.text) { this.spans = printed.spans; return; }
+    const now = read(this.text, names);
+    if (print(now.row, names).text !== printed.text) this.replace(this.text);
   }
 
   /** Takes the next state; returns whether the line changed. Text beyond what a row may hold is not taken. */
@@ -40,7 +58,7 @@ export class FieldModel {
       this.run = false;
       return false;
     }
-    const { text, spans } = print(next.row);
+    const { text, spans } = print(next.row, this.given);
     if (text.length > LIMITS.maxCharacters && text.length > this.text.length) return false;
     const run = typed !== undefined && WORDY.test(typed) && !next.just;
     if (!this.run || typed === undefined || !WORDY.test(typed)) this.past.push(this.state);
@@ -56,7 +74,7 @@ export class FieldModel {
     if (!next) return null;
     to.push(this.state);
     this.run = false;
-    const { text, spans } = print(next.row);
+    const { text, spans } = print(next.row, this.given);
     return this.set({ row: next.row, head: next.head, anchor: next.anchor }, text, spans);
   }
 
@@ -64,6 +82,7 @@ export class FieldModel {
     const changed = text !== this.text;
     this.state = next;
     this.text = text;
+    this.names = rowNames(text, this.given);
     this.spans = spans;
     return changed;
   }
@@ -75,15 +94,15 @@ export class FieldModel {
     if (row === this.state.row) { this.state = caretAt(row, this.state.head); return; }
     this.state = caretAt(row, this.state.head);
     // The atoms are new, so their places are looked up again; the line is the same unless it was only opened.
-    const printed = print(row);
+    const printed = print(row, this.given);
     if (printed.text === this.text) this.spans = printed.spans;
-    else this.spans = read(this.text).spans;
+    else this.spans = read(this.text, this.given).spans;
   }
 
   /** The selection as text for the clipboard. */
   selected(): string {
     const { path, from, to } = rangeOf(this.state);
-    return print(rowAt(this.state.row, path).slice(from, to)).text;
+    return print(rowAt(this.state.row, path).slice(from, to), this.names).text;
   }
 
   /** The gap at an offset of the line: the outermost one, when several stand there. */

@@ -1,7 +1,8 @@
 import { h, type VNode } from 'preact';
 import { calculatorFieldText as words } from '../../text/calculator-field';
+import { NO_NAMES, type Names } from '../names';
 import type { Step } from './edit';
-import { INVERSE, isBox, isFunction, LETTER, RELATION, tokens, type Atom, type Box, type Row, type Token } from './tree';
+import { INVERSE, isBox, isChar, isFunction, LETTER, nameOf, RELATION, tokens, type Atom, type Box, type Row, type Token } from './tree';
 
 /**
  * The tree as native MathML, laid out by the engine in the face of the questions' formulas (`render/Math.css`). Each row
@@ -37,11 +38,11 @@ const SHOWN: Readonly<Record<string, string>> = { '*': '⋅', '-': '−' };
 const show = (c: string): string => SHOWN[c] ?? c;
 const INVERSES = new Map(Object.entries(INVERSE).map(([name, inverse]) => [inverse, name]));
 
-interface Where { readonly key: string; readonly small: boolean }
+interface Where { readonly key: string; readonly small: boolean; readonly names: Names }
 
 function slotRow(row: Row, where: Where, at: number, slot: number, empty: 'hole' | 'room' | 'later', more?: Record<string, unknown>): VNode {
   const step = `${at}.${slot}`;
-  return drawRow(row, { key: where.key ? `${where.key}/${step}` : step, small: where.small || !!more?.small }, empty, more?.atom ? { 'data-atom': more.atom } : undefined);
+  return drawRow(row, { key: where.key ? `${where.key}/${step}` : step, small: where.small || !!more?.small, names: where.names }, empty, more?.atom ? { 'data-atom': more.atom } : undefined);
 }
 
 function drawRow(row: Row, where: Where, empty: 'hole' | 'room' | 'later' | 'none', props?: Record<string, unknown>): VNode {
@@ -50,12 +51,20 @@ function drawRow(row: Row, where: Where, empty: 'hole' | 'room' | 'later' | 'non
   return m('mrow', { 'data-row': where.key, ...(empty === 'hole' && !row.length ? { class: 'MathField__hole' } : {}), ...props }, strut(), ...kids);
 }
 
+/** A space that only keeps two letters apart hardly shows: `x y` is one product. */
+function spaceWidth(row: Row, at: number, names: Names): string {
+  const next = tokens(row, names).find(({ from }) => from === at + 1);
+  if (!next || next.kind === 'number') return '0.25em';
+  return next.kind === 'name' && nameOf(row, next).length === 1 ? '0.08em' : THIN;
+}
+
 /** A row as MathML children: a script stands on the atom before it, so there may be fewer than there are atoms. */
 function atoms(row: Row, where: Where): VNode[] {
   const list: VNode[] = [];
   const size = where.small ? 1 : 0;
   const name = (at: number) => `${where.key}:${at}`;
   let operand = false;
+  let wide = false;
   /** What a script stands on: the last atom, and its subscript if it has one. */
   let base: { readonly drawn: VNode; readonly sub?: VNode } | null = null;
 
@@ -70,7 +79,13 @@ function atoms(row: Row, where: Where): VNode[] {
     return m('mn', { 'data-atom': name(at) }, show(c));
   };
 
-  for (const token of tokens(row)) {
+  for (const token of tokens(row, where.names)) {
+    // A name of several letters and a fraction keep a little room from what they multiply.
+    const first = row[token.from]!;
+    const roomy = first.t === 'frac' || (token.kind === 'name' && first.t === 'char' && nameOf(row, token).length > 1);
+    const joined = first.t === 'pow' || first.t === 'sub' || first.t === 'paren';
+    if (operand && (roomy || wide) && !joined && token.kind !== 'operator' && token.kind !== 'space' && token.kind !== 'post') list.push(gap(THIN));
+    wide = roomy || (wide && joined);
     for (let at = token.from; at < token.to; at += 1) {
       const atom = row[at]!;
       if (atom.t === 'sub' || atom.t === 'pow') {
@@ -88,7 +103,7 @@ function atoms(row: Row, where: Where): VNode[] {
         add(inverse ? m('msup', { 'data-atom': name(at) }, upright, m('mn', null, '−1')) : isFunction(atom.name) ? upright
           : m('mi', { 'data-atom': name(at) }, atom.name === 'pi' ? 'π' : 'θ'));
       } else if (atom.t === 'char') {
-        if (token.kind === 'space') { list.push(m('mspace', { width: '0.25em', 'data-atom': name(at) })); base = null; continue; }
+        if (token.kind === 'space') { list.push(m('mspace', { width: spaceWidth(row, at, where.names), 'data-atom': name(at) })); base = null; continue; }
         if (token.kind !== 'operator') { add(single(token, at)); continue; }
         const { c } = atom;
         const room = RELATION.test(c) || c === ':' ? ROOM.relation[size] : /[-+*]/.test(c) && operand ? ROOM.operator[size] : ZERO;
@@ -147,6 +162,6 @@ function structure(atom: Box, where: Where, at: number, name: string): VNode {
 }
 
 /** The whole field as one formula. What it says is the text box's value, so the drawing itself is silent. */
-export function draw(row: readonly Atom[]): VNode {
-  return m('math', { 'aria-hidden': TRUE, displaystyle: TRUE }, drawRow(row, { key: '', small: false }, 'none'));
+export function draw(row: readonly Atom[], names: Names = NO_NAMES): VNode {
+  return m('math', { 'aria-hidden': TRUE, displaystyle: TRUE }, drawRow(row, { key: '', small: false, names }, 'none'));
 }

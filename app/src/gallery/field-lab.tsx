@@ -1,6 +1,6 @@
 import { render } from 'preact';
 import { useRef, useState } from 'preact/hooks';
-import { evaluateRows, isFailure, isValue, type RowOutput } from '../calculator';
+import { evaluateRows, isFailure, isValue, namesOf, type RowOutput } from '../calculator';
 import { MathField, type FieldPlace, type MathFieldHandle } from '../calculator/field';
 import '../styles/index.css';
 import { fieldLabText as labText } from '../text/field-lab';
@@ -19,8 +19,6 @@ const EXAMPLES = [
 const KEYS = ['7', '8', '9', '/', 'x', '^2', '^', 'sqrt', '4', '5', '6', '*', 'y', '(', ')', 'pi', '1', '2', '3', '-', 'a', 'sin', 'ln', 'e^', '0', '.', '=', '+', 'ArrowLeft', 'ArrowRight', 'Backspace', 'Enter'];
 const FACES: Readonly<Record<string, string>> = { '/': '÷', '*': '×', '-': '−', '^2': 'x²', '^': 'xʸ', sqrt: '√', pi: 'π', 'e^': 'eˣ', ArrowLeft: '←', ArrowRight: '→', Backspace: '⌫', Enter: '↵' };
 
-/** Rows that only a graph can read. */
-const GRAPHED = /^\s*(?:y\s*[<>]|r\s*=)/;
 const LOOKS = { phone: 'phone', exam: 'exam', dark: 'dark', light: 'light' } as const;
 
 interface LabRow { readonly id: number; readonly text: string }
@@ -37,6 +35,7 @@ function Lab() {
   const [active, setActive] = useState<number | null>(null);
   const handles = useRef(new Map<number, MathFieldHandle>());
   const next = useRef(1000);
+  const names = namesOf(rows.map(({ text }) => text));
   const results = evaluateRows(rows.map(({ id, text }) => ({ id: String(id), text })));
 
   const focus = (index: number, place: FieldPlace) => { const row = rows[index]; if (row) handles.current.get(row.id)?.focus(place); };
@@ -58,8 +57,8 @@ function Lab() {
         const { result } = results[index]!;
         return <div key={row.id} class="FieldLab__row" data-active={active === row.id || undefined}>
           <MathField ref={handle => { if (handle) handles.current.set(row.id, handle); else handles.current.delete(row.id); }}
-            text={row.text} label={labText.row.replace('{number}', String(index + 1))} systemKeyboard={!keypad}
-            problem={active !== row.id && isFailure(result) && result.code === 'syntax' && !GRAPHED.test(row.text) ? result.span : null}
+            text={row.text} names={names} label={labText.row.replace('{number}', String(index + 1))} systemKeyboard={!keypad}
+            problem={active !== row.id && isFailure(result) && results[index]!.kind === 'invalid' ? result.span : null}
             onText={text => setRows(current => current.map(other => (other.id === row.id ? { ...other, text } : other)))}
             onEnter={() => add(index)}
             onMove={(direction, x) => focus(index + (direction === 'up' ? -1 : 1), { x })}

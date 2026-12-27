@@ -1,6 +1,7 @@
 import { COORDINATES, INDEXED_CALLS, PATH_PARAMETER, type Comparison, type Node, type ParsedRow } from './ast';
 import { BUILTINS, CONSTANTS } from './functions';
 import { LIMITS } from './limits';
+import { namesOf, type Names } from './names';
 import type { ParseOutcome } from './parser';
 import type { Failure, RowInput, RowKind, Span } from './types';
 
@@ -42,6 +43,8 @@ export interface AnalyzedRow {
 
 export interface RowModel {
   readonly rows: readonly AnalyzedRow[];
+  /** What the rows define, as `parseRow` and the calculator's field take it. */
+  readonly names: Names;
   /** Names to the indexes of the rows defining them. More than one definer makes the name ambiguous. */
   readonly definers: ReadonlyMap<string, readonly number[]>;
   /**
@@ -83,18 +86,20 @@ function overflowRow(input: RowInput, index: number): AnalyzedRow {
  * Builds the row model of one request: classifies each row, finds the names rows define and use, links
  * rows into a dependency graph, flags cycles and orders the rows so each follows what it depends on.
  * The order of the rows in the request never changes what any row means (row 33 onward is the one
- * exception: ADR 0004 caps the number of rows). `parse` is injected so the caller can cache parses.
+ * exception: ADR 0004 caps the number of rows). `parse` is injected so the caller can cache parses; it is given the names the
+ * rows define, which say what a run of letters means.
  *
  * Cooperative: it yields after each unit of work (parsing one row, linking one row, visiting one row of the
  * ordering, marking one row past the limit), so a scheduler can interleave other work and cancel it. Only the
  * first `LIMITS.maxRows` rows are parsed and linked; the rest are marked and nothing more. The caller is
  * responsible for `assertUniqueIds`, which must run before the first step.
  */
-export function* planRowModel(inputs: readonly RowInput[], parse: (text: string) => ParseOutcome): Generator<void, RowModel> {
+export function* planRowModel(inputs: readonly RowInput[], parse: (text: string, names: Names) => ParseOutcome): Generator<void, RowModel> {
   const count = Math.min(inputs.length, LIMITS.maxRows);
+  const names = namesOf(inputs.slice(0, count).map(({ text }) => text));
   const drafts: Draft[] = [];
   for (let index = 0; index < count; index += 1) {
-    drafts.push(draft(inputs[index]!, index, parse));
+    drafts.push(draft(inputs[index]!, index, text => parse(text, names)));
     yield;
   }
   const definers = new Map<string, number[]>();
@@ -129,7 +134,7 @@ export function* planRowModel(inputs: readonly RowInput[], parse: (text: string)
   }
 
   return {
-    rows, definers, order,
+    rows, names, definers, order,
     withDependents(seeds) {
       const result = new Set<number>(seeds);
       const pending = [...result];
