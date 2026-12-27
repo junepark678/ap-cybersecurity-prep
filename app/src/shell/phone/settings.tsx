@@ -108,8 +108,13 @@ export function starsOf(learner: Learner): NonNullable<SettingsPart['starred']> 
 
 export function flaggedOf(learner: Learner): NonNullable<SettingsPart['flagged']> {
   const { index } = learner;
-  const skillOf = new Map(Object.entries(index.pools).flatMap(([skill, pool]) => pool.map(({ id }) => [id, skill] as const)));
-  const title = (item: string): string => index.skills.find(({ id }) => id === skillOf.get(item))?.title ?? item;
+  const asked = new Map(Object.entries(index.pools).flatMap(([skill, pool]) => pool.map(({ id, n }) => [id, { skill, made: n !== undefined }] as const)));
+  // A question that is made from a template has the template's id and its own number after it (`picker.ts`).
+  const skillOf = (item: string): string | undefined => {
+    const own = asked.get(item), from = asked.get(item.replace(/-\d{3}$/, ''));
+    return own && !own.made ? own.skill : from?.made ? from.skill : undefined;
+  };
+  const title = (item: string): string => index.skills.find(({ id }) => id === skillOf(item))?.title ?? item;
   return flags(learner).map(({ item, reason, t }) => ({ item, skill: title(item), reason: reason as Reason, at: t }));
 }
 

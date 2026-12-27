@@ -126,6 +126,16 @@ describe('what Settings is told (#710)', () => {
     expect(syncPart(SYNC_STATES['review-own'].view, 'android', PHONE, [], NOW).review).toMatchObject({ kind: 'own', instead: 'apcy-sync' });
   });
 
+  it('names a flagged question that is made from a template by its skill, as any other', () => {
+    const [skill] = index.skills.filter(({ id }) => index.pools[id]?.length), [entry] = index.pools[skill.id];
+    const made: TrainerIndex = { ...index, pools: { ...index.pools, [skill.id]: [{ ...entry, id: 'cy-9-9-t1h', n: 12 }] } };
+    const write = lineWriter(1_000_000);
+    const lines: Line[] = ['cy-9-9-t1h-008', 'cy-8-8-t1h-008'].map((item, k) => write('00000000000000f3', { type: 'flag', t: NOW - (9 - k) * HOUR, item, rev: 1, reason: 'unclear', on: true }));
+    const flagged = flaggedOf({ index: made, state: foldLearner(lines, made), lines, now: NOW });
+    // One of a template that the bank does not have goes by its id, as any question that is gone.
+    expect(flagged.map(({ item, skill: name }) => [item, name])).toEqual([['cy-8-8-t1h-008', 'cy-8-8-t1h-008'], ['cy-9-9-t1h-008', skill.title]]);
+  });
+
   it('tells each page what it shows, and the others not', () => {
     const known = learner(), part = base(known);
     expect(part.programs.find(({ id }) => id === index.skills[0].program)).toMatchObject({ on: true, exam: '2027-03-13' });
