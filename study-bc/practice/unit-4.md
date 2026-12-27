@@ -27,15 +27,15 @@ A particle has position \(s(t)=t^2-4t+1\) meters for \(0\le t\le5\) seconds. Fin
 A cart moves along a straight track with position \(s(t)=20+6t-2t^2\) meters, where
 \(t\) is measured in seconds. Predict its instantaneous velocity at \(t=2\),
 including the sign and units. Set up a numerical derivative with position as
-the input function and time as the evaluation point. Start with an empty
-graphing calculator, select **Radians**, press **Reset view**, then type the
-row below and press **Enter**.
+the input function and time as the evaluation point. Open **Calculator** with
+no rows (**Clear** in its menu removes them), choose **Radians** in the menu,
+and type the row below.
 
 ```text
 derivative(20+6*x-2*x^2,2)
 ```
 
-Read the result from the calculator’s text readout. Compare it with your hand
+Read the value at the end of the row. Compare it with your hand
 prediction and explain what the sign says about the cart’s direction. State the
 speed at that instant and explain why velocity and speed can differ in sign.
 Give both units and one limitation of numerical estimation.

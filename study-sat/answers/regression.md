@@ -4,7 +4,7 @@
 
 ## Read the fitted line
 
-Task 1, **Fit:** The calculator shows **m = 0.75** and **b = 1.5**, giving
+Task 1, **Fit:** The calculator shows f(x) = 0.75x + 1.5, so **m = 0.75** and **b = 1.5**, giving
 the model \(y = 0.75x + 1.5\). For each additional gram of mass, the model predicts
 an increase of 0.75 centimeters in the pointer position. The intercept is
 the model's prediction at 0 grams. The table starts at 1 gram, so the
@@ -19,7 +19,7 @@ mean point has intercept \(3.75 - 0.75(3) = 1.5\). For example, using only
 the first and third rows gives a different slope, so a two-point line is not
 the least-squares fit to all four measurements.
 
-If the fit panel asks for a missing value, check that each started row has
+If the table shows no line, check that each started row has
 both cells filled and that x holds grams. Picking two observed points and
 computing a slope through them can give a different result because the
 linear fit uses all four measurements. The intercept is a position in
@@ -36,7 +36,7 @@ model predicts
 \(0.75(3.5) + 1.5 = 4.125\) centimeters. This is interpolation because
 3.5 lies between the smallest and largest observed masses, 1 and 5 grams.
 There does not need to be a row at 3.5 grams for the prediction to be an
-interpolation. Use the displayed **Predicted y**, not the input mass 3.5, as
+interpolation. Use the value of the row, not the input mass 3.5, as
 the entry value. A prediction outside the observed 1-to-5-gram range would be
 an extrapolation.
 

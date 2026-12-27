@@ -41,11 +41,10 @@ answer key as separate documents.
 
 ## Calculator labs
 
-Start each lab with a hand prediction. For offline practice, open
-`app/dist/gallery-calculator.html` from a local development build and choose
-**Graphing** under **Module calculator policy**. In a practice section that allows
-graphing, open **Calculator** and use **Mode** if it offers a choice. Start with
-an empty workspace reserved for the lab. **Clear all** removes existing rows.
+Start each lab with a hand prediction. In a practice section that allows
+graphing, open **Calculator**; for offline practice, open
+`app/dist/gallery-calculator.html` from a local development build. Start with
+no rows: **Clear** in the calculator's menu removes them.
 Each worksheet also gives a paper route and links to a separate key.
 
 - [Unit 1 · Locate a continuous function's roots](practice/unit-1.md#intermediate-value-theorem)

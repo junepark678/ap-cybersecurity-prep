@@ -24,10 +24,10 @@ on each half of the interval. Explain why comparing the two outer
 endpoints alone can miss a crossing. Roots are reported in units
 of the input variable; treat \(x\) as meters and \(f(x)\) as meters.
 
-Open **Calculator**, choose **Graphing** if needed, and begin with an empty
-workspace. Select **Radians**, press **Reset view**, then type this row and press
-**Enter**. Under **Points**, set **Show** to **Roots**. Use the accessible
-**Points found** text list to check your prediction against the graph. State the roots to three decimal places, their
+Open **Calculator** with no rows (**Clear** in its menu removes them), choose
+**Radians** in the menu, and type the row below. Click each dot where the curve
+meets the x-axis, or press **Tab** on the graph, and read its coordinates to
+check your prediction. State the roots to three decimal places, their
 units, and the function's sign between and outside them. Include an error check
 by substituting one displayed root estimate into \(f\).
 

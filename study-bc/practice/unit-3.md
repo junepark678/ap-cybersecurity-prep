@@ -11,11 +11,11 @@ Differentiate \(a(x)=(2x^3+1)^5\), then evaluate \(a'(1)\).
 For \(q(x)=(2x^2+1)^3\), predict the derivative's sign at \(x=1\), then
 calculate it by hand with the chain rule, identifying the outer and inner
 derivatives. Treat \(x\) as meters and \(q\) as meters; the derivative is
-dimensionless. Start Calculator in **Graphing** mode with an empty workspace,
-select **Radians**, and press **Reset view**. Type the row below and press
-**Enter**. Read the numeric output in the accessible expression result. Compare
+dimensionless. Open **Calculator** with no rows (**Clear** in its menu removes
+them), choose **Radians** in the menu, and type the row below. Read the value
+at the end of the row. Compare
 with the hand value, explain what the sign tells you about the output, and
-report the absolute error. Use **Clear all** at the end.
+report the absolute error.
 
 ```text
 derivative((2*x^2+1)^3,1)

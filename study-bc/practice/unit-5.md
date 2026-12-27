@@ -36,10 +36,10 @@ point and explain why a horizontal tangent need not give an extremum.
 A path has elevation \(f(x)=x^3/3-4x\) meters at signed horizontal distance
 \(x\) meters from a marker. Predict its critical numbers and classify each local
 extremum using a hand sign chart. The derivative is simple enough to graph
-directly. Start with an empty graphing calculator, select **Radians**, press
-**Reset view**, type the row below and press **Enter**. Under **Points**, set
-**Show** to **Roots** and read the roots from the accessible **Points found**
-list.
+directly. Open **Calculator** with no rows (**Clear** in its menu removes
+them), choose **Radians** in the menu, and type the row below. Click each dot
+where the curve meets the x-axis, or press **Tab** on the graph, and read the
+roots.
 
 ```text
 y=x^2-4
@@ -49,7 +49,7 @@ Use the displayed roots and the derivative’s signs between them to identify
 where \(f\) increases and decreases, then classify the extrema. Give each
 critical number’s \(x\)-units and the corresponding \(f(x)\)-value and units.
 Explain how the graph’s crossings support your hand prediction and what the
-root readout alone does not tell you.
+roots alone do not tell you.
 
 **Paper route.** Factor \(f'(x)\), make a sign chart at its zeros, and evaluate
 \(f\) at both critical numbers to check the classification and extremum values.

@@ -15,16 +15,16 @@ hand, then check it with a definite integral. Decide whether a negative rate at
 some times forces the total change to be negative. The output is a volume in
 \(\text{m}^3\).
 
-Open **Calculator** in a section that allows graphing, select **Graphing** under
-**Mode** if needed, begin with an empty workspace, choose **Radians**, and press
-**Reset view**. Type each row and press **Enter** after each.
+In a section that allows a calculator, open **Calculator** with no rows
+(**Clear** in its menu removes them), choose **Radians** in the menu, and type
+the row below.
 
 ```text
 integral(3*x-2,0,2)
 ```
 
-Read the scalar result and its accessible text label; report the sign and units,
-then add the initial amount to interpret the final reservoir amount.
+Read the value at the end of the row; report the sign and units, then add the
+initial amount to interpret the final reservoir amount.
 
 **Paper route.** Evaluate \([\tfrac32t^2-2t]_0^2\). Its signed area is the
 net volume change; add that value to \(40\,\text{m}^3\).

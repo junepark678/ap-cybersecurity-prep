@@ -63,13 +63,11 @@ a constant. Use it to justify how many crossings to expect in one turn. Predict
 which boundary is farther out on the positive horizontal axis and on the
 positive vertical axis.
 
-**2. Draw and trace.** In an app section that allows graphing, open **Calculator**.
-If the section allows both calculators, select **Graphing** under **Mode**.
-A graphing-only section opens directly in that mode.
+**2. Draw and compare.** In an app section that allows graphing, open **Calculator**.
 For standalone practice, open `app/dist/gallery-calculator.html` from the local
-development build and choose **Graphing** under **Module calculator policy**.
-Use an empty workspace or choose **Clear all** in an attempt reserved for this lab.
-Select **Radians** and press **Reset view**. Type one row at a time, pressing
+development build.
+Use no rows, or choose **Clear** in the calculator's menu in an attempt reserved
+for this lab. Choose **Radians** in the menu. Type one row at a time, pressing
 **Enter** after each.
 
 ```text
@@ -77,27 +75,34 @@ r=5+2*sin(theta) : 0<=theta<=2*pi
 r=4+2*cos(theta) : 0<=theta<=2*pi
 ```
 
-Under **Trace a path or sequence**, choose each curve from **Path or sequence**.
-Enter `0` and then `1` in **Value of theta**, pressing **Enter** each time.
-Record both radii at each angle from the text readout and compare their order.
+Then find both radii at the angles `0` and `1`, each in a row of its own.
+Record the four values and compare their order at each angle.
 
-**3. Find the angles.** Choose **Clear all**, then enter the row below. This
+```text
+5+2*sin(0)
+4+2*cos(0)
+5+2*sin(1)
+4+2*cos(1)
+```
+
+**3. Find the angles.** Choose **Clear** in the menu, then type the row below. This
 Cartesian graph uses \(x\) for the angle and \(y\) for the radial difference.
-The polar trace samples a chosen angle. Use the Cartesian graph to find roots.
+The value rows sample a chosen angle. Use the Cartesian graph to find roots.
 
 ```text
 y={0<=x<=2*pi:5+2*sin(x)-(4+2*cos(x))}
 ```
 
-Under **Points**, set **Show** to **Roots** and read the **Points found** list.
-Call the smaller and larger root \(a\) and \(b\). Keep at least six decimal
-places. Give their units and test the sign of the radial difference on each
+Click each dot where the curve meets the x-axis, or press **Tab** on the graph,
+and read its coordinates.
+Call the smaller and larger root \(a\) and \(b\). Keep every digit that is
+shown. Give their units and test the sign of the radial difference on each
 side of the roots and between them. Try the positive horizontal and vertical
 axes and the end of the turn. Explain which interval to use.
 
 **4. Find the area.** Write the polar area integral by hand. In a new row, type
 `a=` followed by the smaller root and press **Enter**. Repeat with `b=` and
-the larger root. Enter the area row below. Report the area to three decimal
+the larger root. Type the area row below. Report the area to three decimal
 places with units and give an upper bound from a disk that contains the scanner's
 entire reach.
 

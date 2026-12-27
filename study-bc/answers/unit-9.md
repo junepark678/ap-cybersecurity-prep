@@ -75,8 +75,7 @@ The sine equals \(-1/(2\sqrt{2})\) twice per full period. On the positive
 horizontal axis, the bed reaches farther (\(6\) m versus \(5\) m). On the
 positive vertical axis the scanner reaches farther (\(7\) m versus \(4\) m).
 
-**2. Draw and trace.** In row order, the app labels the paths `polar1` and
-`polar2`. The text traces should give these radii.
+**2. Draw and compare.** The four rows should give these radii.
 
 | Angle (radians) | Scanner radius (m) | Bed radius (m) |
 | ---: | ---: | ---: |
@@ -93,7 +92,7 @@ The four axis radii, starting east and turning counterclockwise, are
 a=\pi/4-d\approx0.4240310395,\qquad
 b=5\pi/4+d\approx4.288357941
 \]
-in radians. The second angle uses the other solution of the sine equation,
+in radians; the graph shows them as \(0.42403\) and \(4.2884\). The second angle uses the other solution of the sine equation,
 \(\theta-\pi/4=\pi+d\). The checks \(D(0)=-1\), \(D(\pi/2)=3\) and
 \(D(2\pi)=-1\) give the signs on the three intervals. Continuity and exactly
 two zeros imply that the scanner is farther out only between \(a\) and \(b\).
@@ -120,5 +119,5 @@ This gives \(41.2012328559\) before rounding, so the result is
 **Common mistakes.** Square each radius before subtracting. Squaring the radial
 gap gives the area of a different wedge. Integrating over the whole turn counts a
 negative contribution where the bed contains the scanner's reach. Use radians
-throughout, keep extra root digits until the final rounding, and distinguish the
+throughout, keep every root digit shown until the final rounding, and distinguish the
 angle of a crossing from its location in the polar plot.

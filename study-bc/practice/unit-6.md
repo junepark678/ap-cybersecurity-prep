@@ -44,15 +44,15 @@ For H(x)=∫_0^x(2t+1)dt, find H′(3) and H(3).
 
 A tank’s flow rate is \(q(t)=t-1\) liters per minute, where \(t\) is time in
 minutes after a valve opens. Predict the net amount of fluid added from
-\(t=0\) to \(t=3\), keeping track of the interval when fluid is leaving. Start
-with an empty graphing calculator, select **Radians**, press **Reset view**,
-then type the row below and press **Enter**.
+\(t=0\) to \(t=3\), keeping track of the interval when fluid is leaving. Open
+**Calculator** with no rows (**Clear** in its menu removes them), choose
+**Radians** in the menu, and type the row below.
 
 ```text
 integral(x-1,0,3)
 ```
 
-Read the result in the accessible text readout. Explain why the integral is
+Read the value at the end of the row. Explain why the integral is
 signed net accumulation, identify the negative-rate interval, and state the
 result’s units. Compare it with your hand prediction and describe one way the
 net amount differs from total fluid moved.

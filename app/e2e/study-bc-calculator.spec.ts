@@ -3,35 +3,56 @@ import { join } from 'node:path';
 import type { Locator, Page } from '@playwright/test';
 import { expect, test } from './fixtures.ts';
 import { repoRoot } from './support/paths.ts';
+import { workspaceText, wt } from '../src/text/calculator-workspace.ts';
 
+/** The labs of the ten worksheets, done as they are written: no rows, Radians in the menu, the rows typed key by key. */
 async function openLab(page: Page, appUrl: string): Promise<Locator> {
   await page.goto(new URL('gallery-calculator.html', appUrl).href);
-  await page.getByRole('group', { name: 'Module calculator policy' })
-    .getByRole('radio', { name: 'Graphing', exact: true }).check();
-  const calculator = page.getByRole('region', { name: 'Calculator workspace' });
-  await calculator.getByRole('radio', { name: 'Radians', exact: true }).check();
-  await calculator.getByRole('button', { name: 'Reset view', exact: true }).click();
+  const calculator = page.getByRole('region', { name: workspaceText.calculator, exact: true });
+  await expect(calculator.locator('.WkRow')).toHaveCount(1);
+  await calculator.getByRole('button', { name: workspaceText.menu, exact: true }).click();
+  await page.getByRole('radio', { name: workspaceText.radians, exact: true }).click();
+  await page.keyboard.press('Escape');
   return calculator;
 }
 
-const row = (calculator: Locator, number: number) =>
-  calculator.getByRole('textbox', { name: `Expression ${number}`, exact: true });
+const row = (calculator: Locator, number: number) => calculator.getByRole('textbox', { name: wt('rowLabel', { number }), exact: true });
+const canvas = (calculator: Locator) => calculator.locator('.Wk__graph canvas');
 
-async function enterRows(calculator: Locator, texts: readonly string[], first = 1): Promise<void> {
+/** Types the rows from row `first` on, with Enter between them. */
+async function typeRows(page: Page, calculator: Locator, texts: readonly string[], first = 1): Promise<void> {
+  await row(calculator, first).focus();
   for (const [index, text] of texts.entries()) {
-    const field = row(calculator, first + index);
-    await field.fill(text);
-    await field.press('Enter');
+    if (index) await page.keyboard.press('Enter');
+    await page.keyboard.type(text);
   }
 }
 
-async function trace(calculator: Locator, parameter: string, value: string, readout: string | RegExp): Promise<void> {
-  const path = calculator.getByRole('group', { name: 'Trace a path or sequence' });
-  const field = path.getByRole('textbox', { name: `Value of ${parameter}`, exact: true });
-  await field.fill(value);
-  await field.press('Enter');
-  await expect(path.getByRole('status')).toHaveText(readout);
+/** The value at the end of a row. */
+async function valueOf(calculator: Locator, number: number): Promise<number> {
+  const result = calculator.locator('.WkRow').nth(number - 1).locator('.WkResult');
+  await expect(result).toHaveAttribute('data-value', /\d/);
+  return Number((await result.getAttribute('data-value'))!.replace('−', '-'));
 }
+
+/** What Tab on the graph says at each dot, in order. */
+async function dots(page: Page, calculator: Locator): Promise<string[]> {
+  await expect(canvas(calculator)).toHaveAttribute('data-render', 'done', { timeout: 15_000 });
+  await canvas(calculator).focus();
+  const said: string[] = [];
+  for (let count = 0; count < 12; count += 1) {
+    await page.keyboard.press('Tab');
+    if (!await canvas(calculator).evaluate(element => element === document.activeElement)) break;
+    said.push((await calculator.locator('.GraphSurface__live').textContent())!.replace(/−/g, '-'));
+  }
+  return said;
+}
+
+/** The x of each root among what the dots said. */
+const rootsOf = (said: readonly string[]): number[] => said.flatMap(text => {
+  const match = /^Root of .+: \((-?[\d.]+), 0\)$/.exec(text);
+  return match ? [Number(match[1])] : [];
+});
 
 async function labBlocks(unit: number): Promise<string[]> {
   const worksheet = await readFile(join(repoRoot, `study-bc/practice/unit-${unit}.md`), 'utf8');
@@ -41,40 +62,34 @@ async function labBlocks(unit: number): Promise<string[]> {
   return [...lab.matchAll(/^```text\n([\s\S]*?)\n```$/gm)].map(match => match[1]!);
 }
 
-test('Unit 9 worksheet inputs draw polar paths, find the angle roots, and evaluate the area @file', async ({ page, appUrl }) => {
+test('Unit 9 worksheet inputs draw polar paths, give the radii, find the angle roots, and evaluate the area @file', async ({ page, appUrl }) => {
   const blocks = await labBlocks(9);
-  expect(blocks.map(block => block.split('\n').length)).toEqual([2, 1, 1]);
-  const [polar, gap, area] = blocks as [string, string, string];
+  expect(blocks.map(block => block.split('\n').length)).toEqual([2, 4, 1, 1]);
+  const [polar, radii, gap, area] = blocks as [string, string, string, string];
 
   const calculator = await openLab(page, appUrl);
-  await enterRows(calculator, polar.split('\n'));
-  await expect(row(calculator, 1)).toHaveAccessibleDescription('Graphed as polar1');
-  await expect(row(calculator, 2)).toHaveAccessibleDescription('Graphed as polar2');
-  const graph = calculator.getByRole('img', { name: /^Graph of polar1, polar2\./ });
-  await expect(graph).toHaveAttribute('data-render', 'done');
+  await typeRows(page, calculator, [...polar.split('\n'), ...radii.split('\n')]);
+  await expect(canvas(calculator)).toHaveAttribute('aria-label', /^Graph of r=5\+2\*sin\(theta\):0<=theta<=2\*pi, r=4\+2\*cos\(theta\):0<=theta<=2\*pi\./);
+  await expect(canvas(calculator)).toHaveAttribute('data-render', 'done', { timeout: 15_000 });
+  // The scanner and the bed at 0 and at 1: their order turns round between the two angles.
+  for (const [index, radius] of [5, 6, 5 + 2 * Math.sin(1), 4 + 2 * Math.cos(1)].entries()) {
+    expect(await valueOf(calculator, 3 + index)).toBeCloseTo(radius, 6);
+  }
 
-  const path = calculator.getByLabel('Path or sequence', { exact: true });
-  await path.selectOption({ label: 'polar1' });
-  await trace(calculator, 'theta', '0', 'polar1: theta = 0 radians, r = 5, x = 5, y = 0.');
-  await trace(calculator, 'theta', '1', /^polar1: theta = 1 radians, r = 6\.68294\d*,/);
-  await path.selectOption({ label: 'polar2' });
-  await trace(calculator, 'theta', '0', 'polar2: theta = 0 radians, r = 6, x = 6, y = 0.');
-  await trace(calculator, 'theta', '1', /^polar2: theta = 1 radians, r = 5\.08060\d*,/);
+  await calculator.getByRole('button', { name: workspaceText.menu, exact: true }).click();
+  await page.locator('[data-part="clear"]').click();
+  await expect(calculator.locator('.WkRow')).toHaveCount(1);
+  await typeRows(page, calculator, [gap]);
+  const [a, b] = rootsOf(await dots(page, calculator)) as [number, number];
+  // Independent angle solutions of sin(theta - pi/4) = -1/(2*sqrt(2)); a dot shows five digits.
+  expect(a).toBeCloseTo(0.4240310394907405, 4);
+  expect(b).toBeCloseTo(4.288357940893949, 3);
 
-  await calculator.getByRole('button', { name: 'Clear all', exact: true }).click();
-  await enterRows(calculator, [gap]);
-  await calculator.getByLabel('Show', { exact: true }).selectOption({ label: 'Roots' });
-  const list = calculator.getByRole('listbox', { name: 'Points found' });
-  const roots = list.getByRole('option');
-  await expect(roots).toHaveText([/^Root of y1\([\d.]+, 0\)$/, /^Root of y1\([\d.]+, 0\)$/]);
-  const [a, b] = (await roots.allTextContents()).map(text => /\(([\d.]+), 0\)/.exec(text)![1]!);
-  // Independent angle solutions of sin(theta - pi/4) = -1/(2*sqrt(2)).
-  expect(Number(a)).toBeCloseTo(0.4240310394907405, 6);
-  expect(Number(b)).toBeCloseTo(4.288357940893949, 6);
-
-  // Feed the displayed roots back to the app. The expected area comes from the hand antiderivative.
-  await enterRows(calculator, [`a=${a}`, `b=${b}`, area], 2);
-  await expect(row(calculator, 4)).toHaveAccessibleDescription(/^= 41\.20123\d*$/);
+  // The roots as they were shown go back in. The expected area comes from the hand antiderivative.
+  await row(calculator, 1).focus();
+  await page.keyboard.press('Enter');
+  await typeRows(page, calculator, [`a=${a}`, `b=${b}`, area], 2);
+  expect(await valueOf(calculator, 4)).toBeCloseTo(41.2012328559, 3);
 });
 
 for (const [unit, result] of [[2, 4], [3, 108], [4, -2], [6, 1.5], [7, 0], [8, 2]] as const) {
@@ -82,41 +97,29 @@ for (const [unit, result] of [[2, 4], [3, 108], [4, -2], [6, 1.5], [7, 0], [8, 2
     const calculator = await openLab(page, appUrl);
     const inputs = await labBlocks(unit);
     expect(inputs).toHaveLength(1);
-    await enterRows(calculator, inputs);
-    const field = row(calculator, 1);
-    await expect(field).toHaveAccessibleDescription(/^= /);
-    const description = await field.evaluate(element => {
-      const ids = element.getAttribute('aria-describedby')?.split(/\s+/) ?? [];
-      return ids.map(id => document.getElementById(id)?.textContent).join(' ').trim();
-    });
-    expect(Number(description.replace(/^= /, '').replace('−', '-'))).toBeCloseTo(result, 6);
+    await typeRows(page, calculator, inputs);
+    expect(await valueOf(calculator, 1)).toBeCloseTo(result, 6);
   });
 }
 
 for (const [unit, radius] of [[1, Math.SQRT2], [5, 2]] as const) {
-  test(`Unit ${unit} worksheet finds both crossings in the text list @file`, async ({ page, appUrl }) => {
+  test(`Unit ${unit} worksheet finds both crossings at the graph's dots @file`, async ({ page, appUrl }) => {
     const calculator = await openLab(page, appUrl);
     const inputs = await labBlocks(unit);
     expect(inputs).toHaveLength(1);
-    await enterRows(calculator, inputs);
-    await calculator.getByLabel('Show', { exact: true }).selectOption({ label: 'Roots' });
-    const roots = calculator.getByRole('listbox', { name: 'Points found' }).getByRole('option');
-    await expect(roots).toHaveCount(2);
-    const labels = await roots.allTextContents();
-    for (const [index, expected] of [-radius, radius].entries()) {
-      const match = /^Root of y1\(([-\d.]+), 0\)$/.exec(labels[index]!.replace('−', '-'));
-      expect(Number(match?.[1])).toBeCloseTo(expected, 5);
-    }
+    await typeRows(page, calculator, inputs);
+    const roots = rootsOf(await dots(page, calculator));
+    expect(roots).toHaveLength(2);
+    for (const [index, expected] of [-radius, radius].entries()) expect(roots[index]).toBeCloseTo(expected, 4);
   });
 }
 
-test('Unit 10 worksheet traces three finite geometric sums @file', async ({ page, appUrl }) => {
+test('Unit 10 worksheet reads three finite geometric sums at the sequence\'s dots @file', async ({ page, appUrl }) => {
   const calculator = await openLab(page, appUrl);
   const inputs = await labBlocks(10);
   expect(inputs).toHaveLength(1);
-  await enterRows(calculator, inputs);
-  await expect(row(calculator, 1)).toHaveAccessibleDescription('Graphed as seq1');
-  for (const n of [1, 3, 5]) {
-    await trace(calculator, 'n', String(n), `seq1: n = ${n}, term = ${1 - 2 ** -n}.`);
-  }
+  await typeRows(page, calculator, inputs);
+  const said = await dots(page, calculator);
+  expect(said).toHaveLength(5);
+  for (const n of [1, 3, 5]) expect(said[n - 1]).toBe(`${inputs[0]}: (${n}, ${1 - 2 ** -n})`);
 });

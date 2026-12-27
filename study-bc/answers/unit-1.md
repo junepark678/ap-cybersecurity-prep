@@ -24,7 +24,7 @@ Theorem gives at least one root in each of \((-2,0)\) and \((0,2)\). Solving
 \(|x|>\sqrt2\) and negative when \(|x|<\sqrt2\), the graph is below the axis
 between the roots and above it outside. Substituting either three-decimal
 estimate gives \(1.414^2-2=-0.000604\), a small residual consistent with
-rounding. The graph's Roots setting and Points found text list report the same
+rounding. The dots of the graph on the x-axis are the same
 two crossings. The equal endpoint signs alone would miss both of them.
 
 ## Limits read from a graph or a table

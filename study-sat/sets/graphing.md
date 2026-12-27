@@ -22,18 +22,18 @@ from 0 through 100 dollars per month.
 
 ### G1. Enter and graph both plans
 
-1. Open **Calculator** and choose **Graphing** in the title bar.
-2. Type `y=18+4*x` in **Expression 1**. Choose **Add expression**
-   and type `y=6+6*x` in **Expression 2**.
-3. Open **Bounds**. Set **x min** to `0`, **x max** to `12`, **y min** to
-   `0`, and **y max** to `100`; choose **Apply bounds**.
+1. Open **Calculator**.
+2. Type `y=18+4*x` in the first row. Press **Enter** and type `y=6+6*x` in
+   the second.
+3. Open the calculator's menu. Set **x** from `0` to `12` and **y** from `0`
+   to `100`.
 4. From the displayed lines, record each plan's y-intercept and slope in
    context. Explain what the steeper line means for each additional bike.
 
 ### G2. Read the intersection and make a plan choice
 
-1. In **Points**, set **Show** to **Intersections**. Read the coordinates
-   where the two plan lines meet in the graph's current view. Record the
+1. Click the dot where the two plan lines meet, or press **Tab** on the
+   graph. Read its coordinates. Record the
    point and explain what each coordinate means in this situation.
 2. Use the graph to decide which plan costs less for an integer fleet size
    below the intersection and which costs less for an integer fleet size
