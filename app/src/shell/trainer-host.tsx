@@ -25,7 +25,6 @@ import { webPrivateStore } from '../trainer/store-web';
 import type { EventLog, FoldLearner, Program, SetPlan, TrainerIndex } from '../trainer/types';
 import { appVersion } from './version';
 import { mountPhone } from './phone/host';
-import { bindPhone } from './trainer-android';
 import { bindBack, createTrainerNav, isDestination, type Place, type TrainerNav } from './trainer-nav';
 
 /** What the Trainer runs on. `pack` reads one skill's questions. */
@@ -482,33 +481,20 @@ function Start({ backend, index, items, sets, nav, mocks, asked, quiet }: {
     onMinutes={choose} onStart={() => go(start)} onContinue={() => go(resume)} onSettings={() => nav.go('settings')} />;
 }
 
-/** Draws the Trainer alone, as the phone app does (#543). */
+/** Draws the Trainer alone, as its own page does (#543). The phone app's screens are native: `phone/host.tsx` runs it there. */
 export function mountTrainer(element: HTMLElement): void {
   // Before anything is drawn: the effect that asks for it runs only after the first paint.
   void openForWindow();
   // The phone app has native screens (#706): the page then only keeps the Trainer running and shows a document.
   if (window.PhoneShell) return mountPhone(element, window.PhoneShell, openForWindow);
   const nav = createTrainerNav();
-  const phone = bindPhone(nav);
-  let again = !!phone?.inSet();
   async function open(): Promise<TrainerBackend> {
     const backend = await openForWindow();
-    // The system closed the app during a set, which the learner never left. It is on screen again, question and entry,
-    // unless they have gone to another page while it was waited for. One with nothing left to ask has ended with that,
-    // and the set screen leads to its end, as from Continue.
-    const { sets } = backend;
-    if (again && sets) {
-      const { done, here } = await staying(nav, async () => await sets.resume() || sets.view().phase === 'ended');
-      if (done && here) nav.go('set');
-      else if (done) void sets.setHidden(true);
-    }
-    again = false;
     // Start asks for the set to continue, too, and is drawn after that. So does Next up for its question, which may have
     // to wait for a pack that comes with the first look into the sync folder: the page then says so.
     const { next, index, log, choice } = backend, lines = log.lines(), state = index && backend.fold(lines, index);
-    const asks = !next?.device.on() || !state ? backend.sets?.resumable() : isNew(lines, state) && !next.up.waiting() ? null
-      : Promise.race([next.up.open(nextSet(state, index!, lines, choice ?? OWN_NOTE)), new Promise(done => { setTimeout(done, 1000); })]);
-    if (phone) void Promise.resolve(asks).then(() => requestAnimationFrame(() => requestAnimationFrame(() => phone.ready())));
+    if (!next?.device.on() || !state) void backend.sets?.resumable();
+    else if (!isNew(lines, state) || next.up.waiting()) void next.up.open(nextSet(state, index!, lines, choice ?? OWN_NOTE));
     return backend;
   }
   render(<TrainerHost nav={nav} open={open} />, element);

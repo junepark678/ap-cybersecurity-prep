@@ -18,7 +18,7 @@ export type Length = typeof LENGTHS[number];
 
 /** The pages of the phone. The native side owns where the learner is, and says so with `at`. */
 export const PAGES = [
-  'practice', 'skills', 'progress', 'question', 'skill', 'settings', 'onboarding',
+  'practice', 'skills', 'progress', 'question', 'summary', 'skill', 'settings', 'onboarding',
   // Settings (#710): Sync, and the pages behind the other rows. `read` shows a document: how sync is set up, or a licence.
   'sync', 'packs', 'stars', 'flags', 'reset', 'licences', 'read',
 ] as const;
@@ -36,6 +36,11 @@ export interface PracticePart {
   /** A timed set was left open, and Start goes on with it. */
   open: boolean;
   length: Length;
+  /**
+   * What is practised, where that is not everything in use: one program, or so many skills that were chosen on Skills.
+   * Practice says so on a chip, whose cross sends `practise` with neither.
+   */
+  choice: { program: ProgramRef | null; skills: number } | null;
   /** The answers of today, on every device. */
   today: { answers: number; right: number };
   /** Monday to Sunday of this week: whether a question was answered that day. `weekday` is today's place in it. */
@@ -57,6 +62,14 @@ export interface QuestionPart {
   sheet: boolean;
   /** The answer on screen is not saved yet, and leaving would lose it. */
   unsaved: boolean;
+}
+
+/** What the set that has just ended came to. There while its end is the latest thing that happened. */
+export interface SummaryPart {
+  answers: number;
+  right: number;
+  /** The skills that were asked, in the order asked. `band` is the strength after the set, `before` the one it began with. */
+  skills: (SkillRef & { before: Band })[];
 }
 
 export interface SkillsPart {
@@ -199,6 +212,7 @@ export interface DocumentPart { serial: number }
 export interface Parts {
   practice: PracticePart;
   question: QuestionPart;
+  summary: SummaryPart;
   skills: SkillsPart;
   skill: SkillPart;
   progress: ProgressPart;
@@ -206,7 +220,7 @@ export interface Parts {
   onboarding: OnboardingPart;
   document: DocumentPart;
 }
-export const PARTS = ['practice', 'question', 'skills', 'skill', 'progress', 'settings', 'onboarding', 'document'] as const satisfies readonly (keyof Parts)[];
+export const PARTS = ['practice', 'question', 'summary', 'skills', 'skill', 'progress', 'settings', 'onboarding', 'document'] as const satisfies readonly (keyof Parts)[];
 
 /**
  * What the engine sends. It holds only the parts that changed since the last one: a part that is left out stays as it
@@ -221,6 +235,8 @@ export type Signal =
   | { type: 'drawn' }
   /** The page of the document has nothing left to show, as when a set is over. The phone goes back. */
   | { type: 'leave' }
+  /** The set on the question page is over, and `summary` says what it came to. The phone shows that page in its place. */
+  | { type: 'ended' }
   /** What a tap could not do: open the learner's record, start a set, save an answer. The phone says so, with "Try again", which sends `retry`. */
   | { type: 'fault'; kind: 'open' | 'start' | 'save' };
 
@@ -245,6 +261,8 @@ export type Intent =
   | { type: 'length'; length: Length }
   /** Start on Practice: the next question, or the open set. The phone then goes to `question`. */
   | { type: 'start' }
+  /** The launcher shortcut of a program (#711): practise it from now on, and start. What was entered in an open question stays. */
+  | { type: 'start-in'; program: Program }
   /** "Try again" after a `fault`. */
   | { type: 'retry' }
   /** Practise these skills, or this program, from now on. Neither: everything that is on. */
@@ -302,6 +320,7 @@ export function readIntent(message: string): Intent | null {
     }
     case 'length': return (LENGTHS as readonly unknown[]).includes(given.length) ? { type: 'length', length: given.length as Length } : null;
     case 'start': case 'retry': case 'pass': return { type: given.type };
+    case 'start-in': return isProgram(given.program) ? { type: 'start-in', program: given.program } : null;
     case 'practise': {
       const { program = null, skills } = given;
       return (program === null || isProgram(program)) && Array.isArray(skills) && skills.every(isText) ? { type: 'practise', program, skills } : null;

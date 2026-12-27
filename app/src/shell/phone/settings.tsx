@@ -11,12 +11,11 @@ import { fill, programNames } from '../../text/trainer';
 import { licencesText } from '../../text/trainer-licences';
 import { packsText } from '../../text/trainer-packs';
 import { syncText } from '../../text/trainer-sync';
-import { programsWithQuestions } from '../../trainer/picker';
 import type { Line, NewEvent, Program, TrainerEvent } from '../../trainer/types';
 import type {
   FLAG_REASONS, Intent, PackRow, PhonePage, ProgramRef, SettingsPart, Standing, SyncDevice, SyncLine, SyncPart, SyncState,
 } from './contract';
-import { programsInUse, type Learner } from './parts';
+import { programsHere, programsInUse, type Learner } from './parts';
 
 /** Settings and the pages under it: the part is theirs. */
 export const SETTINGS_PAGES: readonly PhonePage[] = ['settings', 'sync', 'packs', 'stars', 'flags', 'reset', 'licences', 'read'];
@@ -131,7 +130,7 @@ const licencesOf = (groups: readonly LicenceGroup[] | null): NonNullable<Setting
 export function settingsBase(learner: Learner, dev: string, sync: SyncPart, packs: readonly ListedPack[], version: string): SettingsPart {
   const { index, state, now } = learner, open = state.openSets.get(dev);
   return {
-    programs: programsWithQuestions(index).map(id => ({ ...programRef(id), ...state.prefs.programs[id] })),
+    programs: programsHere(index).map(id => ({ ...programRef(id), ...state.prefs.programs[id] })),
     today: isoDay(now),
     placement: programsInUse(learner).map(id => ({
       ...programRef(id), questions: placementLength(index, id),
