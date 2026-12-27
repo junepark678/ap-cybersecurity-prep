@@ -331,7 +331,10 @@ export function mountPhone(element: HTMLElement, shell: PhoneShell, open: () => 
       await sets.end();
     }
     if (nextOn()) {
-      // A set of a skill's page that was left open gives way: Next up ends it with its first answer.
+      // A set of a skill's page goes on while it holds what was entered, or an answer that is not saved: the notice of
+      // that answer stays with it. Next up has the question page at the Start after.
+      if (apart() && entered(sets)) return;
+      // Without either, a set that was left open gives way: Next up ends it with its first answer.
       const left = sets.view();
       if (left.phase !== 'idle') past = left.plan.set;
       await next.up.open(choiceOf(known));
@@ -549,8 +552,8 @@ export function mountPhone(element: HTMLElement, shell: PhoneShell, open: () => 
         anew = true;
         // At once: as Start does after a choice, which ends the set that finds the level too.
         if (intent.now) return void start(true);
-        // Something else is chosen, which ends it.
-        if (placing) {
+        // Something else is chosen, which ends it, unless it holds what was entered: then it goes on at Start.
+        if (placing && !entered(backend!.sets!)) {
           placing = false;
           void backend!.sets!.end();
         }

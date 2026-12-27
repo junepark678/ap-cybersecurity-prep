@@ -138,3 +138,58 @@ describe('an answer goes to the question it was given to', () => {
     expect(app.sets.view()).toMatchObject({ phase: 'question', text: '' });
   });
 });
+
+describe('what was entered stays until it is saved', () => {
+  it('goes on with a set of a skill\'s page at Start while it holds an entry, and gives way once that has its answer', async () => {
+    const app = await drilling();
+    const first = asked(app.sets.view());
+    await app.sets.type('a');
+    // As the widget, a shortcut and a return after a long time away send it, over whatever is open.
+    app.send({ type: 'start' });
+    await settle();
+    expect(app.sets.view()).toMatchObject({ phase: 'question', plan: first.plan, pick: first.pick, text: 'a' });
+    expect(app.parts.question!.skill.id).toBe(SKILL);
+    expect(app.log('set_end')).toEqual([]);
+    app.tap('.PhoneChoice__check');
+    await vi.waitFor(() => { expect(app.log('answer')).toMatchObject([{ set: first.plan.set, item: first.pick.item, given: 'a' }]); });
+    // With its answer saved, Start is Next up's again, and the set ends with the first answer there.
+    app.send({ type: 'start' });
+    await vi.waitFor(() => { expect(app.up.view()).toMatchObject({ phase: 'question', plan: { mode: 'quick' } }); });
+    expect(app.log('set_end')).toEqual([]);
+  });
+
+  it('keeps the notice of an answer that was not saved, and its Try again, when Start is sent over it', async () => {
+    const app = await drilling();
+    const first = asked(app.sets.view());
+    await vi.waitFor(() => { expect(app.parts.question?.canPass).toBe(true); });
+    app.native.store.fail('append', 'no-space');
+    app.send({ type: 'pass' });
+    await vi.waitFor(() => { expect(app.parts.question?.unsaved).toBe(true); });
+    app.send({ type: 'start' });
+    await settle();
+    expect(app.sets.view()).toMatchObject({ phase: 'checked', saved: 'failed', pick: first.pick });
+    expect(app.parts.question).toMatchObject({ unsaved: true, skill: { id: SKILL } });
+    expect(app.root.querySelector('.PhoneNotice')).toBeTruthy();
+    app.native.store.fail('append', null);
+    app.tap('.PhoneNotice button');
+    await vi.waitFor(() => { expect(app.log('answer')).toMatchObject([{ set: first.plan.set, item: first.pick.item, given: null }]); });
+    expect(app.parts.question?.unsaved).toBe(false);
+  });
+
+  it('goes on with the set that finds the level while it holds an entry, at Start and when something else is chosen', async () => {
+    const app = await begun(true);
+    const first = asked(app.sets.view());
+    expect(first.plan.mode).toBe('placement');
+    await app.sets.type('a');
+    app.at('practice');
+    await settle();
+    app.send({ type: 'practise', program: 'cy', skills: [] });
+    await settle();
+    app.send({ type: 'start' });
+    app.at('question');
+    await settle();
+    expect(app.sets.view()).toMatchObject({ phase: 'question', plan: first.plan, pick: first.pick, text: 'a' });
+    expect(app.parts.question!.count).toMatchObject({ n: 1 });
+    expect(app.log('set_end')).toEqual([]);
+  });
+});
