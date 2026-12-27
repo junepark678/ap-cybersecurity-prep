@@ -41,6 +41,7 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.em
 import androidx.compose.ui.unit.sp
 import dev.apcyprep.practice.R
 import dev.apcyprep.practice.shell.Intent
@@ -171,10 +172,11 @@ private fun Week(part: PracticePart) {
           Modifier.size(32.dp).clip(if (today) RoundedCornerShape(12.dp) else CircleShape).background(if (answered) colours.primary else colours.surfaceContainerHigh),
           contentAlignment = Alignment.Center,
         ) {
-          // Smaller before it is cut: three figures at the largest type still say how many.
+          // Smaller before it is cut: three figures at the largest type still say how many. The line is as high as its
+          // figures, so that the height of the box does not make them small.
           if (today && part.today.answers > 0) Text(
-            part.today.answers.toString(), Modifier.padding(horizontal = 2.dp), color = colours.onPrimary, style = MaterialTheme.typography.labelLarge,
-            maxLines = 1, softWrap = false,
+            part.today.answers.toString(), Modifier.padding(horizontal = 2.dp), color = colours.onPrimary,
+            style = MaterialTheme.typography.labelLarge.copy(lineHeight = 1.em), maxLines = 1, softWrap = false,
             autoSize = TextAutoSize.StepBased(minFontSize = 5.sp, maxFontSize = MaterialTheme.typography.labelLarge.fontSize, stepSize = 1.sp),
           )
           else if (answered) Icon(Icons.Check, null, Modifier.size(16.dp), tint = colours.onPrimary)
