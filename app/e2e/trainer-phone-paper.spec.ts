@@ -334,6 +334,37 @@ test('a piece of an older line is written again by a tap, and same copies the re
   await expect(page.locator('.Paper__sheet .PaperLine')).toHaveCount(3);
 });
 
+test('chips and old pieces take a short hold on pointer up, while a sideways chip swipe writes nothing', async ({ page, appUrl }) => {
+  await drill(page, appUrl, CHOICES);
+  await openPaper(page);
+  const chip = page.locator('.PaperGiven__chip:not(.PaperGiven__chip--shown)').first();
+  await flick(page, 'x', 0, -30);
+  await page.mouse.move(...await center(page, '.PaperGiven__chip:not(.PaperGiven__chip--shown)'));
+  await page.mouse.down();
+  await page.clock.runFor(300);
+  await page.mouse.up();
+  expect((await kept(page))[0].length).toBeGreaterThan(0);
+  await expect(page.locator('.Paper')).not.toHaveClass(/Paper--peek/);
+
+  const before = await kept(page);
+  const box = (await chip.boundingBox())!;
+  await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
+  await page.mouse.down();
+  await page.mouse.move(box.x + box.width / 2 + 30, box.y + box.height / 2, { steps: 3 });
+  await page.mouse.up();
+  expect(await kept(page)).toEqual(before);
+
+  await tap(page, 'enter');
+  await type(page, ['4', 'x', 'enter']);
+  const old = page.locator('.PaperLine:not(.PaperLine--live) button.PaperPiece').first();
+  const oldBox = (await old.boundingBox())!;
+  await page.mouse.move(oldBox.x + oldBox.width / 2, oldBox.y + oldBox.height / 2);
+  await page.mouse.down();
+  await page.clock.runFor(300);
+  await page.mouse.up();
+  expect((await kept(page)).at(-1)).not.toBe('');
+});
+
 test('the question is a line over the keys: its formulas are written by a tap, held it shows the whole question, and a tap beside them opens it to be answered', async ({ page, appUrl }) => {
   await drill(page, appUrl, CHOICES);
   const first = await page.locator('.PhoneChoice').first().innerText();
@@ -362,7 +393,7 @@ test('the question is a line over the keys: its formulas are written by a tap, h
   const written = await kept(page);
   await page.mouse.move(...await center(page, '.PaperGiven__chip'));
   await page.mouse.down();
-  await page.clock.runFor(250);
+  await page.clock.runFor(500);
   await expect(page.locator('.Paper')).toHaveClass(/Paper--peek/);
   await expect(page.locator('.PaperKeys')).toBeHidden();
   await expect(page.locator('.PhoneChoice').first()).toBeVisible();
