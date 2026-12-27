@@ -27,6 +27,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Matrix
 import androidx.compose.ui.graphics.Path
+import androidx.compose.ui.graphics.PathEffect
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
@@ -58,12 +59,16 @@ private fun Band.polygon(): RoundedPolygon = when (this) {
   Band.BUILDING -> MaterialShapes.Clover4Leaf
 }
 
+/** How many dashes the ring of a new skill has. */
+private const val RING_DASHES = 8
+
 /** The ways from one shape to another, made once: a grid draws over a hundred marks. Read and written while composing only. */
 private val morphs = HashMap<Pair<Band, Band>, Morph>()
 
 /**
- * A skill's strength as a shape, never as colour alone: a ring (new), a burst (shaky), a four-leaf shape (building), a
- * full circle (solid). When the strength changes while the mark is on screen, one shape turns into the other.
+ * A skill's strength as a shape, never as colour alone: a dashed ring (new), a burst (shaky), a four-leaf shape
+ * (building), a full circle (solid). The ring is dashed so that it is not read as a box to tick. When the strength
+ * changes while the mark is on screen, one shape turns into the other.
  */
 @OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
@@ -90,9 +95,14 @@ fun StrengthMark(band: Band, modifier: Modifier = Modifier, size: Dp = 24.dp, ti
     val side = this.size.minDimension
     morph.toPath(turn.value, path)
     // The shapes fill a square of one by one. The ring keeps its line inside the mark.
-    val inset = if (band == Band.NEW) side / 12 else 0f
+    val line = side / 10
+    val inset = if (band == Band.NEW) line / 2 else 0f
     path.transform(Matrix().apply { translate(inset, inset); scale(side - 2 * inset, side - 2 * inset) })
-    if (band == Band.NEW) drawPath(path, colour, style = Stroke(side / 12)) else drawPath(path, colour)
+    if (band == Band.NEW) {
+      // Eight dashes around, each a little longer than the gap after it.
+      val step = Math.PI.toFloat() * (side - 2 * inset) / RING_DASHES
+      drawPath(path, colour, style = Stroke(line, pathEffect = PathEffect.dashPathEffect(floatArrayOf(step * 0.6f, step * 0.4f), step * 0.3f)))
+    } else drawPath(path, colour)
   }
 }
 

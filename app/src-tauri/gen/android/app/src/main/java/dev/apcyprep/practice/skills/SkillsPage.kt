@@ -98,10 +98,11 @@ private const val TILE_DP = 144
 
 /**
  * Skills (#708): every skill of the programs in use as a tile, by unit, with a search field in the bar and the programs
- * as chips. A tap opens a skill. A long press selects it: the bar then holds the number, Practise and a cross, and a
- * tap selects, until Back. A unit's name takes the whole unit. What is selected is what is practised from then on. It
- * stays when the selecting is over and when the page is opened again: its tiles keep their colour, and a chip before
- * the programs holds its number and takes it away, which is all skills again, as the cross is. Reads `parts.skills`.
+ * as chips. A tap opens a skill. A long press selects it: the bar then holds the number, Practice and a cross, and a
+ * tap selects, until Back, until Practice, or until nothing is selected. A unit's name takes the whole unit. What is
+ * selected is what is practised from then on. It stays when the selecting is over and when the page is opened again:
+ * its tiles keep their colour and their tick, and a chip before the programs holds their number and takes the choice
+ * away, which is all skills again, as the cross is. Reads `parts.skills`.
  */
 @Composable
 fun SkillsPage(shell: Shell) {
@@ -111,8 +112,9 @@ fun SkillsPage(shell: Shell) {
   // What the learner selected on this visit. Until then: what is practised now, as the engine says it.
   var own by remember { mutableStateOf<Set<String>?>(null) }
   val selected = own ?: part?.chosen?.toSet() ?: emptySet()
-  // Taps select: after a long press, until Back. The choice stands when that is over, and a tap opens a skill again.
-  var selecting by rememberSaveable { mutableStateOf(false) }
+  // Taps select: after a long press, until Back or until the page is left. The choice stands when that is over, and a
+  // tap opens a skill again.
+  var selecting by remember { mutableStateOf(false) }
   // Back takes what was searched for away before it leaves the page, as the system's own search does. The keyboard
   // has gone with the Back before.
   val focus = LocalFocusManager.current
@@ -121,6 +123,8 @@ fun SkillsPage(shell: Shell) {
     focus.clearFocus()
   }
   BackHandler(enabled = selecting) { selecting = false }
+  // Nothing is selected, as after the choice was taken away on Practice: there is nothing to go on selecting from.
+  if (selecting && part != null && selected.isEmpty()) selecting = false
   val grid = rememberLazyGridState()
 
   /** In the order of the grid, as the engine names them. */
@@ -137,6 +141,7 @@ fun SkillsPage(shell: Shell) {
     Bar(
       selected.size, selecting, raised = grid.canScrollBackward, query = query, onQuery = { query = it }, onClear = { choose(emptySet()) },
       onPractise = {
+        selecting = false
         shell.send(Intent.Practise(null, ids(selected), now = true))
         shell.nav.go(Place.Question)
       },
@@ -154,9 +159,7 @@ fun SkillsPage(shell: Shell) {
     ) {
       val standing = if (selecting) 0 else selected.size
       if (part.programs.size > 1 || standing > 0) item(key = "programs", span = { GridItemSpan(maxLineSpan) }, contentType = "programs") {
-        // A whole program is the choice: by its name, as on Practice, until the learner selects here.
-        val named = shell.parts.practice?.choice?.program?.title?.takeIf { own == null }
-        Programs(part, program, standing, named, onAll = { choose(emptySet()) }) { program = it }
+        Programs(part, program, standing, onAll = { choose(emptySet()) }) { program = it }
       }
       if (shown.isEmpty()) item(key = "none", span = { GridItemSpan(maxLineSpan) }, contentType = "none") {
         Text(
@@ -257,16 +260,16 @@ private fun Search(query: String, onQuery: (String) -> Unit) {
 
 /**
  * The programs in use, one row that scrolls sideways: one of them, or all. Before them, where skills are chosen to be
- * practised (`standing` of them), a chip with their number, or with the name of the program that is all of them
- * (`named`), which takes the choice away.
+ * practised (`standing` of them), a chip with their number, which takes the choice away. It never names a program:
+ * each name stands in this row once, and the tiles show which skills they are.
  */
 @Composable
-private fun Programs(part: SkillsPart, chosen: String?, standing: Int, named: String?, onAll: () -> Unit, onChoose: (String?) -> Unit) {
+private fun Programs(part: SkillsPart, chosen: String?, standing: Int, onAll: () -> Unit, onChoose: (String?) -> Unit) {
   Row(Modifier.bleed(EDGE).horizontalScroll(rememberScrollState()).padding(horizontal = EDGE), horizontalArrangement = Arrangement.spacedBy(GAP)) {
     if (standing > 0) {
       val clear = stringResource(R.string.clear_selection)
       InputChip(
-        selected = true, onClick = onAll, label = { Text(named ?: pluralStringResource(R.plurals.selected, standing, standing)) },
+        selected = true, onClick = onAll, label = { Text(pluralStringResource(R.plurals.skills_chosen, standing, standing)) },
         trailingIcon = { Icon(Icons.Close, null, Modifier.size(InputChipDefaults.IconSize)) },
         modifier = Modifier.semantics { onClick(clear, null) },
       )
@@ -310,7 +313,7 @@ private fun UnitName(title: String, selecting: Boolean, whole: Boolean, enabled:
 
 /**
  * One skill: its strength as a shape, a dot when it is due, a star when it has one, and its name in three lines at
- * most. Selected, it takes the colour of what is chosen and its corners round off.
+ * most. Selected, it takes the colour of what is chosen, its corners round off, and it has a tick in its corner.
  */
 @OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
@@ -357,6 +360,15 @@ private fun Tile(tile: SkillsPart.Tile, on: Boolean, selecting: Boolean, lines: 
       Spacer(Modifier.weight(1f))
       if (tile.star) Icon(Icons.Star, null, Modifier.size(16.dp), tint = if (on) colours.onPrimaryContainer else colours.onSurfaceVariant)
       if (tile.due) Box(Modifier.size(8.dp).background(if (on) colours.onPrimaryContainer else colours.primary, CircleShape))
+      // The tick of what is chosen, as a unit has it: no strength looks like it.
+      if (on) Box(
+        Modifier.size(20.dp).graphicsLayer {
+          val there = chosen.value.coerceIn(0f, 1f)
+          scaleX = there
+          scaleY = there
+        }.background(colours.primary, CircleShape),
+        contentAlignment = Alignment.Center,
+      ) { Icon(Icons.Check, null, Modifier.size(14.dp), tint = colours.onPrimary) }
     }
     Text(
       tile.title, Modifier.padding(top = 10.dp).semantics { contentDescription = said },
