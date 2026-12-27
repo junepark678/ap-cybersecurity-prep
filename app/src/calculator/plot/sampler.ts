@@ -47,12 +47,16 @@ export const SAMPLING = {
   jumpPx: 0.5,
   /** Most midpoint evaluations for one column; fewer when the function's steps would not last. */
   columnWork: 160,
+  /** Further midpoints for what is seen in a column that took all of these. */
+  seenWork: 40,
   /** An interval left unrefined that is still this far, in pixels, from its chord is listed as unresolved. */
   unresolvedPx: 2,
   /** A settled interval of an audited column is checked at two off-centre points; one further than this from its chord is unresolved. */
   verifyPx: 1,
   /** Roots reported per function. */
   maxRoots: 32,
+  /** The first look at a curve that takes long: every so many columns. */
+  firstStride: 8,
   /** Most pixel columns sampled, however wide the plot. */
   maxColumns: 4000,
   /** A pixel value is never beyond this: an enormous y stays finite, so differences of pixel values stay meaningful. */
@@ -117,6 +121,8 @@ export interface Curve {
   readonly zeroSpans: readonly (readonly [number, number])[];
   /** True when so many columns are unresolved that no root or break is listed: the sampling is too coarse. */
   readonly coarse: boolean;
+  /** Set while the rest of the curve is still to come. */
+  readonly growing?: true;
   /** Set when the function could not be drawn at all (its step budget ran out); then `segments` is empty. */
   readonly failure: Failure | null;
 }
@@ -154,13 +160,17 @@ type Crossing =
 
 /**
  * Samples `fn` over the view. `allowance` is the function's step budget (default `LIMITS.plotFunctionSteps`); what it
- * has left on return is what the function did not spend, so a job can share one total among its functions.
+ * has left on return is what the function did not spend, so a job can share one total among its functions. With `grow` the
+ * curve is whole or it is not there (#720): every column may be refined to the end, and steps that run out are a failure and
+ * never a gap. While it is sampled it is given as far as it has come, first with a few of its columns from one end of the view
+ * to the other, and then `ended`, with all of them. With `rough` it stays at those few.
  */
 export function* sampleFunction(
-  fn: PlottableFunction, spec: SampleSpec, allowance: Budget = { remaining: LIMITS.plotFunctionSteps }
+  fn: PlottableFunction, spec: SampleSpec, allowance: Budget = { remaining: LIMITS.plotFunctionSteps }, grow?: (curve: Curve, ended: boolean) => void, rough = false
 ): Generator<void, Curve> {
   const total = allowance.remaining;
-  const sampling: Budget = { remaining: Math.floor(total * SAMPLING.samplingShare) };
+  const firstPass = grow ? total : Math.floor(total * SAMPLING.samplingShare);
+  const sampling: Budget = { remaining: firstPass };
   const checking: Budget = { remaining: 0 };
   let budget = sampling;
   let second = false;
@@ -220,7 +230,7 @@ export function* sampleFunction(
       if (illPlaces.length) trustworthy.push(x);
       return result;
     }
-    if (result.code === 'budgetExceeded') throw second ? new Exhausted() : sampled ? new Starved() : new Abandon(result);
+    if (result.code === 'budgetExceeded') throw grow ? new Abandon(result) : second ? new Exhausted() : sampled ? new Starved() : new Abandon(result);
     if (result.code === 'illConditioned' || result.code === 'notConverged') numericalFailures.add(x);
     if (result.code === 'illConditioned' && x >= view.xMin && x <= view.xMax) illPlaces.push(x);
     return undefined;
@@ -380,14 +390,31 @@ export function* sampleFunction(
       push({ interval, depth, error, middle, ym, fresh: false });
     }
     yield* look(whole, 0, true);
+    const halve = function* ({ interval, depth, middle, ym }: Open): Generator<void> {
+      yield* look({ xa: interval.xa, ya: interval.ya, xb: middle, yb: ym }, depth + 1);
+      yield* look({ xa: middle, ya: ym, xb: interval.xb, yb: interval.yb }, depth + 1);
+    };
     while (open.length > 0 && used + 2 <= allow) {
-      const { interval, depth, middle, ym, fresh } = take();
+      const next = take();
+      const { interval, depth, fresh } = next;
       if (fresh) {
         yield* look(interval, depth, true);
         continue;
       }
-      yield* look({ xa: interval.xa, ya: interval.ya, xb: middle, yb: ym }, depth + 1);
-      yield* look({ xa: middle, ya: ym, xb: interval.xb, yb: interval.yb }, depth + 1);
+      yield* halve(next);
+    }
+    const hidden = ({ interval: { ya, yb } }: Open): boolean => Math.max(ya, yb) < view.yMin || Math.min(ya, yb) > view.yMax;
+    if (allow === SAMPLING.columnWork && open.some(hidden)) {
+      // A logarithm is as bent in every halving on the way to its pole, so what is far below the view has taken a part of the
+      // work (#720): what is seen of the curve gets some more.
+      const rest: Open[] = [];
+      for (let more = SAMPLING.seenWork; open.length > 0;) {
+        const next = take();
+        if (next.fresh || more < 2 || hidden(next)) { rest.push(next); continue; }
+        yield* halve(next);
+        more -= 2;
+      }
+      open.push(...rest);
     }
     for (const { interval, error } of open) leaves.push({ ...interval, tag: error > SAMPLING.unresolvedPx ? 'weak' : 'ok', loose: true });
     {
@@ -725,17 +752,47 @@ export function* sampleFunction(
     return best;
   }
 
+  /** The samples so far, joined where the curve does not leap past the whole view. */
+  const chords = (xs: readonly number[], ys: readonly (number | undefined)[]): Curve => {
+    const pieces: number[][] = [];
+    let last: number | undefined;
+    for (let column = 0; column <= columns; column += 1) {
+      if (!(column in xs)) continue;
+      const y = ys[column];
+      if (y !== undefined) {
+        if (last === undefined || Math.abs(pixel(y) - pixel(last)) > spec.height) pieces.push([]);
+        pieces[pieces.length - 1]!.push(xs[column]!, y);
+      }
+      last = y;
+    }
+    return { id: fn.id, label: fn.label, segments: pieces, roots: [], rootsLimited: false, breaks: [], unresolved: [], zeroSpans: [], coarse: false, growing: true, failure: null };
+  };
+
   try {
     const xs: number[] = [];
     const ys: (number | undefined)[] = [];
     let perEval = 1;
-    for (let column = 0; column <= columns; column += 1) {
-      const x = column === columns ? view.xMax : view.xMin + column * dx;
-      const before = budget.remaining;
-      const y = yield* evaluate(x);
-      perEval = Math.max(perEval, before - budget.remaining);
-      xs.push(x);
-      ys.push(y);
+    let shownAt = budget.remaining;
+    for (const stride of grow ? [SAMPLING.firstStride, 1] : [1]) {
+      for (let next = 0; next <= columns; next = next < columns ? Math.min(columns, next + stride) : next + 1) {
+        if (next in xs) continue;
+        const x = next === columns ? view.xMax : view.xMin + next * dx;
+        const before = budget.remaining;
+        ys[next] = yield* evaluate(x);
+        xs[next] = x;
+        perEval = Math.max(perEval, before - budget.remaining);
+        if (grow && stride > 1 && shownAt - budget.remaining >= LIMITS.plotPieceSteps) {
+          shownAt = budget.remaining;
+          grow(chords(xs, ys), false);
+        }
+      }
+      if (!grow || stride === 1) continue;
+      const first = chords(xs, ys);
+      if (rough) {
+        allowance.remaining = budget.remaining;
+        return first;
+      }
+      grow(first, true);
     }
     const pixels = ys.map(y => (y === undefined ? undefined : pixel(y)));
     // Second difference at a column, in pixels: how far the curve bends there. Undefined neighbours count as straight.
@@ -786,7 +843,7 @@ export function* sampleFunction(
       toCome[column] = toCome[column + 1]! + (isBent[column] || edge ? 1 : isAudited[column] ? SAMPLING.auditWeight : 0);
     }
     /** What the first pass has left, spread over a quarter of the columns still to refine (most settle in a few samples and hand their share on), at what a sample has cost so far. */
-    const shareAt = (column: number): number =>
+    const shareAt = (column: number): number => grow ? SAMPLING.columnWork :
       Math.floor(budget.remaining / (Math.max(2, toCome[column]! * SAMPLING.refiningShare) * perEval * 1.25));
     // Roughness that is already past what `coarse` needs cannot be undone by the columns to come: the rest is not refined.
     const hopeless = Math.max(8, Math.ceil(consideredColumns * SAMPLING.coarseShare));
@@ -814,7 +871,7 @@ export function* sampleFunction(
       unresolved.length = 0;
       current = null;
       if (looked >= needed && rough >= looked * SAMPLING.coarseShare) {
-        allowance.remaining = total - (Math.floor(total * SAMPLING.samplingShare) - sampling.remaining);
+        allowance.remaining = total - (firstPass - sampling.remaining);
         return { id: fn.id, label: fn.label, segments: [], roots: [], rootsLimited: false, breaks: [], unresolved: [], zeroSpans: [], coarse: true, failure: null };
       }
     }
@@ -887,7 +944,7 @@ export function* sampleFunction(
     // and nothing is drawn across them.
     second = true;
     budget = checking;
-    checking.remaining = total - (Math.floor(total * SAMPLING.samplingShare) - sampling.remaining);
+    checking.remaining = total - (firstPass - sampling.remaining);
     current = null;
     // Near a pole several finest intervals each end a piece, leaving slivers a sixty-fourth of a column wide or less
     // between the breaks. They are invisible and only add noise, so they go; the breaks themselves are kept.

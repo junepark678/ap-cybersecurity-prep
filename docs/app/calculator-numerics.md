@@ -141,6 +141,8 @@ Adaptive Gauss-Kronrod (7, 15) with the standard QUADPACK QK15 nodes and weights
   diagnostic it makes `tan(x)` on [-2, 2], `20 + tan(x)` and `3 + x/(x²-1)` fail instead of cancelling.
 * **Two channels.** The integrand and the integrand less its value at `m`, from the same samples. Both must meet
   their targets (above); the leaf with the largest error in the channel furthest above its target is bisected.
+  The target of the second channel is never below the rounding of the sum itself: over a short range the
+  integrand hardly differs from its value at `m`, and `integral(cos(x^2), 0, 0.01)` was `notConverged` for it (#720).
 * **Poles.** An undefined sample inside is `undefinedInInterval`. A pole that no node lands on is closed in on until
   a leaf spans at most 128 adjacent doubles; those doubles (strictly inside the limits) are then scanned one by
   one. An undefined one is `undefinedInInterval` (`integral(1/(x-0.1), 0, 1)`), and if all are finite the integral

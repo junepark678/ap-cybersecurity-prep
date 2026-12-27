@@ -3,7 +3,7 @@ import { NO_NAMES, rowNames, type Names } from '../names';
 import { caretAt, endOf, rangeOf, rowAt, settled, type Place, type State } from './edit';
 import { print } from './print';
 import { read } from './read';
-import { WORDY, type Row, type Spans } from './tree';
+import { withLetters, WORDY, type Row, type Spans } from './tree';
 
 /** One field's own state: the tree with its caret, the line it stands for, and the steps that can be undone. */
 export class FieldModel {
@@ -58,6 +58,7 @@ export class FieldModel {
       this.run = false;
       return false;
     }
+    next = { ...next, row: withLetters(next.row, this.names) };
     const { text, spans } = print(next.row, this.given);
     if (text.length > LIMITS.maxCharacters && text.length > this.text.length) return false;
     const run = typed !== undefined && WORDY.test(typed) && !next.just;

@@ -55,7 +55,7 @@ describe('classifying a relation (#376)', () => {
   it('refuses a chain and a comparison with no x or y, and says why', () => {
     const [chain, constant] = compile('1 < x < 3', '2 < 5');
     expect(chain).toMatchObject({ ok: false, reason: 'unsupported', label: 'r1', failure: { code: 'syntax', span: { start: 6, end: 7 } } });
-    expect((chain as { failure: { message: string } }).failure.message).toMatch(/each comparison on its own row/);
+    expect((chain as { failure: { message: string } }).failure.message).toMatch(/a chain is not graphed/);
     expect(constant).toMatchObject({ ok: false, reason: 'unsupported', failure: { code: 'syntax' } });
     expect((constant as { failure: { message: string } }).failure.message).toMatch(/no x or y/);
   });
@@ -70,21 +70,16 @@ describe('classifying a relation (#376)', () => {
     expect((bare as PlottableFunction).valueAt(10)).toBe(11);
   });
 
-  it('keeps a coordinate definition\'s value for the other rows, as the calculator does, and draws it too (review of #376)', () => {
-    // As on main: `y = 2` beside `f(x) = x + y` makes f(2) = 4, and `x = 3` beside `f(t) = x*t` makes f(2) = 6.
+  it('draws a row of x or y and gives neither a value (S9 of #720)', () => {
     const [level, f] = compile('y = 2', 'f(x) = x + y');
     expect(level).toMatchObject({ ok: true, label: 'y1' });
     expect((level as PlottableFunction).valueAt(-7)).toBe(2);
-    expect(f).toMatchObject({ ok: true, label: 'f(x)' });
-    expect((f as PlottableFunction).valueAt(2)).toBe(4);
-    const [vertical, g] = compile('x = 3', 'f(t) = x*t');
+    expect(f).toMatchObject({ ok: false, reason: 'failure', failure: { code: 'unknownName', message: "Unknown name 'y'." } });
+    const [vertical, square, g] = compile('x = 3', 'x^2', 'f(t) = x*t');
     expect(relationOf(vertical!)).toMatchObject({ form: 'x', label: 'r1' });
     expect(finish(relationOf(vertical!).evaluate(5, 0, { remaining: 1000 }))).toBe(2);
-    expect((g as PlottableFunction).valueAt(2)).toBe(6);
-    // A definition in the other coordinate is still a curve to draw, and its error reaches the rows that use it, as on main.
-    const [line, uses] = compile('y = 2x + 1', 'f(t) = y*t');
-    expect((line as PlottableFunction).valueAt(1)).toBe(3);
-    expect((uses as PlottableFunction).valueAt(2)).toMatchObject({ code: 'unknownName', message: "'y' has an error: Unknown name 'x'." });
+    expect((square as PlottableFunction).valueAt(5)).toBe(25);
+    expect(g).toMatchObject({ ok: false, failure: { code: 'unknownName' } });
   });
 
   it('reads a call of a built-in function on the left as one side of a comparison, not as a definition (review of #376)', () => {

@@ -1,8 +1,8 @@
-import { INDEXED_CALLS, mentionsName, PATH_PARAMETER, type CallNode, type Comparison, type ComparisonOp, type Node, type ParsedRow, type Piece } from './ast';
+import { freeNames, INDEXED_CALLS, mentionsName, PATH_PARAMETER, type CallNode, type Comparison, type ComparisonOp, type Node, type ParsedRow, type Piece } from './ast';
 import { CalcFailure } from './errors';
-import { BUILTINS, CONSTANTS, isReservedName, LOG_BASE } from './functions';
+import { ALSO_VALUES, BUILTINS, CONSTANTS, isReservedName, LOG_BASE } from './functions';
 import { LIMITS } from './limits';
-import { isCall, rowNames, type Names } from './names';
+import { isCall, isPair, onlyLetter, rowNames, type Names } from './names';
 import { tokenize, type Token, type TokenKind } from './tokenizer';
 import type { Failure, Span } from './types';
 
@@ -16,7 +16,7 @@ export type ParseOutcome = { readonly ok: true; readonly row: ParsedRow } | { re
  *   * /  and implicit multiplication   20
  *   + -  (prefix)     25   so `-2^2` is `-(2^2)` but `-2*3` is `(-2)*3`
  *   ^                 30
- *   !    (postfix)    40   so `2^3!` is `2^(3!)`
+ *   ! %  (postfix)    40   so `2^3!` is `2^(3!)`
  */
 const BP = { additive: 10, multiplicative: 20, prefix: 25, power: 30, postfix: 40 } as const;
 
@@ -40,8 +40,7 @@ const STARTS_OPERAND: ReadonlySet<TokenKind> = new Set<TokenKind>(['number', 'na
 /**
  * Parses one row: an empty row, an expression, a variable definition `a=...`, a one-parameter function definition
  * `f(x)=...`, or a relation such as `y < 2x + 1`, `x^2 + y^2 = 25` or `1 < x < 3` (#376). A row that starts `name =` is
- * always a definition, so `a = 2` and `y = 2x + 1` keep their meaning; the graph also draws a definition of `x` or `y`
- * (`relationOf`). Applies the per-row limits of ADR 0004 (characters, syntax nodes, depth). Spans in the result and in any
+ * always a definition, but for x and y: `x = 3` and `y = 2x + 1` are lines and give nothing a value (#720). Applies the per-row limits of ADR 0004 (characters, syntax nodes, depth). Spans in the result and in any
  * failure are offsets into `text`. Never throws. `names` are those the other rows define (`namesOf`): `ab` is a product unless
  * a row defines it, and so is `a(b + c)` unless `a` is a function.
  */
@@ -49,12 +48,62 @@ export function parseRow(text: string, names?: Names): ParseOutcome {
   try {
     if (text.length > LIMITS.maxCharacters) {
       throw new CalcFailure('limitExceeded', { start: LIMITS.maxCharacters, end: text.length },
-        `A row can have at most ${LIMITS.maxCharacters} characters.`);
+        `at most ${LIMITS.maxCharacters} characters`);
     }
     const known = rowNames(text, names);
-    return { ok: true, row: new RowParser(tokenize(text, known), known).parse() };
+    return { ok: true, row: new RowParser(joinThousands(tokenize(text, known), known, isPair(text)), known).parse() };
   } catch (error) {
     if (error instanceof CalcFailure) return { ok: false, failure: error.toFailure() };
+    throw error;
+  }
+}
+
+/** Three digits with nothing between them and the comma before. */
+const THOUSAND = /^\d{3}(?:\.\d*)?$/;
+
+/**
+ * `1,250.50` as one number (#720), where a comma can part nothing: not between the arguments of a call or the pieces of a
+ * function, nor in a row that is a pair, so `max(1,200)` has two arguments and `(1,200)` is a point.
+ */
+function joinThousands(tokens: readonly Token[], names: Names, pair: boolean): readonly Token[] {
+  if (!tokens.some(token => token.kind === ',')) return tokens;
+  const joined: Token[] = [];
+  const parted = [false];
+  for (let index = 0; index < tokens.length; index += 1) {
+    const token = tokens[index]!;
+    const before = joined[joined.length - 1];
+    const next = tokens[index + 1];
+    if (token.kind === '(') {
+      const calls = before?.kind === 'name' ? isCall(before.text, names, token.span.start > before.span.end) : before?.kind === "'" || joined[joined.length - 2]?.kind === '_';
+      parted.push(calls || (pair && index === 0));
+    } else if (token.kind === '{') parted.push(true);
+    else if (token.kind === ')' || token.kind === '}') { if (parted.length > 1) parted.pop(); }
+    else if (token.kind === ',' && !parted[parted.length - 1] && before?.kind === 'number' && /^\d{1,3}(?:,\d{3})*$/.test(before.text)
+      && next && THOUSAND.test(next.text) && before.span.end === token.span.start && token.span.end === next.span.start) {
+      const text = `${before.text},${next.text}`;
+      joined[joined.length - 1] = { kind: 'number', text, span: { start: before.span.start, end: next.span.end }, value: Number(text.replace(/,/g, '')) };
+      index += 1;
+      continue;
+    }
+    joined.push(token);
+  }
+  return joined;
+}
+
+/** `text` without the commas that only part thousands. */
+export function withoutThousands(text: string, names?: Names): string {
+  try {
+    const known = rowNames(text, names);
+    let plain = '';
+    let from = 0;
+    for (const { kind, span } of joinThousands(tokenize(text, known), known, isPair(text))) {
+      if (kind !== 'number') continue;
+      plain += text.slice(from, span.start) + text.slice(span.start, span.end).replace(/,/g, '');
+      from = span.end;
+    }
+    return plain + text.slice(from);
+  } catch (error) {
+    if (error instanceof CalcFailure) return text;
     throw error;
   }
 }
@@ -68,6 +117,9 @@ function sequenceRow(call: CallNode): ParsedRow {
   if (index.type !== 'name') throw new Error('The index of a sequence is a name.');
   return { kind: 'sequence', term: call.args[0]!, index: index.name, indexSpan: index.span, from: call.args[2]!, to: call.args[3]!, span: call.span };
 }
+
+/** Stands for the letter of a derivative until it is known. */
+const ITSELF = '';
 
 type DefinitionHead =
   | { readonly kind: 'variable'; readonly name: string; readonly nameSpan: Span }
@@ -87,7 +139,7 @@ class RowParser {
     if (!sequence) return row;
     if (this.sequenceCalls.length === 1 && row.kind === 'expression' && row.expression === sequence) return sequenceRow(sequence);
     const stray = row.kind === 'expression' && row.expression === sequence ? this.sequenceCalls[1]! : sequence;
-    throw new CalcFailure('syntax', stray.nameSpan, 'seq(...) draws a sequence, so it must be a whole row on its own, as in seq(2n + 1, n, 1, 10).');
+    throw new CalcFailure('syntax', stray.nameSpan, 'seq is a row of its own');
   }
 
   private parseRow(): ParsedRow {
@@ -114,6 +166,10 @@ class RowParser {
       return { ...head, expression };
     }
     const comparison = this.parseComparison(0);
+    const [first, second] = this.tokens;
+    if (comparison.ops.length > 1 && second?.kind === '=' && (first!.text === 'x' || first!.text === 'y')) {
+      throw this.unexpected({ kind: comparison.ops[1]!, text: comparison.ops[1]!, span: comparison.opSpans[1]! });
+    }
     const leftover = this.peek();
     if (leftover.kind !== 'end') throw this.unexpected(leftover);
     return comparison.ops.length ? { kind: 'relation', comparison } : { kind: 'expression', expression: comparison.operands[0]! };
@@ -145,7 +201,7 @@ class RowParser {
     this.expect(',');
     const y = this.parseExpression(0, inner);
     if (this.peek().kind === ',') {
-      throw new CalcFailure('syntax', this.peek().span, 'A parametric curve is a pair (x(t), y(t)): two expressions in t, and no more.');
+      throw new CalcFailure('syntax', this.peek().span, 'a pair has two parts');
     }
     const end = this.expect(')');
     const range = this.parseRange();
@@ -163,7 +219,7 @@ class RowParser {
     const range = this.parseComparison(0);
     const leftover = this.peek();
     if (leftover.kind !== 'end') throw this.unexpected(leftover);
-    if (!range.ops.length) throw new CalcFailure('syntax', range.span, 'After ":" write the range of the parameter, such as 0 <= t <= 10.');
+    if (!range.ops.length) throw new CalcFailure('syntax', range.span, 'range expected');
     return range;
   }
 
@@ -194,7 +250,8 @@ class RowParser {
     const [first, second, third, fourth, fifth] = this.tokens;
     if (first?.kind !== 'name') return null;
     if (second?.kind === '=') {
-      this.reserve(first);
+      if (first.text === 'x' || first.text === 'y') return null;
+      if (!ALSO_VALUES.has(first.text)) this.reserve(first);
       this.position = 2;
       return { kind: 'variable', name: first.text, nameSpan: first.span };
     }
@@ -221,8 +278,8 @@ class RowParser {
         if (depth > 0) continue;
         if (this.tokens[i + 1]?.kind !== '=') return;
         const span = { start: this.tokens[2]!.span.start, end: token.span.start };
-        if (commas > 0) throw new CalcFailure('arity', span, 'A user function takes exactly one parameter.');
-        if (called) throw new CalcFailure('syntax', span, 'A function definition needs a single parameter name, as in f(x)=x^2.');
+        if (commas > 0) throw new CalcFailure('arity', span, 'one parameter');
+        if (called) throw new CalcFailure('syntax', span, 'one parameter');
       } else if (token.kind === ',' && depth === 1) commas += 1;
     }
   }
@@ -233,7 +290,7 @@ class RowParser {
 
   private reserve(token: Token): void {
     if (isReservedName(token.text)) {
-      throw new CalcFailure('syntax', token.span, `'${token.text}' is a built-in name and cannot be redefined.`);
+      throw new CalcFailure('syntax', token.span, `'${token.text}' is a built-in name`);
     }
   }
 
@@ -245,6 +302,14 @@ class RowParser {
       if (token.kind === '!') {
         this.position += 1;
         left = this.make({ type: 'factorial', operand: left, span: { start: left.span.start, end: token.span.end } });
+        continue;
+      }
+      if (token.kind === '%') {
+        const last = this.tokens[this.position - 1]!.kind;
+        if (last !== 'number' && last !== ')') throw this.unexpected(token);
+        this.position += 1;
+        const hundred = this.make<Node>({ type: 'number', value: 100, span: token.span });
+        left = this.make({ type: 'binary', op: '/', left, right: hundred, implicit: false, span: { start: left.span.start, end: token.span.end } });
         continue;
       }
       const infix = INFIX[token.kind] ?? (STARTS_OPERAND.has(token.kind) ? IMPLICIT_MULTIPLICATION : undefined);
@@ -265,6 +330,7 @@ class RowParser {
         return this.make({ type: 'number', value: token.value!, span: token.span, literal: token.text });
       case 'name':
         if (this.peek().kind === '_') return this.parseLogarithm(token, depth);
+        if (this.peek().kind === "'") return this.parsePrimes(token, depth);
         // A name that is no function multiplies the parentheses after it, as a number does.
         return this.peek().kind === '(' && this.calls(token, this.peek()) ? this.parseCall(token, depth) : this.make({ type: 'name', name: token.text, span: token.span });
       case '(': {
@@ -303,34 +369,82 @@ class RowParser {
     return this.make<CallNode>({ type: 'call', name: LOG_BASE, nameSpan: name.span, args: [x, base], span: { start: name.span.start, end: close.span.end } });
   }
 
+  /** `f'(2)`, `f''(x)`: the derivative of a row's function there. */
+  private parsePrimes(name: Token, depth: number): Node {
+    const first = this.peek();
+    let primes = 0;
+    for (; this.peek().kind === "'"; primes += 1) this.position += 1;
+    if (BUILTINS.has(name.text) || !isCall(name.text, this.names)) throw this.unexpected(first);
+    if (this.peek().kind !== '(') throw this.unexpected(this.peek(), "Expected '('");
+    const call = this.parseCall(name, depth) as CallNode;
+    if (call.args.length !== 1) return call;
+    const { span, nameSpan } = call;
+    const x = (): Node => this.make({ type: 'name', name: 'x', span });
+    let body: Node = this.make<CallNode>({ ...call, args: [x()] });
+    for (; primes > 0; primes -= 1) {
+      body = this.make<CallNode>({ type: 'call', name: 'derivative', nameSpan, args: [body, primes > 1 ? x() : call.args[0]!], span });
+    }
+    return body;
+  }
+
   private parseCall(name: Token, depth: number): Node {
+    const calculus = name.text === 'derivative' || name.text === 'integral';
     const open = this.take();
     const inner = this.enter(depth, open);
     const args: Node[] = [];
     if (this.peek().kind !== ')') {
       for (;;) {
-        args.push(this.parseExpression(0, inner));
+        // `derivative(x^2)` and `derivative(t^2,,t)` have no place: they are the derivative at the letter itself.
+        const nowhere = name.text === 'derivative' && args.length === 1 && (this.peek().kind === ',' || this.peek().kind === ')');
+        args.push(nowhere ? this.itself(this.peek()) : this.parseExpression(0, inner));
         if (this.peek().kind !== ',') break;
         this.position += 1;
       }
     }
     const close = this.expect(')');
+    if (calculus && args.length) return this.calculusCall(name, args, { start: name.span.start, end: close.span.end });
     const call = this.make<CallNode>({ type: 'call', name: name.text, nameSpan: name.span, args, span: { start: name.span.start, end: close.span.end } });
     if (INDEXED_CALLS.includes(call.name)) this.checkIndexedCall(call);
     return call;
   }
 
+  private itself(token: Token): Node {
+    return { type: 'name', name: ITSELF, span: { start: token.span.start, end: token.span.start } };
+  }
+
+  /**
+   * `integral(t^2, 0, 1)`, and with its letter said last, `integral(a t^2, 0, 1, t)` (#720). Without it the letter is x where
+   * the expression has one, and else the only letter in it that nothing gives a value. Where there are more it stays x, and
+   * the letters are missing as they are in any row.
+   */
+  private calculusCall(name: Token, given: readonly Node[], span: Span): Node {
+    const count = name.text === 'derivative' ? 2 : 3;
+    const last = given[count];
+    const said = given.length === count + 1 && last?.type === 'name' && !isReservedName(last.name) ? last.name : null;
+    const args = said === null ? [...given] : given.slice(0, count);
+    const variable = said ?? this.letterOf(args[0]!);
+    if (name.text === 'derivative' && args.length === 1) args.push(this.itself({ ...name, span: { start: span.end - 1, end: span.end } }));
+    const at = args[1];
+    if (at?.type === 'name' && at.name === ITSELF) args[1] = this.make({ ...at, name: variable });
+    return this.make<CallNode>({ type: 'call', name: name.text, nameSpan: name.span, args, span, ...(variable === 'x' ? {} : { variable }) });
+  }
+
+  private letterOf(expression: Node): string {
+    return mentionsName(expression, 'x') ? 'x'
+      : onlyLetter(freeNames(expression, name => this.names.has(name) || isReservedName(name))) ?? 'x';
+  }
+
   /** `sum(term, k, from, to)` and `seq(term, n, from, to)`: four arguments, the second a plain name of the index (#363). */
   private checkIndexedCall(call: CallNode): void {
     if (call.args.length !== 4) {
-      throw new CalcFailure('arity', call.span, `${call.name} takes 4 arguments, as in ${call.name}(term, k, from, to), not ${call.args.length}.`);
+      throw new CalcFailure('arity', call.span, `${call.name} takes 4 arguments`);
     }
     const index = call.args[1]!;
     if (index.type !== 'name') {
-      throw new CalcFailure('syntax', index.span, `The second argument of ${call.name} names the index, as in ${call.name}(k^2, k, 1, 10).`);
+      throw new CalcFailure('syntax', index.span, `the second argument names the index`);
     }
     if (CONSTANTS.has(index.name) || BUILTINS.has(index.name)) {
-      throw new CalcFailure('syntax', index.span, `'${index.name}' is a built-in name and cannot be the index of ${call.name}.`);
+      throw new CalcFailure('syntax', index.span, `'${index.name}' is a built-in name`);
     }
     if (call.name === 'seq') this.sequenceCalls.push(call);
   }
@@ -345,7 +459,7 @@ class RowParser {
     const pieces: Piece[] = [];
     for (;;) {
       if (pieces.length >= LIMITS.maxPieces) {
-        throw new CalcFailure('limitExceeded', this.peek().span, `A piecewise function can have at most ${LIMITS.maxPieces} pieces.`);
+        throw new CalcFailure('limitExceeded', this.peek().span, `at most ${LIMITS.maxPieces} pieces`);
       }
       const start = this.peek().span.start;
       const first = this.parseComparison(inner);
@@ -357,12 +471,12 @@ class RowParser {
       } else if (first.ops.length === 0) {
         piece = { condition: null, value: first.operands[0]!, span: first.span };
       } else {
-        throw new CalcFailure('syntax', first.opSpans[0]!, "A condition needs a value after a colon, as in {x < 0 : -x, x}.");
+        throw new CalcFailure('syntax', first.opSpans[0]!, "a condition needs a value after a colon");
       }
       pieces.push(piece);
       if (this.peek().kind !== ',') break;
       if (piece.condition === null) {
-        throw new CalcFailure('syntax', this.peek().span, 'The piece without a condition applies to everything else, so it must be the last one.');
+        throw new CalcFailure('syntax', this.peek().span, 'the piece without a condition is the last');
       }
       this.position += 1;
     }
@@ -373,7 +487,7 @@ class RowParser {
   private make<T extends Node>(node: T): T {
     this.nodeCount += 1;
     if (this.nodeCount > LIMITS.maxNodes) {
-      throw new CalcFailure('limitExceeded', node.span, `A row can have at most ${LIMITS.maxNodes} syntax nodes.`);
+      throw new CalcFailure('limitExceeded', node.span, `at most ${LIMITS.maxNodes} nodes`);
     }
     return node;
   }
@@ -381,7 +495,7 @@ class RowParser {
   /** Depth of the construct that `token` opens; fails when it would nest too deeply. */
   private enter(depth: number, token: Token): number {
     if (depth + 1 > LIMITS.maxDepth) {
-      throw new CalcFailure('limitExceeded', token.span, `Expressions can nest at most ${LIMITS.maxDepth} levels deep.`);
+      throw new CalcFailure('limitExceeded', token.span, `at most ${LIMITS.maxDepth} deep`);
     }
     return depth + 1;
   }

@@ -2,7 +2,7 @@ import { h, type VNode } from 'preact';
 import { calculatorFieldText as words } from '../../text/calculator-field';
 import { NO_NAMES, type Names } from '../names';
 import type { Step } from './edit';
-import { INVERSE, isBox, isChar, isFunction, LETTER, nameOf, RELATION, tokens, type Atom, type Box, type Row, type Token } from './tree';
+import { INVERSE, isBox, isChar, isFunction, LETTER, letterOf, nameOf, RELATION, tokens, type Atom, type Box, type Row, type Token } from './tree';
 
 /**
  * The tree as native MathML, laid out by the engine in the face of the questions' formulas (`render/Math.css`). Each row
@@ -102,6 +102,14 @@ function atoms(row: Row, where: Where): VNode[] {
         const upright = m('mi', { mathvariant: NORMAL, 'data-atom': inverse ? undefined : name(at) }, inverse ?? atom.name);
         add(inverse ? m('msup', { 'data-atom': name(at) }, upright, m('mn', null, '−1')) : isFunction(atom.name) ? upright
           : m('mi', { 'data-atom': name(at) }, atom.name === 'pi' ? 'π' : 'θ'));
+      } else if (atom.t === 'char' && atom.c === "'" && token.kind === 'name' && base) {
+        // The primes stand together behind the end of the name: the sign is drawn high as it is.
+        const from = at;
+        while (at + 1 < token.to && isChar(row[at + 1], /^'$/)) at += 1;
+        list.pop();
+        const primes = Array.from({ length: at - from + 1 }, (_, index) => m('mo', { 'data-atom': name(from + index), lspace: ZERO, rspace: ZERO, form: 'postfix', stretchy: FALSE }, '′'));
+        const on: { readonly drawn: VNode; readonly sub?: VNode } = base;
+        add(m('mrow', null, on.sub ? m('msub', null, on.drawn, on.sub) : on.drawn, gap('0.08em'), ...primes));
       } else if (atom.t === 'char') {
         if (token.kind === 'space') { list.push(m('mspace', { width: spaceWidth(row, at, where.names), 'data-atom': name(at) })); base = null; continue; }
         if (token.kind !== 'operator') { add(single(token, at)); continue; }
@@ -131,6 +139,11 @@ const isSum = (row: Row): boolean => tokens(row).some(({ kind, from }, index) =>
 function structure(atom: Box, where: Where, at: number, name: string): VNode {
   const { slots } = atom;
   const slot = (index: number, empty: 'hole' | 'room' | 'later' = 'hole', small = false): VNode => slotRow(slots[index]!, where, at, index, empty, { small });
+  /** The letter of an integral or a derivative; an empty place where it is not clear. */
+  const over = (): VNode => {
+    const letter = letterOf(atom, where.names);
+    return letter ? m('mi', null, letter === 'theta' ? 'θ' : letter) : m('mrow', { class: 'MathField__hole' }, strut(), gap('0.55em'));
+  };
   const fences = FENCES[atom.t];
   if (fences) return m('mrow', { 'data-atom': name }, fence(fences[0], 'prefix', isTall(slots[0]!)), slot(0, atom.t === 'paren' ? 'room' : 'hole'), fence(fences[1], 'postfix', isTall(slots[0]!), atom.soft));
   switch (atom.t) {
@@ -139,7 +152,7 @@ function structure(atom: Box, where: Where, at: number, name: string): VNode {
     case 'root': return m('mroot', { 'data-atom': name }, slot(1), slot(0, 'hole', true));
     case 'integral': return m('mrow', { 'data-atom': name },
       m('msubsup', null, m('mo', { largeop: TRUE, stretchy: FALSE, lspace: ZERO, rspace: ZERO }, '∫'), slot(0, 'hole', true), slot(1, 'hole', true)),
-      gap(THIN), slot(2), gap(THIN), m('mi', null, 'd'), m('mi', null, 'x'));
+      gap(THIN), slot(2), gap(THIN), m('mi', null, 'd'), over());
     case 'sum': {
       const grouped = isSum(slots[3]!);
       return m('mrow', { 'data-atom': name },
@@ -148,8 +161,8 @@ function structure(atom: Box, where: Where, at: number, name: string): VNode {
         gap(THIN), grouped && fence('(', 'prefix', isTall(slots[3]!)), slot(3), grouped && fence(')', 'postfix', isTall(slots[3]!)));
     }
     case 'derivative': return m('mrow', { 'data-atom': name },
-      m('mfrac', { displaystyle: TRUE }, m('mi', null, 'd'), m('mrow', null, m('mi', null, 'd'), m('mi', null, 'x'))),
-      gap(THIN), m('msub', null, m('mrow', null, fence('(', 'prefix', isTall(slots[0]!)), slot(0), fence(')', 'postfix', isTall(slots[0]!)), fence('|', 'postfix', TALL)), m('mrow', { class: 'MathField__script' }, m('mi', null, 'x'), ...equals(), slot(1, 'hole', true))));
+      m('mfrac', { displaystyle: TRUE }, m('mi', null, 'd'), m('mrow', null, m('mi', null, 'd'), over())),
+      gap(THIN), m('msub', null, m('mrow', null, fence('(', 'prefix', isTall(slots[0]!)), slot(0), fence(')', 'postfix', isTall(slots[0]!)), fence('|', 'postfix', TALL)), m('mrow', { class: 'MathField__script' }, over(), ...equals(), slot(1, 'hole', true))));
     default: {
       const lines: VNode[] = [];
       for (let index = 0; index < slots.length; index += 2) {

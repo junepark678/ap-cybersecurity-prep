@@ -1,8 +1,9 @@
-import type { BinaryNode, CallNode, Comparison, ComparisonOp, NameNode, Node, NumberNode, PiecewiseNode } from './ast';
-import { derivative, integrate, type Sample } from './calculus';
+import { boundBy, mentionsName, type BinaryNode, type CallNode, type Comparison, type ComparisonOp, type NameNode, type Node, type NumberNode, type PiecewiseNode } from './ast';
+import { derivative, integrate, isUndefinedSample, type Sample } from './calculus';
 import { CalcFailure, MathFailure } from './errors';
 import { BUILTINS, CONSTANTS, factorial, power, reduce, type Rational } from './functions';
 import { LIMITS } from './limits';
+import type { Pieces } from './pieces';
 import type { AnalyzedRow } from './row-model';
 import type { Angle, Failure, RowResult, Span } from './types';
 
@@ -27,11 +28,13 @@ export interface EvalContext {
   readonly nesting: Nesting;
   /** The binding of a row-defined name, or undefined when no single row defines it. */
   readonly bindingFor: (name: string) => Binding | undefined;
+  /** For the drawing of a curve: the integrals known so far, and the name whose value `bindingFor` changes from place to place. */
+  readonly drawing?: { readonly pieces: Pieces; readonly moving: string | null };
 }
 
 /**
  * The names a body can see besides rows and constants, innermost first: the parameter of the user function
- * being evaluated, and `x` inside a derivative or an integral. A calculus operator adds `x` in front of the
+ * being evaluated, and the letter of a derivative or an integral. A calculus operator adds its letter in front of the
  * scope around it, so that the function's own parameter stays visible inside.
  */
 type Scope = Frame | null;
@@ -63,13 +66,13 @@ export function* evaluateRow(row: AnalyzedRow, ctx: EvalContext): Generator<void
       spend(ctx, parsed.comparison.span);
       yield;
       throw new CalcFailure('syntax', parsed.comparison.opSpans[0]!,
-        'A comparison has no single value. In graphing mode, a relation in x and y is drawn.');
+        'a comparison has no single value');
     }
     if (parsed.kind === 'parametric' || parsed.kind === 'polar' || parsed.kind === 'sequence') {
       spend(ctx, parsed.span);
       yield;
-      const what = parsed.kind === 'parametric' ? 'A parametric curve' : parsed.kind === 'polar' ? 'A polar curve' : 'A sequence';
-      throw new CalcFailure('syntax', parsed.span, `${what} has no single value. In graphing mode, it is drawn.`);
+      const what = parsed.kind === 'parametric' ? 'a path' : parsed.kind === 'polar' ? 'a path' : 'a sequence';
+      throw new CalcFailure('syntax', parsed.span, `${what} has no single value`);
     }
     // `+ 0` turns -0 into 0 so identical input always yields an identical (and printable) value.
     const value = (yield* evaluateNode(parsed.expression, null, ctx)) + 0;
@@ -115,7 +118,7 @@ function checkDefinition(row: AnalyzedRow, ctx: EvalContext): void {
 }
 
 function spend(ctx: EvalContext, span: Span): void {
-  if (ctx.budget.remaining <= 0) throw new CalcFailure('budgetExceeded', span, 'The calculation is too long to finish.');
+  if (ctx.budget.remaining <= 0) throw new CalcFailure('budgetExceeded', span, 'too long');
   ctx.budget.remaining -= 1;
 }
 
@@ -291,7 +294,7 @@ export function chainHolds(condition: Comparison, values: readonly number[]): bo
 /** The first piece to try, or the next after one whose condition did not hold; no piece left means the function has no value here. */
 function startPiece(node: PiecewiseNode, index: number, scope: Scope, tasks: Task[]): void {
   const piece = node.pieces[index];
-  if (!piece) throw new CalcFailure('invalidDomain', node.span, 'No piece of this function applies here, so it has no value.');
+  if (!piece) throw new CalcFailure('invalidDomain', node.span, 'no piece applies');
   if (!piece.condition) {
     tasks.push({ kind: 'visit', node: piece.value, scope });
     return;
@@ -319,16 +322,16 @@ function selectPiece(node: PiecewiseNode, index: number, scope: Scope, tasks: Ta
 function* summation(node: CallNode, from: number, to: number, scope: Scope, ctx: EvalContext): Generator<void, number> {
   const bound = (value: number, argument: number): void => {
     const span = node.args[argument]!.span;
-    if (!Number.isInteger(value)) throw new CalcFailure('invalidDomain', span, 'The bounds of a sum must be whole numbers.');
-    if (Math.abs(value) > LIMITS.maxIndex) throw new CalcFailure('limitExceeded', span, `A bound of a sum must be between -${LIMITS.maxIndex} and ${LIMITS.maxIndex}.`);
+    if (!Number.isInteger(value)) throw new CalcFailure('invalidDomain', span, 'whole bounds');
+    if (Math.abs(value) > LIMITS.maxIndex) throw new CalcFailure('limitExceeded', span, `bound too large`);
   };
   bound(from, 2);
   bound(to, 3);
   if (to - from + 1 > LIMITS.maxSumTerms) {
-    throw new CalcFailure('limitExceeded', node.span, `A sum can have at most ${LIMITS.maxSumTerms} terms; this one has ${to - from + 1}.`);
+    throw new CalcFailure('limitExceeded', node.span, `at most ${LIMITS.maxSumTerms} terms`);
   }
   if (ctx.nesting.depth >= LIMITS.maxCalculusDepth) {
-    throw new CalcFailure('limitExceeded', node.span, `Sums, derivatives and integrals can be nested at most ${LIMITS.maxCalculusDepth} deep.`);
+    throw new CalcFailure('limitExceeded', node.span, `at most ${LIMITS.maxCalculusDepth} deep`);
   }
   const index = (node.args[1] as NameNode).name;
   ctx.nesting.depth += 1;
@@ -349,7 +352,7 @@ function* summation(node: CallNode, from: number, to: number, scope: Scope, ctx:
 
 /**
  * Evaluates `derivative(expression, at)` or `integral(expression, lower, upper)` from the operand values already
- * computed (`at`, or the two limits). The expression is a sampled function of `x`, which shadows only another `x`:
+ * computed (`at`, or the two limits). The expression is a sampled function of its letter, which shadows only that name:
  * the enclosing function's parameter and the rows stay visible inside it.
  *
  * Sampling delegates to the evaluator again (one generator per nested calculus call), so how many can be
@@ -357,17 +360,87 @@ function* summation(node: CallNode, from: number, to: number, scope: Scope, ctx:
  */
 function* calculus(node: CallNode, operands: readonly number[], scope: Scope, ctx: EvalContext): Generator<void, number> {
   if (ctx.nesting.depth >= LIMITS.maxCalculusDepth) {
-    throw new CalcFailure('limitExceeded', node.span, `Derivatives and integrals can be nested at most ${LIMITS.maxCalculusDepth} deep.`);
+    throw new CalcFailure('limitExceeded', node.span, `at most ${LIMITS.maxCalculusDepth} deep`);
   }
   ctx.nesting.depth += 1;
   try {
-    const sample: Sample = x => evaluateNode(node.args[0]!, { name: 'x', value: x, parent: scope }, ctx);
-    return node.name === 'derivative'
-      ? yield* derivative(sample, operands[0]!, node.span)
-      : yield* integrate(sample, operands[0]!, operands[1]!, node.span);
+    const sample: Sample = x => evaluateNode(node.args[0]!, { name: boundBy(node)!, value: x, parent: scope }, ctx);
+    if (node.name === 'derivative') {
+      const slope = ctx.drawing ? yield* slopeOfIntegral(node, operands[0]!, scope, ctx, ctx.drawing.pieces.column) : null;
+      return slope ?? (yield* derivative(sample, operands[0]!, node.span, ctx.drawing?.pieces.column));
+    }
+    const [lower, upper] = operands as [number, number];
+    if (ctx.drawing && !changes(node, scope, ctx.drawing.moving)) {
+      return yield* ctx.drawing.pieces.integral(node, lower, upper, { sample, whole: (from, to) => integrate(sample, from, to, node.span) });
+    }
+    return yield* integrate(sample, lower, upper, node.span);
   } finally {
     ctx.nesting.depth -= 1;
   }
+}
+
+/**
+ * For a curve (#720): the slope at `at` of an integral whose bounds move, as in `f'(x)` with `f(x) = integral(g(t), 0, x)`, is the
+ * integrand at each bound times the slope of the bound, when the integral has a value and the integrand is level close by.
+ * Null for everything else, which is measured as any slope is; a value that is shown always is.
+ */
+function* slopeOfIntegral(node: CallNode, at: number, scope: Scope, ctx: EvalContext, column: number): Generator<void, number | null> {
+  let body = node.args[0]!;
+  let letter = boundBy(node)!;
+  let around = scope;
+  const isLetter = (bound: Node | undefined): boolean => bound?.type === 'name' && bound.name === letter;
+  while (body.type === 'call' && body.args.length === 1 && isLetter(body.args[0])) {
+    const binding = BUILTINS.has(body.name) ? null : ctx.bindingFor(body.name);
+    if (binding?.kind !== 'function') return null;
+    ({ body, parameter: letter } = binding);
+    around = null;
+  }
+  if (body.type !== 'call' || body.name !== 'integral' || body.args.length !== 3) return null;
+  const [integrand, lower, upper] = body.args as [Node, Node, Node];
+  const inside = boundBy(body)!;
+  if (inside !== letter && mentionsName(integrand, letter)) return null;
+  const inScope = (value: number): Scope => ({ name: letter, value, parent: around });
+  try {
+    yield* evaluateNode(body, inScope(at), ctx);
+    let slope = 0;
+    for (const bound of [lower, upper]) {
+      if (!mentionsName(bound, letter)) continue;
+      const place = yield* evaluateNode(bound, inScope(at), ctx);
+      const speed = isLetter(bound) ? 1 : yield* derivative(x => evaluateNode(bound, inScope(x), ctx), at, node.span, column);
+      const height = yield* levelAt(x => evaluateNode(integrand, { name: inside, value: x, parent: inScope(at) }, ctx), place, column);
+      if (height === null) return null;
+      slope += bound === upper ? height * speed : -height * speed;
+    }
+    return slope;
+  } catch (error) {
+    if (error instanceof CalcFailure && error.code !== 'budgetExceeded') return null;
+    throw error;
+  }
+}
+
+/** The value at `at` of a function that is level right beside it, or null where it steps or is too steep to tell. */
+function* levelAt(sample: Sample, at: number, column: number): Generator<void, number | null> {
+  const near = Math.max(column * 2 ** -30, Math.abs(at) * 2 ** -44);
+  const value = yield* sample(at);
+  const step = Math.max(Math.abs((yield* sample(at - near)) - value), Math.abs((yield* sample(at + near)) - value));
+  let size = Math.abs(value);
+  // A column away only says how large the values are hereabouts, where there is one.
+  for (const x of [at - column, at + column]) {
+    try {
+      size = Math.max(size, Math.abs(yield* sample(x)));
+    } catch (error) {
+      if (!isUndefinedSample(error)) throw error;
+    }
+  }
+  return step <= 1e-4 * size ? value : null;
+}
+
+/** Whether the integrand uses a name around it whose value changes while a curve is drawn, so that no piece can be kept. */
+function changes(node: CallNode, scope: Scope, moving: string | null): boolean {
+  const uses = (name: string): boolean => name !== boundBy(node) && mentionsName(node.args[0]!, name);
+  if (moving !== null && uses(moving)) return true;
+  for (let frame = scope; frame; frame = frame.parent) if (uses(frame.name)) return true;
+  return false;
 }
 
 function lookup(node: NameNode, scope: Scope, ctx: EvalContext): number {
@@ -411,8 +484,8 @@ function guarded(span: Span, compute: () => number, args: readonly Node[] = []):
 }
 
 function finite(value: number, span: Span): number {
-  if (Number.isNaN(value)) throw new CalcFailure('invalidDomain', span, 'The result is not a number.');
-  if (!Number.isFinite(value)) throw new CalcFailure('overflow', span, 'The result is too large to represent.');
+  if (Number.isNaN(value)) throw new CalcFailure('invalidDomain', span, 'not a number');
+  if (!Number.isFinite(value)) throw new CalcFailure('overflow', span, 'too large');
   return value;
 }
 

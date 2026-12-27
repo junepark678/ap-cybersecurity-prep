@@ -30,14 +30,14 @@ describe('variables and one-argument functions across rows', () => {
   it('supports chains, shadowing by the parameter and functions that call functions', () => {
     const results = byId(evaluateRows([
       { id: 'c', text: 'c=b*2' }, { id: 'b', text: 'b=a+1' }, { id: 'a', text: 'a=3' },
-      { id: 'x', text: 'x=5' }, { id: 'inc', text: 'inc(x)=x+1' }, { id: 'twice', text: 'twice(y)=inc(inc(y))' },
-      { id: 'useInc', text: 'inc(1)' }, { id: 'useTwice', text: 'twice(1)+x' }, { id: 'useX', text: 'x*2' },
+      { id: 'u', text: 'u=5' }, { id: 'inc', text: 'inc(u)=u+1' }, { id: 'twice', text: 'twice(y)=inc(inc(y))' },
+      { id: 'useInc', text: 'inc(1)' }, { id: 'useTwice', text: 'twice(1)+u' }, { id: 'useU', text: 'u*2' },
       { id: 'mixed', text: '2c+sin(a)' }
     ], 'radians'));
     expect(results.c).toEqual({ value: 8 });
-    expect(results.useInc).toEqual({ value: 2 }); // the parameter x shadows the row x=5
+    expect(results.useInc).toEqual({ value: 2 }); // the parameter u shadows the row u=5
     expect(results.useTwice).toEqual({ value: 8 }); // inc(inc(1)) + 5
-    expect(results.useX).toEqual({ value: 10 });
+    expect(results.useU).toEqual({ value: 10 });
     expect(valueOf(results.mixed!)).toBeCloseTo(16 + Math.sin(3), 12);
   });
 
@@ -49,12 +49,12 @@ describe('variables and one-argument functions across rows', () => {
   });
 
   it('a parameter before parentheses is no dependency', () => {
-    const results = byId(evaluateRows(rows('x(t)=42', 'g(x)=x*(3)', 'g(2)', 'h(x)=x(x)', 'x=h(1)')));
+    const results = byId(evaluateRows(rows('u(t)=42', 'g(u)=u*(3)', 'g(2)', 'h(u)=u(u)', 'u=h(1)')));
     expect(results.r2).toEqual({ value: 6 });
-    expect(results.r3).toEqual({ defined: { kind: 'function', name: 'h', parameter: 'x' } });
-    // The x in h is its parameter, so it does not matter that two rows define an x.
+    expect(results.r3).toEqual({ defined: { kind: 'function', name: 'h', parameter: 'u' } });
+    // The u in h is its parameter, so it does not matter that two rows define a u.
     expect(results.r4).toEqual({ value: 1 });
-    expect(results.r0).toEqual({ defined: { kind: 'function', name: 'x', parameter: 't' } });
+    expect(results.r0).toEqual({ defined: { kind: 'function', name: 'u', parameter: 't' } });
   });
 
   it('applies the angle mode inside user functions', () => {
@@ -112,7 +112,7 @@ describe('names that do not resolve', () => {
     // A built-in call on the left is a comparison (#376), which has no value: it fails at its operator and says so.
     const builtin = evaluateRows(rows('sqrt(x)=x'))[0]!.result;
     expectFailure(builtin, 'syntax', { start: 7, end: 8 });
-    expect(builtin).toMatchObject({ message: expect.stringContaining('A comparison has no single value') });
+    expect(builtin).toMatchObject({ message: expect.stringContaining('a comparison has no single value') });
   });
 });
 

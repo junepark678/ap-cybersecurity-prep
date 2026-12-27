@@ -9,8 +9,9 @@ export const calculatorFieldText = {
   callGroup: '{name} of, open paren {body} close paren',
   inverse: 'inverse {name}',
   floor: 'the floor of {body}, end floor',
-  integral: '{integral} {body} d x, end integral',
-  derivative: 'the derivative of {body}, at x equals {at}, end derivative',
+  integral: '{integral} {body} d {letter}, end integral',
+  derivative: 'the derivative of {body}, at {letter} equals {at}, end derivative',
+  derivativeOf: 'the derivative of {body} with respect to {letter}, end derivative',
   sum: '{sum} {body}, end sum',
   sumFrom: '{index} equals {from}'
 } as const;

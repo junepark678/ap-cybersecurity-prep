@@ -34,6 +34,11 @@ export interface MathFieldProps {
    * `focus({ x })` in the next row.
    */
   readonly onMove?: (direction: 'up' | 'down', x: number) => void;
+  /**
+   * The lines after the first of a text that was pasted here, as the engine's text: each is a row of its own, after this one
+   * (#720). Without it they are put in here as well.
+   */
+  readonly onLines?: (lines: readonly string[]) => void;
   /** Backspace in a field with nothing in it. */
   readonly onEmptyBackspace?: () => void;
   /** The name a screen reader gives the field. Its value is the formula in words. */

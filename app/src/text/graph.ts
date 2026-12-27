@@ -13,18 +13,6 @@ export const graphText = {
   surfaceNoPoints: 'No points here.',
   surfaceTooFine: 'Zoom in to see this',
   surfaceTooLong: 'Too long to draw',
-  budget: 'This function is too expensive to draw completely.',
-  xMin: 'x min',
-  xMax: 'x max',
-  yMin: 'y min',
-  yMax: 'y max',
-  traceAbove: ' The point is above the view.',
-  traceBelow: ' The point is below the view.',
-  pointsAll: 'All points',
-  pointsRoots: 'Roots',
-  pointsIntersections: 'Intersections',
-  pointsExtrema: 'Maxima and minima',
-  pointsEndpoints: 'Endpoints',
   kindRoot: 'root',
   kindIntersection: 'intersection',
   kindMaximum: 'maximum',
@@ -34,11 +22,11 @@ export const graphText = {
   pointOne: '{kinds} of {name}',
   pointTwo: '{kinds} of {first} and {second}',
   pointCoordinates: '({x}, {y})',
-  pointSelected: '{what}: x = {x}, y = {y}.',
-  pointTouchRoot: ' The curve touches zero here without crossing it.',
-  pointTouchIntersection: ' The curves touch here without crossing.',
-  pointAbove: 'above the view',
-  pointBelow: 'below the view',
+} as const;
+
+/** What could not be listed, for a list of the points. The graph has no such list, so the app leaves these out (#720). */
+export const graphNotes = {
+  budget: 'This function is too expensive to draw completely.',
   noteNotDrawn: '{name} has no points listed: {reason}',
   noteNotDrawnPlain: '{name} has no points listed, because it is not graphed.',
   noteCoarse: '{name} is too fine to follow at this zoom, so no points are listed for it. Zoom in.',
@@ -65,8 +53,11 @@ export const graphText = {
 } as const;
 
 export type GraphTextId = keyof typeof graphText;
+export type GraphNoteId = keyof typeof graphNotes;
+
+const fill = (text: string, values: Readonly<Record<string, string | number>>): string =>
+  text.replace(/\{(\w+)\}/g, (_, key: string) => String(values[key] ?? `{${key}}`));
 
 /** A catalogue entry with its `{name}` placeholders filled. */
-export function graphLine(id: GraphTextId, values: Readonly<Record<string, string | number>> = {}): string {
-  return graphText[id].replace(/\{(\w+)\}/g, (_, key: string) => String(values[key] ?? `{${key}}`));
-}
+export const graphLine = (id: GraphTextId, values: Readonly<Record<string, string | number>> = {}): string => fill(graphText[id], values);
+export const graphNote = (id: GraphNoteId, values: Readonly<Record<string, string | number>> = {}): string => fill(graphNotes[id], values);
