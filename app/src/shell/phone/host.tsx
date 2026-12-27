@@ -2,7 +2,7 @@
 // keeps the Trainer running under them, tells them what to show (`contract.ts`), does what they ask, and draws the one
 // thing the web view still shows: the document of a question or a sheet. docs/android-ui.md says how a page uses it.
 import { render } from 'preact';
-import { choiceNote, chooseAgain, chosenAt, createItems, createSheetMemory, emptyWords, keepChoice, nextSet, type Items } from '../../screens/trainer';
+import { choiceNote, chooseAgain, chosenAt, createItems, createSheetMemory, emptyWords, keepChoice, nextSet, strikeMode, type Items } from '../../screens/trainer';
 import { checksNow } from '../../trainer/focus';
 import { hasPrefs, prefsChange } from '../../trainer/prefs';
 import type { Resumable, SetController, SetView } from '../../trainer/set';
@@ -278,7 +278,7 @@ export function mountPhone(element: HTMLElement, shell: PhoneShell, open: () => 
       pick: view.pick, canPass: view.phase === 'question' && !!shown?.loaded, canFlag: !!shown?.loaded,
       unsaved: view.phase === 'checked' && view.saved === 'failed', own: !asksNext(),
       count: view.plan.mode === 'placement' ? { n: view.n, of: Math.max(view.n, placementOf(known, view.plan.program)) } : null,
-      trap: trapOf(items?.items, view), clock,
+      trap: trapOf(items?.items, view), clock, strikeout: view.phase === 'question' && shown?.choices ? strikeMode.on() : null,
     });
     // What is read in a focus session is the sheet itself. The stages after its questions have no skill of their own.
     const skill = view.phase === 'reading' ? view.skill : view.phase === 'spare' || view.phase === 'timeup' ? view.plan.skills[0] : null;
@@ -773,6 +773,7 @@ export function mountPhone(element: HTMLElement, shell: PhoneShell, open: () => 
       }
       case 'length': return void setLength(intent.length);
       case 'pass': return actions.pass?.();
+      case 'strikeout': strikeMode.set(intent.on); return publish();
       case 'flag': return flag(intent);
       case 'placement': return void placement(intent.program);
       case 'practise':

@@ -39,6 +39,7 @@ import { maxPlanFileBytes } from '../storage/plan-attempts';
 import { downloadTrainerLog } from '../storage/files';
 import { noteTrainer, opensInTrainer } from './opening';
 import { TrainerHost } from './trainer-host';
+import { TrainerStrikeKeys } from './trainer-keys';
 import { createTrainerMocks, type MockSources } from './trainer-mocks';
 
 /** How much of an attempt file over the version 2 limit Home reads to tell a legacy file from any other. */
@@ -529,7 +530,7 @@ function useTrainer(sources: Omit<MockSources, 'storage'>): { home: HomeTrainer;
   }, [open]);
   return {
     home: { buttonRef, onOpen: () => setOpen(true) }, homeMade: homeMade.current,
-    screen: open ? <TrainerHost onHome={() => { setByItself(false); setOpen(false); }} byItself={byItself} saveFile={downloadTrainerLog} mocks={mocks} /> : null,
+    screen: open ? <><TrainerStrikeKeys /><TrainerHost onHome={() => { setByItself(false); setOpen(false); }} byItself={byItself} saveFile={downloadTrainerLog} mocks={mocks} /></> : null,
   };
 }
 

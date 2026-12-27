@@ -8,11 +8,11 @@ import { useEffect, useLayoutEffect, useRef, useState } from 'preact/hooks';
 /** A swipe without a page under the finger: this far, this much flatter than it is tall. */
 const SWIPE = 64, FLAT = 2;
 /** Not from the edges, where Back begins. */
-const EDGE = 28;
+export const EDGE = 28;
 /** The way of the finger is read once it has gone this far. */
-const SLOP = 10;
+export const SLOP = 10;
 /** Let go, the page goes on from a third of the width, or at this speed in px/ms once it has left its place. */
-const FAR = 1 / 3, FAST = 0.5, LEFT = 24;
+export const FAR = 1 / 3, FAST = 0.5, LEFT = 24;
 /** The speed is that of the last tenth of a second. */
 const LATELY = 100;
 /** A page that was sent on and is still here after this long comes back. */
@@ -20,7 +20,7 @@ const GRACE_MS = 600;
 /** A page that is to follow is waited for this long, and the picture of the one before is kept no longer than this. */
 const WAIT_MS = 1200, KEEP_MS = 3000;
 /** A page that comes to rest. */
-const REST = 'cubic-bezier(0.2, 0.6, 0.2, 1)';
+export const REST = 'cubic-bezier(0.2, 0.6, 0.2, 1)';
 
 export const still = (): boolean => matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -40,13 +40,24 @@ export const goesOn = (x: number, v: number, width: number): boolean => (v < -FA
 interface Leaving { x: number; v: number; ghost: HTMLElement | null; met: boolean }
 let leaving: Leaving | null = null;
 
-const across = (x: number): string => `translate3d(${x}px, 0, 0)`;
+export const across = (x: number): string => `translate3d(${x}px, 0, 0)`;
+
+/**
+ * A table or a formula under the finger that is wider than its box: it moves under the finger, and nothing else does.
+ * Only a box that scrolls counts, and never the page: what is moved aside reaches past the page for a moment.
+ */
+export function scrollsAcross(target: EventTarget | null): boolean {
+  for (let box = target instanceof Element ? target : null; box && box !== document.body; box = box.parentElement) {
+    if (box.scrollWidth > box.clientWidth + 1 && /^(auto|scroll)$/.test(getComputedStyle(box).overflowX)) return true;
+  }
+  return false;
+}
 
 /**
  * Moves a box across, and leaves nothing on it when it is there. It is held at its end until then: WebKit shows where
  * it set out from for one more frame otherwise.
  */
-function slide(box: HTMLElement, from: number, to: number, how: KeyframeAnimationOptions): Promise<void> {
+export function slide(box: HTMLElement, from: number, to: number, how: KeyframeAnimationOptions): Promise<void> {
   const going = box.animate([{ transform: across(from) }, { transform: across(to) }], { ...how, fill: 'forwards' });
   const done = () => going.cancel();
   return going.finished.then(done, done);
@@ -123,9 +134,7 @@ export function useSwipe(page: RefObject<HTMLElement | null>, follows: () => boo
       if (drag) return drop();
       const { clientX: x, clientY: y } = touches[0];
       // A table or a formula that is wider than the page moves under the finger instead.
-      let wide = false;
-      for (let box = target instanceof Element ? target : null; box && !wide; box = box.parentElement) wide = box.scrollWidth > box.clientWidth + 1 && getComputedStyle(box).overflowX !== 'visible';
-      from = !sent && touches.length === 1 && !wide && x > EDGE && x < window.innerWidth - EDGE ? { x, y, read: false } : null;
+      from = !sent && touches.length === 1 && !scrollsAcross(target) && x > EDGE && x < window.innerWidth - EDGE ? { x, y, read: false } : null;
     };
     const move = ({ touches, timeStamp }: TouchEvent) => {
       if (!from) return;

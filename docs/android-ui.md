@@ -93,8 +93,8 @@ shell.send(Intent.Practise(program = null, skills = listOf(id)))
 ```
 
 `Intent` in `Contract.kt` lists them: `at`, `look`, `length`, `start`, `start-in`,
-`retry`, `practise`, `drill`, `focus`, `clock`, `pass`, `flag`, `program`, `exam`,
-`placement`, `begin`, and those of Settings (below), of which `star` is also a
+`retry`, `practise`, `drill`, `focus`, `clock`, `pass`, `strikeout`, `flag`, `program`,
+`exam`, `placement`, `begin`, and those of Settings (below), of which `star` is also a
 skill's page's. The shell sends `at`
 and `look` itself. With `at` it says whether the question page lies under the
 place (`over`, from the stack in `Navigator`): a sheet that is read over a
