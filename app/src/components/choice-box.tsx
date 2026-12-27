@@ -53,6 +53,8 @@ export interface ChoiceBoxProps {
   badge: ComponentChildren;
   checked: boolean;
   struck?: boolean;
+  /** The id of words that belong to the name, between the badge and the content: the Trainer says "Struck out" there. */
+  state?: string;
   describedBy?: string;
   tabIndex: number;
   boxRef?: Ref<HTMLDivElement>;
@@ -63,9 +65,9 @@ export interface ChoiceBoxProps {
 }
 
 /** One answer choice: a radio named by its badge and then its content. Its group is a `radiogroup` of the caller's. */
-export function choiceBox({ block, scope, option, badge, checked, struck = false, describedBy, tabIndex, boxRef, onFocus, onKeyDown, onClick, content }: ChoiceBoxProps) {
+export function choiceBox({ block, scope, option, badge, checked, struck = false, state, describedBy, tabIndex, boxRef, onFocus, onKeyDown, onClick, content }: ChoiceBoxProps) {
   return <div ref={boxRef} class={`${block}${checked ? ` ${block}--selected` : ''}${struck ? ` ${block}--eliminated` : ''}`} role="radio" aria-checked={checked}
-    aria-labelledby={`${scope}--letter ${scope}--text`} aria-describedby={describedBy} tabIndex={tabIndex} data-option={option}
+    aria-labelledby={state ? `${scope}--letter ${state} ${scope}--text` : `${scope}--letter ${scope}--text`} aria-describedby={describedBy} tabIndex={tabIndex} data-option={option}
     onFocus={onFocus} onKeyDown={onKeyDown} onClick={onClick}>
     <span class={`${block}__badge`} id={`${scope}--letter`}>{badge}</span>
     <div class={`${block}__text`} id={`${scope}--text`}>{content}</div>
