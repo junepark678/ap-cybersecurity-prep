@@ -122,7 +122,8 @@ function Asked({ parts, zoom, onPut, onWhole, onPeek }: { parts: readonly Given[
     onPointerUp={event => {
       const held = hold.current, peeked = done();
       looked.current = peeked;
-      if (peeked || held?.moved) return;
+      if (peeked) return;
+      if (held?.moved) { event.preventDefault(); event.stopPropagation(); pointerTook.current = true; return; }
       const chip = (event.target as Element).closest<HTMLElement>('[data-given]');
       const part = chip && parts[Number(chip.dataset.given)];
       if (part) { event.preventDefault(); event.stopPropagation(); pointerTook.current = true; onPut(part); }
