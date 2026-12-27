@@ -17,6 +17,7 @@ import type { SetController, SetView } from '../../trainer/set';
 import type { TrainerIndex, TrainerPack } from '../../trainer/types';
 import type { Signal } from './contract';
 import { useFinish } from './finish';
+import { still, useArrival, useSwipe } from './swipe';
 import { minus, typeset } from './typeset';
 
 /** What the document says of itself, for the native page around it. */
@@ -64,11 +65,8 @@ type Running = Extract<SetView, { phase: 'question' | 'checked' }>;
 
 /** A second tap on an answer so soon after the first chose it, and did not mean to check it. */
 const SETTLE_MS = 350;
-/** A swipe to the left goes on: this far, this much flatter than it is tall, and not from the edges, where Back begins. */
-const SWIPE = 64, FLAT = 2, EDGE = 28;
 /** A number pad has no slash and often no minus sign, so numbers use the whole keyboard. */
 const PLAIN_FIELD = { autoComplete: 'off', autoCapitalize: 'off', autoCorrect: 'off', spellcheck: false, enterkeyhint: 'done', inputMode: 'text' } as const;
-const still = (): boolean => matchMedia('(prefers-reduced-motion: reduce)').matches;
 /** A part of a question or of a piece to read, as the phone sets it (`typeset.ts`). */
 const Content = ({ blocks, ...part }: Parameters<typeof Drawn>[0]) => <Drawn {...part} blocks={typeset(blocks)} />;
 
@@ -79,37 +77,6 @@ function reveal(first: Element, last: Element): void {
   const top = first.getBoundingClientRect().top - 12, end = last.getBoundingClientRect().bottom + 16 + under;
   const shift = Math.min(top, end - window.innerHeight);
   if (shift > 0) window.scrollBy({ top: shift, behavior: still() ? 'instant' : 'smooth' });
-}
-
-/** Calls `onNext` for a swipe to the left across the document. */
-function useSwipe(onNext: () => void): void {
-  const go = useRef(onNext);
-  go.current = onNext;
-  useEffect(() => {
-    let from: { x: number; y: number } | null = null;
-    const down = ({ touches, target }: TouchEvent) => {
-      const { clientX: x, clientY: y } = touches[0];
-      // A table or a formula that is wider than the page moves under the finger instead.
-      let wide = false;
-      for (let box = target instanceof Element ? target : null; box && !wide; box = box.parentElement) wide = box.scrollWidth > box.clientWidth + 1 && getComputedStyle(box).overflowX !== 'visible';
-      from = touches.length === 1 && !wide && x > EDGE && x < window.innerWidth - EDGE ? { x, y } : null;
-    };
-    const up = ({ changedTouches }: TouchEvent) => {
-      if (!from) return;
-      const dx = changedTouches[0].clientX - from.x, dy = changedTouches[0].clientY - from.y;
-      from = null;
-      if (dx < -SWIPE && -dx > FLAT * Math.abs(dy)) go.current();
-    };
-    const cancel = () => { from = null; };
-    document.addEventListener('touchstart', down, { passive: true });
-    document.addEventListener('touchend', up, { passive: true });
-    document.addEventListener('touchcancel', cancel, { passive: true });
-    return () => {
-      document.removeEventListener('touchstart', down);
-      document.removeEventListener('touchend', up);
-      document.removeEventListener('touchcancel', cancel);
-    };
-  }, []);
 }
 
 /** The question of the running set, the piece to read before one, or what is said where there is neither. */
@@ -218,10 +185,10 @@ function Asked({ name, view, ending, moved, sets, nextUp, items, onPage, restore
     setProblem(null);
     void sets.check({ kind, given, ok: grade.status === 'right' });
   }
-  function goOn() {
-    if (!onPage || early() || !shown || unsaved || ending || !here()) return;
-    void sets.next();
-  }
+  /** Next is allowed. */
+  const free = (): boolean => onPage && !early() && shown && !unsaved && !ending && here();
+  /** Goes on, and says when that is done. Null where Next is not allowed. */
+  const goOn = (): Promise<void> | null => free() ? sets.next() : null;
   // From the menu of the page, which takes two taps to reach: no slip is meant for the question before.
   actions.pass = () => {
     if (!item || locked || !onPage || !here()) return;
@@ -229,7 +196,9 @@ function Asked({ name, view, ending, moved, sets, nextUp, items, onPage, restore
     void sets.dontKnow(item.answer.kind);
   };
   actions.asked = () => here() ? { item: pick.item, rev: pick.rev } : null;
-  useSwipe(goOn);
+  // The last question of a set that ends has nothing after it to pull in: a swipe across ends the set as Done does.
+  useSwipe(page, () => free() && !(view.phase === 'checked' && view.last && !nextUp), goOn);
+  const pulled = useArrival(page, !!item || failed || missing);
   useFinish(page);
 
   const given = shown && view.phase === 'checked' ? view.given : undefined, ok = view.phase === 'checked' && view.ok;
@@ -238,7 +207,7 @@ function Asked({ name, view, ending, moved, sets, nextUp, items, onPage, restore
   const feedback = grade && grade.status === (ok ? 'right' : 'wrong') ? grade.feedback : null;
   const answer = item?.answer;
 
-  return <div ref={page} class={`PhoneDoc${moved ? ' PhoneDoc--in' : ''}`}>
+  return <div ref={page} class={`PhoneDoc${moved && !pulled ? ' PhoneDoc--in' : ''}`}>
     <p class="PhoneDoc__announcer" role="status">{given !== undefined ? ok ? setText.right : given === null ? setText.notKnown : setText.wrong : loading ? setText.loading : ''}</p>
     {missing ? <Fault words={nextUp ? nextText.missing : setText.missing} action={nextUp ? setText.next : setText.leave} onAction={() => { if (nextUp) void nextUp.pass(); else onLeave(); }} />
       : failed ? <Fault words={setText.loadFailed} action={trainerText.tryAgain} onAction={retry} other={nextUp ? nextText.another : undefined} onOther={() => { void nextUp?.pass(); }} />
@@ -289,7 +258,7 @@ function Asked({ name, view, ending, moved, sets, nextUp, items, onPage, restore
         <button type="button" class="PhoneButton PhoneButton--text" onClick={() => { void sets.retry(); }}>{trainerText.tryAgain}</button>
       </div> : null}</div>
       {given !== undefined || saving ? <div ref={end} class="PhoneDoc__end">
-        <button type="button" class="PhoneButton" aria-disabled={unsaved || saving || undefined} onClick={goOn}>
+        <button type="button" class="PhoneButton" aria-disabled={unsaved || saving || undefined} onClick={() => { void goOn(); }}>
           {saving ? setText.saving : !nextUp && view.phase === 'checked' && view.last ? skillsText.done : setText.next}
         </button>
       </div> : null}
@@ -314,15 +283,16 @@ function Reading({ name, piece, nextUp, index, pack, moved, onShown }: {
 }) {
   const { skill, kind } = piece, { sheet, failed } = useSheet(index, pack, skill);
   const early = useEarly(true);
-  const goOn = () => { if (!early()) void nextUp.sets.next(); };
-  useSwipe(goOn);
+  const page = useRef<HTMLDivElement>(null);
+  const goOn = (): Promise<void> | null => early() ? null : nextUp.sets.next();
+  useSwipe(page, () => !early(), goOn);
+  const pulled = useArrival(page, sheet !== undefined || failed);
   useLayoutEffect(() => { onShown({ key: name, loaded: false, settled: sheet !== undefined || failed }); }, [sheet !== undefined, failed]);
   useLayoutEffect(() => { window.scrollTo(0, 0); }, []);
-  const page = useRef<HTMLDivElement>(null);
   useFinish(page);
   const owner: Owner = { id: `sheet-${skill}`, skill }, what = sheet && shortest(sheet, kind);
   const idea = what && 'idea' in what ? what.idea : null, example = what && 'example' in what ? what.example : null;
-  return <div ref={page} class={`PhoneDoc${moved ? ' PhoneDoc--in' : ''}`}>
+  return <div ref={page} class={`PhoneDoc${moved && !pulled ? ' PhoneDoc--in' : ''}`}>
     <p class="PhoneDoc__kicker">{nextText.toRead}</p>
     {!what ? null : idea ? <section aria-label={sheetText.keyIdea}><Content item={owner} id="idea" blocks={idea} /></section>
       : example ? <section aria-label={sheetText.example}>
@@ -335,7 +305,7 @@ function Reading({ name, piece, nextUp, index, pack, moved, onShown }: {
       </section> : null}
     {/* One way on, as from an answer: to a question on what was read. */}
     <div class="PhoneDoc__end">
-      <button type="button" class="PhoneButton" onClick={goOn}>{setText.next}</button>
+      <button type="button" class="PhoneButton" onClick={() => { void goOn(); }}>{setText.next}</button>
     </div>
   </div>;
 }

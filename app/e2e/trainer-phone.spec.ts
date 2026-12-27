@@ -22,14 +22,30 @@ async function start(page: Page) {
   await expect(asked(page)).toBeVisible();
   await part(page, 'question', question => question.canPass);
 }
-/** A finger across the document, to the left. */
-const swipe = (page: Page) => page.evaluate(() => {
-  for (const [type, x, y] of [['touchstart', 300, 400], ['touchend', 90, 412]] as const) {
+/**
+ * A finger across the document, `by` px to the left in `ms`, and let go there unless it is to `hold`. `letGo` takes a
+ * finger that was held off where it is.
+ */
+const pull = (page: Page, by: number, { ms = 240, hold = false, letGo = false } = {}) => page.evaluate(async how => {
+  const fire = (type: string, x: number, y: number) => {
     const event = new Event(type, { bubbles: true }), touch = [{ clientX: x, clientY: y }];
     Object.defineProperties(event, { touches: { value: type === 'touchend' ? [] : touch }, changedTouches: { value: touch } });
     document.body.dispatchEvent(event);
+  };
+  const steps = Math.max(3, Math.round(how.ms / 16));
+  if (!how.letGo) {
+    fire('touchstart', 320, 400);
+    for (let n = 1; n <= steps; n++) {
+      await new Promise(done => setTimeout(done, how.ms / steps));
+      fire('touchmove', 320 - how.by * n / steps, 400 + 4 * n / steps);
+    }
   }
-});
+  if (!how.hold) fire('touchend', 320 - how.by, 404);
+}, { by, ms, hold, letGo });
+/** A finger across the document, to the left, far enough to go on. */
+const swipe = (page: Page) => pull(page, 210);
+/** How far the document stands to the side of its place, in px. */
+const aside = (page: Page) => page.locator('.PhoneDoc').first().evaluate(doc => new DOMMatrix(getComputedStyle(doc).transform).m41);
 /** Goes on until a question with answers to choose from is asked. */
 async function untilChoice(page: Page) {
   for (let n = 0; n < 12; n++) {
@@ -80,6 +96,61 @@ test('Practice is told, Start opens a question, and three answers follow by tap,
 
   await send(page, at('practice'));
   expect((await part(page, 'practice', ({ today }) => today.answers === 3)).week[practice.weekday]).toBe(true);
+});
+
+test('an answered question is under the finger: let go early it comes back, pulled far or thrown it brings the next one', async ({ page, appUrl }) => {
+  await phone(page, appUrl);
+  await start(page);
+  let words = await stem(page);
+
+  // Before the answer a swipe does nothing.
+  await pull(page, 210, { hold: true });
+  expect(await aside(page), 'a question that is not answered stays where it is').toBe(0);
+  await pull(page, 210, { letGo: true });
+  await page.waitForTimeout(SETTLED);
+  expect(await stem(page)).toBe(words);
+  expect(await own(page, 'answer')).toHaveLength(0);
+
+  // Under a third of the screen, and slowly: the page went with the finger, and comes back.
+  await answer(page);
+  await pull(page, 110, { ms: 400, hold: true });
+  const held = await aside(page);
+  expect(held, 'the page follows the finger').toBeLessThan(-70);
+  expect(held).toBeGreaterThanOrEqual(-110);
+  await pull(page, 110, { letGo: true });
+  await expect.poll(() => aside(page), 'let go early, the page comes back').toBe(0);
+  await page.waitForTimeout(SETTLED);
+  expect(await stem(page)).toBe(words);
+  await expect(verdict(page)).toBeVisible();
+
+  // Past a third: the next question comes beside it, and nothing of the old one stays.
+  await pull(page, 210, { ms: 400 });
+  await expect(verdict(page)).toHaveCount(0);
+  await expect.poll(() => stem(page)).not.toBe(words);
+  await expect(page.locator('.PhoneGhost')).toHaveCount(0);
+  await expect.poll(() => aside(page)).toBe(0);
+  expect(await page.locator('.PhoneDoc--in').count(), 'a question that was pulled in has no other way in').toBe(0);
+  expect(await page.evaluate(() => window.scrollY)).toBe(0);
+
+  // A short throw goes on too.
+  words = await stem(page);
+  await answer(page);
+  await pull(page, 70, { ms: 50 });
+  await expect(verdict(page)).toHaveCount(0);
+  await expect.poll(() => stem(page)).not.toBe(words);
+  await expect(page.locator('.PhoneGhost')).toHaveCount(0);
+
+  // Where the phone shows no movement the page does not follow, and a swipe just changes it.
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  words = await stem(page);
+  await answer(page);
+  await pull(page, 210, { hold: true });
+  expect(await aside(page), 'no movement is shown').toBe(0);
+  await pull(page, 210, { letGo: true });
+  await expect(verdict(page)).toHaveCount(0);
+  await expect.poll(() => stem(page)).not.toBe(words);
+  await expect(page.locator('.PhoneGhost')).toHaveCount(0);
+  expect(await own(page, 'answer')).toHaveLength(3);
 });
 
 test('on a new phone the first run leads to a question of what was chosen, and no answer is written before one is given', async ({ page, appUrl }) => {
