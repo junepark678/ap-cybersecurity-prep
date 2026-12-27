@@ -1,10 +1,9 @@
-import { join } from 'node:path';
-import { build } from 'esbuild';
 import type { Page } from '@playwright/test';
 import { expect, test } from './fixtures.ts';
-import { appRoot } from './support/paths.ts';
-import type {} from './support/trainer-native.ts';
-import type { Intent, Parts, PhonePage, Signal } from '../src/shell/phone/contract.ts';
+import {
+  answer, asked, at, lastSerial, LOOK, next, NOW, on, own, part, phone, PHONE, restart, send, SETTLED, signalled, stem, told, verdict,
+} from './support/trainer-phone.ts';
+import type { Parts } from '../src/shell/phone/contract.ts';
 import { fill } from '../src/text/trainer.ts';
 import { setText } from '../src/text/trainer-set.ts';
 import { sheetText } from '../src/text/trainer-sheets.ts';
@@ -12,84 +11,9 @@ import { skillsText } from '../src/text/trainer-skills.ts';
 
 /**
  * The engine under the phone's native screens (#706), on the built page over the fakes of the app's native bridge and
- * the fixture bank. The native side is played by the test: it gives the page `window.PhoneShell`, keeps the parts it is
- * told, and sends intents as `Bridge.kt` does. What is on the page is the document alone. Every learner is made up.
+ * the fixture bank. `support/trainer-phone.ts` is the phone: the test plays the native side. Every learner is made up.
  */
-test.use({ deviceScaleFactor: 1, timezoneId: 'UTC', locale: 'en-US', viewport: { width: 412, height: 915 } });
-
-const NOW = Date.UTC(2027, 0, 15, 9), DAY = 86_400_000;
-/** Longer than the time in which a second tap is taken for a slip. */
-const SETTLED = 400;
-const OTHER = '00000000000000b1';
-const SHEETS = ['cy-1-1', 'cy-1-2', 'cy-3-4', 'bc-u3-chain', 'bc-u3-implicit', 'bc-u6-ftc-evaluate', 'sat-rw-i-01', 'sat-rw-c-01', 'sat-rw-c-03', 'sat-m-a-01', 'sat-m-a-02', 'sat-m-am-01'];
-
-interface Told { parts: { [Name in keyof Parts]?: Parts[Name] | null }; signals: Signal[] }
-declare global {
-  interface Window { told?: Told }
-}
-
-let bridge: string;
-test.beforeAll(async () => {
-  const { outputFiles: [script] } = await build({ entryPoints: [join(appRoot, 'e2e/support/trainer-native.ts')], bundle: true, write: false });
-  bridge = script.text;
-});
-
-/** Lines of another device, three answers each on some skills of every program, four days ago. */
-function history(): string {
-  const set = 'ab'.repeat(16), skills = ['sat-rw-c-01', 'sat-rw-c-03', 'cy-3-4', 'bc-u3-chain', 'sat-m-a-01'];
-  return [{ type: 'device', name: 'Laptop', platform: 'linux', app: '0.1.0', tz: 'UTC' }, { type: 'set_start', set, mode: 'quick', minutes: 5, program: null, skills: [] },
-    ...skills.flatMap((skill, s) => [0, 1, 2].map(k => ({ type: 'answer', set, n: s * 3 + k + 1, item: `x-old-${s}${k}1`, rev: 1, skill, d: 'e', kind: 'choice', given: 'a', ok: (s + k) % 2 === 0, ms: 20_000, why: 'new' }))),
-    { type: 'set_end', set, reason: 'done', ms: 300_000 },
-  ].map((record, k) => `${JSON.stringify({ v: 1, id: OTHER.repeat(2).slice(0, 30) + String(k + 10), dev: OTHER, seq: k + 1, t: NOW - 4 * DAY + k * 1000, ...record })}\n`).join('');
-}
-
-const LOOK: Intent = { type: 'look', dark: false, colors: { primary: '#4a5c92', surface: '#faf8ff' }, insets: { top: 0, right: 0, bottom: 24, left: 0 } };
-let serial = 0;
-const at = (page: PhonePage): Intent => ({ type: 'at', page, skill: null, serial: ++serial });
-
-/**
- * A phone with a history on it, before the app is opened: the page is given the shell, and `first` is what the native
- * side had said before the engine listened. What short reading a miss would bring has been read already.
- */
-async function phone(page: Page, appUrl: string, first: Intent[] = [LOOK, at('practice')], files: [string, string][] = [[`trainer/seen/${OTHER}.jsonl`, history()]]) {
-  await page.addInitScript(([native, read, first]) => {
-    if (!sessionStorage.getItem('e2e:native')) {
-      sessionStorage.setItem('e2e:native', native);
-      localStorage.setItem('apcy:next-up-read', read);
-    }
-    const told: Told = { parts: {}, signals: [] };
-    const hello = sessionStorage.getItem('e2e:hello') ?? first;
-    Object.assign(window, { told, PhoneShell: {
-      hello: () => hello,
-      snapshot(message: string) { Object.assign(told.parts, (JSON.parse(message) as { parts: Told['parts'] }).parts); },
-      signal(message: string) { told.signals.push(JSON.parse(message) as Signal); },
-    } });
-  }, [JSON.stringify({ files, shared: [], state: 'off' }),
-    JSON.stringify({ on: null, had: Object.fromEntries(SHEETS.map(skill => [skill, NOW])) }), JSON.stringify(first.map(intent => JSON.stringify(intent)))] as const);
-  await page.addInitScript(bridge);
-  await page.clock.install({ time: NOW });
-  await page.goto(new URL('gallery-trainer.html?platform=android&next=default', appUrl).href);
-}
-
-const send = (page: Page, intent: Intent) => page.evaluate(message => window.phoneEngine!.receive(message), JSON.stringify(intent));
-const told = (page: Page) => page.evaluate(() => window.told!);
-/** A part, once the phone has been told it. */
-async function part<Name extends keyof Parts>(page: Page, name: Name, good: (part: Parts[Name]) => boolean = () => true): Promise<Parts[Name]> {
-  let found: Parts[Name] | null | undefined;
-  await expect.poll(async () => { found = (await told(page)).parts[name]; return !!found && good(found); }, { message: `the part ${name}` }).toBe(true);
-  return found!;
-}
-const signalled = (page: Page, signal: Signal) => expect.poll(async () => (await told(page)).signals, { message: `the signal ${JSON.stringify(signal)}` }).toContainEqual(signal);
-
-type Record = { type: string } & { [field: string]: unknown };
-/** The records of that type that this device wrote itself, oldest first. */
-const own = (page: Page, type: string): Promise<Record[]> => page.evaluate(() => [...window.native!.files].filter(([path]) => path.startsWith('trainer/own/')).map(([, text]) => text).join(''))
-  .then(text => text.trimEnd().split('\n').filter(Boolean).map(line => JSON.parse(line) as Record).filter(record => record.type === type));
-
-const asked = (page: Page) => page.locator('.PhoneChoice, .PhoneEntry').first();
-const verdict = (page: Page) => page.locator('.PhoneDoc__explanation');
-const next = (page: Page) => page.locator('.PhoneDoc__end .PhoneButton');
-const stem = (page: Page) => page.locator('.PhoneDoc__stem').innerText();
+test.use(PHONE);
 
 /** Opens the question page as the phone does from Practice. */
 async function start(page: Page) {
@@ -97,22 +21,6 @@ async function start(page: Page) {
   await send(page, { type: 'start' });
   await expect(asked(page)).toBeVisible();
   await part(page, 'question', question => question.canPass);
-}
-/** Answers by one tap on an answer and one more on it, or by typing a 1. */
-async function answer(page: Page) {
-  await expect(asked(page)).toBeVisible();
-  const choice = page.locator('.PhoneChoice').first();
-  if (await choice.count()) {
-    await choice.click();
-    await expect(choice.locator('.PhoneChoice__check')).toBeVisible();
-    await page.waitForTimeout(SETTLED);
-    await choice.locator('.PhoneChoice__answer').click();
-  } else {
-    await page.locator('.PhoneEntry__field').fill('1');
-    await page.locator('.PhoneEntry .PhoneButton').click();
-  }
-  await expect(verdict(page)).toBeVisible();
-  await page.waitForTimeout(SETTLED);
 }
 /** A finger across the document, to the left. */
 const swipe = (page: Page) => page.evaluate(() => {
@@ -136,7 +44,7 @@ async function untilChoice(page: Page) {
   throw new Error('no question with choices came');
 }
 
-test.beforeEach(() => { serial = 0; });
+test.beforeEach(restart);
 
 test('Practice is told, Start opens a question, and three answers follow by tap, tap and on', async ({ page, appUrl }) => {
   await phone(page, appUrl);
@@ -149,7 +57,7 @@ test('Practice is told, Start opens a question, and three answers follow by tap,
 
   await start(page);
   expect((await part(page, 'question')).skill.title).toBe(practice.next!.title);
-  await part(page, 'document', document => document.serial === serial);
+  await part(page, 'document', document => document.serial === lastSerial());
   // The page is never wider than the screen, or a web view lets it be pulled about and leaves it away from its top.
   await page.evaluate(() => {
     const root = document.documentElement, seen = window as unknown as { widest: number };
@@ -175,7 +83,7 @@ test('Practice is told, Start opens a question, and three answers follow by tap,
 });
 
 test('on a new phone the first run leads to a question of what was chosen, and no answer is written before one is given', async ({ page, appUrl }) => {
-  await phone(page, appUrl, [LOOK, at('onboarding')], []);
+  await phone(page, appUrl, { first: [LOOK, at('onboarding')], files: [] });
   await part(page, 'onboarding', ({ programs, join }) => programs.length === 4 && join?.state === 'off');
   expect(await own(page, 'set_start')).toHaveLength(0);
   await send(page, { type: 'begin', programs: ['bc'], exams: [{ program: 'bc', date: '2027-05-10' }], placement: false });
@@ -191,7 +99,7 @@ test('on a new phone the first run leads to a question of what was chosen, and n
 });
 
 test('finding the level says how far it is and ends with what it found', async ({ page, appUrl }) => {
-  await phone(page, appUrl, [LOOK, at('onboarding')], []);
+  await phone(page, appUrl, { first: [LOOK, at('onboarding')], files: [] });
   await part(page, 'onboarding');
   await send(page, { type: 'begin', programs: ['bc', 'sat-math'], exams: [], placement: true });
   await signalled(page, { type: 'begun' });
@@ -425,7 +333,7 @@ test('a question left open is there when the app is opened again at it', async (
   await expect(asked(page)).toBeVisible();
   expect(await stem(page)).toBe(words);
   expect((await part(page, 'question', question => question.canPass)).skill.id).toBe(skill);
-  await part(page, 'document', document => document.serial === serial);
+  await part(page, 'document', document => document.serial === lastSerial());
   await signalled(page, { type: 'drawn' });
   await answer(page);
   expect(await own(page, 'answer')).toHaveLength(1);
@@ -497,7 +405,6 @@ test('a shortcut starts in its program, and Start goes on after an answered ques
 // ---- Skills, a skill, its sheet and the focus session (#708) -----------------------------------------------------------
 
 const CHAIN = 'bc-u3-chain', MINUTE = 60_000;
-const on = (page: PhonePage, skill: string, trap: string | null = null): Intent => ({ type: 'at', page, skill, serial: ++serial, trap });
 const tile = (skills: Parts['skills'], id: string) => skills.units.flatMap(unit => unit.skills).find(skill => skill.id === id)!;
 const button = (page: Page, name: string) => page.getByRole('button', { name, exact: true });
 /** Time goes by on the page, in steps that the clock of a set takes. */
@@ -578,7 +485,7 @@ test('a sheet is a page of its own: steps one by one, further examples, its read
   await phone(page, appUrl);
   await part(page, 'practice');
   await send(page, on('sheet', CHAIN));
-  expect(await part(page, 'document', document => document.serial === serial)).toMatchObject({ skill: CHAIN, title: 'Chain rule' });
+  expect(await part(page, 'document', document => document.serial === lastSerial())).toMatchObject({ skill: CHAIN, title: 'Chain rule' });
   await expect(page.locator('.Sheet__idea')).toBeVisible();
   await expect(page.locator('.SheetExample__try, .Sheet__more > p'), 'no sentence explains the page').toBeHidden();
 
@@ -653,7 +560,7 @@ test('Read about it opens the sheet over the question at the trap the answer ran
   const top = await page.evaluate(() => window.scrollY);
 
   await send(page, on('sheet', CHAIN, trap));
-  await part(page, 'document', document => document.serial === serial && document.skill === CHAIN);
+  await part(page, 'document', document => document.serial === lastSerial() && document.skill === CHAIN);
   await expect(page.locator('.Sheet__traps')).toBeVisible();
   await expect(page.locator(`.SheetTrap--yours[data-trap="${trap}"]`)).toBeInViewport();
   await expect(page.locator('.PhoneDoc__end'), 'nothing is begun over a question').toHaveCount(0);
@@ -679,7 +586,7 @@ test('a focus session: the sheet, the quick checks, questions under a clock, and
   await expect(page.locator('.Sheet__idea')).toBeVisible();
   expect(await part(page, 'question', question => !!question.clock)).toMatchObject({ skill: { id: CHAIN }, canPass: false, sheet: false, clock: { runs: true, shown: true } });
   expect(await own(page, 'set_start')).toEqual([expect.objectContaining({ mode: 'focus', minutes: 15, skills: [CHAIN] })]);
-  await part(page, 'document', document => document.serial === serial);
+  await part(page, 'document', document => document.serial === lastSerial());
 
   await pass(page, 1);
   await button(page, sheetText.allSteps).click();
