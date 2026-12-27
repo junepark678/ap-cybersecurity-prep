@@ -84,7 +84,7 @@ function reveal(first: Element, last: Element): void {
 
 /** The question of the running set, the piece to read before one, or what is said where there is neither. */
 export function QuestionDocument(props: QuestionDocumentProps) {
-  const { sets, nextUp, index, pack, ready, empty, onShown } = props;
+  const { sets, nextUp, index, pack, onPage, ready, empty, onShown } = props;
   const now = useSetView(sets);
   // The last question stays while the end of its set is written and its page goes away.
   const last = useRef<Running | null>(null);
@@ -100,7 +100,8 @@ export function QuestionDocument(props: QuestionDocumentProps) {
 
   if (view) return <Asked key={key} name={key} view={view} ending={now.phase === 'ended'} moved={count.current > 1} {...props} />;
   if (piece) return <Reading key={key} name={key} piece={piece} nextUp={nextUp!} index={index} pack={pack} moved={count.current > 1} onShown={onShown} />;
-  return <div class="PhoneDoc">{ready && now.phase === 'idle' ? <p class="PhoneDoc__note">{empty}</p> : null}</div>;
+  // Under Practice, which may not be drawn yet, there is nothing to say.
+  return <div class="PhoneDoc">{ready && onPage && now.phase === 'idle' ? <p class="PhoneDoc__note">{empty}</p> : null}</div>;
 }
 
 function Asked({ name, view, ending, moved, sets, nextUp, items, onPage, restore, actions, onShown, onSignal, onLeave }: QuestionDocumentProps & {

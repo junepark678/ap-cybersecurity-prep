@@ -126,6 +126,20 @@ describe('after the system has closed the app', () => {
     expect(app.signals.map(({ type }) => type)).not.toContain('leave');
   });
 
+  it('draws no word under Practice, which may come a moment later than the document', async () => {
+    const before = await begun();
+    await before.up.check({ kind: 'choice', given: 'a', ok: true });
+    before.at('practice');
+    await settle();
+    before.send({ type: 'length', length: 5 });
+    await vi.waitFor(() => { expect(before.parts.practice!.length).toBe(5); });
+    const app = await phone(before.native, 'practice', true);
+    await vi.waitFor(() => { expect(app.parts.practice?.next).toBeTruthy(); });
+    await settle();
+    expect(app.sets.view().phase).toBe('idle');
+    expect(app.root.textContent).toBe('');
+  });
+
   it('leaves the question page when the set that was on it is over, so that it does not stand empty', async () => {
     const before = await begun();
     before.at('practice');
