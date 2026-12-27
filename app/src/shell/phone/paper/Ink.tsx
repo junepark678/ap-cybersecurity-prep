@@ -40,17 +40,27 @@ export function Written({ ink }: { ink: Ink }) {
   </svg>;
 }
 
+/** What a finger wrote that is not on the line yet. */
+export interface Pending {
+  /** Takes the last stroke back. Says whether there was one. */
+  back: () => boolean;
+  /** Puts it on the line now, as a key that follows it needs it there. */
+  land: () => void;
+}
+
 /**
  * Where the finger writes: over the paper, while writing is on. `onInk` gets what was written once it is on the line.
  * `caret` says where the line takes it. Two fingers scroll the paper under it, and a stroke that begins at the side
  * of the screen is the system's gesture for Back.
  */
-export function InkArea({ caret, onInk, onTap, onScroll }: {
+export function InkArea({ caret, onInk, onTap, onScroll, pending }: {
   caret: () => DOMRect | null;
   onInk: (ink: Ink) => void;
   /** A touch that wrote nothing: what lies under it is meant. Says whether something did. */
   onTap: (x: number, y: number) => boolean;
   onScroll: (by: number) => void;
+  /** Is given the hold on what is written and not on the line yet. */
+  pending: { current: Pending | null };
 }) {
   const area = useRef<SVGSVGElement>(null);
   const asks = useRef({ caret, onInk, onTap, onScroll });
@@ -90,6 +100,24 @@ export function InkArea({ caret, onInk, onTap, onScroll }: {
       timer = setTimeout(settle, width > WIDE_PART * box.clientWidth ? WIDE_MS : SETTLE_MS);
     };
     const drop = () => { pen?.path.remove(); pen = null; };
+    // Delete takes back the stroke that was drawn last, while it still stands large.
+    pending.current = {
+      back() {
+        if (!pen && !strokes.length) return false;
+        if (pen) drop(); else { strokes.pop(); group.lastElementChild?.remove(); }
+        wait();
+        return true;
+      },
+      land() {
+        clearTimeout(timer);
+        timer = undefined;
+        if (!strokes.length) return;
+        const { ink } = shrunk(strokes);
+        strokes = [];
+        group.replaceChildren();
+        asks.current.onInk(ink);
+      },
+    };
 
     function down(event: PointerEvent) {
       fingers.set(event.pointerId, event.clientY);
@@ -138,6 +166,7 @@ export function InkArea({ caret, onInk, onTap, onScroll }: {
     box.addEventListener('pointercancel', cancel);
     return () => {
       // What was written and not yet on the line goes there now: nothing is lost by leaving.
+      pending.current = null;
       clearTimeout(timer);
       for (const flight of flights) clearTimeout(flight);
       if (strokes.length) asks.current.onInk(shrunk(strokes).ink);

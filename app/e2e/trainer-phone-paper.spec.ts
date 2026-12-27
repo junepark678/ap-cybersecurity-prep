@@ -302,7 +302,23 @@ test('a finger writes large over the paper and the ink shrinks onto the line, at
   await page.clock.runFor(200);
   await expect(ink).toHaveCount(2);
 
-  // Delete takes back the last thing written, ink or key. Keys and ink stand in one line.
+  // Delete takes back the last thing written, ink or key: first a stroke that still stands large, then what is on the line.
+  await tap(page, 'back');
+  await expect(ink).toHaveCount(1);
+  await stroke([[150, 300], [190, 350]]);
+  await stroke([[230, 300], [260, 350]]);
+  await expect(area.locator('polyline')).toHaveCount(2);
+  await tap(page, 'back');
+  await expect(area.locator('polyline')).toHaveCount(1);
+  await tap(page, 'back');
+  await expect(area.locator('polyline')).toHaveCount(0);
+  await page.clock.runFor(3000);
+  await expect(ink).toHaveCount(1);
+  // A new line takes what the finger wrote first: it belongs to the line that ends.
+  await stroke([[150, 300], [190, 350]]);
+  await tap(page, 'enter');
+  expect(await kept(page)).toEqual(['2 ✎ ✎', '']);
+  await tap(page, 'back');
   await tap(page, 'back');
   await expect(ink).toHaveCount(1);
   await tap(page, 'ink');

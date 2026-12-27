@@ -13,7 +13,7 @@ import { Keys, useTextZoom, type Key } from '../Keys';
 import './paper.css';
 import { givens, lastFormula, type Block, type Given } from './given';
 import { calculatorStore, useCalculator } from './Calculator';
-import { InkArea, Written } from './Ink';
+import { InkArea, Written, type Pending } from './Ink';
 import { INK_KEYS, PAPER_KEYS, type Stroke } from './keys';
 import { back, bracket, OUT, put, raise, raising, read, repeat, same, UP, type Ink, type Line, type Piece } from './line';
 
@@ -131,6 +131,8 @@ export function Paper({ stem, asked, lines, onLines, calculator, calculating, on
   useTextZoom(root);
   const live = all[all.length - 1];
 
+  /** What the finger wrote that is not on the line yet (`Ink.tsx`). */
+  const unwritten = useRef<Pending | null>(null);
   /** The question's words stand over the lines: whole, or not at all. */
   const [room, setRoom] = useState(false);
   const fit = () => {
@@ -169,9 +171,14 @@ export function Paper({ stem, asked, lines, onLines, calculator, calculating, on
       case 'raise': return write(raise);
       case 'bracket': return write(bracket);
       case 'same': return write((line, above) => above ? same(above, line) : line);
-      case 'enter': return setAll(now => now[now.length - 1].length ? [...now, []] : now);
+      case 'enter':
+        // What the finger wrote belongs to the line that ends here.
+        unwritten.current?.land();
+        return setAll(now => now[now.length - 1].length ? [...now, []] : now);
       // An empty line gives way to the one above it.
-      case 'back': return setAll(now => { const cut = back(now[now.length - 1]); return cut ? [...now.slice(0, -1), cut] : now.length > 1 ? now.slice(0, -1) : now; });
+      case 'back':
+        if (unwritten.current?.back()) return undefined;
+        return setAll(now => { const cut = back(now[now.length - 1]); return cut ? [...now.slice(0, -1), cut] : now.length > 1 ? now.slice(0, -1) : now; });
       case 'ink': return setInking(on => !on);
     }
   }
@@ -203,7 +210,7 @@ export function Paper({ stem, asked, lines, onLines, calculator, calculating, on
       <div ref={sheet} class="Paper__sheet" role="group" aria-label={paperText.sheet}>
         {all.map((line, at) => <Row key={at} line={line} n={at + 1} live={at === all.length - 1} onPiece={piece => { onTick(); write(now => repeat(now, piece)); }} />)}
       </div>
-      {calculating ? desk.graph : inking ? <InkArea caret={() => sheet.current?.querySelector('.PaperCaret')?.getBoundingClientRect() ?? null} onInk={(ink: Ink) => write(line => put(line, ink))}
+      {calculating ? desk.graph : inking ? <InkArea pending={unwritten} caret={() => sheet.current?.querySelector('.PaperCaret')?.getBoundingClientRect() ?? null} onInk={(ink: Ink) => write(line => put(line, ink))}
         onTap={touched} onScroll={by => { if (sheet.current) sheet.current.scrollTop += by; }} /> : null}
     </div>
     <div class="Paper__given">
