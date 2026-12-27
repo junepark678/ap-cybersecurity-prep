@@ -122,9 +122,18 @@ export function Keys<Act>({ keys, columns, label, class: look = '', onAct, onTic
     const sizes = typeof ResizeObserver === 'undefined' ? null : new ResizeObserver(tell);
     sizes?.observe(box);
     window.addEventListener('resize', tell);
+    box.addEventListener('animationend', tell);
+    box.addEventListener('transitionend', tell);
+    let frames = 16;
+    let frame = 0;
+    const follow = () => { tell(); if (frames-- > 0) frame = requestAnimationFrame(follow); };
+    frame = requestAnimationFrame(follow);
     return () => {
       sizes?.disconnect();
       window.removeEventListener('resize', tell);
+      box.removeEventListener('animationend', tell);
+      box.removeEventListener('transitionend', tell);
+      cancelAnimationFrame(frame);
       window.PhoneShell?.clearGestureExclusion();
     };
   }, []);

@@ -142,7 +142,7 @@ test('open key rows tell the native side their current bounds and clear them whe
     return [rows[0].getBoundingClientRect().top, rows.at(-1)!.getBoundingClientRect().bottom];
   });
   await expect.poll(async () => (await told(page)).exclusions.length).toBeGreaterThan(0);
-  expect((await told(page)).exclusions.at(-1)).toEqual(bounds);
+  await expect.poll(async () => (await told(page)).exclusions.at(-1)).toEqual(bounds);
   await back(page);
   await expect.poll(async () => (await told(page)).cleared).toBeGreaterThan(0);
 });
@@ -649,20 +649,20 @@ test('the calculator lies over the question and over the paper, keeps what was t
 test('opening the calculator at its three row limit keeps every row and returns the caret to the last', async ({ page, appUrl }) => {
   await inMath(page, appUrl);
   await page.locator('.PaperRow__tool').click();
-  await type(page, ['1', 'enter', '2', 'enter', '3'], '.CalcKeys');
+  await type(page, ['1', 'enter', '2', 'enter', '3', 'enter', '4'], '.CalcKeys');
   await expect(page.locator('.PaperCalc__row')).toHaveCount(3);
   const rows = await page.locator('.PaperCalc__field').allTextContents();
   await back(page);
   await page.locator('.PaperRow__tool').click();
   await expect(page.locator('.PaperCalc__row--here')).toHaveCount(1);
   expect(await page.locator('.PaperCalc__field').allTextContents()).toEqual(rows);
-  expect(await here(page)).toMatchObject({ place: 2, text: '3' });
+  expect(await here(page)).toMatchObject({ place: 2, text: '4' });
 });
 
 test('a graph view stays within one question and returns home for the next', async ({ page, appUrl }) => {
   await inMath(page, appUrl);
   await page.locator('.PaperRow__tool').click();
-  await type(page, ['x'], '.CalcKeys');
+  await flick(page, 'x', 0, -30, '.CalcKeys');
   await worked(page);
   const graph = page.locator('.PaperGraph');
   await expect(graph).toBeVisible();
@@ -678,7 +678,7 @@ test('a graph view stays within one question and returns home for the next', asy
   await expect.poll(() => page.evaluate(() => JSON.parse(localStorage.getItem('apcy:calculator') ?? 'null')?.viewport)).toEqual(view);
   await back(page);
   const before = await stem(page);
-  await send(page, { type: 'pass' });
+  await send(page, { type: 'drill', skill: CHOICES });
   await expect.poll(() => stem(page)).not.toEqual(before);
   await page.locator('.PaperRow__tool').click();
   await expect.poll(() => page.evaluate(() => JSON.parse(localStorage.getItem('apcy:calculator') ?? 'null')?.viewport)).toBeNull();
