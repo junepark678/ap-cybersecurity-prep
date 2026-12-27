@@ -10,6 +10,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.text.TextAutoSize
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
+import androidx.compose.material3.LocalTextStyle
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.NavigationBar
@@ -24,8 +25,11 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.layout.onPlaced
 import androidx.compose.ui.layout.positionInRoot
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.em
 import androidx.compose.ui.unit.sp
 import dev.apcyprep.practice.R
 import dev.apcyprep.practice.shell.Place
@@ -75,18 +79,26 @@ private fun TabBar(shell: Shell, at: Place) {
  * A page that shows a document: a top bar with Back, and under it the web view down to the bottom of the window. The
  * document is what the engine draws for this place (docs/android-ui.md). Nothing else is fixed, and nothing native lies
  * over the document. `onBack` is the arrow of the bar, for a page that asks before it is left: it takes the system's
- * Back with a `BackHandler` of its own.
+ * Back with a `BackHandler` of its own. `note`: a few words that belong to the name, beside it.
  */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun DocumentPage(shell: Shell, title: String, onBack: () -> Unit = { shell.nav.back() }, actions: @Composable RowScope.() -> Unit = {}) {
+fun DocumentPage(shell: Shell, title: String, onBack: () -> Unit = { shell.nav.back() }, note: String? = null, actions: @Composable RowScope.() -> Unit = {}) {
   val colours = MaterialTheme.colorScheme
   val bar by animateColorAsState(if (shell.documentScrolled) colours.surfaceContainer else colours.surface, label = "bar")
+  // At large type the name of a skill has little room in one line: it takes two, a note goes under it, and the bar is as high.
+  val large = LocalConfiguration.current.fontScale > 1.3f
   Column(Modifier.fillMaxSize()) {
     TopAppBar(
-      title = { BarTitle(title) },
+      title = {
+        if (large && note != null) Column { BarTitle(title, 2); BarNote(note) } else BarTitle(title, if (large) 2 else 1)
+      },
       navigationIcon = { IconButton(onClick = onBack) { Icon(Icons.Back, stringResource(R.string.back)) } },
-      actions = actions,
+      actions = {
+        if (!large && note != null) BarNote(note, Modifier.padding(start = 8.dp))
+        actions()
+      },
+      expandedHeight = if (!large) TopAppBarDefaults.TopAppBarExpandedHeight else if (note != null) 120.dp else 88.dp,
       colors = TopAppBarDefaults.topAppBarColors(containerColor = bar),
     )
     Box(Modifier.weight(1f).fillMaxSize().onPlaced { shell.documentTop = it.positionInRoot().y.roundToInt() })
@@ -111,10 +123,20 @@ fun SubPage(shell: Shell, title: String, actions: @Composable RowScope.() -> Uni
   )
 }
 
-/** The name of a page beside Back. A long one, as many skills have, is set smaller before it is cut. */
+/** The name of a page beside Back. A long one, as many skills have, is set smaller before it is cut. `lines`: how many it may take. */
 @Composable
-private fun BarTitle(title: String) {
-  Text(title, maxLines = 1, overflow = TextOverflow.Ellipsis, autoSize = TextAutoSize.StepBased(minFontSize = 14.sp, maxFontSize = 22.sp, stepSize = 1.sp))
+private fun BarTitle(title: String, lines: Int = 1) {
+  Text(
+    title, maxLines = lines, overflow = TextOverflow.Ellipsis, autoSize = TextAutoSize.StepBased(minFontSize = 14.sp, maxFontSize = 22.sp, stepSize = 1.sp),
+    // Two lines stand close, as one name.
+    style = if (lines > 1) LocalTextStyle.current.copy(lineHeight = 1.15.em) else LocalTextStyle.current,
+  )
+}
+
+/** A few words that belong to the name of a document's page, as how far a level check is. */
+@Composable
+private fun BarNote(note: String, modifier: Modifier = Modifier) {
+  Text(note, modifier, maxLines = 1, style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.onSurfaceVariant)
 }
 
 /** What a page that is not built yet shows: nothing but its bars. */
