@@ -472,6 +472,16 @@ fun PhoneApp(shell: Shell, dark: Boolean, page: @Composable (Place) -> Unit) {
       (if (Build.VERSION.SDK_INT >= 31) view.rootWindowInsets?.getRoundedCorner(RoundedCorner.POSITION_TOP_LEFT)?.radius else null)?.toFloat() ?: with(density) { 16.dp.toPx() }
     }
     LaunchedEffect(nav.shown, nav.toward, nav.top) { shell.forget() }
+    // A page that Back has left begins anew when it is opened again. A tab keeps where it was, and so does a page that
+    // another lies over.
+    val seen = androidx.compose.runtime.remember { mutableSetOf<Place>() }
+    LaunchedEffect(nav.shown, nav.toward) {
+      seen += listOfNotNull(nav.shown, nav.toward)
+      if (nav.toward == null) for (left in seen.filter { !it.tab && !nav.holds(it) }) {
+        holder.removeState(wire.encodeToString(Place.serializer(), left))
+        seen -= left
+      }
+    }
     // Behind two pages that are smaller than the window is the ground of the page behind, as dark as that page is: the
     // status bar stays readable over it, as over the system's.
     val ground = MaterialTheme.colorScheme.surface
