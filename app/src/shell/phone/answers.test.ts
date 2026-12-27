@@ -2,121 +2,10 @@
 // What keeps an answer with its question on the phone (#706), over the real engine and a store that can be slow, full
 // or closed by the system: a check goes to the question it was made for, what was entered stays until it is saved, the
 // question page comes back as it was after the app was killed, and the time of a question is the time it was on screen.
-import { readdirSync, readFileSync } from 'node:fs';
-import { resolve } from 'node:path';
-import { runInNewContext } from 'node:vm';
-import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { fakeDeviceHost, fakePrivateStore, fakeSyncFolder } from '../../trainer/fakes';
-import type { TrainerIndex, TrainerItem, TrainerPack } from '../../trainer/types';
-import { openBackend } from '../trainer-host';
-import type { Intent, Parts, PhonePage, Signal, Snapshot } from './contract';
-import { mountPhone } from './host';
+import { describe, expect, it, vi } from 'vitest';
+import { asked, begun, drillOn, drilling, eachTest, index, OTHER, phone, rightOf, settle, SKILL, time, type Phone } from './driver';
 
-const compiled = resolve(import.meta.dirname, '../../../e2e/fixtures/trainer/compiled');
-const registry: Record<string, unknown> = {};
-const load = (file: string) => { runInNewContext(readFileSync(resolve(compiled, file), 'utf8'), { self: { APCY_DATA: registry } }); };
-load('index.js');
-for (const file of readdirSync(resolve(compiled, 'packs'))) if (file.endsWith('.js')) load(`packs/${file}`);
-const index = registry['trainer/index'] as TrainerIndex;
-const packs = Object.entries(registry).filter(([name]) => name !== 'trainer/index').map(([, pack]) => pack as TrainerPack);
-const loader = { index: async () => index, pack: async (skill: string) => packs.find(pack => pack.id === index.packs.find(({ skills }) => skills.includes(skill))!.id)! };
-const itemOf = (id: string): TrainerItem => packs.flatMap(pack => pack.items).find(item => item.id === id)!;
-/** The right option of a question with choices. */
-const rightOf = (id: string): string => { const { answer } = itemOf(id); return answer.kind === 'choice' ? answer.options.find(option => option.correct)!.id : ''; };
-
-const SKILL = 'cy-3-4', OTHER = 'cy-1-1';
-type Told = { [Name in keyof Parts]?: Parts[Name] | null };
-
-/** The phone's own storage. It outlives the app, as on the device. */
-const device = () => {
-  const store = fakePrivateStore(), folder = fakeSyncFolder(() => '');
-  folder.setState('off');
-  return { store, folder, device: fakeDeviceHost({ name: 'Phone', platform: 'android' }) };
-};
-type Device = ReturnType<typeof device>;
-
-let now = 0;
-/** Long enough for what the engine does in turn to be done. */
-const settle = (ms = 15) => new Promise(done => { setTimeout(done, ms); });
-
-/** The app started on `native` with `page` on screen, as the phone starts it. `restored`: the system had closed it there. */
-async function phone(native: Device = device(), page: PhonePage = 'onboarding', restored = false) {
-  const backend = await openBackend(loader, native, localStorage);
-  const parts: Told = {}, signals: Signal[] = [];
-  const root = document.body.appendChild(document.createElement('div'));
-  let serial = 1;
-  mountPhone(root, {
-    hello: () => JSON.stringify([...restored ? [{ type: 'restored' }] : [], { type: 'at', page, skill: null, serial }].map(intent => JSON.stringify(intent))),
-    snapshot: message => { Object.assign(parts, (JSON.parse(message) as Snapshot).parts); },
-    signal: message => { signals.push(JSON.parse(message) as Signal); },
-  }, async () => backend);
-  const send = (intent: Intent) => { window.phoneEngine!.receive(JSON.stringify(intent)); };
-  const at = (to: PhonePage, skill: string | null = null) => { send({ type: 'at', page: to, skill, serial: ++serial }); };
-  const log = (type: string) => backend.log.lines().filter(line => line.type === type).map(({ raw }) => JSON.parse(raw) as Record<string, unknown>);
-  await vi.waitFor(() => { expect(parts.practice).toBeTruthy(); });
-  /** Holds the next write to the store until `release` is called, as slow storage does. */
-  const slow = () => {
-    let release = () => {};
-    const held = new Promise<void>(done => { release = done; }), append = native.store.append.bind(native.store);
-    vi.spyOn(native.store, 'append').mockImplementationOnce(async (...written) => { await held; return append(...written); });
-    return () => release();
-  };
-  /** Clicks in the document, as a finger does. */
-  const tap = (selector: string) => { root.querySelector<HTMLElement>(selector)!.click(); };
-  return { native, backend, parts, signals, root, send, at, log, slow, tap, sets: backend.sets!, up: backend.next!.up.sets };
-}
-type Phone = Awaited<ReturnType<typeof phone>>;
-
-/** After the first run with two programs: Next up is on, and its first question is on the question page. */
-async function begun(placement = false) {
-  const app = await phone();
-  app.send({ type: 'begin', programs: ['cy', 'sat-rw'], exams: [], placement });
-  await vi.waitFor(() => { expect(app.signals).toContainEqual({ type: 'begun' }); });
-  app.at('question');
-  await settle();
-  return app;
-}
-/** From Practice to the page of `skill`, and to its set on the question page, as the phone sends it: the intent, then where it is. */
-async function drillOn(app: Phone, skill: string) {
-  app.at('skills');
-  app.at('skill', skill);
-  await settle();
-  app.send({ type: 'drill', skill });
-  app.at('question');
-  await vi.waitFor(() => { expect(app.sets.view()).toMatchObject({ phase: 'question', plan: { mode: 'skill', skills: [skill] } }); });
-  await settle();
-}
-/** A set on one skill is on the question page, over the question of Next up that waits. */
-async function drilling() {
-  const app = await begun();
-  app.at('practice');
-  await settle();
-  await drillOn(app, SKILL);
-  return app;
-}
-const asked = (view: ReturnType<Phone['sets']['view']>) => view.phase === 'question' || view.phase === 'checked' ? view : null!;
-
-beforeEach(() => {
-  localStorage.clear();
-  now = Date.UTC(2026, 10, 11, 10);
-  vi.spyOn(Date, 'now').mockImplementation(() => now);
-  // The ids of sets decide between questions that are equally good to ask: the same ones in every run.
-  let seed = 706;
-  vi.spyOn(crypto, 'getRandomValues').mockImplementation(bytes => {
-    const filled = bytes as Uint8Array;
-    for (let at = 0; at < filled.length; at += 1) filled[at] = (seed = (seed * 1_103_515_245 + 12_345) % 2_147_483_648) >> 16 & 255;
-    return bytes;
-  });
-  // The figures of a question are waited for before it is shown.
-  vi.stubGlobal('Image', class { onload?: () => void; set src(_: string) { queueMicrotask(() => this.onload?.()); } });
-  // A sheet looks for where its end comes into view.
-  vi.stubGlobal('IntersectionObserver', class { observe() {} disconnect() {} });
-  vi.stubGlobal('scrollTo', () => {});
-  vi.stubGlobal('scrollBy', () => {});
-  vi.stubGlobal('matchMedia', () => ({ matches: true }));
-  Object.defineProperty(document, 'fonts', { configurable: true, value: { load: async () => [] } });
-});
-afterEach(() => { vi.restoreAllMocks(); vi.unstubAllGlobals(); document.body.replaceChildren(); });
+eachTest();
 
 describe('an answer goes to the question it was given to', () => {
   it('drops a check on the question that is still on screen while the set of another skill begins', async () => {
@@ -247,7 +136,7 @@ describe('after the system has closed the app', () => {
     before.at('question');
     await vi.waitFor(() => { expect(before.sets.view().phase).toBe('question'); });
     // Half a day later the set is no longer one to go on with.
-    now += 13 * 3_600_000;
+    time.now += 13 * 3_600_000;
     const app = await phone(before.native, 'question', true);
     await vi.waitFor(() => { expect(app.signals).toContainEqual({ type: 'leave' }); });
     expect(app.log('set_end')).toMatchObject([{ reason: 'left' }]);
@@ -335,24 +224,24 @@ describe('the time of a question is the time it was on screen', () => {
   it('counts nothing for the question of Next up while a set of a skill\'s page is on the page over it', async () => {
     const app = await begun();
     const waiting = asked(app.up.view());
-    now += 3_000;
+    time.now += 3_000;
     app.at('practice');
     await settle();
-    now += 5_000;
+    time.now += 5_000;
     await drillOn(app, SKILL);
-    now += 90_000;
+    time.now += 90_000;
     await app.sets.check(given);
-    now += 4_000;
+    time.now += 4_000;
     app.at('skill', SKILL);
     app.at('skills');
     app.at('practice');
     await settle();
-    now += 10_000;
+    time.now += 10_000;
     app.send({ type: 'start' });
     app.at('question');
     await vi.waitFor(() => { expect(app.up.view()).toMatchObject({ phase: 'question', plan: { mode: 'quick' }, pick: waiting.pick }); });
     await settle();
-    now += 2_000;
+    time.now += 2_000;
     await app.up.check(given);
     expect(times(app)).toEqual([[SKILL, 90_000], [waiting.pick.skill, 5_000]]);
   });
@@ -360,22 +249,22 @@ describe('the time of a question is the time it was on screen', () => {
   /** Next up's question has been on screen for three seconds, and waits under Practice. */
   async function waitingUp() {
     const app = await begun();
-    now += 3_000;
+    time.now += 3_000;
     app.at('practice');
     await settle();
-    now += 5_000;
+    time.now += 5_000;
     return { app, waiting: asked(app.up.view()) };
   }
   /** Back to Practice, and on to the question of Next up, which is answered after two seconds more. */
   async function answerUp(app: Phone, waiting: ReturnType<typeof asked>) {
     app.at('practice');
     await settle();
-    now += 10_000;
+    time.now += 10_000;
     app.send({ type: 'start' });
     app.at('question');
     await vi.waitFor(() => { expect(app.up.view()).toMatchObject({ phase: 'question', plan: { mode: 'quick' }, pick: waiting.pick }); });
     await settle();
-    now += 2_000;
+    time.now += 2_000;
     await app.up.check(given);
     await settle();
   }
@@ -388,9 +277,9 @@ describe('the time of a question is the time it was on screen', () => {
     app.at('question');
     await vi.waitFor(() => { expect(app.sets.view()).toMatchObject({ phase: 'question', plan: { mode: 'placement' } }); });
     await settle();
-    now += 40_000;
+    time.now += 40_000;
     await app.sets.check(given);
-    now += 6_000;
+    time.now += 6_000;
     app.at('settings');
     // Something else is practised, which ends the search for the level.
     app.send({ type: 'practise', program: null, skills: [] });
@@ -408,13 +297,13 @@ describe('the time of a question is the time it was on screen', () => {
     app.at('question');
     await vi.waitFor(() => { expect(app.sets.view()).toMatchObject({ phase: 'reading', plan: { mode: 'focus' } }); });
     await settle();
-    now += 120_000;
+    time.now += 120_000;
     await app.sets.next();
     await vi.waitFor(() => { expect(app.sets.view().phase).toBe('question'); });
-    now += 30_000;
+    time.now += 30_000;
     await app.sets.check(given);
     expect(app.sets.time().ms).toBe(150_000);
-    now += 7_000;
+    time.now += 7_000;
     app.at('skill', SKILL);
     app.at('skills');
     await answerUp(app, waiting);
@@ -427,15 +316,15 @@ describe('the time of a question is the time it was on screen', () => {
     app.at('skill', SKILL);
     app.at('sheet', SKILL);
     await vi.waitFor(() => { expect(app.root.querySelector('.PhoneDoc__end .PhoneButton')).toBeTruthy(); });
-    now += 20_000;
+    time.now += 20_000;
     app.tap('.PhoneDoc__end .PhoneButton');
     await vi.waitFor(() => { expect(app.signals).toContainEqual({ type: 'open', page: 'question' }); });
     app.at('question');
     await vi.waitFor(() => { expect(app.sets.view()).toMatchObject({ phase: 'question', plan: { mode: 'skill' } }); });
     await settle();
-    now += 60_000;
+    time.now += 60_000;
     await app.sets.check(given);
-    now += 4_000;
+    time.now += 4_000;
     await app.sets.end();
     await settle();
     await answerUp(app, waiting);
@@ -445,13 +334,13 @@ describe('the time of a question is the time it was on screen', () => {
   it('counts the sheet that is read over a question for that question', async () => {
     const app = await begun();
     const waiting = asked(app.up.view());
-    now += 3_000;
+    time.now += 3_000;
     app.at('sheet', waiting.pick.skill);
     await settle();
-    now += 20_000;
+    time.now += 20_000;
     app.at('question');
     await settle();
-    now += 2_000;
+    time.now += 2_000;
     await app.up.check(given);
     expect(times(app)).toEqual([[waiting.pick.skill, 25_000]]);
   });
@@ -459,17 +348,17 @@ describe('the time of a question is the time it was on screen', () => {
   it('counts for a set that gives way on the question page only the time it was shown', async () => {
     const app = await drilling();
     const first = asked(app.sets.view());
-    now += 30_000;
+    time.now += 30_000;
     await app.sets.check(given);
-    now += 1_000;
+    time.now += 1_000;
     await app.sets.next();
-    now += 9_000;
+    time.now += 9_000;
     // A shortcut or the widget sends Start over the page as it is: the set has nothing entered, and Next up takes the page.
     app.send({ type: 'start' });
     await vi.waitFor(() => { expect(app.up.view()).toMatchObject({ phase: 'question', plan: { mode: 'quick' } }); });
     await vi.waitFor(() => { expect(app.parts.question?.skill.id).toBe(asked(app.up.view()).pick.skill); });
     await settle();
-    now += 50_000;
+    time.now += 50_000;
     await app.up.check(given);
     await settle();
     expect(app.log('set_end')).toMatchObject([{ set: first.plan.set, reason: 'left', ms: 40_000 }]);
@@ -514,7 +403,7 @@ describe('what Start goes on with', () => {
     const first = asked(before.sets.view());
     before.at('practice');
     await vi.waitFor(() => { expect(before.parts.practice!.open).toBe(true); });
-    now += 60_000;
+    time.now += 60_000;
     before.at('skills');
     before.send({ type: 'practise', program: null, skills: [SKILL] });
     before.at('practice');
@@ -544,7 +433,7 @@ describe('what Start goes on with', () => {
 
     const app = await phone(before.native, 'practice');
     expect(app.parts.practice!.open).toBe(true);
-    now += 60_000;
+    time.now += 60_000;
     app.send({ type: 'practise', program: 'sat-rw', skills: [] });
     await vi.waitFor(() => { expect(app.parts.practice).toMatchObject({ open: false, choice: { program: { id: 'sat-rw' } } }); });
     app.send({ type: 'start' });
