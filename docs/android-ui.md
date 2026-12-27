@@ -121,7 +121,11 @@ set of a skill's page or a focus session gives way to what was chosen since
 it began, whatever it has recorded since.
 With every program off Practice names nothing, and `start` opens no question.
 A length in minutes that is chosen over a question of Next up with nothing
-entered begins a set of its own, and `summary` counts that set alone.
+entered begins a set of its own, and `summary` counts that set alone. A
+length, goals and the Start after them happen in the order of the taps
+(`inTurn` in `host.tsx`): each reads what holds when its turn has come, so a
+Start that is pressed while the length is still being written begins a set
+of that length.
 `start-in` does the same after it has made one program the choice: a
 program's row on Practice sends it, and so does a program's shortcut (#711).
 

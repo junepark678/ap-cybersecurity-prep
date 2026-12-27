@@ -505,13 +505,24 @@ export function mountPhone(element: HTMLElement, shell: PhoneShell, open: () => 
   function lead() {
     if (at.page !== 'question') signal({ type: 'open', page: 'question' });
   }
+  /**
+   * What is chosen and what is begun happen one after the other, in the order of the taps: a length, goals, and the
+   * Start that follows them. Each reads what holds when its turn has come, so that a Start does not begin with the
+   * length before, nor one length overtake another, while a write takes its time.
+   */
+  let turns: Promise<unknown> = Promise.resolve();
+  function inTurn<Done>(work: () => Promise<Done>): Promise<Done> {
+    const run = turns.then(work);
+    turns = run.catch(() => undefined);
+    return run;
+  }
   /** Runs `work`, which puts a question on its page. One at a time. `again`: it is tried again, and the phone may be elsewhere. */
   async function starts(work: () => Promise<void>, retry: () => void, again = false) {
     if (starting) return;
     starting = true;
     publish();
     try {
-      await work();
+      await inTurn(work);
       if (again) lead();
     } catch {
       fail('start', retry);
@@ -523,12 +534,12 @@ export function mountPhone(element: HTMLElement, shell: PhoneShell, open: () => 
     }
   }
   async function start(other = false, again = false) {
-    const known = learner();
-    if (!known || !backend?.sets) return;
+    if (!learner() || !backend?.sets) return;
     await starts(async () => {
       // An answer that could not be saved is tried once more first, as `ask` does: it is what was entered.
       await running()!.retry();
-      blank = !opens(learner() ?? known, other);
+      const known = learner()!;
+      blank = !opens(known, other);
       if (!blank) await ask(known, other);
       // Nothing to ask: the page that Start led to is left, and Practice says so.
       const now = learner();
@@ -603,15 +614,15 @@ export function mountPhone(element: HTMLElement, shell: PhoneShell, open: () => 
    * tried again, unless the phone is still on the question page.
    */
   async function beginOwn(work: (known: Learner, sets: SetController) => Promise<boolean>, open = false) {
-    const known = learner();
-    if (!known || !backend?.sets || starting) return;
+    const { sets } = backend ?? {};
+    if (!learner() || !sets || starting) return;
     starting = true;
     publish();
     try {
-      if (!await work(known, backend.sets)) throw new Error('no set was started');
+      if (!await inTurn(() => work(learner()!, sets))) throw new Error('no set was started');
       // It took the place of the set that finds the level, if that was open, and has the question page.
       placing = false;
-      show(backend.sets);
+      show(sets);
       // The question of Next up waits under it from now on: it is what the card names, and what Start opens.
       const now = learner();
       if (nextOn() && now) void openNext(now).then(() => { clock(); publish(); }, () => {});
@@ -639,7 +650,7 @@ export function mountPhone(element: HTMLElement, shell: PhoneShell, open: () => 
     return true;
   }
 
-  async function setLength(length: Length) {
+  const setLength = (length: Length): Promise<void> => inTurn(async () => {
     const known = learner();
     if (!known || !backend?.next) return;
     const { up, device } = backend.next, sets = backend.sets!, retry = () => { void setLength(length); };
@@ -666,11 +677,11 @@ export function mountPhone(element: HTMLElement, shell: PhoneShell, open: () => 
     // anything else that is chosen. Until Start the session can be gone on with from the page of its skill.
     if (length !== was) chooseAgain(backend.choice ?? OWN_NOTE, known.lines, known.now);
     await prepare();
-  }
+  });
 
   /** Writes goals, a flag or a reset, and looks again at what comes next: it may be of a program that is now off. Done when the write is, saved or not. */
   function savePrefs(change: NewEvent): Promise<void> {
-    return backend!.log.append(change).then(prepare, () => fail('save', () => { void savePrefs(change); }));
+    return inTurn(() => backend!.log.append(change).then(prepare, () => fail('save', () => { void savePrefs(change); })));
   }
 
   /** The flag is for the question in the document. It is dropped when the set is no longer at that question. */

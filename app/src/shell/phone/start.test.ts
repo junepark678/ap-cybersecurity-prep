@@ -419,6 +419,71 @@ describe('a set of so many minutes', () => {
   });
 });
 
+describe('a length and the Start after it, while a write takes its time', () => {
+  it.each([false, true])('begins a set of the length that was chosen, with its clock (an answer before: %s)', async answered => {
+    const app = await begun();
+    if (answered) {
+      app.send({ type: 'pass' });
+      await settle();
+    }
+    app.at('practice');
+    await settle();
+    // The end of what Next up asked, or the length itself, is still being written when Start is pressed.
+    const release = app.slow();
+    app.send({ type: 'length', length: 20 });
+    await settle();
+    time.now += 350;
+    app.send({ type: 'start' });
+    app.at('question');
+    await settle();
+    expect(app.log('set_start')).toHaveLength(answered ? 1 : 0);
+    release();
+    await vi.waitFor(() => { expect(app.parts.question?.clock?.left).toBe(20 * 60_000); });
+    expect(app.parts.practice?.length).toBe(20);
+    expect(app.log('set_start').pop()).toMatchObject({ mode: 'quick', minutes: 20 });
+    expect(app.signals.filter(({ type }) => type === 'fault')).toEqual([]);
+  });
+
+  it('keeps the length that was chosen last when two are chosen one after the other', async () => {
+    const app = await begun();
+    app.send({ type: 'pass' });
+    await settle();
+    app.at('practice');
+    await settle();
+    const release = app.slow();
+    app.send({ type: 'length', length: 20 });
+    await settle();
+    time.now += 350;
+    app.send({ type: 'length', length: 5 });
+    await settle();
+    release();
+    await vi.waitFor(() => { expect(app.parts.practice?.length).toBe(5); });
+    await settle();
+    expect(app.parts.practice?.length).toBe(5);
+    expect(app.log('prefs').pop()).toMatchObject({ minutes: 5 });
+    app.send({ type: 'start' });
+    app.at('question');
+    await vi.waitFor(() => { expect(app.parts.question?.clock?.left).toBe(5 * 60_000); });
+    expect(app.log('set_start').pop()).toMatchObject({ mode: 'quick', minutes: 5 });
+  });
+
+  it('has switched a program off before the Start that follows the tap opens a question', async () => {
+    const app = await begun(), programOf = (skill?: string) => index.skills.find(({ id }) => id === skill)?.program;
+    expect(programOf(app.parts.question?.skill.id)).toBe('sat-rw');
+    app.at('practice');
+    await settle();
+    const release = app.slow();
+    app.send({ type: 'program', program: 'sat-rw', on: false });
+    await settle();
+    app.send({ type: 'start' });
+    app.at('question');
+    await settle();
+    release();
+    await vi.waitFor(() => { expect(programOf(app.parts.question?.skill.id)).toBe('cy'); });
+    expect(programOf(shownIn(app.up.view()).pick.skill)).toBe('cy');
+  });
+});
+
 describe('what is given to read first', () => {
   it('has one button, Next, which goes on to a question on what was read', async () => {
     const app = await begun();
