@@ -148,4 +148,35 @@ class ContractTest {
     nav.back()
     assertEquals(false, nav.canGoBack)
   }
+
+  @Test
+  fun `a question that could not be started does not come, and one that is over goes back`() {
+    val told = mutableListOf<Place>()
+    val nav = Navigator(null) { told += it; told.size }
+    // Start on Practice: the question's page waits for its document, and the engine says that there is none.
+    nav.go(Place.Question)
+    assertEquals(Place.Question, nav.awaited?.first)
+    nav.leave()
+    assertNull(nav.awaited)
+    // Not after the wait either.
+    nav.admit()
+    assertEquals(Place.Practice, nav.top)
+    assertEquals("the engine hears where the phone still is", Place.Practice, told.last())
+    // The same from a page that is not a tab, and with a page that takes another's place.
+    nav.go(Place.Skills)
+    nav.go(Place.Skill("sat-rw-boundaries"))
+    nav.replace(Place.Question)
+    nav.leave()
+    nav.admit()
+    assertEquals(Place.Skill("sat-rw-boundaries") to Place.Skills, nav.top to nav.below)
+    // A question that is on screen and ends with nothing to show.
+    nav.go(Place.Question)
+    nav.admit()
+    assertEquals(Place.Question, nav.top)
+    nav.leave()
+    assertEquals(Place.Skill("sat-rw-boundaries"), nav.top)
+    // Where no document is, there is nothing to leave.
+    nav.leave()
+    assertEquals(Place.Skill("sat-rw-boundaries"), nav.top)
+  }
 }

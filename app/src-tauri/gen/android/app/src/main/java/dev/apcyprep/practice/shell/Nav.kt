@@ -246,6 +246,21 @@ class Navigator(saved: String?, private val tell: (Place) -> Int) {
     return true
   }
 
+  /**
+   * The engine says that the document's page is over: the phone goes back from it. A page that still waits for its
+   * document, as the question of a set that could not be started, does not come, and the engine hears where the phone is.
+   */
+  fun leave() {
+    if (top.document) {
+      back()
+      return
+    }
+    if (awaited == null) return
+    awaited = null
+    instead = null
+    serial = tell(top)
+  }
+
   /** Puts `places` in the place of the stack without a move, as when the app opens at a question. */
   fun open(places: List<Place>) {
     awaited = null

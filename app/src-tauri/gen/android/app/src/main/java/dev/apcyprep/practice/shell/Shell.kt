@@ -228,7 +228,7 @@ class Shell(private val context: Context, saved: Bundle?, private val onDrawn: (
     when (signal) {
       is Signal.Haptic -> haptic(signal.kind)
       Signal.Drawn -> onDrawn()
-      Signal.Leave -> if (nav.top.document) nav.back()
+      Signal.Leave -> nav.leave()
       Signal.Begun -> if (nav.top == Place.Onboarding) nav.replace(Place.Question, under = listOf(Place.Practice))
       Signal.Placed -> if (nav.top == Place.Question) nav.replace(Place.Level)
       Signal.Ended -> if (nav.top == Place.Question) nav.replace(Place.Summary)
