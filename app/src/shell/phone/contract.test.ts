@@ -82,7 +82,7 @@ it('keeps to a length the phone offers', () => {
 
 it('reads every intent as the phone writes it', () => {
   const written = read('intents.json') as Intent[];
-  expect(new Set(written.map(({ type }) => type))).toEqual(new Set(['at', 'look', 'length', 'start', 'retry', 'practise', 'pass', 'flag', 'program', 'exam', 'begin']));
+  expect(new Set(written.map(({ type }) => type))).toEqual(new Set(['at', 'look', 'length', 'start', 'start-in', 'retry', 'practise', 'pass', 'flag', 'program', 'exam', 'begin']));
   for (const intent of written) expect(readIntent(JSON.stringify(intent))).toEqual(intent);
 });
 
@@ -91,7 +91,7 @@ it.each([
   '{"type":"at","page":"home","skill":null,"serial":1}', '{"type":"at","page":"skill","skill":7,"serial":1}', '{"type":"at","page":"skill","skill":"a","serial":1.5}',
   '{"type":"look","dark":true,"colors":{"primary":"red"},"insets":{"top":0,"right":0,"bottom":0,"left":0}}',
   '{"type":"look","dark":true,"colors":{},"insets":{"top":0,"right":0,"bottom":-1,"left":0}}',
-  '{"type":"length","length":2}', '{"type":"practise","program":"art","skills":[]}', '{"type":"practise","program":null,"skills":[1]}',
+  '{"type":"length","length":2}', '{"type":"start-in","program":null}', '{"type":"practise","program":"art","skills":[]}', '{"type":"practise","program":null,"skills":[1]}',
   '{"type":"flag","reason":"boring","on":true}', '{"type":"program","program":"cy","on":"yes"}', '{"type":"exam","program":"cy","date":"13 March"}',
   '{"type":"begin","programs":["cy"],"exams":[{"program":"cy","date":"soon"}],"placement":true}',
 ])('acts on nothing it does not know: %s', message => {

@@ -39,6 +39,11 @@ export interface PracticePart {
   weekday: number;
   /** The programs in use, with how many of their skills are due. */
   programs: (ProgramRef & { due: number })[];
+  /**
+   * When each skill in use becomes due, in epoch milliseconds, earliest first. 0: it is due. The widget and the reminder
+   * (#711) count with it what is due by then, while no engine runs.
+   */
+  dates: number[];
 }
 
 export interface QuestionPart {
@@ -159,6 +164,8 @@ export type Intent =
   | { type: 'length'; length: Length }
   /** Start on Practice: the next question, or the open set. The phone then goes to `question`. */
   | { type: 'start' }
+  /** The launcher shortcut of a program (#711): practise it from now on, and start. What was entered in an open question stays. */
+  | { type: 'start-in'; program: Program }
   /** "Try again" after a `fault`. */
   | { type: 'retry' }
   /** Practise these skills, or this program, from now on. Neither: everything that is on. */
@@ -198,6 +205,7 @@ export function readIntent(message: string): Intent | null {
     }
     case 'length': return (LENGTHS as readonly unknown[]).includes(given.length) ? { type: 'length', length: given.length as Length } : null;
     case 'start': case 'retry': case 'pass': return { type: given.type };
+    case 'start-in': return isProgram(given.program) ? { type: 'start-in', program: given.program } : null;
     case 'practise': {
       const { program = null, skills } = given;
       return (program === null || isProgram(program)) && Array.isArray(skills) && skills.every(isText) ? { type: 'practise', program, skills } : null;

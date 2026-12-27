@@ -7,6 +7,7 @@ import {
   type Choice, type SyncView,
 } from '../../screens/trainer';
 import { programsWithQuestions } from '../../trainer/picker';
+import { dueDates } from './outside';
 import type { AnswerEvent, LearnerState, Line, Pick, Program, TrainerIndex } from '../../trainer/types';
 import type {
   Length, OnboardingPart, PracticePart, ProgramRef, ProgressPart, ProgressView, QuestionPart, SettingsPart, SkillPart, SkillRef, SkillsPart
@@ -46,6 +47,7 @@ export function practicePart(learner: Learner, { next, open, length }: { next: s
     week: days.map(day => week.some(({ t }) => midnight(t) === day)),
     weekday: days.indexOf(today),
     programs: programsInUse(learner).map(id => ({ ...programRef(id), due: outlook(state, index, now, { program: id, skills: [] }).due.length })),
+    dates: dueDates(learner),
   };
 }
 

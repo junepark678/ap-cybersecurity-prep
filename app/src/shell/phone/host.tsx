@@ -12,6 +12,7 @@ import {
   CONTRACT_VERSION, LENGTHS, PARTS, readIntent,
   type Intent, type Length, type Look, type Parts, type PhonePage, type PhoneShell, type QuestionPart, type Signal, type Snapshot,
 } from './contract';
+import { answered, entered } from './outside';
 import { onboardingPart, practicePart, progressPart, questionPart, settingsPart, skillPart, skillRef, skillsPart, type Learner } from './parts';
 import { QuestionDocument, type Shown } from './Question';
 import './phone.css';
@@ -86,9 +87,11 @@ export function mountPhone(element: HTMLElement, shell: PhoneShell, open: () => 
   function nextSkill(known: Learner): string | null {
     const { sets, next } = backend!;
     if (!sets) return null;
+    const view = running()!.view();
+    // An answered question is done with: Start goes on to the one after it.
+    if (view.phase === 'checked') return (running()!.ahead() ?? (nextOn() ? null : sets.ahead(choiceOf(known))))?.skill ?? view.pick.skill;
+    if (view.phase === 'question') return view.pick.skill;
     if (nextOn()) {
-      const view = next!.up.sets.view();
-      if (view.phase === 'question' || view.phase === 'checked') return view.pick.skill;
       if (view.phase === 'reading') return view.skill;
       // Nothing is asked of who has not begun until they say so.
       return next!.up.waiting() ? null : sets.ahead(choiceOf(known))?.skill ?? null;
@@ -199,25 +202,30 @@ export function mountPhone(element: HTMLElement, shell: PhoneShell, open: () => 
     publish();
   }
 
-  async function start() {
+  /** `anew`: what is practised has just been chosen, and an open set of something else gives way to it. */
+  async function start(anew = false) {
     const known = learner();
     if (!known || !backend?.sets || starting) return;
     starting = true;
     try {
       const { next, sets } = backend;
+      // An answer that could not be saved is tried once more first: nothing starts over it.
+      await running()!.retry();
       if (nextOn()) {
         await next!.up.open(choiceOf(known));
+        if (answered(next!.up.sets)) await next!.up.sets.next();
         // Who begins with it need not be told later that it is on.
         next!.device.news();
       } else {
-        // An answer that could not be saved is tried once more first: no set starts over it.
-        await sets.retry();
+        if (answered(sets)) await sets.next();
         const left = await sets.resumable();
-        const begun = left && left.plan.mode !== 'focus' ? await sets.resume() || sets.view().phase === 'ended' : await sets.start(choiceOf(known));
-        if (!begun) throw new Error('no set was started');
+        const old = !!left && left.plan.mode !== 'focus', goes = old && await sets.resume();
+        // A set that cannot be put back now is left as it is. One whose time was up has ended, and the next one begins.
+        if (old && !goes && sets.view().phase !== 'ended') throw new Error('the set was not resumed');
+        if (!(goes && (!anew || entered(sets))) && !await sets.start(choiceOf(known))) throw new Error('no set was started');
       }
     } catch {
-      fail('start', () => { void start(); });
+      fail('start', () => { void start(anew); });
       signal({ type: 'leave' });
     } finally {
       starting = false;
@@ -282,6 +290,11 @@ export function mountPhone(element: HTMLElement, shell: PhoneShell, open: () => 
     if (!known) return;
     switch (intent.type) {
       case 'start': return void start();
+      case 'start-in': {
+        const other = choiceOf(known).program !== intent.program;
+        if (other) keepChoice(backend!.choice ?? OWN_NOTE, known.lines, known.now, { program: intent.program, skills: [] });
+        return void start(other);
+      }
       case 'length': return void setLength(intent.length);
       case 'pass': return actions.pass?.();
       case 'flag': return flag(intent);
@@ -319,7 +332,7 @@ export function mountPhone(element: HTMLElement, shell: PhoneShell, open: () => 
       opened.sets?.subscribe(() => {
         const view = opened.sets!.view();
         // A set of so many minutes is over: its page has nothing left to show. What only a focus session shows ends here.
-        if (!nextOn() && at.page === 'question' && view.phase === 'ended' && view.saved === 'saved') signal({ type: 'leave' });
+        if (!nextOn() && !starting && at.page === 'question' && view.phase === 'ended' && view.saved === 'saved') signal({ type: 'leave' });
         else if (!nextOn() && (view.phase === 'reading' || view.phase === 'spare' || view.phase === 'timeup')) void opened.sets!.end();
         publish();
       });
