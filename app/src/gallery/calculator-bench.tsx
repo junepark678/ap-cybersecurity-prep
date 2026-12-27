@@ -7,11 +7,11 @@ import '../shell/phone/phone.css';
 import './calculator-bench.css';
 
 /**
- * The bench of the new calculator (#717), development builds only: `gallery-calculator.html?new`. The calculator alone
+ * The calculator's bench, development builds only: `gallery-calculator.html`. The calculator alone
  * in a box of any size, in the exam's look or the phone's, light or dark, with our keypad or the system's keyboard,
  * under a rule with a graph or without. What is typed is kept in this browser.
  *
- *   ?new&look=exam|phone&theme=light|dark&keys=own|system&rule=graphing|scientific&type=1|2&w=412&h=560&bare&fresh
+ *   ?look=exam|phone&theme=light|dark&keys=own|system&rule=graphing|scientific&type=1|2&w=412&h=560&bare&fresh
  *
  * `bare` shows the calculator and nothing of the bench; `fresh` starts with nothing stored. Without `w` and `h` the box
  * fills the window. `scripts/calculator-demo.mjs` makes one file of it, to show where there is no server.

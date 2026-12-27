@@ -6,16 +6,17 @@ import {
 } from './support/plan-flow';
 import { resumeFromHome, seedSitting, sittingRecord, storedRecord } from './support/sitting';
 import type { PlanSnapshot } from '../src/engine/plan-snapshot';
-import { calculatorText as words, ct } from '../src/text/calculator';
+import { calculatorText as words } from '../src/text/calculator';
+import { wt } from '../src/text/calculator-workspace';
 import { text } from '../src/text/catalogue';
 import { referenceText } from '../src/text/reference';
 
 /**
- * #377 in the browser: the Math reference sheet and the calculator's mode switch in an SAT sitting, over the synthetic
+ * #377 in the browser: the Math reference sheet beside the calculator in an SAT sitting, over the synthetic
  * routed form fx-sat-routing (exams/fixtures/fx-sat-routing). Its Reading and Writing modules allow no calculator and
  * no sheet; its Math modules allow the sheet and a `switchable` calculator cleared on entry (`onEnter: clear`), the
  * SAT blueprint's tool rule. The sheet opens docked at the left of the content band and the calculator at its right,
- * so the question stays whole between them; the calculator's title bar holds the one Scientific/Graphing switch.
+ * so the question stays whole between them; a switchable module has the calculator with the graph.
  * Every test starts from an empty profile and types its own answers and expressions, so the data is the same on every
  * run. Refresh the compiled form with
  * `uv run apcy compile-plan exams/fixtures/fx-sat-routing -o app/e2e/fixtures/plans/fx-sat-routing`.
@@ -35,9 +36,10 @@ const calculatorButton = (page: Page) => button(page, text.toolCalculator);
 const sheetOf = (page: Page) => page.getByRole('dialog', { name: referenceText.title });
 const sheetBody = (page: Page) => sheetOf(page).getByRole('region', { name: referenceText.contents });
 const calculatorOf = (page: Page) => page.getByRole('dialog', { name: words.calculator });
-const mode = (panel: Locator, name: string) => panel.locator('.CalcPanel__bar').getByRole('radio', { name, exact: true });
-const field = (scope: Locator, number: number) => scope.getByRole('textbox', { name: ct('expressionLabel', { number }), exact: true });
-const texts = (scope: Locator) => scope.locator('.CalcRow__input').evaluateAll(inputs => inputs.map(input => (input as HTMLInputElement).value));
+const field = (scope: Locator, number: number) => scope.getByRole('textbox', { name: wt('rowLabel', { number }), exact: true });
+const calcRows = (scope: Locator) => scope.locator('.WkRow');
+/** Types a row where the caret is and goes on to the next. */
+const typeRow = async (page: Page, source: string) => { await page.keyboard.type(source); await page.keyboard.press('Enter'); };
 const answerBox = (page: Page) => promptPane(page).getByRole('textbox');
 const choice = (page: Page, letter: string) => promptPane(page).locator(`[role="radio"][data-option="${letter}"]`);
 const item = (mid: string, number: number) => `${FORM}-${mid}-q${String(number).padStart(2, '0')}`;
@@ -152,7 +154,7 @@ async function openSheet(page: Page): Promise<Locator> {
 async function openCalculator(page: Page): Promise<Locator> {
   await calculatorButton(page).click();
   const panel = calculatorOf(page);
-  await expect(panel.locator('.CalcRow__input:focus')).toHaveCount(1);
+  await expect(panel.locator('.WkRow :focus')).toHaveCount(1);
   return panel;
 }
 
@@ -200,7 +202,7 @@ test('Reading and Writing, the break and an unscheduled break offer no way to th
   await expect(calculatorOf(page)).toHaveCount(0);
 });
 
-test('in Math the sheet sits beside the work and the calculator: answers kept, the clock running, the switch kept, and a new module cleared', async ({ page, appUrl, shot }) => {
+test('in Math the sheet sits beside the work and the calculator: answers kept, the clock running, the rows kept, and a new module cleared', async ({ page, appUrl, shot }) => {
   await page.clock.install();
   await open(page, appUrl);
   await beginTimed(page);
@@ -239,9 +241,8 @@ test('in Math the sheet sits beside the work and the calculator: answers kept, t
 
   // Beside the calculator, docked at the right: nothing overlaps, and the question keeps the band between them.
   const calculator = await openCalculator(page);
-  await field(calculator, 1).fill('2^10');
-  await field(calculator, 1).press('Enter');
-  await expect(calculator.locator('.CalcRow').first().locator('.CalcRow__result')).toHaveText('= 1024');
+  await typeRow(page, '2^10');
+  await expect(calcRows(calculator).first().locator('.WkResult')).toHaveAttribute('data-value', '1024');
   const [both, band, calcBox] = [await box(sheet), await box(content), await box(calculator)];
   expect(both.x + both.width).toBeLessThanOrEqual(band.x + 0.5);
   expect(band.x + band.width).toBeLessThanOrEqual(calcBox.x + 0.5);
@@ -249,18 +250,13 @@ test('in Math the sheet sits beside the work and the calculator: answers kept, t
   await expect(answerBox(page)).toBeInViewport({ ratio: 1 });
   await shot('m1-sheet-and-calculator', 'viewport');
 
-  // The switch in the calculator's title bar: scientific as it opens, then graphing, kept with the attempt.
-  await expect(mode(calculator, words.modeScientific)).toBeChecked();
-  await expect(calculator.locator('.Calc__toolbar').getByRole('radio', { name: words.modeGraphing })).toHaveCount(0);
-  await shot('toggle-scientific', calculator);
-  await mode(calculator, words.modeScientific).focus();
-  await page.keyboard.press('ArrowRight');
-  await expect(mode(calculator, words.modeGraphing)).toBeChecked();
-  await expect(calculator).toHaveAttribute('data-mode', 'graphing');
-  await expect(calculator.locator('.Calc__graph')).toBeVisible();
-  await expect(page.locator('[role="status"]').filter({ hasText: ct('announceMode', { mode: words.modeGraphing }) })).toHaveCount(1);
-  await expect.poll(async () => (await attempt(page)).state.tools.calculator?.mode).toBe('graphing');
-  await shot('toggle-graphing', 'viewport');
+  // A switchable part has the calculator of a graphing part: no mode to choose, and a row in x is drawn.
+  await expect(calculator.getByRole('radio')).toHaveCount(0);
+  await expect(calculator.locator('.Wk__graph')).toHaveCount(0);
+  await page.keyboard.type('y=x');
+  await expect(calculator.locator('.Wk__graph')).toBeVisible();
+  await expect.poll(async () => (await attempt(page)).state.tools.calculator?.expressions?.map(row => row.text)).toEqual(['2^10', 'y=x']);
+  await shot('graph-beside-sheet', 'viewport');
 
   // Each panel is a region of its own, the sheet before the calculator.
   expect(await regions(page)).toEqual(['header', 'content', 'reference', 'calculator', 'footer']);
@@ -294,7 +290,7 @@ test('in Math the sheet sits beside the work and the calculator: answers kept, t
 
   // The next module clears the calculator on entry (`onEnter: clear`) and opens with the sheet closed.
   const m1Tools = (await attempt(page)).state.tools.calculator;
-  expect(m1Tools?.expressions?.map(expression => expression.text)).toEqual(['2^10', '']);
+  expect(m1Tools?.expressions?.map(expression => expression.text)).toEqual(['2^10', 'y=x']);
   await endSection(page);
   await expect(heading(page, 'Section 4')).toBeFocused();
   await expect.poll(async () => (await attempt(page)).state.phase).toMatchObject({ kind: 'intro', module: expect.stringMatching(/^m2-/) });
@@ -304,8 +300,8 @@ test('in Math the sheet sits beside the work and the calculator: answers kept, t
   await expect(opener(page)).toHaveAttribute('aria-expanded', 'false');
   await expect(sheetOf(page)).toHaveCount(0);
   const fresh = await openCalculator(page);
-  await expect(mode(fresh, words.modeScientific)).toBeChecked();
-  await expect(texts(fresh)).resolves.toEqual(['']);
+  await expect(calcRows(fresh)).toHaveCount(1);
+  await expect(fresh.locator('.Wk__graph')).toHaveCount(0);
   await openSheet(page);
 });
 
@@ -447,10 +443,8 @@ test('leaving and resuming keeps the attempt as it was, with both closed; a seco
   await answerBox(page).fill('0.5');
   await openSheet(page);
   const calculator = await openCalculator(page);
-  await field(calculator, 1).fill('k=3');
-  await field(calculator, 1).press('Enter');
-  await mode(calculator, words.modeGraphing).check();
-  await expect.poll(async () => (await attempt(page)).state.tools.calculator?.mode).toBe('graphing');
+  await typeRow(page, 'k=3');
+  await expect.poll(async () => (await attempt(page)).state.tools.calculator?.expressions?.map(row => row.text)).toEqual(['k=3', '']);
   await expect.poll(async () => (await attempt(page)).state.items[item('m1', 1)]?.response).toBe('0.5');
   const first = (await attempt(page)).id;
   const before = await kept(page);
@@ -467,21 +461,19 @@ test('leaving and resuming keeps the attempt as it was, with both closed; a seco
   await expect(answerBox(page)).toHaveValue('0.5');
   await openSheet(page);
   const again = await openCalculator(page);
-  await expect(mode(again, words.modeGraphing)).toBeChecked();
-  await expect(texts(again)).resolves.toEqual(['k=3', '']);
+  await expect(calcRows(again)).toHaveCount(2);
+  expect((await attempt(page, first)).state.tools.calculator?.expressions?.map(row => row.text)).toEqual(['k=3', '']);
   expect(await kept(page, first)).toEqual(before);
   await leavePlan(page);
 
-  // A second attempt: the sheet closed, a fresh scientific calculator, and nothing it does reaches the first.
+  // A second attempt: the sheet closed, a fresh calculator, and nothing it does reaches the first.
   await beginPlan(page, TITLE);
   await throughToMath(page);
   await expect(opener(page)).toHaveAttribute('aria-expanded', 'false');
   await expect(sheetOf(page)).toHaveCount(0);
   const second = await openCalculator(page);
-  await expect(mode(second, words.modeScientific)).toBeChecked();
-  await expect(texts(second)).resolves.toEqual(['']);
-  await field(second, 1).fill('z=1');
-  await field(second, 1).press('Enter');
+  await expect(calcRows(second)).toHaveCount(1);
+  await typeRow(page, 'z=1');
   await openSheet(page);
   const rows = await savedPlans(page) as { snapshot: PlanSnapshot }[];
   const other = rows.find(row => row.snapshot.id !== first)!.snapshot.id;
@@ -498,7 +490,7 @@ for (const [name, viewport, scale] of [
   test.describe(`at ${name}`, () => {
     test.use({ viewport, deviceScaleFactor: scale });
 
-    test('the sheet and the mode switch are reached by keyboard, in order, in view, and hand focus back', async ({ page, appUrl, shot }) => {
+    test('the sheet and the calculator are reached by keyboard, in order, in view, and hand focus back', async ({ page, appUrl, shot }) => {
       await open(page, appUrl);
       await beginPlan(page, TITLE);
       await throughToMath(page);
@@ -525,27 +517,21 @@ for (const [name, viewport, scale] of [
       await expect(opener(page)).toBeFocused();
       await expect(opener(page)).toBeInViewport({ ratio: 1 });
 
-      // Both open; from the first expression, Shift+Tab walks back to the switch in the title bar, each stop in view.
+      // Both open; from the first row, Shift+Tab walks back to the handle in the title bar, each stop in view.
       await page.keyboard.press('Enter');
       await calculatorButton(page).focus();
       await page.keyboard.press('Enter');
       const calculator = calculatorOf(page);
       await expect(field(calculator, 1)).toBeFocused();
-      const switchStop = mode(calculator, words.modeScientific);
+      const handle = button(calculator, words.movePanel);
       let steps = 0;
-      while (!(await switchStop.evaluate(element => element === document.activeElement))) {
+      while (!(await handle.evaluate(element => element === document.activeElement))) {
         await page.keyboard.press('Shift+Tab');
         await expect(page.locator(':focus')).toBeInViewport({ ratio: 1 });
-        expect(++steps, 'the switch is reached from the first expression').toBeLessThan(16);
+        expect(++steps, 'the handle is reached from the first row').toBeLessThan(16);
       }
-      await page.keyboard.press('ArrowRight');
-      await expect(mode(calculator, words.modeGraphing)).toBeChecked();
-      await expect(mode(calculator, words.modeGraphing)).toBeFocused();
-      await expect(mode(calculator, words.modeGraphing)).toBeInViewport({ ratio: 1 });
-      await expect(calculator).toHaveAttribute('data-mode', 'graphing');
-      await shot(`${name}-toggle`, 'viewport');
-      await page.keyboard.press('ArrowLeft');
-      await expect(mode(calculator, words.modeScientific)).toBeChecked();
+      await shot(`${name}-handle`, 'viewport');
+      await field(calculator, 1).focus();
       // Escape closes the calculator, back to its button; the sheet is still open, and its own Escape works the same.
       await page.keyboard.press('Escape');
       await expect(calculator).toHaveCount(0);

@@ -90,11 +90,6 @@ export async function buildApp({ release, loadExams, extraFixturePlans = [], com
     if (policy(labHtml) !== policy(indexHtml)) throw new Error('gallery-editor.html must carry the same Content-Security-Policy meta as index.html');
     await writeFile(resolve(dist, 'gallery-editor.html'), labHtml);
     await bundle('src/gallery/editor-lab.tsx', 'gallery-editor.js');
-    // The graph lab (#348): the calculator's graph panel on its own, for the browser tests.
-    const graphHtml = await readFile('gallery-graph.html', 'utf8');
-    if (policy(graphHtml) !== policy(indexHtml)) throw new Error('gallery-graph.html must carry the same Content-Security-Policy meta as index.html');
-    await writeFile(resolve(dist, 'gallery-graph.html'), graphHtml);
-    await bundle('src/gallery/graph-lab.tsx', 'gallery-graph.js');
     // The surface lab (#716): the new graph alone, at any size and in both looks, for the browser tests and for showing it.
     const surfaceHtml = await readFile('gallery-surface.html', 'utf8');
     if (policy(surfaceHtml) !== policy(indexHtml)) throw new Error('gallery-surface.html must carry the same Content-Security-Policy meta as index.html');
@@ -114,7 +109,7 @@ export async function buildApp({ release, loadExams, extraFixturePlans = [], com
     const plan = registry['cyber/1/fx-math/plan'];
     const entry = { id: 'cyber/1/fx-math', directory: 'gallery-math/fx-math', hash: plan.exam_hash, manifestHash: plan.payload.manifest_hash };
     await writeFile(resolve(dist, 'gallery-math/catalog.js'), `(function(r){r.mathLab=${JSON.stringify(entry)};})(self.APCY_DATA=self.APCY_DATA||{});\n`);
-    // The calculator lab (#347): the calculator workspace alone and in the exam frame, for the browser tests.
+    // The calculator lab (#717, #719): the calculator in a box of any size and in the exam frame, for the browser tests.
     const calculatorHtml = await readFile('gallery-calculator.html', 'utf8');
     if (policy(calculatorHtml) !== policy(indexHtml)) throw new Error('gallery-calculator.html must carry the same Content-Security-Policy meta as index.html');
     await writeFile(resolve(dist, 'gallery-calculator.html'), calculatorHtml);

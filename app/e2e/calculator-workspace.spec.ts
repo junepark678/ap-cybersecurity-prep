@@ -3,7 +3,7 @@ import { expect, test } from './fixtures.ts';
 import { workspaceText as words, wt } from '../src/text/calculator-workspace.ts';
 
 /**
- * The calculator made again (#717) on its bench, dist/gallery-calculator.html?new (development builds): the workspace
+ * The calculator (#717) on its bench, dist/gallery-calculator.html (development builds): the workspace
  * with the field (#715) and the graph (#716) in it, in a box of a given size, in the exam's look and the phone's. What
  * is typed is kept in local storage under one key, standing in for the attempt's `tools.calculator`.
  */
@@ -26,7 +26,7 @@ async function open(page: Page, appUrl: string, { query = '', width = 960, heigh
       localStorage.setItem(key!, value!);
     }, [KEY, JSON.stringify(seed)]);
   }
-  await page.goto(new URL(`gallery-calculator.html?new&bare${seed ? '' : '&fresh'}${query}`, appUrl).href);
+  await page.goto(new URL(`gallery-calculator.html?bare${seed ? '' : '&fresh'}${query}`, appUrl).href);
   await expect(page.locator('.Wk')).toBeVisible();
   await page.evaluate(() => document.fonts.ready);
 }

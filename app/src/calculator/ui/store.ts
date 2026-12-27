@@ -1,22 +1,12 @@
-import { CELL_LENGTH, DATA_ROWS, withFitTable, type FitTableState, type Model } from '../fit/state';
-import { adoptParameters, carryParameters, parameterProblem, readParameters, withParameters, type ParameterSpec } from '../plot/parameters';
+import { CELL_LENGTH, DATA_ROWS, type Model } from '../fit/state';
+import { carryParameters, parameterProblem, readParameters, withParameters, type ParameterSpec } from '../plot/parameters';
 import type { Angle } from '../types';
 import {
   DEFAULT_XS, defaultColour, EMPTY_PAIR, freeColour, nextTableId, orderedRows, readSheet, rowsUsed, VALUE_ROWS, withSheet,
   type DataTable, type Item, type Sheet
 } from './sheet';
 import { LIMITS } from '../limits';
-import {
-  blankExpression, canAddExpression, nextExpressionId, readCalculatorState,
-  type CalculatorExpression, type CalculatorMode, type CalculatorState
-} from './state';
-
-/** One committed result in the history list: what was typed and what it gave. Never stored with the attempt. */
-export interface HistoryEntry {
-  readonly key: number;
-  readonly text: string;
-  readonly result: string;
-}
+import { blankExpression, nextExpressionId, readCalculatorState, type CalculatorExpression, type CalculatorMode, type CalculatorState } from './state';
 
 /** Where focus goes after an undo or a redo: an expression, and the caret in it when the text changed. */
 export interface Restore {
@@ -47,23 +37,17 @@ export interface StoreOptions {
 export const TYPING_BURST_MS = 1500;
 /** Undo steps kept; the oldest are dropped past this. */
 export const UNDO_LIMIT = 200;
-/** History entries kept, newest first. */
-export const HISTORY_LIMIT = 30;
-
 /**
- * One calculator's working state: the stored ADR shape, its undo and redo steps, and the history of committed
- * results. The host keeps a store for as long as the attempt is open, so closing and reopening the workspace keeps
- * everything; only `state` is handed to `onChange` for storage. Undo and redo cover every change to the
- * expressions, the paired data (#375) and the angle unit; switching mode and moving the graph's view or table are view
- * changes and are not undone.
+ * One calculator's working state: the stored ADR shape and its undo and redo steps. The host keeps a store for as long
+ * as the attempt is open, so closing and reopening the calculator keeps everything; only `state` is handed to
+ * `onChange` for storage. Undo and redo cover every change to the rows, the tables and the angle unit; the graph's
+ * view and what the eye chose (fractions, the divider, the keypad) are not undone.
  */
 export class CalculatorStore {
   private current: CalculatorState;
   private past: Step[] = [];
   private future: Step[] = [];
   private burst: { id: string; at: number } | null = null;
-  private entries: HistoryEntry[] = [];
-  private historyKey = 0;
   private reset: boolean;
   private read: { readonly state: CalculatorState; readonly sheet: Sheet } | null = null;
   private readonly listeners = new Set<() => void>();
@@ -79,9 +63,6 @@ export class CalculatorStore {
   }
 
   get state(): CalculatorState { return this.current; }
-  get canUndo(): boolean { return this.past.length > 0; }
-  get canRedo(): boolean { return this.future.length > 0; }
-  get history(): readonly HistoryEntry[] { return this.entries; }
   /** True when the stored value could not be read and a fresh calculator replaced it (ADR 0004 section 5). */
   get resetNotice(): boolean { return this.reset; }
 
@@ -117,41 +98,6 @@ export class CalculatorStore {
     const expressions = this.current.expressions.map(item => item.id === id ? { ...item, text } : item);
     this.commit({ ...this.current, expressions }, id, !continuing);
     this.burst = { id, at };
-  }
-
-  /** Adds an expression after `after` (or at the end) and returns its id, or null at the row limit. */
-  add(after: string | null = null, text = ''): string | null {
-    if (!canAddExpression(this.current)) return null;
-    const id = nextExpressionId(this.allIds());
-    const expressions = [...this.current.expressions];
-    const index = after === null ? -1 : this.indexOf(after);
-    expressions.splice(index < 0 ? expressions.length : index + 1, 0, { ...blankExpression(id), text });
-    this.commit({ ...this.current, expressions }, id);
-    return id;
-  }
-
-  /**
-   * Deletes expression `id` and returns the id focus should move to: the expression now in its place, else the one
-   * before it. Deleting the only expression leaves one empty expression, under a new id.
-   */
-  remove(id: string): string | null {
-    const index = this.indexOf(id);
-    if (index < 0) return null;
-    let expressions = this.current.expressions.filter(item => item.id !== id);
-    if (!expressions.length) expressions = [blankExpression(nextExpressionId(this.allIds()))];
-    this.commit({ ...this.current, expressions }, id);
-    return (expressions[index] ?? expressions[index - 1])!.id;
-  }
-
-  /** Moves expression `id` one place up (-1) or down (1). Returns its new position from 1, or null if it cannot move. */
-  move(id: string, by: -1 | 1): number | null {
-    const index = this.indexOf(id);
-    const target = index + by;
-    if (index < 0 || target < 0 || target >= this.current.expressions.length) return null;
-    const expressions = [...this.current.expressions];
-    [expressions[index], expressions[target]] = [expressions[target]!, expressions[index]!];
-    this.commit({ ...this.current, expressions }, id);
-    return target + 1;
   }
 
   /** Shows or hides expression `id`. A hidden expression still defines its names; only its result is not shown. */
@@ -345,65 +291,16 @@ export class CalculatorStore {
     this.commit({ ...this.current, angle }, null);
   }
 
-  setFitTable(table: FitTableState): void {
-    this.commit({ ...this.current, tables: withFitTable(this.current.tables, table) }, null);
-  }
-
-  /** Switches between the modes the module allows. The expressions are kept; it is not an undo step. */
-  setMode(mode: CalculatorMode): void {
-    if (this.current.mode === mode || !this.modes.includes(mode)) return;
-    this.current = { ...this.current, mode };
-    this.burst = null;
-    this.changed();
-  }
-
-  /**
-   * Saves the graph's `viewport` and its table of values, `tables[0]` (ADR 0004 section 5), as the graph gives them.
-   * Like the mode, they are a view of the expressions and not an undo step: undo and redo keep the view that is open
-   * now. The entries after the first (the paired data of #375) are the store's own, changed only by their own steps, so
-   * an older copy the graph was drawn from never replaces them; the one exception is the saved ranges of the graph's parameters
-   * (#363), which the graph owns and which are not an undo step either.
-   */
-  setPlotState(viewport: CalculatorState['viewport'], tables: readonly unknown[]): void {
-    const next = adoptParameters([tables[0] ?? null, ...this.current.tables.slice(1)], tables);
-    if (JSON.stringify([viewport, next]) === JSON.stringify([this.current.viewport, this.current.tables])) return;
-    this.current = { ...this.current, viewport, tables: next };
-    this.burst = null;
-    this.changed();
-  }
-
-  /** Removes every expression and leaves one empty one. The angle unit, mode, viewport and tables stay. */
-  clearAll(): string {
-    const id = nextExpressionId(this.allIds());
-    this.commit({ ...this.current, expressions: [blankExpression(id)] }, id);
-    return id;
-  }
-
   undo(): Restore | null { return this.travel(this.past, this.future); }
   redo(): Restore | null { return this.travel(this.future, this.past); }
-
-  /** Records a committed result, newest first; the same text and result twice in a row is kept once. */
-  record(text: string, result: string): void {
-    const latest = this.entries[0];
-    if (!text.trim() || (latest && latest.text === text && latest.result === result)) return;
-    this.historyKey += 1;
-    this.entries = [{ key: this.historyKey, text, result }, ...this.entries].slice(0, HISTORY_LIMIT);
-    this.notify();
-  }
-
-  clearHistory(): void {
-    if (!this.entries.length) return;
-    this.entries = [];
-    this.notify();
-  }
 
   private travel(from: Step[], to: Step[]): Restore | null {
     const step = from.pop();
     if (!step) return null;
     const before = this.current;
     to.push({ state: before, about: step.about, ...(step.view ? { view: true } : {}) });
-    // Mode and the graph's view and table of values are view choices, not undo steps: travelling keeps the ones open
-    // now, and takes the paired data of the step.
+    // The mode and the graph's view are not undo steps: travelling keeps the ones open now, and takes the tables of
+    // the step.
     const pairedTables = step.state.tables.slice(1);
     const tables = before.tables.length || pairedTables.length ? carryParameters([before.tables[0] ?? null, ...pairedTables], before.tables) : [];
     const next = { ...step.state, mode: before.mode, viewport: step.view ? step.state.viewport : before.viewport, tables };

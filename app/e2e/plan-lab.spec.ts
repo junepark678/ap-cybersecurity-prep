@@ -10,7 +10,8 @@ import {
   scriptedClickInside, selectedText, selectionReaches, shiftClick,
 } from './support/choice-gestures.ts';
 import { EXAM_PROFILES } from '../src/content/generated/profiles.ts';
-import { calculatorText, ct } from '../src/text/calculator.ts';
+import { calculatorText } from '../src/text/calculator.ts';
+import { wt } from '../src/text/calculator-workspace.ts';
 import { t, text } from '../src/text/catalogue.ts';
 import { referenceText } from '../src/text/reference.ts';
 
@@ -130,8 +131,7 @@ test('a typed item names its pending box, and the graphing calculator policy ope
   // The shipped calculator (#350), in the mode the part allows; Close hands focus back to the button.
   const panel = page.getByRole('dialog', { name: calculatorText.calculator });
   await expect(panel).toBeVisible();
-  await expect(panel).toHaveAttribute('data-mode', 'graphing');
-  await expect(panel.locator('.Calc')).toHaveAttribute('data-mode', 'graphing');
+  await expect(panel.locator('.Wk')).toBeVisible();
   await expect(ui.calculator).toHaveAttribute('aria-expanded', 'true');
   await shot('frame-typed-calculator', 'viewport');
   await panel.getByRole('button', { name: calculatorText.closeCalculator }).click();
@@ -757,7 +757,7 @@ for (const [name, viewport, scale] of [
       // reaches them, and Escape hands focus back to the Calculator.
       const panel = page.getByRole('dialog', { name: calculatorText.calculator });
       await expect(panel).toBeVisible();
-      const expression = panel.getByRole('textbox', { name: ct('expressionLabel', { number: 1 }), exact: true });
+      const expression = panel.getByRole('textbox', { name: wt('rowLabel', { number: 1 }), exact: true });
       await expect(expression).toBeFocused();
       await expect(expression).toBeInViewport();
       for (const control of [calculatorText.movePanel, calculatorText.closeCalculator, calculatorText.resizePanel]) {

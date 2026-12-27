@@ -1,8 +1,7 @@
 import { describe, expect, it } from 'vitest';
-import { readFitTable } from '../fit/state';
 import { LIMITS } from '../limits';
 import type { CalculatorState } from './state';
-import { CalculatorStore, HISTORY_LIMIT, TYPING_BURST_MS } from './store';
+import { CalculatorStore, TYPING_BURST_MS } from './store';
 
 function setup(stored?: unknown, modes: ('scientific' | 'graphing')[] = ['scientific', 'graphing']) {
   let time = 0;
@@ -13,62 +12,62 @@ function setup(stored?: unknown, modes: ('scientific' | 'graphing')[] = ['scient
 const texts = (store: CalculatorStore) => store.state.expressions.map(item => item.text);
 const ids = (store: CalculatorStore) => store.state.expressions.map(item => item.id);
 
-describe('the calculator store (#347)', () => {
-  it('adds, edits, moves, hides and deletes expressions', () => {
+describe('the calculator store (#347, #719)', () => {
+  it('adds, edits, moves, hides and deletes rows', () => {
     const { store } = setup();
     store.edit('e1', '1+1');
-    expect(store.add('e1', 'a=2')).toBe('e2');
-    expect(store.add(null)).toBe('e3');
+    expect(store.insert('e1', 'a=2')).toBe('e2');
+    expect(store.insert(null)).toBe('e3');
     expect(texts(store)).toEqual(['1+1', 'a=2', '']);
-    expect(store.move('e3', -1)).toBe(2);
+    expect(store.reorder('e3', 1)).toBe(true);
     expect(ids(store)).toEqual(['e1', 'e3', 'e2']);
-    expect(store.move('e1', -1)).toBeNull();
-    expect(store.move('e2', 1)).toBeNull();
+    expect(store.reorder('e1', 0)).toBe(false);
+    expect(store.reorder('e2', 9)).toBe(false);
     expect(store.toggleVisible('e2')).toBe(false);
     expect(store.state.expressions[2]).toEqual({ id: 'e2', text: 'a=2', visible: false });
-    expect(store.remove('e3')).toBe('e2');
-    expect(store.remove('e2')).toBe('e1');
+    expect(store.removeItem('e3')).toBe('e2');
+    expect(store.removeItem('e2')).toBe('e1');
     expect(ids(store)).toEqual(['e1']);
   });
 
-  it('leaves one empty expression under a new id when the last one is deleted or all are cleared', () => {
+  it('leaves one empty row under a new id when the last one is deleted or all are cleared', () => {
     const { store } = setup();
     store.edit('e1', '5');
-    expect(store.remove('e1')).toBe('e2');
+    expect(store.removeItem('e1')).toBe('e2');
     expect(store.state.expressions).toEqual([{ id: 'e2', text: '', visible: true }]);
     store.edit('e2', '6');
-    store.add('e2', '7');
+    store.insert('e2', '7');
     store.setAngle('degrees');
-    expect(store.clearAll()).toBe('e4');
+    expect(store.clear()).toBe('e4');
     expect(store.state.expressions).toEqual([{ id: 'e4', text: '', visible: true }]);
     expect(store.state.angle).toBe('degrees');
   });
 
-  it('gives every added expression a new id after a stored e999999999, the undo and redo steps included', () => {
+  it('gives every added row a new id after a stored e999999999, the undo and redo steps included', () => {
     const { store } = setup({ v: 1, angle: 'radians', mode: 'scientific', viewport: null, tables: [], expressions: [{ id: 'e999999999', text: '1', visible: true }] });
-    const first = store.add('e999999999');
-    const second = store.add(first);
+    const first = store.insert('e999999999');
+    const second = store.insert(first);
     expect(ids(store)).toEqual(['e999999999', 'e1000000000', 'e1000000001']);
     expect(new Set([first, second]).size).toBe(2);
-    // Delete the newest and undo back past both additions: a new expression still takes an id no step holds.
-    store.remove(second!);
+    // Delete the newest and undo back past both additions: a new row still takes an id no step holds.
+    store.removeItem(second!);
     store.undo();
     store.undo();
     store.undo();
     expect(ids(store)).toEqual(['e999999999']);
-    expect(store.add('e999999999')).toBe('e1000000002');
+    expect(store.insert('e999999999')).toBe('e1000000002');
     // A redo step holds its ids too: the cleared calculator's new row takes one no undo can bring back.
     store.undo();
-    expect(store.canRedo).toBe(true);
-    const cleared = store.clearAll();
+    const cleared = store.clear();
     expect(['e999999999', 'e1000000000', 'e1000000001', 'e1000000002']).not.toContain(cleared);
   });
 
   it('stops at the row limit', () => {
     const { store } = setup();
-    for (let index = 1; index < LIMITS.maxRows; index += 1) expect(store.add(null)).not.toBeNull();
+    for (let index = 1; index < LIMITS.maxRows; index += 1) expect(store.insert(null)).not.toBeNull();
     expect(store.state.expressions).toHaveLength(LIMITS.maxRows);
-    expect(store.add(null)).toBeNull();
+    expect(store.canInsert).toBe(false);
+    expect(store.insert(null)).toBeNull();
   });
 
   it('undoes a burst of typing in one step, and redoes it, with focus and caret for each', () => {
@@ -80,17 +79,16 @@ describe('the calculator store (#347)', () => {
     expect(texts(store)).toEqual(['sin(1)']);
     expect(store.undo()).toEqual({ id: 'e1', caret: 0 });
     expect(texts(store)).toEqual(['']);
-    expect(store.canUndo).toBe(false);
     expect(store.undo()).toBeNull();
     expect(store.redo()).toEqual({ id: 'e1', caret: 6 });
     expect(store.redo()).toEqual({ id: 'e1', caret: 8 });
-    expect(store.canRedo).toBe(false);
+    expect(store.redo()).toBeNull();
   });
 
-  it('starts a new undo step when typing moves to another expression or after a checkpoint', () => {
+  it('starts a new undo step when typing moves to another row or after a checkpoint', () => {
     const { store } = setup();
     store.edit('e1', '1');
-    store.add('e1');
+    store.insert('e1');
     store.edit('e2', '2');
     store.edit('e1', '12');
     store.checkpoint();
@@ -104,12 +102,12 @@ describe('the calculator store (#347)', () => {
   it('undoes deletes, moves, hiding, clearing and the angle unit, and brings ids back unchanged', () => {
     const { store } = setup();
     store.edit('e1', 'a=2');
-    store.add('e1', 'a^2');
+    store.insert('e1', 'a^2');
     store.setAngle('degrees');
     store.toggleVisible('e2');
-    store.move('e2', -1);
-    store.remove('e1');
-    store.clearAll();
+    store.reorder('e2', 0);
+    store.removeItem('e1');
+    store.clear();
     for (let step = 0; step < 4; step += 1) store.undo();
     expect(store.state.expressions).toEqual([{ id: 'e1', text: 'a=2', visible: true }, { id: 'e2', text: 'a^2', visible: true }]);
     expect(store.state.angle).toBe('degrees');
@@ -121,38 +119,33 @@ describe('the calculator store (#347)', () => {
     const { store } = setup();
     store.edit('e1', '1');
     store.undo();
-    store.add(null);
-    expect(store.canRedo).toBe(false);
+    store.insert(null);
+    expect(store.redo()).toBeNull();
   });
 
-  it('switches mode only among the allowed modes, keeping every expression, and not as an undo step', () => {
-    const { store } = setup();
-    store.edit('e1', 'f(x)=x^2');
-    store.add('e1', 'f(3)');
-    store.setMode('graphing');
-    expect(store.state.mode).toBe('graphing');
-    expect(texts(store)).toEqual(['f(x)=x^2', 'f(3)']);
+  it('keeps the mode it was stored with, where the policy allows it, and never changes it', () => {
+    const stored = { v: 1, angle: 'radians', mode: 'graphing', viewport: null, tables: [], expressions: [{ id: 'e1', text: 'x', visible: true }] };
+    const { store } = setup(stored);
+    store.edit('e1', 'x^2');
+    store.clear();
     store.undo();
     expect(store.state.mode).toBe('graphing');
-    expect(texts(store)).toEqual(['f(x)=x^2']);
-    const single = setup(undefined, ['scientific']).store;
-    single.setMode('graphing');
+    // Where the policy allows no graphing, what was stored opens in the mode it allows, with its rows.
+    const single = setup(stored, ['scientific']).store;
     expect(single.state.mode).toBe('scientific');
+    expect(texts(single)).toEqual(['x']);
   });
 
-  it('saves the graph view and tables (#349) as a view change, not an undo step, and keeps them through undo and redo', () => {
+  it('saves the graph view as a view change, not an undo step, and keeps it through undo and redo', () => {
     const { store, saved, advance } = setup();
     store.edit('e1', 'x^2');
     const view = { xMin: -2, xMax: 2, yMin: -1, yMax: 3 };
-    // Only the graph's own table, the first, is taken from it: the entries after it are the store's paired data.
-    const tables = [{ start: -2, step: 0.5 }, { stale: 'copy of the paired data' }];
-    store.setPlotState(view, tables);
+    store.setView(view);
     expect(store.state.viewport).toEqual(view);
-    expect(store.state.tables).toEqual([tables[0]]);
     expect(saved[saved.length - 1]!.viewport).toEqual(view);
     // The same view again is no change.
     const count = saved.length;
-    store.setPlotState({ ...view }, [...tables]);
+    store.setView({ ...view });
     expect(saved.length).toBe(count);
     // Undo takes back the edit and leaves the view where it is; so does redo.
     advance(TYPING_BURST_MS);
@@ -160,85 +153,78 @@ describe('the calculator store (#347)', () => {
     store.undo();
     expect(texts(store)).toEqual(['x^2']);
     expect(store.state.viewport).toEqual(view);
-    store.setPlotState({ xMin: 0, xMax: 1, yMin: 0, yMax: 1 }, tables);
+    const other = { xMin: 0, xMax: 1, yMin: 0, yMax: 1 };
+    store.setView(other);
     store.redo();
     expect(texts(store)).toEqual(['x^3']);
-    expect(store.state.viewport).toEqual({ xMin: 0, xMax: 1, yMin: 0, yMax: 1 });
-    // Clearing every expression keeps the view.
-    store.clearAll();
-    expect(store.state.viewport).toEqual({ xMin: 0, xMax: 1, yMin: 0, yMax: 1 });
+    expect(store.state.viewport).toEqual(other);
+    // Clear goes home, and undo brings the view back with the rows.
+    store.clear();
+    expect(store.state.viewport).toBeNull();
+    store.undo();
+    expect(store.state.viewport).toEqual(other);
   });
 
   it('hands every change to onChange as the ADR state shape and nothing else', () => {
     const { store, saved } = setup();
     store.edit('e1', '2+2');
-    store.record('2+2', '= 4');
-    store.setMode('graphing');
+    store.setAngle('degrees');
     store.undo();
     expect(saved.length).toBe(3);
     for (const state of saved) {
       expect(Object.keys(state).sort()).toEqual(['angle', 'expressions', 'mode', 'tables', 'v', 'viewport']);
       for (const expression of state.expressions) expect(Object.keys(expression).sort()).toEqual(['id', 'text', 'visible']);
     }
-    expect(JSON.stringify(saved)).not.toContain('= 4');
   });
 
-  it('keeps the graph view and other tables when undoing paired-data edits', () => {
+  it('keeps the graph view and entries it does not know when undoing a table', () => {
     const other = { kind: 'other-table' };
+    const graphTable = { start: 2000, step: 1 };
     const { store, saved } = setup({
-      v: 1, angle: 'radians', mode: 'graphing', viewport: null, tables: [null, other],
+      v: 1, angle: 'radians', mode: 'graphing', viewport: null, tables: [graphTable, other],
       expressions: [{ id: 'e1', text: '', visible: true }]
     }, ['graphing']);
-    const empty = readFitTable(store.state.tables);
-    const data = { ...empty, rows: [['2000', '1e6'], ['2001', '1.01e6']] as const, prediction: '2002' };
-    store.setFitTable(data);
+    const table = store.addTable(null)!;
+    store.setCell(table, 0, 0, '2000');
+    store.setCell(table, 0, 1, '1e6');
     const viewport = { xMin: 1999, xMax: 2003, yMin: 900_000, yMax: 1_200_000 };
-    const graphTable = { start: 2000, step: 1 };
-    store.setPlotState(viewport, [graphTable, other]);
-    expect(store.state.tables).toEqual([graphTable, other, data]);
+    store.setView(viewport);
+    expect(store.state.tables[0]).toEqual(graphTable);
+    expect(store.state.tables).toContainEqual(other);
+    expect(store.sheet.tables).toMatchObject([{ id: table, rows: [['2000', '1e6']] }]);
     store.undo();
-    expect(store.state).toMatchObject({ viewport, tables: [graphTable, other] });
-    store.redo();
+    store.undo();
+    store.undo();
+    expect(store.sheet.tables).toEqual([]);
+    expect(store.state).toMatchObject({ viewport });
+    expect(store.state.tables[0]).toEqual(graphTable);
+    expect(store.state.tables).toContainEqual(other);
+    for (let step = 0; step < 3; step += 1) store.redo();
     const restored = setup(JSON.parse(JSON.stringify(saved[saved.length - 1])), ['graphing']).store;
-    expect(restored.state).toMatchObject({ viewport, tables: [graphTable, other, data] });
-    expect(readFitTable(restored.state.tables)).toEqual(data);
+    expect(restored.state).toMatchObject({ viewport });
+    expect(restored.sheet.tables).toMatchObject([{ id: table, rows: [['2000', '1e6']] }]);
   });
 
-  it('keeps the graph-owned parameter ranges across a save of the view and an undo (#363)', () => {
+  it('keeps a slider\'s ends across an undo (#363)', () => {
     const { store, saved } = setup({
       v: 1, angle: 'radians', mode: 'graphing', viewport: null, tables: [null],
       expressions: [{ id: 'e1', text: 'a = 2', visible: true }, { id: 'e2', text: 'y = a x', visible: true }]
     }, ['graphing']);
-    const ranges = { kind: 'parameters', list: [{ name: 'a', min: 0, max: 4, step: 0.5 }] };
-    store.setPlotState({ xMin: -5, xMax: 5, yMin: -5, yMax: 5 }, [null, ranges]);
+    const range = { name: 'a', min: 0, max: 4, step: 0.5 };
+    const ranges = { kind: 'parameters', list: [range] };
+    store.setRange(range);
     expect(store.state.tables).toEqual([null, ranges]);
     // Moving the slider rewrites the row; undo brings the old value back and keeps the range as it now is.
     store.edit('e1', 'a = 2.5');
     store.undo();
     expect(texts(store)).toEqual(['a = 2', 'y = a x']);
     expect(store.state.tables).toEqual([null, ranges]);
-    // A save of the view without ranges leaves the saved ones alone.
-    store.setPlotState({ xMin: -4, xMax: 4, yMin: -4, yMax: 4 }, [null]);
+    // Ends that cannot be used are not kept.
+    store.setRange({ name: 'a', min: 4, max: 0, step: 0.5 });
     expect(store.state.tables).toEqual([null, ranges]);
     // They survive being written out and read back.
     const restored = setup(JSON.parse(JSON.stringify(saved[saved.length - 1])), ['graphing']).store;
     expect(restored.state.tables).toEqual([null, ranges]);
-  });
-
-  it('keeps history newest first, once for a repeat, capped, and clears it without touching the expressions', () => {
-    const { store } = setup();
-    store.edit('e1', '1+1');
-    store.record('1+1', '= 2');
-    store.record('1+1', '= 2');
-    store.record('  ', '');
-    store.record('2+2', '= 4');
-    expect(store.history.map(entry => entry.text)).toEqual(['2+2', '1+1']);
-    for (let index = 0; index < HISTORY_LIMIT + 5; index += 1) store.record(`${index}`, `= ${index}`);
-    expect(store.history).toHaveLength(HISTORY_LIMIT);
-    expect(store.history[0]!.text).toBe(`${HISTORY_LIMIT + 4}`);
-    store.clearHistory();
-    expect(store.history).toEqual([]);
-    expect(texts(store)).toEqual(['1+1']);
   });
 
   it('reports an unreadable stored value until dismissed', () => {

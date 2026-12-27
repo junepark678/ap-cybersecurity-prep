@@ -5,7 +5,8 @@ import {
   beginPlan, confirmEnd, endSection, openReview, planEntry, promptPane, routePlans, savedPlans, startSection, type PlanEntry,
 } from './support/plan-flow';
 import type { PlanSnapshot } from '../src/engine/plan-snapshot';
-import { calculatorText as words, ct } from '../src/text/calculator';
+import { calculatorText as words } from '../src/text/calculator';
+import { wt } from '../src/text/calculator-workspace';
 import { text } from '../src/text/catalogue';
 import { referenceText } from '../src/text/reference';
 
@@ -38,7 +39,11 @@ const heading = (page: Page, name: string) => page.getByRole('heading', { name, 
 const introHeading = (page: Page, name: string) => page.locator('.SectionIntro__title').filter({ hasText: new RegExp(`^${name}$`) });
 const calculatorOf = (page: Page) => page.getByRole('dialog', { name: words.calculator });
 const sheetOf = (page: Page) => page.getByRole('dialog', { name: referenceText.title });
-const expression = (page: Page, number: number) => calculatorOf(page).getByRole('textbox', { name: ct('expressionLabel', { number }), exact: true });
+const expression = (page: Page, number: number) => calculatorOf(page).getByRole('textbox', { name: wt('rowLabel', { number }), exact: true });
+/** The number at the end of the calculator's row `number`. */
+const value = (page: Page, number: number) => calculatorOf(page).locator('.WkRow').nth(number - 1).locator('.WkResult');
+/** The text of the calculator's first row, as the attempt has it saved. */
+const firstRow = async (page: Page) => ((await savedPlans(page))[0] as { snapshot: PlanSnapshot }).snapshot.state.tools.calculator?.expressions?.[0]?.text;
 const answerBox = (page: Page) => promptPane(page).getByRole('textbox');
 const band = (page: Page) => page.locator('.ExamFrame__content');
 
@@ -372,27 +377,26 @@ test('from the answer box and the calculator\'s expression F6 moves on without t
   const item = 'fx-sat-routing-m1-q01';
   await expect.poll(async () => ((await savedPlans(page))[0] as { snapshot: PlanSnapshot }).snapshot.state.items[item]?.response).toBe('7/2');
 
-  // The calculator's expression: half typed, left by F6 and come back to, it is as it was.
+  // The calculator's row: half typed, left by F6 and come back to, it is as it was.
   await openCalculator(page);
   const field = expression(page, 1);
   await listen(field);
   await page.keyboard.type('2+3*');
   await walk(page, ['footer', 'header', 'content']);
-  await expect(field).toHaveValue('2+3*');
+  await expect.poll(() => firstRow(page)).toBe('2+3*');
   await walk(page, ['calculator']);
-  await expect(field).toHaveValue('2+3*');
+  expect(await firstRow(page)).toBe('2+3*');
   await walk(page, ['content'], { back: true });
   expect(await heard(field)).toEqual(['Digit2', 'Equal', 'Digit3', 'Digit8']);
   await expectFieldKeepsKeys(page, field);
-  await field.fill('2+3*4');
-  await page.keyboard.press('Enter');
-  await expect(calculatorOf(page).locator('.CalcRow').first().locator('.CalcRow__result')).toHaveText('= 14');
-  await field.focus();
+  await page.keyboard.press('Control+KeyA');
+  await page.keyboard.type('2+3*4');
+  await expect(value(page, 1)).toHaveAttribute('data-value', '14');
   await f6(page);
   expect(await regionOf(page)).toBe('footer');
-  await expect(field).toHaveValue('2+3*4');
-  await expect.poll(async () => ((await savedPlans(page))[0] as { snapshot: PlanSnapshot }).snapshot.state.tools.calculator?.expressions?.[0]?.text).toBe('2+3*4');
-  // Escape in the expression is still the calculator's own: it closes the panel.
+  await expect.poll(() => firstRow(page)).toBe('2+3*4');
+  await expect(value(page, 1)).toHaveAttribute('data-value', '14');
+  // Escape in the row is still the calculator's own: it closes the panel.
   await field.focus();
   await page.keyboard.press('Escape');
   await expect(calculatorOf(page)).toHaveCount(0);
@@ -760,13 +764,15 @@ test.describe('a 960 × 540 window, with the annotation sheet and the five-minut
       });
     };
     const [move, resize] = [button(calculatorOf(page), words.movePanel), button(calculatorOf(page), words.resizePanel)];
-    for (const control of [move, expression(page, 1), resize]) {
+    // A row's box is what a screen reader has; what is seen and clicked is the field around it.
+    const written = calculatorOf(page).locator('.WkRow__field').first();
+    for (const [control, seen] of [[move, move], [expression(page, 1), written], [resize, resize]] as const) {
       await control.focus();
-      expect(await inReach(control)).toBe(true);
+      expect(await inReach(seen)).toBe(true);
     }
     await expression(page, 1).focus();
     await page.keyboard.type('6*7');
-    await expect(expression(page, 1)).toHaveValue('6*7');
+    await expect(value(page, 1)).toHaveAttribute('data-value', '42');
     await shot('short-calculator-scrolls', 'viewport');
 
     // By wheel as well as by keyboard: with the column scrolled 80 px down, the workspace fills the panel. Scrolling up
@@ -810,7 +816,7 @@ test.describe('a 960 × 540 window, with the annotation sheet and the five-minut
     expect(body.height).toBeGreaterThan(218);
     expect(await scroll.evaluate(element => element.scrollHeight <= element.clientHeight)).toBe(true);
     await expect(expression(page, 1)).toBeInViewport({ ratio: 1 });
-    await expect(expression(page, 1)).toHaveValue('6*7');
+    await expect(value(page, 1)).toHaveAttribute('data-value', '42');
     await shot('restored-calculator-height', 'viewport');
   });
 });

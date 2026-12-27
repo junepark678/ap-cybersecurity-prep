@@ -1,0 +1,56 @@
+@layer components {
+  /*
+   * #350: the panel lies in the frame's tool layer, which covers the content band exactly (ExamFrame.css). Docked (the
+   * default, #347's dock) it fills the band's right side at --tool-panel-width and the band narrows to match.
+   * The calculator in it lays itself out by the box it is given (#717). Floating, it is drawn at the box the
+   * student chose (placement.ts), and these rules keep that box inside the band whatever the band's size: no larger
+   * than the band, then moved the least distance that puts it wholly inside, as `clampRect` does.
+   */
+  .CalcPanel { position: absolute; display: flex; flex-direction: column; min-height: 0; background: var(--colour-page);
+    box-shadow: var(--shadow-popup); --calc-panel-body-min: 200px; }
+  .CalcPanel--docked { top: 0; right: 0; bottom: 0; width: min(var(--tool-panel-width), 100%); border-left: 1px solid var(--colour-divider); }
+  /* A floating box is kept in the band's px. While the reference sheet is open the tool layer starts at the sheet's
+     right edge (#377, ExamFrame.css) and says how far in `--calc-panel-inset`: a box that would lie over the sheet is
+     drawn just right of it, and one clear of it stays where it is. */
+  .CalcPanel--floating {
+    --calc-panel-w: min(var(--calc-panel-width), 100%);
+    --calc-panel-h: min(var(--calc-panel-height), 100%);
+    width: var(--calc-panel-w); height: var(--calc-panel-h);
+    left: max(0px, min(var(--calc-panel-x) - var(--calc-panel-inset, 0px), 100% - var(--calc-panel-w)));
+    top: max(0px, min(var(--calc-panel-y), 100% - var(--calc-panel-h)));
+    border: 1px solid var(--colour-divider); border-radius: var(--radius-popup);
+  }
+  /* #481: the bar, the calculator and the foot lie in one column that scrolls once the panel is too short for all three
+     (the annotation sheet and the five-minute notice open in a small window), so none of them is ever squeezed out of
+     reach: the calculator keeps room for its bar and its rows, and scrolls inside that as before. The
+     edge handles lie outside it, on the panel's own edges. Scrolling stops at the column: the page behind never
+     moves, whether or not the column has anything to scroll. */
+  .CalcPanel__scroll { display: flex; flex-direction: column; flex: 1 1 auto; min-height: 0; overflow: hidden auto; overscroll-behavior: contain; }
+  .CalcPanel__bar { flex: none; display: flex; align-items: center; gap: 4px 8px; min-height: 40px; padding: 2px 8px;
+    border-bottom: 1px solid var(--colour-divider); touch-action: none; user-select: none; }
+  .CalcPanel__bar:has(.CalcPanel__move) { cursor: move; }
+  .CalcPanel__title { margin: 0; font-size: var(--type-popup-title); font-weight: var(--weight-medium); line-height: 24px; white-space: nowrap; }
+  .CalcPanel__bar > .CalcPanel__title:first-child { margin-left: 8px; }
+  .CalcPanel__actions { display: flex; align-items: center; gap: 4px; margin-left: auto; cursor: auto; }
+  .CalcPanel__move, .CalcPanel__resize { display: inline-flex; align-items: center; justify-content: center; flex: none;
+    width: 32px; height: 32px; border: 1px solid transparent; border-radius: var(--focus-radius); color: var(--colour-ink); touch-action: none; }
+  .CalcPanel__move { cursor: move; }
+  .CalcPanel__resize { width: 28px; height: 28px; cursor: nwse-resize; }
+  .CalcPanel__move:hover, .CalcPanel__resize:hover { background: var(--colour-hover); }
+  .CalcPanel__move:active, .CalcPanel__resize:active { background: var(--colour-pressed); }
+  .CalcPanel__handleIcon { width: 18px; height: 18px; }
+  /* The calculator fills the body and scrolls its own rows. */
+  .CalcPanel__body { position: relative; flex: 1 1 0; min-height: var(--calc-panel-body-min); overflow: hidden; }
+  /* Past the first row and the last, the wheel goes on in the panel's column, to the bar and to the grip. */
+  .CalcPanel__body .Wk__list { overscroll-behavior: auto; }
+  /* The grip's ring stays inside the scrolling column, which clips at its edges. */
+  .CalcPanel__foot { display: flex; justify-content: flex-end; flex: none; padding: 0 3px 3px; border-top: 1px solid var(--colour-divider); }
+  /* Read as the handles' descriptions; not shown. */
+  .CalcPanel__hint { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
+  /* The edges of a floating panel resize it by pointer; the grip does from the keyboard as well. */
+  .CalcPanel__edge { position: absolute; touch-action: none; }
+  .CalcPanel__edge--left { top: 40px; bottom: 12px; left: -4px; width: 8px; cursor: ew-resize; }
+  .CalcPanel__edge--right { top: 40px; bottom: 32px; right: -4px; width: 8px; cursor: ew-resize; }
+  .CalcPanel__edge--bottom { left: 12px; right: 32px; bottom: -4px; height: 8px; cursor: ns-resize; }
+  .CalcPanel__edge--bottomLeft { left: -4px; bottom: -4px; width: 16px; height: 16px; cursor: nesw-resize; }
+}

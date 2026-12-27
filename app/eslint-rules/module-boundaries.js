@@ -27,15 +27,12 @@ const allowed = {
 };
 
 // ADR 0004 section 1: the calculator core (src/calculator/) is pure TypeScript and imports nothing of ours outside
-// itself; its workspace (src/calculator/ui/) draws with the shared primitives and the text catalogue. The core
-// never imports the workspace. The graph panel (src/calculator/plot/, #348) draws with Preact and the text catalogue
-// too. Restrict the workspace allowances to the panel and its legend formatter.
+// itself; its workspace (src/calculator/ui/), field and graph draw with the shared primitives and the text catalogue.
+// The core never imports the workspace. Under src/calculator/plot/ only what puts points and fits in words reads the catalogue.
 const CALCULATOR_UI = ['components', 'text', 'styles', 'assets'];
-const calculatorUi = path => path.startsWith('calculator/ui/') || path.startsWith('calculator/field/') || path.startsWith('calculator/graph/')
-  || ['calculator/plot/GraphPanel', 'calculator/plot/facts'].includes(path);
+const calculatorUi = path => path.startsWith('calculator/ui/') || path.startsWith('calculator/field/') || path.startsWith('calculator/graph/');
 // The Trainer's screens reach the model, never the exam engine, storage or content.
 const TRAINER_SCREENS = ['trainer', 'components', 'render', 'text', 'styles', 'assets'];
-const calculatorPanelTest = path => /^calculator\/plot\/GraphPanel(?:\.points|\.relations)?\.test$/.test(path);
 
 function permits(from, to, typeOnly) {
   const [source, screen] = from.split('/');
@@ -44,9 +41,8 @@ function permits(from, to, typeOnly) {
   if (target === '..' || target === 'testing') return from.endsWith('.test') || (source === 'testing' && target === 'testing');
   if (source === 'calculator') {
     if (target === 'calculator') return calculatorUi(from) || otherScreen !== 'ui';
-    return ((calculatorUi(from) || calculatorPanelTest(from)) && CALCULATOR_UI.includes(target))
-      || (screen === 'plot' && ['calculator/plot/points-text', 'calculator/plot/relation-text', 'calculator/plot/curve-text',
-        'calculator/plot/fit-curve', 'calculator/plot/sweep.test'].includes(from) && target === 'text');
+    return (calculatorUi(from) && CALCULATOR_UI.includes(target))
+      || (['calculator/plot/points-text', 'calculator/plot/fit-curve'].includes(from) && target === 'text');
   }
   if (source === 'screens' && target === 'screens') return screen === otherScreen;
   if (source === 'screens' && screen === 'trainer') return TRAINER_SCREENS.includes(target);
@@ -91,7 +87,7 @@ export default {
       } else if (/^prosemirror-/.test(specifier)) {
         forbidden = source !== 'editor';
       } else if (/^preact(?:\/|$)/.test(specifier)) {
-        forbidden = ['engine', 'annotations', 'trainer', 'sync', 'native'].includes(source) || (source === 'calculator' && !calculatorUi(from) && !calculatorPanelTest(from));
+        forbidden = ['engine', 'annotations', 'trainer', 'sync', 'native'].includes(source) || (source === 'calculator' && !calculatorUi(from));
       }
       if (forbidden) context.report({ node, messageId: 'boundary', data: { from, specifier } });
     }

@@ -1,4 +1,4 @@
-// The bench of the new calculator (#717) as one file: styles and script inline, the fonts as data, a state to start with.
+// The calculator's bench as one file: styles and script inline, the fonts as data, a state to start with.
 // For showing it where there is no server. Run `node scripts/build.mjs` first.
 //
 //   node scripts/calculator-demo.mjs [--out dist/calculator-demo.html] [--query "look=phone&theme=dark"] [--seed state.json] [--empty]
@@ -46,7 +46,7 @@ const inlined = await Promise.all(faces.map(async face => {
 
 const attribute = value => value.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
 const html = `<!doctype html>
-<html lang="en" data-query="${attribute(`?new&bare&${query}`)}"${seed ? ` data-seed="${attribute(JSON.stringify(seed))}"` : ''}>
+<html lang="en" data-query="${attribute(`?bare&${query}`)}"${seed ? ` data-seed="${attribute(JSON.stringify(seed))}"` : ''}>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
