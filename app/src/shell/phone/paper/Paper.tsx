@@ -206,7 +206,7 @@ export function Paper({ program, stem, asked, lines, onLines, calculator, calcul
     const line = now[now.length - 1], next = change(line, now.length > 1 ? now[now.length - 2] : first);
     return next === line ? now : [...now.slice(0, -1), next];
   });
-  function stroke(key: Stroke) {
+  function stroke(key: Stroke, repeated = false) {
     // Any key ends what a held key showed.
     setMore(null);
     if ('put' in key) return write(line => put(line, ...key.put));
@@ -221,6 +221,7 @@ export function Paper({ program, stem, asked, lines, onLines, calculator, calcul
         return setAll(now => now[now.length - 1].length ? [...now, []] : now);
       // An empty line gives way to the one above it.
       case 'back':
+        if (repeated && !live.length) return;
         if (unwritten.current?.back()) return undefined;
         return setAll(now => { const cut = back(now[now.length - 1]); return cut ? [...now.slice(0, -1), cut] : now.length > 1 ? now.slice(0, -1) : now; });
       case 'ink': return setInking(on => !on);

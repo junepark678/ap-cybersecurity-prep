@@ -96,7 +96,7 @@ export function Keys<Act>({ keys, columns, label, class: look = '', onAct, onTic
   label: string;
   /** A class of its own, as the calculator's keys have. */
   class?: string;
-  onAct: (act: Act) => void;
+  onAct: (act: Act, repeated?: boolean) => void;
   /** A key was taken: the phone ticks. */
   onTick?: () => void;
   /** A key that holds more of its kind was held, or a screen reader asked for them. */
@@ -169,7 +169,7 @@ export function Keys<Act>({ keys, columns, label, class: look = '', onAct, onTic
       tick.current?.();
       act.current(key.act);
       press.taken = true;
-      const again = () => { act.current(key.act); press.timer = setTimeout(again, EVERY_MS); };
+      const again = () => { act.current(key.act, true); press.timer = setTimeout(again, EVERY_MS); };
       press.timer = setTimeout(again, REPEAT_MS);
     } else if (key.hold || WAYS.some(way => key[way])) {
       open.current = press;

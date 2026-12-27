@@ -365,6 +365,18 @@ test('chips and old pieces take a short hold on pointer up, while a sideways chi
   expect((await kept(page)).at(-1)).not.toBe('');
 });
 
+test('held delete stops at its own line, and a new press reaches the line above', async ({ page, appUrl }) => {
+  await drill(page, appUrl, CHOICES);
+  await openPaper(page);
+  await type(page, ['8', 'x', 'plus', '2', 'enter', '7', 'x', 'plus', '4']);
+  await flickTo(page, 'back', 0, 0);
+  await page.clock.runFor(1800);
+  await page.mouse.up();
+  expect(await kept(page)).toEqual(['8 x + 2', '']);
+  await tap(page, 'back');
+  expect(await kept(page)).toEqual(['8 x +']);
+});
+
 test('the question is a line over the keys: its formulas are written by a tap, held it shows the whole question, and a tap beside them opens it to be answered', async ({ page, appUrl }) => {
   await drill(page, appUrl, CHOICES);
   const first = await page.locator('.PhoneChoice').first().innerText();
