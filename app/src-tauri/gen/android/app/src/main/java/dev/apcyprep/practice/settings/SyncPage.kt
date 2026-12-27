@@ -100,8 +100,9 @@ private fun Failures(shell: Shell, part: SyncPart, act: (String) -> Unit) {
 private fun Setup(part: SyncPart, act: (String) -> Unit, onGuide: () -> Unit) {
   Attention(part.lines.filter { it.state != "off" }, part, act)
   val choosing = part.busy == "choosing"
+  // Named as the steps name it.
   SettingRow(
-    stringResource(R.string.folder), value = stringResource(if (choosing) R.string.choosing else R.string.none),
+    stringResource(R.string.choose_folder), value = if (choosing) stringResource(R.string.choosing) else null,
     enabled = part.busy == null, onClick = { act("choose") },
   )
   SettingRow(stringResource(R.string.how_to_set_up), onClick = onGuide)

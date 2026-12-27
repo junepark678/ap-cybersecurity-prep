@@ -18,6 +18,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import dev.apcyprep.practice.R
 import dev.apcyprep.practice.ui.Icons
@@ -29,19 +30,22 @@ internal val EDGE = 16.dp
 
 /**
  * A row of a settings list: Material's list item, 56dp with one line and 72dp with two, and taller with large text.
- * The second line holds the present value. With `onClick` the whole row is the touch area.
+ * The second line holds the present value. With `onClick` the whole row is the touch area. `toggles`: `modifier`
+ * makes the row a switch or a checkbox.
  */
 @Composable
 internal fun SettingRow(
   title: String, modifier: Modifier = Modifier, value: String? = null, enabled: Boolean = true, onClick: (() -> Unit)? = null,
-  leading: (@Composable () -> Unit)? = null, trailing: (@Composable () -> Unit)? = null,
+  leading: (@Composable () -> Unit)? = null, trailing: (@Composable () -> Unit)? = null, toggles: Boolean = false,
 ) {
   val colors = ListItemDefaults.colors(containerColor = Color.Transparent)
   val support: (@Composable () -> Unit)? = value?.let { { Text(it) } }
   if (onClick != null) {
     ListItem(onClick = onClick, modifier = modifier, enabled = enabled, leadingContent = leading, trailingContent = trailing, supportingContent = support, colors = colors) { Text(title) }
   } else {
-    ListItem(modifier = modifier, enabled = enabled, leadingContent = leading, trailingContent = trailing, supportingContent = support, colors = colors) { Text(title) }
+    // A row that only tells is read as one: what it is, then how it stands. One that `modifier` makes a switch is one already.
+    val row = if (toggles) modifier else modifier.semantics(mergeDescendants = true) {}
+    ListItem(modifier = row, enabled = enabled, leadingContent = leading, trailingContent = trailing, supportingContent = support, colors = colors) { Text(title) }
   }
 }
 
@@ -54,6 +58,8 @@ internal fun Group(title: String) = SectionTitle(title, Modifier.padding(horizon
 internal fun Fault(title: String, sentence: String?, action: String? = null, onAction: () -> Unit = {}) {
   val colours = MaterialTheme.colorScheme
   ListItem(
+    // Read as one, with its button after it.
+    modifier = Modifier.semantics(mergeDescendants = true) {},
     supportingContent = if (sentence == null && action == null) null else ({
       Column {
         if (sentence != null) Text(sentence)

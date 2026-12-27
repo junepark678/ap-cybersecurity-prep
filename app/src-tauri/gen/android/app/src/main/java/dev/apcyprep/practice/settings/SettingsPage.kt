@@ -169,8 +169,8 @@ private fun ProgramRow(program: SettingsPart.Program, today: String, onSwitch: (
   val dateLabel = stringResource(R.string.exam_date)
   SettingRow(
     program.title, value = value,
-    modifier = if (on) Modifier.semantics { contentDescription = "${program.title}, $value" } else Modifier.toggleable(on, role = Role.Switch, onValueChange = flip),
-    onClick = if (on) ({ picking = true }) else null,
+    modifier = if (on) Modifier else Modifier.toggleable(on, role = Role.Switch, onValueChange = flip),
+    onClick = if (on) ({ picking = true }) else null, toggles = !on,
     trailing = {
       Row(verticalAlignment = Alignment.CenterVertically) {
         if (on) VerticalDivider(Modifier.height(32.dp).padding(end = 16.dp))
@@ -290,6 +290,7 @@ private fun WallpaperRow() {
   SettingRow(
     stringResource(R.string.wallpaper_colours),
     modifier = Modifier.toggleable(Appearance.wallpaper, role = Role.Switch) { Appearance.useWallpaper(context, it) },
+    toggles = true,
     trailing = { Switch(Appearance.wallpaper, onCheckedChange = null) },
   )
 }

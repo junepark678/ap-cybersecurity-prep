@@ -115,6 +115,7 @@ private fun StarRow(skill: SettingsPart.Star, onStar: (Boolean) -> Unit) {
       on = it
       onStar(it)
     },
+    toggles = true,
     trailing = {
       Crossfade(on, label = "star") { lit -> Icon(if (lit) Icons.Star else Icons.StarOutline, contentDescription = null, tint = if (lit) colours.primary else colours.onSurfaceVariant) }
     },
