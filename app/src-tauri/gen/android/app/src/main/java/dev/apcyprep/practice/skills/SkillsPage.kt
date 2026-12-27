@@ -349,7 +349,8 @@ private fun Tile(tile: SkillsPart.Tile, on: Boolean, selecting: Boolean, onOpen:
     Text(
       tile.title, Modifier.padding(top = 10.dp).semantics { contentDescription = said },
       style = MaterialTheme.typography.titleSmall, color = if (on) colours.onPrimaryContainer else colours.onSurface,
-      maxLines = 3, overflow = TextOverflow.Ellipsis,
+      // The room of two lines also for a name of one, at the size of type that is set: the tiles of a row are even.
+      minLines = 2, maxLines = 3, overflow = TextOverflow.Ellipsis,
     )
   }
 }
