@@ -95,6 +95,8 @@ export interface SkillPart extends SkillRef {
   star: boolean;
   /** The lengths of a focus session on it, in minutes. Empty where it has no sheet or no question. */
   focus: number[];
+  /** A focus session on it was left open, and can be gone on with. */
+  open: boolean;
 }
 
 export interface ProgressView {
@@ -191,8 +193,8 @@ export type Intent =
   | { type: 'star'; skill: string; on: boolean }
   /** A set on this one skill, begun on its page. It changes nothing about what is practised otherwise. The phone then goes to `question`. */
   | { type: 'drill'; skill: string }
-  /** A focus session on this skill, of so many minutes. The phone then goes to `question`. */
-  | { type: 'focus'; skill: string; minutes: number }
+  /** A focus session on this skill, of so many minutes, or with null the one that was left open. The phone then goes to `question`. */
+  | { type: 'focus'; skill: string; minutes: number | null }
   /** Show the clock of the focus session, or put it away. */
   | { type: 'clock'; shown: boolean }
   /** "I don't know." */
@@ -237,7 +239,7 @@ export function readIntent(message: string): Intent | null {
     }
     case 'star': return isText(given.skill) && typeof given.on === 'boolean' ? { type: 'star', skill: given.skill, on: given.on } : null;
     case 'drill': return isText(given.skill) ? { type: 'drill', skill: given.skill } : null;
-    case 'focus': return isText(given.skill) && isSize(given.minutes) && given.minutes > 0 ? { type: 'focus', skill: given.skill, minutes: given.minutes } : null;
+    case 'focus': return isText(given.skill) && (given.minutes === null || (isSize(given.minutes) && given.minutes > 0)) ? { type: 'focus', skill: given.skill, minutes: given.minutes } : null;
     case 'clock': return typeof given.shown === 'boolean' ? { type: 'clock', shown: given.shown } : null;
     case 'flag': return (FLAG_REASONS as readonly unknown[]).includes(given.reason) && typeof given.on === 'boolean'
       ? { type: 'flag', reason: given.reason as typeof FLAG_REASONS[number], on: given.on } : null;

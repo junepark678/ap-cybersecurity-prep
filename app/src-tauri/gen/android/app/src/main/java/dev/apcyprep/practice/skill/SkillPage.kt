@@ -8,13 +8,16 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.FilledTonalButton
@@ -124,7 +127,15 @@ private fun Actions(shell: Shell, part: SkillPart) {
       shell.send(Intent.Drill(part.id))
       shell.nav.go(Place.Question)
     }) { Text(stringResource(R.string.practise)) }
-    if (part.focus.isNotEmpty()) Box {
+    // A session that was left open is gone on with. Its clock says which of the buttons that is.
+    if (part.open) FilledTonalButton(onClick = {
+      shell.send(Intent.Focus(part.id, null))
+      shell.nav.go(Place.Question)
+    }, contentPadding = ButtonDefaults.ButtonWithIconContentPadding) {
+      Icon(Icons.Clock, null, Modifier.size(ButtonDefaults.IconSize))
+      Spacer(Modifier.width(ButtonDefaults.IconSpacing))
+      Text(stringResource(R.string.resume))
+    } else if (part.focus.isNotEmpty()) Box {
       // The length is chosen as the session begins.
       var open by remember { mutableStateOf(false) }
       FilledTonalButton(onClick = { open = true }) { Text(stringResource(R.string.focus)) }

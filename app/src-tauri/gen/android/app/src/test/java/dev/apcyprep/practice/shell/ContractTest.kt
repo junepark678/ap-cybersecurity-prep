@@ -90,6 +90,7 @@ class ContractTest {
       Intent.Star("sat-rw-boundaries", true),
       Intent.Drill("sat-rw-boundaries"),
       Intent.Focus("sat-rw-boundaries", 25),
+      Intent.Focus("sat-rw-boundaries", null),
       Intent.Clock(false),
       Intent.Pass,
       Intent.Flag("unclear", true),

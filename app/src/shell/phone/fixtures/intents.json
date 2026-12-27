@@ -11,6 +11,7 @@
  {"type": "star", "skill": "sat-rw-boundaries", "on": true},
  {"type": "drill", "skill": "sat-rw-boundaries"},
  {"type": "focus", "skill": "sat-rw-boundaries", "minutes": 25},
+ {"type": "focus", "skill": "sat-rw-boundaries", "minutes": null},
  {"type": "clock", "shown": false},
  {"type": "pass"},
  {"type": "flag", "reason": "unclear", "on": true},

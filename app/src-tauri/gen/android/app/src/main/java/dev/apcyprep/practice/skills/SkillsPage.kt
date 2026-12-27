@@ -181,11 +181,10 @@ private fun Bar(count: Int, raised: Boolean, query: String, onQuery: (String) ->
   val colours = MaterialTheme.colorScheme
   val selecting = count > 0
   val fill by animateColorAsState(if (selecting || raised) colours.surfaceContainer else colours.surface, label = "bar")
+  val comes = MaterialTheme.motionScheme.defaultEffectsSpec<Float>()
+  val goes = MaterialTheme.motionScheme.fastEffectsSpec<Float>()
   Surface(color = fill) {
-    AnimatedContent(
-      selecting, Modifier.statusBarsPadding(), label = "bar",
-      transitionSpec = { fadeIn(MaterialTheme.motionScheme.defaultEffectsSpec()) togetherWith fadeOut(MaterialTheme.motionScheme.fastEffectsSpec()) },
-    ) { select ->
+    AnimatedContent(selecting, Modifier.statusBarsPadding(), label = "bar", transitionSpec = { fadeIn(comes) togetherWith fadeOut(goes) }) { select ->
       if (select) {
         // The number stays what it was while the bar goes away.
         var shown by remember { mutableStateOf(count) }

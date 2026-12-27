@@ -97,6 +97,7 @@ data class SkillPart(
   val due: Boolean,
   val star: Boolean,
   val focus: List<Int>,
+  val open: Boolean,
 )
 
 @Serializable
@@ -196,9 +197,10 @@ sealed interface Intent {
   @SerialName("drill")
   data class Drill(val skill: String) : Intent
 
+  /** `minutes` null: the session that was left open. */
   @Serializable
   @SerialName("focus")
-  data class Focus(val skill: String, val minutes: Int) : Intent
+  data class Focus(val skill: String, val minutes: Int?) : Intent
 
   /** Shows the clock of a focus session, or puts it away. */
   @Serializable

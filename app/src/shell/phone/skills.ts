@@ -37,6 +37,16 @@ export async function focus(known: Learner, sets: SetController, pack: ReadPack,
   return begin(sets, { mode: 'focus', minutes, program: null, skills: [skill] }, sessionSteps(sheet ? [sheet] : [], state, index, now));
 }
 
+/** Goes on with the focus session that was left open on that skill, in memory or on the device. False when it is there no more. */
+export async function focusOn(sets: SetController, skill: string): Promise<boolean> {
+  const mine = (plan: SetPlan) => plan.mode === 'focus' && plan.skills[0] === skill;
+  const view = sets.view();
+  if (view.phase !== 'idle' && view.phase !== 'ended') return mine(view.plan);
+  const left = await sets.resumable();
+  // One whose time ran out while it was away ends as it is opened, and its page is left.
+  return !!left && mine(left.plan) && (await sets.resume() || sets.view().phase === 'ended');
+}
+
 /** The quick checks of a sheet: those left of the set that is open on them, which goes on, or all that can be asked now. */
 export async function quickChecks(known: Learner, sets: SetController, sheet: TrainerSheet, clock: () => number): Promise<boolean> {
   const { index, state } = known, now = checksNow(sheet, state, index, clock(), await sets.resumable());

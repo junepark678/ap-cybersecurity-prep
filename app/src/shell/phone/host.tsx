@@ -16,7 +16,7 @@ import {
 import { onboardingPart, practicePart, progressPart, questionPart, settingsPart, skillPart, skillRef, skillsPart, type Learner } from './parts';
 import { QuestionDocument, type Shown } from './Question';
 import { FocusDocument, isFocus, SheetDocument } from './Sheet';
-import { choiceFor, clockOf, drill, focus, quickChecks, trapOf } from './skills';
+import { choiceFor, clockOf, drill, focus, focusOn, quickChecks, trapOf } from './skills';
 import './phone.css';
 
 /** Where the backend was given no note of its own. */
@@ -99,6 +99,11 @@ export function mountPhone(element: HTMLElement, shell: PhoneShell, open: () => 
     const view = backend?.sets?.view();
     return !!view && view.phase !== 'idle' && view.plan.mode !== 'quick' && view.plan.set !== past;
   };
+  /** Whether a focus session on that skill was left open on this device. Start with Next up on leaves it be, and its first answer ends it. */
+  const sessionOn = ({ state }: Learner, skill: string): boolean => {
+    const open = state.openSets.get(backend!.log.dev);
+    return !!open && open.plan.mode === 'focus' && open.plan.skills[0] === skill;
+  };
   /** The set that the question page drives: Next up's, or a set of so many minutes. */
   const running = (): SetController | null => backend && (nextOn() && !apart() ? backend.next!.up.sets : backend.sets);
   const choiceOf = ({ state, index, lines }: Learner) => nextSet(state, index, lines, backend!.choice ?? OWN_NOTE, { minutes: minutesOf(state) });
@@ -146,7 +151,7 @@ export function mountPhone(element: HTMLElement, shell: PhoneShell, open: () => 
     };
     if (ready) parts.practice = practicePart(known, { next: nextSkill(known), open: !!openSet(), length: nextOn() ? 0 : minutesOf(known.state) });
     if (at.page === 'skills' || at.page === 'skill') parts.skills = skillsPart(known, choiceOf(known));
-    if (at.page === 'skill' && at.skill) parts.skill = skillPart(known, at.skill);
+    if (at.page === 'skill' && at.skill) parts.skill = skillPart(known, at.skill, sessionOn(known, at.skill));
     if (at.page === 'progress') parts.progress = progressPart(known);
     if (at.page === 'settings') parts.settings = settingsPart(known, backend!.sync?.view() ?? null, appVersion);
     if (drawnFor === at.serial) parts.document = at.page === 'sheet' && at.skill
@@ -227,6 +232,8 @@ export function mountPhone(element: HTMLElement, shell: PhoneShell, open: () => 
     if (known && backend?.sets) {
       const { next, sets } = backend;
       try {
+        // Opened again at a session, or at a set of a skill's page: its page shows that, also where Next up is on.
+        if (!ready && nextOn() && at.page === 'question' && (known.state.openSets.get(backend.log.dev)?.plan.mode ?? 'quick') !== 'quick') await sets.resume();
         if (!nextOn()) resumable = await sets.resumable();
         // Also for who has not begun: Practice names what Start opens, and a question that waits writes nothing. It may
         // have to wait for a pack that comes with the first look into the sync folder, and Practice does not wait for that.
@@ -365,7 +372,12 @@ export function mountPhone(element: HTMLElement, shell: PhoneShell, open: () => 
         return intent.now ? practiseNow() : void prepare();
       case 'star': return savePrefs({ type: 'prefs', stars: { [intent.skill]: intent.on } });
       case 'drill': return void begin((now, sets) => drill(now, sets, intent.skill));
-      case 'focus': return void begin((now, sets) => focus(now, sets, backend!.pack, intent.skill, intent.minutes));
+      case 'focus': {
+        const { skill, minutes } = intent;
+        // The one that is gone on with is the question page's again, also after Start had left it for Next up.
+        if (minutes === null && past === known.state.openSets.get(backend!.log.dev)?.plan.set) past = null;
+        return void begin((now, sets) => minutes === null ? focusOn(sets, skill) : focus(now, sets, backend!.pack, skill, minutes));
+      }
       case 'clock': return void backend!.sets?.showClock(intent.shown).then(publish);
       case 'program': return savePrefs({ type: 'prefs', programs: { [intent.program]: { on: intent.on } } });
       case 'exam': return savePrefs({ type: 'prefs', programs: { [intent.program]: { exam: intent.date } } });

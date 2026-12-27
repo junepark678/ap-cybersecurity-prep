@@ -93,7 +93,7 @@ it.each([
   '{"type":"look","dark":true,"colors":{},"insets":{"top":0,"right":0,"bottom":-1,"left":0}}',
   '{"type":"length","length":2}', '{"type":"practise","program":"art","skills":[]}', '{"type":"practise","program":null,"skills":[1]}',
   '{"type":"at","page":"sheet","skill":"a","serial":1,"trap":7}', '{"type":"practise","program":null,"skills":[],"now":1}',
-  '{"type":"star","skill":"a"}', '{"type":"drill"}', '{"type":"focus","skill":"a","minutes":0}', '{"type":"clock","shown":"no"}',
+  '{"type":"star","skill":"a"}', '{"type":"drill"}', '{"type":"focus","skill":"a","minutes":0}', '{"type":"focus","skill":"a"}', '{"type":"clock","shown":"no"}',
   '{"type":"flag","reason":"boring","on":true}', '{"type":"program","program":"cy","on":"yes"}', '{"type":"exam","program":"cy","date":"13 March"}',
   '{"type":"begin","programs":["cy"],"exams":[{"program":"cy","date":"soon"}],"placement":true}',
 ])('acts on nothing it does not know: %s', message => {

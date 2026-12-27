@@ -84,7 +84,7 @@ export function skillsPart(learner: Learner, choice: Choice): SkillsPart {
 const LAST = 10;
 
 /** Null for a skill that this copy of the app does not know. */
-export function skillPart(learner: Learner, id: string): SkillPart | null {
+export function skillPart(learner: Learner, id: string, open = false): SkillPart | null {
   const { index, state, lines } = learner, skill = index.skills.find(known => known.id === id), known = state.skills.get(id);
   if (!skill || !known) return null;
   const counted = readHistory(lines, index, id).answers.filter(answer => answer.skill === id && answer.counts);
@@ -94,7 +94,7 @@ export function skillPart(learner: Learner, id: string): SkillPart | null {
     sheet: index.sheets.some(sheet => sheet.skill === id), askable: hasQuestions(index, state, id),
     unit: unitTitle(skill), due: isDue(learner, id), star: state.prefs.stars.includes(id),
     // As the desktop proposes a skill for a session: one with a sheet and questions.
-    focus: index.sheets.some(sheet => sheet.skill === id) && index.pools[id]?.length ? [...FOCUS_MINUTES] : [],
+    focus: index.sheets.some(sheet => sheet.skill === id) && index.pools[id]?.length ? [...FOCUS_MINUTES] : [], open,
   };
 }
 
