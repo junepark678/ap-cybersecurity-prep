@@ -352,12 +352,17 @@ export function mountPhone(element: HTMLElement, shell: PhoneShell, open: () => 
       const { next, sets } = backend;
       try {
         await resumePlacement(known);
-        if (!looked && !placing) await putBack(known);
         if (placing) { /* It goes on before anything else. */ }
-        else if (!nextOn()) resumable = await sets.resumable();
-        // Nobody is asked before the first run has said what of. The question may have to wait for a pack that comes with
-        // the first look into the sync folder, and Practice does not wait for that.
-        else if (!isNewcomer(known)) await Promise.race([next!.up.open(choiceOf(known)), new Promise(done => { setTimeout(done, OPEN_MS); })]);
+        else if (!nextOn()) {
+          if (!looked) await putBack(known);
+          resumable = await sets.resumable();
+        } else {
+          // Nobody is asked before the first run has said what of. The question may have to wait for a pack that comes with
+          // the first look into the sync folder, and Practice does not wait for that.
+          if (!isNewcomer(known)) await Promise.race([next!.up.open(choiceOf(known)), new Promise(done => { setTimeout(done, OPEN_MS); })]);
+          // After Next up has its own question back, which waits under the set with what was entered in it.
+          if (!looked) await putBack(known);
+        }
       } catch { /* Start says what it could not do. */ }
     }
     ready = true;

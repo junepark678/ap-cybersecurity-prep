@@ -286,6 +286,17 @@ describe('after the system has closed the app', () => {
   });
 });
 
+describe('the question of Next up that waits under a set of a skill\'s page', () => {
+  it('is the same one after the system has closed the app under that set', async () => {
+    const before = await drilling();
+    const waits = asked(before.up.view()), drill = asked(before.sets.view());
+    const app = await phone(before.native, 'question', true);
+    await vi.waitFor(() => { expect(app.sets.view()).toMatchObject({ phase: 'question', plan: drill.plan, pick: drill.pick }); });
+    await vi.waitFor(() => { expect(app.parts.question?.skill.id).toBe(SKILL); });
+    expect(app.up.view()).toMatchObject({ phase: 'question', plan: waits.plan, pick: waits.pick });
+  });
+});
+
 describe('opened anew at the question, as the app is where Next up is on', () => {
   it('shows the question of Next up, and leaves the set of a skill\'s page open as Start does', async () => {
     const before = await drilling();
