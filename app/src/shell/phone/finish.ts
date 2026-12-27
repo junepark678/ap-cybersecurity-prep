@@ -2,7 +2,8 @@
 // desktop's too, and stay as they are: this reads what they drew and marks it for `phone.css`. A table, a block of
 // code or a log that is wider than the page says at which side it goes on, as a formula's box does, and a table
 // whose words can go on in the next line of their cell does that before it scrolls. A figure's caption that says
-// nothing new is marked as one, and its description is laid open for a screen reader.
+// nothing new is marked as one, and its description is laid open for a screen reader. A bracket in a formula that
+// has nothing tall to stand beside is kept from taking the room of a tall one.
 import type { RefObject } from 'preact';
 import { useLayoutEffect } from 'preact/hooks';
 
@@ -69,6 +70,23 @@ function figure(drawn: Element): void {
   caption.toggleAttribute(ECHO, alone && echoes(caption.textContent ?? '', [...scope.children].filter(block => block !== drawn).map(textOf)));
 }
 
+const FENCE = 'mo[fence][stretchy="true"]', STRETCHY = 'stretchy';
+/** A bracket is tall enough for what is this much taller than itself, as in print: an exponent, a root over a letter. */
+const REACH = 1.25;
+
+/**
+ * A bracket that may stretch is given room for the widest shape it could take by the phone's engine, also when it does
+ * not stretch at all: `( 0.9 )` for `(0.9)`. One that stands beside nothing taller than a line is told not to stretch,
+ * and then takes the room of its own sign. Beside a fraction or the rows of a table it stretches as before.
+ */
+function fences(page: Element, seen: WeakSet<Element>): void {
+  const fresh = [...page.querySelectorAll(FENCE)].filter(sign => !seen.has(sign));
+  // All are written, then all are read: the page is laid out once for them.
+  for (const sign of fresh) { seen.add(sign); sign.setAttribute(STRETCHY, 'false'); }
+  const tall = fresh.filter(sign => (sign.parentElement?.getBoundingClientRect().height ?? 0) > sign.getBoundingClientRect().height * REACH);
+  for (const sign of tall) sign.setAttribute(STRETCHY, 'true');
+}
+
 /** The sides of a box at which more of its content waits, as `data-overflow` names them. */
 export function hiddenSides({ scrollLeft, clientWidth, scrollWidth }: { scrollLeft: number; clientWidth: number; scrollWidth: number }): string {
   return [scrollLeft > 1 ? START : '', scrollLeft + clientWidth < scrollWidth - 1 ? END : ''].filter(Boolean).join(' ');
@@ -94,11 +112,12 @@ export function useFinish(root: RefObject<HTMLElement | null>): void {
   useLayoutEffect(() => {
     const page = root.current;
     if (!page) return undefined;
-    const watched = new Map<Element, () => void>(), figures = new WeakSet<Element>();
+    const watched = new Map<Element, () => void>(), figures = new WeakSet<Element>(), signs = new WeakSet<Element>();
     const sizes = typeof ResizeObserver === 'undefined' ? null : new ResizeObserver(entries => {
       for (const { target } of entries) (watched.get(target) ?? watched.get(target.parentElement!))?.();
     });
     const pass = () => {
+      fences(page, signs);
       for (const box of page.querySelectorAll<HTMLElement>(WIDE)) {
         if (watched.has(box)) continue;
         let width = -1;
