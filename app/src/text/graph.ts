@@ -11,7 +11,7 @@ export const graphText = {
   surfacePoint: '{what}: ({x}, {y})',
   surfacePlace: '{row}: ({x}, {y})',
   surfaceNoPoints: 'No points here.',
-  surfaceTooFine: 'Zoom in to draw this',
+  surfaceTooFine: 'Zoom in to see this',
   surfaceTooLong: 'Too long to draw',
   title: 'Graph',
   legend: 'Functions',

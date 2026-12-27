@@ -42,7 +42,7 @@ export function GraphSurface(props: GraphSurfaceProps) {
 
   return <div class="GraphSurface" ref={wrap} data-theme={props.theme}>
     <canvas ref={canvas} class="GraphSurface__canvas" tabIndex={0} role={ROLE} aria-label={face.label} aria-keyshortcuts={KEYS} />
-    {face.moved && <button type="button" class="GraphSurface__home" aria-label={graphText.surfaceHome} onClick={() => surface.current?.home()}>
+    {face.moved && <button type="button" class="GraphSurface__home" aria-label={graphText.surfaceHome} onClick={() => { canvas.current?.focus({ preventScroll: true }); surface.current?.home(); }}>
       <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d={HOUSE} /></svg>
     </button>}
     <p class="GraphSurface__live" role="status">{face.live}</p>

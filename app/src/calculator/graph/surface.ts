@@ -5,7 +5,7 @@ import { digitsFor, formatNumber, niceStep, snapToStep } from '../plot/numbers';
 import type { GraphPoint } from '../plot/points';
 import { pointName } from '../plot/points-text';
 import { panByFraction, pxToX, sameViewport, zoomAt, type PlotRect, type Viewport } from '../plot/viewport';
-import { followsX, nearestOn, nearestRow, placeAbove } from './hit';
+import { followsX, linesOf, nearestOn, nearestRow, placeAbove } from './hit';
 import { ease, SpeedMeter, throwOf, type Throw } from './motion';
 import { paint, readColour, type DashMemory, type Rgb, type Scene, type SceneDot, type SceneLabel, type SceneNote, type SceneRow, type SceneTable } from './paint';
 import { Pacer, Sampling, Turns } from './sampling';
@@ -233,8 +233,10 @@ export class Surface {
     const box = this.wrap.getBoundingClientRect();
     const width = box.width, height = box.height;
     if (!(width >= 8 && height >= 8)) return;
-    const device = entry?.devicePixelContentBoxSize?.[0];
     const ratio = window.devicePixelRatio || 1;
+    // The browser's own count of device pixels, when it has one that agrees with its ratio (an emulated ratio gives CSS pixels here).
+    const box0 = entry?.devicePixelContentBoxSize?.[0];
+    const device = box0 && Math.abs(box0.inlineSize - width * ratio) <= 1.5 && Math.abs(box0.blockSize - height * ratio) <= 1.5 ? box0 : null;
     const wide = device ? device.inlineSize : Math.round(width * ratio), tall = device ? device.blockSize : Math.round(height * ratio);
     const next = { width, height };
     const same = this.sized && next.width === this.size.width && next.height === this.size.height && this.canvas.width === wide && this.canvas.height === tall;
@@ -451,16 +453,17 @@ export class Surface {
     const contrast = this.queries[0]?.matches ? 'forced' : this.queries[1]?.matches ? 'more' : 'normal';
     return {
       width: this.size.width, height: this.size.height, view: this.view, theme: props.theme, page: this.inks.page, ink: this.inks.ink,
-      family: this.family, type: this.type, contrast, pi: this.piAxis(), rows, tables, dots, labels,
+      family: this.family, type: this.type, contrast, angles: this.angleAxis(), rows, tables, dots, labels,
       trace: trace ? { x: trace.x, y: trace.y, text: trace.text, colour: this.colourOf(trace.id), lift: trace.lift } : null, notes, dashes: this.dashes
     };
   }
 
-  /** Multiples of pi along x: when every row that is drawn is a trigonometric function of x in radians, and no table is. */
-  private piAxis(): boolean {
-    if (this.props.angle !== 'radians' || this.props.points?.some(table => table.visible && table.points.length)) return false;
+  /** Angles along x, in multiples of pi or of 90 degrees: when every row that is drawn is a trigonometric function of x, and no table is. */
+  private angleAxis(): 'pi' | 'degrees' | null {
+    if (this.props.points?.some(table => table.visible && table.points.length)) return null;
     const drawn = this.compiled.filter(row => row.ok || row.relation || row.path || row.sequence);
-    return drawn.length > 0 && drawn.every(row => row.ok && !row.region && TRIG.test(row.text));
+    if (!drawn.length || !drawn.every(row => row.ok && !row.region && TRIG.test(row.text))) return null;
+    return this.props.angle === 'radians' ? 'pi' : 'degrees';
   }
 
   // Points
@@ -471,7 +474,13 @@ export class Surface {
     return (this.sampling.found?.result.points ?? []).filter(point => (chosen !== null && point.ids.includes(chosen)) || this.labels.has(`p:${point.key}`));
   }
 
-  private labelOf = (id: string): string => this.compiled.find(row => row.id === id)?.label ?? id;
+  /** A row as it is said: the name it gives itself (`f(x)`), or else what is written in it. */
+  private labelOf = (id: string): string => {
+    const row = this.compiled.find(candidate => candidate.id === id);
+    if (!row) return id;
+    const bare = (text: string): string => text.replace(/\s+/g, '');
+    return bare(row.text).startsWith(bare(row.label)) ? row.label : row.text;
+  };
 
   private dotOf(point: GraphPoint): Dot {
     const chosen = this.props.chosen;
@@ -633,8 +642,6 @@ export class Surface {
       this.ask();
     } else this.gesture = { kind: 'press', id: event.pointerId, x, y, dot, caught, shift: event.shiftKey && !touch };
     this.setMoving();
-    event.preventDefault();
-    if (document.activeElement !== this.canvas) this.canvas.focus({ preventScroll: true });
   };
 
   private readonly move = (event: PointerEvent): void => {
@@ -654,6 +661,14 @@ export class Surface {
         if (gesture.shift) {
           this.gesture = { kind: 'stretch', from: this.view, x: gesture.x, y: gesture.y, axis: null };
           this.setMoving();
+        } else if (gesture.dot && !gesture.caught && linesOf(this.sampling.entries.get(gesture.dot.owner) ?? null).length > 0) {
+          // A dot is on its curve: a finger that begins on it and moves on traces that curve.
+          const id = gesture.dot.owner;
+          this.gesture = { kind: 'trace', id: gesture.id, x: gesture.x, y: gesture.y, moved: true };
+          if (id !== this.props.chosen) this.props.onChoose(id);
+          this.traceAt(id, x, y, pointer.touch);
+          this.dirty = true;
+          this.ask();
         } else this.startPan(x, y);
         return;
       case 'trace': {
@@ -721,8 +736,7 @@ export class Surface {
     } else if (gesture.kind === 'trace') {
       if (this.trace) {
         this.trace = { ...this.trace, lift: false };
-        const row = this.props.rows.find(candidate => candidate.id === this.trace!.id);
-        this.tell(graphLine('surfacePlace', { row: row?.text ?? '', x: this.trace.text.slice(1, this.trace.text.indexOf(',')), y: this.trace.text.slice(this.trace.text.indexOf(',') + 2, -1) }));
+        this.tell(graphLine('surfacePlace', { row: this.labelOf(this.trace.id), x: this.trace.text.slice(1, this.trace.text.indexOf(',')), y: this.trace.text.slice(this.trace.text.indexOf(',') + 2, -1) }));
       }
       if (!cancelled && !gesture.moved) this.tap(x, y, now, null, true);
       this.dirty = true;

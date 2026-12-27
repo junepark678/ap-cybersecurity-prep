@@ -56,7 +56,7 @@ export interface GraphSurfaceProps {
   readonly view: Viewport | null;
   /**
    * The view after a pan, a zoom or a key, and after the graph changed its size (the middle and the scales are kept).
-   * Null: back at the home view. Called at most once a frame while the view moves.
+   * Null: back at the home view. Called when the view has come to rest, not while it moves.
    */
   readonly onView: (view: Viewport | null) => void;
   /** Where Home goes instead of the home view above. */
