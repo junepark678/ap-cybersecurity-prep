@@ -4,6 +4,6 @@
     <foreground>
         <inset
             android:drawable="@drawable/ic_grid"
-            android:inset="31%" />
+            android:inset="28%" />
     </foreground>
 </adaptive-icon>

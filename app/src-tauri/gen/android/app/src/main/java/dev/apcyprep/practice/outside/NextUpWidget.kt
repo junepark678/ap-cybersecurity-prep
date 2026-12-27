@@ -62,9 +62,11 @@ class NextUpWidget : AppWidgetProvider() {
     private fun sizes(context: Context, told: Told?, now: Long): Map<SizeF, RemoteViews> {
       fun line(sp: Float) = 1.35f * TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_SP, sp, context.resources.displayMetrics) / context.resources.displayMetrics.density
       return buildMap {
-        for (width in listOf(NARROW, WIDE)) for (lines in 1..2)
+        // Of those that fit the launcher takes the nearest in size, so each height is there in both widths.
+        for (width in listOf(NARROW, WIDE)) for (lines in 1..2) {
           put(SizeF(width, 8 + lines * line(14f) + line(12f)), row(context, told, now, width == WIDE, lines))
-        put(SizeF(NARROW, 76 + 2 * line(16f) + line(14f)), card(context, told, now))
+          put(SizeF(width, 76 + lines * line(16f) + line(14f)), card(context, told, now, lines))
+        }
       }
     }
 
@@ -74,7 +76,8 @@ class NextUpWidget : AppWidgetProvider() {
       if (told == null || told.practice.next != null) setViewVisibility(if (wide) R.id.play else R.id.start, View.GONE) else setViewVisibility(R.id.play, View.GONE)
     }
 
-    private fun card(context: Context, told: Told?, now: Long) = views(context, R.layout.widget_card, told).apply {
+    private fun card(context: Context, told: Told?, now: Long, lines: Int) = views(context, R.layout.widget_card, told).apply {
+      setInt(R.id.title, "setMaxLines", lines)
       say(R.id.support, told?.practice?.next?.program?.title)
       // It keeps its place beside the button.
       setTextViewText(R.id.due, told?.dueWords(context, now))
