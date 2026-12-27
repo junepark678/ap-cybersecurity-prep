@@ -239,8 +239,7 @@ for (const [width, height, keyboard] of [[360, 640, 290], [412, 915, 300]] as co
       const inView = async (selector: string) => {
         await expect.poll(() => shows(page, selector), `${selector} ${at}`).toBe(1);
         expect(await shows(page, '.TrainerEntry__field'), `the field ${at}`).toBe(1);
-        const buttons = await measure(check(page));
-        expect(buttons.y + buttons.height, at).toBeLessThanOrEqual(height - keyboard);
+        await expect.poll(async () => { const { y, height: tall } = await measure(check(page)); return y + tall; }, `the button ${at}`).toBeLessThanOrEqual(height - keyboard);
       };
       await inView('.TrainerEntry__help');
       await field(page).pressSequentially('1 1/2');

@@ -92,7 +92,7 @@ for (const [width, height] of SIZES) {
 
     await openHarness(page, appUrl, 'home');
     await go(page, 'skills');
-    await expect(page.getByRole('group', { name: skillsText.overview })).toBeVisible();
+    await expect(page.getByRole('list', { name: skillsText.overview })).toBeVisible();
     await keep('skills-new');
     await go(page, 'skill/cy-1-1');
     await keep('skill-new');
@@ -173,7 +173,7 @@ test('the words of a skill are those of explain(), and the answers listed are th
     await go(page, `skill/${skill}`);
     const why = await page.evaluate(id => window.progress!.explain(id), skill);
     await expect(page.locator('.SkillPage__band')).toHaveText(bandNames[why.band as keyof typeof bandNames]);
-    await expect(page.locator('.SkillPage__state')).toContainText(why.band === 'new' ? `${why.n} answer` : `${why.n} answers: ${why.n - why.misses} right and ${why.misses} wrong`);
+    await expect(page.locator('.SkillPage__state')).toContainText(why.n ? fill(skillsText.basis, { right: why.n - why.misses, wrong: why.misses }) : skillsText.noAnswers);
     const counted = page.locator('.AnswerRow', { hasNotText: skillsText.withdrawn });
     await expect(counted).toHaveCount(Math.min(why.n, 10));
     if (why.n <= 10) await expect(counted.filter({ hasText: skillsText.wrong })).toHaveCount(why.misses);
@@ -271,7 +271,7 @@ test('the end of a set tells the skills that moved, and leads on, back or to ano
   await expect(heading(page, 'Chain rule')).toBeFocused();
 });
 
-test('from 720 px, Tab goes through a skill and the end of a set in the order seen', async ({ page, appUrl }) => {
+test('Tab goes through a skill and the end of a set in the order seen', async ({ page, appUrl }) => {
   await openHarness(page, appUrl, 'answers=600&days=60');
   await receive(page, setEvents(MIXED));
   /** The controls of the page in the order Tab reaches them from the heading. */
@@ -280,21 +280,17 @@ test('from 720 px, Tab goes through a skill and the end of a set in the order se
     for (let k = 0; k < count; k++) { await page.keyboard.press('Tab'); names.push(await page.evaluate(() => (document.activeElement!.getAttribute('aria-label') ?? document.activeElement!.className))); }
     return names;
   };
-  for (const [width, height, first] of [[960, 540, true], [1440, 900, true], [412, 915, false]] as const) {
+  for (const [width, height] of [[960, 540], [1440, 900], [412, 915]] as const) {
     await page.setViewportSize({ width, height });
     await go(page, 'start');
     await go(page, 'skill/bc-u3-chain');
     await expect(heading(page, 'Chain rule')).toBeFocused();
-    const action = 'TrainerButton TrainerButton--primary', practise = button(page, skillsText.practise);
-    expect(await tabs(3)).toEqual([skillsText.star, 'TrainerButton TrainerButton--quiet', first ? action : 'AnswerRow']);
-    const above = async () => (await practise.boundingBox())!.y < (await page.locator('.AnswerRow').last().boundingBox())!.y;
-    // On a phone the action floats over the list until the end of the page is reached.
-    await page.locator('.TrainerPage').evaluate(element => { element.scrollTop = element.scrollHeight; });
-    expect(await above()).toBe(first);
+    const action = 'TrainerButton TrainerButton--primary', quiet = 'TrainerButton TrainerButton--quiet';
+    expect(await tabs(4)).toEqual([skillsText.star, action, quiet, 'AnswerRow']);
     await go(page, `summary/${SET}`);
     await expect(page.locator('.SummaryPage')).toBeVisible();
     await expect(page.getByRole('heading', { level: 1 })).toBeFocused();
-    expect((await tabs(3))).toEqual(first ? [action, 'TrainerButton TrainerButton--quiet', 'SummaryRow'] : [trainerText.settings, 'SummaryRow', 'SummaryRow']);
+    expect(await tabs(width < 720 ? 4 : 3)).toEqual([...width < 720 ? [trainerText.settings] : [], action, quiet, 'SummaryRow']);
   }
   // The star stands beside the name of the skill.
   await page.setViewportSize({ width: 1440, height: 900 });

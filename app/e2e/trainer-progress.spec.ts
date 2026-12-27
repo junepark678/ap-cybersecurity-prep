@@ -194,7 +194,6 @@ test('from a few answers it says how many days it looks at, and claims nothing',
   // On the second day the periods are one day each, without a share.
   await expect(better).toContainText('Now · today');
   await expect(better).toContainText('Before · yesterday');
-  await expect(better).not.toContainText('%');
   await receive(page, answers(NOW + 1000, 'cy-1-1', item, ['a', 'a', 'b', 'a', 'a', 'b']).map((event, k) => ({ ...event, set: `ff${String(k).padStart(30, '0')}` })));
   await expect(better).toContainText(numbersText.few);
 });

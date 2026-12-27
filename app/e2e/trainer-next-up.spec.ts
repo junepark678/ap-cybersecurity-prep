@@ -89,8 +89,14 @@ const ON = { 'apcy:next-up': 'on', 'apcy:opens-in-trainer': '1' };
 async function question(page: Page) {
   await expect(entry(page)).toBeVisible();
   await expect(verdict(page)).toHaveCount(0);
-  return { skill: await title(page).innerText(), words: await page.locator('.TrainerQuestion').innerText() };
+  return { skill: await title(page).innerText(), words: await wordsOf(page) };
 }
+/** What the question says, without what there is to say besides under its buttons. */
+const wordsOf = (page: Page) => page.locator('.TrainerQuestion').evaluate(element => {
+  const copy = element.cloneNode(true) as Element;
+  for (const notices of copy.querySelectorAll('.TrainerSet__notices')) notices.remove();
+  return copy.textContent;
+});
 /** The control that says what is asked. */
 const asked = (page: Page, words: string) => button(page, fill(nextText.choose, { choice: words }));
 /** Chooses the first option, or types a 1, with one tap, and leaves it unchecked. */
@@ -204,12 +210,12 @@ for (const [host, width, height] of HOSTS) {
 
     // An entry stays, and its set goes on as a timed one.
     await question(page);
-    const words = (await page.locator('.TrainerQuestion').textContent())!;
+    const words = await wordsOf(page);
     await enter(page);
     await expect.poll(async () => (await own(page, 'set_start')).length).toBe(1);
     await move(page).click();
     await expect(title(page)).toHaveText(fill(setText.question, { n: 1 }));
-    await expect(page.locator('.TrainerQuestion')).toHaveText(words);
+    await expect.poll(() => wordsOf(page)).toBe(words);
     await expect(page.locator('.TrainerChoice--selected, .TrainerEntry__field')).toHaveCount(1);
     await expect(move(page), 'the switch is on Start and over the questions of Next up, nowhere else').toHaveCount(0);
 
@@ -217,7 +223,7 @@ for (const [host, width, height] of HOSTS) {
     await button(page, setText.leave).click();
     await expect(button(page, /^Continue, /)).toBeVisible();
     await move(page).click();
-    await expect(page.locator('.TrainerQuestion')).toHaveText(words);
+    await expect.poll(() => wordsOf(page)).toBe(words);
     await expect(page.locator('.TrainerChoice--selected, .TrainerEntry__field')).toHaveCount(1);
 
     // The explanation stays too, in both directions.
@@ -294,8 +300,7 @@ test('the phone has it on without a word about it, and one press switches it off
   await page.goto(address(appUrl, 'phone'));
   await question(page);
   await expect(move(page)).toBeChecked();
-  await expect(page.locator('.Trainer .Notice')).toHaveCount(1);
-  await expect(notice(page), 'only of the program that came').toContainText(programNames.bc);
+  await expect(notice(page).locator('.TrainerNotice'), 'only of the program that came').toHaveText([new RegExp(programNames.bc)]);
   await move(page).click();
   await expect(button(page, /^Start 5 minutes: /)).toBeVisible();
   await expect(move(page)).not.toBeChecked();

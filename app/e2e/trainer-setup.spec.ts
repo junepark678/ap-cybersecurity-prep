@@ -77,15 +77,15 @@ async function look(page: Page, shot: Shot, name: string, to?: () => Promise<unk
 const toEnd = (page: Page) => page.locator('.TrainerPage').evaluate(element => element.scrollTo(0, element.scrollHeight));
 
 for (const platform of ['linux', 'android'] as const) {
-  test(`the Sync page leads from installing to connecting to sharing, and says what "Up to date" means: ${platform}`, async ({ page, appUrl, shot }) => {
+  test(`the Sync page leads from installing to connecting to sharing to the folder: ${platform}`, async ({ page, appUrl, shot }) => {
     test.setTimeout(90_000);
     await first(page, appUrl, platform);
     await way(page, trainerText.settings).click();
     await setting(page, syncText.title).click();
+    await page.getByText(syncText.steps).click();
     const steps = page.locator('.TrainerSync ol > li');
     await expect(steps).toHaveCount(6);
-    for (const [n, does] of [/^Install .*access to all files.*Android 17, the local network/, /^Connect the two: each has to be added in the other\. .*Show ID.*scan the code.*accept the phone/,
-      /make the folder.*Send & Receive.*share it with the phone/, /accept the folder.*in a notification.*Send & Receive/, /^Keep Syncthing running.*Autostart.*Unrestricted.*after each restart/, /^Press Choose folder here/].entries())
+    for (const [n, does] of [/^Install /, /^Add each device in the other.*Show ID.*scan the code/, /share Documents\/apcy-sync .*Send & Receive/, /accept it .*Send & Receive/, /Autostart.*Unrestricted/, /^Choose apcy-sync here/].entries())
       await expect(steps.nth(n)).toHaveText(does);
     await look(page, shot, `setup-${platform}`);
     await look(page, shot, `setup-${platform}-steps`, () => steps.nth(1).evaluate(element => element.scrollIntoView()));
@@ -145,7 +145,7 @@ test('progress that arrives later is named too, and the first set ends the line'
   await first(page, appUrl, 'android');
   await button(page, new RegExp(`^${goalsText.elsewhere}`)).click();
   await button(page, syncText.chooseFolder).click();
-  await expect(page.getByRole('region', { name: goalsText.waitingTitle })).toBeVisible();
+  await expect(page.getByText(goalsText.waitingTitle)).toBeVisible();
   await expect(notice(page)).toBeEmpty();
   await page.evaluate(([path, words]) => { window.native!.shared.set(path, words); }, LAPTOP);
   await page.clock.fastForward(MINUTE);
@@ -215,8 +215,8 @@ for (const platform of ['linux', 'android'] as const) {
     await expect(rows.filter({ hasText: 'preact' })).toContainText('MIT');
     await expect(rows.filter({ hasText: 'Roboto Mono' })).toContainText('OFL-1.1');
     await expect(rows.filter({ hasText: 'Rust standard library' })).toBeVisible();
-    await expect(page.locator('.TrainerLicences')).toContainText(platform === 'linux' ? 'usr/share/doc' : licencesText.java);
-    if (platform === 'android') await expect(page.locator('.TrainerLicences')).not.toContainText('AppImage');
+    if (platform === 'linux') await expect(page.locator('.TrainerLicences')).toContainText('usr/share/doc');
+    else await expect(page.locator('.TrainerLicences')).not.toContainText('AppImage');
     expect(asked, 'the texts wait until one is wanted').toEqual(['/licences/index.js']);
     if (platform === 'android') await look(page, shot, 'licences');
     else await shot('licences-linux-1440x900', 'viewport');

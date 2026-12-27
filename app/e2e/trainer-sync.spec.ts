@@ -456,6 +456,7 @@ test('a page that takes the place of another starts at its top', async ({ page, 
   await openSync(page, appUrl, 'off');
   const scroller = page.locator('.TrainerPage');
   const toEnd = () => scroller.evaluate(element => { element.scrollTo(0, element.scrollHeight); return element.scrollTop; });
+  await page.getByText(syncText.steps).click();
   expect(await toEnd()).toBeGreaterThan(100);
   await button(page, syncText.chooseFolder).click();
   await expect(body(page).locator('.TrainerSync__lead')).toHaveText(syncStates.ready.words);

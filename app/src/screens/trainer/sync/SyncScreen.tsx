@@ -53,7 +53,7 @@ export function SyncScreen({ sync, clock, onBack }: { sync: SyncSetup | null; cl
     notice={noticeFor(all.find(({ state, attention }) => attention && state !== 'review'))} />;
 
   if (stage === 'setup') return <Page title={syncText.title} class="TrainerSync TrainerSync--setup" trailing={back} notice={noticeFor(all.find(({ attention }) => attention))}>
-    <p>{syncText.offLead}</p>
+    <p class="TrainerSync__lead">{syncText.offLead}</p>
     <div class="TrainerSync__buttons"><Button variant="primary" busy={!!view.busy} onClick={choose}>{choosing ? syncText.choosing : syncText.chooseFolder}</Button></div>
     <details class="TrainerSync__steps">
       <summary>{syncText.steps}<Icon icon="chevron-down" /></summary>
