@@ -245,5 +245,5 @@ fun LicencesPage(shell: Shell) {
 fun ReadPage(shell: Shell, place: Place.Read) {
   // Said again when the system brings the app back at this page: the engine then knows only where it is.
   LaunchedEffect(place.what) { shell.send(Intent.Read(place.what)) }
-  DocumentPage(shell, place.title ?: stringResource(R.string.how_to_set_up))
+  DocumentPage(shell, place.title ?: stringResource(R.string.how_to_set_up), ofPage = true)
 }

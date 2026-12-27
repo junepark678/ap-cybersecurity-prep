@@ -1,7 +1,8 @@
 // The engine's side of the phone's Settings and of the pages under it (#710): what they are told, what their taps do,
 // and the two things they show as a document. Nothing about the sync folder is decided here: the states are those of
 // `screens/trainer/sync/messages.ts` over the view of `openSyncSetup`, and the phone only words them.
-import type { ComponentChild } from 'preact';
+import type { ComponentChild, ComponentChildren } from 'preact';
+import { useLayoutEffect } from 'preact/hooks';
 import { createLicences, type LicenceGroup, type Licences } from '../../content/licences';
 import {
   holdings, isoDay, listed, messages, placementLength, readHistory, resetEvent, standing, total,
@@ -272,11 +273,11 @@ export function createSettings({ sync, packs, dev, stored, version, publish, sav
       const [group, at] = reading.split('/'), found = list?.find(({ id }) => id === group)?.packages[Number(at)];
       if (list === null || texts === null) return <div class="PhoneDoc PhoneRead"><p class="PhoneDoc__note">{licencesText.failed}</p></div>;
       if (!found || !texts) return <div class="PhoneDoc PhoneRead" />;
-      return <div class="PhoneDoc PhoneRead">
+      return <Read key={reading}>
         <p class="PhoneRead__lead">{found.name} {found.version} · {found.licence}</p>
         {found.source ? <p class="PhoneRead__lead">{fill(licencesText.source, { url: found.source })}</p> : null}
         {found.texts.map(n => <pre key={n}>{texts![n]}</pre>)}
-      </div>;
+      </Read>;
     },
     settled: () => reading === 'sync' || list === null || texts !== undefined,
   };
@@ -302,9 +303,15 @@ const Words = ({ children }: { children: string }) => <>{children.split('`').map
 
 /** How sync is set up: the steps in the words of the desktop's page, then what goes with them. It is read when it is wanted. */
 function SyncGuide() {
-  return <div class="PhoneDoc PhoneRead">
+  return <Read>
     <h2>{syncText.steps}</h2>
     <ol>{syncText.android.map(step => <li key={step}><Words>{step}</Words></li>)}</ol>
     {GUIDE.flatMap(({ title, text }) => [<h2 key={title}>{title}</h2>, <p key={text}><Words>{text}</Words></p>])}
-  </div>;
+  </Read>;
+}
+
+/** A page to read. It opens at its top, wherever the document before it was scrolled to: the web view is one page. */
+function Read({ children }: { children: ComponentChildren }) {
+  useLayoutEffect(() => { window.scrollTo(0, 0); }, []);
+  return <div class="PhoneDoc PhoneRead">{children}</div>;
 }

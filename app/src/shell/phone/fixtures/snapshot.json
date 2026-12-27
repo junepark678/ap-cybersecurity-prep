@@ -38,21 +38,25 @@
     {
      "id": "sat-rw",
      "title": "Reading and Writing",
+     "short": "Reading",
      "due": 2
     },
     {
      "id": "sat-math",
      "title": "Math",
+     "short": "Math",
      "due": 1
     },
     {
      "id": "bc",
      "title": "Calculus BC",
+     "short": "Calculus",
      "due": 1
     },
     {
      "id": "cy",
      "title": "Cybersecurity",
+     "short": "Cyber",
      "due": 1
     }
    ],
