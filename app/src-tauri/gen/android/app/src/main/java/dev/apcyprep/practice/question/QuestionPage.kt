@@ -2,6 +2,8 @@ package dev.apcyprep.practice.question
 
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.RowScope
+import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.DropdownMenu
@@ -77,10 +79,20 @@ fun QuestionPage(shell: Shell) {
       if (confirming == reason) confirming = null
     }
   }
-  DocumentPage(shell, title, onBack = { if (unsaved) asking = true else shell.nav.back() }, actions = {
-    part?.count?.let { Text(stringResource(R.string.count, it.n, it.of), Modifier.padding(start = 8.dp), style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.onSurfaceVariant) }
-    // A focus session shows its time here (#708).
-    part?.clock?.let { FocusClock(shell, it) }
+  val count = part?.count
+  // The time of a focus session (#708) or of a set of so many minutes, while the learner wants to see it.
+  val clock = part?.clock
+  val note: (@Composable RowScope.(Boolean) -> Unit)? = if (count == null && clock?.shown != true) null else { under ->
+    if (count != null) Text(
+      stringResource(R.string.count, count.n, count.of), if (under) Modifier.padding(vertical = 4.dp) else Modifier.padding(horizontal = 8.dp),
+      style = MaterialTheme.typography.labelLarge.copy(fontFeatureSettings = "tnum"),
+    )
+    // Under the name, its words begin where the name does.
+    if (clock?.shown == true) FocusClock(shell, clock, if (under) Modifier.offset(x = (-12).dp) else Modifier)
+  }
+  DocumentPage(shell, title, onBack = { if (unsaved) asking = true else shell.nav.back() }, note = note, actions = {
+    // Put away, the clock is an icon that brings it back.
+    if (clock?.shown == false) FocusClock(shell, clock)
     if (part != null) Menu(shell, part) { confirming = it }
   })
   if (asking) AlertDialog(

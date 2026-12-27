@@ -27,12 +27,12 @@ import dev.apcyprep.practice.ui.Icons
 import kotlinx.coroutines.delay
 
 /**
- * The time left of a focus session (#708), in the bar of the question page. A tap puts it away and leaves a clock to
- * bring it back, and the session goes on counting. The engine says where the clock stands whenever something changes,
- * and between two such messages the seconds are counted here.
+ * The time left of a focus session (#708) or of a set of so many minutes, in the bar of the question page. A tap puts
+ * it away and leaves a clock to bring it back, and the time goes on counting. The engine says where the clock stands
+ * whenever something changes, and between two such messages the seconds are counted here.
  */
 @Composable
-fun FocusClock(shell: Shell, clock: QuestionPart.Clock) {
+fun FocusClock(shell: Shell, clock: QuestionPart.Clock, modifier: Modifier = Modifier) {
   val since = remember(clock) { SystemClock.elapsedRealtime() }
   var left by remember(clock) { mutableLongStateOf(clock.left) }
   if (clock.runs) LaunchedEffect(clock) {
@@ -49,11 +49,11 @@ fun FocusClock(shell: Shell, clock: QuestionPart.Clock) {
   val time = DateUtils.formatElapsedTime((left + 999) / 1000)
   val said = stringResource(R.string.time_left, time)
   val hide = stringResource(R.string.clock_hide)
-  TextButton(onClick = { shell.send(Intent.Clock(false)) }, modifier = Modifier.semantics {
+  TextButton(onClick = { shell.send(Intent.Clock(false)) }, modifier = modifier.semantics {
     contentDescription = said
     onClick(hide, null)
   }) {
     // What is said is the description of the button, once.
-    Text(time, Modifier.clearAndSetSemantics {}, style = MaterialTheme.typography.labelLarge.copy(fontFeatureSettings = "tnum"), color = MaterialTheme.colorScheme.onSurfaceVariant)
+    Text(time, Modifier.clearAndSetSemantics {}, style = MaterialTheme.typography.labelLarge.copy(fontFeatureSettings = "tnum"), color = MaterialTheme.colorScheme.onSurfaceVariant, maxLines = 1, softWrap = false)
   }
 }
