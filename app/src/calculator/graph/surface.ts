@@ -81,10 +81,29 @@ interface Traced {
 }
 
 /** A number with the digits that tell two places `resolution` apart, and no more. */
+/** `value` to the power of ten at or below `resolution`. */
+function roundAt(value: number, resolution: number): number {
+  if (!(resolution > 0) || !Number.isFinite(resolution) || !Number.isFinite(value)) return value;
+  const unit = 10 ** Math.floor(Math.log10(resolution));
+  return Math.round(value / unit) * unit;
+}
+
 function readAt(value: number, resolution: number): string {
   if (!(resolution > 0) || !Number.isFinite(resolution) || !Number.isFinite(value)) return written(formatNumber(value));
-  const unit = 10 ** Math.floor(Math.log10(resolution));
-  return written(formatNumber(Math.round(value / unit) * unit, 15));
+  return written(formatNumber(roundAt(value, resolution), 15));
+}
+
+/** A coordinate of a dot as people read it: at most five significant digits; a whole number as it is. */
+function short(value: number): string {
+  if (!Number.isFinite(value) || Number.isInteger(value)) return formatNumber(value, 15);
+  const whole = Math.abs(value) >= 1 ? Math.floor(Math.log10(Math.abs(value))) + 1 : 0;
+  return formatNumber(value, Math.max(5, whole));
+}
+
+/** The engine's own text of a coordinate where it is no longer than that. */
+function brief(text: string, value: number): string {
+  const cut = short(value);
+  return written(cut.length < text.length ? cut : text);
 }
 
 const pair = (x: string, y: string): string => graphLine('pointCoordinates', { x, y });
@@ -493,7 +512,7 @@ export class Surface {
 
   private dotOf(point: GraphPoint): Dot {
     const chosen = this.props.chosen;
-    const x = written(point.xText), y = written(point.yText);
+    const x = brief(point.xText, point.x), y = brief(point.yText, point.y);
     return {
       key: `p:${point.key}`, x: point.x, y: point.y, text: pair(x, y), owner: chosen !== null && point.ids.includes(chosen) ? chosen : point.ids[0]!,
       say: graphLine('surfacePoint', { what: pointName(point, this.labelOf), x, y })
@@ -507,7 +526,7 @@ export class Surface {
     const dots = this.pointDots();
     const xUnit = (this.view.xMax - this.view.xMin) / this.size.width / 10, yUnit = (this.view.yMax - this.view.yMin) / this.size.height / 10;
     const plain = (key: string, owner: string, x: number, y: number, exact: boolean): Dot => {
-      const text = exact ? pair(written(formatNumber(x, 10)), written(formatNumber(y, 10))) : pair(readAt(x, xUnit), readAt(y, yUnit));
+      const text = exact ? pair(written(short(x)), written(short(y))) : pair(written(short(roundAt(x, xUnit))), written(short(roundAt(y, yUnit))));
       return { key, x, y, text, owner, say: graphLine('surfacePlace', { row: this.labelOf(owner), x: text.slice(1, text.indexOf(',')), y: text.slice(text.indexOf(',') + 2, -1) }) };
     };
     for (const table of this.props.points ?? []) {
@@ -558,7 +577,7 @@ export class Surface {
     const snap = (this.sampling.found?.result.points ?? []).filter(point => point.ids.includes(id))
       .map(point => ({ point, away: Math.abs((point.x - this.view.xMin) / xUnit - px) })).filter(({ away }) => away <= 8).sort((a, b) => a.away - b.away)[0];
     if (snap) {
-      this.trace = { id, x: snap.point.x, y: snap.point.y, text: pair(written(snap.point.xText), written(snap.point.yText)), lift };
+      this.trace = { id, x: snap.point.x, y: snap.point.y, text: pair(brief(snap.point.xText, snap.point.x), brief(snap.point.yText, snap.point.y)), lift };
       return;
     }
     const step = niceStep(xUnit, 'down');

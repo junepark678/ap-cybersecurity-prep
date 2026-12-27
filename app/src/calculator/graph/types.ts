@@ -12,7 +12,7 @@ import type { Angle } from '../types';
  * to the caller, who shows the graph only when there is something to draw.
  */
 
-/** One of the six curve colours, counted from 0; a larger number starts again. It sets the line style too. */
+/** One of the six curve colours, counted from 0; a larger number starts again, with a line style. */
 export type CurveColour = number;
 
 interface RowBase {
