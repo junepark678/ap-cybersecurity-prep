@@ -1,7 +1,7 @@
 // A swipe to the left goes on to the next question (#706), as the pages of a phone go: the page is under the finger
 // and moves with it, goes on when it is let go far enough or fast enough, and comes back otherwise. The question that
-// follows comes beside it as one strip, so that no frame is empty: the page that leaves is held where it was let go,
-// as a picture of itself, until the next one is there.
+// follows comes beside it as one strip, so that no frame is empty: from the moment it is let go, the page that leaves
+// is a picture of itself, held where it was until the next one is there.
 import type { RefObject } from 'preact';
 import { useEffect, useLayoutEffect, useRef, useState } from 'preact/hooks';
 
@@ -42,7 +42,20 @@ let leaving: Leaving | null = null;
 
 const across = (x: number): string => `translate3d(${x}px, 0, 0)`;
 
-/** A picture of the page where it is on the screen, which stays when the page itself is taken away. */
+/**
+ * Moves a box across, and leaves nothing on it when it is there. It is held at its end until then: WebKit shows where
+ * it set out from for one more frame otherwise.
+ */
+function slide(box: HTMLElement, from: number, to: number, how: KeyframeAnimationOptions): Promise<void> {
+  const going = box.animate([{ transform: across(from) }, { transform: across(to) }], { ...how, fill: 'forwards' });
+  const done = () => going.cancel();
+  return going.finished.then(done, done);
+}
+
+/**
+ * A picture of the page where it is on the screen, which stays when the page itself is taken away. It is made while
+ * the page is still there, and not as it goes: by then it may be out of the document.
+ */
 function pictureOf(page: HTMLElement, x: number): HTMLElement {
   const box = page.getBoundingClientRect(), veil = document.createElement('div'), copy = page.cloneNode(true) as HTMLElement;
   veil.className = 'PhoneGhost';
@@ -76,11 +89,9 @@ function join(page: HTMLElement, left: Leaving): void {
   left.met = true;
   if (leaving === left) leaving = null;
   page.style.transform = '';
-  page.animate([{ transform: across(way) }, { transform: across(0) }], how);
+  void slide(page, way, 0, how);
   const { ghost } = left;
-  if (!ghost) return;
-  const gone = () => forget(left);
-  ghost.animate([{ transform: across(left.x) }, { transform: across(-width) }], { ...how, fill: 'forwards' }).finished.then(gone, gone);
+  if (ghost) void slide(ghost, left.x, -width, how).then(() => forget(left));
 }
 
 /**
@@ -101,7 +112,7 @@ export function useSwipe(page: RefObject<HTMLElement | null>, follows: () => boo
     const back = (x: number) => {
       node.style.transform = '';
       node.style.willChange = '';
-      if (x) node.animate([{ transform: across(x) }, { transform: across(0) }], { duration: 220, easing: REST });
+      if (x) void slide(node, x, 0, { duration: 220, easing: REST });
     };
     const drop = () => {
       if (drag) back(drag.x);
@@ -146,13 +157,15 @@ export function useSwipe(page: RefObject<HTMLElement | null>, follows: () => boo
       }
       const v = speed(held.samples), going = goesOn(held.x, v, window.innerWidth) ? asks.current.onNext() : null;
       if (!going) return back(held.x);
-      const left: Leaving = { x: held.x, v, ghost: null, met: false };
+      const left: Leaving = { x: held.x, v, ghost: pictureOf(node, held.x), met: false };
       sent = leaving = left;
+      node.style.visibility = 'hidden';
       // Nothing came of it: the page is where it was again.
       const stay = () => setTimeout(() => {
         if (!here || sent !== left) return;
         sent = null;
         forget(left);
+        node.style.visibility = '';
         back(left.x);
       }, GRACE_MS);
       going.then(stay, stay);
@@ -169,9 +182,7 @@ export function useSwipe(page: RefObject<HTMLElement | null>, follows: () => boo
       document.removeEventListener('touchcancel', drop);
       // The page is taken away now. Its picture stays for the page that follows, and not for long without one.
       const left = sent;
-      if (!left || leaving !== left || !node.isConnected) return;
-      left.ghost = pictureOf(node, left.x);
-      setTimeout(() => { if (!left.met) forget(left); }, KEEP_MS);
+      if (left && !left.met) setTimeout(() => { if (!left.met) forget(left); }, KEEP_MS);
     };
   }, []);
 }

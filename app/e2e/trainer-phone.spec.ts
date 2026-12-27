@@ -46,6 +46,28 @@ const pull = (page: Page, by: number, { ms = 240, hold = false, letGo = false } 
 const swipe = (page: Page) => pull(page, 210);
 /** How far the document stands to the side of its place, in px. */
 const aside = (page: Page) => page.locator('.PhoneDoc').first().evaluate(doc => new DOMMatrix(getComputedStyle(doc).transform).m41);
+/** What a frame shows: how far the picture of the page that leaves stands aside, and the page itself, if it is seen. */
+interface Frame { ghost: number | null; doc: number | null }
+type Watched = Window & { strip?: Frame[] };
+/** Looks at every frame from now on. */
+const watch = (page: Page) => page.evaluate(() => {
+  const frames: Frame[] = [], seen = window as Watched;
+  const aside = (box: Element | null) => box && new DOMMatrix(getComputedStyle(box).transform).m41;
+  const look = () => {
+    if (seen.strip !== frames) return;
+    const doc = document.querySelector('.PhoneDoc:not(.PhoneGhost *)');
+    frames.push({ ghost: aside(document.querySelector('.PhoneGhost')), doc: doc && getComputedStyle(doc).visibility === 'visible' ? aside(doc) : null });
+    requestAnimationFrame(look);
+  };
+  seen.strip = frames;
+  look();
+});
+/** The frames since `watch`. */
+const watched = (page: Page) => page.evaluate(() => {
+  const seen = window as Watched, frames = seen.strip ?? [];
+  delete seen.strip;
+  return frames;
+});
 /** Goes on until a question with answers to choose from is asked. */
 async function untilChoice(page: Page) {
   for (let n = 0; n < 12; n++) {
@@ -123,12 +145,21 @@ test('an answered question is under the finger: let go early it comes back, pull
   expect(await stem(page)).toBe(words);
   await expect(verdict(page)).toBeVisible();
 
-  // Past a third: the next question comes beside it, and nothing of the old one stays.
-  await pull(page, 210, { ms: 400 });
+  // Past a third: the next question comes beside it as one strip, and nothing of the old one stays.
+  await pull(page, 210, { ms: 400, hold: true });
+  await watch(page);
+  await pull(page, 210, { letGo: true });
   await expect(verdict(page)).toHaveCount(0);
   await expect.poll(() => stem(page)).not.toBe(words);
   await expect(page.locator('.PhoneGhost')).toHaveCount(0);
   await expect.poll(() => aside(page)).toBe(0);
+  const frames = await watched(page), width = page.viewportSize()!.width;
+  expect(frames.filter(({ ghost }) => ghost !== null).length, 'the page that leaves is seen on its way out').toBeGreaterThan(3);
+  expect(frames.filter(({ ghost, doc }) => ghost !== null && doc !== null).length, 'and the next one beside it').toBeGreaterThan(3);
+  // Without the page that leaves, a page that stands to the right has nothing beside it.
+  expect(frames.filter(({ ghost, doc }) => ghost === null && (doc === null || doc > 0)), 'no frame is empty').toEqual([]);
+  // WebKit reads each of the two where it is at that instant, and not where the frame shows them: a few px apart.
+  expect(frames.filter(({ ghost, doc }) => ghost !== null && doc !== null && Math.abs(doc - ghost - width) > 12), 'the two are one strip').toEqual([]);
   expect(await page.locator('.PhoneDoc--in').count(), 'a question that was pulled in has no other way in').toBe(0);
   expect(await page.evaluate(() => window.scrollY)).toBe(0);
 
