@@ -3,9 +3,12 @@
 // userdebug opens for every app, a release build too. Every touch and every key is the system's.
 import { connect } from '../scripts/android/folder-cases.mjs';
 import { PACKAGE, sleep } from './device.mjs';
+import { filled, like, text } from './words.mjs';
 import { entryFor } from './year.mjs';
 
-export const TABS = ['Practice', 'Skills', 'Progress'];
+/** The names that the drivers have for the tabs and the pages of Settings, and their words. */
+const TAB = { Practice: text.practice, Skills: text.skills, Progress: text.progress }, SETTINGS = text.settings, SYNC = text.sync;
+export const TABS = Object.keys(TAB);
 /** Longer than the time in which a tap is taken for a slip. */
 const SETTLED = 450;
 const middle = ([left, top, right, bottom]) => [(left + right) >> 1, (top + bottom) >> 1];
@@ -13,13 +16,15 @@ const middle = ([left, top, right, bottom]) => [(left + right) >> 1, (top + bott
 /** What the document says of itself, in CSS pixels. Runs in the page. */
 const LOOK = `(() => {
   const box = node => { const { left, top, right, bottom } = node.getBoundingClientRect(); return [left, top, right, bottom]; };
-  const button = words => { const found = [...document.querySelectorAll('.PhoneButton')].find(node => words.test(node.textContent.trim()) && !node.closest('[aria-hidden=true]')); return found ? box(found) : null; };
-  const field = document.querySelector('.PhoneEntry__field');
-  const options = [...document.querySelectorAll('.PhoneChoice')].map(node => ({ id: node.dataset.option, box: box(node.querySelector('.PhoneChoice__text')), chosen: node.classList.contains('PhoneChoice--chosen') }));
-  const [first] = document.querySelectorAll('.PhoneChoice__text');
+  // The page that a swipe has sent away stays for a moment as a picture of itself.
+  const page = [...document.querySelectorAll('.PhoneDoc')].find(node => !node.closest('.PhoneGhost')) ?? document.createElement('div');
+  const button = where => { const found = page.querySelector(where); return found ? box(found) : null; };
+  const field = page.querySelector('.PhoneEntry__field');
+  const options = [...page.querySelectorAll('.PhoneChoice')].map(node => ({ id: node.dataset.option, box: box(node.querySelector('.PhoneChoice__text')), chosen: node.classList.contains('PhoneChoice--chosen') }));
+  const first = page.querySelector('.PhoneChoice__text');
   return { item: field ? field.id.replace(/-answer$/, '') : first ? first.id.replace(/-option-[^-]+--text$/, '') : null, options, field: field ? box(field) : null,
-    typed: field ? field.value : null, told: !!document.querySelector('section.PhoneDoc__explanation'), reading: !!document.querySelector('.PhoneDoc__kicker'),
-    check: button(/^Check$/), next: button(/^(Next|Done|Next question)$/), again: button(/^Try again$/) };
+    typed: field ? field.value : null, told: !!page.querySelector('section.PhoneDoc__explanation'), reading: !!page.querySelector('.PhoneDoc__kicker'),
+    check: button('.PhoneChoice__check:not(.PhoneChoice__check--gone), .PhoneEntry [type=submit]'), next: button('.PhoneDoc__end .PhoneButton:last-child:not([aria-disabled=true])') };
 })()`;
 
 /** `bank`: the compiled bank of the build, from `openBank`, for answers that are to be right or wrong. */
@@ -44,19 +49,19 @@ export function openApp(phone, { bank = null, serial = process.env.ANDROID_SERIA
   const has = (all, wanted, kind) => all.find(node => (typeof wanted === 'string' ? node.words === wanted : wanted.test(node.words)) && (!kind || node.kind === kind));
 
   /** A tab, and not a button of the page with the same word: the lowest of them. */
-  const tab = (all, name) => all.filter(({ words }) => words === name).sort((a, b) => b.box[1] - a.box[1])[0];
+  const tab = (all, name) => all.filter(({ words }) => words === TAB[name]).sort((a, b) => b.box[1] - a.box[1])[0];
 
   /** Which page it is, by what only that page has. */
   function place(all) {
     if (!all.length) return 'elsewhere';
-    if (has(all, 'Leave without saving?')) return 'unsaved';
-    if (has(all, /^Step \d of \d$/)) return 'first run';
+    if (has(all, text.leave_unsaved)) return 'unsaved';
+    if (has(all, like('run_step'))) return 'first run';
     if (all.some(({ kind }) => kind === 'WebView')) return 'question';
-    if (has(all, 'I don’t know') && has(all, /^(Flag|Remove flag)$/)) return 'menu';
-    if (TABS.every(name => has(all, name))) return has(all, 'Settings') ? 'Practice' : has(all, 'Search') || has(all, 'Clear selection') ? 'Skills' : 'Progress';
-    for (const [title, name] of [['Settings', 'Settings'], ['Sync', 'Sync'], ['Use this folder?', 'Sync'], ['Result', 'Result'], ['Your level', 'Your level']]) if (has(all, title)) return name;
+    if (has(all, text.dont_know) && has(all, like('flag', 'unflag'))) return 'menu';
+    if (TABS.every(name => has(all, TAB[name]))) return has(all, SETTINGS) ? 'Practice' : has(all, text.search) || has(all, text.clear_selection) ? 'Skills' : 'Progress';
+    for (const [title, name] of [[SETTINGS, 'Settings'], [SYNC, 'Sync'], [text.run_folder, 'Sync'], [text.summary, 'Result'], [text.level, 'Your level']]) if (has(all, title)) return name;
     if (has(all, /^Question \d+ of \d+$/)) return 'question';
-    return has(all, 'Back') ? 'another page' : 'nothing yet';
+    return has(all, text.back) ? 'another page' : 'nothing yet';
   }
   async function until(test, what, within = 20_000) {
     for (const end = Date.now() + within; ;) {
@@ -98,9 +103,9 @@ export function openApp(phone, { bank = null, serial = process.env.ANDROID_SERIA
       if (here === 'first run') throw new Error('the first run is not over');
       if (here === 'unsaved') throw new Error('an answer is not saved');
       if (here === 'nothing yet' || here === 'elsewhere') { if (here === 'elsewhere' && phone.front() !== PACKAGE) phone.launch(); await sleep(500); continue; }
-      if (here === 'Settings' && name === 'Sync') { await press('Sync'); continue; }
+      if (here === 'Settings' && name === 'Sync') { await press(SYNC); continue; }
       const want = name === 'Sync' || name === 'Settings' ? 'Settings' : name;
-      if (TABS.includes(here)) phone.touch(want === 'Settings' && here === 'Practice' ? has(all, want) : tab(all, want === 'Settings' ? 'Practice' : want));
+      if (TABS.includes(here)) phone.touch(want === 'Settings' && here === 'Practice' ? has(all, SETTINGS) : tab(all, want === 'Settings' ? 'Practice' : want));
       else phone.key('BACK');
       await sleep(700);
     }
@@ -120,7 +125,7 @@ export function openApp(phone, { bank = null, serial = process.env.ANDROID_SERIA
     }
     const { box: [left, top], scale } = origin, seen = await evaluate(LOOK);
     const placed = box => box && [left + box[0] * scale, top + box[1] * scale, left + box[2] * scale, top + box[3] * scale].map(Math.round);
-    return { ...seen, field: placed(seen.field), check: placed(seen.check), next: placed(seen.next), again: placed(seen.again), options: seen.options.map(option => ({ ...option, box: placed(option.box) })) };
+    return { ...seen, field: placed(seen.field), check: placed(seen.check), next: placed(seen.next), options: seen.options.map(option => ({ ...option, box: placed(option.box) })) };
   }
   const size = () => { const [, width, height] = /(\d+)x(\d+)/.exec(sh('wm size').split('\n').filter(Boolean).at(-1)).map(Number); return { width, height }; };
   let screen = null;
@@ -172,8 +177,8 @@ export function openApp(phone, { bank = null, serial = process.env.ANDROID_SERIA
       const all = await nodes(), here = place(all);
       if (here === 'question' || here === 'nothing yet') { origin = null; await sleep(400); continue; }
       origin = null;
-      if (here === 'Practice') phone.touch(await reveal(/^(Start|Continue)$/));
-      else if (here === 'Result' || here === 'Your level') phone.touch(has(all, 'Done') ?? await reveal('Done'));
+      if (here === 'Practice') phone.touch(await reveal(like('start', 'resume')));
+      else if (here === 'Result' || here === 'Your level') phone.touch(await reveal(like('done', 'start')));
       else if (here === 'menu') phone.key('BACK');
       else await go('Practice');
       await sleep(900);
@@ -208,9 +213,9 @@ export function openApp(phone, { bank = null, serial = process.env.ANDROID_SERIA
   /** "I don't know", in the menu of the question's page. */
   async function pass() {
     if (!menu) {
-      const more = await phone.tap('More');
+      const more = await phone.tap(text.more);
       await sleep(500);
-      const entry = await phone.find('I don’t know');
+      const entry = await phone.find(text.dont_know);
       menu = [middle(more.box), middle(entry.box)];
       phone.touch(entry);
       return;
@@ -248,25 +253,25 @@ export function openApp(phone, { bank = null, serial = process.env.ANDROID_SERIA
   /** What a new learner is asked, answered in the shortest way. Ends at the first question, or at Sync with `folder`. */
   async function firstRun({ programs = ['Math', 'Calculus BC'], folder = false } = {}) {
     await at('first run', 60_000);
-    if (folder) { await press('I use it on my computer'); return; }
+    if (folder) { await press(text.run_computer); return; }
     for (const name of programs) await phone.tap(name);
-    await phone.tap('Next');
-    await phone.find('When is the exam?');
+    await phone.tap(text.run_next);
+    await phone.find(text.run_when);
     await sleep(400);
-    await phone.tap('Next');
-    await phone.find('Where do you begin?');
+    await phone.tap(text.run_next);
+    await phone.find(text.run_where);
     await sleep(400);
-    await phone.tap('From the start');
+    await phone.tap(text.run_start);
     await until(look, 'the first question');
   }
-  /** Next up, or a number of minutes. */
+  /** 'Next up', or a number of minutes. */
   async function length(name) {
     await go('Practice');
-    await phone.tap(typeof name === 'number' ? `${name} min` : name);
+    await phone.tap(typeof name === 'number' ? filled('minutes', name) : text.next_up);
     await sleep(700);
   }
   /** Through the folders of the system's picker, which opens at `button`, and yes to its question. */
-  async function chooseFolder(folders, button = 'Choose folder') {
+  async function chooseFolder(folders, button = text.choose_folder) {
     // It opens where it was left, unless it is new.
     sh('pm clear com.android.documentsui');
     await press(button);

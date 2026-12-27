@@ -9,6 +9,7 @@ import assert from 'node:assert/strict';
 import { loadavg } from 'node:os';
 import { openApp } from './app.mjs';
 import { openDevice, PACKAGE, sleep } from './device.mjs';
+import { filled, KEY_IDEA, text } from './words.mjs';
 
 const [out, ...only] = process.argv.slice(2);
 if (!out) throw new Error('usage: ANDROID_SERIAL=emulator-5554 node e2e-android/phone.mjs FOLDER [CHECK...]');
@@ -95,7 +96,7 @@ async function clear(what, faults, ways) {
   }
   await turn(0);
 }
-const skill = async () => { await go('Skills'); await press(/^Central Ideas and Details/); await find('Focus'); };
+const skill = async () => { await go('Skills'); await press(/^Central Ideas and Details/); await find(text.focus); };
 
 const checks = {
   /** Three steps to the first question, once: not after a choice on Practice, not at the next start. */
@@ -124,7 +125,7 @@ const checks = {
       const { item, given } = entry(), pid = phone.pid();
       if (k < 20) {
         // As soon as the page says right or wrong.
-        const told = app.evaluate(`new Promise(done => { new MutationObserver((_, all) => { if (document.querySelector('section.PhoneDoc__explanation')) { all.disconnect(); done(true); } }).observe(document.body, { childList: true, subtree: true }); })`);
+        const told = app.evaluate(`new Promise(done => { new MutationObserver((_, all) => { if (document.querySelector('section.PhoneDoc__explanation:not(.PhoneGhost *)')) { all.disconnect(); done(true); } }).observe(document.body, { childList: true, subtree: true }); })`);
         await app.check();
         await told;
         own(`kill -9 ${pid}`);
@@ -210,10 +211,10 @@ const checks = {
       await sleep(900);
     };
     await skill();
-    await tap('Read');
-    await find('Key idea');
+    await tap(text.read);
+    await find(KEY_IDEA);
     await swipe();
-    await find('Focus');
+    await find(text.focus);
     await swipe();
     await app.at('Skills');
     await swipe();
@@ -230,14 +231,14 @@ const checks = {
     own('chmod 500 trainer/own; chmod 400 trainer/own/*');
     try {
       await app.check();
-      await until(async () => (await app.words()).includes('Try again'), 'the word that it is not saved');
+      await until(async () => (await app.words()).includes(text.try_again), 'the word that it is not saved');
       await swipe();
-      await find('Leave without saving?');
+      await find(text.leave_unsaved);
       await shot('back-dialog');
       await swipe();
       await until(async () => app.place(await app.nodes()) === 'question', 'the dialog to close');
     } finally { own('chmod 700 trainer/own; chmod 600 trainer/own/*'); }
-    if ((await app.words()).includes('Try again')) await tap('Try again');
+    if ((await app.words()).includes(text.try_again)) await tap(text.try_again);
     await until(() => answers().length === before + 1, 'the answer to be saved');
     await sleep(500);
     await swipe();
@@ -281,8 +282,8 @@ const checks = {
       for (const name of ['Practice', 'Skills', 'Progress', 'Settings', 'Sync']) { await go(name); await clear(`${name.toLowerCase()}-${bar}`, faults, ways); }
       await skill();
       await clear(`skill-${bar}`, faults, ways);
-      await tap('Read');
-      await find('Key idea');
+      await tap(text.read);
+      await find(KEY_IDEA);
       await clear(`sheet-${bar}`, faults, ways);
     }
     assert.deepEqual([...new Set(faults)], []);
@@ -348,15 +349,15 @@ const checks = {
     }
     await skill();
     assert.equal(await on(), false, 'at a skill');
-    await tap('Read');
-    await find('Key idea');
+    await tap(text.read);
+    await find(KEY_IDEA);
     await until(on, 'the screen to be kept on at a sheet');
     key('BACK');
-    await find('Focus');
+    await find(text.focus);
     await until(async () => !await on(), 'the screen to be let go');
-    await tap('Focus');
-    await tap('15 min');
-    await find('Key idea');
+    await tap(text.focus);
+    await tap(filled('minutes', 15));
+    await find(KEY_IDEA);
     await until(on, 'the screen to be kept on in a session');
   },
 
@@ -367,16 +368,16 @@ const checks = {
     const seen = await reach('options', () => app.evaluate(`!document.querySelector('.PhoneDoc math')`));
     const read = async () => (await app.nodes()).filter(({ words }) => words).map(({ kind, checked, words }) => `${kind}${checked ? ' (chosen)' : ''}: ${words}`);
     const inOrder = (all, wanted) => { let at = -1; for (const words of wanted) { at = all.findIndex((line, k) => k > at && line.includes(words)); assert.ok(at >= 0, `${words} in its place in\n${all.join('\n')}`); } };
-    const { stem, options } = await app.evaluate(`({ stem: document.querySelector('.PhoneDoc__stem').innerText.trim().slice(0, 25), options: [...document.querySelectorAll('.PhoneChoice__text')].map(node => node.innerText.trim().slice(0, 25)) })`);
+    const { stem, options } = await app.evaluate(`({ stem: document.querySelector('.PhoneDoc__stem:not(.PhoneGhost *)').innerText.trim().slice(0, 25), options: [...document.querySelectorAll('.PhoneChoice__text:not(.PhoneGhost *)')].map(node => node.innerText.trim().slice(0, 25)) })`);
     const asked = await read();
-    inOrder(asked, ['Back', 'More', stem, ...options]);
+    inOrder(asked, [text.back, text.more, stem, ...options]);
     await enter(seen);
     await app.check();
     await app.verdict();
     // Scrolled so that the verdict is in view. What is above the screen is not in the tree.
     await sleep(800);
     const told = await read();
-    inOrder(told, ['Back', 'More', 'Next']);
+    inOrder(told, [text.back, text.more, 'Next']);
     assert.ok(told.some(line => /: (Right|Wrong)$/.test(line)), 'the verdict in words');
     console.log([...asked, '---', ...told].map(line => `    ${line}`).join('\n'));
   },
@@ -392,7 +393,7 @@ const checks = {
     const mine = records(), { dev } = mine[0];
     await go('Sync');
     await app.chooseFolder(['Documents', 'apcy-sync']);
-    await find('Last check');
+    await find(text.last_check);
     const inFolder = () => sh(`cat ${folder}/v1/${dev}/*.jsonl 2>/dev/null || true`).split('\n').filter(Boolean).map(line => JSON.parse(line));
     await until(() => inFolder().length === mine.length, 'every record in the folder');
     assert.deepEqual(inFolder(), records());
@@ -417,7 +418,7 @@ const checks = {
     app.forget();
     phone.launch();
     await go('Sync');
-    await find('Up to date');
+    await find(text.sync_ready);
     await find('Laptop');
     await shot('sync-after-restart');
     sh(`rm -rf ${folder}`);

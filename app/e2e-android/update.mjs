@@ -13,6 +13,7 @@ import { join } from 'node:path';
 
 import { openApp } from './app.mjs';
 import { openDevice, PACKAGE, sleep } from './device.mjs';
+import { like, text } from './words.mjs';
 import { engine, openBank, yearRecord } from './year.mjs';
 
 const [oldApk, newApk, bankDir, out, ...only] = process.argv.slice(2);
@@ -167,12 +168,12 @@ async function run(name) {
 
   // Next up is as it was, and the question is there again with its answer.
   if (opened === 'question') await app.go('Practice');
-  const lengths = (await app.nodes()).filter(({ checked }) => checked), names = (await app.nodes()).filter(({ words }) => /^(Next up|\d+ min)$/.test(words));
+  const lengths = (await app.nodes()).filter(({ checked }) => checked), names = (await app.nodes()).filter(({ words }) => like('next_up', 'minutes').test(words));
   const length = names.find(({ box }) => lengths.some(one => one.box[0] < box[0] && one.box[2] > box[2]))?.words;
   note('the length that is chosen', length);
-  assert.equal(length === 'Next up', nextUp, 'Next up is as it was');
+  assert.equal(length === text.next_up, nextUp, 'Next up is as it was');
   await shot(`${name}-new-practice`);
-  note('its button says', (await tap(/^(Start|Continue)$/)).words);
+  note('its button says', (await tap(like('start', 'resume'))).words);
   await sleep(1500);
   await until(async () => (await app.look())?.options.length || (await app.look())?.field, 'the question');
   const seen = await app.look();
@@ -200,8 +201,8 @@ async function run(name) {
   await app.go('Sync');
   await sleep(1000);
   const said = await app.words();
-  note('Sync says', said.filter(word => word !== 'Back' && word !== 'Sync').slice(0, 12));
-  assert.ok(said.includes('Location') && !said.includes('Choose folder'), 'the folder is in use');
+  note('Sync says', said.filter(word => word !== text.back && word !== text.sync).slice(0, 12));
+  assert.ok(said.includes(text.location) && !said.includes(text.choose_folder), 'the folder is in use');
   await shot(`${name}-new-sync`);
   await app.go('Progress');
   await sleep(1500);

@@ -11,6 +11,7 @@ import { join } from 'node:path';
 
 import { openApp } from './app.mjs';
 import { openDevice, PACKAGE, sleep } from './device.mjs';
+import { filled, KEY_IDEA, like, text } from './words.mjs';
 import { openBank, yearRecord } from './year.mjs';
 
 const [apk, bankDir, out, ...only] = process.argv.slice(2);
@@ -55,9 +56,9 @@ async function opened() {
 
 async function newLearner() { app.forget(); phone.clear(); phone.launch(); await app.at('first run', 40_000); }
 /** A skill's page with a sheet and questions. */
-const skill = async () => { await go('Skills'); await press(/^Central Ideas and Details/); await find('Focus'); };
+const skill = async () => { await go('Skills'); await press(/^Central Ideas and Details/); await find(text.focus); };
 const settings = row => async () => { await go('Settings'); await press(row); await sleep(600); };
-const question = async (length = 'Next up') => { await go('Practice'); await app.length(length); await tap(/^(Start|Continue)$/); await sleep(1200); return app.toQuestion(); };
+const question = async (length = 'Next up') => { await go('Practice'); await app.length(length); await tap(like('start', 'resume')); await sleep(1200); return app.toQuestion(); };
 /** An answer entered and not checked. */
 async function entered() {
   const seen = await question();
@@ -66,9 +67,9 @@ async function entered() {
 }
 const NEW = {
   'first run, step 1': async () => { await newLearner(); await tap('Math'); await tap('Cybersecurity'); },
-  'first run, step 2': async () => { await tap('Next'); await find('When is the exam?'); },
-  'first run, step 3': async () => { await sleep(500); await tap('Next'); await find('Where do you begin?'); },
-  'finding the level': async () => { await sleep(500); await tap('Find my level'); await sleep(2500); await app.toQuestion(); },
+  'first run, step 2': async () => { await tap(text.run_next); await find(text.run_when); },
+  'first run, step 3': async () => { await sleep(500); await tap(text.run_next); await find(text.run_where); },
+  'finding the level': async () => { await sleep(500); await tap(text.run_level); await sleep(2500); await app.toQuestion(); },
   'the level': async () => { 
     // Twelve questions. After the last verdict the way on leads to what was found.
     for (let k = 0; k < 12; k += 1) await app.answer('unknown');
@@ -80,24 +81,23 @@ const NEW = {
 const YEAR = {
   Practice: () => go('Practice'),
   Skills: () => go('Skills'),
-  'Skills, selecting': async () => { await go('Skills'); const { box: [l, t, r, b] } = await app.reveal(/^Central Ideas and Details/); sh(`input swipe ${(l + r) >> 1} ${(t + b) >> 1} ${(l + r) >> 1} ${(t + b) >> 1} 900`); await find('Clear selection'); },
+  'Skills, selecting': async () => { await go('Skills'); const { box: [l, t, r, b] } = await app.reveal(/^Central Ideas and Details/); sh(`input swipe ${(l + r) >> 1} ${(t + b) >> 1} ${(l + r) >> 1} ${(t + b) >> 1} 900`); await find(text.clear_selection); },
   'a skill': skill,
-  'a sheet': async () => { await skill(); await tap('Read'); await find('Key idea'); },
+  'a sheet': async () => { await skill(); await tap(text.read); await find(KEY_IDEA); },
   Progress: () => go('Progress'),
   Settings: () => go('Settings'),
   Sync: () => go('Sync'),
-  'how to set up sync': async () => { await go('Sync'); await press('How to set it up'); await sleep(800); },
-  'starred skills': settings('Starred skills'),
-  'flagged questions': settings('Flagged questions'),
-  'question packs': settings('Question packs'),
-  'reset progress': settings('Reset progress'),
-  licenses: settings('Licenses'),
+  'how to set up sync': async () => { await go('Sync'); await press(text.how_to_set_up); await sleep(800); },
+  'starred skills': settings(text.starred_skills),
+  'flagged questions': settings(text.flagged_questions),
+  'reset progress': settings(text.reset_progress),
+  licenses: settings(text.licences),
   'a question': () => question(),
   'a question of a set': () => question(10),
   'a question, an answer chosen': entered,
   'a verdict': async () => { await question(); await app.answer('wrong'); await sleep(800); },
   // With Next up as the length, whose own question waits meanwhile.
-  'a focus session': async () => { await app.length('Next up'); await skill(); await tap('Focus'); await tap(/^15 min$|^Continue$/); await find('Key idea'); },
+  'a focus session': async () => { await app.length('Next up'); await skill(); await tap(text.focus); await tap(new RegExp(`^(${filled('minutes', 15)}|${text.resume})$`)); await find(KEY_IDEA); },
 };
 
 const report = {};

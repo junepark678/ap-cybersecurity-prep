@@ -26,6 +26,7 @@ import * as esbuild from 'esbuild';
 
 import { openApp } from '../e2e-android/app.mjs';
 import { openDevice, PACKAGE, sleep } from '../e2e-android/device.mjs';
+import { like, text } from '../e2e-android/words.mjs';
 import { openBank } from '../e2e-android/year.mjs';
 import { freePort } from './driver.mjs';
 import { processesWithToken } from './procfs.mjs';
@@ -255,10 +256,10 @@ class Phone extends Side {
     const chosen = [...new Set(picks.map(pick => Math.floor(pick * tiles.length)))].map(k => tiles[k]);
     const [[x, y]] = chosen.map(({ box: [l, t, r, b] }) => [(l + r) >> 1, (t + b) >> 1]);
     sh(`input swipe ${x} ${y} ${x} ${y} 900`);
-    await device.find('Clear selection');
+    await device.find(text.clear_selection);
     for (const tile of chosen.slice(1)) { device.touch(tile); await sleep(500); }
     // The first tab has the same word.
-    device.touch((await this.app.nodes()).filter(({ words }) => words === 'Practice').sort((a, b) => a.box[1] - b.box[1])[0]);
+    device.touch((await this.app.nodes()).filter(({ words }) => words === text.practise).sort((a, b) => a.box[1] - b.box[1])[0]);
     await sleep(1200);
     return { by: 'the grid', skills: chosen.map(({ words }) => words) };
   }
@@ -271,18 +272,18 @@ class Phone extends Side {
   // ---- What its pages say
   /** The words of the Sync page over its rows, or null away from it. */
   async says() {
-    const all = await this.app.words(), end = all.findIndex(words => /^(Folder|Choose folder|In this folder)$/.test(words));
-    return all.includes('Sync') || all.includes('Use this folder?') ? all.slice(0, end < 0 ? undefined : end).filter(words => words !== 'Back').join(' / ') : null;
+    const all = await this.app.words(), end = all.findIndex(words => like('folder', 'choose_folder', 'in_this_folder').test(words));
+    return all.includes(text.sync) || all.includes(text.run_folder) ? all.slice(0, end < 0 ? undefined : end).filter(words => words !== text.back).join(' / ') : null;
   }
-  async counted() { const all = await this.app.words(), at = all.indexOf('On this device'); return at < 0 ? null : all[at + 1]; }
+  async counted() { const all = await this.app.words(), at = all.indexOf(text.on_this_device); return at < 0 ? null : all[at + 1]; }
   async devices() {
     await this.go('sync');
-    await this.app.reveal('Write everything again');
+    await this.app.reveal(text.write_again);
     const all = await this.app.words();
-    return all.slice(all.indexOf('Devices') + 1, all.indexOf('Write everything again'));
+    return all.slice(all.indexOf(text.devices) + 1, all.indexOf(text.write_again));
   }
   /** Every skill with its strength, and whether it is due. */
-  async skillRows() { return Object.fromEntries(Object.entries(await this.app.skills()).map(([title, said]) => [title, said.replace(/, Starred$/, '')])); }
+  async skillRows() { return Object.fromEntries(Object.entries(await this.app.skills()).map(([title, said]) => [title, said.replace(`, ${text.starred}`, '')])); }
   async progressWords() { await this.go('Progress'); await sleep(1500); return (await this.app.words()).join(' '); }
 
   log() {
@@ -291,17 +292,17 @@ class Phone extends Side {
   }
   draft() { return this.app.draft(); }
   /** Through the system's folder picker. A folder in use has no button: syncing is stopped first. */
-  async choose(button = /^Choose folder$/) {
+  async choose(button = like('choose_folder')) {
     await this.go('sync');
-    if (!(await this.app.words()).some(words => button.test(words))) { await this.app.press('Stop syncing'); await device.tap('Stop'); }
+    if (!(await this.app.words()).some(words => button.test(words))) { await this.app.press(text.stop_syncing); await device.tap(text.stop); }
     await this.app.chooseFolder(['Documents', 'apcy-sync'], button);
     return this.useReview();
   }
   async useReview() {
-    const all = await until(async () => { const all = await this.app.words(); return (all.includes('On this device') || all.includes('Use this folder')) && all; }, 'the folder to be looked at', 60_000, 500);
-    if (!all.includes('Use this folder')) return null;
-    await this.app.press('Use this folder');
-    await device.find('On this device');
+    const all = await until(async () => { const all = await this.app.words(); return (all.includes(text.on_this_device) || all.includes(text.use_folder)) && all; }, 'the folder to be looked at', 60_000, 500);
+    if (!all.includes(text.use_folder)) return null;
+    await this.app.press(text.use_folder);
+    await device.find(text.on_this_device);
     return all.join(' / ');
   }
   shot(name) { return device.shot(name); }
@@ -577,7 +578,7 @@ class Desktop extends Side {
     return (await run('podman', ['exec', '-e', `DISPLAY=${this.display}`, this.container, 'xdotool', ...args], { timeout: 30_000 })).stdout;
   }
   /** Through the GTK folder chooser, with real key events. */
-  async choose(button = /^Choose folder$/) {
+  async choose(button = like('choose_folder')) {
     await this.go('sync');
     await this.pressChoose(button);
     const window = (await this.xdotool('search', '--sync', '--onlyvisible', '--name', '^Choose the sync folder$')).split('\n')[0];
@@ -854,7 +855,7 @@ async function fresh({ choose = true, desktop: setup = {} } = {}) {
   if (!choose) return;
   await phone.choose();
   await desktop.choose();
-  // The steps drive timed sets; two-weeks moves Next up itself.
+  // The steps drive timed sets; two-days and two-weeks move Next up themselves.
   for (const side of [phone, desktop]) await side.nextUp(false);
 }
 
@@ -1150,7 +1151,7 @@ const steps = {
       note(`${name} says a minute after the folder is back, not yet chosen`, await side.says());
     }
     await desktop.choose(/^Choose folder$/);
-    await phone.choose(/^(Choose folder|Allow again)$/);
+    await phone.choose(like('choose_folder', 'allow_again'));
     await converge();
     const ids = [...ownAnswers(desktop), ...ownAnswers(phone)];
     assert.equal(ids.length, 30);
@@ -1282,7 +1283,7 @@ const steps = {
     await phone.shot('revoke-phone');
     await phone.answer(2, 4);
     await phone.go('sync');
-    await phone.choose(/^(Allow again|Choose folder)$/);
+    await phone.choose(like('choose_folder', 'allow_again'));
     await converge();
     note('phone says after allowing again', await phone.says());
     const modes = (dir, folders, files) => {
@@ -1423,9 +1424,9 @@ Object.assign(steps, releaseSteps({
 
 // ---- Run and clean up -----------------------------------------------------------------------------------------------
 
-// Without the builds they need, the release steps are left out of a run of all steps, and fail when asked for.
+// two-days is the short form of two-weeks. Without the builds they need, the release steps are left out of a run of all steps, and fail when asked for.
 const NEEDS_SYNCTHING = ['kill-syncthing', 'reboot', 'copy', 'conflict', 'saf-time'];
-const names = wanted.length ? wanted : Object.keys(steps).filter(name => (name !== 'update' || options['previous-appdir']) && (name !== 'no-network' || options['release-appdir'])
+const names = wanted.length ? wanted : Object.keys(steps).filter(name => name !== 'two-days' && (name !== 'update' || options['previous-appdir']) && (name !== 'no-network' || options['release-appdir'])
   && (options['syncthing-apk'] || !NEEDS_SYNCTHING.includes(name)));
 for (const name of names) {
   assert.ok(steps[name], `no step ${name}: ${Object.keys(steps).join(' ')}`);

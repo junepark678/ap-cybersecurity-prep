@@ -431,12 +431,13 @@ part strictly: a field that the phone does not know fails it.
 
 The app as a learner has it is driven by `app/e2e-android/` on an emulator, a release build too: `app.mjs` finds native
 pages by their words and looks at the document through the web view's debugging port, which an emulator of the kind
-userdebug opens for every app; every touch is the system's. A page whose words change is changed there, in `place` or
-in the driver that names them.
+userdebug opens for every app; every touch is the system's. The words are looked up by their names in `res/values/`
+(`words.mjs`), so a changed word needs nothing, and a name that is gone fails with that name. Drive a build of the same
+checkout. The document's buttons and choices are found by their classes.
 
 | Driver | What it proves |
 | --- | --- |
-| `walk.mjs BANK OUT` | A picture of each page, the words on it, and what stays fixed while it scrolls |
+| `walk.mjs BANK OUT` | A picture of each page in light and in dark, the words on it, and what stays fixed while it scrolls |
 | `phone.mjs OUT [CHECK...]` | A kill at the moment of an answer, the keyboard, Back, the bars and the camera, turning, half a screen, large text, the screen staying on, the reading order, the folder picker |
 | `kills.mjs APK BANK OUT [PAGE...]` | Each kind of page after the system closed the app, and after a kill in front |
 | `update.mjs OLD NEW BANK OUT` | The update over the release before, with the record of a year |
