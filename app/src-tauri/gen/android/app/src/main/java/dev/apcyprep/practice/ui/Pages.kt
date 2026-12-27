@@ -111,12 +111,12 @@ private fun TabBar(shell: Shell, at: Place) {
 @Composable
 fun DocumentPage(
   shell: Shell, title: String, onBack: () -> Unit = { shell.nav.back() }, note: (@Composable RowScope.(under: Boolean) -> Unit)? = null,
-  actions: @Composable RowScope.() -> Unit = {},
+  ofPage: Boolean = false, actions: @Composable RowScope.() -> Unit = {},
 ) {
   val colours = MaterialTheme.colorScheme
   val bar by animateColorAsState(if (shell.documentScrolled) colours.surfaceContainer else colours.surface, label = "bar")
   Column(Modifier.fillMaxSize()) {
-    DocumentBar(title, bar, onBack, note, actions)
+    DocumentBar(title, bar, onBack, note, ofPage, actions)
     // The page's own ground: under a Back gesture the page is smaller than the window, and the document is over it.
     // It says where it begins in the page, which under a gesture is not where it is in the window.
     val place = LocalPlace.current
@@ -131,10 +131,14 @@ private const val NOTE_BESIDE_DP = 300
  * The bar of a page with a document. Its name is that of a skill, which may be long: it has one size, that of a title
  * in a list and not of a page, and two lines before it is cut. Material's own bar has one line and a fixed height, so
  * this one is laid out here, with that bar's measures: 64dp at least, and as high as two lines need with large type.
+ * `ofPage`: the name is that of a page of Settings, and has the size of the pages beside it.
  */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-private fun DocumentBar(title: String, colour: Color, onBack: () -> Unit, note: (@Composable RowScope.(under: Boolean) -> Unit)?, actions: @Composable RowScope.() -> Unit) {
+private fun DocumentBar(
+  title: String, colour: Color, onBack: () -> Unit, note: (@Composable RowScope.(under: Boolean) -> Unit)?, ofPage: Boolean,
+  actions: @Composable RowScope.() -> Unit,
+) {
   val colours = MaterialTheme.colorScheme
   val configuration = LocalConfiguration.current
   val under = note != null && configuration.screenWidthDp / configuration.fontScale < NOTE_BESIDE_DP
@@ -145,7 +149,7 @@ private fun DocumentBar(title: String, colour: Color, onBack: () -> Unit, note: 
     ) {
       IconButton(onClick = onBack) { Icon(Icons.Back, stringResource(R.string.back)) }
       Column(Modifier.weight(1f).padding(start = 4.dp, end = 8.dp, top = 8.dp, bottom = if (under) 0.dp else 8.dp)) {
-        Text(title, style = MaterialTheme.typography.titleMedium, maxLines = 2, overflow = TextOverflow.Ellipsis)
+        Text(title, style = if (ofPage) MaterialTheme.typography.titleLarge else MaterialTheme.typography.titleMedium, maxLines = 2, overflow = TextOverflow.Ellipsis)
         if (under) CompositionLocalProvider(LocalContentColor provides colours.onSurfaceVariant) {
           Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) { note?.invoke(this, true) }
         }

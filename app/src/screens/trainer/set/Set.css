@@ -54,7 +54,12 @@
   .TrainerChoices--strike { grid-auto-flow: column; grid-template: repeat(var(--choice-rows, 4), auto) / minmax(0, 1fr) calc(var(--choice-control-gap) + 2.75rem); column-gap: 0; }
   /* The exam's two controls, as large as every control of the Trainer is: the same icon, colours and states. */
   .TrainerChoices .ChoiceControl { min-width: var(--trainer-touch); min-height: var(--trainer-touch); }
-  .TrainerSet .IconButton--eliminator { flex: none; width: var(--trainer-touch); height: var(--trainer-touch); margin-left: auto; }
+  .TrainerSet .IconButton--eliminator { flex: none; width: var(--trainer-touch); height: var(--trainer-touch); margin-left: auto; border-radius: var(--trainer-radius-small); }
+  /* Its corners and, switched on, its blue are those of the buttons it stands beside. */
+  .TrainerSet .IconButton--eliminator:not(.IconButton--on) { border-color: var(--trainer-edge-ink); }
+  .TrainerSet .IconButton--eliminator.IconButton--on { border-color: var(--colour-accent); background: var(--colour-accent); }
+  .TrainerSet .IconButton--eliminator.IconButton--on:active { background: var(--colour-accent-pressed); }
+  @media (hover: hover) { .TrainerSet .IconButton--eliminator.IconButton--on:hover:not(:active) { background: var(--colour-accent-hover); } }
   /* A struck row is the exam's: its edge, its letter and its words turn light grey under the line across it. */
   .TrainerChoiceRow.ChoiceRow--eliminated { --outline: var(--colour-eliminated); }
   .TrainerChoice--eliminated .TrainerChoice__badge { border-color: var(--colour-eliminated); color: var(--colour-eliminated); }

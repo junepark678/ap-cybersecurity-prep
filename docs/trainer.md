@@ -81,7 +81,10 @@ swipe across the choice, and swipe again to bring it back; **Strikeout** in the
 menu gives each choice a button for it. On the computer, the button at the end
 of the row of **Check** gives each choice its button, **Ctrl+Alt+O** does the
 same, and **Ctrl+Alt+1** to **4** strike a choice out or bring it back. Choosing
-a struck choice brings it back. What you strike out is not recorded.
+a struck choice brings it back. What you strike out is not recorded. On the phone
+a struck choice is fainter and its words are struck line by line; one that holds
+a formula, a table or a figure has no line over it, and the circle of its letter
+is crossed instead.
 
 On the computer, every SAT Math question has a calculator: the button beside
 **Leave**, or **K**. In Calculus only the questions whose answer is a rounded
@@ -96,9 +99,10 @@ chooses between them.
 you like, in the middle of a question too: it is there when you come back, with
 what you entered. Looking at a question without touching it counts for nothing.
 
-When you miss the first question on a new skill, or miss a skill twice in a row,
-something short to read comes first: its key idea or an example. It asks nothing
-and is not recorded. On the phone **Next** goes on, to a question on that skill.
+When you miss a skill twice in a row, something short to read comes first: an
+example of it, or its key idea where no example fits one screen. It asks nothing
+and is not recorded. A first miss brings nothing: its explanation has just been
+read, and **Read about it** opens the sheet. On the phone **Next** goes on, to a question on that skill.
 On the computer that is **Next question**, and **Skip** goes straight to another
 question. A skill has one such piece in a sitting. Under each
 explanation a line counts today's questions and how many you had right.

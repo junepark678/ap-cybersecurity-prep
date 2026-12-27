@@ -278,7 +278,10 @@ leaves the room under it, and the shell puts the web view there. A page never
 touches the web view.
 
 The bar of a document is its own: the name in one size (`titleMedium`) on up
-to two lines. What stands with the name, as the number of a question or the
+to two lines. A page of Settings that is read, as "How to set it up" and the
+text of a licence, has the size of the pages beside it (`ofPage`), and opens
+at its top wherever the document before it was scrolled to (`Read` in
+`settings.tsx`). What stands with the name, as the number of a question or the
 time that is left, is the `note`: beside the name, or under it where the
 window is narrow for the size of type (`under` says which). The card of
 Practice has the name on two lines, and an ellipsis for what is longer.
@@ -351,6 +354,10 @@ of the skill stands there.
   one, and never replaces one that holds something unsaved.
 - The widget (`NextUpWidget.kt`) is drawn after each change of the part, and by
   one alarm that wakes nothing, when the next skill becomes due.
+- A program's shortcut has the short name of the program under its icon
+  (`practice.programs[].short`, from `programShortNames`: ten letters at most,
+  or the launcher cuts it). It has no long label: the launcher's list takes a
+  long one where there is one, and cuts that too.
 - The reminder (`Reminder.kt`) is one inexact alarm. Its receiver, which also
   hears the restart of the phone, is switched off until the reminder is on.
   `ReminderRow(shell)` is its row in Settings.
@@ -364,7 +371,9 @@ the **choice**: the engine's, sent with `practise` the moment it changes, and
 told back in `skills.chosen`. **Selecting** is a state of the page: a long press
 on a tile or on a unit's name begins it, the bar then counts and holds Practice
 (`practise` with `now`), and Back ends it and keeps the choice. Outside it a tap
-opens a skill, and a chip names the choice and clears it.
+opens a skill, and a chip names the choice and clears it. The tiles of a row
+are one item of the list, laid out as high as the highest of them: a name of
+three lines makes its own row higher, and no other.
 
 A skill's page (`skill/SkillPage.kt`) is native and has no document. It sends
 `star`, `drill` (a set on this one skill, which changes no choice) and `focus`

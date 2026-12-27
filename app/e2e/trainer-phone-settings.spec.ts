@@ -186,22 +186,28 @@ test('a folder that holds progress is asked about, and joined only on the word',
 test('how sync is set up is a document, and so is the text of a licence', async ({ page, appUrl }) => {
   await phone(page, appUrl);
   await send(page, at('sync'));
+  // The web view is one page: it stands where the document before was scrolled to, as a long question was.
+  const scrolledDown = () => page.evaluate(() => { document.body.style.minHeight = '3000px'; window.scrollTo(0, 600); return window.scrollY; });
+  expect(await scrolledDown()).toBe(600);
   await send(page, { type: 'read', what: 'sync' });
   await send(page, at('read'));
   await part(page, 'document', document => document.serial === lastSerial());
   await expect(page.locator('.PhoneRead h2').first()).toHaveText(syncText.steps);
   await expect(page.locator('.PhoneRead ol li')).toHaveCount(syncText.android.length);
+  expect(await page.evaluate(() => window.scrollY), 'it opens at its top').toBe(0);
 
   await send(page, at('licences'));
   const { licences } = await settings(page, part => part.licences !== undefined);
   expect(licences!.failed).toBe(false);
   expect(licences!.groups.length).toBeGreaterThan(0);
   const found = licences!.groups[0].packages[0];
+  expect(await scrolledDown()).toBe(600);
   await send(page, { type: 'read', what: found.key });
   await send(page, at('read'));
   await part(page, 'document', document => document.serial === lastSerial());
   await expect(page.locator('.PhoneRead__lead').first()).toContainText(found.name);
   await expect(page.locator('.PhoneRead pre').first()).not.toBeEmpty();
+  expect(await page.evaluate(() => window.scrollY), 'and so does the text of a licence').toBe(0);
 });
 
 test('a star is set, a flag is taken back, and a reset says what it covers before it is made', async ({ page, appUrl }) => {

@@ -409,6 +409,81 @@ test('a swipe across a choice strikes it out and brings it back: by the exam’s
   await expect(page.locator('.PhoneChoice--struck')).toHaveCount(0);
 });
 
+test('a second swipe that follows the one that goes on strikes no choice of the question that comes', async ({ page, appUrl }) => {
+  await phone(page, appUrl);
+  // Two skills whose questions all have choices: the one that comes has one under the thumb.
+  await send(page, { type: 'practise', program: null, skills: ['cy-1-1', 'sat-m-a-02'], now: true });
+  await send(page, at('question'));
+  await part(page, 'question', question => question.canPass);
+  await expect(page.locator('.PhoneChoice')).toHaveCount(4);
+  await choice(page, 1).locator('.PhoneChoice__answer').click();
+  await page.waitForTimeout(SETTLED);
+  await choice(page, 1).locator('.PhoneChoice__answer').click();
+  await expect(verdict(page)).toBeVisible();
+  await page.waitForTimeout(SETTLED);
+
+  // One swipe across the page goes on. The next lands, as soon as the new question is there, on one of its choices.
+  const waited = await page.evaluate(async () => {
+    const fire = (on: Element, type: string, x: number, y: number) => {
+      const event = new Event(type, { bubbles: true }), touch = [{ clientX: x, clientY: y }];
+      Object.defineProperties(event, { touches: { value: type === 'touchend' ? [] : touch }, changedTouches: { value: touch } });
+      on.dispatchEvent(event);
+    };
+    const across = async (on: Element, x: number, y: number, by: number, ms: number) => {
+      fire(on, 'touchstart', x, y);
+      for (let n = 1; n <= 6; n++) { await new Promise(done => setTimeout(done, ms / 6)); fire(on, 'touchmove', x - by * n / 6, y + n / 2); }
+      fire(on, 'touchend', x - by, y + 3);
+    };
+    await across(document.body, 320, 400, 210, 120);
+    const from = performance.now();
+    // The thumb stays where it was, on the right: what it touches is what has come under it.
+    const under = () => document.elementFromPoint(300, 400)?.closest('.PhoneChoices:not([aria-readonly]) .PhoneChoice')?.querySelector('.PhoneChoice__text');
+    while (!under() && performance.now() - from < 3000) await new Promise(done => requestAnimationFrame(done));
+    const there = performance.now() - from;
+    await across(under()!, 300, 400, 170, 90);
+    return there;
+  });
+  expect(waited, 'the question came').toBeLessThan(3000);
+  await expect(verdict(page)).toHaveCount(0);
+  await expect(page.locator('.PhoneChoice')).toHaveCount(4);
+  await page.waitForTimeout(SETTLED);
+  await expect(page.locator('.PhoneChoice--struck'), 'that swipe was meant for the question before').toHaveCount(0);
+
+  // A moment later a swipe across a choice is for that choice.
+  await drag(page, 1, -170, { dy: 4 });
+  await expect(choice(page, 1)).toHaveClass(/PhoneChoice--struck/);
+});
+
+test('a struck choice stays readable: its words struck line by line, a formula left whole with the circle of its letter crossed, with the buttons and without', async ({ page, appUrl }) => {
+  await phone(page, appUrl);
+  const look = (at: number) => choice(page, at).evaluate(row => {
+    const answer = row.querySelector('.PhoneChoice__answer')!, after = (node: Element) => getComputedStyle(node, '::after').content !== 'none';
+    return {
+      words: getComputedStyle(row.querySelector('.PhoneChoice__text')!).textDecorationLine,
+      across: after(answer), circle: after(row.querySelector('.PhoneChoice__mark')!), faint: Number(getComputedStyle(answer).opacity) < 1,
+    };
+  });
+  for (const [skill, formula] of [['cy-1-1', false], ['bc-u3-chain', true]] as const) {
+    await send(page, { type: 'practise', program: null, skills: [skill], now: true });
+    await send(page, at('question'));
+    await part(page, 'question', question => question.skill.id === skill);
+    await untilChoice(page);
+    expect(await page.locator('.PhoneChoice__text .Math').count() > 0, skill).toBe(formula);
+    expect(await look(1), 'as it stands').toEqual({ words: 'none', across: false, circle: false, faint: false });
+
+    await send(page, { type: 'strikeout', on: true });
+    await page.locator('.PhoneChoice__strike').nth(1).click();
+    await expect(choice(page, 1)).toHaveClass(/PhoneChoice--struck/);
+    // No line across the whole choice: on a formula it lay on the minus signs, and on three lines of words on the middle one.
+    const struck = formula ? { words: 'none', across: false, circle: true, faint: true } : { words: 'line-through', across: false, circle: false, faint: true };
+    expect(await look(1), 'with the buttons').toEqual(struck);
+    await send(page, { type: 'strikeout', on: false });
+    await expect(page.locator('.PhoneChoice__strike')).toHaveCount(0);
+    expect(await look(1), 'and without').toEqual(struck);
+    expect(await look(0), 'the others are as they were').toEqual({ words: 'none', across: false, circle: false, faint: false });
+  }
+});
+
 test('Strikeout in the menu gives each choice its button, stays on over a restart, and is offered only where there are choices to strike', async ({ page, appUrl }) => {
   await phone(page, appUrl);
   await start(page);
@@ -474,6 +549,8 @@ test('Strikeout in the menu gives each choice its button, stays on over a restar
   await send(page, { type: 'strikeout', on: false });
   await part(page, 'question', question => question.strikeout === false);
   await expect(page.locator('.PhoneChoice__strike')).toHaveCount(0);
+  // The question has only just come: a swipe that came with it would be one for the question before.
+  await page.waitForTimeout(SETTLED);
   await drag(page, 1, 170);
   await expect(choice(page, 1)).toHaveClass(/PhoneChoice--struck/);
 });
