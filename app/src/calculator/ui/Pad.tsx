@@ -7,7 +7,7 @@ export interface PadProps {
   readonly page: PadPage;
   readonly onPage: (page: PadPage) => void;
   /** One key for whatever is typed into: a command of the field, or what is typed. */
-  readonly onPress: (press: string) => void;
+  readonly onPress: (press: string, held?: boolean) => void;
   /** A tick under the finger: `key` as a key goes down, `hold` as a held key gives its relative. The phone's haptics. */
   readonly onTick?: (kind: 'key' | 'hold') => void;
 }
@@ -51,9 +51,9 @@ export function Pad({ page, onPage, onPress, onTick }: PadProps) {
   };
   useEffect(() => stop, []);
 
-  const act = (key: PadKey) => {
+  const act = (key: PadKey, held = false) => {
     if (key.page) onPage(key.page);
-    else if (key.press !== undefined) live.current.onPress(key.press);
+    else if (key.press !== undefined) live.current.onPress(key.press, held);
   };
 
   const begin = (key: PadKey, event: PointerEvent) => {
@@ -71,7 +71,7 @@ export function Pad({ page, onPage, onPress, onTick }: PadProps) {
       act(key);
       const again = () => {
         if (press.current !== current) return;
-        act(key);
+        act(key, true);
         current.timer = setTimeout(again, REPEAT_MS);
       };
       current.timer = setTimeout(again, HOLD_MS);

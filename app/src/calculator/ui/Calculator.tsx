@@ -227,6 +227,10 @@ export function Calculator({ store, look = 'exam', dark = false, ownKeyboard = l
   const [message, announce] = useAnnouncer();
   const wanted = useRef<{ id: string; place: Parameters<MathFieldHandle['focus']>[0] } | null>(null);
   const draggedDot = useRef(false);
+  /** The key now read is one that goes on while held. */
+  const again = useRef(false);
+  /** The press now held took a row away: it takes nothing more. */
+  const rowGone = useRef(false);
   const opener = useRef<HTMLElement | null>(null);
 
   const items = sheet.items;
@@ -261,9 +265,10 @@ export function Calculator({ store, look = 'exam', dark = false, ownKeyboard = l
     const holder = list.current;
     const line = caret ? holder?.querySelector<HTMLElement>(`[data-row="${CSS.escape(caret)}"], [data-table="${CSS.escape(caret)}"]`) : null;
     if (!holder || !line || line.dataset.table !== undefined) return;
-    const top = line.getBoundingClientRect().top - holder.getBoundingClientRect().top + holder.scrollTop;
-    if (top < holder.scrollTop) holder.scrollTop = top;
-    else if (top + line.offsetHeight > holder.scrollTop + holder.clientHeight) holder.scrollTop = top + line.offsetHeight - holder.clientHeight;
+    const box = line.getBoundingClientRect();
+    const top = box.top - holder.getBoundingClientRect().top + holder.scrollTop;
+    if (top < holder.scrollTop) holder.scrollTop = Math.floor(top);
+    else if (top + box.height > holder.scrollTop + holder.clientHeight) holder.scrollTop = Math.ceil(top + box.height - holder.clientHeight);
   }, [caret, rowsHeight, items.length]);
   const focusItem = (id: string, place: Parameters<MathFieldHandle['focus']>[0] = 'end') => { wanted.current = { id, place }; setCaret(id); };
 
@@ -354,11 +359,13 @@ export function Calculator({ store, look = 'exam', dark = false, ownKeyboard = l
     onEnter: enter,
     onMove: move,
     onEmptyBackspace(id) {
-      if (items.length < 2) return;
+      // A held Backspace empties the row and stops there.
+      if (items.length < 2 || again.current) return;
       const at = items.findIndex(item => item.id === id);
       const before = items[at - 1] ?? items[at + 1]!;
       const number = numberOf(id);
       store.removeItem(id);
+      rowGone.current = true;
       focusItem(before.id);
       announce(wt('deleted', { number }));
     },
@@ -428,10 +435,12 @@ export function Calculator({ store, look = 'exam', dark = false, ownKeyboard = l
     let moving = false;
     try { dot.setPointerCapture(event.pointerId); } catch { /* the pointer is already gone */ }
     const place = (dy: number) => {
-      const centre = boxes[from]!.top + boxes[from]!.height / 2 + dy;
+      // It takes the place of a row once its leading edge is past that row's middle.
+      const top = boxes[from]!.top + dy;
+      const bottom = top + boxes[from]!.height;
       to = from;
-      for (let at = from - 1; at >= 0; at -= 1) if (centre < boxes[at]!.top + boxes[at]!.height / 2) to = at;
-      for (let at = from + 1; at < lines.length; at += 1) if (centre > boxes[at]!.top + boxes[at]!.height / 2) to = at;
+      for (let at = from - 1; at >= 0; at -= 1) if (top < boxes[at]!.top + boxes[at]!.height / 2) to = at;
+      for (let at = from + 1; at < lines.length; at += 1) if (bottom > boxes[at]!.top + boxes[at]!.height / 2) to = at;
       lines.forEach((line, at) => {
         const shift = at === from ? dy : from < to && at > from && at <= to ? -boxes[from]!.height : to < from && at >= to && at < from ? boxes[from]!.height : 0;
         line.style.setProperty('transform', shift ? `translateY(${shift}px)` : '');
@@ -566,7 +575,7 @@ export function Calculator({ store, look = 'exam', dark = false, ownKeyboard = l
     store.setSplit(Math.round(Math.max(0.05, Math.min(0.95, now + (event.key === more ? 0.04 : -0.04))) * 1000) / 1000);
   }
 
-  function press(key: string) {
+  function press(key: string, held = false) {
     const field = caret ? fields.current.get(caret) : undefined;
     // Nothing has the caret yet: the key goes to the row that had it last, or the first.
     if (!typing.current || (!focused && field)) {
@@ -575,7 +584,11 @@ export function Calculator({ store, look = 'exam', dark = false, ownKeyboard = l
       target.focus();
       typing.current = { press: next => target.press(next) };
     }
+    if (!held) rowGone.current = false;
+    else if (rowGone.current && key === 'Backspace') return;
+    again.current = held;
     typing.current!.press(key);
+    again.current = false;
   }
 
   const addItems: ChoiceItem[] = [
@@ -641,6 +654,9 @@ export function Calculator({ store, look = 'exam', dark = false, ownKeyboard = l
             openAt({ kind: 'row', id: (line.dataset.row ?? line.dataset.table)!, anchor: anchorAt(event.clientX, event.clientY) }, null);
           }}
           onKeyDownCapture={event => {
+            again.current = event.repeat;
+            if (!event.repeat) rowGone.current = false;
+            else if (rowGone.current && event.key === 'Backspace') { event.preventDefault(); event.stopPropagation(); return; }
             if (!event.altKey || event.ctrlKey || event.metaKey || (event.key !== 'ArrowUp' && event.key !== 'ArrowDown') || !caret) return;
             event.preventDefault();
             event.stopPropagation();

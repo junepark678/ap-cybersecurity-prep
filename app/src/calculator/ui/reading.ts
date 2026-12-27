@@ -149,15 +149,16 @@ export function readRows(state: CalculatorState, sheet: Sheet, angle: Angle, gra
     id: table.id, colour: colourOf(sheet, table.id), visible: table.visible, points: pointsOf(table)
   }));
 
-  const drawn = graph ? drawnRows(graphRows, angle) : new Set<string>();
-  const curves = new Set(rows.filter(row => drawn.has(row.id) && !numbers.has(row.id)).map(row => row.id));
+  // A row stays a curve while its dot hides it.
+  const drawn = graph ? drawnRows(typed.map(row => ({ ...row, visible: !numbers.has(row.id) })), angle) : new Set<string>();
+  const curves = new Set(rows.filter(row => drawn.has(row.id)).map(row => row.id));
   const functions = new Set<string>();
   if (graph) for (const fn of compileAll(engine, angle)) if (fn.ok && !fn.region && curves.has(fn.id)) functions.add(fn.id);
 
   return {
     engine, curves, sliders, stated, offers: offersOf(model, new Set(defined.map(fit => fit.name))), fits, graphRows, graphPoints, functions,
     names: namesOf(engine.map(row => row.text)),
-    drawable: graph && (curves.size > 0 || graphPoints.some(table => table.points.length > 0))
+    drawable: graph && (rows.some(row => row.visible && curves.has(row.id)) || graphPoints.some(table => table.visible && table.points.length > 0))
   };
 }
 
