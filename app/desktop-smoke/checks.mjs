@@ -1037,7 +1037,7 @@ if (process.env.APCY_ME17_NATIVE === '1') {
       await ctx.drive.sendKeysTo(second, 'y=2x+5');
       await waitForApp(ctx, '.CalcPanel canvas.GraphSurface__canvas[aria-label*="x^2-3"]');
       let graph = await ctx.page.calculatorGraph();
-      a.match(graph.label, /x\^2-3, 2x\+5/);
+      a.match(graph.label, /y=x\^2-3, y=2x\+5/);
       a.ok(graph.curvePixels.blue > 0, `first curve colour is painted on the canvas (${graph.curvePixels.blue} blue pixels)`);
       a.ok(graph.curvePixels.pink > 0, `second curve colour is painted on the canvas (${graph.curvePixels.pink} pink pixels)`);
       const range = graph.label.match(/x from ([−-]?[\d.]+) to ([−-]?[\d.]+), y from ([−-]?[\d.]+) to ([−-]?[\d.]+)/);
@@ -1048,7 +1048,7 @@ if (process.env.APCY_ME17_NATIVE === '1') {
       await ctx.drive.clickAt(rect.x + (-2 - xMin) / (xMax - xMin) * rect.width, rect.y + (yMax - 1) / (yMax - yMin) * rect.height);
       await ctx.sleep(150);
       graph = await ctx.page.calculatorGraph();
-      a.match(graph.live, /Intersection of x\^2-3 and 2x\+5: \(−2, 1\)/);
+      a.match(graph.live, /Intersection of y=x\^2-3 and y=2x\+5: \(−2, 1\)/);
     } finally {
       await ctx.session.relaunch();
     }
