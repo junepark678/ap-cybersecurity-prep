@@ -659,6 +659,31 @@ test('opening the calculator at its three row limit keeps every row and returns 
   expect(await here(page)).toMatchObject({ place: 2, text: '3' });
 });
 
+test('a graph view stays within one question and returns home for the next', async ({ page, appUrl }) => {
+  await inMath(page, appUrl);
+  await page.locator('.PaperRow__tool').click();
+  await type(page, ['x'], '.CalcKeys');
+  await worked(page);
+  const graph = page.locator('.PaperGraph');
+  await expect(graph).toBeVisible();
+  const box = (await graph.boundingBox())!;
+  await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
+  await page.mouse.down();
+  await page.mouse.move(box.x + box.width / 2 + 45, box.y + box.height / 2 + 24, { steps: 4 });
+  await page.mouse.up();
+  await expect.poll(() => page.evaluate(() => JSON.parse(localStorage.getItem('apcy:calculator') ?? 'null')?.viewport)).not.toBeNull();
+  const view = await page.evaluate(() => JSON.parse(localStorage.getItem('apcy:calculator') ?? 'null')?.viewport);
+  await back(page);
+  await page.locator('.PaperRow__tool').click();
+  await expect.poll(() => page.evaluate(() => JSON.parse(localStorage.getItem('apcy:calculator') ?? 'null')?.viewport)).toEqual(view);
+  await back(page);
+  const before = await stem(page);
+  await send(page, { type: 'pass' });
+  await expect.poll(() => stem(page)).not.toEqual(before);
+  await page.locator('.PaperRow__tool').click();
+  await expect.poll(() => page.evaluate(() => JSON.parse(localStorage.getItem('apcy:calculator') ?? 'null')?.viewport)).toBeNull();
+});
+
 test('a number answer is typed on the app’s own keys, with a keyboard that is plugged in as before, and the system’s keyboard stays away', async ({ page, appUrl }) => {
   await drill(page, appUrl, NUMBERS);
   const field = page.locator('.PhoneEntry__field'), pad = page.locator('.PhonePad');

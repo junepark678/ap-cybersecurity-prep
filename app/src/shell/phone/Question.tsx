@@ -179,6 +179,7 @@ function Asked({ name, view, ending, moved, sets, nextUp, index, items, onPage, 
   const worked = program === 'sat-math' || program === 'bc';
   // They come in a chunk of their own, when the question is drawn and the page is idle: never beside the question's own fetch.
   const paper = usePaper(worked && !!item);
+  useEffect(() => { paper?.questionChanged(name); }, [paper, name]);
   const [scratch, setScratch] = useState<readonly Line[]>(() => notes.of(name).paper ?? []);
   const [layer, setLayer] = useState<'paper' | 'whole' | null>(null);
   // The calculator (#718), where the exam this question trains for gives one: over the paper, or over the question.
