@@ -12,7 +12,8 @@ import {
   CONTRACT_VERSION, LENGTHS, PARTS, readIntent,
   type Intent, type Length, type Look, type Parts, type PhonePage, type PhoneShell, type QuestionPart, type Signal, type Snapshot,
 } from './contract';
-import { onboardingPart, practicePart, progressPart, questionPart, settingsPart, skillPart, skillRef, skillsPart, type Learner } from './parts';
+import { onboardingPart, practicePart, questionPart, settingsPart, skillPart, skillRef, skillsPart, type Learner } from './parts';
+import { createProgress } from './progress';
 import { QuestionDocument, type Shown } from './Question';
 import './phone.css';
 
@@ -52,11 +53,14 @@ export function mountPhone(element: HTMLElement, shell: PhoneShell, open: () => 
   /** "Try again" does this. */
   let again: (() => void) | null = null;
   let starting = false;
+  /** Something else was chosen to practise: Start begins with it, and does not go on with the set left open. */
+  let anew = false;
   let toldDrawn = false;
   let queued = false;
   /** Where the question stood when a sheet took its place. */
   let scrolled: { key: string; top: number } | null = null;
   const sent = new Map<string, string>();
+  const progress = createProgress(skill => backend!.pack(skill), publish);
   /** What the document does for the menu of its page. */
   const actions: { pass: (() => void) | null } = { pass: null };
 
@@ -80,7 +84,7 @@ export function mountPhone(element: HTMLElement, shell: PhoneShell, open: () => 
   const running = (): SetController | null => backend && (nextOn() ? backend.next!.up.sets : backend.sets);
   const choiceOf = ({ state, index, lines }: Learner) => nextSet(state, index, lines, backend!.choice ?? OWN_NOTE, { minutes: minutesOf(state) });
   /** The set left open that Start goes on with. A focus session has no page here: a new set takes its place. */
-  const openSet = (): Resumable | null => !nextOn() && resumable && resumable.plan.mode !== 'focus' ? resumable : null;
+  const openSet = (): Resumable | null => !nextOn() && !anew && resumable && resumable.plan.mode !== 'focus' ? resumable : null;
 
   /** The skill that Start begins with. */
   function nextSkill(known: Learner): string | null {
@@ -119,7 +123,7 @@ export function mountPhone(element: HTMLElement, shell: PhoneShell, open: () => 
     if (ready) parts.practice = practicePart(known, { next: nextSkill(known), open: !!openSet(), length: nextOn() ? 0 : minutesOf(known.state) });
     if (at.page === 'skills' || at.page === 'skill') parts.skills = skillsPart(known, choiceOf(known));
     if (at.page === 'skill' && at.skill) parts.skill = skillPart(known, at.skill);
-    if (at.page === 'progress') parts.progress = progressPart(known);
+    if (at.page === 'progress') parts.progress = progress.part(known);
     if (at.page === 'settings') parts.settings = settingsPart(known, backend!.sync?.view() ?? null, appVersion);
     if (drawnFor === at.serial) parts.document = { serial: at.serial };
     return parts;
@@ -213,8 +217,9 @@ export function mountPhone(element: HTMLElement, shell: PhoneShell, open: () => 
         // An answer that could not be saved is tried once more first: no set starts over it.
         await sets.retry();
         const left = await sets.resumable();
-        const begun = left && left.plan.mode !== 'focus' ? await sets.resume() || sets.view().phase === 'ended' : await sets.start(choiceOf(known));
+        const begun = left && !anew && left.plan.mode !== 'focus' ? await sets.resume() || sets.view().phase === 'ended' : await sets.start(choiceOf(known));
         if (!begun) throw new Error('no set was started');
+        anew = false;
       }
     } catch {
       fail('start', () => { void start(); });
@@ -266,6 +271,7 @@ export function mountPhone(element: HTMLElement, shell: PhoneShell, open: () => 
     else if (to.page !== 'skill' && from.page === 'skill') window.scrollTo(0, 0);
     // Back on Practice: what was answered has changed what comes next.
     if (to.page === 'practice' && from.page !== 'practice') void prepare();
+    if (to.page === 'progress' && from.page !== 'progress') progress.arrive();
     clock();
     publish();
   }
@@ -287,6 +293,7 @@ export function mountPhone(element: HTMLElement, shell: PhoneShell, open: () => 
       case 'flag': return flag(intent);
       case 'practise':
         keepChoice(backend!.choice ?? OWN_NOTE, known.lines, known.now, { program: intent.program, skills: intent.skills });
+        anew = true;
         return void prepare();
       case 'program': return savePrefs({ type: 'prefs', programs: { [intent.program]: { on: intent.on } } });
       case 'exam': return savePrefs({ type: 'prefs', programs: { [intent.program]: { exam: intent.date } } });

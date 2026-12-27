@@ -9,10 +9,10 @@ export interface ActivityDay { day: number; name: string; questions: number; min
 export interface ActivityWeek { start: number; name: string; days: ActivityDay[] }
 
 /**
- * The days of this week and the three before it, latest first, as the learner's own calendar has them. Weeks begin on
+ * The days of this week and the ones before it, latest first, as the learner's own calendar has them. Weeks begin on
  * Monday. The minutes are those spent on questions and sheets.
  */
-export function activityWeeks({ answers, sheets }: History, now: number): ActivityWeek[] {
+export function activityWeeks({ answers, sheets }: History, now: number, weeks = WEEKS): ActivityWeek[] {
   const days = new Map<number, { questions: number; ms: number }>();
   const add = (t: number, questions: number, ms: number) => {
     const day = midnight(t), sum = days.get(day) ?? { questions: 0, ms: 0 };
@@ -23,7 +23,7 @@ export function activityWeeks({ answers, sheets }: History, now: number): Activi
 
   const today = midnight(now);
   const monday = shiftDay(today, -((new Date(today).getDay() + 6) % 7));
-  return Array.from({ length: WEEKS }, (_, ago) => {
+  return Array.from({ length: weeks }, (_, ago) => {
     const start = shiftDay(monday, -7 * ago);
     const week: ActivityDay[] = [];
     for (let at = 6; at >= 0; at -= 1) {

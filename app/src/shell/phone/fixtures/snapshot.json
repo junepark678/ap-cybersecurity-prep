@@ -926,364 +926,881 @@
      "title": "Math"
     }
    ],
+   "enough": 5,
    "views": [
     {
      "program": null,
      "weeks": [
       {
        "from": "2026-11-02",
+       "right": 27,
+       "answers": 46,
        "percent": 59
       },
       {
        "from": "2026-11-09",
+       "right": 16,
+       "answers": 24,
        "percent": 67
       },
       {
        "from": "2026-11-16",
+       "right": 33,
+       "answers": 58,
        "percent": 57
       },
       {
        "from": "2026-11-23",
+       "right": 21,
+       "answers": 30,
        "percent": 70
       },
       {
        "from": "2026-11-30",
+       "right": 26,
+       "answers": 36,
        "percent": 72
       },
       {
        "from": "2026-12-07",
+       "right": 27,
+       "answers": 44,
        "percent": 61
       },
       {
        "from": "2026-12-14",
+       "right": 37,
+       "answers": 51,
        "percent": 73
       },
       {
        "from": "2026-12-21",
+       "right": 17,
+       "answers": 26,
        "percent": 65
       }
      ],
+     "change": {
+      "verdict": "same",
+      "now": 67,
+      "before": 62,
+      "days": 28
+     },
      "weakest": [
-      {
-       "id": "sat-rw-e-02",
-       "title": "Transitions",
-       "band": "new",
-       "right": 0,
-       "answers": 2
-      },
-      {
-       "id": "bc-u6-integral-properties",
-       "title": "Properties of definite integrals",
-       "band": "new",
-       "right": 0,
-       "answers": 2
-      },
       {
        "id": "bc-u5-mvt",
        "title": "Mean Value Theorem",
        "band": "shaky",
        "right": 0,
-       "answers": 3
-      }
-     ],
-     "pace": [
-      {
-       "id": "cy",
-       "title": "Cybersecurity",
-       "seconds": 50,
-       "exam": 80
-      },
-      {
-       "id": "bc",
-       "title": "Calculus BC",
-       "seconds": 45,
-       "exam": 128
-      },
-      {
-       "id": "sat-rw",
-       "title": "Reading and Writing",
-       "seconds": 44,
-       "exam": 71
-      },
-      {
-       "id": "sat-math",
-       "title": "Math",
-       "seconds": 44,
-       "exam": 95
-      }
-     ]
-    },
-    {
-     "program": "cy",
-     "weeks": [
-      {
-       "from": "2026-11-02",
-       "percent": 57
-      },
-      {
-       "from": "2026-11-09",
-       "percent": 50
-      },
-      {
-       "from": "2026-11-16",
-       "percent": 50
-      },
-      {
-       "from": "2026-11-23",
-       "percent": 71
-      },
-      {
-       "from": "2026-11-30",
-       "percent": 100
-      },
-      {
-       "from": "2026-12-07",
-       "percent": 67
-      },
-      {
-       "from": "2026-12-14",
-       "percent": 89
-      },
-      {
-       "from": "2026-12-21",
-       "percent": 33
-      }
-     ],
-     "weakest": [
-      {
-       "id": "cy-2-2",
-       "title": "Physical Vulnerabilities and Attacks",
-       "band": "shaky",
-       "right": 3,
-       "answers": 7
-      },
-      {
-       "id": "cy-5-1",
-       "title": "Application and Data Vulnerabilities and Attacks",
-       "band": "new",
-       "right": 1,
-       "answers": 2
-      },
-      {
-       "id": "cy-5-6",
-       "title": "Detecting Attacks on Data and Applications",
-       "band": "new",
-       "right": 1,
-       "answers": 2
-      }
-     ],
-     "pace": [
-      {
-       "id": "cy",
-       "title": "Cybersecurity",
-       "seconds": 50,
-       "exam": 80
-      }
-     ]
-    },
-    {
-     "program": "bc",
-     "weeks": [
-      {
-       "from": "2026-11-02",
-       "percent": 54
-      },
-      {
-       "from": "2026-11-09",
-       "percent": 54
-      },
-      {
-       "from": "2026-11-16",
-       "percent": 61
-      },
-      {
-       "from": "2026-11-23",
-       "percent": 63
-      },
-      {
-       "from": "2026-11-30",
-       "percent": 71
-      },
-      {
-       "from": "2026-12-07",
-       "percent": 50
-      },
-      {
-       "from": "2026-12-14",
-       "percent": 69
-      },
-      {
-       "from": "2026-12-21",
-       "percent": 67
-      }
-     ],
-     "weakest": [
-      {
-       "id": "bc-u6-integral-properties",
-       "title": "Properties of definite integrals",
-       "band": "new",
-       "right": 0,
-       "answers": 2
-      },
-      {
-       "id": "bc-u5-mvt",
-       "title": "Mean Value Theorem",
-       "band": "shaky",
-       "right": 0,
-       "answers": 3
+       "answers": 3,
+       "askable": false
       },
       {
        "id": "bc-u1-limit-graph-table",
        "title": "Limits read from a graph or a table",
        "band": "shaky",
        "right": 1,
-       "answers": 6
+       "answers": 6,
+       "askable": false
+      },
+      {
+       "id": "bc-u6-sum-limit",
+       "title": "Definite integral as a limit of sums",
+       "band": "shaky",
+       "right": 1,
+       "answers": 3,
+       "askable": false
+      },
+      {
+       "id": "bc-u8-volume-revolution",
+       "title": "Volumes of revolution",
+       "band": "shaky",
+       "right": 1,
+       "answers": 3,
+       "askable": false
+      }
+     ],
+     "pace": [
+      {
+       "id": "cy",
+       "title": "Cybersecurity",
+       "answers": 26,
+       "exam": 80,
+       "seconds": 107,
+       "before": 81,
+       "slow": [
+        {
+         "id": "cy-3-2",
+         "title": "Protecting Networks: Managerial Controls and Wireless Security",
+         "seconds": 118
+        }
+       ]
+      },
+      {
+       "id": "bc",
+       "title": "Calculus BC",
+       "answers": 94,
+       "exam": 128,
+       "seconds": 93,
+       "before": 89,
+       "slow": []
+      },
+      {
+       "id": "sat-rw",
+       "title": "Reading and Writing",
+       "answers": 9,
+       "exam": 71,
+       "seconds": 95,
+       "before": 87,
+       "slow": [
+        {
+         "id": "sat-rw-c-01",
+         "title": "Words in Context",
+         "seconds": 102
+        }
+       ]
+      },
+      {
+       "id": "sat-math",
+       "title": "Math",
+       "answers": 36,
+       "exam": 95,
+       "seconds": 95,
+       "before": 75,
+       "slow": [
+        {
+         "id": "sat-m-pda-02",
+         "title": "Percentages",
+         "seconds": 127
+        },
+        {
+         "id": "sat-m-gt-04",
+         "title": "Circles",
+         "seconds": 123
+        },
+        {
+         "id": "sat-m-a-03",
+         "title": "Linear equations in two variables",
+         "seconds": 96
+        }
+       ]
+      }
+     ],
+     "mistakes": [
+      {
+       "id": "bc-u3-chain",
+       "title": "Chain rule",
+       "trap": "outer-only",
+       "words": "Leave out du/dx after the outer derivative.",
+       "times": 4,
+       "chances": 9
+      },
+      {
+       "id": "sat-rw-c-01",
+       "title": "Words in Context",
+       "trap": "comma-splice",
+       "words": "Join two sentences with a comma alone.",
+       "times": 2,
+       "chances": 7
+      }
+     ],
+     "incomplete": false
+    },
+    {
+     "program": "cy",
+     "weeks": [
+      {
+       "from": "2026-11-02",
+       "right": 4,
+       "answers": 7,
+       "percent": 57
+      },
+      {
+       "from": "2026-11-09",
+       "right": 2,
+       "answers": 4,
+       "percent": null
+      },
+      {
+       "from": "2026-11-16",
+       "right": 3,
+       "answers": 6,
+       "percent": 50
+      },
+      {
+       "from": "2026-11-23",
+       "right": 5,
+       "answers": 7,
+       "percent": 71
+      },
+      {
+       "from": "2026-11-30",
+       "right": 4,
+       "answers": 4,
+       "percent": null
+      },
+      {
+       "from": "2026-12-07",
+       "right": 6,
+       "answers": 9,
+       "percent": 67
+      },
+      {
+       "from": "2026-12-14",
+       "right": 8,
+       "answers": 9,
+       "percent": 89
+      },
+      {
+       "from": "2026-12-21",
+       "right": 1,
+       "answers": 3,
+       "percent": null
+      }
+     ],
+     "change": null,
+     "weakest": [
+      {
+       "id": "cy-2-2",
+       "title": "Physical Vulnerabilities and Attacks",
+       "band": "shaky",
+       "right": 3,
+       "answers": 7,
+       "askable": false
+      },
+      {
+       "id": "cy-3-1",
+       "title": "Network Vulnerabilities and Attacks",
+       "band": "building",
+       "right": 2,
+       "answers": 3,
+       "askable": false
+      },
+      {
+       "id": "cy-5-3",
+       "title": "Protecting Stored Data with Cryptography",
+       "band": "building",
+       "right": 2,
+       "answers": 4,
+       "askable": false
+      },
+      {
+       "id": "cy-2-1",
+       "title": "Cyber Foundations",
+       "band": "building",
+       "right": 3,
+       "answers": 6,
+       "askable": false
+      }
+     ],
+     "pace": [
+      {
+       "id": "cy",
+       "title": "Cybersecurity",
+       "answers": 26,
+       "exam": 80,
+       "seconds": 107,
+       "before": 81,
+       "slow": [
+        {
+         "id": "cy-3-2",
+         "title": "Protecting Networks: Managerial Controls and Wireless Security",
+         "seconds": 118
+        }
+       ]
+      }
+     ],
+     "mistakes": [],
+     "incomplete": false
+    },
+    {
+     "program": "bc",
+     "weeks": [
+      {
+       "from": "2026-11-02",
+       "right": 15,
+       "answers": 28,
+       "percent": 54
+      },
+      {
+       "from": "2026-11-09",
+       "right": 7,
+       "answers": 13,
+       "percent": 54
+      },
+      {
+       "from": "2026-11-16",
+       "right": 25,
+       "answers": 41,
+       "percent": 61
+      },
+      {
+       "from": "2026-11-23",
+       "right": 12,
+       "answers": 19,
+       "percent": 63
+      },
+      {
+       "from": "2026-11-30",
+       "right": 15,
+       "answers": 21,
+       "percent": 71
+      },
+      {
+       "from": "2026-12-07",
+       "right": 11,
+       "answers": 22,
+       "percent": 50
+      },
+      {
+       "from": "2026-12-14",
+       "right": 20,
+       "answers": 29,
+       "percent": 69
+      },
+      {
+       "from": "2026-12-21",
+       "right": 10,
+       "answers": 15,
+       "percent": 67
+      }
+     ],
+     "change": null,
+     "weakest": [
+      {
+       "id": "bc-u5-mvt",
+       "title": "Mean Value Theorem",
+       "band": "shaky",
+       "right": 0,
+       "answers": 3,
+       "askable": false
+      },
+      {
+       "id": "bc-u1-limit-graph-table",
+       "title": "Limits read from a graph or a table",
+       "band": "shaky",
+       "right": 1,
+       "answers": 6,
+       "askable": false
+      },
+      {
+       "id": "bc-u6-sum-limit",
+       "title": "Definite integral as a limit of sums",
+       "band": "shaky",
+       "right": 1,
+       "answers": 3,
+       "askable": false
+      },
+      {
+       "id": "bc-u8-volume-revolution",
+       "title": "Volumes of revolution",
+       "band": "shaky",
+       "right": 1,
+       "answers": 3,
+       "askable": false
       }
      ],
      "pace": [
       {
        "id": "bc",
        "title": "Calculus BC",
-       "seconds": 45,
-       "exam": 128
+       "answers": 94,
+       "exam": 128,
+       "seconds": 93,
+       "before": 89,
+       "slow": []
       }
-     ]
+     ],
+     "mistakes": null,
+     "incomplete": false
     },
     {
      "program": "sat-rw",
      "weeks": [
       {
        "from": "2026-11-02",
-       "percent": 50
+       "right": 2,
+       "answers": 4,
+       "percent": null
       },
       {
        "from": "2026-11-09",
-       "percent": 100
+       "right": 3,
+       "answers": 3,
+       "percent": null
       },
       {
        "from": "2026-11-16",
-       "percent": 0
+       "right": 0,
+       "answers": 2,
+       "percent": null
       },
       {
        "from": "2026-11-23",
-       "percent": 100
+       "right": 2,
+       "answers": 2,
+       "percent": null
       },
       {
        "from": "2026-11-30",
-       "percent": 33
+       "right": 1,
+       "answers": 3,
+       "percent": null
       },
       {
        "from": "2026-12-07",
-       "percent": 100
+       "right": 1,
+       "answers": 1,
+       "percent": null
       },
       {
        "from": "2026-12-14",
-       "percent": 100
+       "right": 3,
+       "answers": 3,
+       "percent": null
       },
       {
        "from": "2026-12-21",
-       "percent": 50
+       "right": 1,
+       "answers": 2,
+       "percent": null
       }
      ],
+     "change": null,
      "weakest": [
-      {
-       "id": "sat-rw-e-02",
-       "title": "Transitions",
-       "band": "new",
-       "right": 0,
-       "answers": 2
-      },
       {
        "id": "sat-rw-c-02",
        "title": "Text Structure and Purpose",
        "band": "shaky",
        "right": 1,
-       "answers": 4
+       "answers": 4,
+       "askable": false
       },
       {
-       "id": "sat-rw-i-01",
-       "title": "Central Ideas and Details",
-       "band": "new",
-       "right": 1,
-       "answers": 2
+       "id": "sat-rw-e-01",
+       "title": "Rhetorical Synthesis",
+       "band": "building",
+       "right": 3,
+       "answers": 6,
+       "askable": false
+      },
+      {
+       "id": "sat-rw-c-03",
+       "title": "Cross-Text Connections",
+       "band": "building",
+       "right": 2,
+       "answers": 3,
+       "askable": true
       }
      ],
      "pace": [
       {
        "id": "sat-rw",
        "title": "Reading and Writing",
-       "seconds": 44,
-       "exam": 71
+       "answers": 9,
+       "exam": 71,
+       "seconds": 95,
+       "before": 87,
+       "slow": [
+        {
+         "id": "sat-rw-c-01",
+         "title": "Words in Context",
+         "seconds": 102
+        }
+       ]
       }
-     ]
+     ],
+     "mistakes": [],
+     "incomplete": false
     },
     {
      "program": "sat-math",
      "weeks": [
       {
        "from": "2026-11-02",
+       "right": 6,
+       "answers": 7,
        "percent": 86
       },
       {
        "from": "2026-11-09",
-       "percent": 100
+       "right": 4,
+       "answers": 4,
+       "percent": null
       },
       {
        "from": "2026-11-16",
+       "right": 5,
+       "answers": 9,
        "percent": 56
       },
       {
        "from": "2026-11-23",
-       "percent": 100
+       "right": 2,
+       "answers": 2,
+       "percent": null
       },
       {
        "from": "2026-11-30",
+       "right": 6,
+       "answers": 8,
        "percent": 75
       },
       {
        "from": "2026-12-07",
+       "right": 9,
+       "answers": 12,
        "percent": 75
       },
       {
        "from": "2026-12-14",
+       "right": 6,
+       "answers": 10,
        "percent": 60
       },
       {
        "from": "2026-12-21",
+       "right": 5,
+       "answers": 6,
        "percent": 83
       }
      ],
+     "change": null,
      "weakest": [
       {
        "id": "sat-m-gt-02",
        "title": "Lines, angles, and triangles",
        "band": "shaky",
        "right": 2,
-       "answers": 6
+       "answers": 6,
+       "askable": false
       },
       {
        "id": "sat-m-pda-04",
        "title": "Two-variable data (models and scatterplots)",
        "band": "shaky",
        "right": 1,
-       "answers": 3
+       "answers": 3,
+       "askable": false
       },
       {
        "id": "sat-m-a-01",
        "title": "Linear equations in one variable",
        "band": "building",
        "right": 1,
-       "answers": 3
+       "answers": 3,
+       "askable": true
+      },
+      {
+       "id": "sat-m-pda-03",
+       "title": "One-variable data (distributions and measures of center and spread)",
+       "band": "building",
+       "right": 2,
+       "answers": 4,
+       "askable": false
       }
      ],
      "pace": [
       {
        "id": "sat-math",
        "title": "Math",
-       "seconds": 44,
-       "exam": 95
+       "answers": 36,
+       "exam": 95,
+       "seconds": 95,
+       "before": 75,
+       "slow": [
+        {
+         "id": "sat-m-pda-02",
+         "title": "Percentages",
+         "seconds": 127
+        },
+        {
+         "id": "sat-m-gt-04",
+         "title": "Circles",
+         "seconds": 123
+        },
+        {
+         "id": "sat-m-a-03",
+         "title": "Linear equations in two variables",
+         "seconds": 96
+        }
+       ]
       }
-     ]
+     ],
+     "mistakes": [],
+     "incomplete": false
+    }
+   ],
+   "days": [
+    {
+     "day": "2026-11-02",
+     "questions": 0,
+     "minutes": 0
+    },
+    {
+     "day": "2026-11-03",
+     "questions": 0,
+     "minutes": 0
+    },
+    {
+     "day": "2026-11-04",
+     "questions": 0,
+     "minutes": 0
+    },
+    {
+     "day": "2026-11-05",
+     "questions": 15,
+     "minutes": 24
+    },
+    {
+     "day": "2026-11-06",
+     "questions": 0,
+     "minutes": 0
+    },
+    {
+     "day": "2026-11-07",
+     "questions": 8,
+     "minutes": 18
+    },
+    {
+     "day": "2026-11-08",
+     "questions": 23,
+     "minutes": 35
+    },
+    {
+     "day": "2026-11-09",
+     "questions": 0,
+     "minutes": 0
+    },
+    {
+     "day": "2026-11-10",
+     "questions": 8,
+     "minutes": 11
+    },
+    {
+     "day": "2026-11-11",
+     "questions": 0,
+     "minutes": 0
+    },
+    {
+     "day": "2026-11-12",
+     "questions": 0,
+     "minutes": 0
+    },
+    {
+     "day": "2026-11-13",
+     "questions": 16,
+     "minutes": 20
+    },
+    {
+     "day": "2026-11-14",
+     "questions": 0,
+     "minutes": 0
+    },
+    {
+     "day": "2026-11-15",
+     "questions": 0,
+     "minutes": 0
+    },
+    {
+     "day": "2026-11-16",
+     "questions": 0,
+     "minutes": 0
+    },
+    {
+     "day": "2026-11-17",
+     "questions": 0,
+     "minutes": 0
+    },
+    {
+     "day": "2026-11-18",
+     "questions": 16,
+     "minutes": 23
+    },
+    {
+     "day": "2026-11-19",
+     "questions": 8,
+     "minutes": 19
+    },
+    {
+     "day": "2026-11-20",
+     "questions": 16,
+     "minutes": 20
+    },
+    {
+     "day": "2026-11-21",
+     "questions": 16,
+     "minutes": 21
+    },
+    {
+     "day": "2026-11-22",
+     "questions": 8,
+     "minutes": 9
+    },
+    {
+     "day": "2026-11-23",
+     "questions": 0,
+     "minutes": 0
+    },
+    {
+     "day": "2026-11-24",
+     "questions": 0,
+     "minutes": 0
+    },
+    {
+     "day": "2026-11-25",
+     "questions": 8,
+     "minutes": 9
+    },
+    {
+     "day": "2026-11-26",
+     "questions": 0,
+     "minutes": 0
+    },
+    {
+     "day": "2026-11-27",
+     "questions": 16,
+     "minutes": 26
+    },
+    {
+     "day": "2026-11-28",
+     "questions": 0,
+     "minutes": 0
+    },
+    {
+     "day": "2026-11-29",
+     "questions": 8,
+     "minutes": 16
+    },
+    {
+     "day": "2026-11-30",
+     "questions": 8,
+     "minutes": 10
+    },
+    {
+     "day": "2026-12-01",
+     "questions": 8,
+     "minutes": 12
+    },
+    {
+     "day": "2026-12-02",
+     "questions": 8,
+     "minutes": 15
+    },
+    {
+     "day": "2026-12-03",
+     "questions": 0,
+     "minutes": 0
+    },
+    {
+     "day": "2026-12-04",
+     "questions": 8,
+     "minutes": 11
+    },
+    {
+     "day": "2026-12-05",
+     "questions": 0,
+     "minutes": 0
+    },
+    {
+     "day": "2026-12-06",
+     "questions": 8,
+     "minutes": 11
+    },
+    {
+     "day": "2026-12-07",
+     "questions": 8,
+     "minutes": 12
+    },
+    {
+     "day": "2026-12-08",
+     "questions": 0,
+     "minutes": 0
+    },
+    {
+     "day": "2026-12-09",
+     "questions": 8,
+     "minutes": 14
+    },
+    {
+     "day": "2026-12-10",
+     "questions": 8,
+     "minutes": 12
+    },
+    {
+     "day": "2026-12-11",
+     "questions": 8,
+     "minutes": 16
+    },
+    {
+     "day": "2026-12-12",
+     "questions": 16,
+     "minutes": 25
+    },
+    {
+     "day": "2026-12-13",
+     "questions": 0,
+     "minutes": 0
+    },
+    {
+     "day": "2026-12-14",
+     "questions": 8,
+     "minutes": 16
+    },
+    {
+     "day": "2026-12-15",
+     "questions": 8,
+     "minutes": 12
+    },
+    {
+     "day": "2026-12-16",
+     "questions": 24,
+     "minutes": 34
+    },
+    {
+     "day": "2026-12-17",
+     "questions": 0,
+     "minutes": 0
+    },
+    {
+     "day": "2026-12-18",
+     "questions": 8,
+     "minutes": 12
+    },
+    {
+     "day": "2026-12-19",
+     "questions": 8,
+     "minutes": 14
+    },
+    {
+     "day": "2026-12-20",
+     "questions": 0,
+     "minutes": 0
+    },
+    {
+     "day": "2026-12-21",
+     "questions": 0,
+     "minutes": 0
+    },
+    {
+     "day": "2026-12-22",
+     "questions": 0,
+     "minutes": 0
+    },
+    {
+     "day": "2026-12-23",
+     "questions": 8,
+     "minutes": 10
+    },
+    {
+     "day": "2026-12-24",
+     "questions": 7,
+     "minutes": 10
+    },
+    {
+     "day": "2026-12-25",
+     "questions": 16,
+     "minutes": 25
     }
    ]
   },

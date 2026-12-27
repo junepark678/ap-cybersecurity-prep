@@ -11,7 +11,8 @@ import { foldLearner } from '../../trainer/model';
 import type { TrainerIndex } from '../../trainer/types';
 import { CONTRACT_VERSION, FLAG_REASONS, LENGTHS, PAGES, PARTS, readIntent, type Intent, type Signal, type Snapshot } from './contract';
 import { minutesOf } from './host';
-import { onboardingPart, practicePart, progressPart, questionPart, settingsPart, skillPart, skillsPart, type Learner } from './parts';
+import { onboardingPart, practicePart, questionPart, settingsPart, skillPart, skillsPart, type Learner } from './parts';
+import { progressPart, recentHistory, type Found } from './progress';
 
 const fixture = (name: string) => resolve(import.meta.dirname, 'fixtures', name);
 const read = (name: string): unknown => JSON.parse(readFileSync(fixture(name), 'utf8'));
@@ -27,9 +28,20 @@ afterAll(() => { if (zone === undefined) delete process.env.TZ; else process.env
 
 /** Nobody's progress: answers from a seed, over two months. */
 function learner(): Learner {
-  const lines = syntheticLog(index, { answers: 400, days: 60, seed: 706 });
+  // Slow enough that some skills take longer than the exam gives.
+  const lines = syntheticLog(index, { answers: 400, days: 60, seed: 706 })
+    .map(line => line.type === 'answer' ? { ...line, raw: line.raw.replace(/"ms":(\d+)/, (_, ms: string) => `"ms":${2 * Number(ms)}`) } : line);
   return { index, state: foldLearner(lines, index), lines, now: NOW };
 }
+
+/** Mistakes in the words of the bank's own sheets. The learner's answers are to invented questions, which have none. */
+const mistakes: Found = {
+  failed: false,
+  traps: [
+    { skill: 'bc-u3-chain', trap: 'outer-only', words: String.raw`Leave out \(\frac{du}{dx}\) after the outer derivative.`, fell: 4, chances: 9, last: NOW },
+    { skill: 'sat-rw-c-01', trap: 'comma-splice', words: 'Join two sentences with a comma alone.', fell: 2, chances: 7, last: NOW },
+  ],
+};
 
 function snapshot(): Snapshot {
   const known = learner(), { state } = known;
@@ -43,7 +55,7 @@ function snapshot(): Snapshot {
       question: questionPart(known, { pick: { item: item.id, rev: 1, skill: met, why: 'weak' }, canPass: true, canFlag: true, unsaved: false }),
       skills: skillsPart(known, { program: null, skills: [met] }),
       skill: skillPart(known, met),
-      progress: progressPart(known),
+      progress: progressPart(known, recentHistory(known), program => program === null ? mistakes : program === 'bc' ? null : { traps: [], failed: false }),
       settings: settingsPart(known, null, '0.1.0'),
       onboarding: onboardingPart(known),
       document: { serial: 4 },

@@ -3,19 +3,19 @@
 // calls them and sends what changed.
 import { programNames } from '../../text/trainer';
 import {
-  choosable, chosenSkills, hasQuestions, inSeconds, isoDay, middleOf, midnight, outlook, placementLength, readHistory, shiftDay, TEST_SECONDS,
+  choosable, chosenSkills, hasQuestions, midnight, outlook, placementLength, readHistory, shiftDay,
   type Choice, type SyncView,
 } from '../../screens/trainer';
 import { programsWithQuestions } from '../../trainer/picker';
 import type { AnswerEvent, LearnerState, Line, Pick, Program, TrainerIndex } from '../../trainer/types';
 import type {
-  Length, OnboardingPart, PracticePart, ProgramRef, ProgressPart, ProgressView, QuestionPart, SettingsPart, SkillPart, SkillRef, SkillsPart
+  Length, OnboardingPart, PracticePart, ProgramRef, QuestionPart, SettingsPart, SkillPart, SkillRef, SkillsPart
 } from './contract';
 
 /** The learner as the parts read them: the questions, the log's lines folded, and the time. */
 export interface Learner { index: TrainerIndex; state: LearnerState; lines: readonly Line[]; now: number }
 
-const programRef = (id: Program): ProgramRef => ({ id, title: programNames[id] });
+export const programRef = (id: Program): ProgramRef => ({ id, title: programNames[id] });
 /** The programs that have questions and are switched on. */
 export const programsInUse = ({ index, state }: Learner): Program[] => programsWithQuestions(index).filter(id => state.prefs.programs[id].on);
 
@@ -23,9 +23,9 @@ export function skillRef({ index, state }: Learner, id: string): SkillRef {
   return { id, title: index.skills.find(skill => skill.id === id)?.title ?? id, band: state.skills.get(id)?.band ?? 'new' };
 }
 
-const WEEK_DAYS = 7;
+export const WEEK_DAYS = 7;
 /** The Monday of the week of `t`, at midnight. */
-const monday = (t: number): number => shiftDay(midnight(t), -((new Date(t).getDay() + 6) % WEEK_DAYS));
+export const monday = (t: number): number => shiftDay(midnight(t), -((new Date(t).getDay() + 6) % WEEK_DAYS));
 
 /** The answers of every device, each with its time and whether it was right. */
 function answersOf(lines: readonly Line[], from: number): { t: number; ok: boolean }[] {
@@ -83,33 +83,6 @@ export function skillPart(learner: Learner, id: string): SkillPart | null {
     last: counted.slice(-LAST).map(({ ok }) => ok), dueAt: known.dueAt,
     sheet: index.sheets.some(sheet => sheet.skill === id), askable: hasQuestions(index, state, id),
   };
-}
-
-const WEEKS = 8, WEAKEST = 3;
-
-export function progressPart(learner: Learner): ProgressPart {
-  const { index, state, lines, now } = learner, used = programsInUse(learner);
-  const from = shiftDay(monday(now), -WEEK_DAYS * (WEEKS - 1));
-  const programOf = new Map(index.skills.map(({ id, program }) => [id, program]));
-  const answers = readHistory(lines, index, '', from).answers.filter(({ answer, counts, first }) => answer && counts && first);
-  const view = (program: Program | null): ProgressView => {
-    const inside = (skill: string) => program ? programOf.get(skill) === program : used.includes(programOf.get(skill)!);
-    const mine = answers.filter(({ skill }) => inside(skill));
-    return {
-      program,
-      weeks: Array.from({ length: WEEKS }, (_, week) => {
-        const start = shiftDay(from, WEEK_DAYS * week), end = shiftDay(start, WEEK_DAYS), asked = mine.filter(({ t }) => t >= start && t < end);
-        return { from: isoDay(start), percent: asked.length ? Math.round(100 * asked.filter(({ ok }) => ok).length / asked.length) : null };
-      }),
-      weakest: [...state.skills.values()].filter(({ skill, n }) => n > 0 && inside(skill)).sort((a, b) => a.strength - b.strength).slice(0, WEAKEST)
-        .map(({ skill, n, misses }) => ({ ...skillRef(learner, skill), right: n - misses, answers: n })),
-      pace: (program ? [program] : used).flatMap(id => {
-        const { ms } = middleOf(mine.filter(({ skill }) => programOf.get(skill) === id));
-        return ms === null ? [] : [{ ...programRef(id), seconds: inSeconds(ms), exam: TEST_SECONDS[id] }];
-      }),
-    };
-  };
-  return { programs: used.map(programRef), views: [view(null), ...used.map(view)] };
 }
 
 export function settingsPart({ index, state }: Learner, sync: SyncView | null, version: string): SettingsPart {
