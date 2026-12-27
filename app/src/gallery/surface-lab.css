@@ -1,0 +1,23 @@
+/* The surface lab's own layout (development only). The graph inside it uses only its own styles. */
+@layer screens {
+  .SurfaceLab { box-sizing: border-box; display: flex; flex-direction: column; gap: 12px; min-height: 100vh; padding: 12px; color: var(--colour-ink); background: var(--colour-page); }
+  .SurfaceLab--dark { --colour-page: #1b1b1b; --colour-ink: #f1f1f1; --colour-divider: #5c5c5c; --colour-chip: #2c2c2c; --colour-choice-border: #a0a0a0; --colour-focus: #b4b8ff; color-scheme: dark; }
+  /* The phone's look: its own page and ink, and type a size larger. The real app takes these from the device. */
+  .SurfaceLab--phone { --colour-page: #fbf9f4; --colour-ink: #1c1c18; --colour-focus: #5a6400; }
+  .SurfaceLab--phone.SurfaceLab--dark { --colour-page: #141410; --colour-ink: #e6e3d9; --colour-focus: #c3cf5c; }
+  .SurfaceLab__bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; font-size: 13px; }
+  .SurfaceLab__bar label { display: inline-flex; align-items: center; gap: 6px; }
+  .SurfaceLab__select, .SurfaceLab__button { height: 32px; padding: 0 10px; border: 1px solid var(--colour-choice-border); border-radius: 6px; color: inherit; background: var(--colour-page); font: inherit; }
+  .SurfaceLab__body { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 12px; min-width: 0; }
+  .SurfaceLab__rows { display: flex; flex-direction: column; gap: 6px; width: 280px; max-width: 100%; margin: 0; padding: 0; list-style: none; }
+  .SurfaceLab__row { display: grid; grid-template-columns: 28px minmax(0, 1fr); align-items: center; gap: 6px; }
+  .SurfaceLab__dot { width: 22px; height: 22px; padding: 0; border: 2px solid var(--dot); border-radius: 50%; background: var(--dot); }
+  .SurfaceLab__dot[aria-pressed="false"] { background: none; }
+  .SurfaceLab__input { min-width: 0; height: 34px; padding: 0 8px; border: 1px solid var(--colour-divider); border-radius: 6px; color: inherit; background: var(--colour-page); font: 14px var(--font-code); }
+  .SurfaceLab__row--chosen .SurfaceLab__input { border-color: var(--colour-ink); }
+  .SurfaceLab__slider { grid-column: 2; }
+  .SurfaceLab__box { box-sizing: border-box; min-width: 160px; min-height: 120px; border: 1px solid var(--colour-divider); }
+  .SurfaceLab__box--free { flex: 1 1 320px; height: 70vh; overflow: hidden; resize: both; }
+  .SurfaceLab--phone .GraphSurface { font-size: 13px; }
+  .SurfaceLab__state { margin: 0; font: 12px var(--font-code); overflow-wrap: anywhere; }
+}

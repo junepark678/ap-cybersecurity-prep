@@ -17,7 +17,9 @@ export const CURVE_COUNT = 6;
 
 export interface CurveLook { readonly colour: string; readonly dash: readonly number[] }
 
+/** The colour and the line style of a curve. Past the sixth the colours come again, each with the next line style, so that no two of thirty-six look alike. */
 export function curveLook(colour: CurveColour, theme: GraphTheme): CurveLook {
-  const index = ((Math.trunc(colour) % CURVE_COUNT) + CURVE_COUNT) % CURVE_COUNT;
-  return { colour: CURVE_COLOURS[theme][index]!, dash: CURVE_DASHES[index]! };
+  const whole = Math.max(0, Math.trunc(colour));
+  const index = whole % CURVE_COUNT;
+  return { colour: CURVE_COLOURS[theme][index]!, dash: CURVE_DASHES[(index + Math.floor(whole / CURVE_COUNT)) % CURVE_COUNT]! };
 }

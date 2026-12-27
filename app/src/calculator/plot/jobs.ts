@@ -37,12 +37,14 @@ export interface PlotEntry {
  * leave a plain one at the end with nothing (`x^2-3` after `sin(100x)`). A function that needs more than its grant is drawn
  * as far as it goes and says so; one whose samples alone do not fit is reported as too expensive.
  */
-export function* plotJob(functions: readonly CompiledFunction[], spec: SampleSpec): Generator<void, PlotEntry[]> {
+export function* plotJob(functions: readonly CompiledFunction[], spec: SampleSpec, each?: (entry: PlotEntry) => void): Generator<void, PlotEntry[]> {
   const entries: PlotEntry[] = [];
+  // `each` hears of every row as it is ready (#716), before the job ends.
+  const add = (entry: PlotEntry): void => { entries.push(entry); each?.(entry); };
   let left = LIMITS.plotJobSteps;
   let toDraw = functions.filter(fn => fn.ok || fn.relation || fn.path || fn.sequence).length;
   const failed = (fn: CompiledFunction, failure: Failure): void => {
-    entries.push({ id: fn.id, label: fn.label, text: fn.text, curve: null, relation: null, failure, reason: 'failure' });
+    add({ id: fn.id, label: fn.label, text: fn.text, curve: null, relation: null, failure, reason: 'failure' });
   };
   const tooLong = (fn: CompiledFunction): Failure => ({ code: 'budgetExceeded', span: { start: 0, end: fn.text.length }, message: 'The calculation is too long to finish.' });
   for (const fn of functions) {
@@ -51,7 +53,7 @@ export function* plotJob(functions: readonly CompiledFunction[], spec: SampleSpe
     const sequence = fn.ok ? null : fn.sequence;
     if (!fn.ok && !relation && !path && !sequence) {
       const reason = fn.reason === 'relation' || fn.reason === 'path' || fn.reason === 'sequence' ? 'failure' : fn.reason;
-      entries.push({ id: fn.id, label: fn.label, text: fn.text, curve: null, relation: null, failure: fn.failure, reason });
+      add({ id: fn.id, label: fn.label, text: fn.text, curve: null, relation: null, failure: fn.failure, reason });
       continue;
     }
     const share = Math.min(LIMITS.plotFunctionSteps, Math.floor(left / toDraw));
@@ -64,20 +66,20 @@ export function* plotJob(functions: readonly CompiledFunction[], spec: SampleSpe
       // A parametric or polar path (#363): sampled in its parameter, from the same shared steps as a function.
       const shape = yield* samplePath(path, spec, allowance);
       left -= share - allowance.remaining;
-      entries.push({ id: fn.id, label: fn.label, text: fn.text, curve: null, relation: null, path: shape.failure ? null : shape, failure: shape.failure, reason: shape.failure ? 'failure' : 'plotted' });
+      add({ id: fn.id, label: fn.label, text: fn.text, curve: null, relation: null, path: shape.failure ? null : shape, failure: shape.failure, reason: shape.failure ? 'failure' : 'plotted' });
       continue;
     }
     if (sequence) {
       const shape = yield* sampleSequence(sequence, allowance);
       left -= share - allowance.remaining;
-      entries.push({ id: fn.id, label: fn.label, text: fn.text, curve: null, relation: null, sequence: shape.failure ? null : shape, failure: shape.failure, reason: shape.failure ? 'failure' : 'plotted' });
+      add({ id: fn.id, label: fn.label, text: fn.text, curve: null, relation: null, sequence: shape.failure ? null : shape, failure: shape.failure, reason: shape.failure ? 'failure' : 'plotted' });
       continue;
     }
     if (relation) {
       // A relation that is not a function of x (#376): along y (form x), or on a grid (implicit).
       const shape = relation.form === 'x' ? yield* sampleRelationX(relation, spec, spec.height, allowance) : yield* sampleImplicit(relation, spec, allowance);
       left -= share - allowance.remaining;
-      entries.push({ id: fn.id, label: fn.label, text: fn.text, curve: null, relation: shape.failure ? null : shape, failure: shape.failure, reason: shape.failure ? 'failure' : 'plotted' });
+      add({ id: fn.id, label: fn.label, text: fn.text, curve: null, relation: shape.failure ? null : shape, failure: shape.failure, reason: shape.failure ? 'failure' : 'plotted' });
       continue;
     }
     if (!fn.ok) continue;
@@ -86,7 +88,7 @@ export function* plotJob(functions: readonly CompiledFunction[], spec: SampleSpe
     const shape = fn.region && !curve.failure ? fromCurveY(curve, fn.region, spec.view) : null;
     // The ends of a piecewise function's pieces are found after the curve, from the steps the curve left (#363).
     const marks = fn.marks && !curve.failure ? yield* fn.marks({ remaining: Math.max(allowance.remaining, 2_000) }) : null;
-    entries.push({ id: fn.id, label: fn.label, text: fn.text, curve: curve.failure ? null : curve, relation: shape, marks, failure: curve.failure, reason: curve.failure ? 'failure' : 'plotted' });
+    add({ id: fn.id, label: fn.label, text: fn.text, curve: curve.failure ? null : curve, relation: shape, marks, failure: curve.failure, reason: curve.failure ? 'failure' : 'plotted' });
   }
   return entries;
 }

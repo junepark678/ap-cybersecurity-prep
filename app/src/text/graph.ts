@@ -3,6 +3,16 @@
  * and this panel never edit the same catalogue. Placeholders are `{name}`; `graphLine` fills them.
  */
 export const graphText = {
+  // The graph that moves under the hand (#716). Shown: only the two lines for a row that has nothing to draw.
+  surfaceHome: 'Home',
+  surfaceLabel: 'Graph of {rows}. x from {xMin} to {xMax}, y from {yMin} to {yMax}.',
+  surfaceLabelEmpty: 'Empty graph. x from {xMin} to {xMax}, y from {yMin} to {yMax}.',
+  surfaceView: 'x from {xMin} to {xMax}, y from {yMin} to {yMax}.',
+  surfacePoint: '{what}: ({x}, {y})',
+  surfacePlace: '{row}: ({x}, {y})',
+  surfaceNoPoints: 'No points here.',
+  surfaceTooFine: 'Zoom in to draw this',
+  surfaceTooLong: 'Too long to draw',
   title: 'Graph',
   legend: 'Functions',
   noFunctions: 'Enter a function of x, such as f(x)=x^2-3, to graph it.',

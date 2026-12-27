@@ -95,6 +95,11 @@ export async function buildApp({ release, loadExams, extraFixturePlans = [], com
     if (policy(graphHtml) !== policy(indexHtml)) throw new Error('gallery-graph.html must carry the same Content-Security-Policy meta as index.html');
     await writeFile(resolve(dist, 'gallery-graph.html'), graphHtml);
     await bundle('src/gallery/graph-lab.tsx', 'gallery-graph.js');
+    // The surface lab (#716): the new graph alone, at any size and in both looks, for the browser tests and for showing it.
+    const surfaceHtml = await readFile('gallery-surface.html', 'utf8');
+    if (policy(surfaceHtml) !== policy(indexHtml)) throw new Error('gallery-surface.html must carry the same Content-Security-Policy meta as index.html');
+    await writeFile(resolve(dist, 'gallery-surface.html'), surfaceHtml);
+    await bundle('src/gallery/surface-lab.tsx', 'gallery-surface.js');
 
 
     // The formula lab (#342): the synthetic formula exam, as compiled into e2e/fixtures/plans/fx-math by
