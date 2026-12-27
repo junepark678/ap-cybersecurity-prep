@@ -206,10 +206,12 @@ Earlier runs, with older builds and an older script, on 2026-12-25 and 2026-12-2
 Needs `node`, `podman`, Syncthing 2.x, `sha256sum`, `flock`, `timeout`, the Android SDK, the desktop smoke kit and image that `tools/desktop-linux.sh` builds, `app/node_modules` (`pnpm install --frozen-lockfile`), and a running `apcy_` emulator on which `su 0` works (an image without Google Play).
 
 ```bash
-ANDROID_SERIAL=emulator-5554 tools/trainer-sync-proof.sh BUILDS SYNCTHING_APK [STEP...]
+ANDROID_SERIAL=emulator-5554 tools/trainer-sync-proof.sh --syncthing SYNCTHING_APK APK APPIMAGE BANK [STEP...]
 ```
 
-`BUILDS` holds `app-x86_64-dev.apk` (`tools/android.sh dev`; a release build under that name works too), `Practice_Exam-dev-x86_64.AppImage` (`tools/desktop-linux.sh`) and, for the release timing, one signed `trainer-*-x86_64.apk` (the release build of `tools/android.sh`). Without a step name all steps run, in about an hour. Each step starts from new installations and an empty folder, so any one can run alone. `APCY_SYNC_WORK` sets where the logs, screenshots and `report.json` go. Before timing, the script waits until the one-minute load is 15 or less.
+`APK` and `APPIMAGE` are the two builds, development ones (`tools/android.sh dev`, `tools/desktop-linux.sh`) or, with `--release`, the signed release; `BANK` is the folder of the compiled questions they hold. Since #713 the script drives the native pages of the phone app by touch. The runs above were made before that, with the app that was all web pages.
+
+Without `--syncthing` no Syncthing takes part: the script itself copies what changed between a plain folder on each side, and the steps that are about Syncthing (`kill-syncthing`, `reboot`, `copy`, `conflict`, `saf-time`) are left out. Without a step name all others run. Each step starts from new installations and an empty folder, so any one can run alone. `APCY_SYNC_WORK` sets where the logs, screenshots and `report.json` go. Before timing, the script waits until the one-minute load is 15 or less.
 
 The run holds the emulator lock. Do not start the emulator from a shell that holds it: the emulator would keep it. At the end the run removes the app, Syncthing-Fork and the folder from the emulator, stops its nodes and containers, sets the clock back and deletes its scratch directory. It does not use the user's own Syncthing or profile.
 

@@ -170,11 +170,11 @@ step_install() {
   sign_and_install "$CACHE/out/app-$arch-release-unsigned.apk" "$CACHE/out/app-$arch-debug-signed.apk"
 }
 
-# Waits for TEXT on screen, the web page's text included.
+# Waits for text on screen that matches PATTERN, the document's text included.
 wait_for() {
   local i
   for i in $(seq 30); do
-    if adb exec-out uiautomator dump /dev/tty 2>/dev/null | grep -qF "$1"; then return 0; fi
+    if adb exec-out uiautomator dump /dev/tty 2>/dev/null | grep -qE "$1"; then return 0; fi
     sleep 1
   done
   echo "did not appear on screen: $1" >&2
@@ -183,7 +183,8 @@ wait_for() {
 
 start_app() {
   adb shell am start -W -n "$PACKAGE/.MainActivity"
-  wait_for "Start 5 minutes"
+  # The first run, or the first tab of a learner who has begun.
+  wait_for "What are you studying for|text=\"Practice\""
 }
 
 step_smoke() {
