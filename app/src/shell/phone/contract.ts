@@ -139,7 +139,8 @@ export interface ProgressView {
   weakest: (SkillRef & { right: number; answers: number; askable: boolean })[] | null;
   /**
    * The middle time of a question by program, in seconds: now, in the days before, and as the exam gives. Null under
-   * `enough` answers. `slow`: the skills that take longest over what the exam gives.
+   * `enough` answers. While the later days have too few, `seconds` is of them and the days before together, and
+   * `before` is null. `slow`: the skills that take longest over what the exam gives.
    */
   pace: (ProgramRef & { seconds: number | null; answers: number; before: number | null; exam: number; slow: { id: string; title: string; seconds: number }[] })[];
   /** The mistakes made more than once, the most often first. `words` is the trap's name on the sheet of its skill. Null while they are looked for. */

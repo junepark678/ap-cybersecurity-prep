@@ -39,6 +39,7 @@ export interface Numbers {
   /** Answers of the later period to questions that were seen before. */
   again: number;
   change: Change;
+  /** The middle time of each program. With too few answers in the later period `now` is of both periods, and `before` is empty. */
   times: ({ program: Program } & Pair<Middle>)[];
   /** Skills that take longer than the test gives, the furthest over it first. */
   slow: { skill: string; ms: number; total: number; seconds: number }[];
@@ -146,6 +147,12 @@ export function numbersOf(history: History, index: TrainerIndex, inside: (skill:
     for (const answer of fresh) { const name = key(answer), held = groups.get(name); if (held) held.push(answer); else groups.set(name, [answer]); }
     return groups;
   };
+  // While the later period has too few answers to tell a time, as on a new day, it is told from both: the days before
+  // are shown, and not set against themselves.
+  const timesOf = (answers: readonly Answered[]): Pair<Middle> => {
+    const halves = both(split(answers), middleOf);
+    return halves.now.ms === null ? { now: middleOf(answers), before: { ms: null, total: 0 } } : halves;
+  };
   const byLevel = of(({ d }) => d), byProgram = of(({ skill }) => programs.get(skill)!), bySkill = of(({ skill }) => skill);
   const asked = new Set(counted.filter(({ t }) => t >= start).map(({ skill }) => skill));
   const skills = index.skills.filter(({ id }) => asked.has(id)).map(({ id: skill }): SkillNumbers => {
@@ -159,7 +166,7 @@ export function numbersOf(history: History, index: TrainerIndex, inside: (skill:
     total: both(halves, countOf),
     again: counted.filter(({ first, t }) => !first && t >= periods.now).length,
     change: changeOf(halves, programs),
-    times: [...new Set(index.skills.map(({ program }) => program))].filter(program => byProgram.has(program)).map(program => ({ program, ...both(split(byProgram.get(program)!), middleOf) })),
+    times: [...new Set(index.skills.map(({ program }) => program))].filter(program => byProgram.has(program)).map(program => ({ program, ...timesOf(byProgram.get(program)!) })),
     slow: skills.flatMap(({ skill, time: { ms, total } }) => {
       const seconds = TEST_SECONDS[programs.get(skill)!];
       // By the whole seconds that the page shows: 71.4 against 71 would read "71 seconds, not 71".
