@@ -205,3 +205,40 @@ page covers the document, the document is not in it.
 After adding a Gradle dependency, follow the header of `tools/android.sh`: the
 checksums and the lists of what ships are committed, and the build stops when
 they do not match.
+
+## Settings and sync (#710)
+
+Settings is one list (`settings/SettingsPage.kt`) with pages under it: `Place.Sync`, `Place.Packs`, `Place.Stars`,
+`Place.Flags`, `Place.Reset`, `Place.Licences`, and `Place.Read(what, title)`, a document for reading matter. The
+engine's side is `app/src/shell/phone/settings.tsx`.
+
+- **One part for all of them.** `settings` is sent while the learner is on any of these pages (`SETTINGS_PAGES`). The
+  lists of one page come only on that page: `starred` (Stars), `flagged` (Flags), `reset` (Reset), `licences`
+  (Licences).
+- **Sync.** `settings.sync` is what `messages()` of `screens/trainer/sync/` decided, as keys: `lines` holds one
+  `SyncLine` per thing it says, in its order, and `SyncPage.kt` words each. The phone decides nothing: which lines
+  there are, which need attention and which button goes with a fault are the engine's. `sync` sends an act (`choose`,
+  `accept`, `stop`, `write`, `retry`), `rename` the device's name.
+- **Reading matter.** `shell.nav.go(Place.Read("sync", title))` shows the steps of the set-up; `Place.Read(id, name)`
+  with a licence's id shows its text. The page sends `read` and the engine draws `.PhoneRead` in `draw`.
+- **Placement.** `Intent.Placement(program)` starts it, and the caller goes to `Place.Question`. It runs as a set, so
+  the Question page drives it also when Next up is chosen (`placing` in `host.tsx`), and `leave` comes when it is
+  saved.
+- **Theme.** `ui/Appearance.kt` keeps the mode (system, light, dark) and whether the wallpaper's colours are used, on
+  the device, and is read before the first frame. `shell.dark` and the document follow it.
+- **The reminder.** `settings/ReminderSlot.kt` is the row of the daily reminder, empty, for #711.
+
+Other intents of these pages: `star`, `unflag`, `reset`; `program` and `exam` are the ones from before.
+
+Every state of these pages is in `fixtures/settings.json`, which `settings.test.ts` makes from the made-up sync views
+in `app/src/testing/phone-settings.ts` (`UPDATE_FIXTURES=1` writes it again) and `SettingsTest.kt` reads strictly. A
+debug build shows one of them by name:
+
+```sh
+adb shell am start -n dev.apcyprep.practice/.MainActivity --ez fixture true --es settings sync-review-holds
+```
+
+`sync-…` opens Sync, `packs…`, `stars…`, `flags…`, `reset…` and `licences…` their page, any other name Settings.
+
+Their intents against the real engine, in a browser: `app/e2e/trainer-phone-settings.spec.ts` (run as
+`trainer-phone.spec.ts` above). It has copies of that spec's few helpers, since one spec may not import another.

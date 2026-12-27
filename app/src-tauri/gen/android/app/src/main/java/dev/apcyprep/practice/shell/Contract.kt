@@ -1,5 +1,10 @@
+@file:OptIn(ExperimentalSerializationApi::class)
+
 package dev.apcyprep.practice.shell
 
+import kotlinx.serialization.EncodeDefault
+import kotlinx.serialization.EncodeDefault.Mode.NEVER
+import kotlinx.serialization.ExperimentalSerializationApi
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.Json
@@ -112,13 +117,91 @@ data class ProgressPart(val programs: List<ProgramRef>, val views: List<View>) {
   data class Pace(val id: String, val title: String, val seconds: Int, val exam: Int?)
 }
 
+// Settings (#710). Its lists come only while the page that shows them is open.
+
+// A field that the engine leaves out where it has nothing to say is not written either: `@EncodeDefault(NEVER)`.
+
 @Serializable
-data class SettingsPart(val programs: List<Program>, val sync: Sync, val version: String) {
+data class SyncLine(
+  val state: String,
+  val attention: Boolean,
+  @EncodeDefault(NEVER) val act: String? = null,
+  @EncodeDefault(NEVER) val name: String? = null,
+  @EncodeDefault(NEVER) val count: Int? = null,
+  @EncodeDefault(NEVER) val at: Long? = null,
+  @EncodeDefault(NEVER) val cause: String? = null,
+)
+
+@Serializable
+data class SyncDevice(val name: String?, val own: Boolean, val lastAnswer: Long?, @EncodeDefault(NEVER) val answers: Int? = null)
+
+@Serializable
+data class SyncPart(
+  val state: String,
+  val at: Long?,
+  val lines: List<SyncLine>,
+  val busy: String?,
+  val failed: String?,
+  val review: Review?,
+  val label: String?,
+  val answers: Int,
+  val devices: List<SyncDevice>,
+  val wrote: Boolean?,
+) {
+  @Serializable
+  data class Review(val kind: String, val label: String?, val instead: String?, val devices: List<SyncDevice>)
+}
+
+@Serializable
+data class PackRow(val name: String, val questions: Int?, val refused: String?, val reason: String?, val arriving: Boolean)
+
+@Serializable
+data class SettingsPart(
+  val programs: List<Program>,
+  val today: String,
+  val placement: List<Placement>,
+  val sync: SyncPart,
+  val packs: List<PackRow>,
+  val stars: Int,
+  val flags: Int,
+  val version: String,
+  @EncodeDefault(NEVER) val starred: List<Unit>? = null,
+  @EncodeDefault(NEVER) val flagged: List<Flagged>? = null,
+  @EncodeDefault(NEVER) val reset: Reset? = null,
+  @EncodeDefault(NEVER) val licences: Licences? = null,
+) {
   @Serializable
   data class Program(val id: String, val title: String, val on: Boolean, val exam: String?)
 
   @Serializable
-  data class Sync(val state: String, val at: Long?)
+  data class Placement(val id: String, val title: String, val questions: Int, val done: Int?)
+
+  @Serializable
+  data class Unit(val id: String, val title: String, val program: ProgramRef, val skills: List<Star>)
+
+  @Serializable
+  data class Star(val id: String, val title: String, val on: Boolean)
+
+  @Serializable
+  data class Flagged(val item: String, val skill: String, val reason: String, val at: Long)
+
+  @Serializable
+  data class Reset(val all: Standing, val skills: List<Skill>)
+
+  @Serializable
+  data class Standing(val answers: Int, val mocks: Int)
+
+  @Serializable
+  data class Skill(val id: String, val title: String, val program: ProgramRef, val answers: Int, val mocks: Int)
+
+  @Serializable
+  data class Licences(val failed: Boolean, val groups: List<LicenceGroup>)
+
+  @Serializable
+  data class LicenceGroup(val id: String, val packages: List<Licence>)
+
+  @Serializable
+  data class Licence(val key: String, val name: String, val version: String, val licence: String)
 }
 
 @Serializable
@@ -212,4 +295,38 @@ sealed interface Intent {
 
   @Serializable
   data class ExamDate(val program: String, val date: String)
+
+  /** Find my level: the placement of a program, begun or gone on with. */
+  @Serializable
+  @SerialName("placement")
+  data class Placement(val program: String) : Intent
+
+  // Settings (#710).
+
+  /** The sync folder: `choose`, `accept`, `stop`, `write`, `retry`. */
+  @Serializable
+  @SerialName("sync")
+  data class Sync(val act: String) : Intent
+
+  @Serializable
+  @SerialName("rename")
+  data class Rename(val name: String) : Intent
+
+  @Serializable
+  @SerialName("star")
+  data class Star(val skill: String, val on: Boolean) : Intent
+
+  @Serializable
+  @SerialName("unflag")
+  data class Unflag(val item: String) : Intent
+
+  /** `all`, or the id of one skill. */
+  @Serializable
+  @SerialName("reset")
+  data class Reset(val scope: String) : Intent
+
+  /** What the `read` page shows: `sync`, or the key of a licence. `licences` reads their list again. */
+  @Serializable
+  @SerialName("read")
+  data class Read(val what: String) : Intent
 }

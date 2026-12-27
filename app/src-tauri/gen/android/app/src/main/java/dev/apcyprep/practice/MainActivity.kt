@@ -1,5 +1,6 @@
 package dev.apcyprep.practice
 
+import android.content.Context
 import android.content.res.Configuration
 import android.graphics.Color
 import android.os.Build
@@ -22,13 +23,22 @@ import dev.apcyprep.practice.onboarding.OnboardingPage
 import dev.apcyprep.practice.practice.PracticePage
 import dev.apcyprep.practice.progress.ProgressPage
 import dev.apcyprep.practice.question.QuestionPage
+import dev.apcyprep.practice.settings.FlagsPage
+import dev.apcyprep.practice.settings.LicencesPage
+import dev.apcyprep.practice.settings.PacksPage
+import dev.apcyprep.practice.settings.ReadPage
+import dev.apcyprep.practice.settings.ResetPage
 import dev.apcyprep.practice.settings.SettingsPage
+import dev.apcyprep.practice.settings.StarsPage
+import dev.apcyprep.practice.settings.SyncPage
+import dev.apcyprep.practice.settings.showSettingsFixture
 import dev.apcyprep.practice.shell.PhoneApp
 import dev.apcyprep.practice.shell.Place
 import dev.apcyprep.practice.shell.Shell
 import dev.apcyprep.practice.skill.SkillPage
 import dev.apcyprep.practice.skills.SkillsPage
 import dev.apcyprep.practice.summary.SummaryPage
+import dev.apcyprep.practice.ui.Appearance
 import dev.apcyprep.practice.ui.lookOf
 
 /** The oldest system WebView the page is built for (scripts/build-app.mjs, `chrome111`). */
@@ -46,6 +56,13 @@ private fun Page(shell: Shell, place: Place) {
     is Place.Skill -> SkillPage(shell)
     Place.Settings -> SettingsPage(shell)
     Place.Onboarding -> OnboardingPage(shell)
+    Place.Sync -> SyncPage(shell)
+    Place.Packs -> PacksPage(shell)
+    Place.Stars -> StarsPage(shell)
+    Place.Flags -> FlagsPage(shell)
+    Place.Reset -> ResetPage(shell)
+    Place.Licences -> LicencesPage(shell)
+    is Place.Read -> ReadPage(shell, place)
   }
 }
 
@@ -57,7 +74,13 @@ class MainActivity : TauriActivity() {
   private lateinit var shell: Shell
 
   private val dark: Boolean
-    get() = resources.configuration.uiMode and Configuration.UI_MODE_NIGHT_MASK == Configuration.UI_MODE_NIGHT_YES
+    get() = Appearance.dark(resources.configuration.uiMode and Configuration.UI_MODE_NIGHT_MASK == Configuration.UI_MODE_NIGHT_YES)
+
+  // The theme that Settings chose, before the window is made.
+  override fun attachBaseContext(base: Context) {
+    Appearance.restore(base)
+    super.attachBaseContext(base)
+  }
 
   override fun onCreate(savedInstanceState: Bundle?) {
     bars(dark)
@@ -69,12 +92,14 @@ class MainActivity : TauriActivity() {
     val notice = outdatedWebViewNotice()
     if (notice != null) return super.setContentView(notice)
     setContent {
-      val dark = isSystemInDarkTheme()
+      val dark = Appearance.dark(isSystemInDarkTheme())
       LaunchedEffect(dark) { bars(dark) }
       PhoneApp(shell, dark) { Page(shell, it) }
     }
     if (BuildConfig.DEBUG && intent.getBooleanExtra("fixture", false)) {
       shell.showFixture(assets.open("snapshot.json").bufferedReader().use { it.readText() })
+      // A state of Settings or of the sync folder, by its name in `settings.json`.
+      intent.getStringExtra("settings")?.let { name -> showSettingsFixture(shell, name, assets.open("settings.json").bufferedReader().use { it.readText() }) }
     }
   }
 

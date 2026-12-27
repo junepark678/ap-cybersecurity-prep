@@ -1,0 +1,5594 @@
+{
+ "sync-off": {
+  "programs": [
+   {
+    "id": "sat-rw",
+    "title": "Reading and Writing",
+    "on": true,
+    "exam": null
+   },
+   {
+    "id": "sat-math",
+    "title": "Math",
+    "on": true,
+    "exam": null
+   },
+   {
+    "id": "bc",
+    "title": "Calculus BC",
+    "on": false,
+    "exam": null
+   },
+   {
+    "id": "cy",
+    "title": "Cybersecurity",
+    "on": true,
+    "exam": "2027-03-13"
+   }
+  ],
+  "today": "2026-12-25",
+  "placement": [
+   {
+    "id": "sat-rw",
+    "title": "Reading and Writing",
+    "questions": 6,
+    "done": null
+   },
+   {
+    "id": "sat-math",
+    "title": "Math",
+    "questions": 6,
+    "done": null
+   },
+   {
+    "id": "cy",
+    "title": "Cybersecurity",
+    "questions": 6,
+    "done": null
+   }
+  ],
+  "sync": {
+   "state": "off",
+   "at": null,
+   "lines": [
+    {
+     "state": "off",
+     "attention": false
+    }
+   ],
+   "busy": null,
+   "failed": null,
+   "review": null,
+   "label": null,
+   "answers": 400,
+   "devices": [
+    {
+     "name": "Phone",
+     "own": true,
+     "lastAnswer": 1797980759934
+    }
+   ],
+   "wrote": null
+  },
+  "packs": [],
+  "stars": 2,
+  "flags": 4,
+  "version": "0.1.0"
+ },
+ "sync-choosing": {
+  "programs": [
+   {
+    "id": "sat-rw",
+    "title": "Reading and Writing",
+    "on": true,
+    "exam": null
+   },
+   {
+    "id": "sat-math",
+    "title": "Math",
+    "on": true,
+    "exam": null
+   },
+   {
+    "id": "bc",
+    "title": "Calculus BC",
+    "on": false,
+    "exam": null
+   },
+   {
+    "id": "cy",
+    "title": "Cybersecurity",
+    "on": true,
+    "exam": "2027-03-13"
+   }
+  ],
+  "today": "2026-12-25",
+  "placement": [
+   {
+    "id": "sat-rw",
+    "title": "Reading and Writing",
+    "questions": 6,
+    "done": null
+   },
+   {
+    "id": "sat-math",
+    "title": "Math",
+    "questions": 6,
+    "done": null
+   },
+   {
+    "id": "cy",
+    "title": "Cybersecurity",
+    "questions": 6,
+    "done": null
+   }
+  ],
+  "sync": {
+   "state": "off",
+   "at": null,
+   "lines": [
+    {
+     "state": "off",
+     "attention": false
+    }
+   ],
+   "busy": "choosing",
+   "failed": null,
+   "review": null,
+   "label": null,
+   "answers": 400,
+   "devices": [
+    {
+     "name": "Phone",
+     "own": true,
+     "lastAnswer": 1797980759934
+    }
+   ],
+   "wrote": null
+  },
+  "packs": [],
+  "stars": 2,
+  "flags": 4,
+  "version": "0.1.0"
+ },
+ "sync-choose-failed": {
+  "programs": [
+   {
+    "id": "sat-rw",
+    "title": "Reading and Writing",
+    "on": true,
+    "exam": null
+   },
+   {
+    "id": "sat-math",
+    "title": "Math",
+    "on": true,
+    "exam": null
+   },
+   {
+    "id": "bc",
+    "title": "Calculus BC",
+    "on": false,
+    "exam": null
+   },
+   {
+    "id": "cy",
+    "title": "Cybersecurity",
+    "on": true,
+    "exam": "2027-03-13"
+   }
+  ],
+  "today": "2026-12-25",
+  "placement": [
+   {
+    "id": "sat-rw",
+    "title": "Reading and Writing",
+    "questions": 6,
+    "done": null
+   },
+   {
+    "id": "sat-math",
+    "title": "Math",
+    "questions": 6,
+    "done": null
+   },
+   {
+    "id": "cy",
+    "title": "Cybersecurity",
+    "questions": 6,
+    "done": null
+   }
+  ],
+  "sync": {
+   "state": "off",
+   "at": null,
+   "lines": [
+    {
+     "state": "off",
+     "attention": false
+    }
+   ],
+   "busy": null,
+   "failed": "choose",
+   "review": null,
+   "label": null,
+   "answers": 400,
+   "devices": [
+    {
+     "name": "Phone",
+     "own": true,
+     "lastAnswer": 1797980759934
+    }
+   ],
+   "wrote": null
+  },
+  "packs": [],
+  "stars": 2,
+  "flags": 4,
+  "version": "0.1.0"
+ },
+ "sync-checking": {
+  "programs": [
+   {
+    "id": "sat-rw",
+    "title": "Reading and Writing",
+    "on": true,
+    "exam": null
+   },
+   {
+    "id": "sat-math",
+    "title": "Math",
+    "on": true,
+    "exam": null
+   },
+   {
+    "id": "bc",
+    "title": "Calculus BC",
+    "on": false,
+    "exam": null
+   },
+   {
+    "id": "cy",
+    "title": "Cybersecurity",
+    "on": true,
+    "exam": "2027-03-13"
+   }
+  ],
+  "today": "2026-12-25",
+  "placement": [
+   {
+    "id": "sat-rw",
+    "title": "Reading and Writing",
+    "questions": 6,
+    "done": null
+   },
+   {
+    "id": "sat-math",
+    "title": "Math",
+    "questions": 6,
+    "done": null
+   },
+   {
+    "id": "cy",
+    "title": "Cybersecurity",
+    "questions": 6,
+    "done": null
+   }
+  ],
+  "sync": {
+   "state": "on",
+   "at": null,
+   "lines": [
+    {
+     "state": "checking",
+     "attention": false
+    }
+   ],
+   "busy": "opening",
+   "failed": null,
+   "review": null,
+   "label": null,
+   "answers": 400,
+   "devices": [
+    {
+     "name": "Phone",
+     "own": true,
+     "lastAnswer": 1797980759934
+    }
+   ],
+   "wrote": null
+  },
+  "packs": [],
+  "stars": 2,
+  "flags": 4,
+  "version": "0.1.0"
+ },
+ "sync-review-holds": {
+  "programs": [
+   {
+    "id": "sat-rw",
+    "title": "Reading and Writing",
+    "on": true,
+    "exam": null
+   },
+   {
+    "id": "sat-math",
+    "title": "Math",
+    "on": true,
+    "exam": null
+   },
+   {
+    "id": "bc",
+    "title": "Calculus BC",
+    "on": false,
+    "exam": null
+   },
+   {
+    "id": "cy",
+    "title": "Cybersecurity",
+    "on": true,
+    "exam": "2027-03-13"
+   }
+  ],
+  "today": "2026-12-25",
+  "placement": [
+   {
+    "id": "sat-rw",
+    "title": "Reading and Writing",
+    "questions": 6,
+    "done": null
+   },
+   {
+    "id": "sat-math",
+    "title": "Math",
+    "questions": 6,
+    "done": null
+   },
+   {
+    "id": "cy",
+    "title": "Cybersecurity",
+    "questions": 6,
+    "done": null
+   }
+  ],
+  "sync": {
+   "state": "review",
+   "at": null,
+   "lines": [
+    {
+     "state": "review",
+     "attention": true
+    }
+   ],
+   "busy": null,
+   "failed": null,
+   "review": {
+    "kind": "holds",
+    "label": "Documents/apcy-sync",
+    "instead": null,
+    "devices": [
+     {
+      "name": "Laptop",
+      "own": false,
+      "lastAnswer": 1798117200000,
+      "answers": 1204
+     },
+     {
+      "name": null,
+      "own": false,
+      "lastAnswer": 1798009200000,
+      "answers": 1
+     },
+     {
+      "name": "Old phone",
+      "own": false,
+      "lastAnswer": null,
+      "answers": 0
+     }
+    ]
+   },
+   "label": null,
+   "answers": 400,
+   "devices": [
+    {
+     "name": "Phone",
+     "own": true,
+     "lastAnswer": 1797980759934
+    }
+   ],
+   "wrote": null
+  },
+  "packs": [],
+  "stars": 2,
+  "flags": 4,
+  "version": "0.1.0"
+ },
+ "sync-review-empty": {
+  "programs": [
+   {
+    "id": "sat-rw",
+    "title": "Reading and Writing",
+    "on": true,
+    "exam": null
+   },
+   {
+    "id": "sat-math",
+    "title": "Math",
+    "on": true,
+    "exam": null
+   },
+   {
+    "id": "bc",
+    "title": "Calculus BC",
+    "on": false,
+    "exam": null
+   },
+   {
+    "id": "cy",
+    "title": "Cybersecurity",
+    "on": true,
+    "exam": "2027-03-13"
+   }
+  ],
+  "today": "2026-12-25",
+  "placement": [
+   {
+    "id": "sat-rw",
+    "title": "Reading and Writing",
+    "questions": 6,
+    "done": null
+   },
+   {
+    "id": "sat-math",
+    "title": "Math",
+    "questions": 6,
+    "done": null
+   },
+   {
+    "id": "cy",
+    "title": "Cybersecurity",
+    "questions": 6,
+    "done": null
+   }
+  ],
+  "sync": {
+   "state": "review",
+   "at": null,
+   "lines": [
+    {
+     "state": "review",
+     "attention": true
+    }
+   ],
+   "busy": null,
+   "failed": null,
+   "review": {
+    "kind": "holds",
+    "label": "Documents/apcy-sync",
+    "instead": null,
+    "devices": [
+     {
+      "name": "Old phone",
+      "own": false,
+      "lastAnswer": null,
+      "answers": 0
+     }
+    ]
+   },
+   "label": null,
+   "answers": 400,
+   "devices": [
+    {
+     "name": "Phone",
+     "own": true,
+     "lastAnswer": 1797980759934
+    }
+   ],
+   "wrote": null
+  },
+  "packs": [],
+  "stars": 2,
+  "flags": 4,
+  "version": "0.1.0"
+ },
+ "sync-review-inside": {
+  "programs": [
+   {
+    "id": "sat-rw",
+    "title": "Reading and Writing",
+    "on": true,
+    "exam": null
+   },
+   {
+    "id": "sat-math",
+    "title": "Math",
+    "on": true,
+    "exam": null
+   },
+   {
+    "id": "bc",
+    "title": "Calculus BC",
+    "on": false,
+    "exam": null
+   },
+   {
+    "id": "cy",
+    "title": "Cybersecurity",
+    "on": true,
+    "exam": "2027-03-13"
+   }
+  ],
+  "today": "2026-12-25",
+  "placement": [
+   {
+    "id": "sat-rw",
+    "title": "Reading and Writing",
+    "questions": 6,
+    "done": null
+   },
+   {
+    "id": "sat-math",
+    "title": "Math",
+    "questions": 6,
+    "done": null
+   },
+   {
+    "id": "cy",
+    "title": "Cybersecurity",
+    "questions": 6,
+    "done": null
+   }
+  ],
+  "sync": {
+   "state": "review",
+   "at": null,
+   "lines": [
+    {
+     "state": "review",
+     "attention": true
+    }
+   ],
+   "busy": null,
+   "failed": null,
+   "review": {
+    "kind": "inside",
+    "label": "Documents/apcy-sync/v1",
+    "instead": null,
+    "devices": []
+   },
+   "label": null,
+   "answers": 400,
+   "devices": [
+    {
+     "name": "Phone",
+     "own": true,
+     "lastAnswer": 1797980759934
+    }
+   ],
+   "wrote": null
+  },
+  "packs": [],
+  "stars": 2,
+  "flags": 4,
+  "version": "0.1.0"
+ },
+ "sync-review-above": {
+  "programs": [
+   {
+    "id": "sat-rw",
+    "title": "Reading and Writing",
+    "on": true,
+    "exam": null
+   },
+   {
+    "id": "sat-math",
+    "title": "Math",
+    "on": true,
+    "exam": null
+   },
+   {
+    "id": "bc",
+    "title": "Calculus BC",
+    "on": false,
+    "exam": null
+   },
+   {
+    "id": "cy",
+    "title": "Cybersecurity",
+    "on": true,
+    "exam": "2027-03-13"
+   }
+  ],
+  "today": "2026-12-25",
+  "placement": [
+   {
+    "id": "sat-rw",
+    "title": "Reading and Writing",
+    "questions": 6,
+    "done": null
+   },
+   {
+    "id": "sat-math",
+    "title": "Math",
+    "questions": 6,
+    "done": null
+   },
+   {
+    "id": "cy",
+    "title": "Cybersecurity",
+    "questions": 6,
+    "done": null
+   }
+  ],
+  "sync": {
+   "state": "review",
+   "at": null,
+   "lines": [
+    {
+     "state": "review",
+     "attention": true
+    }
+   ],
+   "busy": null,
+   "failed": null,
+   "review": {
+    "kind": "above",
+    "label": "Documents",
+    "instead": "apcy-sync",
+    "devices": []
+   },
+   "label": null,
+   "answers": 400,
+   "devices": [
+    {
+     "name": "Phone",
+     "own": true,
+     "lastAnswer": 1797980759934
+    }
+   ],
+   "wrote": null
+  },
+  "packs": [],
+  "stars": 2,
+  "flags": 4,
+  "version": "0.1.0"
+ },
+ "sync-review-own": {
+  "programs": [
+   {
+    "id": "sat-rw",
+    "title": "Reading and Writing",
+    "on": true,
+    "exam": null
+   },
+   {
+    "id": "sat-math",
+    "title": "Math",
+    "on": true,
+    "exam": null
+   },
+   {
+    "id": "bc",
+    "title": "Calculus BC",
+    "on": false,
+    "exam": null
+   },
+   {
+    "id": "cy",
+    "title": "Cybersecurity",
+    "on": true,
+    "exam": "2027-03-13"
+   }
+  ],
+  "today": "2026-12-25",
+  "placement": [
+   {
+    "id": "sat-rw",
+    "title": "Reading and Writing",
+    "questions": 6,
+    "done": null
+   },
+   {
+    "id": "sat-math",
+    "title": "Math",
+    "questions": 6,
+    "done": null
+   },
+   {
+    "id": "cy",
+    "title": "Cybersecurity",
+    "questions": 6,
+    "done": null
+   }
+  ],
+  "sync": {
+   "state": "review",
+   "at": null,
+   "lines": [
+    {
+     "state": "review",
+     "attention": true
+    }
+   ],
+   "busy": null,
+   "failed": null,
+   "review": {
+    "kind": "own",
+    "label": "Documents/apcy-sync/.stfolder",
+    "instead": "apcy-sync",
+    "devices": []
+   },
+   "label": null,
+   "answers": 400,
+   "devices": [
+    {
+     "name": "Phone",
+     "own": true,
+     "lastAnswer": 1797980759934
+    }
+   ],
+   "wrote": null
+  },
+  "packs": [],
+  "stars": 2,
+  "flags": 4,
+  "version": "0.1.0"
+ },
+ "sync-review-unreadable": {
+  "programs": [
+   {
+    "id": "sat-rw",
+    "title": "Reading and Writing",
+    "on": true,
+    "exam": null
+   },
+   {
+    "id": "sat-math",
+    "title": "Math",
+    "on": true,
+    "exam": null
+   },
+   {
+    "id": "bc",
+    "title": "Calculus BC",
+    "on": false,
+    "exam": null
+   },
+   {
+    "id": "cy",
+    "title": "Cybersecurity",
+    "on": true,
+    "exam": "2027-03-13"
+   }
+  ],
+  "today": "2026-12-25",
+  "placement": [
+   {
+    "id": "sat-rw",
+    "title": "Reading and Writing",
+    "questions": 6,
+    "done": null
+   },
+   {
+    "id": "sat-math",
+    "title": "Math",
+    "questions": 6,
+    "done": null
+   },
+   {
+    "id": "cy",
+    "title": "Cybersecurity",
+    "questions": 6,
+    "done": null
+   }
+  ],
+  "sync": {
+   "state": "review",
+   "at": null,
+   "lines": [
+    {
+     "state": "review",
+     "attention": true
+    }
+   ],
+   "busy": null,
+   "failed": null,
+   "review": {
+    "kind": "unreadable",
+    "label": null,
+    "instead": null,
+    "devices": []
+   },
+   "label": null,
+   "answers": 400,
+   "devices": [
+    {
+     "name": "Phone",
+     "own": true,
+     "lastAnswer": 1797980759934
+    }
+   ],
+   "wrote": null
+  },
+  "packs": [],
+  "stars": 2,
+  "flags": 4,
+  "version": "0.1.0"
+ },
+ "sync-review-unsaved": {
+  "programs": [
+   {
+    "id": "sat-rw",
+    "title": "Reading and Writing",
+    "on": true,
+    "exam": null
+   },
+   {
+    "id": "sat-math",
+    "title": "Math",
+    "on": true,
+    "exam": null
+   },
+   {
+    "id": "bc",
+    "title": "Calculus BC",
+    "on": false,
+    "exam": null
+   },
+   {
+    "id": "cy",
+    "title": "Cybersecurity",
+    "on": true,
+    "exam": "2027-03-13"
+   }
+  ],
+  "today": "2026-12-25",
+  "placement": [
+   {
+    "id": "sat-rw",
+    "title": "Reading and Writing",
+    "questions": 6,
+    "done": null
+   },
+   {
+    "id": "sat-math",
+    "title": "Math",
+    "questions": 6,
+    "done": null
+   },
+   {
+    "id": "cy",
+    "title": "Cybersecurity",
+    "questions": 6,
+    "done": null
+   }
+  ],
+  "sync": {
+   "state": "review",
+   "at": null,
+   "lines": [
+    {
+     "state": "unsaved",
+     "attention": true,
+     "act": "retry"
+    },
+    {
+     "state": "review",
+     "attention": true
+    }
+   ],
+   "busy": null,
+   "failed": null,
+   "review": {
+    "kind": "holds",
+    "label": "Documents/apcy-sync",
+    "instead": null,
+    "devices": [
+     {
+      "name": "Laptop",
+      "own": false,
+      "lastAnswer": 1798117200000,
+      "answers": 1204
+     },
+     {
+      "name": null,
+      "own": false,
+      "lastAnswer": 1798009200000,
+      "answers": 1
+     },
+     {
+      "name": "Old phone",
+      "own": false,
+      "lastAnswer": null,
+      "answers": 0
+     }
+    ]
+   },
+   "label": null,
+   "answers": 400,
+   "devices": [
+    {
+     "name": "Phone",
+     "own": true,
+     "lastAnswer": 1797980759934
+    }
+   ],
+   "wrote": null
+  },
+  "packs": [],
+  "stars": 2,
+  "flags": 4,
+  "version": "0.1.0"
+ },
+ "sync-ready": {
+  "programs": [
+   {
+    "id": "sat-rw",
+    "title": "Reading and Writing",
+    "on": true,
+    "exam": null
+   },
+   {
+    "id": "sat-math",
+    "title": "Math",
+    "on": true,
+    "exam": null
+   },
+   {
+    "id": "bc",
+    "title": "Calculus BC",
+    "on": false,
+    "exam": null
+   },
+   {
+    "id": "cy",
+    "title": "Cybersecurity",
+    "on": true,
+    "exam": "2027-03-13"
+   }
+  ],
+  "today": "2026-12-25",
+  "placement": [
+   {
+    "id": "sat-rw",
+    "title": "Reading and Writing",
+    "questions": 6,
+    "done": null
+   },
+   {
+    "id": "sat-math",
+    "title": "Math",
+    "questions": 6,
+    "done": null
+   },
+   {
+    "id": "cy",
+    "title": "Cybersecurity",
+    "questions": 6,
+    "done": null
+   }
+  ],
+  "sync": {
+   "state": "on",
+   "at": 1798189080000,
+   "lines": [
+    {
+     "state": "ready",
+     "attention": false,
+     "name": "Laptop",
+     "at": 1798117200000
+    }
+   ],
+   "busy": null,
+   "failed": null,
+   "review": null,
+   "label": "Documents/apcy-sync",
+   "answers": 400,
+   "devices": [
+    {
+     "name": "Phone",
+     "own": true,
+     "lastAnswer": 1797980759934
+    },
+    {
+     "name": "Laptop",
+     "own": false,
+     "lastAnswer": 1798117200000
+    }
+   ],
+   "wrote": null
+  },
+  "packs": [],
+  "stars": 2,
+  "flags": 4,
+  "version": "0.1.0"
+ },
+ "sync-ready-alone": {
+  "programs": [
+   {
+    "id": "sat-rw",
+    "title": "Reading and Writing",
+    "on": true,
+    "exam": null
+   },
+   {
+    "id": "sat-math",
+    "title": "Math",
+    "on": true,
+    "exam": null
+   },
+   {
+    "id": "bc",
+    "title": "Calculus BC",
+    "on": false,
+    "exam": null
+   },
+   {
+    "id": "cy",
+    "title": "Cybersecurity",
+    "on": true,
+    "exam": "2027-03-13"
+   }
+  ],
+  "today": "2026-12-25",
+  "placement": [
+   {
+    "id": "sat-rw",
+    "title": "Reading and Writing",
+    "questions": 6,
+    "done": null
+   },
+   {
+    "id": "sat-math",
+    "title": "Math",
+    "questions": 6,
+    "done": null
+   },
+   {
+    "id": "cy",
+    "title": "Cybersecurity",
+    "questions": 6,
+    "done": null
+   }
+  ],
+  "sync": {
+   "state": "on",
+   "at": 1798189080000,
+   "lines": [
+    {
+     "state": "ready",
+     "attention": false
+    }
+   ],
+   "busy": null,
+   "failed": null,
+   "review": null,
+   "label": "Documents/apcy-sync",
+   "answers": 400,
+   "devices": [
+    {
+     "name": "Phone",
+     "own": true,
+     "lastAnswer": 1797980759934
+    }
+   ],
+   "wrote": null
+  },
+  "packs": [],
+  "stars": 2,
+  "flags": 4,
+  "version": "0.1.0"
+ },
+ "sync-ready-many": {
+  "programs": [
+   {
+    "id": "sat-rw",
+    "title": "Reading and Writing",
+    "on": true,
+    "exam": null
+   },
+   {
+    "id": "sat-math",
+    "title": "Math",
+    "on": true,
+    "exam": null
+   },
+   {
+    "id": "bc",
+    "title": "Calculus BC",
+    "on": false,
+    "exam": null
+   },
+   {
+    "id": "cy",
+    "title": "Cybersecurity",
+    "on": true,
+    "exam": "2027-03-13"
+   }
+  ],
+  "today": "2026-12-25",
+  "placement": [
+   {
+    "id": "sat-rw",
+    "title": "Reading and Writing",
+    "questions": 6,
+    "done": null
+   },
+   {
+    "id": "sat-math",
+    "title": "Math",
+    "questions": 6,
+    "done": null
+   },
+   {
+    "id": "cy",
+    "title": "Cybersecurity",
+    "questions": 6,
+    "done": null
+   }
+  ],
+  "sync": {
+   "state": "on",
+   "at": 1798189080000,
+   "lines": [
+    {
+     "state": "ready",
+     "attention": false,
+     "name": "Laptop",
+     "at": 1798117200000
+    }
+   ],
+   "busy": null,
+   "failed": null,
+   "review": null,
+   "label": "Documents/apcy-sync",
+   "answers": 400,
+   "devices": [
+    {
+     "name": "Phone",
+     "own": true,
+     "lastAnswer": 1797980759934
+    },
+    {
+     "name": "Laptop",
+     "own": false,
+     "lastAnswer": 1798117200000
+    },
+    {
+     "name": null,
+     "own": false,
+     "lastAnswer": 1798009200000
+    }
+   ],
+   "wrote": null
+  },
+  "packs": [],
+  "stars": 2,
+  "flags": 4,
+  "version": "0.1.0"
+ },
+ "sync-waiting": {
+  "programs": [
+   {
+    "id": "sat-rw",
+    "title": "Reading and Writing",
+    "on": true,
+    "exam": null
+   },
+   {
+    "id": "sat-math",
+    "title": "Math",
+    "on": true,
+    "exam": null
+   },
+   {
+    "id": "bc",
+    "title": "Calculus BC",
+    "on": false,
+    "exam": null
+   },
+   {
+    "id": "cy",
+    "title": "Cybersecurity",
+    "on": true,
+    "exam": "2027-03-13"
+   }
+  ],
+  "today": "2026-12-25",
+  "placement": [
+   {
+    "id": "sat-rw",
+    "title": "Reading and Writing",
+    "questions": 6,
+    "done": null
+   },
+   {
+    "id": "sat-math",
+    "title": "Math",
+    "questions": 6,
+    "done": null
+   },
+   {
+    "id": "cy",
+    "title": "Cybersecurity",
+    "questions": 6,
+    "done": null
+   }
+  ],
+  "sync": {
+   "state": "on",
+   "at": 1798189080000,
+   "lines": [
+    {
+     "state": "waiting",
+     "attention": false
+    }
+   ],
+   "busy": null,
+   "failed": null,
+   "review": null,
+   "label": "Documents/apcy-sync",
+   "answers": 400,
+   "devices": [
+    {
+     "name": "Phone",
+     "own": true,
+     "lastAnswer": 1797980759934
+    },
+    {
+     "name": "Laptop",
+     "own": false,
+     "lastAnswer": 1798117200000
+    }
+   ],
+   "wrote": null
+  },
+  "packs": [],
+  "stars": 2,
+  "flags": 4,
+  "version": "0.1.0"
+ },
+ "sync-unsynced": {
+  "programs": [
+   {
+    "id": "sat-rw",
+    "title": "Reading and Writing",
+    "on": true,
+    "exam": null
+   },
+   {
+    "id": "sat-math",
+    "title": "Math",
+    "on": true,
+    "exam": null
+   },
+   {
+    "id": "bc",
+    "title": "Calculus BC",
+    "on": false,
+    "exam": null
+   },
+   {
+    "id": "cy",
+    "title": "Cybersecurity",
+    "on": true,
+    "exam": "2027-03-13"
+   }
+  ],
+  "today": "2026-12-25",
+  "placement": [
+   {
+    "id": "sat-rw",
+    "title": "Reading and Writing",
+    "questions": 6,
+    "done": null
+   },
+   {
+    "id": "sat-math",
+    "title": "Math",
+    "questions": 6,
+    "done": null
+   },
+   {
+    "id": "cy",
+    "title": "Cybersecurity",
+    "questions": 6,
+    "done": null
+   }
+  ],
+  "sync": {
+   "state": "on",
+   "at": 1798189080000,
+   "lines": [
+    {
+     "state": "unsynced",
+     "attention": false
+    }
+   ],
+   "busy": null,
+   "failed": null,
+   "review": null,
+   "label": "Documents/apcy-sync",
+   "answers": 400,
+   "devices": [
+    {
+     "name": "Phone",
+     "own": true,
+     "lastAnswer": 1797980759934
+    }
+   ],
+   "wrote": null
+  },
+  "packs": [],
+  "stars": 2,
+  "flags": 4,
+  "version": "0.1.0"
+ },
+ "sync-gap-one": {
+  "programs": [
+   {
+    "id": "sat-rw",
+    "title": "Reading and Writing",
+    "on": true,
+    "exam": null
+   },
+   {
+    "id": "sat-math",
+    "title": "Math",
+    "on": true,
+    "exam": null
+   },
+   {
+    "id": "bc",
+    "title": "Calculus BC",
+    "on": false,
+    "exam": null
+   },
+   {
+    "id": "cy",
+    "title": "Cybersecurity",
+    "on": true,
+    "exam": "2027-03-13"
+   }
+  ],
+  "today": "2026-12-25",
+  "placement": [
+   {
+    "id": "sat-rw",
+    "title": "Reading and Writing",
+    "questions": 6,
+    "done": null
+   },
+   {
+    "id": "sat-math",
+    "title": "Math",
+    "questions": 6,
+    "done": null
+   },
+   {
+    "id": "cy",
+    "title": "Cybersecurity",
+    "questions": 6,
+    "done": null
+   }
+  ],
+  "sync": {
+   "state": "on",
+   "at": 1798189080000,
+   "lines": [
+    {
+     "state": "gap",
+     "attention": false,
+     "name": "Laptop",
+     "count": 1
+    }
+   ],
+   "busy": null,
+   "failed": null,
+   "review": null,
+   "label": "Documents/apcy-sync",
+   "answers": 400,
+   "devices": [
+    {
+     "name": "Phone",
+     "own": true,
+     "lastAnswer": 1797980759934
+    },
+    {
+     "name": "Laptop",
+     "own": false,
+     "lastAnswer": 1798117200000
+    }
+   ],
+   "wrote": null
+  },
+  "packs": [],
+  "stars": 2,
+  "flags": 4,
+  "version": "0.1.0"
+ },
+ "sync-gap": {
+  "programs": [
+   {
+    "id": "sat-rw",
+    "title": "Reading and Writing",
+    "on": true,
+    "exam": null
+   },
+   {
+    "id": "sat-math",
+    "title": "Math",
+    "on": true,
+    "exam": null
+   },
+   {
+    "id": "bc",
+    "title": "Calculus BC",
+    "on": false,
+    "exam": null
+   },
+   {
+    "id": "cy",
+    "title": "Cybersecurity",
+    "on": true,
+    "exam": "2027-03-13"
+   }
+  ],
+  "today": "2026-12-25",
+  "placement": [
+   {
+    "id": "sat-rw",
+    "title": "Reading and Writing",
+    "questions": 6,
+    "done": null
+   },
+   {
+    "id": "sat-math",
+    "title": "Math",
+    "questions": 6,
+    "done": null
+   },
+   {
+    "id": "cy",
+    "title": "Cybersecurity",
+    "questions": 6,
+    "done": null
+   }
+  ],
+  "sync": {
+   "state": "on",
+   "at": 1798189080000,
+   "lines": [
+    {
+     "state": "gap",
+     "attention": false,
+     "name": "Laptop",
+     "count": 14
+    },
+    {
+     "state": "gap",
+     "attention": false,
+     "count": 3
+    }
+   ],
+   "busy": null,
+   "failed": null,
+   "review": null,
+   "label": "Documents/apcy-sync",
+   "answers": 400,
+   "devices": [
+    {
+     "name": "Phone",
+     "own": true,
+     "lastAnswer": 1797980759934
+    },
+    {
+     "name": "Laptop",
+     "own": false,
+     "lastAnswer": 1798117200000
+    },
+    {
+     "name": null,
+     "own": false,
+     "lastAnswer": 1798009200000
+    }
+   ],
+   "wrote": null
+  },
+  "packs": [],
+  "stars": 2,
+  "flags": 4,
+  "version": "0.1.0"
+ },
+ "sync-lacks": {
+  "programs": [
+   {
+    "id": "sat-rw",
+    "title": "Reading and Writing",
+    "on": true,
+    "exam": null
+   },
+   {
+    "id": "sat-math",
+    "title": "Math",
+    "on": true,
+    "exam": null
+   },
+   {
+    "id": "bc",
+    "title": "Calculus BC",
+    "on": false,
+    "exam": null
+   },
+   {
+    "id": "cy",
+    "title": "Cybersecurity",
+    "on": true,
+    "exam": "2027-03-13"
+   }
+  ],
+  "today": "2026-12-25",
+  "placement": [
+   {
+    "id": "sat-rw",
+    "title": "Reading and Writing",
+    "questions": 6,
+    "done": null
+   },
+   {
+    "id": "sat-math",
+    "title": "Math",
+    "questions": 6,
+    "done": null
+   },
+   {
+    "id": "cy",
+    "title": "Cybersecurity",
+    "questions": 6,
+    "done": null
+   }
+  ],
+  "sync": {
+   "state": "on",
+   "at": 1798189080000,
+   "lines": [
+    {
+     "state": "lacks",
+     "attention": false,
+     "name": "Laptop",
+     "count": 1
+    }
+   ],
+   "busy": null,
+   "failed": null,
+   "review": null,
+   "label": "Documents/apcy-sync",
+   "answers": 400,
+   "devices": [
+    {
+     "name": "Phone",
+     "own": true,
+     "lastAnswer": 1797980759934
+    },
+    {
+     "name": "Laptop",
+     "own": false,
+     "lastAnswer": 1798117200000
+    }
+   ],
+   "wrote": null
+  },
+  "packs": [],
+  "stars": 2,
+  "flags": 4,
+  "version": "0.1.0"
+ },
+ "sync-lacks-many": {
+  "programs": [
+   {
+    "id": "sat-rw",
+    "title": "Reading and Writing",
+    "on": true,
+    "exam": null
+   },
+   {
+    "id": "sat-math",
+    "title": "Math",
+    "on": true,
+    "exam": null
+   },
+   {
+    "id": "bc",
+    "title": "Calculus BC",
+    "on": false,
+    "exam": null
+   },
+   {
+    "id": "cy",
+    "title": "Cybersecurity",
+    "on": true,
+    "exam": "2027-03-13"
+   }
+  ],
+  "today": "2026-12-25",
+  "placement": [
+   {
+    "id": "sat-rw",
+    "title": "Reading and Writing",
+    "questions": 6,
+    "done": null
+   },
+   {
+    "id": "sat-math",
+    "title": "Math",
+    "questions": 6,
+    "done": null
+   },
+   {
+    "id": "cy",
+    "title": "Cybersecurity",
+    "questions": 6,
+    "done": null
+   }
+  ],
+  "sync": {
+   "state": "on",
+   "at": 1798189080000,
+   "lines": [
+    {
+     "state": "lacks",
+     "attention": false,
+     "name": "Laptop",
+     "count": 2
+    }
+   ],
+   "busy": null,
+   "failed": null,
+   "review": null,
+   "label": "Documents/apcy-sync",
+   "answers": 400,
+   "devices": [
+    {
+     "name": "Phone",
+     "own": true,
+     "lastAnswer": 1797980759934
+    },
+    {
+     "name": "Laptop",
+     "own": false,
+     "lastAnswer": 1798117200000
+    },
+    {
+     "name": null,
+     "own": false,
+     "lastAnswer": 1798009200000
+    }
+   ],
+   "wrote": null
+  },
+  "packs": [],
+  "stars": 2,
+  "flags": 4,
+  "version": "0.1.0"
+ },
+ "sync-newer": {
+  "programs": [
+   {
+    "id": "sat-rw",
+    "title": "Reading and Writing",
+    "on": true,
+    "exam": null
+   },
+   {
+    "id": "sat-math",
+    "title": "Math",
+    "on": true,
+    "exam": null
+   },
+   {
+    "id": "bc",
+    "title": "Calculus BC",
+    "on": false,
+    "exam": null
+   },
+   {
+    "id": "cy",
+    "title": "Cybersecurity",
+    "on": true,
+    "exam": "2027-03-13"
+   }
+  ],
+  "today": "2026-12-25",
+  "placement": [
+   {
+    "id": "sat-rw",
+    "title": "Reading and Writing",
+    "questions": 6,
+    "done": null
+   },
+   {
+    "id": "sat-math",
+    "title": "Math",
+    "questions": 6,
+    "done": null
+   },
+   {
+    "id": "cy",
+    "title": "Cybersecurity",
+    "questions": 6,
+    "done": null
+   }
+  ],
+  "sync": {
+   "state": "on",
+   "at": 1798189080000,
+   "lines": [
+    {
+     "state": "newer",
+     "attention": false
+    }
+   ],
+   "busy": null,
+   "failed": null,
+   "review": null,
+   "label": "Documents/apcy-sync",
+   "answers": 400,
+   "devices": [
+    {
+     "name": "Phone",
+     "own": true,
+     "lastAnswer": 1797980759934
+    },
+    {
+     "name": "Laptop",
+     "own": false,
+     "lastAnswer": 1798117200000
+    }
+   ],
+   "wrote": null
+  },
+  "packs": [],
+  "stars": 2,
+  "flags": 4,
+  "version": "0.1.0"
+ },
+ "sync-clock": {
+  "programs": [
+   {
+    "id": "sat-rw",
+    "title": "Reading and Writing",
+    "on": true,
+    "exam": null
+   },
+   {
+    "id": "sat-math",
+    "title": "Math",
+    "on": true,
+    "exam": null
+   },
+   {
+    "id": "bc",
+    "title": "Calculus BC",
+    "on": false,
+    "exam": null
+   },
+   {
+    "id": "cy",
+    "title": "Cybersecurity",
+    "on": true,
+    "exam": "2027-03-13"
+   }
+  ],
+  "today": "2026-12-25",
+  "placement": [
+   {
+    "id": "sat-rw",
+    "title": "Reading and Writing",
+    "questions": 6,
+    "done": null
+   },
+   {
+    "id": "sat-math",
+    "title": "Math",
+    "questions": 6,
+    "done": null
+   },
+   {
+    "id": "cy",
+    "title": "Cybersecurity",
+    "questions": 6,
+    "done": null
+   }
+  ],
+  "sync": {
+   "state": "fault",
+   "at": 1798189080000,
+   "lines": [
+    {
+     "state": "clock",
+     "attention": true
+    }
+   ],
+   "busy": null,
+   "failed": null,
+   "review": null,
+   "label": "Documents/apcy-sync",
+   "answers": 400,
+   "devices": [
+    {
+     "name": "Phone",
+     "own": true,
+     "lastAnswer": 1797980759934
+    },
+    {
+     "name": "Laptop",
+     "own": false,
+     "lastAnswer": 1798117200000
+    }
+   ],
+   "wrote": null
+  },
+  "packs": [],
+  "stars": 2,
+  "flags": 4,
+  "version": "0.1.0"
+ },
+ "sync-unsaved": {
+  "programs": [
+   {
+    "id": "sat-rw",
+    "title": "Reading and Writing",
+    "on": true,
+    "exam": null
+   },
+   {
+    "id": "sat-math",
+    "title": "Math",
+    "on": true,
+    "exam": null
+   },
+   {
+    "id": "bc",
+    "title": "Calculus BC",
+    "on": false,
+    "exam": null
+   },
+   {
+    "id": "cy",
+    "title": "Cybersecurity",
+    "on": true,
+    "exam": "2027-03-13"
+   }
+  ],
+  "today": "2026-12-25",
+  "placement": [
+   {
+    "id": "sat-rw",
+    "title": "Reading and Writing",
+    "questions": 6,
+    "done": null
+   },
+   {
+    "id": "sat-math",
+    "title": "Math",
+    "questions": 6,
+    "done": null
+   },
+   {
+    "id": "cy",
+    "title": "Cybersecurity",
+    "questions": 6,
+    "done": null
+   }
+  ],
+  "sync": {
+   "state": "fault",
+   "at": 1798189080000,
+   "lines": [
+    {
+     "state": "unsaved",
+     "attention": true,
+     "act": "retry"
+    }
+   ],
+   "busy": null,
+   "failed": null,
+   "review": null,
+   "label": "Documents/apcy-sync",
+   "answers": 400,
+   "devices": [
+    {
+     "name": "Phone",
+     "own": true,
+     "lastAnswer": 1797980759934
+    },
+    {
+     "name": "Laptop",
+     "own": false,
+     "lastAnswer": 1798117200000
+    }
+   ],
+   "wrote": null
+  },
+  "packs": [],
+  "stars": 2,
+  "flags": 4,
+  "version": "0.1.0"
+ },
+ "sync-missing": {
+  "programs": [
+   {
+    "id": "sat-rw",
+    "title": "Reading and Writing",
+    "on": true,
+    "exam": null
+   },
+   {
+    "id": "sat-math",
+    "title": "Math",
+    "on": true,
+    "exam": null
+   },
+   {
+    "id": "bc",
+    "title": "Calculus BC",
+    "on": false,
+    "exam": null
+   },
+   {
+    "id": "cy",
+    "title": "Cybersecurity",
+    "on": true,
+    "exam": "2027-03-13"
+   }
+  ],
+  "today": "2026-12-25",
+  "placement": [
+   {
+    "id": "sat-rw",
+    "title": "Reading and Writing",
+    "questions": 6,
+    "done": null
+   },
+   {
+    "id": "sat-math",
+    "title": "Math",
+    "questions": 6,
+    "done": null
+   },
+   {
+    "id": "cy",
+    "title": "Cybersecurity",
+    "questions": 6,
+    "done": null
+   }
+  ],
+  "sync": {
+   "state": "fault",
+   "at": 1798095600000,
+   "lines": [
+    {
+     "state": "missing",
+     "attention": true,
+     "act": "choose"
+    }
+   ],
+   "busy": null,
+   "failed": null,
+   "review": null,
+   "label": "Documents/apcy-sync",
+   "answers": 400,
+   "devices": [
+    {
+     "name": "Phone",
+     "own": true,
+     "lastAnswer": 1797980759934
+    },
+    {
+     "name": "Laptop",
+     "own": false,
+     "lastAnswer": 1798117200000
+    }
+   ],
+   "wrote": null
+  },
+  "packs": [],
+  "stars": 2,
+  "flags": 4,
+  "version": "0.1.0"
+ },
+ "sync-withdrawn": {
+  "programs": [
+   {
+    "id": "sat-rw",
+    "title": "Reading and Writing",
+    "on": true,
+    "exam": null
+   },
+   {
+    "id": "sat-math",
+    "title": "Math",
+    "on": true,
+    "exam": null
+   },
+   {
+    "id": "bc",
+    "title": "Calculus BC",
+    "on": false,
+    "exam": null
+   },
+   {
+    "id": "cy",
+    "title": "Cybersecurity",
+    "on": true,
+    "exam": "2027-03-13"
+   }
+  ],
+  "today": "2026-12-25",
+  "placement": [
+   {
+    "id": "sat-rw",
+    "title": "Reading and Writing",
+    "questions": 6,
+    "done": null
+   },
+   {
+    "id": "sat-math",
+    "title": "Math",
+    "questions": 6,
+    "done": null
+   },
+   {
+    "id": "cy",
+    "title": "Cybersecurity",
+    "questions": 6,
+    "done": null
+   }
+  ],
+  "sync": {
+   "state": "fault",
+   "at": 1798095600000,
+   "lines": [
+    {
+     "state": "withdrawn",
+     "attention": true,
+     "act": "choose"
+    }
+   ],
+   "busy": null,
+   "failed": null,
+   "review": null,
+   "label": "Documents/apcy-sync",
+   "answers": 400,
+   "devices": [
+    {
+     "name": "Phone",
+     "own": true,
+     "lastAnswer": 1797980759934
+    },
+    {
+     "name": "Laptop",
+     "own": false,
+     "lastAnswer": 1798117200000
+    }
+   ],
+   "wrote": null
+  },
+  "packs": [],
+  "stars": 2,
+  "flags": 4,
+  "version": "0.1.0"
+ },
+ "sync-unwritten": {
+  "programs": [
+   {
+    "id": "sat-rw",
+    "title": "Reading and Writing",
+    "on": true,
+    "exam": null
+   },
+   {
+    "id": "sat-math",
+    "title": "Math",
+    "on": true,
+    "exam": null
+   },
+   {
+    "id": "bc",
+    "title": "Calculus BC",
+    "on": false,
+    "exam": null
+   },
+   {
+    "id": "cy",
+    "title": "Cybersecurity",
+    "on": true,
+    "exam": "2027-03-13"
+   }
+  ],
+  "today": "2026-12-25",
+  "placement": [
+   {
+    "id": "sat-rw",
+    "title": "Reading and Writing",
+    "questions": 6,
+    "done": null
+   },
+   {
+    "id": "sat-math",
+    "title": "Math",
+    "questions": 6,
+    "done": null
+   },
+   {
+    "id": "cy",
+    "title": "Cybersecurity",
+    "questions": 6,
+    "done": null
+   }
+  ],
+  "sync": {
+   "state": "fault",
+   "at": 1798178400000,
+   "lines": [
+    {
+     "state": "unwritten",
+     "attention": true,
+     "cause": "io"
+    }
+   ],
+   "busy": null,
+   "failed": null,
+   "review": null,
+   "label": "Documents/apcy-sync",
+   "answers": 400,
+   "devices": [
+    {
+     "name": "Phone",
+     "own": true,
+     "lastAnswer": 1797980759934
+    },
+    {
+     "name": "Laptop",
+     "own": false,
+     "lastAnswer": 1798117200000
+    }
+   ],
+   "wrote": null
+  },
+  "packs": [],
+  "stars": 2,
+  "flags": 4,
+  "version": "0.1.0"
+ },
+ "sync-unwritten-read-only": {
+  "programs": [
+   {
+    "id": "sat-rw",
+    "title": "Reading and Writing",
+    "on": true,
+    "exam": null
+   },
+   {
+    "id": "sat-math",
+    "title": "Math",
+    "on": true,
+    "exam": null
+   },
+   {
+    "id": "bc",
+    "title": "Calculus BC",
+    "on": false,
+    "exam": null
+   },
+   {
+    "id": "cy",
+    "title": "Cybersecurity",
+    "on": true,
+    "exam": "2027-03-13"
+   }
+  ],
+  "today": "2026-12-25",
+  "placement": [
+   {
+    "id": "sat-rw",
+    "title": "Reading and Writing",
+    "questions": 6,
+    "done": null
+   },
+   {
+    "id": "sat-math",
+    "title": "Math",
+    "questions": 6,
+    "done": null
+   },
+   {
+    "id": "cy",
+    "title": "Cybersecurity",
+    "questions": 6,
+    "done": null
+   }
+  ],
+  "sync": {
+   "state": "fault",
+   "at": null,
+   "lines": [
+    {
+     "state": "unwritten",
+     "attention": true,
+     "cause": "read-only"
+    }
+   ],
+   "busy": null,
+   "failed": null,
+   "review": null,
+   "label": "Documents/apcy-sync",
+   "answers": 400,
+   "devices": [
+    {
+     "name": "Phone",
+     "own": true,
+     "lastAnswer": 1797980759934
+    },
+    {
+     "name": "Laptop",
+     "own": false,
+     "lastAnswer": 1798117200000
+    }
+   ],
+   "wrote": null
+  },
+  "packs": [],
+  "stars": 2,
+  "flags": 4,
+  "version": "0.1.0"
+ },
+ "sync-unwritten-no-space": {
+  "programs": [
+   {
+    "id": "sat-rw",
+    "title": "Reading and Writing",
+    "on": true,
+    "exam": null
+   },
+   {
+    "id": "sat-math",
+    "title": "Math",
+    "on": true,
+    "exam": null
+   },
+   {
+    "id": "bc",
+    "title": "Calculus BC",
+    "on": false,
+    "exam": null
+   },
+   {
+    "id": "cy",
+    "title": "Cybersecurity",
+    "on": true,
+    "exam": "2027-03-13"
+   }
+  ],
+  "today": "2026-12-25",
+  "placement": [
+   {
+    "id": "sat-rw",
+    "title": "Reading and Writing",
+    "questions": 6,
+    "done": null
+   },
+   {
+    "id": "sat-math",
+    "title": "Math",
+    "questions": 6,
+    "done": null
+   },
+   {
+    "id": "cy",
+    "title": "Cybersecurity",
+    "questions": 6,
+    "done": null
+   }
+  ],
+  "sync": {
+   "state": "fault",
+   "at": 1798178400000,
+   "lines": [
+    {
+     "state": "unwritten",
+     "attention": true,
+     "cause": "no-space"
+    }
+   ],
+   "busy": null,
+   "failed": null,
+   "review": null,
+   "label": "Documents/apcy-sync",
+   "answers": 400,
+   "devices": [
+    {
+     "name": "Phone",
+     "own": true,
+     "lastAnswer": 1797980759934
+    },
+    {
+     "name": "Laptop",
+     "own": false,
+     "lastAnswer": 1798117200000
+    }
+   ],
+   "wrote": null
+  },
+  "packs": [],
+  "stars": 2,
+  "flags": 4,
+  "version": "0.1.0"
+ },
+ "sync-own-storage": {
+  "programs": [
+   {
+    "id": "sat-rw",
+    "title": "Reading and Writing",
+    "on": true,
+    "exam": null
+   },
+   {
+    "id": "sat-math",
+    "title": "Math",
+    "on": true,
+    "exam": null
+   },
+   {
+    "id": "bc",
+    "title": "Calculus BC",
+    "on": false,
+    "exam": null
+   },
+   {
+    "id": "cy",
+    "title": "Cybersecurity",
+    "on": true,
+    "exam": "2027-03-13"
+   }
+  ],
+  "today": "2026-12-25",
+  "placement": [
+   {
+    "id": "sat-rw",
+    "title": "Reading and Writing",
+    "questions": 6,
+    "done": null
+   },
+   {
+    "id": "sat-math",
+    "title": "Math",
+    "questions": 6,
+    "done": null
+   },
+   {
+    "id": "cy",
+    "title": "Cybersecurity",
+    "questions": 6,
+    "done": null
+   }
+  ],
+  "sync": {
+   "state": "fault",
+   "at": 1798178400000,
+   "lines": [
+    {
+     "state": "ownStorage",
+     "attention": true,
+     "cause": "no-space"
+    }
+   ],
+   "busy": null,
+   "failed": null,
+   "review": null,
+   "label": "Documents/apcy-sync",
+   "answers": 400,
+   "devices": [
+    {
+     "name": "Phone",
+     "own": true,
+     "lastAnswer": 1797980759934
+    },
+    {
+     "name": "Laptop",
+     "own": false,
+     "lastAnswer": 1798117200000
+    }
+   ],
+   "wrote": null
+  },
+  "packs": [],
+  "stars": 2,
+  "flags": 4,
+  "version": "0.1.0"
+ },
+ "sync-everything": {
+  "programs": [
+   {
+    "id": "sat-rw",
+    "title": "Reading and Writing",
+    "on": true,
+    "exam": null
+   },
+   {
+    "id": "sat-math",
+    "title": "Math",
+    "on": true,
+    "exam": null
+   },
+   {
+    "id": "bc",
+    "title": "Calculus BC",
+    "on": false,
+    "exam": null
+   },
+   {
+    "id": "cy",
+    "title": "Cybersecurity",
+    "on": true,
+    "exam": "2027-03-13"
+   }
+  ],
+  "today": "2026-12-25",
+  "placement": [
+   {
+    "id": "sat-rw",
+    "title": "Reading and Writing",
+    "questions": 6,
+    "done": null
+   },
+   {
+    "id": "sat-math",
+    "title": "Math",
+    "questions": 6,
+    "done": null
+   },
+   {
+    "id": "cy",
+    "title": "Cybersecurity",
+    "questions": 6,
+    "done": null
+   }
+  ],
+  "sync": {
+   "state": "fault",
+   "at": 1798189080000,
+   "lines": [
+    {
+     "state": "unsaved",
+     "attention": true,
+     "act": "retry"
+    },
+    {
+     "state": "clock",
+     "attention": true
+    },
+    {
+     "state": "unsynced",
+     "attention": false
+    },
+    {
+     "state": "gap",
+     "attention": false,
+     "name": "Laptop",
+     "count": 2
+    },
+    {
+     "state": "newer",
+     "attention": false
+    }
+   ],
+   "busy": null,
+   "failed": null,
+   "review": null,
+   "label": "Documents/apcy-sync",
+   "answers": 400,
+   "devices": [
+    {
+     "name": "Phone",
+     "own": true,
+     "lastAnswer": 1797980759934
+    },
+    {
+     "name": "Laptop",
+     "own": false,
+     "lastAnswer": 1798117200000
+    }
+   ],
+   "wrote": null
+  },
+  "packs": [],
+  "stars": 2,
+  "flags": 4,
+  "version": "0.1.0"
+ },
+ "sync-writing": {
+  "programs": [
+   {
+    "id": "sat-rw",
+    "title": "Reading and Writing",
+    "on": true,
+    "exam": null
+   },
+   {
+    "id": "sat-math",
+    "title": "Math",
+    "on": true,
+    "exam": null
+   },
+   {
+    "id": "bc",
+    "title": "Calculus BC",
+    "on": false,
+    "exam": null
+   },
+   {
+    "id": "cy",
+    "title": "Cybersecurity",
+    "on": true,
+    "exam": "2027-03-13"
+   }
+  ],
+  "today": "2026-12-25",
+  "placement": [
+   {
+    "id": "sat-rw",
+    "title": "Reading and Writing",
+    "questions": 6,
+    "done": null
+   },
+   {
+    "id": "sat-math",
+    "title": "Math",
+    "questions": 6,
+    "done": null
+   },
+   {
+    "id": "cy",
+    "title": "Cybersecurity",
+    "questions": 6,
+    "done": null
+   }
+  ],
+  "sync": {
+   "state": "on",
+   "at": 1798189080000,
+   "lines": [
+    {
+     "state": "ready",
+     "attention": false,
+     "name": "Laptop",
+     "at": 1798117200000
+    }
+   ],
+   "busy": "writing",
+   "failed": null,
+   "review": null,
+   "label": "Documents/apcy-sync",
+   "answers": 400,
+   "devices": [
+    {
+     "name": "Phone",
+     "own": true,
+     "lastAnswer": 1797980759934
+    },
+    {
+     "name": "Laptop",
+     "own": false,
+     "lastAnswer": 1798117200000
+    }
+   ],
+   "wrote": null
+  },
+  "packs": [],
+  "stars": 2,
+  "flags": 4,
+  "version": "0.1.0"
+ },
+ "sync-wrote": {
+  "programs": [
+   {
+    "id": "sat-rw",
+    "title": "Reading and Writing",
+    "on": true,
+    "exam": null
+   },
+   {
+    "id": "sat-math",
+    "title": "Math",
+    "on": true,
+    "exam": null
+   },
+   {
+    "id": "bc",
+    "title": "Calculus BC",
+    "on": false,
+    "exam": null
+   },
+   {
+    "id": "cy",
+    "title": "Cybersecurity",
+    "on": true,
+    "exam": "2027-03-13"
+   }
+  ],
+  "today": "2026-12-25",
+  "placement": [
+   {
+    "id": "sat-rw",
+    "title": "Reading and Writing",
+    "questions": 6,
+    "done": null
+   },
+   {
+    "id": "sat-math",
+    "title": "Math",
+    "questions": 6,
+    "done": null
+   },
+   {
+    "id": "cy",
+    "title": "Cybersecurity",
+    "questions": 6,
+    "done": null
+   }
+  ],
+  "sync": {
+   "state": "on",
+   "at": 1798189080000,
+   "lines": [
+    {
+     "state": "ready",
+     "attention": false,
+     "name": "Laptop",
+     "at": 1798117200000
+    }
+   ],
+   "busy": null,
+   "failed": null,
+   "review": null,
+   "label": "Documents/apcy-sync",
+   "answers": 400,
+   "devices": [
+    {
+     "name": "Phone",
+     "own": true,
+     "lastAnswer": 1797980759934
+    },
+    {
+     "name": "Laptop",
+     "own": false,
+     "lastAnswer": 1798117200000
+    }
+   ],
+   "wrote": true
+  },
+  "packs": [],
+  "stars": 2,
+  "flags": 4,
+  "version": "0.1.0"
+ },
+ "sync-not-wrote": {
+  "programs": [
+   {
+    "id": "sat-rw",
+    "title": "Reading and Writing",
+    "on": true,
+    "exam": null
+   },
+   {
+    "id": "sat-math",
+    "title": "Math",
+    "on": true,
+    "exam": null
+   },
+   {
+    "id": "bc",
+    "title": "Calculus BC",
+    "on": false,
+    "exam": null
+   },
+   {
+    "id": "cy",
+    "title": "Cybersecurity",
+    "on": true,
+    "exam": "2027-03-13"
+   }
+  ],
+  "today": "2026-12-25",
+  "placement": [
+   {
+    "id": "sat-rw",
+    "title": "Reading and Writing",
+    "questions": 6,
+    "done": null
+   },
+   {
+    "id": "sat-math",
+    "title": "Math",
+    "questions": 6,
+    "done": null
+   },
+   {
+    "id": "cy",
+    "title": "Cybersecurity",
+    "questions": 6,
+    "done": null
+   }
+  ],
+  "sync": {
+   "state": "fault",
+   "at": 1798189080000,
+   "lines": [
+    {
+     "state": "unwritten",
+     "attention": true,
+     "cause": "io"
+    }
+   ],
+   "busy": null,
+   "failed": null,
+   "review": null,
+   "label": "Documents/apcy-sync",
+   "answers": 400,
+   "devices": [
+    {
+     "name": "Phone",
+     "own": true,
+     "lastAnswer": 1797980759934
+    },
+    {
+     "name": "Laptop",
+     "own": false,
+     "lastAnswer": 1798117200000
+    }
+   ],
+   "wrote": false
+  },
+  "packs": [],
+  "stars": 2,
+  "flags": 4,
+  "version": "0.1.0"
+ },
+ "sync-stopping": {
+  "programs": [
+   {
+    "id": "sat-rw",
+    "title": "Reading and Writing",
+    "on": true,
+    "exam": null
+   },
+   {
+    "id": "sat-math",
+    "title": "Math",
+    "on": true,
+    "exam": null
+   },
+   {
+    "id": "bc",
+    "title": "Calculus BC",
+    "on": false,
+    "exam": null
+   },
+   {
+    "id": "cy",
+    "title": "Cybersecurity",
+    "on": true,
+    "exam": "2027-03-13"
+   }
+  ],
+  "today": "2026-12-25",
+  "placement": [
+   {
+    "id": "sat-rw",
+    "title": "Reading and Writing",
+    "questions": 6,
+    "done": null
+   },
+   {
+    "id": "sat-math",
+    "title": "Math",
+    "questions": 6,
+    "done": null
+   },
+   {
+    "id": "cy",
+    "title": "Cybersecurity",
+    "questions": 6,
+    "done": null
+   }
+  ],
+  "sync": {
+   "state": "on",
+   "at": 1798189080000,
+   "lines": [
+    {
+     "state": "ready",
+     "attention": false,
+     "name": "Laptop",
+     "at": 1798117200000
+    }
+   ],
+   "busy": "stopping",
+   "failed": null,
+   "review": null,
+   "label": "Documents/apcy-sync",
+   "answers": 400,
+   "devices": [
+    {
+     "name": "Phone",
+     "own": true,
+     "lastAnswer": 1797980759934
+    },
+    {
+     "name": "Laptop",
+     "own": false,
+     "lastAnswer": 1798117200000
+    }
+   ],
+   "wrote": null
+  },
+  "packs": [],
+  "stars": 2,
+  "flags": 4,
+  "version": "0.1.0"
+ },
+ "sync-stop-failed": {
+  "programs": [
+   {
+    "id": "sat-rw",
+    "title": "Reading and Writing",
+    "on": true,
+    "exam": null
+   },
+   {
+    "id": "sat-math",
+    "title": "Math",
+    "on": true,
+    "exam": null
+   },
+   {
+    "id": "bc",
+    "title": "Calculus BC",
+    "on": false,
+    "exam": null
+   },
+   {
+    "id": "cy",
+    "title": "Cybersecurity",
+    "on": true,
+    "exam": "2027-03-13"
+   }
+  ],
+  "today": "2026-12-25",
+  "placement": [
+   {
+    "id": "sat-rw",
+    "title": "Reading and Writing",
+    "questions": 6,
+    "done": null
+   },
+   {
+    "id": "sat-math",
+    "title": "Math",
+    "questions": 6,
+    "done": null
+   },
+   {
+    "id": "cy",
+    "title": "Cybersecurity",
+    "questions": 6,
+    "done": null
+   }
+  ],
+  "sync": {
+   "state": "on",
+   "at": 1798189080000,
+   "lines": [
+    {
+     "state": "ready",
+     "attention": false,
+     "name": "Laptop",
+     "at": 1798117200000
+    }
+   ],
+   "busy": null,
+   "failed": "stop",
+   "review": null,
+   "label": "Documents/apcy-sync",
+   "answers": 400,
+   "devices": [
+    {
+     "name": "Phone",
+     "own": true,
+     "lastAnswer": 1797980759934
+    },
+    {
+     "name": "Laptop",
+     "own": false,
+     "lastAnswer": 1798117200000
+    }
+   ],
+   "wrote": null
+  },
+  "packs": [],
+  "stars": 2,
+  "flags": 4,
+  "version": "0.1.0"
+ },
+ "sync-rename-failed": {
+  "programs": [
+   {
+    "id": "sat-rw",
+    "title": "Reading and Writing",
+    "on": true,
+    "exam": null
+   },
+   {
+    "id": "sat-math",
+    "title": "Math",
+    "on": true,
+    "exam": null
+   },
+   {
+    "id": "bc",
+    "title": "Calculus BC",
+    "on": false,
+    "exam": null
+   },
+   {
+    "id": "cy",
+    "title": "Cybersecurity",
+    "on": true,
+    "exam": "2027-03-13"
+   }
+  ],
+  "today": "2026-12-25",
+  "placement": [
+   {
+    "id": "sat-rw",
+    "title": "Reading and Writing",
+    "questions": 6,
+    "done": null
+   },
+   {
+    "id": "sat-math",
+    "title": "Math",
+    "questions": 6,
+    "done": null
+   },
+   {
+    "id": "cy",
+    "title": "Cybersecurity",
+    "questions": 6,
+    "done": null
+   }
+  ],
+  "sync": {
+   "state": "on",
+   "at": 1798189080000,
+   "lines": [
+    {
+     "state": "ready",
+     "attention": false,
+     "name": "Laptop",
+     "at": 1798117200000
+    }
+   ],
+   "busy": null,
+   "failed": "rename",
+   "review": null,
+   "label": "Documents/apcy-sync",
+   "answers": 400,
+   "devices": [
+    {
+     "name": "Phone",
+     "own": true,
+     "lastAnswer": 1797980759934
+    },
+    {
+     "name": "Laptop",
+     "own": false,
+     "lastAnswer": 1798117200000
+    }
+   ],
+   "wrote": null
+  },
+  "packs": [],
+  "stars": 2,
+  "flags": 4,
+  "version": "0.1.0"
+ },
+ "settings": {
+  "programs": [
+   {
+    "id": "sat-rw",
+    "title": "Reading and Writing",
+    "on": true,
+    "exam": null
+   },
+   {
+    "id": "sat-math",
+    "title": "Math",
+    "on": true,
+    "exam": null
+   },
+   {
+    "id": "bc",
+    "title": "Calculus BC",
+    "on": false,
+    "exam": null
+   },
+   {
+    "id": "cy",
+    "title": "Cybersecurity",
+    "on": true,
+    "exam": "2027-03-13"
+   }
+  ],
+  "today": "2026-12-25",
+  "placement": [
+   {
+    "id": "sat-rw",
+    "title": "Reading and Writing",
+    "questions": 6,
+    "done": null
+   },
+   {
+    "id": "sat-math",
+    "title": "Math",
+    "questions": 6,
+    "done": null
+   },
+   {
+    "id": "cy",
+    "title": "Cybersecurity",
+    "questions": 6,
+    "done": null
+   }
+  ],
+  "sync": {
+   "state": "on",
+   "at": 1798189080000,
+   "lines": [
+    {
+     "state": "ready",
+     "attention": false,
+     "name": "Laptop",
+     "at": 1798117200000
+    }
+   ],
+   "busy": null,
+   "failed": null,
+   "review": null,
+   "label": "Documents/apcy-sync",
+   "answers": 400,
+   "devices": [
+    {
+     "name": "Phone",
+     "own": true,
+     "lastAnswer": 1797980759934
+    },
+    {
+     "name": "Laptop",
+     "own": false,
+     "lastAnswer": 1798117200000
+    }
+   ],
+   "wrote": null
+  },
+  "packs": [
+   {
+    "name": "boundaries",
+    "questions": 12,
+    "refused": null,
+    "reason": null,
+    "arriving": false
+   },
+   {
+    "name": "chainrule",
+    "questions": 1,
+    "refused": null,
+    "reason": null,
+    "arriving": false
+   },
+   {
+    "name": "draft",
+    "questions": null,
+    "refused": null,
+    "reason": null,
+    "arriving": true
+   },
+   {
+    "name": "figures",
+    "questions": null,
+    "refused": null,
+    "reason": "Question 3 has a figure. Packs cannot hold figures.",
+    "arriving": false
+   },
+   {
+    "name": "huge",
+    "questions": null,
+    "refused": "size",
+    "reason": null,
+    "arriving": false
+   },
+   {
+    "name": "late",
+    "questions": null,
+    "refused": "count",
+    "reason": null,
+    "arriving": false
+   },
+   {
+    "name": "torn",
+    "questions": null,
+    "refused": "unfinished",
+    "reason": null,
+    "arriving": false
+   },
+   {
+    "name": "locked",
+    "questions": null,
+    "refused": "unreadable",
+    "reason": null,
+    "arriving": false
+   }
+  ],
+  "stars": 2,
+  "flags": 4,
+  "version": "0.1.0"
+ },
+ "settings-new": {
+  "programs": [
+   {
+    "id": "sat-rw",
+    "title": "Reading and Writing",
+    "on": true,
+    "exam": null
+   },
+   {
+    "id": "sat-math",
+    "title": "Math",
+    "on": true,
+    "exam": null
+   },
+   {
+    "id": "bc",
+    "title": "Calculus BC",
+    "on": true,
+    "exam": null
+   },
+   {
+    "id": "cy",
+    "title": "Cybersecurity",
+    "on": true,
+    "exam": null
+   }
+  ],
+  "today": "2026-12-25",
+  "placement": [
+   {
+    "id": "sat-rw",
+    "title": "Reading and Writing",
+    "questions": 6,
+    "done": null
+   },
+   {
+    "id": "sat-math",
+    "title": "Math",
+    "questions": 6,
+    "done": null
+   },
+   {
+    "id": "bc",
+    "title": "Calculus BC",
+    "questions": 6,
+    "done": null
+   },
+   {
+    "id": "cy",
+    "title": "Cybersecurity",
+    "questions": 6,
+    "done": null
+   }
+  ],
+  "sync": {
+   "state": "off",
+   "at": null,
+   "lines": [
+    {
+     "state": "off",
+     "attention": false
+    }
+   ],
+   "busy": null,
+   "failed": null,
+   "review": null,
+   "label": null,
+   "answers": 0,
+   "devices": [
+    {
+     "name": null,
+     "own": true,
+     "lastAnswer": null
+    }
+   ],
+   "wrote": null
+  },
+  "packs": [],
+  "stars": 0,
+  "flags": 0,
+  "version": "0.1.0"
+ },
+ "packs": {
+  "programs": [
+   {
+    "id": "sat-rw",
+    "title": "Reading and Writing",
+    "on": true,
+    "exam": null
+   },
+   {
+    "id": "sat-math",
+    "title": "Math",
+    "on": true,
+    "exam": null
+   },
+   {
+    "id": "bc",
+    "title": "Calculus BC",
+    "on": false,
+    "exam": null
+   },
+   {
+    "id": "cy",
+    "title": "Cybersecurity",
+    "on": true,
+    "exam": "2027-03-13"
+   }
+  ],
+  "today": "2026-12-25",
+  "placement": [
+   {
+    "id": "sat-rw",
+    "title": "Reading and Writing",
+    "questions": 6,
+    "done": null
+   },
+   {
+    "id": "sat-math",
+    "title": "Math",
+    "questions": 6,
+    "done": null
+   },
+   {
+    "id": "cy",
+    "title": "Cybersecurity",
+    "questions": 6,
+    "done": null
+   }
+  ],
+  "sync": {
+   "state": "on",
+   "at": 1798189080000,
+   "lines": [
+    {
+     "state": "ready",
+     "attention": false,
+     "name": "Laptop",
+     "at": 1798117200000
+    }
+   ],
+   "busy": null,
+   "failed": null,
+   "review": null,
+   "label": "Documents/apcy-sync",
+   "answers": 400,
+   "devices": [
+    {
+     "name": "Phone",
+     "own": true,
+     "lastAnswer": 1797980759934
+    },
+    {
+     "name": "Laptop",
+     "own": false,
+     "lastAnswer": 1798117200000
+    }
+   ],
+   "wrote": null
+  },
+  "packs": [
+   {
+    "name": "boundaries",
+    "questions": 12,
+    "refused": null,
+    "reason": null,
+    "arriving": false
+   },
+   {
+    "name": "chainrule",
+    "questions": 1,
+    "refused": null,
+    "reason": null,
+    "arriving": false
+   },
+   {
+    "name": "draft",
+    "questions": null,
+    "refused": null,
+    "reason": null,
+    "arriving": true
+   },
+   {
+    "name": "figures",
+    "questions": null,
+    "refused": null,
+    "reason": "Question 3 has a figure. Packs cannot hold figures.",
+    "arriving": false
+   },
+   {
+    "name": "huge",
+    "questions": null,
+    "refused": "size",
+    "reason": null,
+    "arriving": false
+   },
+   {
+    "name": "late",
+    "questions": null,
+    "refused": "count",
+    "reason": null,
+    "arriving": false
+   },
+   {
+    "name": "torn",
+    "questions": null,
+    "refused": "unfinished",
+    "reason": null,
+    "arriving": false
+   },
+   {
+    "name": "locked",
+    "questions": null,
+    "refused": "unreadable",
+    "reason": null,
+    "arriving": false
+   }
+  ],
+  "stars": 2,
+  "flags": 4,
+  "version": "0.1.0"
+ },
+ "packs-none": {
+  "programs": [
+   {
+    "id": "sat-rw",
+    "title": "Reading and Writing",
+    "on": true,
+    "exam": null
+   },
+   {
+    "id": "sat-math",
+    "title": "Math",
+    "on": true,
+    "exam": null
+   },
+   {
+    "id": "bc",
+    "title": "Calculus BC",
+    "on": false,
+    "exam": null
+   },
+   {
+    "id": "cy",
+    "title": "Cybersecurity",
+    "on": true,
+    "exam": "2027-03-13"
+   }
+  ],
+  "today": "2026-12-25",
+  "placement": [
+   {
+    "id": "sat-rw",
+    "title": "Reading and Writing",
+    "questions": 6,
+    "done": null
+   },
+   {
+    "id": "sat-math",
+    "title": "Math",
+    "questions": 6,
+    "done": null
+   },
+   {
+    "id": "cy",
+    "title": "Cybersecurity",
+    "questions": 6,
+    "done": null
+   }
+  ],
+  "sync": {
+   "state": "on",
+   "at": 1798189080000,
+   "lines": [
+    {
+     "state": "ready",
+     "attention": false,
+     "name": "Laptop",
+     "at": 1798117200000
+    }
+   ],
+   "busy": null,
+   "failed": null,
+   "review": null,
+   "label": "Documents/apcy-sync",
+   "answers": 400,
+   "devices": [
+    {
+     "name": "Phone",
+     "own": true,
+     "lastAnswer": 1797980759934
+    },
+    {
+     "name": "Laptop",
+     "own": false,
+     "lastAnswer": 1798117200000
+    }
+   ],
+   "wrote": null
+  },
+  "packs": [],
+  "stars": 2,
+  "flags": 4,
+  "version": "0.1.0"
+ },
+ "packs-off": {
+  "programs": [
+   {
+    "id": "sat-rw",
+    "title": "Reading and Writing",
+    "on": true,
+    "exam": null
+   },
+   {
+    "id": "sat-math",
+    "title": "Math",
+    "on": true,
+    "exam": null
+   },
+   {
+    "id": "bc",
+    "title": "Calculus BC",
+    "on": false,
+    "exam": null
+   },
+   {
+    "id": "cy",
+    "title": "Cybersecurity",
+    "on": true,
+    "exam": "2027-03-13"
+   }
+  ],
+  "today": "2026-12-25",
+  "placement": [
+   {
+    "id": "sat-rw",
+    "title": "Reading and Writing",
+    "questions": 6,
+    "done": null
+   },
+   {
+    "id": "sat-math",
+    "title": "Math",
+    "questions": 6,
+    "done": null
+   },
+   {
+    "id": "cy",
+    "title": "Cybersecurity",
+    "questions": 6,
+    "done": null
+   }
+  ],
+  "sync": {
+   "state": "off",
+   "at": null,
+   "lines": [
+    {
+     "state": "off",
+     "attention": false
+    }
+   ],
+   "busy": null,
+   "failed": null,
+   "review": null,
+   "label": null,
+   "answers": 400,
+   "devices": [
+    {
+     "name": "Phone",
+     "own": true,
+     "lastAnswer": 1797980759934
+    }
+   ],
+   "wrote": null
+  },
+  "packs": [],
+  "stars": 2,
+  "flags": 4,
+  "version": "0.1.0"
+ },
+ "stars": {
+  "programs": [
+   {
+    "id": "sat-rw",
+    "title": "Reading and Writing",
+    "on": true,
+    "exam": null
+   },
+   {
+    "id": "sat-math",
+    "title": "Math",
+    "on": true,
+    "exam": null
+   },
+   {
+    "id": "bc",
+    "title": "Calculus BC",
+    "on": false,
+    "exam": null
+   },
+   {
+    "id": "cy",
+    "title": "Cybersecurity",
+    "on": true,
+    "exam": "2027-03-13"
+   }
+  ],
+  "today": "2026-12-25",
+  "placement": [
+   {
+    "id": "sat-rw",
+    "title": "Reading and Writing",
+    "questions": 6,
+    "done": null
+   },
+   {
+    "id": "sat-math",
+    "title": "Math",
+    "questions": 6,
+    "done": null
+   },
+   {
+    "id": "cy",
+    "title": "Cybersecurity",
+    "questions": 6,
+    "done": null
+   }
+  ],
+  "sync": {
+   "state": "on",
+   "at": 1798189080000,
+   "lines": [
+    {
+     "state": "ready",
+     "attention": false,
+     "name": "Laptop",
+     "at": 1798117200000
+    }
+   ],
+   "busy": null,
+   "failed": null,
+   "review": null,
+   "label": "Documents/apcy-sync",
+   "answers": 400,
+   "devices": [
+    {
+     "name": "Phone",
+     "own": true,
+     "lastAnswer": 1797980759934
+    },
+    {
+     "name": "Laptop",
+     "own": false,
+     "lastAnswer": 1798117200000
+    }
+   ],
+   "wrote": null
+  },
+  "packs": [],
+  "stars": 2,
+  "flags": 4,
+  "version": "0.1.0",
+  "starred": [
+   {
+    "id": "sat-rw-i",
+    "title": "Information and Ideas",
+    "program": {
+     "id": "sat-rw",
+     "title": "Reading and Writing"
+    },
+    "skills": [
+     {
+      "id": "sat-rw-i-01",
+      "title": "Central Ideas and Details",
+      "on": false
+     },
+     {
+      "id": "sat-rw-i-02",
+      "title": "Inferences",
+      "on": false
+     },
+     {
+      "id": "sat-rw-i-03",
+      "title": "Command of Evidence",
+      "on": false
+     }
+    ]
+   },
+   {
+    "id": "sat-rw-c",
+    "title": "Craft and Structure",
+    "program": {
+     "id": "sat-rw",
+     "title": "Reading and Writing"
+    },
+    "skills": [
+     {
+      "id": "sat-rw-c-01",
+      "title": "Words in Context",
+      "on": false
+     },
+     {
+      "id": "sat-rw-c-02",
+      "title": "Text Structure and Purpose",
+      "on": false
+     },
+     {
+      "id": "sat-rw-c-03",
+      "title": "Cross-Text Connections",
+      "on": false
+     }
+    ]
+   },
+   {
+    "id": "sat-rw-e",
+    "title": "Expression of Ideas",
+    "program": {
+     "id": "sat-rw",
+     "title": "Reading and Writing"
+    },
+    "skills": [
+     {
+      "id": "sat-rw-e-01",
+      "title": "Rhetorical Synthesis",
+      "on": false
+     },
+     {
+      "id": "sat-rw-e-02",
+      "title": "Transitions",
+      "on": false
+     }
+    ]
+   },
+   {
+    "id": "sat-rw-s",
+    "title": "Standard English Conventions",
+    "program": {
+     "id": "sat-rw",
+     "title": "Reading and Writing"
+    },
+    "skills": [
+     {
+      "id": "sat-rw-s-01",
+      "title": "Boundaries",
+      "on": false
+     },
+     {
+      "id": "sat-rw-s-02",
+      "title": "Form, Structure, and Sense",
+      "on": false
+     }
+    ]
+   },
+   {
+    "id": "sat-m-a",
+    "title": "Algebra",
+    "program": {
+     "id": "sat-math",
+     "title": "Math"
+    },
+    "skills": [
+     {
+      "id": "sat-m-a-01",
+      "title": "Linear equations in one variable",
+      "on": false
+     },
+     {
+      "id": "sat-m-a-02",
+      "title": "Linear functions",
+      "on": false
+     },
+     {
+      "id": "sat-m-a-03",
+      "title": "Linear equations in two variables",
+      "on": false
+     },
+     {
+      "id": "sat-m-a-04",
+      "title": "Systems of two linear equations in two variables",
+      "on": false
+     },
+     {
+      "id": "sat-m-a-05",
+      "title": "Linear inequalities in one or two variables",
+      "on": false
+     }
+    ]
+   },
+   {
+    "id": "sat-m-am",
+    "title": "Advanced Math",
+    "program": {
+     "id": "sat-math",
+     "title": "Math"
+    },
+    "skills": [
+     {
+      "id": "sat-m-am-01",
+      "title": "Nonlinear functions",
+      "on": false
+     },
+     {
+      "id": "sat-m-am-02",
+      "title": "Nonlinear equations in one variable",
+      "on": false
+     },
+     {
+      "id": "sat-m-am-03",
+      "title": "Systems of equations in two variables",
+      "on": false
+     },
+     {
+      "id": "sat-m-am-04",
+      "title": "Equivalent expressions",
+      "on": false
+     }
+    ]
+   },
+   {
+    "id": "sat-m-pda",
+    "title": "Problem-Solving and Data Analysis",
+    "program": {
+     "id": "sat-math",
+     "title": "Math"
+    },
+    "skills": [
+     {
+      "id": "sat-m-pda-01",
+      "title": "Ratios, rates, proportional relationships, and units",
+      "on": false
+     },
+     {
+      "id": "sat-m-pda-02",
+      "title": "Percentages",
+      "on": false
+     },
+     {
+      "id": "sat-m-pda-03",
+      "title": "One-variable data (distributions and measures of center and spread)",
+      "on": false
+     },
+     {
+      "id": "sat-m-pda-04",
+      "title": "Two-variable data (models and scatterplots)",
+      "on": false
+     },
+     {
+      "id": "sat-m-pda-05",
+      "title": "Probability and conditional probability",
+      "on": false
+     },
+     {
+      "id": "sat-m-pda-06",
+      "title": "Inference from sample statistics and margin of error",
+      "on": false
+     },
+     {
+      "id": "sat-m-pda-07",
+      "title": "Evaluating statistical claims (observational studies and experiments)",
+      "on": false
+     }
+    ]
+   },
+   {
+    "id": "sat-m-gt",
+    "title": "Geometry and Trigonometry",
+    "program": {
+     "id": "sat-math",
+     "title": "Math"
+    },
+    "skills": [
+     {
+      "id": "sat-m-gt-01",
+      "title": "Area and volume",
+      "on": false
+     },
+     {
+      "id": "sat-m-gt-02",
+      "title": "Lines, angles, and triangles",
+      "on": false
+     },
+     {
+      "id": "sat-m-gt-03",
+      "title": "Right triangles and trigonometry",
+      "on": false
+     },
+     {
+      "id": "sat-m-gt-04",
+      "title": "Circles",
+      "on": true
+     }
+    ]
+   },
+   {
+    "id": "cy-u1",
+    "title": "Introduction to Security",
+    "program": {
+     "id": "cy",
+     "title": "Cybersecurity"
+    },
+    "skills": [
+     {
+      "id": "cy-1-1",
+      "title": "Understanding Social Engineering",
+      "on": false
+     },
+     {
+      "id": "cy-1-2",
+      "title": "Suspicious Website Logins",
+      "on": false
+     },
+     {
+      "id": "cy-1-3",
+      "title": "Best Practices for Public Networks",
+      "on": false
+     },
+     {
+      "id": "cy-1-4",
+      "title": "AI-Based Cybersecurity Attacks",
+      "on": false
+     },
+     {
+      "id": "cy-1-5",
+      "title": "Leveraging AI in Cyber Defense",
+      "on": true
+     }
+    ]
+   },
+   {
+    "id": "cy-u2",
+    "title": "Securing Spaces",
+    "program": {
+     "id": "cy",
+     "title": "Cybersecurity"
+    },
+    "skills": [
+     {
+      "id": "cy-2-1",
+      "title": "Cyber Foundations",
+      "on": false
+     },
+     {
+      "id": "cy-2-2",
+      "title": "Physical Vulnerabilities and Attacks",
+      "on": false
+     },
+     {
+      "id": "cy-2-3",
+      "title": "Protecting Physical Spaces",
+      "on": false
+     },
+     {
+      "id": "cy-2-4",
+      "title": "Detecting Physical Attacks",
+      "on": false
+     }
+    ]
+   },
+   {
+    "id": "cy-u3",
+    "title": "Securing Networks",
+    "program": {
+     "id": "cy",
+     "title": "Cybersecurity"
+    },
+    "skills": [
+     {
+      "id": "cy-3-1",
+      "title": "Network Vulnerabilities and Attacks",
+      "on": false
+     },
+     {
+      "id": "cy-3-2",
+      "title": "Protecting Networks: Managerial Controls and Wireless Security",
+      "on": false
+     },
+     {
+      "id": "cy-3-3",
+      "title": "Protecting Networks: Segmentation",
+      "on": false
+     },
+     {
+      "id": "cy-3-4",
+      "title": "Protecting Networks: Firewalls",
+      "on": false
+     },
+     {
+      "id": "cy-3-5",
+      "title": "Detecting Network Attacks",
+      "on": false
+     }
+    ]
+   },
+   {
+    "id": "cy-u4",
+    "title": "Securing Devices",
+    "program": {
+     "id": "cy",
+     "title": "Cybersecurity"
+    },
+    "skills": [
+     {
+      "id": "cy-4-1",
+      "title": "Device Vulnerabilities and Attacks",
+      "on": false
+     },
+     {
+      "id": "cy-4-2",
+      "title": "Authentication",
+      "on": false
+     },
+     {
+      "id": "cy-4-3",
+      "title": "Protecting Devices",
+      "on": false
+     },
+     {
+      "id": "cy-4-4",
+      "title": "Detecting Attacks on Devices",
+      "on": false
+     }
+    ]
+   },
+   {
+    "id": "cy-u5",
+    "title": "Securing Applications and Data",
+    "program": {
+     "id": "cy",
+     "title": "Cybersecurity"
+    },
+    "skills": [
+     {
+      "id": "cy-5-1",
+      "title": "Application and Data Vulnerabilities and Attacks",
+      "on": false
+     },
+     {
+      "id": "cy-5-2",
+      "title": "Protecting Applications and Data: Managerial Controls and Access Controls",
+      "on": false
+     },
+     {
+      "id": "cy-5-3",
+      "title": "Protecting Stored Data with Cryptography",
+      "on": false
+     },
+     {
+      "id": "cy-5-4",
+      "title": "Asymmetric Cryptography",
+      "on": false
+     },
+     {
+      "id": "cy-5-5",
+      "title": "Protecting Applications",
+      "on": false
+     },
+     {
+      "id": "cy-5-6",
+      "title": "Detecting Attacks on Data and Applications",
+      "on": false
+     }
+    ]
+   }
+  ]
+ },
+ "flags": {
+  "programs": [
+   {
+    "id": "sat-rw",
+    "title": "Reading and Writing",
+    "on": true,
+    "exam": null
+   },
+   {
+    "id": "sat-math",
+    "title": "Math",
+    "on": true,
+    "exam": null
+   },
+   {
+    "id": "bc",
+    "title": "Calculus BC",
+    "on": false,
+    "exam": null
+   },
+   {
+    "id": "cy",
+    "title": "Cybersecurity",
+    "on": true,
+    "exam": "2027-03-13"
+   }
+  ],
+  "today": "2026-12-25",
+  "placement": [
+   {
+    "id": "sat-rw",
+    "title": "Reading and Writing",
+    "questions": 6,
+    "done": null
+   },
+   {
+    "id": "sat-math",
+    "title": "Math",
+    "questions": 6,
+    "done": null
+   },
+   {
+    "id": "cy",
+    "title": "Cybersecurity",
+    "questions": 6,
+    "done": null
+   }
+  ],
+  "sync": {
+   "state": "on",
+   "at": 1798189080000,
+   "lines": [
+    {
+     "state": "ready",
+     "attention": false,
+     "name": "Laptop",
+     "at": 1798117200000
+    }
+   ],
+   "busy": null,
+   "failed": null,
+   "review": null,
+   "label": "Documents/apcy-sync",
+   "answers": 400,
+   "devices": [
+    {
+     "name": "Phone",
+     "own": true,
+     "lastAnswer": 1797980759934
+    },
+    {
+     "name": "Laptop",
+     "own": false,
+     "lastAnswer": 1798117200000
+    }
+   ],
+   "wrote": null
+  },
+  "packs": [],
+  "stars": 2,
+  "flags": 4,
+  "version": "0.1.0",
+  "flagged": [
+   {
+    "item": "x-gone-001",
+    "skill": "x-gone-001",
+    "reason": "wrong",
+    "at": 1798099200000
+   },
+   {
+    "item": "x-fxtrainer-003",
+    "skill": "Understanding Social Engineering",
+    "reason": "hide",
+    "at": 1798088400000
+   },
+   {
+    "item": "x-fxtrainer-002",
+    "skill": "Understanding Social Engineering",
+    "reason": "unclear",
+    "at": 1798084800000
+   },
+   {
+    "item": "x-fxtrainer-001",
+    "skill": "Understanding Social Engineering",
+    "reason": "wrong",
+    "at": 1798081200000
+   }
+  ]
+ },
+ "flags-none": {
+  "programs": [
+   {
+    "id": "sat-rw",
+    "title": "Reading and Writing",
+    "on": true,
+    "exam": null
+   },
+   {
+    "id": "sat-math",
+    "title": "Math",
+    "on": true,
+    "exam": null
+   },
+   {
+    "id": "bc",
+    "title": "Calculus BC",
+    "on": true,
+    "exam": null
+   },
+   {
+    "id": "cy",
+    "title": "Cybersecurity",
+    "on": true,
+    "exam": null
+   }
+  ],
+  "today": "2026-12-25",
+  "placement": [
+   {
+    "id": "sat-rw",
+    "title": "Reading and Writing",
+    "questions": 6,
+    "done": null
+   },
+   {
+    "id": "sat-math",
+    "title": "Math",
+    "questions": 6,
+    "done": null
+   },
+   {
+    "id": "bc",
+    "title": "Calculus BC",
+    "questions": 6,
+    "done": null
+   },
+   {
+    "id": "cy",
+    "title": "Cybersecurity",
+    "questions": 6,
+    "done": null
+   }
+  ],
+  "sync": {
+   "state": "on",
+   "at": 1798189080000,
+   "lines": [
+    {
+     "state": "ready",
+     "attention": false,
+     "name": "Laptop",
+     "at": 1798117200000
+    }
+   ],
+   "busy": null,
+   "failed": null,
+   "review": null,
+   "label": "Documents/apcy-sync",
+   "answers": 0,
+   "devices": [
+    {
+     "name": null,
+     "own": true,
+     "lastAnswer": null
+    },
+    {
+     "name": "Laptop",
+     "own": false,
+     "lastAnswer": 1798117200000
+    }
+   ],
+   "wrote": null
+  },
+  "packs": [],
+  "stars": 0,
+  "flags": 0,
+  "version": "0.1.0",
+  "flagged": []
+ },
+ "reset": {
+  "programs": [
+   {
+    "id": "sat-rw",
+    "title": "Reading and Writing",
+    "on": true,
+    "exam": null
+   },
+   {
+    "id": "sat-math",
+    "title": "Math",
+    "on": true,
+    "exam": null
+   },
+   {
+    "id": "bc",
+    "title": "Calculus BC",
+    "on": false,
+    "exam": null
+   },
+   {
+    "id": "cy",
+    "title": "Cybersecurity",
+    "on": true,
+    "exam": "2027-03-13"
+   }
+  ],
+  "today": "2026-12-25",
+  "placement": [
+   {
+    "id": "sat-rw",
+    "title": "Reading and Writing",
+    "questions": 6,
+    "done": null
+   },
+   {
+    "id": "sat-math",
+    "title": "Math",
+    "questions": 6,
+    "done": null
+   },
+   {
+    "id": "cy",
+    "title": "Cybersecurity",
+    "questions": 6,
+    "done": null
+   }
+  ],
+  "sync": {
+   "state": "on",
+   "at": 1798189080000,
+   "lines": [
+    {
+     "state": "ready",
+     "attention": false,
+     "name": "Laptop",
+     "at": 1798117200000
+    }
+   ],
+   "busy": null,
+   "failed": null,
+   "review": null,
+   "label": "Documents/apcy-sync",
+   "answers": 400,
+   "devices": [
+    {
+     "name": "Phone",
+     "own": true,
+     "lastAnswer": 1797980759934
+    },
+    {
+     "name": "Laptop",
+     "own": false,
+     "lastAnswer": 1798117200000
+    }
+   ],
+   "wrote": null
+  },
+  "packs": [],
+  "stars": 2,
+  "flags": 4,
+  "version": "0.1.0",
+  "reset": {
+   "all": {
+    "answers": 396,
+    "mocks": 40
+   },
+   "skills": [
+    {
+     "id": "cy-1-4",
+     "title": "AI-Based Cybersecurity Attacks",
+     "program": {
+      "id": "cy",
+      "title": "Cybersecurity"
+     },
+     "answers": 3,
+     "mocks": 0
+    },
+    {
+     "id": "cy-1-5",
+     "title": "Leveraging AI in Cyber Defense",
+     "program": {
+      "id": "cy",
+      "title": "Cybersecurity"
+     },
+     "answers": 2,
+     "mocks": 0
+    },
+    {
+     "id": "cy-2-1",
+     "title": "Cyber Foundations",
+     "program": {
+      "id": "cy",
+      "title": "Cybersecurity"
+     },
+     "answers": 4,
+     "mocks": 0
+    },
+    {
+     "id": "cy-2-2",
+     "title": "Physical Vulnerabilities and Attacks",
+     "program": {
+      "id": "cy",
+      "title": "Cybersecurity"
+     },
+     "answers": 5,
+     "mocks": 0
+    },
+    {
+     "id": "cy-2-3",
+     "title": "Protecting Physical Spaces",
+     "program": {
+      "id": "cy",
+      "title": "Cybersecurity"
+     },
+     "answers": 4,
+     "mocks": 1
+    },
+    {
+     "id": "cy-3-2",
+     "title": "Protecting Networks: Managerial Controls and Wireless Security",
+     "program": {
+      "id": "cy",
+      "title": "Cybersecurity"
+     },
+     "answers": 3,
+     "mocks": 0
+    },
+    {
+     "id": "cy-3-3",
+     "title": "Protecting Networks: Segmentation",
+     "program": {
+      "id": "cy",
+      "title": "Cybersecurity"
+     },
+     "answers": 8,
+     "mocks": 0
+    },
+    {
+     "id": "cy-3-4",
+     "title": "Protecting Networks: Firewalls",
+     "program": {
+      "id": "cy",
+      "title": "Cybersecurity"
+     },
+     "answers": 4,
+     "mocks": 0
+    },
+    {
+     "id": "cy-3-5",
+     "title": "Detecting Network Attacks",
+     "program": {
+      "id": "cy",
+      "title": "Cybersecurity"
+     },
+     "answers": 4,
+     "mocks": 0
+    },
+    {
+     "id": "cy-4-1",
+     "title": "Device Vulnerabilities and Attacks",
+     "program": {
+      "id": "cy",
+      "title": "Cybersecurity"
+     },
+     "answers": 2,
+     "mocks": 0
+    },
+    {
+     "id": "cy-4-2",
+     "title": "Authentication",
+     "program": {
+      "id": "cy",
+      "title": "Cybersecurity"
+     },
+     "answers": 3,
+     "mocks": 0
+    },
+    {
+     "id": "cy-4-4",
+     "title": "Detecting Attacks on Devices",
+     "program": {
+      "id": "cy",
+      "title": "Cybersecurity"
+     },
+     "answers": 3,
+     "mocks": 0
+    },
+    {
+     "id": "cy-5-1",
+     "title": "Application and Data Vulnerabilities and Attacks",
+     "program": {
+      "id": "cy",
+      "title": "Cybersecurity"
+     },
+     "answers": 4,
+     "mocks": 1
+    },
+    {
+     "id": "cy-5-2",
+     "title": "Protecting Applications and Data: Managerial Controls and Access Controls",
+     "program": {
+      "id": "cy",
+      "title": "Cybersecurity"
+     },
+     "answers": 3,
+     "mocks": 0
+    },
+    {
+     "id": "cy-5-3",
+     "title": "Protecting Stored Data with Cryptography",
+     "program": {
+      "id": "cy",
+      "title": "Cybersecurity"
+     },
+     "answers": 5,
+     "mocks": 0
+    },
+    {
+     "id": "cy-5-4",
+     "title": "Asymmetric Cryptography",
+     "program": {
+      "id": "cy",
+      "title": "Cybersecurity"
+     },
+     "answers": 6,
+     "mocks": 1
+    },
+    {
+     "id": "cy-5-6",
+     "title": "Detecting Attacks on Data and Applications",
+     "program": {
+      "id": "cy",
+      "title": "Cybersecurity"
+     },
+     "answers": 1,
+     "mocks": 0
+    },
+    {
+     "id": "bc-u1-limit-algebraic",
+     "title": "Limits of algebraic expressions",
+     "program": {
+      "id": "bc",
+      "title": "Calculus BC"
+     },
+     "answers": 6,
+     "mocks": 2
+    },
+    {
+     "id": "bc-u1-continuity",
+     "title": "Continuity at a point and on an interval",
+     "program": {
+      "id": "bc",
+      "title": "Calculus BC"
+     },
+     "answers": 2,
+     "mocks": 1
+    },
+    {
+     "id": "bc-u1-ivt",
+     "title": "Intermediate Value Theorem",
+     "program": {
+      "id": "bc",
+      "title": "Calculus BC"
+     },
+     "answers": 5,
+     "mocks": 1
+    },
+    {
+     "id": "bc-u1-limit-graph-table",
+     "title": "Limits read from a graph or a table",
+     "program": {
+      "id": "bc",
+      "title": "Calculus BC"
+     },
+     "answers": 3,
+     "mocks": 0
+    },
+    {
+     "id": "bc-u1-asymptotes",
+     "title": "Limits at infinity and asymptotes",
+     "program": {
+      "id": "bc",
+      "title": "Calculus BC"
+     },
+     "answers": 7,
+     "mocks": 1
+    },
+    {
+     "id": "bc-u1-squeeze",
+     "title": "Squeeze theorem and standard trigonometric limits",
+     "program": {
+      "id": "bc",
+      "title": "Calculus BC"
+     },
+     "answers": 6,
+     "mocks": 0
+    },
+    {
+     "id": "bc-u2-product-quotient",
+     "title": "Product and quotient rules",
+     "program": {
+      "id": "bc",
+      "title": "Calculus BC"
+     },
+     "answers": 1,
+     "mocks": 0
+    },
+    {
+     "id": "bc-u2-definition",
+     "title": "Derivative as a limit of difference quotients",
+     "program": {
+      "id": "bc",
+      "title": "Calculus BC"
+     },
+     "answers": 2,
+     "mocks": 1
+    },
+    {
+     "id": "bc-u2-basic-rules",
+     "title": "Power, sum and exponential rules",
+     "program": {
+      "id": "bc",
+      "title": "Calculus BC"
+     },
+     "answers": 3,
+     "mocks": 1
+    },
+    {
+     "id": "bc-u2-differentiability",
+     "title": "Differentiability and continuity",
+     "program": {
+      "id": "bc",
+      "title": "Calculus BC"
+     },
+     "answers": 5,
+     "mocks": 0
+    },
+    {
+     "id": "bc-u2-tangent-line",
+     "title": "Tangent line equations",
+     "program": {
+      "id": "bc",
+      "title": "Calculus BC"
+     },
+     "answers": 1,
+     "mocks": 0
+    },
+    {
+     "id": "bc-u3-chain",
+     "title": "Chain rule",
+     "program": {
+      "id": "bc",
+      "title": "Calculus BC"
+     },
+     "answers": 7,
+     "mocks": 0
+    },
+    {
+     "id": "bc-u3-inverse",
+     "title": "Derivatives of inverse functions",
+     "program": {
+      "id": "bc",
+      "title": "Calculus BC"
+     },
+     "answers": 4,
+     "mocks": 0
+    },
+    {
+     "id": "bc-u3-inverse-trig",
+     "title": "Derivatives of inverse trigonometric functions",
+     "program": {
+      "id": "bc",
+      "title": "Calculus BC"
+     },
+     "answers": 4,
+     "mocks": 0
+    },
+    {
+     "id": "bc-u4-lhospital",
+     "title": "Indeterminate forms and L'Hospital's rule",
+     "program": {
+      "id": "bc",
+      "title": "Calculus BC"
+     },
+     "answers": 5,
+     "mocks": 1
+    },
+    {
+     "id": "bc-u4-related-rates",
+     "title": "Related rates",
+     "program": {
+      "id": "bc",
+      "title": "Calculus BC"
+     },
+     "answers": 6,
+     "mocks": 0
+    },
+    {
+     "id": "bc-u4-rate-meaning",
+     "title": "Meaning of a derivative in context",
+     "program": {
+      "id": "bc",
+      "title": "Calculus BC"
+     },
+     "answers": 1,
+     "mocks": 0
+    },
+    {
+     "id": "bc-u4-rectilinear-motion",
+     "title": "Position, velocity and acceleration on a line",
+     "program": {
+      "id": "bc",
+      "title": "Calculus BC"
+     },
+     "answers": 1,
+     "mocks": 1
+    },
+    {
+     "id": "bc-u5-graph-connections",
+     "title": "Connecting the graphs of f, f prime and f double prime",
+     "program": {
+      "id": "bc",
+      "title": "Calculus BC"
+     },
+     "answers": 6,
+     "mocks": 0
+    },
+    {
+     "id": "bc-u5-concavity",
+     "title": "Concavity and inflection points",
+     "program": {
+      "id": "bc",
+      "title": "Calculus BC"
+     },
+     "answers": 6,
+     "mocks": 1
+    },
+    {
+     "id": "bc-u5-mvt",
+     "title": "Mean Value Theorem",
+     "program": {
+      "id": "bc",
+      "title": "Calculus BC"
+     },
+     "answers": 2,
+     "mocks": 0
+    },
+    {
+     "id": "bc-u5-first-derivative",
+     "title": "First derivative test and monotonicity",
+     "program": {
+      "id": "bc",
+      "title": "Calculus BC"
+     },
+     "answers": 6,
+     "mocks": 0
+    },
+    {
+     "id": "bc-u5-evt-critical",
+     "title": "Extreme Value Theorem and critical points",
+     "program": {
+      "id": "bc",
+      "title": "Calculus BC"
+     },
+     "answers": 0,
+     "mocks": 1
+    },
+    {
+     "id": "bc-u6-ftc-evaluate",
+     "title": "Fundamental Theorem and definite integral evaluation",
+     "program": {
+      "id": "bc",
+      "title": "Calculus BC"
+     },
+     "answers": 0,
+     "mocks": 1
+    },
+    {
+     "id": "bc-u6-parts",
+     "title": "Integration by parts",
+     "program": {
+      "id": "bc",
+      "title": "Calculus BC"
+     },
+     "answers": 8,
+     "mocks": 0
+    },
+    {
+     "id": "bc-u6-integral-properties",
+     "title": "Properties of definite integrals",
+     "program": {
+      "id": "bc",
+      "title": "Calculus BC"
+     },
+     "answers": 4,
+     "mocks": 1
+    },
+    {
+     "id": "bc-u6-riemann",
+     "title": "Riemann and trapezoidal sums",
+     "program": {
+      "id": "bc",
+      "title": "Calculus BC"
+     },
+     "answers": 7,
+     "mocks": 0
+    },
+    {
+     "id": "bc-u6-accumulation-function",
+     "title": "Accumulation functions",
+     "program": {
+      "id": "bc",
+      "title": "Calculus BC"
+     },
+     "answers": 2,
+     "mocks": 0
+    },
+    {
+     "id": "bc-u6-partial-fractions",
+     "title": "Partial fractions",
+     "program": {
+      "id": "bc",
+      "title": "Calculus BC"
+     },
+     "answers": 1,
+     "mocks": 0
+    },
+    {
+     "id": "bc-u6-algebraic-prep",
+     "title": "Algebraic preparation before integrating",
+     "program": {
+      "id": "bc",
+      "title": "Calculus BC"
+     },
+     "answers": 6,
+     "mocks": 1
+    },
+    {
+     "id": "bc-u7-slope-field",
+     "title": "Slope fields",
+     "program": {
+      "id": "bc",
+      "title": "Calculus BC"
+     },
+     "answers": 9,
+     "mocks": 0
+    },
+    {
+     "id": "bc-u7-separable",
+     "title": "Separable differential equations",
+     "program": {
+      "id": "bc",
+      "title": "Calculus BC"
+     },
+     "answers": 6,
+     "mocks": 0
+    },
+    {
+     "id": "bc-u7-logistic",
+     "title": "Logistic models",
+     "program": {
+      "id": "bc",
+      "title": "Calculus BC"
+     },
+     "answers": 5,
+     "mocks": 0
+    },
+    {
+     "id": "bc-u7-model-verify",
+     "title": "Verifying a solution of a differential equation",
+     "program": {
+      "id": "bc",
+      "title": "Calculus BC"
+     },
+     "answers": 6,
+     "mocks": 0
+    },
+    {
+     "id": "bc-u7-exponential-model",
+     "title": "Exponential growth and decay models",
+     "program": {
+      "id": "bc",
+      "title": "Calculus BC"
+     },
+     "answers": 3,
+     "mocks": 0
+    },
+    {
+     "id": "bc-u8-average-value",
+     "title": "Average value of a function",
+     "program": {
+      "id": "bc",
+      "title": "Calculus BC"
+     },
+     "answers": 6,
+     "mocks": 0
+    },
+    {
+     "id": "bc-u8-area",
+     "title": "Area between curves",
+     "program": {
+      "id": "bc",
+      "title": "Calculus BC"
+     },
+     "answers": 4,
+     "mocks": 0
+    },
+    {
+     "id": "bc-u8-volume-revolution",
+     "title": "Volumes of revolution",
+     "program": {
+      "id": "bc",
+      "title": "Calculus BC"
+     },
+     "answers": 2,
+     "mocks": 1
+    },
+    {
+     "id": "bc-u8-motion-integral",
+     "title": "Motion from velocity by integration",
+     "program": {
+      "id": "bc",
+      "title": "Calculus BC"
+     },
+     "answers": 8,
+     "mocks": 0
+    },
+    {
+     "id": "bc-u8-volume-cross-section",
+     "title": "Volumes by cross sections",
+     "program": {
+      "id": "bc",
+      "title": "Calculus BC"
+     },
+     "answers": 6,
+     "mocks": 1
+    },
+    {
+     "id": "bc-u8-arc-length",
+     "title": "Arc length of a smooth planar curve",
+     "program": {
+      "id": "bc",
+      "title": "Calculus BC"
+     },
+     "answers": 4,
+     "mocks": 0
+    },
+    {
+     "id": "bc-u8-net-change",
+     "title": "Net change and accumulated amount",
+     "program": {
+      "id": "bc",
+      "title": "Calculus BC"
+     },
+     "answers": 3,
+     "mocks": 0
+    },
+    {
+     "id": "bc-u9-parametric-derivative",
+     "title": "Derivatives of parametric curves",
+     "program": {
+      "id": "bc",
+      "title": "Calculus BC"
+     },
+     "answers": 6,
+     "mocks": 1
+    },
+    {
+     "id": "bc-u9-polar-derivative",
+     "title": "Slopes of polar curves",
+     "program": {
+      "id": "bc",
+      "title": "Calculus BC"
+     },
+     "answers": 6,
+     "mocks": 0
+    },
+    {
+     "id": "bc-u9-polar-area",
+     "title": "Area enclosed by a polar curve",
+     "program": {
+      "id": "bc",
+      "title": "Calculus BC"
+     },
+     "answers": 3,
+     "mocks": 0
+    },
+    {
+     "id": "bc-u9-parametric-second",
+     "title": "Second derivatives of parametric curves",
+     "program": {
+      "id": "bc",
+      "title": "Calculus BC"
+     },
+     "answers": 4,
+     "mocks": 0
+    },
+    {
+     "id": "bc-u9-parametric-arc-length",
+     "title": "Arc length of a parametric curve",
+     "program": {
+      "id": "bc",
+      "title": "Calculus BC"
+     },
+     "answers": 7,
+     "mocks": 0
+    },
+    {
+     "id": "bc-u9-polar-area-between",
+     "title": "Area between polar curves",
+     "program": {
+      "id": "bc",
+      "title": "Calculus BC"
+     },
+     "answers": 3,
+     "mocks": 2
+    },
+    {
+     "id": "bc-u10-alternating",
+     "title": "Alternating series test",
+     "program": {
+      "id": "bc",
+      "title": "Calculus BC"
+     },
+     "answers": 9,
+     "mocks": 2
+    },
+    {
+     "id": "bc-u10-interval",
+     "title": "Radius and interval of convergence",
+     "program": {
+      "id": "bc",
+      "title": "Calculus BC"
+     },
+     "answers": 6,
+     "mocks": 2
+    },
+    {
+     "id": "bc-u10-taylor-series",
+     "title": "Taylor and Maclaurin series",
+     "program": {
+      "id": "bc",
+      "title": "Calculus BC"
+     },
+     "answers": 4,
+     "mocks": 1
+    },
+    {
+     "id": "bc-u10-series-operations",
+     "title": "Series by substitution, differentiation and integration",
+     "program": {
+      "id": "bc",
+      "title": "Calculus BC"
+     },
+     "answers": 2,
+     "mocks": 0
+    },
+    {
+     "id": "bc-u10-taylor-polynomial",
+     "title": "Taylor polynomials and approximation",
+     "program": {
+      "id": "bc",
+      "title": "Calculus BC"
+     },
+     "answers": 1,
+     "mocks": 0
+    },
+    {
+     "id": "bc-u10-integral-p",
+     "title": "Integral test and p-series",
+     "program": {
+      "id": "bc",
+      "title": "Calculus BC"
+     },
+     "answers": 2,
+     "mocks": 0
+    },
+    {
+     "id": "bc-u10-ratio",
+     "title": "Ratio test",
+     "program": {
+      "id": "bc",
+      "title": "Calculus BC"
+     },
+     "answers": 7,
+     "mocks": 0
+    },
+    {
+     "id": "bc-u10-absolute-conditional",
+     "title": "Absolute and conditional convergence",
+     "program": {
+      "id": "bc",
+      "title": "Calculus BC"
+     },
+     "answers": 5,
+     "mocks": 1
+    },
+    {
+     "id": "bc-u10-alt-error",
+     "title": "Alternating series error bound",
+     "program": {
+      "id": "bc",
+      "title": "Calculus BC"
+     },
+     "answers": 8,
+     "mocks": 2
+    },
+    {
+     "id": "bc-u10-lagrange",
+     "title": "Lagrange error bound",
+     "program": {
+      "id": "bc",
+      "title": "Calculus BC"
+     },
+     "answers": 3,
+     "mocks": 0
+    },
+    {
+     "id": "sat-rw-i-01",
+     "title": "Central Ideas and Details",
+     "program": {
+      "id": "sat-rw",
+      "title": "Reading and Writing"
+     },
+     "answers": 2,
+     "mocks": 1
+    },
+    {
+     "id": "sat-rw-i-02",
+     "title": "Inferences",
+     "program": {
+      "id": "sat-rw",
+      "title": "Reading and Writing"
+     },
+     "answers": 1,
+     "mocks": 2
+    },
+    {
+     "id": "sat-rw-c-01",
+     "title": "Words in Context",
+     "program": {
+      "id": "sat-rw",
+      "title": "Reading and Writing"
+     },
+     "answers": 2,
+     "mocks": 0
+    },
+    {
+     "id": "sat-rw-e-02",
+     "title": "Transitions",
+     "program": {
+      "id": "sat-rw",
+      "title": "Reading and Writing"
+     },
+     "answers": 3,
+     "mocks": 0
+    },
+    {
+     "id": "sat-rw-s-02",
+     "title": "Form, Structure, and Sense",
+     "program": {
+      "id": "sat-rw",
+      "title": "Reading and Writing"
+     },
+     "answers": 4,
+     "mocks": 0
+    },
+    {
+     "id": "sat-m-a-01",
+     "title": "Linear equations in one variable",
+     "program": {
+      "id": "sat-math",
+      "title": "Math"
+     },
+     "answers": 7,
+     "mocks": 1
+    },
+    {
+     "id": "sat-m-a-02",
+     "title": "Linear functions",
+     "program": {
+      "id": "sat-math",
+      "title": "Math"
+     },
+     "answers": 2,
+     "mocks": 0
+    },
+    {
+     "id": "sat-m-a-03",
+     "title": "Linear equations in two variables",
+     "program": {
+      "id": "sat-math",
+      "title": "Math"
+     },
+     "answers": 3,
+     "mocks": 0
+    },
+    {
+     "id": "sat-m-a-04",
+     "title": "Systems of two linear equations in two variables",
+     "program": {
+      "id": "sat-math",
+      "title": "Math"
+     },
+     "answers": 7,
+     "mocks": 1
+    },
+    {
+     "id": "sat-m-a-05",
+     "title": "Linear inequalities in one or two variables",
+     "program": {
+      "id": "sat-math",
+      "title": "Math"
+     },
+     "answers": 5,
+     "mocks": 0
+    },
+    {
+     "id": "sat-m-am-01",
+     "title": "Nonlinear functions",
+     "program": {
+      "id": "sat-math",
+      "title": "Math"
+     },
+     "answers": 2,
+     "mocks": 1
+    },
+    {
+     "id": "sat-m-am-03",
+     "title": "Systems of equations in two variables",
+     "program": {
+      "id": "sat-math",
+      "title": "Math"
+     },
+     "answers": 1,
+     "mocks": 1
+    },
+    {
+     "id": "sat-m-am-04",
+     "title": "Equivalent expressions",
+     "program": {
+      "id": "sat-math",
+      "title": "Math"
+     },
+     "answers": 6,
+     "mocks": 0
+    },
+    {
+     "id": "sat-m-pda-02",
+     "title": "Percentages",
+     "program": {
+      "id": "sat-math",
+      "title": "Math"
+     },
+     "answers": 2,
+     "mocks": 0
+    },
+    {
+     "id": "sat-m-pda-03",
+     "title": "One-variable data (distributions and measures of center and spread)",
+     "program": {
+      "id": "sat-math",
+      "title": "Math"
+     },
+     "answers": 5,
+     "mocks": 0
+    },
+    {
+     "id": "sat-m-pda-04",
+     "title": "Two-variable data (models and scatterplots)",
+     "program": {
+      "id": "sat-math",
+      "title": "Math"
+     },
+     "answers": 5,
+     "mocks": 0
+    },
+    {
+     "id": "sat-m-pda-05",
+     "title": "Probability and conditional probability",
+     "program": {
+      "id": "sat-math",
+      "title": "Math"
+     },
+     "answers": 3,
+     "mocks": 1
+    },
+    {
+     "id": "sat-m-pda-06",
+     "title": "Inference from sample statistics and margin of error",
+     "program": {
+      "id": "sat-math",
+      "title": "Math"
+     },
+     "answers": 3,
+     "mocks": 0
+    },
+    {
+     "id": "sat-m-pda-07",
+     "title": "Evaluating statistical claims (observational studies and experiments)",
+     "program": {
+      "id": "sat-math",
+      "title": "Math"
+     },
+     "answers": 2,
+     "mocks": 0
+    },
+    {
+     "id": "sat-m-gt-02",
+     "title": "Lines, angles, and triangles",
+     "program": {
+      "id": "sat-math",
+      "title": "Math"
+     },
+     "answers": 6,
+     "mocks": 1
+    },
+    {
+     "id": "sat-m-gt-03",
+     "title": "Right triangles and trigonometry",
+     "program": {
+      "id": "sat-math",
+      "title": "Math"
+     },
+     "answers": 2,
+     "mocks": 0
+    },
+    {
+     "id": "sat-m-gt-04",
+     "title": "Circles",
+     "program": {
+      "id": "sat-math",
+      "title": "Math"
+     },
+     "answers": 4,
+     "mocks": 1
+    }
+   ]
+  }
+ },
+ "reset-none": {
+  "programs": [
+   {
+    "id": "sat-rw",
+    "title": "Reading and Writing",
+    "on": true,
+    "exam": null
+   },
+   {
+    "id": "sat-math",
+    "title": "Math",
+    "on": true,
+    "exam": null
+   },
+   {
+    "id": "bc",
+    "title": "Calculus BC",
+    "on": true,
+    "exam": null
+   },
+   {
+    "id": "cy",
+    "title": "Cybersecurity",
+    "on": true,
+    "exam": null
+   }
+  ],
+  "today": "2026-12-25",
+  "placement": [
+   {
+    "id": "sat-rw",
+    "title": "Reading and Writing",
+    "questions": 6,
+    "done": null
+   },
+   {
+    "id": "sat-math",
+    "title": "Math",
+    "questions": 6,
+    "done": null
+   },
+   {
+    "id": "bc",
+    "title": "Calculus BC",
+    "questions": 6,
+    "done": null
+   },
+   {
+    "id": "cy",
+    "title": "Cybersecurity",
+    "questions": 6,
+    "done": null
+   }
+  ],
+  "sync": {
+   "state": "on",
+   "at": 1798189080000,
+   "lines": [
+    {
+     "state": "ready",
+     "attention": false,
+     "name": "Laptop",
+     "at": 1798117200000
+    }
+   ],
+   "busy": null,
+   "failed": null,
+   "review": null,
+   "label": "Documents/apcy-sync",
+   "answers": 0,
+   "devices": [
+    {
+     "name": null,
+     "own": true,
+     "lastAnswer": null
+    },
+    {
+     "name": "Laptop",
+     "own": false,
+     "lastAnswer": 1798117200000
+    }
+   ],
+   "wrote": null
+  },
+  "packs": [],
+  "stars": 0,
+  "flags": 0,
+  "version": "0.1.0",
+  "reset": {
+   "all": {
+    "answers": 0,
+    "mocks": 0
+   },
+   "skills": []
+  }
+ },
+ "licences": {
+  "programs": [
+   {
+    "id": "sat-rw",
+    "title": "Reading and Writing",
+    "on": true,
+    "exam": null
+   },
+   {
+    "id": "sat-math",
+    "title": "Math",
+    "on": true,
+    "exam": null
+   },
+   {
+    "id": "bc",
+    "title": "Calculus BC",
+    "on": false,
+    "exam": null
+   },
+   {
+    "id": "cy",
+    "title": "Cybersecurity",
+    "on": true,
+    "exam": "2027-03-13"
+   }
+  ],
+  "today": "2026-12-25",
+  "placement": [
+   {
+    "id": "sat-rw",
+    "title": "Reading and Writing",
+    "questions": 6,
+    "done": null
+   },
+   {
+    "id": "sat-math",
+    "title": "Math",
+    "questions": 6,
+    "done": null
+   },
+   {
+    "id": "cy",
+    "title": "Cybersecurity",
+    "questions": 6,
+    "done": null
+   }
+  ],
+  "sync": {
+   "state": "on",
+   "at": 1798189080000,
+   "lines": [
+    {
+     "state": "ready",
+     "attention": false,
+     "name": "Laptop",
+     "at": 1798117200000
+    }
+   ],
+   "busy": null,
+   "failed": null,
+   "review": null,
+   "label": "Documents/apcy-sync",
+   "answers": 400,
+   "devices": [
+    {
+     "name": "Phone",
+     "own": true,
+     "lastAnswer": 1797980759934
+    },
+    {
+     "name": "Laptop",
+     "own": false,
+     "lastAnswer": 1798117200000
+    }
+   ],
+   "wrote": null
+  },
+  "packs": [],
+  "stars": 2,
+  "flags": 4,
+  "version": "0.1.0",
+  "licences": {
+   "failed": false,
+   "groups": [
+    {
+     "id": "web",
+     "packages": [
+      {
+       "key": "web/0",
+       "name": "preact",
+       "version": "11.3.0",
+       "licence": "MIT"
+      }
+     ]
+    },
+    {
+     "id": "fonts",
+     "packages": [
+      {
+       "key": "fonts/0",
+       "name": "Noto Serif",
+       "version": "2.015",
+       "licence": "OFL-1.1"
+      }
+     ]
+    },
+    {
+     "id": "rust",
+     "packages": [
+      {
+       "key": "rust/0",
+       "name": "tauri",
+       "version": "2.13.0",
+       "licence": "Apache-2.0 OR MIT"
+      },
+      {
+       "key": "rust/1",
+       "name": "serde",
+       "version": "1.0.228",
+       "licence": "MIT OR Apache-2.0"
+      }
+     ]
+    },
+    {
+     "id": "java",
+     "packages": [
+      {
+       "key": "java/0",
+       "name": "androidx.compose.material3:material3",
+       "version": "1.5.0",
+       "licence": "Apache-2.0"
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "licences-failed": {
+  "programs": [
+   {
+    "id": "sat-rw",
+    "title": "Reading and Writing",
+    "on": true,
+    "exam": null
+   },
+   {
+    "id": "sat-math",
+    "title": "Math",
+    "on": true,
+    "exam": null
+   },
+   {
+    "id": "bc",
+    "title": "Calculus BC",
+    "on": false,
+    "exam": null
+   },
+   {
+    "id": "cy",
+    "title": "Cybersecurity",
+    "on": true,
+    "exam": "2027-03-13"
+   }
+  ],
+  "today": "2026-12-25",
+  "placement": [
+   {
+    "id": "sat-rw",
+    "title": "Reading and Writing",
+    "questions": 6,
+    "done": null
+   },
+   {
+    "id": "sat-math",
+    "title": "Math",
+    "questions": 6,
+    "done": null
+   },
+   {
+    "id": "cy",
+    "title": "Cybersecurity",
+    "questions": 6,
+    "done": null
+   }
+  ],
+  "sync": {
+   "state": "on",
+   "at": 1798189080000,
+   "lines": [
+    {
+     "state": "ready",
+     "attention": false,
+     "name": "Laptop",
+     "at": 1798117200000
+    }
+   ],
+   "busy": null,
+   "failed": null,
+   "review": null,
+   "label": "Documents/apcy-sync",
+   "answers": 400,
+   "devices": [
+    {
+     "name": "Phone",
+     "own": true,
+     "lastAnswer": 1797980759934
+    },
+    {
+     "name": "Laptop",
+     "own": false,
+     "lastAnswer": 1798117200000
+    }
+   ],
+   "wrote": null
+  },
+  "packs": [],
+  "stars": 2,
+  "flags": 4,
+  "version": "0.1.0",
+  "licences": {
+   "failed": true,
+   "groups": []
+  }
+ }
+}

@@ -1333,10 +1333,66 @@
      "exam": null
     }
    ],
+   "today": "2026-12-25",
+   "placement": [
+    {
+     "id": "sat-rw",
+     "title": "Reading and Writing",
+     "questions": 6,
+     "done": null
+    },
+    {
+     "id": "sat-math",
+     "title": "Math",
+     "questions": 6,
+     "done": null
+    },
+    {
+     "id": "bc",
+     "title": "Calculus BC",
+     "questions": 6,
+     "done": null
+    },
+    {
+     "id": "cy",
+     "title": "Cybersecurity",
+     "questions": 6,
+     "done": null
+    }
+   ],
    "sync": {
-    "state": "off",
-    "at": null
+    "state": "on",
+    "at": 1798189080000,
+    "lines": [
+     {
+      "state": "ready",
+      "attention": false,
+      "name": "Laptop",
+      "at": 1798117200000
+     }
+    ],
+    "busy": null,
+    "failed": null,
+    "review": null,
+    "label": "Documents/apcy-sync",
+    "answers": 400,
+    "devices": [
+     {
+      "name": "Phone",
+      "own": true,
+      "lastAnswer": 1798177902877
+     },
+     {
+      "name": "Laptop",
+      "own": false,
+      "lastAnswer": 1798117200000
+     }
+    ],
+    "wrote": null
    },
+   "packs": [],
+   "stars": 2,
+   "flags": 0,
    "version": "0.1.0"
   },
   "onboarding": {

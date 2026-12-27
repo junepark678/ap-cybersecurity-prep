@@ -17,7 +17,11 @@ export const LENGTHS = [0, 5, 10, 20] as const;
 export type Length = typeof LENGTHS[number];
 
 /** The pages of the phone. The native side owns where the learner is, and says so with `at`. */
-export const PAGES = ['practice', 'skills', 'progress', 'question', 'summary', 'skill', 'settings', 'onboarding'] as const;
+export const PAGES = [
+  'practice', 'skills', 'progress', 'question', 'summary', 'skill', 'settings', 'onboarding',
+  // Settings (#710): Sync, and the pages behind the other rows. `read` shows a document: how sync is set up, or a licence.
+  'sync', 'packs', 'stars', 'flags', 'reset', 'licences', 'read',
+] as const;
 export type PhonePage = typeof PAGES[number];
 
 export interface ProgramRef { id: Program; title: string }
@@ -105,12 +109,94 @@ export interface ProgressView {
 }
 export interface ProgressPart { programs: ProgramRef[]; views: ProgressView[] }
 
+// Settings (#710). The part is sent while Settings or a page under it is where the learner is. Its lists are for
+// the page that shows them and come only while that page is open.
+
+/** The states of the sync folder, as `screens/trainer/sync/messages.ts` finds them. The phone words them. */
+export const SYNC_STATES = [
+  'unsaved', 'review', 'checking', 'off', 'withdrawn', 'denied', 'missing', 'ownStorage', 'unwritten', 'clock',
+  'unsynced', 'gap', 'newer', 'waiting', 'lacks', 'ready',
+] as const;
+export type SyncState = typeof SYNC_STATES[number];
+
+/** One thing that is true of the folder now. */
+export interface SyncLine {
+  state: SyncState;
+  /** The learner has to know: a fault, which gets a sentence. */
+  attention: boolean;
+  /** What its button does: save again what was not saved, or open the folder chooser. */
+  act?: 'retry' | 'choose';
+  /** The other device it is about, where it has a name. `gap`, `lacks` and a `ready` with `at` are about one that may have none. */
+  name?: string;
+  /** `gap`: the records that have not arrived. `lacks`: the devices whose records the folder lacks. */
+  count?: number;
+  /** `ready`: when `name` last answered, in epoch milliseconds. */
+  at?: number;
+  /** `unwritten` and `ownStorage`: what stood in the way. */
+  cause?: 'read-only' | 'no-space' | 'io';
+}
+
+export interface SyncDevice { name: string | null; own: boolean; lastAnswer: number | null }
+
+export interface SyncPart {
+  /** For the row in Settings: not chosen, in use, waiting to be agreed to, or failing. `at`: the last pass that worked. */
+  state: 'off' | 'on' | 'review' | 'fault';
+  at: number | null;
+  /** What is true now, the most pressing first. Never empty. */
+  lines: SyncLine[];
+  /** From the tap until it is done. `opening` is the look at launch. */
+  busy: 'opening' | 'choosing' | 'writing' | 'stopping' | null;
+  /** The last tap that led to nothing. */
+  failed: 'choose' | 'stop' | 'rename' | null;
+  /**
+   * A folder was chosen and is not in use yet. `holds`: it has progress, which `devices` made. The other kinds are the
+   * wrong folder: `instead` names the one to choose for `above` and `own`.
+   */
+  review: { kind: 'holds' | 'inside' | 'above' | 'own' | 'unreadable'; label: string | null; instead: string | null; devices: (SyncDevice & { answers: number })[] } | null;
+  /** The folder in use: where it is, and how many answers this device holds. */
+  label: string | null;
+  answers: number;
+  /** This device first, then the others that have written to the folder. */
+  devices: SyncDevice[];
+  /** How "Write everything again" ended: with everything in the folder, or not. Null: not asked on this visit. */
+  wrote: boolean | null;
+}
+
+/** A dropped pack: loaded with so many questions, refused for a reason, or still arriving. */
+export interface PackRow {
+  name: string;
+  questions: number | null;
+  refused: 'size' | 'count' | 'unfinished' | 'unreadable' | null;
+  /** Why the app's check refused it, in its own words. */
+  reason: string | null;
+  arriving: boolean;
+}
+
+/** Answers that count, and questions taken from mock exams on another device. */
+export interface Standing { answers: number; mocks: number }
+
 export interface SettingsPart {
   /** Every program of this build, with its exam date as YYYY-MM-DD. */
   programs: (ProgramRef & { on: boolean; exam: string | null })[];
-  /** The synced folder: not chosen, in use, waiting to be agreed to, or failing. `at`: the last pass that worked. */
-  sync: { state: 'off' | 'on' | 'review' | 'fault'; at: number | null };
+  /** Today as YYYY-MM-DD: an exam is on that day or later. */
+  today: string;
+  /** Finding the level, for each program in use: how many questions, and how many of an open one are answered. */
+  placement: (ProgramRef & { questions: number; done: number | null })[];
+  sync: SyncPart;
+  /** The packs of the sync folder. */
+  packs: PackRow[];
+  /** How many skills are starred, and how many questions are flagged. */
+  stars: number;
+  flags: number;
   version: string;
+  /** On `stars`: the skills of the programs in use, by unit. */
+  starred?: { id: string; title: string; program: ProgramRef; skills: { id: string; title: string; on: boolean }[] }[];
+  /** On `flags`: the flagged questions, the latest first. */
+  flagged?: { item: string; skill: string; reason: typeof FLAG_REASONS[number]; at: number }[];
+  /** On `reset`: what would stop counting, in all and by skill. */
+  reset?: { all: Standing; skills: ({ id: string; title: string; program: ProgramRef } & Standing)[] };
+  /** On `licences`, once their list was read: every package in the app. `key` is what `read` opens. `failed`: the list did not open. */
+  licences?: { failed: boolean; groups: { id: 'web' | 'fonts' | 'rust' | 'java'; packages: { key: string; name: string; version: string; licence: string }[] }[] };
 }
 
 /** There while the learner has not begun. */
@@ -187,7 +273,25 @@ export type Intent =
   | { type: 'program'; program: Program; on: boolean }
   | { type: 'exam'; program: Program; date: string | null }
   /** The end of the first run. */
-  | { type: 'begin'; programs: Program[]; exams: { program: Program; date: string }[]; placement: boolean };
+  | { type: 'begin'; programs: Program[]; exams: { program: Program; date: string }[]; placement: boolean }
+  /** Find my level: begins the placement of a program, or goes on with its open one. The phone then goes to `question`. */
+  | { type: 'placement'; program: Program }
+  // Settings (#710).
+  /** The sync folder: choose one, use the one that waits, stop, write everything again, save again what was not saved. */
+  | { type: 'sync'; act: typeof SYNC_ACTS[number] }
+  /** Another name for this device. */
+  | { type: 'rename'; name: string }
+  | { type: 'star'; skill: string; on: boolean }
+  /** Takes back the flag of a question. */
+  | { type: 'unflag'; item: string }
+  /** What was answered stops counting: `all`, or the id of one skill. */
+  | { type: 'reset'; scope: string }
+  /** What the `read` page shows: `sync`, or the `key` of a licence. `licences` reads their list again. */
+  | { type: 'read'; what: string };
+
+export const SYNC_ACTS = ['choose', 'accept', 'stop', 'write', 'retry'] as const;
+/** The longest name of a device, as the desktop's field has it. */
+export const NAME_LENGTH = 64;
 
 const PROGRAMS: readonly string[] = ['cy', 'bc', 'sat-rw', 'sat-math'];
 const isText = (value: unknown): value is string => typeof value === 'string';
@@ -231,6 +335,14 @@ export function readIntent(message: string): Intent | null {
       return Array.isArray(programs) && programs.every(isProgram) && !!dates && dates.every(exam => isProgram(exam.program) && isDate(exam.date)) && typeof placement === 'boolean'
         ? { type: 'begin', programs, exams: dates.map(({ program, date }) => ({ program: program as Program, date: date as string })), placement } : null;
     }
+    case 'placement': return isProgram(given.program) ? { type: 'placement', program: given.program } : null;
+    // Settings (#710).
+    case 'sync': return (SYNC_ACTS as readonly unknown[]).includes(given.act) ? { type: 'sync', act: given.act as typeof SYNC_ACTS[number] } : null;
+    case 'rename': return isText(given.name) && given.name.trim() !== '' && given.name.length <= NAME_LENGTH ? { type: 'rename', name: given.name } : null;
+    case 'star': return isText(given.skill) && typeof given.on === 'boolean' ? { type: 'star', skill: given.skill, on: given.on } : null;
+    case 'unflag': return isText(given.item) ? { type: 'unflag', item: given.item } : null;
+    case 'reset': return isText(given.scope) && given.scope !== '' ? { type: 'reset', scope: given.scope } : null;
+    case 'read': return isText(given.what) && given.what !== '' ? { type: 'read', what: given.what } : null;
     default: return null;
   }
 }
