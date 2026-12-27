@@ -89,6 +89,22 @@ describe('the sampling of the rows', () => {
   });
 });
 
+describe('a row that takes long (#720)', () => {
+  it('has a first look only while the view moves, and is whole with its points at rest', () => {
+    const time = turns();
+    const sampling = new Sampling(time.options, () => undefined);
+    sampling.want(wanted(['integral(sin(t), 0, x)'], VIEW, true));
+    time.run();
+    expect(sampling.entries.get('r0')!.curve!.growing).toBe(true);
+    expect(sampling.found).toBeNull();
+    sampling.want(wanted(['integral(sin(t), 0, x)']));
+    time.run();
+    expect(sampling.entries.get('r0')!.curve!.growing).toBeFalsy();
+    // 1 - cos(x) is highest at pi.
+    expect(sampling.found!.result.points.some(point => point.kinds.includes('maximum') && Math.abs(point.x - Math.PI) < 1e-5 && point.yText === '2')).toBe(true);
+  });
+});
+
 describe('the order of the search (#720)', () => {
   const texts = ['x', 'x+1', '2-x', 'x^2-3', '5-x^2', '3x-4'];
   const chosen = (id: string | null): Wanted => ({ ...wanted(texts), chosen: id });

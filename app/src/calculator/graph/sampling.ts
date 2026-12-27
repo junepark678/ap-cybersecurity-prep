@@ -178,7 +178,7 @@ export class Sampling {
     this.plot.start(plotJob(wanted.rows, wanted.spec, entry => {
       this.entries.set(entry.id, entry);
       this.onChange();
-    }), entries => {
+    }, wanted.moving), entries => {
       this.running = null;
       this.done = keyOf(wanted);
       const next = this.waiting;

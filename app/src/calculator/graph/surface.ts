@@ -260,6 +260,9 @@ export class Surface {
       for (const piece of entry.path?.segments ?? []) for (let at = 0; at < piece.length; at += 2) places.push({ x: piece[at]!, y: piece[at + 1]! });
     }
     const shown = this.compiled.filter(row => this.props.rows.some(other => other.id === row.id && other.visible));
+    // A function that takes long is not searched beyond the view: the points it has here are shown.
+    const long = new Set(shown.filter(row => row.ok && row.drawn).map(row => row.id));
+    places.push(...(this.sampling.found?.result.points ?? []).filter(point => point.ids.some(id => long.has(id))));
     this.fits.run(() => fitJob(shown, { view: this.view, columns: Math.max(1, Math.floor(this.size.width)), height: Math.max(1, this.size.height) }, places), view => {
       done(view);
       this.mark();
@@ -549,7 +552,7 @@ export class Surface {
     const { found, late } = this.sampling;
     const { chosen } = props;
     if (chosen !== null && late) notes.push({ text: graphText.surfaceSearching, colour: null });
-    else if (chosen !== null && found?.whole && found.result.notes.some(note => note.kind === 'unfinished' && note.ids.includes(chosen))) notes.push({ text: graphText.surfaceUnfinished, colour: null });
+    else if (chosen !== null && !this.sampling.busy && found?.whole && found.result.notes.some(note => note.kind === 'unfinished' && note.ids.includes(chosen))) notes.push({ text: graphText.surfaceUnfinished, colour: null });
     const tables: SceneTable[] = (props.points ?? []).filter(table => table.visible).map(table => ({ points: table.points, colour: table.colour, chosen: table.id === props.chosen }));
     const dots: SceneDot[] = [...this.holeDots(), ...this.pointDots()].map(dot => ({ x: dot.x, y: dot.y, colour: this.colourOf(dot.owner), open: this.labels.has(dot.key), hollow: dot.hollow }));
     const labels: SceneLabel[] = [...this.labels.values()].reverse().map(dot => ({ x: dot.x, y: dot.y, text: dot.text, key: dot.key }));

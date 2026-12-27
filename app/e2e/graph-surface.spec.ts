@@ -536,6 +536,23 @@ test.describe('dots and their labels (#720)', () => {
     await click(page, 2, 2);
     await expect(live(page)).toHaveText(/t = 2\s+\(2, 2\)$/);
   });
+
+  test('an accumulation function and a derivative have their dots, with the function\'s own numbers', async ({ page, appUrl, shot }) => {
+    // The integral of sin from 0 is 1 - cos(x): highest at (pi, 2), and 1 at pi/2.
+    await openLab(page, appUrl, rowsOf(['integral(sin(t), 0, x)', '1'], '&chosen=1'));
+    await click(page, Math.PI, 2);
+    await expect(live(page)).toHaveText('Maximum of integral(sin(t), 0, x): (3.1416, 2)');
+    await click(page, Math.PI / 2, 1);
+    await expect(live(page)).toHaveText('Intersection of integral(sin(t), 0, x) and 1: (1.5708, 1)');
+    await shot('long-integral', page.locator('.GraphSurface'));
+
+    await openLab(page, appUrl, rowsOf(['f(x) = x^3 - 3x', "f'(x)"], '&chosen=2'));
+    await click(page, 1, 0);
+    await expect(live(page)).toHaveText("Root of f'(x): (1, 0)");
+    await click(page, 0, -3);
+    await expect(live(page)).toHaveText("Minimum of f'(x): (0, −3)");
+    await shot('long-derivative', page.locator('.GraphSurface'));
+  });
 });
 
 test.describe('how regions look (#720)', () => {

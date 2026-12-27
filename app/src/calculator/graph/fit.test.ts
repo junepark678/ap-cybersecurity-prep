@@ -49,6 +49,12 @@ describe('the view that shows what the rows have (#720)', () => {
     expect(holds(view, 25, 20)).toBe(true);
   });
 
+  it('does not search a function that takes long beyond the view: the points it has there are given', () => {
+    expect(fit(['integral(t, 0, x)'])).toBeNull();
+    const view = fit(['integral(t, 0, x)'], [{ x: 0, y: 0 }, { x: 12, y: 72 }])!;
+    expect(holds(view, 12, 72)).toBe(true);
+  });
+
   it('has nothing to say without rows', () => {
     expect(fit([])).toBeNull();
     expect(fit([''])).toBeNull();

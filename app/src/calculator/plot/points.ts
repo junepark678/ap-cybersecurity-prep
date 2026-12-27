@@ -63,6 +63,8 @@ export const POINTS = {
   maxExtrema: 32,
   /** The steps of a job are `LIMITS.pointsJobSteps`, or with more tasks than this (eight rows and their pairs), as many for each. */
   sharedTasks: 36,
+  /** The steps of one task with a function that takes long in it (`drawn`): its own, not the job's. */
+  longSteps: 2_000_000,
   /** Noise is never taken as less than this many rounding errors (2^-52) of the values near the point. */
   noiseEpsilons: SAMPLING.touchEpsilons,
   /** What a quadratic fit through seven nearby values leaves over, times this, is the rounding noise. */
@@ -238,6 +240,8 @@ function difference(f: PlottableFunction, g: PlottableFunction): PlottableFuncti
 interface Drawn {
   readonly id: string;
   readonly fn?: PlottableFunction;
+  /** For a function that takes long (`drawn`): the function itself. `fn` is then the one its curve was drawn with. */
+  readonly whole?: PlottableFunction;
   readonly curve?: Curve;
   readonly relation?: CompiledRelation;
   readonly shape?: RelationShape;
@@ -288,7 +292,11 @@ export function* pointsJob(
     }
     if (!entry.curve || !fn) { notes.push({ kind: 'notDrawn', ids: [id], failure: entry.failure }); continue; }
     if (entry.curve.coarse) { notes.push({ kind: 'coarse', ids: [id] }); continue; }
-    drawn.push({ id, fn, curve: entry.curve });
+    // A curve that still grows has no points yet.
+    if (entry.curve.growing) continue;
+    // A function with an integral, a derivative or a sum in it is searched as it was drawn, piece by piece (#720).
+    if (fn.drawn) drawn.push({ id, fn: { ...fn, evaluate: fn.drawn(view.xMax - view.xMin) }, whole: fn, curve: entry.curve });
+    else drawn.push({ id, fn, curve: entry.curve });
   }
   // The chosen row first, then from the newest: a row's own points, then where it meets each row that comes after it here.
   const turn = drawn.map((_, index) => index).sort((a, b) => Number(drawn[b]!.id === options.chosen) - Number(drawn[a]!.id === options.chosen) || b - a);
@@ -316,9 +324,11 @@ export function* pointsJob(
   });
 
   for (const [a, b] of jobs) {
-    const budget: Budget = { remaining: Math.min(LIMITS.plotFunctionSteps, Math.floor(left / Math.max(1, tasks))) };
+    // A function that takes long has steps of its own, as its drawing has: the other rows have none the less for it.
+    const long = !!(a.whole || b?.whole);
+    const budget: Budget = { remaining: long ? POINTS.longSteps : Math.min(LIMITS.plotFunctionSteps, Math.floor(left / Math.max(1, tasks))) };
     tasks -= 1;
-    const granted = budget.remaining;
+    const granted = long ? 0 : budget.remaining;
     const found: Found = { points: [], notes: [] };
     const ids = b ? [a.id, b.id] : [a.id];
     try {
@@ -330,11 +340,12 @@ export function* pointsJob(
         if (view.xMin <= 0 && view.xMax >= 0) yield* meetAlongY(null, a.relation!, ids, spec, budget, found);
         yield* extremes(a.relation!, a.shape!, context, budget, found);
       }
+      if (a.whole || b?.whole) yield* settle(a, b, context, budget, found);
     } catch (error) {
       if (!(error instanceof Exhausted)) throw error;
       found.notes.push({ kind: 'unfinished', ids });
     }
-    left -= granted - Math.max(0, budget.remaining);
+    if (!long) left -= granted - Math.max(0, budget.remaining);
     points.push(...found.points);
     notes.push(...found.notes);
     options.each?.(result());
@@ -387,6 +398,50 @@ export function* pointsJob(
       if (missing.length) found.notes.push({ kind: 'unresolved', ids: [fn.id], at: missing });
       found.notes.push({ kind: 'unfinished', ids: [fn.id] });
     }
+  }
+}
+
+/**
+ * The points of a function that takes long were found along its drawing, whose sums are as good as a drawing needs. Each is
+ * set right by the function itself (#720): its y is the function's own value there, and what the two differ by, or four
+ * rounding errors of the largest value on the curve if that is more, is added to what the point is known to. Along x that is
+ * as far as the curves stay so near each other: by their slope where they cross, by their bend too where they nearly touch.
+ * A point the steps do not reach is not listed.
+ */
+function* settle(a: Drawn, b: Drawn | null, context: Context, budget: Budget, found: Found): Generator<void> {
+  const points = found.points.splice(0);
+  const along = function* (x: number): Generator<void, number | undefined> {
+    // Against a relation there is no slope to take: the point is then known to a column.
+    if (b && !b.fn) return undefined;
+    const p = yield* valueOf(a.fn!, x, budget), q = b ? yield* valueOf(b.fn!, x, budget) : 0;
+    return p === undefined || q === undefined ? undefined : p - q;
+  };
+  for (const point of points) {
+    let off = 0, y = point.y, known = true;
+    for (const row of [a, b]) {
+      if (!row?.whole) continue;
+      const whole = yield* valueOf(row.whole, point.x, budget), pieced = yield* valueOf(row.fn!, point.x, budget);
+      if (whole === undefined || pieced === undefined) { known = false; break; }
+      let most = 0;
+      for (const piece of row.curve!.segments) for (let at = 1; at < piece.length; at += 2) most = Math.max(most, Math.abs(piece[at]!));
+      off += Math.max(Math.abs(whole - pieced), most * 2 ** -50);
+      if (row === a && !point.kinds.includes('root')) y = whole;
+    }
+    if (!known) continue;
+    const root = point.kinds.includes('root');
+    let shift = 0;
+    if (root || point.kinds.includes('intersection')) {
+      const h = Math.max(point.xError, context.dx / 64);
+      const before = yield* along(point.x - h), here = yield* along(point.x), after = yield* along(point.x + h);
+      shift = context.dx;
+      if (before !== undefined && here !== undefined && after !== undefined) {
+        const slope = Math.abs(after - before) / (2 * h), bend = Math.abs(after + before - 2 * here) / (h * h);
+        const straight = off / slope;
+        // Where the bend counts within that reach, the curves may touch a little further on: as far as that, and what the bend leaves.
+        shift = Math.min(shift, 4 * bend * straight <= slope ? 2 * straight : slope / bend + Math.sqrt((slope / bend) ** 2 + 2 * off / bend));
+      }
+    }
+    found.points.push(pointOf(point.kinds, point.ids, point.x, y, point.xError + shift, root ? point.yError : point.yError + off, point.touch, shift ? undefined : point.xText));
   }
 }
 

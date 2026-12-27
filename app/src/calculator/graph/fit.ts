@@ -25,11 +25,13 @@ function spread(values: number[]): readonly [number, number] | null {
  * The view that shows what the rows have (#720): their points, looked for five times as wide as the view of `spec` and as
  * tall as the curves are there, the nearest to the middle; with no point at all, the stretch of the curves above the view's
  * own x. `places` are the points of tables and sequences and of the paths as they are drawn, which are always shown. Null
- * when there is nothing to go by.
+ * when there is nothing to go by. A function that takes long (`drawn`) is not searched so far out: its points in the view
+ * come with `places`.
  */
 export function* fitJob(rows: readonly CompiledFunction[], spec: SampleSpec, places: readonly Place[]): Generator<void, Viewport | null> {
   const { view } = spec;
   const middle = (view.xMin + view.xMax) / 2, reach = (view.xMax - view.xMin) / 2 * WIDER;
+  rows = rows.filter(row => !(row.ok && row.drawn));
   const functions = rows.filter((row): row is PlottableFunction => row.ok);
   const far: number[] = [], here: number[] = [];
   for (const fn of functions) {

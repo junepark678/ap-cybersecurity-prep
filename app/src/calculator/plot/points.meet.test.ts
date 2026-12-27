@@ -230,3 +230,50 @@ describe('where two paths cross (S13)', () => {
     expect(result.points.some(point => point.ids.includes('r3') && point.ids.length > 1)).toBe(false);
   });
 });
+
+describe('functions that take long: an integral, a derivative (M3 and M8)', () => {
+  it('an accumulation function has its roots and its turning points, as exact as the function itself gives them', () => {
+    // The integral of t^2 - 3t from 0 is x^3/3 - 3x^2/2: it touches zero at 0 and crosses at 4.5; lowest at (3, -4.5).
+    const result = run(['integral(t^2 - 3t, 0, x)']);
+    expect(result.notes).toEqual([]);
+    const roots = of(result, 'root').sort((a, b) => a.x - b.x);
+    expect(roots.map(point => point.xText)).toEqual(['0', '4.5']);
+    expect(Math.abs(roots[1]!.x - 4.5)).toBeLessThanOrEqual(roots[1]!.xError);
+    expect(roots[1]!.xError).toBeLessThan(1e-10);
+    const low = of(result, 'minimum');
+    expect(low).toHaveLength(1);
+    expect(low[0]).toMatchObject({ yText: '-4.5' });
+    expect(Math.abs(low[0]!.x - 3)).toBeLessThanOrEqual(low[0]!.xError);
+  });
+
+  it('a root where the curve only touches zero is known to fewer digits, and says no more than that', () => {
+    // 1 - cos(x) touches zero at -2 pi and 2 pi.
+    const result = run(['integral(sin(t), 0, x)']);
+    for (const root of of(result, 'root')) {
+      const exact = Math.round(root.x / (2 * Math.PI)) * 2 * Math.PI;
+      expect(Math.abs(root.x - exact)).toBeLessThanOrEqual(root.xError);
+      expect(Math.abs(Number(root.xText) - exact)).toBeLessThanOrEqual(2 * root.xError + 1e-12);
+    }
+    expect(of(result, 'maximum').map(point => point.yText)).toEqual(['2', '2', '2', '2']);
+  });
+
+  it('meets another row where it does: 1 - cos(x) and 1 at the odd multiples of pi/2', () => {
+    const result = run(['integral(sin(t), 0, x)', '1']);
+    exact(meets(result), [-2.5, -1.5, -0.5, 0.5, 1.5, 2.5].map(k => [k * Math.PI, 1] as const), 1e-10);
+  });
+
+  it('a derivative has its zeros and its lowest point', () => {
+    const result = run(['derivative(x^3 - 3x, x)']);
+    expect(result.notes).toEqual([]);
+    expect(of(result, 'root').map(point => point.xText)).toEqual(['-1', '1']);
+    expect(of(result, 'minimum')[0]).toMatchObject({ xText: '0', yText: '-3' });
+  });
+
+  it('a curve that still grows has no points and no note', () => {
+    const compiled = compileAll([{ id: 'r1', text: 'integral(sin(t), 0, x)' }], 'radians');
+    const spec = { view: VIEW, columns: 720, height: 420 };
+    const [entry] = finish(plotJob(compiled, spec, undefined, true));
+    expect(entry!.curve!.growing).toBe(true);
+    expect(finish(pointsJob(compiled.filter((fn): fn is PlottableFunction => fn.ok), [entry!], spec))).toEqual({ points: [], notes: [], holes: [] });
+  });
+});
