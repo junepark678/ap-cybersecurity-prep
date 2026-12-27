@@ -1,4 +1,4 @@
-import { niceStep, tidyFine } from '../plot/numbers';
+import { formatNumber, niceStep, tidyFine } from '../plot/numbers';
 import { tickLabel } from '../plot/ticks';
 
 /**
@@ -72,4 +72,15 @@ export function axisTicks(low: number, high: number, pixels: number, spacing: nu
   }
   const step = niceStep(wanted);
   return lines(low, high, step, index => written(tickLabel(tidyFine(index * step), step)), parts(step));
+}
+
+/**
+ * A coordinate as people read it (#720): five significant digits and never fewer than three decimals, where they are known.
+ * `text` is the engine's, which has only the digits that are known; one that is no longer than that stays as it is, and so
+ * does a whole number.
+ */
+export function short(value: number, text = formatNumber(value, 15)): string {
+  const places = Math.max(3, 4 - Math.floor(Math.log10(Math.abs(value))));
+  const known = text.includes('.') ? text.length - text.indexOf('.') - 1 : 0;
+  return written(text.includes('e') || !(known > places) ? text : value.toFixed(places));
 }

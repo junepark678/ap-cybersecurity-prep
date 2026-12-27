@@ -7,7 +7,8 @@ import type { PlotRect, Viewport } from '../plot/viewport';
  */
 
 export interface Place { readonly x: number; readonly y: number }
-export interface Near extends Place { readonly id: string; readonly distance: number }
+/** `piece` and `at`: the place is on the stretch that ends at point `at` of that piece, `share` of the way along its `length` pixels. */
+export interface Near extends Place { readonly id: string; readonly distance: number; readonly piece: number; readonly at: number; readonly share: number; readonly length: number }
 
 /** The lines of a row: a function's curve, a path, or the border of a relation. */
 export const linesOf = (entry: PlotEntry | null): readonly (readonly number[])[] => entry?.curve?.segments ?? entry?.path?.segments ?? entry?.relation?.boundary ?? [];
@@ -19,11 +20,11 @@ export const followsX = (entry: PlotEntry): boolean => entry.curve !== null;
 export function nearestOn(entry: PlotEntry, view: Viewport, size: PlotRect, px: number, py: number): Near | null {
   const sx = size.width / (view.xMax - view.xMin), sy = size.height / (view.yMax - view.yMin);
   let best: Near | null = null;
-  for (const piece of linesOf(entry)) {
+  for (const [index, piece] of linesOf(entry).entries()) {
     let ax = (piece[0]! - view.xMin) * sx, ay = (view.yMax - piece[1]!) * sy;
     if (piece.length === 2) {
       const distance = Math.hypot(ax - px, ay - py);
-      if (!best || distance < best.distance) best = { id: entry.id, x: piece[0]!, y: piece[1]!, distance };
+      if (!best || distance < best.distance) best = { id: entry.id, x: piece[0]!, y: piece[1]!, distance, piece: index, at: 0, share: 0, length: 0 };
     }
     for (let at = 2; at < piece.length; at += 2) {
       const bx = (piece[at]! - view.xMin) * sx, by = (view.yMax - piece[at + 1]!) * sy;
@@ -33,7 +34,7 @@ export function nearestOn(entry: PlotEntry, view: Viewport, size: PlotRect, px: 
       const distance = Math.hypot(ax + dx * share - px, ay + dy * share - py);
       if (!best || distance < best.distance) {
         best = {
-          id: entry.id, distance,
+          id: entry.id, distance, piece: index, at: at / 2, share, length: Math.sqrt(length),
           x: piece[at - 2]! + (piece[at]! - piece[at - 2]!) * share, y: piece[at - 1]! + (piece[at + 1]! - piece[at - 1]!) * share
         };
       }
