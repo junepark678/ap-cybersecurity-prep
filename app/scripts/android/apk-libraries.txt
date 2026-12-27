@@ -1,6 +1,6 @@
 # Java and Kotlin libraries in the APK: group:artifact:version.
 # Written by scripts/android/apk-dependencies.mjs; do not edit.
-# src-tauri/gen/android/gradle/verification-metadata.xml sha256 905be6d877785e75f92931c653222481a933f84db9d27a2127aab51840553101
+# src-tauri/gen/android/gradle/verification-metadata.xml sha256 20374bd8d95575fe36efb1726685befe898c175396e2762d2952e6f18a35989a
 androidx.activity:activity-compose:1.13.1
 androidx.activity:activity-ktx:1.13.1
 androidx.activity:activity:1.13.1
