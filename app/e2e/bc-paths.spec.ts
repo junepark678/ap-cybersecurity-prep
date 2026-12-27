@@ -13,14 +13,18 @@ const menu = (calculator: Locator) => calculator.locator('.WkBar [data-part="men
 const plain = (text: string) => text.replace(/−/g, '-').replace(/×10\^/, 'e');
 
 /**
- * Puts rows in from the first on, with Enter between them, as text from elsewhere: the steps are written in the
- * engine's own notation, which the field reads as it stands. Typed key by key, a fraction would stay open for what
- * follows it until the right arrow leaves it.
+ * Steps that are written with a fraction and something after it at the same level. Typed key by key, what follows
+ * stays in the denominator until the right arrow leaves it, so they give another value: they are put in as text from
+ * elsewhere until they are written again (brackets around the fraction, or the fraction last).
  */
-async function typeRows(page: Page, calculator: Locator, texts: readonly string[]) {
+const READ_OTHERWISE_TYPED = new Set(['bc-4-mcq-b-q05.2', 'bc-4-mcq-b-q13.2', 'bc-5-mcq-b-q01.2']);
+
+/** Types rows key by key from the first on, with Enter between them, as a student does; `pasted` puts them in as text. */
+async function typeRows(page: Page, calculator: Locator, texts: readonly string[], pasted = false) {
   await row(calculator, 1).focus();
   for (const [index, text] of texts.entries()) {
     if (index) await page.keyboard.press('Enter');
+    if (!pasted) { await page.keyboard.type(text); continue; }
     await page.evaluate(line => {
       const data = new DataTransfer();
       data.setData('text/plain', line);
@@ -147,7 +151,7 @@ test.describe('BC-2 through BC-5 active calculator paths @file', () => {
         }
       } else {
         for (const { input, reference } of scalarChecks(id, step)) {
-          await typeRows(page, calculator, [input]);
+          await typeRows(page, calculator, [input], READ_OTHERWISE_TYPED.has(id));
           // A value is shown with ten digits. Vitest checks the unrounded value.
           await expect.poll(async () => Math.abs(await readout(calculator) - reference), { message: id })
             .toBeLessThanOrEqual(tolerance(step.op, reference) + rounding(reference, VALUE_DIGITS));
