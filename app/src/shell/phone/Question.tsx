@@ -326,9 +326,9 @@ function Reading({ name, piece, nextUp, index, pack, moved, onShown }: {
         </li>)}</ol>
         <div class="PhoneDoc__explanation"><Content item={owner} id="answer" blocks={example.answer} /></div>
       </section> : null}
+    {/* One way on, as from an answer: to a question on what was read. */}
     <div class="PhoneDoc__end">
-      <button type="button" class="PhoneButton PhoneButton--text" onClick={() => { if (!early()) void nextUp.pass(); }}>{nextText.skip}</button>
-      <button type="button" class="PhoneButton" onClick={goOn}>{nextText.ask}</button>
+      <button type="button" class="PhoneButton" onClick={goOn}>{setText.next}</button>
     </div>
   </div>;
 }

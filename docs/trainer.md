@@ -86,8 +86,9 @@ what you entered. Looking at a question without touching it counts for nothing.
 
 When you miss the first question on a new skill, or miss a skill twice in a row,
 something short to read comes first: its key idea or an example. It asks nothing
-and is not recorded. **Next question** is on that skill, and **Skip** goes
-straight to another question. A skill has one such piece in a sitting. Under each
+and is not recorded. On the phone **Next** goes on, to a question on that skill.
+On the computer that is **Next question**, and **Skip** goes straight to another
+question. A skill has one such piece in a sitting. Under each
 explanation a line counts today's questions and how many you had right.
 
 **Off**, as it is on the computer: choose how many minutes a set has, from 2 to 20,

@@ -377,3 +377,22 @@ describe('a set of so many minutes', () => {
     expect(app.log('set_end')).toMatchObject([{ set: first.plan.set, reason: 'left' }]);
   });
 });
+
+describe('what is given to read first', () => {
+  it('has one button, Next, which goes on to a question on what was read', async () => {
+    const app = await begun();
+    // A first miss on a skill that has a sheet brings its key idea.
+    for (let k = 0; k < 12 && app.up.view().phase !== 'reading'; k += 1) {
+      await app.up.check({ kind: 'choice', given: 'a', ok: false });
+      await vi.waitFor(() => { expect(app.up.view()).toMatchObject({ phase: 'checked', saved: 'saved' }); });
+      await app.up.next();
+    }
+    const read = app.up.view();
+    if (read.phase !== 'reading') throw new Error('nothing was given to read');
+    await vi.waitFor(() => { expect(app.root.querySelector('.PhoneDoc__kicker')?.textContent).toBe('Read first'); });
+    const buttons = [...app.root.querySelectorAll('.PhoneDoc__end button')];
+    expect(buttons.map(button => button.textContent)).toEqual(['Next']);
+    app.tap('.PhoneDoc__end button');
+    await vi.waitFor(() => { expect(app.up.view()).toMatchObject({ phase: 'question', pick: { skill: read.skill } }); });
+  });
+});
