@@ -11,7 +11,8 @@
 @property --wk-text { syntax: "<number>"; inherits: true; initial-value: 1; }
 @property --wk-key-text { syntax: "<number>"; inherits: true; initial-value: 1; }
 @layer components {
-  .Wk {
+  /* The looks: of the calculator, and of a line's number standing on another page (.WkLine). */
+  .Wk, .WkLine {
     --wk-page: var(--colour-page);
     --wk-ink: var(--colour-ink);
     --wk-quiet: var(--colour-tool-muted);
@@ -43,14 +44,16 @@
     --wk-tool: 28px;
     --wk-choice: 36px;
     --wk-thumb: 16px;
-
+  }
+  .WkLine { display: inline-flex; color: var(--wk-ink); font-family: var(--font-ui); }
+  .Wk {
     position: relative; display: grid; grid-template: "main" minmax(0, 1fr) "pad" auto / minmax(0, 1fr);
     width: 100%; height: 100%; min-width: 0; min-height: 0; overflow: hidden; isolation: isolate;
     background: var(--wk-page); color: var(--wk-ink);
     font: var(--weight-regular) calc(var(--wk-type) * var(--wk-text)) / 1.35 var(--font-ui);
     -webkit-tap-highlight-color: transparent;
   }
-  .Wk[data-look="phone"] {
+  .Wk[data-look="phone"], .WkLine[data-look="phone"] {
     --wk-page: var(--md-surface);
     --wk-ink: var(--md-on-surface);
     --wk-quiet: var(--md-on-surface-variant);
@@ -97,7 +100,7 @@
   .Wk[data-pad="beside"] { grid-template: "main pad" minmax(0, 1fr) / minmax(0, 1fr) var(--wk-pad-width); }
   /* Without weight of its own, so that every button below sets its size and ink in one class. */
   :where(.Wk) button { font: inherit; color: inherit; }
-  .Wk sup { font-size: 0.7em; line-height: 0; vertical-align: 0.5em; }
+  .Wk sup, .WkLine sup { font-size: 0.7em; line-height: 0; vertical-align: 0.5em; }
 
   /* Rows and graph: side by side, or the graph above. The rows come first in the document either way. */
   .Wk__main { grid-area: main; display: flex; min-width: 0; min-height: 0; }

@@ -8,7 +8,7 @@ import { defaultSpec, parameterRows, readParameters, type ParameterRow, type Par
 import { planRowModel, type RowModel } from '../row-model';
 import { namesOf, type Names } from '../names';
 import { finish } from '../scheduler';
-import type { Angle, Failure } from '../types';
+import { isFailure, isValue, type Angle, type Failure, type RowOutput } from '../types';
 import { colourOf, type DataTable, type Sheet } from './sheet';
 import type { CalculatorExpression, CalculatorState } from './state';
 
@@ -190,4 +190,22 @@ export function valuesAt(rows: readonly CalculatorExpression[], angle: Angle, id
     const value: number | Failure = fn.valueAt(x);
     return typeof value === 'number' && Number.isFinite(value) ? value : null;
   });
+}
+
+/** What stands at the right end of a row. */
+export type Shown =
+  | { readonly kind: 'none' }
+  | { readonly kind: 'value'; readonly value: number }
+  | { readonly kind: 'problem'; readonly failure: Failure };
+
+/** What a row shows of its output: a number, a problem, or nothing (a curve, a definition, a number it only states). */
+export function shownOf(row: CalculatorExpression, output: RowOutput | undefined, curve: boolean, stated: boolean, offered: boolean): Shown {
+  if (!row.text.trim() || curve || !output) return { kind: 'none' };
+  if (isValue(output.result)) return stated ? { kind: 'none' } : { kind: 'value', value: output.result.value };
+  if (isFailure(output.result)) {
+    // A letter without a value is offered a slider instead of being called a problem.
+    if (offered && output.result.code === 'unknownName') return { kind: 'none' };
+    return { kind: 'problem', failure: output.result };
+  }
+  return { kind: 'none' };
 }

@@ -4,10 +4,10 @@ import { MathField, type MathFieldHandle } from '../field';
 import { rowText, type ParameterRow, type ParameterSpec } from '../plot/parameters';
 import { SIGNS, wt } from '../../text/calculator-workspace';
 import type { Names } from '../names';
-import { isFailure, isValue, type Failure, type RowOutput } from '../types';
+import type { RowOutput } from '../types';
 import { Cell, type Typing } from './Cell';
 import { Digits, Result } from './Result';
-import type { Offer } from './reading';
+import type { Offer, Shown } from './reading';
 import { VALUE_ROWS } from './sheet';
 import { Slider } from './Slider';
 import type { CalculatorExpression } from './state';
@@ -15,24 +15,6 @@ import { problemWords } from './words';
 import { PART } from './parts';
 
 const THETA = 'theta';
-
-/** What stands at the right end of a row. */
-export type Shown =
-  | { readonly kind: 'none' }
-  | { readonly kind: 'value'; readonly value: number }
-  | { readonly kind: 'problem'; readonly failure: Failure };
-
-/** What a row shows of its output: a number, a problem, or nothing (a curve, a definition, a number it only states). */
-export function shownOf(row: CalculatorExpression, output: RowOutput | undefined, curve: boolean, stated: boolean, offered: boolean): Shown {
-  if (!row.text.trim() || curve || !output) return { kind: 'none' };
-  if (isValue(output.result)) return stated ? { kind: 'none' } : { kind: 'value', value: output.result.value };
-  if (isFailure(output.result)) {
-    // A letter without a value is offered a slider instead of being called a problem.
-    if (offered && output.result.code === 'unknownName') return { kind: 'none' };
-    return { kind: 'problem', failure: output.result };
-  }
-  return { kind: 'none' };
-}
 
 export interface RowHandlers {
   readonly onText: (id: string, text: string) => void;

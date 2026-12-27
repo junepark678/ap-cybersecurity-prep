@@ -7,14 +7,15 @@ import { viewportProblem } from '../plot/viewport';
 import { wt } from '../../text/calculator-workspace';
 import type { Angle } from '../types';
 import type { Typing } from './Cell';
-import { useEvaluation, type Evaluation, type Outputs } from './evaluation';
+import { useEvaluation } from './evaluation';
+import { useHeld } from './held';
 import { layoutOf, MEASURES, splitAt, type Layout, type Look } from './layout';
 import { MainMenu } from './MainMenu';
 import { Pad } from './Pad';
 import type { PadPage } from './pad-keys';
 import { anchorAt, anchorOf, Choices, Popup, type Anchor, type ChoiceItem } from './Popup';
-import { readRows, valuesAt, type Reading } from './reading';
-import { Row, shownOf, type RowHandlers } from './Row';
+import { readRows, shownOf, valuesAt, type Reading } from './reading';
+import { Row, type RowHandlers } from './Row';
 import { colourOf } from './sheet';
 import type { CalculatorStore } from './store';
 import { Table, type TableHandlers } from './Table';
@@ -95,23 +96,6 @@ function useTextSize(): [{ current: HTMLElement | null }, number] {
 function useAnnouncer(): [string, (message: string) => void] {
   const [message, setMessage] = useState('');
   return [message, next => setMessage(previous => (previous === next ? `${next} ` : next))];
-}
-
-const NO_OUTPUTS: Outputs = new Map();
-/** How long a result stays while the next one is computed: longer than a recomputation, so that typing does not make numbers blink. */
-const HOLD_MS = 160;
-
-/** The results to show: those of the rows as they are, or for a moment those of the rows as they just were. */
-function useHeld(evaluation: Evaluation): Outputs {
-  const last = useRef<Outputs>(NO_OUTPUTS);
-  const [, setDropped] = useState(0);
-  if (evaluation.current) last.current = evaluation.outputs;
-  useEffect(() => {
-    if (evaluation.current) return;
-    const timer = setTimeout(() => { last.current = NO_OUTPUTS; setDropped(count => count + 1); }, HOLD_MS);
-    return () => clearTimeout(timer);
-  }, [evaluation.current]);
-  return last.current;
 }
 
 /** The stored view as the graph takes it: four numbers it can use, or null for home. */

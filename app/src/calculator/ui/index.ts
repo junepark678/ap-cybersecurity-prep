@@ -16,6 +16,7 @@
  *   reading.ts     which rows are curves, sliders, numbers, fits   layout.ts      where the parts stand, by the box's size
  *   Row.tsx, Table.tsx, Slider.tsx, Result.tsx, Cell.tsx, Pad.tsx, Popup.tsx, MainMenu.tsx: the parts
  *   numbers.ts     a number as it is read                          pad-keys.ts    the keypad's three pages
+ *   line.tsx       the rows' parts for a page that is no calculator: a line's number, and what the graph draws of it
  */
 export { CalculatorWorkspace, type CalculatorWorkspaceProps } from './Workspace';
 export { CalculatorPanel, CalculatorStores, useCalculatorTool, type CalculatorPersistence, type CalculatorTool, type CalculatorToolOptions } from './tool';
