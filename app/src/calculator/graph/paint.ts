@@ -314,7 +314,7 @@ function curve(frame: Frame, row: SceneRow): void {
   const shape = entry.relation;
   const list = entry.curve?.segments ?? entry.path?.segments ?? shape?.boundary;
   if (!list?.length) return;
-  const look = curveLook(row.colour, scene.theme);
+  const look = curveLook(row.colour, scene.theme, scene.contrast !== 'normal');
   const more = scene.contrast === 'normal' ? 0 : 0.75;
   ctx.strokeStyle = frame.colourOf(row.colour);
   // The border of an inequality is dashed when its points are not part of it, whatever the row's own line style.
@@ -409,7 +409,7 @@ function notes(frame: Frame): void {
     ctx.globalAlpha = 1;
     ctx.strokeStyle = frame.colourOf(note.colour);
     ctx.lineWidth = LINE.curve;
-    ctx.setLineDash([...curveLook(note.colour, scene.theme).dash]);
+    ctx.setLineDash([...curveLook(note.colour, scene.theme, scene.contrast !== 'normal').dash]);
     ctx.beginPath();
     ctx.moveTo(12, top + scene.type / 2 + 2);
     ctx.lineTo(34, top + scene.type / 2 + 2);

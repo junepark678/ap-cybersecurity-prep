@@ -105,7 +105,7 @@ test.describe('the picture', () => {
     expect(await canvas(page).evaluate(element => [(element as HTMLCanvasElement).width, (element as HTMLCanvasElement).height])).toEqual([720, 420]);
     expectView(await viewOf(page), HOME, 9);
     await expect(canvas(page)).toHaveAttribute('data-drawn', 'row-1 row-2');
-    // x^2 - 3 goes through (2, 1) and (-1, -2); sin(x) through (pi/2, 1), dashed.
+    // x^2 - 3 goes through (2, 1) and (-1, -2); sin(x) through (pi/2, 1).
     expect(await inked(page, 2, 1, LIGHT[0]!)).toBeGreaterThan(4);
     expect(await inked(page, -1, -2, LIGHT[0]!)).toBeGreaterThan(4);
     expect(await inked(page, Math.PI / 2, 1, LIGHT[1]!, 7)).toBeGreaterThan(4);
@@ -117,6 +117,42 @@ test.describe('the picture', () => {
     await expect(page.locator('.GraphSurface button')).toHaveCount(0);
     await expect(live(page)).toHaveText('');
     await shot('start', page.locator('.GraphSurface'));
+  });
+
+  test('draws rows as solid lines; a dash is a border that is left out, or a second sign when more contrast is asked for', async ({ page, appUrl, shot }) => {
+    /** How many of 60 places along the line have ink of `colour` on them: all of them for a solid line. */
+    const along = async (line: (x: number) => number, colour: Colour): Promise<number> => {
+      let count = 0;
+      for (let step = 0; step < 60; step += 1) {
+        const x = 0.4 + step * 0.031;
+        if (await inked(page, x, line(x), colour, 1.5, 60) > 0) count += 1;
+      }
+      return count;
+    };
+    await openLab(page, appUrl);
+    expect(await along(Math.sin, LIGHT[1]!)).toBe(60);
+    await page.emulateMedia({ contrast: 'more' });
+    // A gap of a dash is five pixels: a few places of the sixty fall into one.
+    await expect.poll(() => along(Math.sin, LIGHT[1]!)).toBeLessThan(56);
+    expect(await along(Math.sin, LIGHT[1]!)).toBeGreaterThan(20);
+    await shot('more-contrast', page.locator('.GraphSurface'));
+    await page.emulateMedia({ contrast: 'no-preference' });
+    await expect.poll(() => along(Math.sin, LIGHT[1]!)).toBe(60);
+
+    // y < 2x + 1 leaves its border out: dashed. y >= -x - 2 has it: solid.
+    await openLab(page, appUrl, 'preset=relations&size=720x420');
+    const strict = await along(x => 2 * x + 1, LIGHT[0]!);
+    expect(strict).toBeGreaterThan(20);
+    expect(strict).toBeLessThan(56);
+    expect(await along(x => -x - 2, LIGHT[1]!)).toBe(60);
+
+    // Six rows, six solid lines.
+    await openLab(page, appUrl, 'preset=six&size=720x420');
+    expect(await along(x => x + 3, LIGHT[1]!)).toBe(60);
+    expect(await along(x => x, LIGHT[2]!)).toBe(60);
+    await shot('six', page.locator('.GraphSurface'));
+    await openLab(page, appUrl, 'preset=six&size=720x420&theme=dark');
+    await shot('six-dark', page.locator('.GraphSurface'));
   });
 
   test('follows a row as it is typed', async ({ page, appUrl }) => {
@@ -337,7 +373,7 @@ test.describe('the mouse', () => {
     const before = await picture(page);
     const root = await place(page, Math.sqrt(3), 0);
     await page.mouse.click(root.x, root.y);
-    await expect(live(page)).toHaveText('Root of x^2-3: (1.73205080757, 0)');
+    await expect(live(page)).toHaveText('Root of x^2-3: (1.7321, 0)');
     await expect.poll(() => picture(page)).not.toBe(before);
     const shown = await picture(page);
     await shot('label', page.locator('.GraphSurface'));
@@ -441,7 +477,7 @@ test.describe('fingers', () => {
     await page.waitForTimeout(400);
     await finger(page, 'pointerdown', 11, root.x + 5, root.y + 8);
     await finger(page, 'pointerup', 11, root.x + 5, root.y + 8);
-    await expect(live(page)).toHaveText('Root of x^2-3: (1.73205080757, 0)');
+    await expect(live(page)).toHaveText('Root of x^2-3: (1.7321, 0)');
   });
 
   test('a double tap zooms in at the finger', async ({ page, appUrl }) => {
@@ -546,7 +582,7 @@ test.describe('the keyboard and a screen reader', () => {
     const before = await picture(page);
     await canvas(page).focus();
     await page.keyboard.press('n');
-    await expect(live(page)).toHaveText('Root of x^2-3: (−1.73205080757, 0)');
+    await expect(live(page)).toHaveText('Root of x^2-3: (−1.7321, 0)');
     await page.keyboard.press('n');
     await expect(live(page)).toHaveText(/^Intersection of x\^2-3 and sin\(x\): \(−1\.4\d+, −0\.9\d+\)$/);
     await page.keyboard.press('n');

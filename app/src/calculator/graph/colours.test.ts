@@ -61,17 +61,24 @@ describe('the six curve colours', () => {
 });
 
 describe('the look of a curve', () => {
-  it('gives each of the six its own line style, the first a plain line', () => {
-    expect(curveLook(0, 'light')).toEqual({ colour: CURVE_COLOURS.light[0], dash: [] });
-    expect(new Set(Array.from({ length: 6 }, (_, at) => curveLook(at, 'dark').dash.join(','))).size).toBe(6);
-    expect(curveLook(3, 'dark').colour).toBe(CURVE_COLOURS.dark[3]);
+  it('draws the first six as solid lines: a dash means a border that is left out, nothing else', () => {
+    for (let at = 0; at < 6; at += 1) expect(curveLook(at, 'light')).toEqual({ colour: CURVE_COLOURS.light[at], dash: [] });
+    expect(curveLook(3, 'dark')).toEqual({ colour: CURVE_COLOURS.dark[3], dash: [] });
   });
 
-  it('repeats no pair of colour and line style in thirty-six rows', () => {
+  it('gives a line style to every row past the sixth, and repeats no pair of colour and style in thirty-six rows', () => {
+    for (let at = 6; at < 36; at += 1) expect(curveLook(at, 'light').dash.length, `row ${at + 1}`).toBeGreaterThan(0);
     const looks = Array.from({ length: 36 }, (_, at) => { const look = curveLook(at, 'light'); return `${look.colour} ${look.dash.join(',')}`; });
     expect(new Set(looks).size).toBe(36);
     expect(curveLook(6, 'light').colour).toBe(CURVE_COLOURS.light[0]);
     expect(curveLook(6, 'light').dash).toEqual(CURVE_DASHES[1]);
+  });
+
+  it('gives each of the six its own line style when a second sign is asked for, the first a plain line', () => {
+    expect(curveLook(0, 'light', true)).toEqual({ colour: CURVE_COLOURS.light[0], dash: [] });
+    expect(new Set(Array.from({ length: 6 }, (_, at) => curveLook(at, 'dark', true).dash.join(','))).size).toBe(6);
+    const looks = Array.from({ length: 36 }, (_, at) => { const look = curveLook(at, 'light', true); return `${look.colour} ${look.dash.join(',')}`; });
+    expect(new Set(looks).size).toBe(36);
   });
 
   it('takes a number that is not a whole colour as the one below it', () => {
