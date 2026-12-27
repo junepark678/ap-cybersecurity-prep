@@ -53,6 +53,11 @@
   animation: GraphSurface-in 120ms ease-out;
 }
 
+/* It covers no dot and no number (#720): where one is at the top right, it is in the corner that is free. */
+.GraphSurface__home[data-corner="top-left"] { right: auto; left: 8px; }
+.GraphSurface__home[data-corner="bottom-right"] { top: auto; bottom: 8px; }
+.GraphSurface__home[data-corner="bottom-left"] { top: auto; right: auto; bottom: 8px; left: 8px; }
+
 /* A finger gets 48 pixels to land on; the button looks no larger. */
 .GraphSurface__home::before { content: ""; position: absolute; inset: -6px; }
 .GraphSurface__home:hover { background-color: color-mix(in srgb, currentColor 8%, var(--colour-page, #ffffff)); }

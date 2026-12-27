@@ -79,6 +79,17 @@ describe('where the labels of points go', () => {
     expect(top!.left).toBe(244);
   });
 
+  it('never under the Home button (#720)', () => {
+    // A point left of and below the button, top right: its label would go above and to the right, which is under the button.
+    const keep = { left: 356, top: 8, width: 36, height: 36 };
+    const item = { x: 330, y: 60, width: 80, height: 24 };
+    expect(meets(placeLabels([item], 400, 300)[0]!, keep)).toBe(true);
+    const [box] = placeLabels([item], 400, 300, [], keep);
+    expect(box).toBeTruthy();
+    expect(meets(box!, keep)).toBe(false);
+    expect(inside(box!, 400, 300)).toBe(true);
+  });
+
   it('gives nothing for a point that is out of sight, and does not count it as gone', () => {
     expect(placeLabels([{ x: -5, y: 10, width: 60, height: 24 }, { x: 10, y: 400, width: 60, height: 24 }], 400, 300)).toEqual([undefined, undefined]);
   });

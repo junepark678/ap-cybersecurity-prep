@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { finish } from '../scheduler';
 import { compileAll, type CompiledRelation, type PlottableFunction, type PlottablePath } from './compile';
 import { plotJob } from './jobs';
-import { pointsJob, type GraphPoint, type PointsOptions, type PointsResult } from './points';
+import { POINTS, pointsJob, type GraphPoint, type PointsOptions, type PointsResult } from './points';
 import type { Viewport } from './viewport';
 
 /**
@@ -277,6 +277,37 @@ describe('functions that take long: an integral, a derivative (M3 and M8)', () =
       expect(places(points).map(([px, py]) => [+px!.toFixed(4), +py!.toFixed(4)])).toEqual([[+(-x).toFixed(4), +(x * x / 2).toFixed(4)], [+x.toFixed(4), +(x * x / 2).toFixed(4)]]);
       for (const point of points) expect(Math.abs(Math.abs(point.x) - x)).toBeLessThanOrEqual(point.xError);
     }
+  });
+
+  it('a curve with many turns has a dot on each of them in the whole view, not on its left half only', () => {
+    // The turns of the integral of cos(t^2) are where t^2 is an odd multiple of pi/2: 32 on each side of zero before 10.
+    const result = run(['integral(cos(t^2), 0, x)']);
+    expect(result.notes).toEqual([]);
+    const turns = [...of(result, 'maximum'), ...of(result, 'minimum')].sort((a, b) => a.x - b.x);
+    expect(turns).toHaveLength(64);
+    for (const [index, point] of turns.entries()) {
+      const k = index < 32 ? 31 - index : index - 32, x = Math.sign(index - 31.5) * Math.sqrt(Math.PI / 2 + k * Math.PI);
+      expect(Math.abs(point.x - x), `turn ${index}`).toBeLessThanOrEqual(point.xError + 1e-9);
+    }
+  });
+
+  it('with more turns than the steps reach, the dots stand around the middle of the view and a note says that there are more', () => {
+    const result = run(['integral(cos(t^2), 0, x)'], { xMin: -20, xMax: 20, yMin: -10, yMax: 10 });
+    const xs = [...of(result, 'maximum'), ...of(result, 'minimum')].map(point => point.x).sort((a, b) => a - b);
+    expect(xs.length).toBeGreaterThanOrEqual(64);
+    expect(xs[0]! + xs[xs.length - 1]!).toBeCloseTo(0, 1);
+    expect(xs[xs.length - 1]!).toBeLessThan(15);
+    expect(result.notes).toEqual([{ kind: 'more', ids: ['r1'], what: 'extrema' }]);
+  });
+
+  it('a quick function with more turns than are listed has them around the middle of the view too', () => {
+    const result = run(['sin(40x)'], { xMin: 90, xMax: 110, yMin: -2, yMax: 2 });
+    const xs = [...of(result, 'maximum'), ...of(result, 'minimum')].map(point => point.x).sort((a, b) => a - b);
+    expect(xs.length).toBeGreaterThan(32);
+    expect(xs.length).toBeLessThanOrEqual(POINTS.maxExtrema);
+    expect((xs[0]! + xs[xs.length - 1]!) / 2).toBeCloseTo(100, 0);
+    expect(result.notes).toContainEqual({ kind: 'more', ids: ['r1'], what: 'extrema' });
+    expect(result.notes.some(note => note.kind === 'unfinished')).toBe(false);
   });
 
   it('a curve that still grows has no points and no note', () => {

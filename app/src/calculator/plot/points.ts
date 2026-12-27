@@ -59,8 +59,10 @@ import { sampleFunction, SAMPLING, type Curve, type SampleSpec } from './sampler
  * Like the sampler, this is a generator that yields once per evaluation step, so a scheduler can slice and cancel it.
  */
 export const POINTS = {
-  /** Extrema listed per function; roots and intersections are limited by the sampler (`SAMPLING.maxRoots`). */
-  maxExtrema: 32,
+  /** Extrema listed per function, the nearest to the middle of the view; roots and intersections are limited by the sampler (`SAMPLING.maxRoots`). */
+  maxExtrema: 128,
+  /** Kept of a task's steps for the checks of the extrema it lists, as a share of what finding them took (measured: a third). */
+  checkShare: 0.5,
   /** The steps of a job are `LIMITS.pointsJobSteps`, or with more tasks than this (eight rows and their pairs), as many for each. */
   sharedTasks: 36,
   /** The steps of one task with a function that takes long in it (`drawn`): not the job's. All such tasks of a job have three times this. */
@@ -878,16 +880,26 @@ function* rootsBesideTurns(
 }
 
 /**
- * The turns of `fn` searched for their tops: the first `POINTS.maxExtrema` that `list` asks for (the extrema of a function), and
- * beyond them, or for f - g, only those that `mayCross` zero. Listed extrema go to `found`; every top is returned.
+ * The turns of `fn` searched for their tops. Those that `list` asks for (the extrema of a function) go to `found`, the
+ * nearest to the middle of the view first and at most `POINTS.maxExtrema` of them; fewer when the steps get short, because
+ * every one that is listed is checked afterwards, and a point the steps do not reach to check is not listed at all. Where
+ * some are left out, the dots stand around what is looked at and not at one edge, and a note says that there are more. The
+ * turns not listed, and those of f - g, are searched only where they `mayCross` zero. Every top is returned.
  */
 function* topsOf(
   fn: PlottableFunction, turns: readonly Turn[], list: boolean, context: Context, budget: Budget, found: Found
 ): Generator<void, { turn: Turn; top: Sample }[]> {
   const tops: { turn: Turn; top: Sample }[] = [];
-  let listed = 0;
-  for (const turn of turns) {
-    const listing = list && listed < POINTS.maxExtrema;
+  const middle = (context.spec.view.xMin + context.spec.view.xMax) / 2;
+  const off = (turn: Turn): number => Math.abs((turn.a.x + turn.b.x) / 2 - middle);
+  const order = list ? [...turns].sort((a, b) => off(a) - off(b)) : turns;
+  const granted = budget.remaining;
+  let listed = 0, listing = list;
+  for (const turn of order) {
+    if (listing && (listed >= POINTS.maxExtrema || budget.remaining < (granted - budget.remaining) * POINTS.checkShare)) {
+      listing = false;
+      found.notes.push({ kind: 'more', ids: [fn.id], what: 'extrema' });
+    }
     if (!listing && !mayCross(turn)) continue;
     const top = yield* goldenTop(fn, turn, budget);
     if (!top) continue;
@@ -897,7 +909,6 @@ function* topsOf(
     if (!point) continue;
     found.points.push(point);
     listed += 1;
-    if (listed === POINTS.maxExtrema && turns.length > turns.indexOf(turn) + 1) found.notes.push({ kind: 'more', ids: [fn.id], what: 'extrema' });
   }
   return tops;
 }

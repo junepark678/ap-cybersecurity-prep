@@ -3,6 +3,7 @@ import type { PlotEntry } from '../plot/jobs';
 import type { RelationShape } from '../plot/relation';
 import type { Viewport } from '../plot/viewport';
 import { curveLook } from './colours';
+import type { Box } from './corner';
 import { linesOf } from './hit';
 import { axisTicks, type AxisTicks } from './ticks';
 import type { GraphTheme } from './types';
@@ -61,6 +62,8 @@ export interface Scene {
   readonly notes: readonly SceneNote[];
   /** Where the dashes of each row stood in the last picture: kept by the caller between frames, written here. */
   readonly dashes?: Map<string, DashMemory>;
+  /** The Home button, where it lies over the picture: no number and no label is written under it (#720). */
+  readonly keep?: Box | null;
 }
 
 /**
@@ -174,7 +177,8 @@ function grid(frame: Frame, xAxis: AxisTicks, yAxis: AxisTicks): void {
 /**
  * The numbers of both axes, beside their axis; when an axis is out of sight they stand at the edge it left by. Zero is
  * written once, at the origin. A number a curve passes through stands a little aside, where none does (#720): under its
- * grid line or over it, right of its tick or left of it; with no such place it is left out.
+ * grid line or over it, right of its tick or left of it; with no such place it is left out. None is written under the Home
+ * button either: the button takes a corner without numbers where there is one (`corner.ts`).
  */
 function numbers(frame: Frame, xAxis: AxisTicks, yAxis: AxisTicks): void {
   const { ctx, scene, px, py, inks } = frame;
@@ -216,7 +220,7 @@ function numbers(frame: Frame, xAxis: AxisTicks, yAxis: AxisTicks): void {
       for (let at = 0; clear && at < close.length; at += 4) {
         clear = !cut(close[at]!, close[at + 1]!, close[at + 2]!, close[at + 3]!, left - 3, top - 2, left + wide + 3, top + type + 1);
       }
-      if (!clear) continue;
+      if (!clear || (scene.keep && overlap(scene.keep, { left: left - 3, top: top - 2, width: wide + 6, height: type + 3 }) > 0)) continue;
       ctx.strokeText(text, left, top);
       ctx.fillText(text, left, top);
       return;
@@ -495,8 +499,6 @@ function notes(frame: Frame): void {
   }
 }
 
-interface Box { readonly left: number; readonly top: number; readonly width: number; readonly height: number }
-
 const overlap = (a: Box, b: Box): number =>
   Math.max(0, Math.min(a.left + a.width, b.left + b.width) - Math.max(a.left, b.left)) * Math.max(0, Math.min(a.top + a.height, b.top + b.height) - Math.max(a.top, b.top));
 
@@ -510,12 +512,12 @@ interface Item { readonly x: number; readonly y: number; readonly width: number;
  * dot is the nearest of all `dots` to it, so that nobody reads it for a neighbour's. The first item is the newest and takes
  * its place first; a later one that has no such place is left out (null). The first, with nothing else to give way to it,
  * takes the place that is least near a neighbour. A label under a finger (`lift`) stands well above it instead, wherever
- * that is free. Undefined for a point that is out of the picture. Exported for its test.
+ * that is free. No label lies on `keep`, the Home button. Undefined for a point that is out of the picture. Exported for its test.
  */
 export function placeLabels(
-  items: readonly Item[], width: number, height: number, dots: readonly { readonly x: number; readonly y: number }[] = []
+  items: readonly Item[], width: number, height: number, dots: readonly { readonly x: number; readonly y: number }[] = [], keep: Box | null = null
 ): (Box | null | undefined)[] {
-  const placed: Box[] = [];
+  const placed: Box[] = keep ? [keep] : [];
   return items.map((item, index) => {
     if (item.x < 0 || item.x > width || item.y < 0 || item.y > height) return undefined;
     const near = 10, far = 44, wide = item.width, tall = item.height;
@@ -555,12 +557,12 @@ function labels(frame: Frame): string[] {
   let shown = scene.labels.map(sized);
   const trace = scene.trace?.text ? sized(scene.trace) : null;
   const dots = [...scene.dots, ...scene.labels, ...(scene.trace ? [scene.trace] : [])].map(dot => ({ x: px(dot.x), y: py(dot.y) }));
-  let boxes = placeLabels(shown, scene.width, scene.height, dots);
+  let boxes = placeLabels(shown, scene.width, scene.height, dots, scene.keep);
   const gone = shown.filter((_, index) => boxes[index] === null).map(item => item.label.key ?? '');
   // The traced point's label comes before all of them, and one it leaves no room for is only out of sight meanwhile.
   if (trace) {
     shown = [trace, ...shown.filter((_, index) => boxes[index])];
-    boxes = placeLabels(shown, scene.width, scene.height, dots);
+    boxes = placeLabels(shown, scene.width, scene.height, dots, scene.keep);
   }
   ctx.textAlign = 'left';
   ctx.textBaseline = 'middle';
