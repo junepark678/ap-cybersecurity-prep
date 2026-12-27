@@ -7,11 +7,9 @@ import type { LearnerState, Program, Skill, TrainerIndex } from '../../../traine
 import { programsWithQuestions } from '../../../trainer/picker';
 import { Button, Page } from '../layout';
 import { ProgramFilter } from '../skills/ProgramFilter';
-import { useWide } from '../skills/view';
 import { grouped, matching } from './list';
 import type { SheetMemory } from './memory';
 import { SearchField } from './SearchField';
-
 
 const FILTER_GROUP = 'trainer-sheet-program';
 
@@ -27,7 +25,6 @@ export interface SheetListProps {
 
 /** Every focus sheet of the programs that are on, by program and unit, with a search and a way into a focus session. */
 export function SheetList({ state, index, now, memory, onOpen, onSession, onSettings }: SheetListProps) {
-  const wide = useWide();
   const root = useRef<HTMLDivElement>(null);
   const [query, setQuery] = useState(memory.query);
   const [program, setProgram] = useState(memory.program);
@@ -60,10 +57,9 @@ export function SheetList({ state, index, now, memory, onOpen, onSession, onSett
   if (!skills.length) return <Page title={trainerText.sheets} action={<Button variant="primary" onClick={onSettings}>{startText.openSettings}</Button>}>
     <p>{programsWithQuestions(index).some(id => state.prefs.programs[id].on) ? sheetText.none : startText.noProgram}</p>
   </Page>;
-  const session = <Button variant="primary" onClick={onSession}>{sheetText.session}</Button>;
-  return <Page title={trainerText.sheets} class="SheetsPage" action={wide ? null : session}>
+  return <Page title={trainerText.sheets} class="SheetsPage">
     <div class="SheetsPage__about" ref={root}>
-      {wide ? <div class="TrainerPage__action">{session}</div> : null}
+      <Button variant="primary" onClick={onSession}>{sheetText.session}</Button>
       <SearchField id="sheet-search" label={sheetText.search} value={query} onSearch={search} />
       {programs.length > 1 && !searching ? <ProgramFilter name={FILTER_GROUP} programs={programs} chosen={chosen} onChoose={choose} /> : null}
       <p class="SheetsPage__count" role="status">{!searching ? '' : found.length ? fill(sheetText.found, { count: found.length }) : fill(sheetText.noMatch, { query: query.trim() })}</p>

@@ -22,6 +22,6 @@ export function nextSet(state: LearnerState, index: TrainerIndex, lines: readonl
 
 /** What the button that goes on after `plan` says. */
 export const goOnWords = ({ mode }: SetPlan, { minutes }: SetChoice): string =>
-  fill(mode === 'placement' ? startText.start : skillsText.again, { minutes });
+  fill(mode === 'placement' ? startText.startNamed : skillsText.again, { minutes });
 
 export const isEverything = ({ program, skills }: Choice): boolean => !program && !skills.length;

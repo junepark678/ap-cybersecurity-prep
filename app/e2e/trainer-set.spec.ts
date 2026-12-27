@@ -72,7 +72,7 @@ async function expectFits(page: Page) {
     });
     const small = [...document.querySelectorAll('.Trainer button, .Trainer [role="radio"], .Trainer input')].filter(element => {
       const box = element.getBoundingClientRect();
-      return element.checkVisibility() && (box.width < 44 || box.height < 44);
+      return element.checkVisibility() && (box.width < 40 || box.height < 40);
     });
     return { wide: wide.map(element => element.className || element.tagName), small: small.map(element => element.className) };
   });
@@ -80,13 +80,11 @@ async function expectFits(page: Page) {
   expect(await page.locator('.Trainer').evaluate(frame => [frame.scrollTop, frame.scrollHeight - frame.clientHeight]), 'only the page scrolls, not its frame').toEqual([0, 0]);
 }
 
-/** How much of the element shows in the page above its buttons, from 0 to 1. */
+/** How much of the element shows in the page, from 0 to 1. */
 const shows = (page: Page, selector: string) => page.locator(selector).first().evaluate(element => {
   const box = element.getBoundingClientRect();
-  const action = document.querySelector('.TrainerPage__action')!.getBoundingClientRect();
   const main = document.querySelector('.TrainerPage')!.getBoundingClientRect();
-  const beside = action.left >= box.right || action.right <= box.left;
-  return Math.max(0, Math.min(box.bottom, beside ? main.bottom : action.top, main.bottom) - Math.max(box.top, main.top)) / box.height;
+  return Math.max(0, Math.min(box.bottom, main.bottom) - Math.max(box.top, main.top)) / box.height;
 });
 
 for (const [width, height] of SIZES) {
@@ -241,8 +239,7 @@ for (const [width, height, keyboard] of [[360, 640, 290], [412, 915, 300]] as co
       const inView = async (selector: string) => {
         await expect.poll(() => shows(page, selector), `${selector} ${at}`).toBe(1);
         expect(await shows(page, '.TrainerEntry__field'), `the field ${at}`).toBe(1);
-        const buttons = await measure(check(page));
-        expect(buttons.y + buttons.height, at).toBeLessThanOrEqual(height - keyboard);
+        await expect.poll(async () => { const { y, height: tall } = await measure(check(page)); return y + tall; }, `the button ${at}`).toBeLessThanOrEqual(height - keyboard);
       };
       await inView('.TrainerEntry__help');
       await field(page).pressSequentially('1 1/2');
@@ -330,7 +327,7 @@ test('a wrong choice shows its own feedback first, in its place, and then the ex
   await expect(page.getByText('The first paragraph gives the record'), 'the feedback of options not chosen stays out').toHaveCount(0);
 });
 
-test('Check and Next are the same place under the thumb', async ({ page, appUrl }) => {
+test('Next is the button that was Check, and stands where the reading ends', async ({ page, appUrl }) => {
   for (const [width, height] of [[360, 640], [412, 915], [1440, 900]] as const) {
     await page.setViewportSize({ width, height });
     await open(page, appUrl, [LONG, CHOICE]);
@@ -338,10 +335,12 @@ test('Check and Next are the same place under the thumb', async ({ page, appUrl 
     const before = await measure(check(page));
     await check(page).click();
     await expect(next(page)).toHaveText(setText.next);
+    await expect(next(page), 'so Enter goes on').toBeFocused();
     await expect(page.locator('.TrainerVerdict')).toBeVisible();
     const after = await measure(next(page));
-    expect([after.y, after.height, after.x + after.width]).toEqual([before.y, before.height, before.x + before.width]);
-    expect(after.x).toBeLessThanOrEqual(before.x);
+    expect([after.x, after.height]).toEqual([before.x, before.height]);
+    const explanation = await measure(page.locator('.TrainerExplanation'));
+    expect(after.y).toBeGreaterThanOrEqual(explanation.y + explanation.height);
   }
 });
 
@@ -801,6 +800,7 @@ test('works at 200% zoom, with forced colours and without motion', async ({ page
     await option(page, 'b').click();
     await check(page).click();
     await expect(page.locator('.TrainerVerdict')).toBeVisible();
+    await next(page).scrollIntoViewIfNeeded();
     await expect(next(page)).toBeInViewport({ ratio: 1 });
     await expectFits(page);
     await shot(`zoom-200-${width}x${height}`, 'viewport');

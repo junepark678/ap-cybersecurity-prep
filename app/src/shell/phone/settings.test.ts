@@ -85,7 +85,7 @@ describe('what Settings is told (#710)', () => {
       const known = learner(), part = syncPart(view, 'android', PHONE, known.lines, NOW, visit);
       const found = messages(view, 'android', NOW);
       // The same states in the same order, with nothing added or left out.
-      expect(part.lines.map(({ state }) => state), name).toEqual(found.map(({ state }) => state === 'gapOne' ? 'gap' : state === 'lacksMany' ? 'lacks' : state === 'readyFrom' ? 'ready' : state));
+      expect(part.lines.map(({ state }) => state), name).toEqual(found.map(({ state }) => state === 'gapOne' ? 'gap' : state === 'lacksMany' ? 'lacks' : state));
       expect(part.lines.map(({ attention }) => attention), name).toEqual(found.map(({ attention }) => attention));
       for (const { state } of part.lines) said.add(state);
       expect(part.state, name).toBe(view.review ? 'review' : view.pass?.folder === 'off' ? 'off' : found.some(({ attention }) => attention) ? 'fault' : 'on');

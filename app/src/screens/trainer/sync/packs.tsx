@@ -47,9 +47,9 @@ export function PacksScreen({ packs, sync, clock, onBack, onSync }: {
   const arriving = list.filter(pack => pack.arriving);
   const loaded = list.filter(pack => pack.pack !== undefined);
   return <SubPage title={packsText.title} class="TrainerSync TrainerPacks" onBack={onBack}>
-    <p><Words>{packsText.lead}</Words></p>
+    <ul class="TrainerList TrainerSync__facts"><li><span>{packsText.folder}</span><span><Words>{packsText.folderName}</Words></span></li></ul>
     {/* The first look at the folder says nothing yet: neither that it is in trouble, nor that it holds no packs. */}
-    {trouble?.state === 'checking' ? null : trouble ? <div class="TrainerPacks__off"><p class="TrainerSync__quiet">{trouble.words}</p>
+    {trouble?.state === 'checking' ? null : trouble ? <div class="TrainerPacks__off">{trouble.state === 'off' ? null : <p>{trouble.words}</p>}
       <Button onClick={onSync}>{trouble.state === 'off' ? packsText.setUp : packsText.openSync}</Button></div>
       : !list.length ? <p class="TrainerSync__quiet">{packsText.none}</p> : null}
     {refused.length ? <section aria-labelledby="packs-refused">
@@ -61,7 +61,7 @@ export function PacksScreen({ packs, sync, clock, onBack, onSync }: {
     </section> : null}
     {arriving.length ? <section aria-labelledby="packs-arriving">
       <h2 id="packs-arriving">{packsText.arriving}</h2>
-      <ul class="TrainerList">{arriving.map(({ name }) => <li key={name} class="TrainerPacks__arriving"><span>{fileName(name)}</span><p>{packsText.arrivingText}</p></li>)}</ul>
+      <ul class="TrainerList">{arriving.map(({ name }) => <li key={name}><span>{fileName(name)}</span></li>)}</ul>
     </section> : null}
     {loaded.length ? <section aria-labelledby="packs-loaded">
       <h2 id="packs-loaded">{packsText.loaded}</h2>

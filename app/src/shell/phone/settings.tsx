@@ -26,7 +26,7 @@ type Reason = typeof FLAG_REASONS[number];
 const programRef = (id: Program): ProgramRef => ({ id, title: programNames[id] });
 
 /** The states as the phone knows them: one of each kind, the number says how many. */
-const STATES: Partial<Record<ReturnType<typeof messages>[number]['state'], SyncState>> = { gapOne: 'gap', lacksMany: 'lacks', readyFrom: 'ready' };
+const STATES: Partial<Record<ReturnType<typeof messages>[number]['state'], SyncState>> = { gapOne: 'gap', lacksMany: 'lacks' };
 
 /** What only this visit to the Sync page knows. */
 export interface SyncVisit { wrote: boolean | null; renameFailed: boolean }
@@ -271,30 +271,29 @@ export function createSettings({ sync, packs, dev, stored, version, publish, sav
   };
 }
 
-/** What the desktop says where no other device shows up (`noOthers`, `unsyncedHow`): here it is read with the steps. */
-const NOTHING_ARRIVES = {
-  title: 'If nothing arrives',
-  text: 'Check that you chose the same folder on both devices, not one above or inside it. If you deleted the folder and made it again, remove it in Syncthing, restart Syncthing and accept it again.',
-};
+/**
+ * What is read with the steps. The Sync page explains nothing, so these stand here, and the desktop's pages no longer
+ * say them (#712): `docs/trainer.md` has them for a computer.
+ */
+const GUIDE = [
+  { title: 'Folders that Android refuses', text: 'Android does not let an app open the top level of the storage, `Download`, `Android/data` or `Android/obb`. A folder inside `Documents` works.' },
+  { title: 'What is shared', text: 'Your answers, results and settings, as plain text. Anyone who can open the folder can read them.' },
+  { title: 'What this app does not do', text: 'It sends nothing. Syncthing is a separate app, and it does the copying. This app cannot see whether Syncthing is running.' },
+  {
+    title: 'If nothing arrives',
+    text: 'Check that you chose the same folder on both devices, not one above or inside it. If you deleted the folder and made it again, remove it in Syncthing, restart Syncthing and accept it again.',
+  },
+  { title: packsText.title, text: 'A pack adds questions written for you. Put its file in the folder named `packs`, inside your sync folder.' },
+];
 
 /** Draws what stands between backticks as a name to look for. */
 const Words = ({ children }: { children: string }) => <>{children.split('`').map((part, k) => k % 2 ? <code key={k}>{part}</code> : part)}</>;
 
-/** How sync is set up, in the words of the desktop's page. It is read when it is wanted: the Sync page itself explains nothing. */
+/** How sync is set up: the steps in the words of the desktop's page, then what goes with them. It is read when it is wanted. */
 function SyncGuide() {
   return <div class="PhoneDoc PhoneRead">
-    <h2>{syncText.stepsAndroid}</h2>
-    <p>{syncText.apps}</p>
+    <h2>{syncText.steps}</h2>
     <ol>{syncText.android.map(step => <li key={step}><Words>{step}</Words></li>)}</ol>
-    <h2>{syncText.refused}</h2>
-    <p><Words>{syncText.refusedText}</Words></p>
-    <h2>{syncText.shared}</h2>
-    <p>{syncText.sharedText}</p>
-    <h2>{syncText.notShared}</h2>
-    <p>{syncText.notSharedText}</p>
-    <h2>{NOTHING_ARRIVES.title}</h2>
-    <p>{NOTHING_ARRIVES.text}</p>
-    <h2>{packsText.title}</h2>
-    <p><Words>{packsText.lead}</Words></p>
+    {GUIDE.flatMap(({ title, text }) => [<h2 key={title}>{title}</h2>, <p key={text}><Words>{text}</Words></p>])}
   </div>;
 }

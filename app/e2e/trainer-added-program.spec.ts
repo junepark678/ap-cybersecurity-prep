@@ -247,7 +247,7 @@ for (const [host, width, height] of SIZES) {
     while (await button(page, sheetText.allSteps).count()) await button(page, sheetText.allSteps).first().click();
     await expect(page.locator('.SheetExample__answer').first()).toBeVisible();
     await button(page, sheetText.moreExamples).click();
-    await expect(page.getByText(sheetText.moreAbout)).toBeVisible();
+    await expect(page.getByRole('region', { name: sheetText.moreExamples }).getByRole('listitem').first()).toBeVisible();
     await expectNoHorizontalOverflow(page);
     await shot(`sheet-${width}x${height}`);
   });

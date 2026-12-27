@@ -31,8 +31,7 @@ export function LicencesScreen({ licences, appImage, onBack }: {
   const [groups, again] = useRead(licences.list);
   return <SubPage title={licencesText.title} class="TrainerLicences" onBack={onBack}
     notice={groups === null ? <Notice action={trainerText.tryAgain} onAction={again}>{licencesText.failed}</Notice> : null}>
-    <p>{licencesText.lead}</p>
-    {appImage ? <p><Words>{licencesText.appImage}</Words></p> : null}
+    {appImage ? <p class="TrainerLicences__more">{licencesText.appImage}: <Words>{licencesText.appImageFolder}</Words></p> : null}
     {groups === undefined ? <p>{licencesText.opening}</p> : null}
     {groups?.map(({ id, packages }) => <section key={id} aria-labelledby={`licences-${id}`}>
       <h2 id={`licences-${id}`}>{licencesText[id]}</h2>

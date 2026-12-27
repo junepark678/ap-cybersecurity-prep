@@ -3,7 +3,6 @@ import { useEffect, useRef, useState } from 'preact/hooks';
 import { Icon } from '../../../components';
 import { fill, trainerText } from '../../../text/trainer';
 import { goalsText } from '../../../text/trainer-goals';
-import { nextText } from '../../../text/trainer-next';
 import { syncText } from '../../../text/trainer-sync';
 import { hasPrefs, prefsChange, type NewPrefs } from '../../../trainer/prefs';
 import type { LearnerState, Line, Prefs, Program, TrainerIndex } from '../../../trainer/types';
@@ -53,7 +52,7 @@ export interface WelcomeProps {
   /** How many finished mock exams are not used yet. */
   mocks: number;
   notice?: ComponentChildren;
-  /** Next up is on: the first button leads to the first question, and no set is spoken of. */
+  /** Next up is on: the first button leads to the first question, and its name speaks of no length. */
   nextUp?: boolean;
   /** Moves the switch of Next up. */
   onSwitch?: (on: boolean) => void;
@@ -103,29 +102,25 @@ export function Welcome({ state, index, lines, choice, now, programs, asked, syn
     return () => { if (!asked.held) void latest.current().catch(() => {}); };
   }, []);
 
-  const row = (words: string, why: string | null, open: () => void) => <li class="SettingsRow"><button type="button" class="WelcomeRow" onClick={open}>
-    <span>{words}{why ? <span class="WelcomeRow__why">{why}</span> : null}</span><Icon icon="chevron-right" />
+  const row = (words: string, open: () => void) => <li class="SettingsRow"><button type="button" class="WelcomeRow" onClick={open}>
+    <span>{words}</span><Icon icon="chevron-right" />
   </button></li>;
   const ways = <>
-    {inUse ? row(goalsText.waitingFolder, null, () => onOpen('sync')) : null}
-    {view && !inUse ? row(goalsText.elsewhere, goalsText.elsewhereWhy, () => onOpen('join')) : null}
-    {mocks ? row(goalsText.mocks, goalsText.mocksWhy, () => onOpen('mocks')) : null}
+    {inUse ? row(goalsText.waitingFolder, () => onOpen('sync')) : null}
+    {view && !inUse ? row(goalsText.elsewhere, () => onOpen('join')) : null}
+    {mocks ? row(goalsText.mocks, () => onOpen('mocks')) : null}
   </>;
   const then = { ...state, prefs }, words = startWords(outlook(then, index, now, choice(then)), prefs.minutes);
   const one = on.length === 1 ? on[0] : null;
   const holds = one ? fill(goalsText.placementHolds, { count: placementLength(index, one) })
     : fill(goalsText.placementHoldsAny, { count: Math.max(0, ...on.map(program => placementLength(index, program))) });
 
-  return <Page title={trainerText.area} class="TrainerStart Welcome" {...onSwitch ? switchHead(nextUp, onSwitch) : {}} notice={notice} action={words ? <>
-    <div class="SetBlock SetBlock--main"><SetButton words={nextUp ? { action: nextText.start, holds: nextText.startHolds, name: `${nextText.start} ${nextText.startHolds}` } : words} onClick={() => onStart(save)} /></div>
-    <div class="SetBlock"><SetButton words={{ action: goalsText.placement, holds, name: `${goalsText.placement}: ${holds}` }} onClick={() => onPlacement(one, save)} /></div>
-  </> : <p>{goalsText.noneOn}</p>}>
-    <p>{nextUp ? nextText.lead : goalsText.lead}</p>
-    {empty ? <section aria-labelledby="welcome-waiting" class="Welcome__waiting">
-      <h2 id="welcome-waiting">{goalsText.waitingTitle}</h2>
-      <p>{goalsText.waiting}</p>
-      <p>{goalsText.waitingGoOn}</p>
-    </section> : null}
+  return <Page title={trainerText.area} class="TrainerStart Welcome" {...onSwitch ? switchHead(nextUp, onSwitch) : {}} notice={notice}>
+    {words ? <>
+      <div class="SetRow"><SetButton main words={nextUp ? { ...words, name: `${words.action}: ${words.holds}` } : words} onClick={() => onStart(save)} /></div>
+      <div class="SetRow"><SetButton words={{ action: goalsText.placement, holds, name: `${goalsText.placement}: ${holds}` }} onClick={() => onPlacement(one, save)} /></div>
+    </> : <p>{goalsText.noneOn}</p>}
+    {empty ? <p>{goalsText.waitingTitle}</p> : null}
     {view || mocks ? <ul class="TrainerList Welcome__ways">
       {ways}
     </ul> : null}

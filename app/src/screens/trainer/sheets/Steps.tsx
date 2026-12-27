@@ -33,7 +33,6 @@ export function Steps({ owner, n, example: { prompt, steps, answer }, shown, onS
 
   return <div>
     <div class="SheetExample__prompt"><Content item={owner} id={`example-${n}`} blocks={prompt} /></div>
-    {shown ? null : <p class="SheetExample__try">{sheetText.tryFirst}</p>}
     <ol class="SheetSteps" ref={list} aria-live="polite">
       {steps.slice(0, shown).map((step, k) => <li key={k} tabIndex={-1}>
         <span class="SheetSteps__n" aria-hidden="true">{k + 1}</span>

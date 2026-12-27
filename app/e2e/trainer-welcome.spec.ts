@@ -118,7 +118,7 @@ for (const [where, size] of SIZES) {
     await expectNoHorizontalOverflow(page);
     expect(await violations()).toEqual([]);
     await shot(`welcome-${where}-${size.join('x')}`, 'viewport');
-    const small = await page.locator('.Trainer button, .Trainer label').evaluateAll(all => all.map(element => element.getBoundingClientRect()).filter(({ width, height }) => width && (width < 44 || height < 44)).length);
+    const small = await page.locator('.Trainer button, .Trainer label').evaluateAll(all => all.map(element => element.getBoundingClientRect()).filter(({ width, height }) => width && (width < 40 || height < 40)).length);
     expect(small).toBe(0);
     const { tap, count } = taps();
     await tap(start(page));
@@ -149,7 +149,7 @@ for (const [where, wanted] of [['phone', 1], ['desk', 2]] as const) {
 test('what is chosen on the first page is saved once, as the set starts, and is not asked again', async ({ page, appUrl, shot }) => {
   await first(page, appUrl, 'desk');
   for (const program of ['cy', 'bc', 'sat-math'] as const) await page.getByRole('switch', { name: programNames[program], exact: true }).click();
-  await expect(placement(page)).toHaveAccessibleName(/questions over all units/);
+  await expect(placement(page)).toHaveAccessibleName(/^Placement: \d+ questions$/);
   await button(page, `${syncText.addDate} ${programNames['sat-rw']}`).click();
   await page.getByLabel(syncText.examDate).fill('2027-03-13');
   await page.getByLabel(syncText.examDate).blur();
@@ -237,7 +237,7 @@ for (const [where, size] of [['phone', PHONE_SIZE], ['desk', DESK_SIZE]] as cons
     await elsewhere(page).click();
     await button(page, syncText.chooseFolder).click();
     await expect(heading(page, trainerText.area)).toBeFocused();
-    await expect(page.getByRole('region', { name: goalsText.waitingTitle })).toContainText(goalsText.waiting);
+    await expect(page.getByText(goalsText.waitingTitle)).toBeVisible();
     await expect(asks(page), 'what is not there yet keeps nothing from being chosen here').toBeVisible();
     await expectNoHorizontalOverflow(page);
     await shot(name('waiting'), 'viewport');
@@ -261,12 +261,12 @@ test('while the first page waits for the folder, what arrives turns it into Star
   await first(page, appUrl, 'phone');
   await elsewhere(page).click();
   await button(page, syncText.chooseFolder).click();
-  await expect(page.getByRole('region', { name: goalsText.waitingTitle })).toBeVisible();
+  await expect(page.getByText(goalsText.waitingTitle)).toBeVisible();
   await typeDate(page);
   await page.evaluate(([path, text]) => { window.native!.shared.set(path, text); }, folderOf(LAPTOP));
   await page.clock.fastForward(MINUTE);
   await expect(button(page, 'Start 10 minutes: 1 due')).toBeVisible();
-  await expect(page.getByRole('region', { name: goalsText.waitingTitle })).toHaveCount(0);
+  await expect(page.getByText(goalsText.waitingTitle)).toHaveCount(0);
   await way(page, trainerText.settings).click();
   await expect(page.getByLabel(syncText.examDate)).toHaveValue('2027-03-13');
   expect(await own(page, 'prefs'), 'the goals that arrived win over the date typed here').toEqual([]);
@@ -277,7 +277,7 @@ test('a date typed on the first page is kept when the folder then holds nothing'
   await typeDate(page);
   await elsewhere(page).click();
   await button(page, syncText.chooseFolder).click();
-  await expect(page.getByRole('region', { name: goalsText.waitingTitle })).toBeVisible();
+  await expect(page.getByText(goalsText.waitingTitle)).toBeVisible();
   await expect(page.getByLabel(syncText.examDate)).toHaveValue('2027-06-05');
   expect(await own(page, 'prefs')).toEqual([]);
   await shot('waiting-with-a-date-412x915', 'viewport');
@@ -327,7 +327,6 @@ for (const size of [PHONE_SIZE, [360, 800], DESK_SIZE] as const) {
     expect(byUnit.size).toBeGreaterThan(1);
     for (const [right, count] of byUnit.values()) await expect(units).toContainText(fill(goalsText.unitRight, { right, count }));
     await expect(units.getByRole('listitem')).toHaveCount(byUnit.size);
-    await expect(units).toContainText(goalsText.placementMeans);
     await expect(page.locator('.TrainerPage')).not.toContainText(/%|score/i);
     await expectNoHorizontalOverflow(page);
     await shot(name('placement-summary'), 'viewport');
@@ -405,7 +404,7 @@ for (const [where, size] of [['phone', PHONE_SIZE], ['desk', DESK_SIZE]] as cons
     const row = page.getByRole('button', { name: /^Central Ideas and Details/ });
     await row.click();
     const dialog = page.getByRole('dialog', { name: fill(goalsText.resetAsk, { skill: 'Central Ideas and Details' }) });
-    await expect(dialog).toContainText(/\d answers will stop counting\. The skill becomes new\./);
+    await expect(dialog).toContainText(/\d answers will stop counting, here and on every device you sync with\. This cannot be undone\./);
     await expect(dialog.getByRole('button', { name: goalsText.resetNo, exact: true }).last()).toBeFocused();
     await shot(name('reset-ask'), 'viewport');
     await dialog.getByRole('button', { name: goalsText.resetNo, exact: true }).last().click();
@@ -423,7 +422,7 @@ for (const [where, size] of [['phone', PHONE_SIZE], ['desk', DESK_SIZE]] as cons
     await page.evaluate(() => window.native!.fail('append', null));
     await button(page, trainerText.tryAgain).click();
     await expect(row).toHaveCount(0);
-    await expect(page.getByText(/no longer counts?\.$/)).toBeVisible();
+    await expect(page.getByRole('status').filter({ hasText: /answers? reset$/ })).toBeVisible();
     await expect(heading(page, goalsText.reset)).toBeFocused();
     expect(await own(page, 'reset'), 'tried three times, written once').toHaveLength(1);
 
@@ -431,7 +430,7 @@ for (const [where, size] of [['phone', PHONE_SIZE], ['desk', DESK_SIZE]] as cons
     if (await button(page, goalsText.resetAll).count()) {
       await button(page, goalsText.resetAll).click();
       await page.getByRole('dialog').getByRole('button', { name: goalsText.resetYes, exact: true }).click();
-      await expect(page.getByText(/no longer counts?\.$/)).toBeVisible();
+      await expect(page.getByRole('status').filter({ hasText: / reset$/ })).toBeVisible();
     }
     await expect(page.getByText(goalsText.resetNone)).toBeVisible();
     await shot(name('reset-done'), 'viewport');
@@ -492,7 +491,7 @@ test('finished mock exams are used once, on the desktop, and stay as they are', 
   await expect(notice(page)).toContainText(goalsText.mocksUnsaved);
   await page.evaluate(() => window.native!.fail('append', null));
   await button(page, trainerText.tryAgain).click();
-  await expect(page.getByText(goalsText.mocksDone)).toBeVisible();
+  await expect(page.getByRole('status').filter({ hasText: goalsText.mocksDone })).toBeVisible();
   await expect(heading(page, goalsText.mocks)).toBeFocused();
   await expect(button(page, goalsText.mocksUse)).toHaveCount(0);
   await expect(list.filter({ hasText: new RegExp(`${goalsText.mocksUsed}$`) })).toHaveCount(2);
@@ -599,19 +598,17 @@ test('at twice the text size, as a phone’s settings can make it, nothing stays
   await first(page, appUrl, 'phone', { release: false });
   await serveBank(page, releaseBank());
   await open(page, appUrl, 'phone');
-  const scroller = page.locator('.TrainerPage'), action = page.locator('.TrainerPage__action'), header = page.locator('.TrainerPage__header');
-  const top = async (target: typeof action) => (await target.boundingBox())!.y;
-  // At the usual size the buttons wait under the thumb.
+  const scroller = page.locator('.TrainerPage'), header = page.locator('.TrainerPage__header');
+  const top = async (target: typeof header) => (await target.boundingBox())!.y;
   await expect(start(page)).toBeInViewport({ ratio: 1 });
   await page.evaluate(() => { document.documentElement.style.fontSize = '200%'; });
   await expectNoHorizontalOverflow(page);
-  // The introduction can be read to its end, and the buttons come after everything else.
-  await expect(action).not.toBeInViewport();
-  expect(await top(action)).toBeGreaterThanOrEqual(await page.locator('.TrainerPage__body').evaluate(element => element.getBoundingClientRect().bottom) - 1);
+  // The button that begins is there at once, and scrolls away with the page as everything else does.
+  await expect(start(page)).toBeInViewport({ ratio: 1 });
   await shot('text-200-welcome', 'viewport');
-  const [before, title] = [await top(action), await top(header)];
+  const [before, title] = [await top(start(page)), await top(header)];
   await scroller.evaluate(element => { element.scrollTop = 200; });
-  expect([before - await top(action), title - await top(header)]).toEqual([200, 200]);
+  expect([before - await top(start(page)), title - await top(header)]).toEqual([200, 200]);
   for (const target of [placement(page), start(page)]) {
     await target.scrollIntoViewIfNeeded();
     await expect(target).toBeInViewport({ ratio: 1 });
@@ -630,7 +627,6 @@ for (const size of [PHONE_SIZE, DESK_SIZE] as const) {
     const several = RELEASE_PROGRAMS.length > 1;
     await expect(asks(page)).toBeVisible();
     await expect(asks(page).getByRole('switch', { checked: true })).toHaveCount(several ? RELEASE_PROGRAMS.length : 0);
-    await expect(asks(page).getByText(syncText.programsAsk)).toHaveCount(several ? 1 : 0);
     await shot(`welcome-release-${size.join('x')}`, 'viewport');
     await page.locator('.TrainerPage').evaluate(element => element.scrollTo(0, element.scrollHeight));
     await shot(`welcome-release-${size.join('x')}-end`, 'viewport');

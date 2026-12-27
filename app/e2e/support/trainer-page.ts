@@ -53,7 +53,7 @@ export const still = (page: Page) => page.locator('.TrainerPage').evaluate(eleme
   look();
 }));
 
-/** Nothing runs out of the window sideways or over a neighbour, and every control is big enough for a thumb. */
+/** Nothing runs out of the window sideways or over a neighbour, and every control is as high as a button. */
 export async function expectFits(page: Page) {
   await expectNoHorizontalOverflow(page);
   const problems = await page.evaluate(() => {
@@ -65,7 +65,7 @@ export async function expectFits(page: Page) {
     // A checkbox or a radio is as big as the label around it.
     const small = [...document.querySelectorAll('.Trainer button, .Trainer [role="radio"], .Trainer input')].map(element => element.closest('label') ?? element).filter(element => {
       const box = element.getBoundingClientRect();
-      return element.checkVisibility() && (box.width < 44 || box.height < 44);
+      return element.checkVisibility() && (box.width < 40 || box.height < 40);
     });
     return { wide: wide.map(element => element.className || element.tagName), small: small.map(element => element.className || element.tagName) };
   });

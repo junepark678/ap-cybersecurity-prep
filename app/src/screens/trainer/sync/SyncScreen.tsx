@@ -2,7 +2,8 @@ import type { ComponentChildren } from 'preact';
 import { useLayoutEffect, useRef, useState } from 'preact/hooks';
 import { fill, trainerText } from '../../../text/trainer';
 import { syncText } from '../../../text/trainer-sync';
-import type { DeviceDescription, DeviceLog } from '../../../trainer/types';
+import type { DeviceLog } from '../../../trainer/types';
+import { Icon } from '../../../components';
 import { Button, Notice, Page } from '../layout';
 import { details, messages, when, type Message } from './messages';
 import { holdings, listed, type Holding, type Review, type SyncSetup, type SyncView } from './setup';
@@ -51,9 +52,13 @@ export function SyncScreen({ sync, clock, onBack }: { sync: SyncSetup | null; cl
   if (view.review) return <Reviewed review={view.review} sync={sync} busy={!!view.busy} choosing={choosing} now={now} trailing={back}
     notice={noticeFor(all.find(({ state, attention }) => attention && state !== 'review'))} />;
 
-  if (stage === 'setup') return <Page title={syncText.title} class="TrainerSync TrainerSync--setup" trailing={back} notice={noticeFor(all.find(({ attention }) => attention))}
-    action={<Button variant="primary" busy={!!view.busy} onClick={choose}>{choosing ? syncText.choosing : syncText.chooseFolder}</Button>}>
-    <SetUp platform={sync.platform} />
+  if (stage === 'setup') return <Page title={syncText.title} class="TrainerSync TrainerSync--setup" trailing={back} notice={noticeFor(all.find(({ attention }) => attention))}>
+    <p class="TrainerSync__lead">{syncText.offLead}</p>
+    <div class="TrainerSync__buttons"><Button variant="primary" busy={!!view.busy} onClick={choose}>{choosing ? syncText.choosing : syncText.chooseFolder}</Button></div>
+    <details class="TrainerSync__steps">
+      <summary>{syncText.steps}<Icon icon="chevron-down" /></summary>
+      <ol>{(sync.platform === 'android' ? syncText.android : syncText.linux).map(step => <li key={step}><span><Words>{step}</Words></span></li>)}</ol>
+    </details>
   </Page>;
 
   const first = all[0];
@@ -61,7 +66,7 @@ export function SyncScreen({ sync, clock, onBack }: { sync: SyncSetup | null; cl
     <div class="TrainerSync__state">
       {explained && all.some(({ action }) => action?.act === 'details') ? <ul class="TrainerSync__details">{details(view, now).map(line => <li key={line}>{line}</li>)}</ul> : null}
       {(failure || !first.attention ? all : all.slice(1)).map(({ state, words }, k) => <p key={`${state}${k}`} class="TrainerSync__lead">{words}</p>)}
-      {first.state === 'ready' || first.state === 'readyFrom' ? <p>{syncText.readyMeans}</p> : first.state === 'unsynced' && !view.waiting ? <p>{syncText.unsyncedHow}</p> : null}
+      {first.state === 'unsynced' && !view.waiting ? <p>{syncText.unsyncedHow}</p> : null}
       {first.state === 'lacks' || first.state === 'lacksMany' ? <Button busy={!!view.busy} onClick={() => { void sync.writeEverything(); }}>{view.busy === 'writing' ? syncText.writingAll : syncText.writeAll}</Button> : null}
     </div>
     <Devices view={view} log={sync.log} now={now} />
@@ -74,25 +79,6 @@ const Section = ({ id, title, children }: { id: string; title: string; children:
   {children}
 </section>;
 
-function SetUp({ platform }: { platform: DeviceDescription['platform'] }) {
-  const android = platform === 'android';
-  return <>
-    <div class="TrainerSync__intro">
-      <p class="TrainerSync__lead">{syncText.offLead}</p>
-      <p>{syncText.offHow}</p>
-      <Section id="shared" title={syncText.shared}><p>{syncText.sharedText}</p></Section>
-      <Section id="not-shared" title={syncText.notShared}><p>{syncText.notSharedText}</p></Section>
-    </div>
-    <div class="TrainerSync__steps">
-      <Section id="steps" title={android ? syncText.stepsAndroid : syncText.stepsLinux}>
-        <p>{syncText.apps}</p>
-        <ol>{(android ? syncText.android : syncText.linux).map(step => <li key={step}><span><Words>{step}</Words></span></li>)}</ol>
-      </Section>
-      <Section id="refused" title={syncText.refused}><p><Words>{syncText.refusedText}</Words></p></Section>
-    </div>
-  </>;
-}
-
 function Reviewed({ review, sync, busy, choosing, now, trailing, notice }: {
   review: Review; sync: SyncSetup; busy: boolean; choosing: boolean; now: number; trailing: ComponentChildren; notice: ComponentChildren;
 }) {
@@ -100,18 +86,10 @@ function Reviewed({ review, sync, busy, choosing, now, trailing, notice }: {
   const holds = review.kind === 'holds';
   const another = choosing ? syncText.choosing : syncText.chooseAnother;
   return <Page class="TrainerSync TrainerSync--review" trailing={trailing} notice={notice}
-    title={holds ? syncText.reviewTitle : review.kind === 'unreadable' ? syncText.unreadableTitle : syncText.wrongTitle}
-    action={<>
-      {holds ? <Button variant="primary" busy={busy} onClick={() => { void sync.accept(); }}>{syncText.useFolder}</Button>
-        : <Button variant="primary" busy={busy} onClick={choose}>{another}</Button>}
-      <div class="TrainerSync__others">
-        {holds ? <Button busy={busy} onClick={choose}>{another}</Button> : null}
-        <Button busy={busy} onClick={() => { void sync.stop(); }}>{syncText.doNotSync}</Button>
-      </div>
-    </>}>
+    title={holds ? syncText.reviewTitle : review.kind === 'unreadable' ? syncText.unreadableTitle : syncText.wrongTitle}>
     {review.label ? <p><Words>{fill(syncText.chosen, { label: review.label })}</Words></p> : null}
     {review.kind === 'holds' ? <>
-      <p>{review.devices.some(({ answers }) => answers) ? syncText.reviewLead : syncText.reviewEmpty}</p>
+      <p>{syncText.reviewLead}</p>
       {review.devices.length ? <Section id="found" title={syncText.reviewDevices}><ul class="TrainerList">
         {listed(review.devices, sync.log.dev).map(device => <li key={device.dev}>
           <span>{device.dev === sync.log.dev ? syncText.thisDevice : device.name ?? syncText.unnamed}</span>
@@ -120,6 +98,11 @@ function Reviewed({ review, sync, busy, choosing, now, trailing, notice }: {
       </ul></Section> : null}
     </> : <p><Words>{review.kind === 'inside' ? syncText.insideText : review.kind === 'above' ? fill(syncText.aboveText, { nested: review.nested })
       : review.kind === 'own' ? fill(syncText.ownText, { shared: review.shared }) : syncText.unreadableText}</Words></p>}
+    <div class="TrainerSync__buttons">
+      {holds ? <Button variant="primary" busy={busy} onClick={() => { void sync.accept(); }}>{syncText.useFolder}</Button> : null}
+      <Button variant={holds ? 'quiet' : 'primary'} busy={busy} onClick={choose}>{another}</Button>
+      <Button busy={busy} onClick={() => { void sync.stop(); }}>{syncText.doNotSync}</Button>
+    </div>
   </Page>;
 }
 
@@ -187,11 +170,8 @@ function Folder({ view, sync, now }: { view: SyncView; sync: SyncSetup; now: num
     </ul>
     <div class="TrainerSync__act">
       <Button busy={!!busy} onClick={() => { setWrote(null); void sync.writeEverything().then(setWrote); }}>{writing ? syncText.writingAll : syncText.writeAll}</Button>
-      <p role="status">{wrote === null ? syncText.writeAllText : wrote ? syncText.wroteAll : syncText.notAllWritten}</p>
-    </div>
-    <div class="TrainerSync__act">
       <Button busy={!!busy} onClick={() => { void sync.stop(); }}>{syncText.stop}</Button>
-      <p>{syncText.stopText}</p>
+      <p role="status">{wrote === null ? null : wrote ? syncText.wroteAll : syncText.notAllWritten}</p>
     </div>
   </Section>;
 }

@@ -273,7 +273,7 @@ test('how sync is set up is a document, and so is the text of a licence', async 
   await send(page, { type: 'read', what: 'sync' });
   await send(page, at('read'));
   await part(page, 'document', document => document.serial === serial);
-  await expect(page.locator('.PhoneRead h2').first()).toHaveText(syncText.stepsAndroid);
+  await expect(page.locator('.PhoneRead h2').first()).toHaveText(syncText.steps);
   await expect(page.locator('.PhoneRead ol li')).toHaveCount(syncText.android.length);
 
   await send(page, at('licences'));

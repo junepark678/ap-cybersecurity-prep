@@ -57,14 +57,13 @@ export function FocusScreen({ memory, clock, onRead, ...questions }: FocusScreen
     if (paused && view.phase !== 'ended') return <Page title={sheetText.paused} class="FocusStop" action={<>
       <Button variant="primary" onClick={() => setPaused(false)}>{sheetText.goOn}</Button>
       <Button onClick={onLeave}>{sheetText.leave}</Button>
-    </>}><p>{sheetText.pausedAbout}</p></Page>;
+    </>} />;
     if (view.phase === 'timeup') return <Page title={sheetText.timeUp} class="FocusStop" action={<>
       <Button variant="primary" onClick={() => { if (!early()) void sets.end(); }}>{sheetText.stop}</Button>
       <Button onClick={() => { if (!early()) void sets.extend(MORE_MINUTES); }}>{fill(sheetText.addMinutes, { minutes: MORE_MINUTES })}</Button>
     </>}><p>{fill(sheetText.soFar, { right: view.answers.filter(({ ok }) => ok).length, count: view.answers.length })}</p></Page>;
     if (view.phase === 'spare') return <Page title={sheetText.spare} class="SheetPage SheetPage--middle SheetPage--session FocusSpare" trailing={corner}
       action={<Button variant="primary" onClick={() => { if (!early()) void sets.end(); }}>{setText.finish}</Button>}>
-      <p class="FocusSpare__about">{sheetText.spareAbout}</p>
       <Spares view={view} index={index} pack={pack} memory={memory} />
     </Page>;
     if (view.phase === 'reading') return <Reading key={view.skill} view={view} index={index} pack={pack} memory={memory} clock={clock} corner={corner}

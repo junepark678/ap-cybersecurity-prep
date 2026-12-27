@@ -98,7 +98,7 @@ test('the sheet reads as before until the section is opened, and is read without
   await page.setViewportSize({ width: 412, height: 915 });
   await openTrainer(page, appUrl, harness, 'ask=-,-');
   await openSheet(page);
-  await expect(page.locator('.SheetPage__about'), 'the time does not count the added examples').toHaveText(/^6 minutes\./);
+  await expect(page.locator('.SheetPage__about'), 'the time does not count the added examples').toHaveText(/ 6 min$/);
   await expect(page.locator('.SheetExample')).toHaveCount(1);
   await expect(opener(page)).toHaveAttribute('aria-expanded', 'false');
   await expect(rows(page)).toHaveCount(0);
@@ -143,7 +143,6 @@ test('each example is tried first, shows its steps one by one or all together, a
   await toggle(page, 3).click();
   await still(page);
   await expect(within(page, 3, sheetText.firstStep), 'an opened example comes into view').toBeInViewport({ ratio: 1 });
-  await expect(row(page, 3)).toContainText(sheetText.tryFirst);
   await expect(steps(page, 3)).toHaveCount(0);
   await expect(row(page, 3).locator('.SheetExample__answer')).toHaveCount(0);
   await within(page, 3, sheetText.firstStep).click();
@@ -187,7 +186,6 @@ test('the examples work by keyboard alone, with names a screen reader can tell a
     - region "More worked examples":
       - heading "More worked examples" [level=2]:
         - button "More worked examples" [expanded]
-      - paragraph: ${sheetText.moreAbout}
       - list:
         - listitem:
           - heading "Example 2 Easy" [level=3]:

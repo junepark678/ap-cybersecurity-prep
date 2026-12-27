@@ -47,7 +47,6 @@ export function SkillTable({ rows, index, view, arrive, onView, onOpen }: {
   const by = (next: Column) => show({ column: next, up: next === column ? !up : FIRST_UP[next], all });
   return <section class="NumbersTable" aria-labelledby="numbers-skills">
     <h2 id="numbers-skills">{numbersText.skills}</h2>
-    <p class="Quiet">{numbersText.skillsAbout}</p>
     <label class="NumbersTable__sort">{numbersText.sortBy}
       <select value={column} onChange={event => { const next = event.currentTarget.value as Column; show({ column: next, up: FIRST_UP[next], all }); }}>
         {COLUMNS.map(id => <option key={id} value={id}>{numbersText.columns[id]}</option>)}

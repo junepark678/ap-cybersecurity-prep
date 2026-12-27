@@ -3,19 +3,11 @@
   .GoalsPage .TrainerPage__body { display: grid; align-content: start; gap: var(--trainer-space-3); }
   .GoalsPage :is(section, .TrainerList) { max-width: var(--trainer-measure); }
   .GoalsPage h2 { margin-bottom: var(--trainer-space-1); }
-  .GoalsPage__about { display: grid; gap: var(--trainer-space-1); max-width: var(--trainer-measure); }
   .Trainer .GoalsPage__quiet { max-width: var(--trainer-measure); color: var(--trainer-ink-quiet); font-size: var(--trainer-body); line-height: var(--trainer-body-line); }
   .GoalsPage__program { display: block; color: var(--trainer-ink-quiet); font-size: var(--trainer-small); font-weight: normal; line-height: var(--trainer-small-line); }
   .GoalsPage__buttons { display: flex; flex-wrap: wrap; gap: 12px; margin-top: var(--trainer-space-2); }
   .GoalsPage__done:empty { display: none; }
-  .GoalsPage .Hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
   /* Higher up in a low window, where all of it then has room. */
   .ResetAsk { --dialog-top: clamp(8px, calc(100vh - 27rem), 38vh); }
-  .ResetAsk p + p { margin-top: var(--trainer-space-1); }
   .StarRow[aria-pressed="true"] .Icon { color: var(--colour-ink); }
-
-  /* As on Start: away from the thumb, the action comes before the list. `useWide` moves it there. */
-  @media (min-width: 720px), (max-height: 480px) {
-    .GoalsPage .TrainerPage__body .TrainerPage__action { padding: 0; background: none; }
-  }
 }

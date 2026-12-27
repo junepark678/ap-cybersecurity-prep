@@ -42,8 +42,8 @@ describe('what the Start button says', () => {
   });
 
   it.each<[LearnerName, string]>([
-    ['no-program', 'No program is switched on.'],
-    ['all-flagged', 'There are no questions for the programs that are switched on.'],
+    ['no-program', 'No program is on'],
+    ['all-flagged', 'No questions for your programs'],
   ])('has nothing to start for %s, and the page says why', (name, words) => {
     expect(button(learner(name))).toBeUndefined();
     expect(emptyWords(learner(name), index)).toBe(words);
@@ -54,7 +54,7 @@ describe('what the Start button says', () => {
     expect(button(state, 5, some)).toBe('Start 5 minutes: new skills');
     state.prefs.programs['sat-rw'].on = false;
     expect(button(state, 5, some)).toBeUndefined();
-    expect(emptyWords(state, some)).toBe('No program is switched on.');
+    expect(emptyWords(state, some)).toBe('No program is on');
   });
 });
 
@@ -88,14 +88,14 @@ describe('due, weak and new', () => {
   });
 });
 
-describe('the sentence above the skills', () => {
-  it('explains the first set, says when the next review is, and stays silent when skills are due', () => {
-    expect(lead(learner('brand-new'))).toBe('Every skill is new. Your first sets show which ones need work.');
-    expect(lead(learner('nothing-due'))).toBe('Nothing is due. The next review is tomorrow.');
+describe('the line above the skills', () => {
+  it('says when the next review is, and stays silent when skills are due', () => {
+    expect(lead(learner('brand-new'))).toBeNull();
+    expect(lead(learner('nothing-due'))).toBe('Next review: tomorrow');
     expect(lead(learner('three-due-two-weak'))).toBeNull();
     const state = learner('nothing-due');
     for (const known of state.skills.values()) if (known.dueAt) Object.assign(known, { step: 3, dueAt: NOW + 6 * DAY, band: 'solid' });
-    expect(lead(state)).toBe('Nothing is due or weak. The next review is in 6 days.');
+    expect(lead(state)).toBe('Next review: in 6 days');
   });
 });
 
@@ -137,7 +137,7 @@ describe('whether to say that Calculus BC has come', () => {
 
 describe('Start for a choice', () => {
   const reading = { program: 'sat-rw', skills: [] } as const, words = (state: LearnerState, choice: { program: 'sat-rw' | null; skills: string[] }) =>
-    [startWords(outlook(state, index, NOW, choice), 5)?.name, leadWords(outlook(state, index, NOW, choice), NOW, choice)];
+    [startWords(outlook(state, index, NOW, choice), 5)?.name, leadWords(outlook(state, index, NOW, choice), NOW)];
   const of = (state: LearnerState, choice: { program: 'sat-rw' | null; skills: string[] }) => {
     const { due, weak, fresh, stretch } = outlook(state, index, NOW, choice);
     return [...due, ...weak, ...fresh, ...stretch];
@@ -151,9 +151,9 @@ describe('Start for a choice', () => {
     expect(ids(of(state, { program: null, skills: [one] }))).toEqual([one]);
   });
 
-  it('names it where there is nothing to list', () => {
+  it('says no more where every skill is new', () => {
     const state = learner('brand-new');
-    expect(words(state, { program: 'sat-rw', skills: [] })).toEqual(['Start 5 minutes: new skills', 'Every skill of Reading and Writing is new. Your first sets show which ones need work.']);
-    expect(words(state, { program: null, skills: ['sat-rw-c-01', 'cy-3-4'] })[1]).toBe('The skills you chose are new. Your first sets show which ones need work.');
+    expect(words(state, { program: 'sat-rw', skills: [] })).toEqual(['Start 5 minutes: new skills', null]);
+    expect(words(state, { program: null, skills: ['sat-rw-c-01', 'cy-3-4'] })[1]).toBeNull();
   });
 });

@@ -70,7 +70,7 @@ export function outlook(state: LearnerState, index: TrainerIndex, now: number, c
   return { due: ranked(due), weak: ranked(weak), fresh, stretch, untouched, nextDue };
 }
 
-/** The two lines of a set button, and the whole of it as one name for assistive technology. */
+/** A button's word, what stands beside it, and both as one name for assistive technology. */
 export interface ActionWords { action: string; holds: string; name: string }
 
 /**
@@ -82,8 +82,7 @@ export function startWords({ due, weak, fresh, stretch }: Outlook, minutes: numb
     .filter(Boolean).join(', ');
   const holds = counts || (fresh.length ? startText.fresh : stretch.length ? startText.stretch : null);
   if (holds === null) return null;
-  const action = fill(startText.start, { minutes });
-  return { action, holds, name: `${action}: ${holds}` };
+  return { action: startText.start, holds, name: `${fill(startText.startNamed, { minutes })}: ${holds}` };
 }
 
 export function resumeWords({ done, plan }: OpenSet, index: TrainerIndex): ActionWords {
@@ -111,17 +110,9 @@ export const addedUnasked = ({ seen }: LearnerState, index: TrainerIndex, lines:
 export const emptyWords = ({ prefs }: LearnerState, index: TrainerIndex): string =>
   programsWithQuestions(index).some(id => prefs.programs[id].on) ? startText.nothingToAsk : startText.noProgram;
 
-/**
- * What is said when nothing is due, or nothing has been answered. Null when skills are due: the list says it. With the
- * `choice` that `outlook` was asked for it says of what, since other skills may be due.
- */
-export function leadWords({ due, weak, untouched, nextDue }: Outlook, now: number, { program, skills }: Choice = EVERYTHING): string | null {
-  if (due.length) return null;
-  if (untouched) return program ? fill(startText.firstSetIn, { program: programNames[program] }) : skills.length ? startText.firstSetChosen : startText.firstSet;
-  const of = program ? programNames[program] : skills.length ? startText.chosenSkills : null;
-  const opening = of ? fill(weak.length ? startText.nothingDueIn : startText.nothingDueOrWeakIn, { of }) : weak.length ? startText.nothingDue : startText.nothingDueOrWeak;
-  return nextDue === null ? opening : `${opening} ${nextReview(nextDue, now)}`;
-}
+/** When there is something to review next, while nothing is due. Null when skills are due, or none has been answered. */
+export const leadWords = ({ due, untouched, nextDue }: Outlook, now: number): string | null =>
+  due.length || untouched || nextDue === null ? null : nextReview(nextDue, now);
 
 function nextReview(dueAt: number, now: number): string {
   const midnight = (t: number) => new Date(t).setHours(0, 0, 0, 0);

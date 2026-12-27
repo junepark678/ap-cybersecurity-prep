@@ -52,7 +52,7 @@ export interface ProgressProps {
 /** What to hold still while records arrive: the control in use if it can be seen, else the first row in view. */
 function anchorOf(page: Element): Element | undefined {
   const active = document.activeElement;
-  if (active && active !== page && page.contains(active) && !active.closest('.TrainerPage__header, .TrainerPage__action') && inView(page, active)) return active;
+  if (active && active !== page && page.contains(active) && !active.closest('.TrainerPage__header') && inView(page, active)) return active;
   return [...page.querySelectorAll('.TrainerPage__body :is(li, tr, p, h2)')].find(element => inView(page, element));
 }
 

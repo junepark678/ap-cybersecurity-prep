@@ -13,7 +13,7 @@ const dayOf = (now: number, years = 0): string => {
   return [date.getFullYear() + years, date.getMonth() + 1, date.getDate()].map(part => String(part).padStart(2, '0')).join('-');
 };
 
-/** The programs with their switches and exam dates. `asked` is the first page: it says first what the switches are for, since all are on, and leaves the switch out where there is only one to choose. */
+/** The programs with their switches and exam dates. `asked` is the first page, which leaves the switch out where there is only one to choose. */
 export function Programs({ programs, prefs, now, asked, onChange }: {
   programs: readonly Program[]; prefs: Prefs; now: number; asked?: boolean; onChange: (next: (now: Prefs) => Prefs) => void;
 }) {
@@ -22,7 +22,6 @@ export function Programs({ programs, prefs, now, asked, onChange }: {
   const one = asked && programs.length === 1;
   return <section aria-labelledby="trainer-programs">
     <h2 id="trainer-programs">{one ? programNames[programs[0]] : syncText.programs}</h2>
-    {asked && !one ? <p class="Program__ask">{syncText.programsAsk}</p> : null}
     <ul class="TrainerList">
       {programs.map(program => <li key={program} class="Program">
         {one ? null : <label class="Program__switch">
@@ -32,7 +31,6 @@ export function Programs({ programs, prefs, now, asked, onChange }: {
         {one || prefs.programs[program].on ? <ExamDate saved={prefs.programs[program].exam} program={program} now={now} onSave={exam => change(program, { exam })} /> : null}
       </li>)}
     </ul>
-    {asked && !one ? null : <p class="TrainerSync__quiet">{programs.length > 1 ? syncText.programsNote : syncText.datesNote}</p>}
   </section>;
 }
 

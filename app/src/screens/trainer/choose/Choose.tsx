@@ -119,12 +119,11 @@ export function Choose({ index, log, fold, clock, note, program: shownFirst, onB
   </SubPage>;
   const count = picked.length;
   return <SubPage title={chooseText.title} class="ChoosePage" onBack={onBack}
-    notice={failed ? <Notice action={trainerText.tryAgain} onAction={() => { void practise(); }}>{skillsText.startFailed}</Notice> : null}
-    action={<>
-      <button type="button" class="TrainerButton ChooseAll" aria-pressed={all} onClick={() => choose(open, false)}>{chooseText.all}</button>
-      <button type="submit" form={FORM} class="TrainerButton TrainerButton--primary">{all ? chooseText.goAll : count === 1 ? chooseText.goOne : fill(chooseText.go, { count })}</button>
-    </>}>
-    <form id={FORM} onSubmit={event => { event.preventDefault(); void practise(); }} />
+    notice={failed ? <Notice action={trainerText.tryAgain} onAction={() => { void practise(); }}>{skillsText.startFailed}</Notice> : null}>
+    <form id={FORM} onSubmit={event => { event.preventDefault(); void practise(); }}>
+      <button type="submit" class="TrainerButton TrainerButton--primary">{all ? chooseText.goAll : count === 1 ? chooseText.goOne : fill(chooseText.go, { count })}</button>
+      <button type="button" class="TrainerButton TrainerButton--quiet" aria-pressed={all} onClick={() => choose(open, false)}>{chooseText.all}</button>
+    </form>
     {searchable ? <SearchField id="choose-search" label={chooseText.search} value={query} onSearch={setQuery} /> : null}
     {programs.length > 1 && !searching ? <ProgramFilter name={FILTER_GROUP} programs={programs} chosen={shown} counts={counts} onChoose={setFilter} /> : null}
     {searchable ? <p class="ChoosePage__found" role="status">{!searching ? '' : fill(listed.length ? chooseText.found : chooseText.noMatch, { count: listed.length, query: query.trim() })}</p> : null}

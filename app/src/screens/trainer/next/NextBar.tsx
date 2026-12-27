@@ -5,10 +5,10 @@ import { nextText } from '../../../text/trainer-next';
 import './Next.css';
 
 /** The switch, the same on Start and over a question. */
-export function NextSwitch({ on, switchRef, about, onChange }: { on: boolean; about?: string; switchRef?: Ref<HTMLInputElement>; onChange: (on: boolean) => void }) {
+export function NextSwitch({ on, switchRef, onChange }: { on: boolean; switchRef?: Ref<HTMLInputElement>; onChange: (on: boolean) => void }) {
   return <label class="NextSwitch">
     <span>{nextText.name}</span>
-    <input ref={switchRef} type="checkbox" role="switch" class="Switch" aria-describedby={about} checked={on} onChange={event => onChange(event.currentTarget.checked)} />
+    <input ref={switchRef} type="checkbox" role="switch" class="Switch" checked={on} onChange={event => onChange(event.currentTarget.checked)} />
   </label>;
 }
 

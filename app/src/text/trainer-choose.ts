@@ -14,7 +14,7 @@ export const chooseText = {
 
   search: 'Find a skill',
   found: '{count} found',
-  noMatch: 'No skill matches “{query}”.',
+  noMatch: 'None found',
 
   /** What a program's filter button is called while some of its skills are chosen. The button shows the number alone. */
   chosenIn: '{program}, {count} chosen',

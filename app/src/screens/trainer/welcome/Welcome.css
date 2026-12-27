@@ -1,16 +1,11 @@
 @layer screens {
-  /* Start for a new learner (#534): the page of Start, with what may be said first above its buttons. */
-  .Welcome .TrainerPage__body { align-content: start; }
-  .Welcome .TrainerPage__action > p { max-width: var(--trainer-measure); font-size: var(--trainer-lead); line-height: var(--trainer-lead-line); }
+  /* Start for a new learner (#534): the page of Start, with the way to other progress and the programs under its rows. */
   .Welcome__ways { width: 100%; max-width: var(--trainer-measure); }
-  .SettingsRow .WelcomeRow { padding: 10px 0; }
-  .WelcomeRow__why { display: block; color: var(--trainer-ink-quiet); font-size: var(--trainer-small); line-height: var(--trainer-small-line); }
-  .Welcome__waiting { display: grid; gap: var(--trainer-space-1); }
+  .SettingsRow .WelcomeRow { padding: 8px 0; }
 
   /* Large text in a narrow window, as at the sheets: what stays in place would cover what is read. */
   .Welcome { container-type: inline-size; }
   @container (max-width: 15rem) {
-    .Trainer:not(.Trainer--bare) .Welcome .TrainerPage__header, .Welcome .TrainerPage__action { position: static; }
-    .Welcome .TrainerPage__action::before { display: none; }
+    .Trainer:not(.Trainer--bare) .Welcome .TrainerPage__header { position: static; }
   }
 }

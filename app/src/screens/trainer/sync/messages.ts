@@ -66,10 +66,10 @@ export function messages(view: SyncView, platform: SyncSetup['platform'], now: n
       say(pass.lacking.length === 1 ? 'lacks' : 'lacksMany', undefined, false, { name: name ?? syncText.another, count: pass.lacking.length }, { name, count: pass.lacking.length });
     }
     if (!found.length) {
+      // Who answered last is in the desktop's list of devices. The phone says it beside the state, from `about`.
       const last = pass.devices.reduce<{ name: string | null; t: number } | null>((best, { name, lastAnswer }) =>
         lastAnswer !== null && lastAnswer > (best?.t ?? 0) ? { name, t: lastAnswer } : best, null);
-      if (last) say('readyFrom', undefined, false, { name: last.name ?? syncText.another, when: when(last.t, now) }, { name: last.name, at: last.t });
-      else say('ready');
+      say('ready', undefined, false, {}, last ? { name: last.name, at: last.t } : undefined);
     }
   }
   return found;

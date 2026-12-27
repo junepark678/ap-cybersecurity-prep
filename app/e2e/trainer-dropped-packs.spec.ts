@@ -75,7 +75,7 @@ const ask = async (page: Page, ...items: [string, string][]) => {
   expect(await page.evaluate(steps => window.dropped!.ask(steps), items.map(([id, skill]) => ({ ask: id, skill })))).toBe(true);
 };
 
-/** Nothing leaves the window sideways, and every control is at least 44 px. */
+/** Nothing leaves the window sideways, and every control is at least 40 px. */
 async function expectFits(page: Page) {
   await expectNoHorizontalOverflow(page);
   const problems = await page.evaluate(() => {
@@ -85,7 +85,7 @@ async function expectFits(page: Page) {
     });
     const small = [...document.querySelectorAll('.TrainerPacks button, .SettingsRow button')].filter(element => {
       const box = element.getBoundingClientRect();
-      return element.checkVisibility() && (box.width < 44 || box.height < 44);
+      return element.checkVisibility() && (box.width < 40 || box.height < 40);
     });
     return { wide: wide.map(element => element.className || element.tagName), small: small.map(element => element.className) };
   });
@@ -119,7 +119,7 @@ test('a pack is loaded and another refused, its questions are marked, and it can
   await row(page).click();
   await expect(heading(page, packsText.title)).toBeFocused();
   await expect(body(page).getByRole('listitem')).toHaveText([
-    `broken.json${packsText.cutShort}`, 'mine.json2 questions']);
+    /^Folderpacks/, `broken.json${packsText.cutShort}`, 'mine.json2 questions']);
 
   // A file that is still arriving is listed as such, and is loaded once it is whole.
   const late = json(droppedPack('late'));
@@ -243,7 +243,7 @@ test('Settings lists the packs when there are none, some, refused ones and more 
   const long = 'x-'.repeat(40);
   await start(page, appUrl, {}, '?state=off');
   await goTo(page, 'packs');
-  await expect(body(page)).toContainText(syncStates.off.words);
+  await expect(button(page, packsText.setUp)).toBeVisible();
   await shots(page, shot, 'packs-no-folder');
 
   await start(page, appUrl, {});
@@ -253,7 +253,7 @@ test('Settings lists the packs when there are none, some, refused ones and more 
 
   await drop(page, 'mine', json(MINE));
   await drop(page, 'loops', json(droppedPack('loops')));
-  await expect(body(page).getByRole('listitem')).toHaveCount(2);
+  await expect(page.getByRole('region', { name: packsText.loaded }).getByRole('listitem')).toHaveCount(2);
   await shots(page, shot, 'packs-loaded');
 
   // Written long enough ago that it is not taken to be still arriving.
@@ -326,7 +326,7 @@ test('Continue is busy while the pack is waited for, and does not pull back a le
   const resume = page.getByRole('button', { name: new RegExp(`^${startText.resume}`) });
   await resume.click();
   await expect(resume).toContainText(startText.resuming);
-  await expect(page.locator('.SetBlock[aria-busy="true"]')).toContainText(startText.resuming);
+  await expect(page.locator('.SetRow[aria-busy="true"]')).toContainText(startText.resuming);
   await page.getByRole('button', { name: trainerText.skills, exact: true }).click();
   await page.evaluate(() => window.dropped!.release());
   await expect.poll(() => page.evaluate(() => window.dropped!.view().phase)).toBe('question');

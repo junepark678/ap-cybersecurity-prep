@@ -47,6 +47,7 @@ export interface Flow {
   /** The app opened with this question on screen, and nobody came to the page: its heading takes no focus. */
   quiet?: boolean;
   bar: ComponentChildren;
+  /** What there is to say besides. It stands under the buttons, where it moves nothing of the question. */
   notice?: ComponentChildren;
   /** With the answer on screen saved: the question that `next` brings, or null when there is none. */
   coming: () => Pick | null;
@@ -240,22 +241,10 @@ function Question({ view, title, sets, items, skill, keys, ending, onFlag, onLea
   const grade = verdict && item ? gradeAnswer(item.answer, verdict.given) : null;
   const trap = grade && grade.status !== 'not-a-number' ? grade.trap : null;
   const finish = view.phase === 'checked' && view.last;
+  const why = !next ? '' : flow!.reads() ? comingText.read : comingText[next.pick.why];
 
-  return <Page title={title} bar={flow?.bar} notice={flow?.notice} class={`TrainerSet${flow ? ' TrainerSet--next' : ''}${item?.passage ? ' TrainerSet--split' : ''}`}
-    trailing={<>{flow || (corner && pick.why === 'chosen') ? null : <span class="TrainerSet__reason">{reasonText[pick.why]}</span>}{corner ?? (flow ? null : <Button onClick={onLeave}>{setText.leave}</Button>)}</>}
-    action={<>
-      <div role="alert">{unsaved ? <Notice action={trainerText.tryAgain} onAction={() => { void sets.retry(); }}>{setText.unsaved}</Notice> : null}</div>
-      {item?.answer.kind === 'choice' ? <p class="TrainerSet__problem" role="status">{problem?.words}</p> : null}
-      <div class="TrainerSet__buttons">
-        {flow && failed ? <Button onClick={flow.onPass}>{nextText.another}</Button> : shown || failed || missing ? null : <button type="button" class="TrainerButton TrainerButton--quiet" aria-keyshortcuts="D" aria-disabled={!item || saving || undefined} onClick={dontKnow}>{setText.dontKnow}</button>}
-        <button ref={primary} type="button" class="TrainerButton TrainerButton--primary" aria-disabled={unsaved || saving || (!item && !failed && !missing) || undefined}
-          data-idle={item && !locked && !answered ? '' : undefined}
-          onKeyDown={event => { if (event.repeat) event.preventDefault(); }} onClick={goOn}>
-          {missing ? flow ? setText.next : setText.leave : failed ? trainerText.tryAgain : saving ? setText.saving : !shown ? setText.check : next ? <Coming skill={next.skill} why={flow!.reads() ? comingText.read : comingText[next.pick.why]} /> : finish && !flow ? setText.finish : setText.next}
-        </button>
-      </div>
-      {item ? <p class="TrainerSet__keys">{item.answer.kind === 'choice' ? setText.keys : setText.keysTyped}</p> : null}
-    </>}>
+  return <Page title={title} bar={flow?.bar} class={`TrainerSet${flow ? ' TrainerSet--next' : ''}${item?.passage ? ' TrainerSet--split' : ''}`}
+    trailing={<>{flow || (corner && pick.why === 'chosen') ? null : <span class="TrainerSet__reason">{reasonText[pick.why]}</span>}{corner ?? (flow ? null : <Button onClick={onLeave}>{setText.leave}</Button>)}</>}>
     {item?.passage ? <section class="TrainerPassage" ref={passage} aria-label={setText.passage}><Content item={item} id="passage" blocks={item.passage} /></section> : null}
     <div class="TrainerQuestion" ref={body}>
       <p class="TrainerSet__announcer" role="status">{verdict ? verdictWord(verdict.given, verdict.ok) : loading ? setText.loading : ''}</p>
@@ -274,8 +263,21 @@ function Question({ view, title, sets, items, skill, keys, ending, onFlag, onLea
           <p class="TrainerExplanation__skill">{flow ? flow.today() : fill(setText.skill, { skill })}</p>
           {trap && onTrap ? <Button onClick={() => onTrap(pick.skill, trap)}>{setText.trap}</Button> : null}
         </section> : null}
-        <Flag pick={pick} open={flagging} onOpen={setFlagging} onFlag={onFlag} />
       </> : null}
+      {/* One button in one place, so that the focus stays on it from Check to Next. */}
+      <div class="TrainerSet__buttons">
+        <button ref={primary} type="button" class="TrainerButton TrainerButton--primary" aria-label={next && shown ? [fill(nextText.coming, { skill: next.skill }), why].filter(Boolean).join(', ') : undefined}
+          aria-keyshortcuts="Enter" aria-disabled={unsaved || saving || (!item && !failed && !missing) || undefined} data-idle={item && !locked && !answered ? '' : undefined}
+          onKeyDown={event => { if (event.repeat) event.preventDefault(); }} onClick={goOn}>
+          {missing ? flow ? setText.next : setText.leave : failed ? trainerText.tryAgain : saving ? setText.saving : !shown ? setText.check : finish && !flow ? setText.finish : setText.next}
+        </button>
+        {flow && failed ? <Button onClick={flow.onPass}>{nextText.another}</Button> : shown || failed || missing ? null : <button type="button" class="TrainerButton TrainerButton--quiet" aria-keyshortcuts="D" aria-disabled={!item || saving || undefined} onClick={dontKnow}>{setText.dontKnow}</button>}
+        {item?.answer.kind === 'choice' ? <p class="TrainerSet__problem" role="status">{problem?.words}</p> : null}
+        {next && shown && !saving ? <Coming skill={next.skill} why={why} /> : null}
+      </div>
+      <div class="TrainerSet__notices" role="alert">{unsaved ? <Notice action={trainerText.tryAgain} onAction={() => { void sets.retry(); }}>{setText.unsaved}</Notice> : null}</div>
+      {flow ? <div class="TrainerSet__notices" role="status">{flow.notice}</div> : null}
+      {item ? <Flag pick={pick} open={flagging} onOpen={setFlagging} onFlag={onFlag} /> : null}
     </div>
   </Page>;
 }

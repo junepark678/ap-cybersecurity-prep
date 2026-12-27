@@ -9,6 +9,7 @@ import { act } from 'preact/test-utils';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { FEW, isoDay, midnight, numbersOf, ProgressPage, shiftDay, wholeList, type History } from '../../screens/trainer';
 import { NOW } from '../../testing/trainer-learners';
+import { numbersText } from '../../text/trainer-progress';
 import { syntheticLog } from '../../testing/trainer-log';
 import { foldLearner } from '../../trainer/model';
 import type { Line, Program, TrainerIndex, TrainerPack } from '../../trainer/types';
@@ -78,10 +79,11 @@ function sameNumbers(view: ProgressView, element: HTMLElement) {
   expect((view.weakest ?? []).map(({ title, right, answers }) => `${title} ${right} ${answers}`))
     .toEqual([...element.querySelectorAll('.Numbers__weak li')].map(row => `${read(row, '.NumberRow__title')[0]} ${numbersIn(read(row, '.NumberRow__words span')[0]).join(' ')}`));
   // Better or not.
-  const verdict = read(element, '.Numbers__better h2')[0], told = { more: 'You get more right than before', fewer: 'You get fewer right than before', same: 'No clear change from before' };
+  const verdict = read(element, '.Numbers__better h2')[0], told = { more: numbersText.more, fewer: numbersText.fewer, same: numbersText.same };
   if (view.change) {
     expect(verdict).toBe(told[view.change.verdict]);
-    expect(numbersIn(read(element, '.Numbers__better p')[0])).toEqual([view.change.now, view.change.before]);
+    // The share of now and of before, beside the dot and the ring that stand for them.
+    expect(read(element, '.Numbers__better > p b').flatMap(numbersIn)).toEqual([view.change.now, view.change.before]);
   } else expect(Object.values(told)).not.toContain(verdict);
   // The time. A program without an answer has no line on the desktop, and a count of none here. The phone has its own
   // order of programs, so each is known by the time its exam gives.
@@ -92,7 +94,7 @@ function sameNumbers(view: ProgressView, element: HTMLElement) {
   for (const [at, { seconds, before, exam }] of (answered.length === times.length ? answered : []).entries())
     expect(times[at]).toEqual({ now: seconds === null ? [] : [seconds], about: before === null ? [exam] : [exam, before] });
   // What takes too long. The desktop names three over all programs, the phone three under each.
-  const slow = [...element.querySelectorAll('.Numbers__time li')].map(row => `${read(row, '.NumberRow__title')[0]} ${numbersIn(read(row, '.NumberRow__words')[0]).join(' ')}`);
+  const slow = [...element.querySelectorAll('.Numbers__time .TrainerList li')].map(row => `${read(row, '.NumberRow__title')[0]} ${numbersIn(read(row, '.NumberRow__words')[0]).join(' ')}`);
   const mine = view.pace.flatMap(({ slow: skills, exam }) => skills.map(({ title, seconds }) => `${title} ${seconds} ${exam}`));
   if (view.program) expect(mine).toEqual(slow); else expect(mine).toEqual(expect.arrayContaining(slow));
   // The mistakes.

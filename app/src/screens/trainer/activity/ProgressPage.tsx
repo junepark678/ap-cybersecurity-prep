@@ -14,7 +14,7 @@ import { hasQuestions } from '../skills/model';
 import { ProgramFilter } from '../skills/ProgramFilter';
 import { inView } from '../skills/view';
 import { Days, Export } from './Days';
-import { changeWords, countWords, Levels, Mistakes, periodWords, Times, useTraps } from './Parts';
+import { Levels, Mistakes, NowBefore, PeriodKey, Times, useTraps } from './Parts';
 import { inSeconds, numbersOf, SLOW, weakestOf, type Numbers } from './numbers';
 import { SkillTable, type TableView } from './SkillTable';
 import './Numbers.css';
@@ -100,9 +100,8 @@ export function ProgressPage({ state, index, history, now, program, left, notice
         <section class="Numbers__time" aria-labelledby="numbers-time">
           <h2 id="numbers-time">{numbersText.time}</h2>
           <Times times={numbers.times} name={of => on.length > 1 ? programNames[of] : null} />
-          {numbers.times.some(({ now: { ms } }) => ms !== null) ? <p class="Quiet">{numbersText.timeAbout}</p> : null}
           {numbers.slow.length ? <>
-            <p>{numbersText.slow}</p>
+            <h3>{numbersText.slow}</h3>
             <ul class="TrainerList">{numbers.slow.slice(0, SLOW).map(({ skill, ms, seconds }) => <li key={skill}><button type="button" class="NumberRow NumberRow--plain" onClick={() => open(skill)}>
               <span class="NumberRow__title">{mine.find(({ id }) => id === skill)!.title}</span>
               <span class="NumberRow__words"><span>{fill(numbersText.slowRow, { seconds: inSeconds(ms), gives: seconds })}</span></span>
@@ -115,10 +114,7 @@ export function ProgressPage({ state, index, history, now, program, left, notice
         </section>
         <section class="Numbers__kept" aria-labelledby="numbers-kept">
           <h2 id="numbers-kept">{numbersText.kept}</h2>
-          {numbers.kept.now.total || numbers.kept.before.total ? <>
-            <p class="Quiet">{numbersText.keptAbout}</p>
-            <p><b>{numbersText.now}</b> {countWords(numbers.kept.now)}{'. '}{numbersText.before} {countWords(numbers.kept.before)}{'.'}</p>
-          </> : <p>{numbersText.keptNone}</p>}
+          {numbers.kept.now.total || numbers.kept.before.total ? <p><NowBefore {...numbers.kept} /></p> : <p>{numbersText.keptNone}</p>}
         </section>
         <SkillTable key={name} rows={rows} index={index} view={left.view} arrive={left.skill} onView={next => { view.current = next; }} onOpen={open} />
       </> : null}
@@ -127,13 +123,11 @@ export function ProgressPage({ state, index, history, now, program, left, notice
   </Page>;
 }
 
-/** The first answer: whether more is right than before, by what, and out of how many. */
+/** The first answer: whether more is right than before, and the numbers of each level. */
 function Better({ numbers, now }: { numbers: Numbers; now: number }) {
-  const compared = numbers.periods.before !== null;
   return <section class="Numbers__better" aria-labelledby="numbers-better">
     <h2 id="numbers-better">{numbersText[numbers.change.verdict]}</h2>
-    <p>{changeWords(numbers)}</p>
-    <Levels levels={numbers.levels} compared={compared} />
-    <p class="Quiet">{periodWords(numbers.periods, now)}</p>
+    <PeriodKey numbers={numbers} now={now} />
+    <Levels levels={numbers.levels} compared={numbers.periods.before !== null} />
   </section>;
 }
