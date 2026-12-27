@@ -28,7 +28,7 @@ export const skillsText = {
   nextTomorrow: 'Due tomorrow',
   nextDays: 'Due in {days} days',
   sheet: 'Read the sheet',
-  practise: 'Practise',
+  practise: 'Practice',
   noQuestions: 'No questions yet',
   startFailed: 'The set did not start, because it could not be saved.',
   lastAnswers: 'Last answers',

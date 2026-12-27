@@ -250,7 +250,7 @@ later comes from `practice.dates`, the times at which the skills become due.
 The grid (`skills/SkillsPage.kt`) keeps two things apart. What is practised is
 the **choice**: the engine's, sent with `practise` the moment it changes, and
 told back in `skills.chosen`. **Selecting** is a state of the page: a long press
-on a tile or on a unit's name begins it, the bar then counts and holds Practise
+on a tile or on a unit's name begins it, the bar then counts and holds Practice
 (`practise` with `now`), and Back ends it and keeps the choice. Outside it a tap
 opens a skill, and a chip names the choice and clears it.
 
@@ -358,7 +358,7 @@ engine's side is `app/src/shell/phone/settings.tsx`.
 
 - **One part for all of them.** `settings` is sent while the learner is on any of these pages (`SETTINGS_PAGES`). The
   lists of one page come only on that page: `starred` (Stars), `flagged` (Flags), `reset` (Reset), `licences`
-  (Licences).
+  (Licenses).
 - **Sync.** `settings.sync` is what `messages()` of `screens/trainer/sync/` decided, as keys: `lines` holds one
   `SyncLine` per thing it says, in its order, and `SyncPage.kt` words each. The phone decides nothing: which lines
   there are, which need attention and which button goes with a fault are the engine's. `sync` sends an act (`choose`,

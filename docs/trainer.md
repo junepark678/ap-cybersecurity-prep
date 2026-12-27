@@ -145,7 +145,7 @@ practise only some of them:
    **Find a skill** searches the names of skills and units. The buttons below it
    show one program at a time, and a number on one says how many of its skills
    you have chosen. Neither changes your choice.
-3. Press **Practise 3 skills** at the top, or Enter on a tile if you use a
+3. Press **Practice 3 skills** at the top, or Enter on a tile if you use a
    keyboard. The number is that of your choice.
 
 With several skills, the questions change between them and leave none out. The
@@ -349,7 +349,7 @@ questions or what you have reset.
   most questions at your level are ones you have seen before. Then there is little
   new to compare, and the page says **Too few answers** again.
 - **Weak**: up to four **Shaky** or **Building** skills, the weakest
-  first. **Practise these** starts a set on them.
+  first. **Practice these** starts a set on them.
 - **Time**, for one question: half of your answers were faster and half slower.
   **I don’t know** and questions left open for 5 minutes or more do not count.
   **Test**, the black line on a bar, is the time that test gives: the length of a part of
@@ -450,7 +450,7 @@ Messages about the folder are on **Settings**, **Sync**. Some also show on
 | Syncing could not be stopped. The folder is still in use. | Press **Try again**. If it fails, restart the app. |
 | A browser cannot open a sync folder. Use the app. | Use the AppImage or the APK. In a browser, progress stays in that browser. |
 | Progress added from … | Nothing. Press **OK**, or start a set. |
-| The licences could not be opened. | Press **Try again**. If it fails, restart the app. |
+| The licenses could not be opened. | Press **Try again**. If it fails, restart the app. |
 | The pack with your last question has not loaded yet. Try Continue later, or start a new set. | Wait for Syncthing, or start a new set. |
 
 On **Settings**, **Question packs**:

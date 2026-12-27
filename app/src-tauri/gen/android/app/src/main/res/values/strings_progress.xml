@@ -24,7 +24,7 @@
     <string name="mistakes">Repeated mistakes</string>
     <string name="mistake_count">%1$d of %2$d times · %3$s</string>
     <string name="mistakes_incomplete">Some questions did not open</string>
-    <string name="days_practised">Days practised</string>
+    <string name="days_practised">Days practiced</string>
     <string name="of_days">of %1$d days</string>
     <plurals name="questions_when">
         <item quantity="one">question · %1$d min · %2$s</item>

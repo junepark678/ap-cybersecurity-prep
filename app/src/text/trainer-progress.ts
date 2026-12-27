@@ -27,8 +27,8 @@ export const numbersText = {
   weakCount: '{right} of {total} right',
   weakNone: 'None',
   weakUnknown: 'Too few answers',
-  practiseOne: 'Practise',
-  practise: 'Practise these {count}',
+  practiseOne: 'Practice',
+  practise: 'Practice these {count}',
 
   // Time.
   time: 'Time',

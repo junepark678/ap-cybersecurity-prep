@@ -38,12 +38,12 @@ describe('the first screen', () => {
   // A catalogue that is present but unusable used to throw while rendering (`exams: [null]`) or
   // draw the placeholder `{count} questions`; now the screen says what is wrong with it.
   const unusable: [string, unknown, string][] = [
-    ['an exam that is null', catalogue([null]), 'The exam catalogue is invalid at exams[0]: the value must have type object.'],
-    ['an exam with no question count', catalogue([withoutCount]), 'The exam catalogue is invalid at exams[0].question_count: the field question_count is missing.'],
-    ['a question count that is text', catalogue([{ ...mini, question_count: 'many' }]), 'The exam catalogue is invalid at exams[0].question_count: the value must have type integer.'],
-    ['a catalogue that is not an object', 'oops', 'The exam catalogue is invalid at (whole file): the value must have type object.'],
-    ['a catalogue of another version', { schema_version: 9, exams: [mini] }, 'The exam catalogue is invalid at schema_version: the catalogue version 9 is not supported; expected 1.'],
-    ['an exams field that is not a list', { schema_version: 1, exams: 'none' }, 'The exam catalogue is invalid at exams: the value must have type array.']
+    ['an exam that is null', catalogue([null]), 'The exam catalog is invalid at exams[0]: the value must have type object.'],
+    ['an exam with no question count', catalogue([withoutCount]), 'The exam catalog is invalid at exams[0].question_count: the field question_count is missing.'],
+    ['a question count that is text', catalogue([{ ...mini, question_count: 'many' }]), 'The exam catalog is invalid at exams[0].question_count: the value must have type integer.'],
+    ['a catalogue that is not an object', 'oops', 'The exam catalog is invalid at (whole file): the value must have type object.'],
+    ['a catalogue of another version', { schema_version: 9, exams: [mini] }, 'The exam catalog is invalid at schema_version: the catalog version 9 is not supported; expected 1.'],
+    ['an exams field that is not a list', { schema_version: 1, exams: 'none' }, 'The exam catalog is invalid at exams: the value must have type array.']
   ];
   for (const [name, value, detail] of unusable) {
     it(`refuses ${name} on screen, without throwing and without a placeholder`, () => {
@@ -69,7 +69,7 @@ describe('the first screen', () => {
       if (typeof node === 'string') { shown.push(node); return; }
       for (const prop of Object.keys(node.props ?? {})) if (/^(dangerouslySetInnerHTML|innerHTML|outerHTML|srcdoc|href|src)$/i.test(prop) || /^on/i.test(prop)) sinks.push(prop);
     });
-    expect(shown).toEqual([text.heading, text.loadError, 'The exam catalogue is invalid at exams[0].id: the value is not in the expected format.']);
+    expect(shown).toEqual([text.heading, text.loadError, 'The exam catalog is invalid at exams[0].id: the value is not in the expected format.']);
     expect(sinks).toEqual([]);
   });
 });

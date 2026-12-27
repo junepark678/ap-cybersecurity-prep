@@ -8,9 +8,9 @@ export const chooseText = {
   whole: 'All',
   allOf: 'All of {name}',
 
-  goAll: 'Practise all skills',
-  goOne: 'Practise 1 skill',
-  go: 'Practise {count} skills',
+  goAll: 'Practice all skills',
+  goOne: 'Practice 1 skill',
+  go: 'Practice {count} skills',
 
   search: 'Find a skill',
   found: '{count} found',

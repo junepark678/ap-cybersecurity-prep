@@ -3,8 +3,8 @@ declare const __LICENCE_NOTICES__: string;
 export const text = {
   windowTitle: 'Practice Exam',
   heading: 'Available practice exams',
-  loading: 'Loading exam catalogue…',
-  loadError: 'The exam catalogue could not be loaded.',
+  loading: 'Loading exam catalog…',
+  loadError: 'The exam catalog could not be loaded.',
   close: 'Close',
 
   // The typed-response editor (B3.5, UI-FRQ-03 to UI-FRQ-09, DEC-56 to DEC-58, DEC-62 to DEC-64).
@@ -330,7 +330,7 @@ export const text = {
   guideDevice: 'This app keeps attempts on this computer and sends nothing anywhere.',
   guideResultsTitle: 'Your results',
   guideResults: 'On the home page, choose Results beside this attempt to see your Section I score and to score your Section II answers.',
-  guideAgainTitle: 'Practise again',
+  guideAgainTitle: 'Practice again',
   guideAgain: 'You can sit this exam again or try another one. A new attempt never replaces this one.',
   returnHome: 'Return to Homepage',
 
@@ -442,7 +442,7 @@ export const text = {
   importTooLarge: 'This attempt file is too large to import. The limit is 2 MiB.',
 
   // Setup (S1), our own screen under R11 (DEC-18, DEC-19, B3.1 setup and clocks).
-  setupLead: 'Check what this sitting holds, enter a name and choose how to practise.',
+  setupLead: 'Check what this sitting holds, enter a name and choose how to practice.',
   setupSummary: 'This sitting',
   setupBreak: 'Break: {minutes} minutes, which you can skip',
   setupPart: '{title}: {what}, {duration}',
@@ -770,9 +770,9 @@ export const text = {
   sheetNew: 'New highlight:',
   sheetEdit: 'Edit highlight:',
   sheetQuote: '“{quote}”',
-  highlightColour: 'Highlight colour',
-  highlightColourIs: 'Highlight colour: {colour}',
-  highlightColours: 'Highlight colours',
+  highlightColour: 'Highlight color',
+  highlightColourIs: 'Highlight color: {colour}',
+  highlightColours: 'Highlight colors',
   colourYellow: 'Yellow',
   colourBlue: 'Blue',
   colourPink: 'Pink',
@@ -801,9 +801,9 @@ export const text = {
   helpToolsBody: 'Mark for Review flags a question so that it stands out on the review page. Use the option eliminator to put a line through any answer choice. To highlight text or add a note, select the text and choose Annotate.',
   helpLeavingHeading: 'Breaks and leaving',
   helpLeavingBody: 'During an exam, Unscheduled Break in the More menu covers the screen while you step away. Exit the Exam saves the attempt and takes you to the home screen, where you can resume it. A timed section keeps counting down during a break and while you are away. To quit the app, close its window.',
-  helpLicencesHeading: 'Licences',
+  helpLicencesHeading: 'Licenses',
   helpLicencesBody: 'This app uses the software and fonts listed below. The full notices are also in THIRD-PARTY-LICENSES.txt.',
-  helpNoticesSummary: 'Read the full licence notices',
+  helpNoticesSummary: 'Read the full license notices',
   helpNoticesText: typeof __LICENCE_NOTICES__ === 'undefined' ? '' : __LICENCE_NOTICES__,
   licencePreact: 'Preact, MIT License',
   licenceTauriApi: '@tauri-apps/api, MIT License',
@@ -897,9 +897,9 @@ export const text = {
   exitAcknowledgeFrozen: 'I understand that the clock stops until I resume this attempt.',
 
   // The exam catalogue (exams/catalog.js): what is shown when it is present but not usable.
-  catalogueInvalid: 'The exam catalogue is invalid at {path}: {reason}.',
+  catalogueInvalid: 'The exam catalog is invalid at {path}: {reason}.',
   catalogueDuplicateId: 'the exam id {id} is listed more than once',
-  catalogueVersion: 'the catalogue version {version} is not supported; expected {expected}',
+  catalogueVersion: 'the catalog version {version} is not supported; expected {expected}',
   cataloguePathsSame: 'the questions file and the answers file must be different files',
   catalogueDuplicateNumber: 'the form number {number} is listed more than once in program {program}, edition {edition}',
 
@@ -921,7 +921,7 @@ export const text = {
   fieldExamHash: 'exam hash',
   answersBeforeQuestions: 'The answers for {exam} cannot be checked until its questions are loaded.',
   answersFromOtherBuild: 'The answers for {exam} come from a different build of the exam than its questions.',
-  catalogueCount: 'The catalogue lists {expected} questions for {exam}, but the exam holds {found}.',
+  catalogueCount: 'The catalog lists {expected} questions for {exam}, but the exam holds {found}.',
   payloadInvalid: 'Exam data {key} is invalid at {path}: {reason}.',
   duplicateKey: 'The file repeats the key {key} at {path}.',
   pathRoot: '(whole file)',

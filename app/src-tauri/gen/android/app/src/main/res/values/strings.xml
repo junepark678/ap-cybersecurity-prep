@@ -21,7 +21,7 @@
     </plurals>
     <string name="weekdays">M T W T F S S</string>
     <string name="weekday_names">Monday Tuesday Wednesday Thursday Friday Saturday Sunday</string>
-    <string name="day_done">%1$s, practised</string>
+    <string name="day_done">%1$s, practiced</string>
     <string name="day_none">%1$s</string>
     <plurals name="today">
         <item quantity="one">Today, %1$d answer, %2$d right</item>
@@ -42,7 +42,7 @@
         <item quantity="one">%1$d skill</item>
         <item quantity="other">%1$d skills</item>
     </plurals>
-    <string name="practise_everything">Practise everything</string>
+    <string name="practise_everything">Practice everything</string>
     <string name="leave_unsaved">Leave without saving?</string>
     <string name="unsaved">This answer is not saved yet.</string>
     <string name="stay">Stay</string>
@@ -57,7 +57,7 @@
     <string name="none">None</string>
     <!-- On the grid of skills, on a skill's page and on Progress. -->
     <string name="all">All</string>
-    <string name="practise">Practise</string>
+    <string name="practise">Practice</string>
     <string name="band_new">New</string>
     <string name="band_shaky">Shaky</string>
     <string name="band_building">Building</string>

@@ -1,9 +1,9 @@
 /** The words of the Trainer's Licences page and of the version in Settings (#606). Text between backticks is drawn as a name to look for. */
 export const licencesText = {
   version: 'Version',
-  title: 'Licences',
+  title: 'Licenses',
   opening: 'Opening…',
-  failed: 'The licences could not be opened.',
+  failed: 'The licenses could not be opened.',
   web: 'Web libraries',
   fonts: 'Fonts',
   rust: 'Rust libraries',
