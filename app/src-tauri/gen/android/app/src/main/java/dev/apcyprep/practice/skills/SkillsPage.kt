@@ -220,7 +220,11 @@ private fun Bar(count: Int, selecting: Boolean, raised: Boolean, query: String, 
   }
 }
 
-/** Material's search field, which filters the grid under it as it is typed in. */
+/**
+ * Material's search field, which filters the grid under it as it is typed in. The overload that takes a
+ * `SearchBarState` goes with the search bar that opens over its page, which this one does not do: hence the older one.
+ */
+@Suppress("DEPRECATION")
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 private fun Search(query: String, onQuery: (String) -> Unit) {
