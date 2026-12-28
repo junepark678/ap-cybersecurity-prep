@@ -1,0 +1,114 @@
+package dev.apcyprep.practice.shell
+
+import androidx.compose.runtime.MonotonicFrameClock
+import androidx.compose.ui.MotionDurationScale
+import kotlinx.coroutines.runBlocking
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertNull
+import org.junit.Test
+
+class NavTest {
+  private var serial = 0
+  private val nav = Navigator(null) { _, _ -> ++serial }
+  private val sheet = Place.Sheet("sat-rw-boundaries")
+  private val noMotion = object : MotionDurationScale { override val scaleFactor = 0f }
+
+  private fun frames(check: () -> Unit) = object : MonotonicFrameClock {
+    private var now = 0L
+
+    override suspend fun <R> withFrameNanos(onFrame: (Long) -> R): R {
+      check()
+      now += 16_666_667
+      return onFrame(now)
+    }
+  }
+
+  @Test
+  fun `a fade shares one bar and a push takes the bar with its page`() {
+    nav.go(Place.Skills)
+    runBlocking(frames {
+      assertEquals(Place.Skills, nav.sharedTab)
+      assertNull(nav.documentOwner(serial))
+    }) { nav.settle() }
+    assertEquals(Place.Skills, nav.sharedTab)
+    nav.go(Place.Skill(sheet.id))
+    runBlocking(frames { assertNull(nav.sharedTab) }) { nav.settle() }
+    assertNull(nav.sharedTab)
+  }
+
+  @Test
+  fun `Back keeps the departing document live until Practice covers it`() {
+    nav.open(listOf(Place.Practice, Place.Question))
+    val question = serial
+    nav.back()
+    runBlocking(frames {
+      assertEquals(Place.Question, nav.documentOwner(question))
+      assertNull(nav.documentOwner(serial))
+    }) { nav.settle() }
+    assertNull(nav.documentOwner(question))
+  }
+
+  @Test
+  fun `a sheet admitted on timeout gets the web view only when its own serial arrives`() {
+    nav.open(listOf(Place.Practice, Place.Question))
+    val question = serial
+    nav.go(sheet)
+    nav.admit()
+    runBlocking(frames {
+      assertNull(nav.documentOwner(question))
+      assertEquals(sheet, nav.documentOwner(serial))
+    }) { nav.settle() }
+    assertNull(nav.documentOwner(question))
+    assertEquals(sheet, nav.documentOwner(serial))
+  }
+
+  @Test
+  fun `a shortcut and a return to the same question both need a fresh document`() {
+    val stack = listOf(Place.Practice, Place.Question)
+    nav.open(stack)
+    assertNull(nav.documentOwner(null))
+    val last = serial
+    assertEquals(Place.Question, nav.documentOwner(last))
+    nav.open(stack)
+    assertNull(nav.documentOwner(last))
+    assertEquals(Place.Question, nav.documentOwner(serial))
+  }
+
+  @Test
+  fun `the sheet may be ready before it comes or still missing when it arrives`() = runBlocking(noMotion) {
+    nav.open(listOf(Place.Practice, Place.Question))
+    val question = serial
+    nav.go(sheet)
+    assertNull(nav.documentOwner(question))
+    assertNull(nav.documentOwner(serial))
+    nav.admit()
+    assertNull(nav.documentOwner(serial))
+    nav.settle()
+    assertEquals(sheet, nav.shown)
+    assertNull(nav.toward)
+    assertNull(nav.documentOwner(question))
+    assertEquals(sheet, nav.documentOwner(serial))
+  }
+
+  @Test
+  fun `a gesture previews the question behind the sheet without giving it the web view`() = runBlocking {
+    nav.open(listOf(Place.Practice, Place.Question, sheet))
+    val old = serial
+    nav.peek(0.4f, false, 400f)
+    assertEquals(sheet, nav.documentOwner(old))
+    nav.back()
+    assertNull(nav.documentOwner(old))
+    assertEquals(Place.Question, nav.documentOwner(serial))
+  }
+
+  @Test
+  fun `native pages never own the web view even when the engine has acknowledged them`() = runBlocking {
+    nav.open(listOf(Place.Skills))
+    assertEquals(Place.Skills, nav.sharedTab)
+    nav.peek(0.5f, true, 400f)
+    assertNull(nav.sharedTab)
+    assertNull(nav.documentOwner(serial))
+    nav.back()
+    assertNull(nav.documentOwner(serial))
+  }
+}

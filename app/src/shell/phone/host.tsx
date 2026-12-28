@@ -42,8 +42,9 @@ const shownNote = {
   read(): string | null { try { return localStorage.getItem(SHOWN); } catch { return null; } },
   write(set: string | null) { try { if (set === null) localStorage.removeItem(SHOWN); else localStorage.setItem(SHOWN, set); } catch { /* It lasts as long as the app is open. */ } },
 };
-/** How long a sheet stays in the web view after its page was left for one without a document: while that page moves away. */
+/** Keep a departing document still until the native move (380 ms) has covered it. */
 const LEAVING_MS = 450;
+const hasDocument = (page: PhonePage): boolean => page === 'question' || page === 'sheet' || page === 'read';
 type Sent = { [Name in keyof Parts]?: Parts[Name] | null };
 
 /** Whether the question on screen has its answer, and the answer is kept: Start then goes on to the one after it. */
@@ -111,8 +112,7 @@ export function mountPhone(element: HTMLElement, shell: PhoneShell, open: () => 
   const memory = createSheetMemory();
   /** The `serial` whose sheet is all there. */
   let readFor = -1;
-  /** The sheet whose page was just left, which stays in the web view while that page moves away. */
-  let leaving: { sheet: At; timer: ReturnType<typeof setTimeout> } | null = null;
+  let leaving: ReturnType<typeof setTimeout> | null = null;
   /**
    * The set that the question page shows: one of a skill's page, the quick checks of a sheet, a focus session, a set of
    * so many minutes. Null: the page is Next up's. Whatever puts a set on that page says so with `show`, and nothing
@@ -347,8 +347,9 @@ export function mountPhone(element: HTMLElement, shell: PhoneShell, open: () => 
 
   function flush() {
     queued = false;
-    draw();
-    if (drawnFor !== at.serial && settled()) {
+    // Practice can prepare and publish the next question while the document and its serial stay together.
+    if (!leaving) draw();
+    if (!leaving && drawnFor !== at.serial && settled()) {
       const { serial } = at;
       // After the frame that holds it: the phone shows the web view at once.
       requestAnimationFrame(() => {
@@ -406,7 +407,7 @@ export function mountPhone(element: HTMLElement, shell: PhoneShell, open: () => 
     if (!known || !sets || (blank && at.page === 'question')) return render(null, element);
     if (items?.of !== known.index) items = { of: known.index, items: createItems(known.index, backend!.pack) };
     const { pack, log, clock: time } = backend!, onRead = ({ skill, rev }: { skill: string; rev: number }, ms: number) => log.append({ type: 'sheet', skill, rev, ms });
-    const sheet = at.page === 'sheet' ? at : leaving?.sheet;
+    const sheet = at.page === 'sheet' ? at : null;
     if (sheet?.skill) return render(<SheetDocument key={sheet.serial} skill={sheet.skill} trap={sheet.trap ?? null} inSet={!!sheet.over} index={known.index} pack={pack} memory={memory} clock={time}
       checks={(of, asOf) => checksNow(of, known.state, known.index, asOf, resumable)} onChecks={of => beginOwn((now, engine) => quickChecks(now, engine, of, time), true)} onRead={onRead}
       onShown={now => { readFor = now ? sheet.serial : -1; publish(); }} />, element);
@@ -741,13 +742,19 @@ export function mountPhone(element: HTMLElement, shell: PhoneShell, open: () => 
     at = to;
     awake();
     if (to.page !== 'question') blank = false;
-    if (leaving) clearTimeout(leaving.timer);
-    leaving = null;
+    if (hasDocument(to.page)) {
+      if (leaving) clearTimeout(leaving);
+      leaving = null;
+    } else if (hasDocument(from.page)) {
+      leaving = setTimeout(() => {
+        leaving = null;
+        if (from.page !== 'question') window.scrollTo(0, 0);
+        publish();
+      }, LEAVING_MS);
+    }
     // The question keeps its place while a sheet is read over it.
     if (to.page === 'sheet' && from.page !== 'sheet') scrolled = shown && { key: shown.key, top: window.scrollY };
     else if (to.page === 'question' && from.page === 'sheet') window.scrollTo(0, 0);
-    // Under a page without a document the sheet stays until that page has covered it.
-    else if (from.page === 'sheet' && to.page !== 'sheet') leaving = { sheet: from, timer: setTimeout(() => { leaving = null; window.scrollTo(0, 0); publish(); }, LEAVING_MS) };
     if (to.page !== 'question' && to.page !== 'level' && !levelNow()) placing = false;
     // Back on Practice: what was answered has changed what comes next.
     if (to.page === 'practice' && from.page !== 'practice') void prepare();

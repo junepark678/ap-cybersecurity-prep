@@ -70,6 +70,29 @@ beforeEach(() => {
 });
 afterEach(() => { vi.unstubAllGlobals(); document.body.replaceChildren(); });
 
+it('prepares the next question without drawing it on the question leaving for Practice', async () => {
+  const { parts, send, at, sets, asked } = await phone(0);
+  at('question');
+  send({ type: 'start' });
+  const first = await asked();
+  await sets().check({ kind: 'choice', given: 'a', ok: true });
+  await vi.waitFor(() => expect(parts.document?.serial).toBe(2));
+  await vi.waitFor(() => expect(parts.practice!.today.answers).toBe(1));
+  const stem = document.querySelector('.PhoneDoc__stem')!;
+  expect(stem).toBeTruthy();
+  at('practice');
+  // Practice sends Start before requesting the new page.
+  send({ type: 'start' });
+  await settle();
+  expect((await asked()).pick.item).not.toBe(first.pick.item);
+  expect(document.querySelector('.PhoneDoc__stem')).toBe(stem);
+  expect(parts.document?.serial).toBe(2);
+  // A tap on Start before the move finishes does not wait for the old page's timer.
+  at('question');
+  await vi.waitFor(() => expect(parts.document?.serial).toBe(4), { timeout: 350 });
+  expect(document.querySelector('.PhoneDoc__stem')).not.toBe(stem);
+});
+
 it.each([0, 5] as const)('starts at the next question once the one on screen has its answer, at length %i', async length => {
   const { parts, signals, send, at, sets, asked } = await phone(length);
   at('question');
