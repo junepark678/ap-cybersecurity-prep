@@ -20,7 +20,7 @@ export const SETTLED = 400;
 export const OTHER = '00000000000000b1';
 const SHEETS = ['cy-1-1', 'cy-1-2', 'cy-3-4', 'bc-u3-chain', 'bc-u3-implicit', 'bc-u6-ftc-evaluate', 'sat-rw-i-01', 'sat-rw-c-01', 'sat-rw-c-03', 'sat-m-a-01', 'sat-m-a-02', 'sat-m-am-01'];
 
-export interface Told { parts: { [Name in keyof Parts]?: Parts[Name] | null }; signals: Signal[] }
+export interface Told { parts: { [Name in keyof Parts]?: Parts[Name] | null }; signals: Signal[]; exclusions: [number, number][]; cleared: number }
 declare global {
   interface Window { told?: Told }
 }
@@ -68,12 +68,14 @@ export async function phone(page: Page, appUrl: string, { first = [LOOK, at('pra
       sessionStorage.setItem('e2e:native', native);
       localStorage.setItem('apcy:next-up-read', read);
     }
-    const told: Told = { parts: {}, signals: [] };
+    const told: Told = { parts: {}, signals: [], exclusions: [], cleared: 0 };
     const hello = sessionStorage.getItem('e2e:hello') ?? first;
     Object.assign(window, { told, PhoneShell: {
       hello: () => hello,
       snapshot(message: string) { Object.assign(told.parts, (JSON.parse(message) as { parts: Told['parts'] }).parts); },
       signal(message: string) { told.signals.push(JSON.parse(message) as Signal); },
+      gestureExclusion(top: number, bottom: number) { told.exclusions.push([top, bottom]); },
+      clearGestureExclusion() { told.cleared++; },
     } });
   }, [JSON.stringify({ files, shared, state: 'off' }),
     JSON.stringify({ on: null, had: Object.fromEntries(SHEETS.map(skill => [skill, NOW])) }), JSON.stringify(first.map(intent => JSON.stringify(intent)))] as const);
@@ -102,6 +104,13 @@ export const verdict = (page: Page) => page.locator('.PhoneDoc__explanation');
 export const next = (page: Page) => page.locator('.PhoneDoc__end .PhoneButton');
 export const stem = (page: Page) => page.locator('.PhoneDoc__stem').innerText();
 
+/** Check of a typed answer: on the keys of a number while they are open, and in the field otherwise. It is there once. */
+export async function check(page: Page) {
+  const there = page.locator('.PhonePad [data-key="check"], .PhoneEntry .PhoneButton');
+  await expect(there).toHaveCount(1);
+  await there.click();
+}
+
 /** Answers by one tap on an answer and one more on it, or by typing a 1. */
 export async function answer(page: Page) {
   await expect(asked(page)).toBeVisible();
@@ -113,7 +122,7 @@ export async function answer(page: Page) {
     await choice.locator('.PhoneChoice__answer').click();
   } else {
     await page.locator('.PhoneEntry__field').fill('1');
-    await page.locator('.PhoneEntry .PhoneButton').click();
+    await check(page);
   }
   await expect(verdict(page)).toBeVisible();
   await page.waitForTimeout(SETTLED);

@@ -1,9 +1,10 @@
 import { BUILTINS, CONSTANTS, ENDLESS, isReservedName } from '../functions';
+import { keptValue } from '../kept';
 import { isCall, nameLength, NO_NAMES, onlyLetter, type Names } from '../names';
 
 /**
  * What a field holds (#715): a row of atoms. A char is one character as the engine's text has it (`≤` and `≥` stand for
- * `<=` and `>=`); a word is a name that is drawn as a sign or upright (`pi`, `sin`); a box is a structure with rows of
+ * `<=` and `>=`); a word is a name that is drawn as a sign or upright (`pi`, `sin`), or the result of another row; a box is a structure with rows of
  * its own. Nothing here is ever changed in place, so an older state stays what it was.
  */
 export type Atom = Char | Word | Box;
@@ -42,6 +43,8 @@ export const char = (c: string): Char => ({ t: 'char', c });
 export const word = (name: string): Word => ({ t: 'word', name });
 export const box = (t: BoxKind, slots: readonly Row[], more?: Partial<Box>): Box => ({ t, slots, ...more });
 export const chars = (text: string): Atom[] => [...text].map(char);
+/** The result of another row, with all its digits (`kept.ts`). */
+export const isKept = (atom: Atom | undefined): boolean => atom?.t === 'word' && keptValue(atom.name) !== null;
 export const isBox = (atom: Atom | undefined): atom is Box => !!atom && atom.t !== 'char' && atom.t !== 'word';
 export const isChar = (atom: Atom | undefined, pattern: RegExp): atom is Char => atom?.t === 'char' && pattern.test(atom.c);
 export const isEmpty = (atom: Box): boolean => atom.slots.every(slot => slot.length === 0);

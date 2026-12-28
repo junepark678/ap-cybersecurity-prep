@@ -127,7 +127,7 @@ html.Phone body { overflow-x: clip; background: none; }
 .PhoneButton {
   position: relative; flex: none; min-height: 40px; padding: 0 20px; border-radius: 20px;
   background: var(--md-primary); color: var(--md-on-primary);
-  font: 500 14px/20px var(--font-ui); text-align: center;
+  font: 500 14px/20px var(--font-ui); text-align: center; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none;
   transition: border-radius 180ms;
 }
 /* As tall to the finger as any control. */
@@ -172,14 +172,14 @@ html.Phone body { overflow-x: clip; background: none; }
  * Something wider than the page scrolls sideways in its own box, and fades out at the side where it goes on, as a row
  * of the system does: a table, code, a log, a formula. Nothing is cut at a border and so looks whole.
  */
-.Phone :is(.Blocks__scroll, .Math__scroll, .Math__inline, .Flow__label, .PlanFigure__scroll)[data-overflow] { --phone-fade: 28px; box-shadow: none; }
-.Phone :is(.Blocks__scroll, .Math__scroll, .Math__inline, .Flow__label, .PlanFigure__scroll)[data-overflow="end"] {
+.Phone :is(.Blocks__scroll, .Math__scroll, .Math__inline, .Flow__label, .PlanFigure__scroll, .PaperLine)[data-overflow] { --phone-fade: 28px; box-shadow: none; }
+.Phone :is(.Blocks__scroll, .Math__scroll, .Math__inline, .Flow__label, .PlanFigure__scroll, .PaperLine)[data-overflow="end"] {
   -webkit-mask-image: linear-gradient(to left, transparent, #000 var(--phone-fade)); mask-image: linear-gradient(to left, transparent, #000 var(--phone-fade));
 }
-.Phone :is(.Blocks__scroll, .Math__scroll, .Math__inline, .Flow__label, .PlanFigure__scroll)[data-overflow="start"] {
+.Phone :is(.Blocks__scroll, .Math__scroll, .Math__inline, .Flow__label, .PlanFigure__scroll, .PaperLine)[data-overflow="start"] {
   -webkit-mask-image: linear-gradient(to right, transparent, #000 var(--phone-fade)); mask-image: linear-gradient(to right, transparent, #000 var(--phone-fade));
 }
-.Phone :is(.Blocks__scroll, .Math__scroll, .Math__inline, .Flow__label, .PlanFigure__scroll)[data-overflow="start end"] {
+.Phone :is(.Blocks__scroll, .Math__scroll, .Math__inline, .Flow__label, .PlanFigure__scroll, .PaperLine)[data-overflow="start end"] {
   -webkit-mask-image: linear-gradient(to right, transparent, #000 var(--phone-fade), #000 calc(100% - var(--phone-fade)), transparent);
   mask-image: linear-gradient(to right, transparent, #000 var(--phone-fade), #000 calc(100% - var(--phone-fade)), transparent);
 }
@@ -323,3 +323,100 @@ html.Phone body { overflow-x: clip; background: none; }
 .PhoneRead__lead { color: var(--md-on-surface-variant); font-size: 14px; line-height: 20px; }
 /* A licence keeps its line ends and its indents. A line that is too long for the phone goes on below: nothing is read sideways. */
 .PhoneRead pre { margin: 16px 0 0; padding: 12px; border-radius: 12px; background: var(--md-surface-container-low); font: 400 12px/18px "Roboto Mono", monospace; overflow-wrap: anywhere; white-space: pre-wrap; }
+
+/*
+ * Keys under a thumb (#721, `Keys.tsx`): the paper's, the calculator's and the pad of a number answer. A key shows
+ * that it is down at once and has no ripple that would follow the finger late. The signs that a flick takes stand
+ * small around its face, and the one a finger is flicking to stands large over the key while the finger is down.
+ */
+.PhoneKeys {
+  display: grid; grid-template-columns: repeat(var(--phone-keys, 6), minmax(0, 1fr)); gap: 5px;
+  padding: 6px calc(6px + var(--phone-inset-right, 0px)) calc(6px + var(--phone-inset-bottom, 0px)) calc(6px + var(--phone-inset-left, 0px));
+  background: var(--md-surface-container);
+  touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none;
+}
+.PhoneKey { --zoom: min(var(--phone-zoom, 1), 1.3); position: relative; height: var(--phone-key, 42px); border-radius: 10px; background: var(--md-surface-container-highest); color: var(--md-on-surface); }
+/* On the two boards with flicks, leave room for signs above and below the face. */
+:is(.PaperKeys, .CalcKeys) .PhoneKey { --zoom: min(var(--phone-zoom, 1), 1.1); }
+.PhoneKey--digit { background: var(--md-surface); }
+.PhoneKey--act { background: var(--md-secondary-container); color: var(--md-on-secondary-container); }
+.PhoneKey--go { background: var(--md-primary); color: var(--md-on-primary); }
+.PhoneKey--down { background: color-mix(in srgb, var(--md-on-surface) 22%, var(--md-surface-container-highest)); }
+.PhoneKey--act.PhoneKey--down { background: color-mix(in srgb, var(--md-on-secondary-container) 22%, var(--md-secondary-container)); }
+.PhoneKey--go.PhoneKey--down { background: color-mix(in srgb, var(--md-on-primary) 22%, var(--md-primary)); }
+.PhoneKey--idle { opacity: 0.38; }
+.PhoneKey__face {
+  display: grid; place-items: center; width: 100%; height: 100%; margin: 0; padding: 0; border: 0; border-radius: inherit;
+  background: none; color: inherit; font: 400 calc(20px * var(--zoom) / var(--phone-zoom, 1))/1 var(--font-ui); pointer-events: none;
+}
+.PhoneKey--word .PhoneKey__face { font-size: calc(14px * min(var(--phone-zoom, 1), 1.15) / var(--phone-zoom, 1)); }
+.PhoneKey__face .Icon { width: 22px; height: 22px; }
+.PhoneKey__sign { position: absolute; color: var(--md-on-surface-variant); font: 400 10px/1 var(--font-ui); pointer-events: none; }
+/* The web view enlarges even its minimum font. Fit the sign after that, anchored to its edge. */
+.PhoneKey__sign:not(:has(.Icon)) { scale: calc(1 / var(--phone-zoom, 1)); }
+.PhoneKey__sign .Icon { display: block; width: 12px; height: 12px; margin: 0 auto; }
+.PhoneKey__pop .Icon { width: 22px; height: 22px; }
+.PhoneKey__sign--idle { opacity: 0.38; }
+.PhoneKey__pop--idle { color: color-mix(in srgb, var(--md-inverse-on-surface, var(--md-surface)) 45%, transparent); }
+/* A sign stands clear of the letter, by 2px and more at every text size: a tall letter under a sign alone stands a little lower. */
+.PhoneKey__sign--up { top: 2px; left: 0; right: 0; text-align: center; transform-origin: top; }
+.PhoneKey__sign--down { bottom: 2px; left: 0; right: 0; text-align: center; transform-origin: bottom; }
+.PhoneKey--low .PhoneKey__face { box-sizing: border-box; padding-top: 4px; }
+.PhoneKey__sign--left { left: 5px; top: 50%; translate: 0 -50%; transform-origin: left; }
+.PhoneKey__sign--right { right: 5px; top: 50%; translate: 0 -50%; transform-origin: right; }
+.PhoneKey__more { position: absolute; inset: 50% auto auto 50%; width: 1px; height: 1px; margin: 0; padding: 0; border: 0; overflow: hidden; clip-path: inset(50%); pointer-events: none; }
+.PhoneKey__pop {
+  position: absolute; z-index: 2; display: grid; place-items: center; min-width: 44px; height: 44px; padding: 0 8px; box-sizing: border-box;
+  border-radius: 12px; background: var(--md-inverse-surface, var(--md-on-surface)); color: var(--md-inverse-on-surface, var(--md-surface));
+  font: 400 calc(22px * var(--zoom) / var(--phone-zoom, 1))/1 var(--font-ui); pointer-events: none;
+}
+/* The one that is taken stands over the key, where the thumb does not hide it. */
+.PhoneKey__pop--taken { left: 50%; bottom: calc(100% + 8px); translate: -50% 0; }
+.PhoneKey__around { position: absolute; inset: 0; z-index: 2; pointer-events: none; }
+.PhoneKey__around .PhoneKey__pop { min-width: 36px; height: 36px; font-size: calc(18px * var(--zoom) / var(--phone-zoom, 1)); }
+.PhoneKey__pop--up { left: 50%; bottom: calc(100% + 4px); translate: -50% 0; }
+.PhoneKey__pop--down { left: 50%; top: calc(100% + 4px); translate: -50% 0; }
+.PhoneKey__pop--left { right: calc(100% + 4px); top: 50%; translate: 0 -50%; }
+.PhoneKey__pop--right { left: calc(100% + 4px); top: 50%; translate: 0 -50%; }
+/* At the sides of the screen they stay on the screen: the one to the side stands over the key's corner, and the one above makes room. */
+.PhoneKey:nth-child(6n + 1) .PhoneKey__pop--left { right: auto; left: 0; top: auto; bottom: calc(100% + 4px); translate: 0 0; }
+.PhoneKey:nth-child(6n + 1) .PhoneKey__around:has(.PhoneKey__pop--left) .PhoneKey__pop--up { left: auto; right: 0; translate: 40% 0; }
+.PhoneKey:nth-child(6n) .PhoneKey__pop--right { left: auto; right: 0; top: auto; bottom: calc(100% + 4px); translate: 0 0; }
+.PhoneKey:nth-child(6n) .PhoneKey__around:has(.PhoneKey__pop--right) .PhoneKey__pop--up { left: 0; translate: -40% 0; }
+
+/* The keys of a number answer: where the keyboard would be, and the page ends over them as it does over a keyboard. */
+.PhonePad { position: fixed; inset: auto 0 0; z-index: 2; animation: PhonePadIn 200ms cubic-bezier(0.05, 0.7, 0.1, 1) both; transform: translateY(calc(var(--phone-back, 0) * 56px)); }
+.PhonePad .PhoneKeys { --phone-key: 42px; }
+@keyframes PhonePadIn { from { transform: translateY(100%); } }
+html.Phone--pad .PhoneDoc { padding-bottom: calc(238px + var(--phone-inset-bottom, 0px)); }
+@media (prefers-reduced-motion: reduce) { .PhonePad { animation: none; } }
+
+/*
+ * The scratch paper (#721) on the question's page. The paper itself and the calculator have their styles with them
+ * (`paper/paper.css`), in the chunk that brings them.
+ */
+/* Its row under the answers, like the top edge of a sheet of paper. */
+.PaperRow { display: flex; align-items: stretch; min-height: 48px; margin-top: 20px; border-top: 1px solid var(--md-outline-variant); color: var(--md-on-surface-variant); }
+.PaperRow__open {
+  flex: 1; min-width: 0; display: flex; align-items: center; gap: 12px; margin: 0; padding: 0; border: 0; background: none;
+  color: inherit; font: 400 14px/20px var(--font-ui); text-align: left; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none;
+}
+.PaperRow__open .Icon, .PaperRow__tool .Icon { flex: none; width: 20px; height: 20px; }
+.PaperRow__line { --paper-size: calc(16px * var(--phone-zoom, 1)); min-width: 0; display: flex; align-items: center; overflow: hidden; color: var(--md-on-surface); font-size: 16px; white-space: nowrap; }
+.PaperRow__tool { flex: none; display: grid; place-items: center; width: 48px; margin: 0 -12px 0 0; padding: 0; border: 0; background: none; color: inherit; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+.PhoneChoice__mark, .PhoneChoice__strike { user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+
+/* The whole question read from the paper stands low, where the thumb answers it. */
+.PhoneDoc--low { display: flex; flex-direction: column; justify-content: flex-end; min-height: var(--phone-height, 100vh); }
+
+/* A phone on its side, or half a screen (`room.ts`): the keys are lower, so that the paper keeps a line. */
+html.Phone--short .PhoneKeys { gap: 4px; padding-top: 4px; }
+html.Phone--short .PhoneKey { --phone-key: 36px; }
+html.Phone--short .PhonePad .PhoneKeys { --phone-key: 36px; }
+/* There the letters are smaller too, so that the signs keep their room. */
+html.Phone--short .PhoneKey__face { font-size: calc(17px * var(--zoom) / var(--phone-zoom, 1)); }
+html.Phone--short .PhoneKey--word .PhoneKey__face { font-size: calc(13px * min(var(--phone-zoom, 1), 1.15) / var(--phone-zoom, 1)); }
+html.Phone--short .PhoneKey__sign { font-size: 9px; }
+html.Phone--short .PhoneKey__sign--up { top: 1px; }
+html.Phone--short .PhoneKey__sign--down { bottom: 1px; }
+html.Phone--short.Phone--pad .PhoneDoc { padding-bottom: calc(190px + var(--phone-inset-bottom, 0px)); }

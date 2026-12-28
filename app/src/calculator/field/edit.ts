@@ -1,10 +1,11 @@
 import { ENDLESS } from '../functions';
+import { keptText, keptValue, plainDigits } from '../kept';
 import { NO_NAMES, type Names } from '../names';
 import { withoutThousands } from '../parser';
 import { print } from './print';
 import { read } from './read';
 import {
-  AFTER, box, callOf, char, chars, factorStart, isBox, isChar, isEmpty, isFunction, isWord, LETTER, nameOf, RELATION, STRUCTURES, tokens, word, WORDY,
+  AFTER, box, callOf, char, chars, factorStart, isBox, isChar, isEmpty, isFunction, isKept, isWord, LETTER, nameOf, RELATION, STRUCTURES, tokens, word, WORDY,
   type Atom, type Box, type BoxKind, type Row
 } from './tree';
 
@@ -401,7 +402,8 @@ function typeOne(state: State, c: string, names: Names): State {
     const raised = put(raise(caret), [char(RAISED[c])]);
     return done(isChar(after(raised), WORDY) ? raised : go(raised, parent(raised.place, true)));
   }
-  if (/^[0-9.]$/.test(c)) return done(put(caret, [char(c)]));
+  // A digit after the result of another row does not lengthen it.
+  if (/^[0-9.]$/.test(c)) return done(put(caret, isKept(before(caret)) ? [char('*'), char(c)] : [char(c)]), isKept(before(caret)) ? { back: bare } : undefined);
   if (LETTER.test(c)) {
     const typed = put(caret, [char(c)]);
     if (inside?.atom.t === 'sub') return done(typed);
@@ -538,11 +540,27 @@ function putName(given: State, name: string, names: Names): State {
 }
 
 /**
+ * The result of another row at the caret, or in place of what is selected: as plain digits where they say all of it, else as
+ * one thing. It multiplies a number beside it, which the signs then say: 2 and 0.5 side by side would read 20.5.
+ */
+function putKept(given: State, value: number): State {
+  const state = isCaret(given) ? meant(given, 'x') ?? given : remove(given);
+  const caret = caretOf(state);
+  const digits = plainDigits(value);
+  const number = (atom: Atom | undefined): boolean => isKept(atom) || isChar(atom, /[0-9.]/);
+  const atoms: Atom[] = digits === null ? [word(keptText(value))] : value < 0 ? [box('paren', [chars(digits)])] : chars(digits);
+  const alone = digits !== null && value < 0;
+  return stateOf(put(put(caret, [...(!alone && number(before(caret)) ? [char('*')] : []), ...atoms]), !alone && number(after(caret)) ? [char('*')] : []), { back: bareState(given) });
+}
+
+/**
  * One key of a keypad. A name is put in whole, and letters pressed one after the other multiply. A piece such as `^2`
  * is finished when it is typed: the caret stands after it.
  */
 export function pressKey(state: State, key: string, names: Names = NO_NAMES): State {
   if (turns(key)) return putName(state, key, names);
+  const kept = keptValue(key);
+  if (kept !== null) return putKept(state, kept);
   const caret = caretOf(state);
   const gap = isCaret(state) && around(caret)?.atom.t !== 'sub' ? apart(here(caret).slice(0, state.head.at), key) : '';
   const parted = gap ? spelled(caret, key) ?? put(caret, [char(gap)]) : caret;

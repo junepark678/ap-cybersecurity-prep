@@ -147,6 +147,7 @@ export function releaseSteps(ctx) {
     note(`${label}: skills equal on both`, Object.keys(rows[0]).length);
     note(`${label}: Progress, desktop and phone`, progress.map(words => words.slice(0, 1200)));
     note(`${label}: "On this device" on the two Sync pages`, counted);
+    for (const side of sides) { await side.go('sync'); note(`${label}: the Sync page of ${side.name} says`, await side.says()); await side.shot(`${step}-${label}-${side === phone ? 'phone' : 'desktop'}-sync`); }
     for (const [k, side] of sides.entries()) {
       await side.go('Skills');
       await side.shot(`${step}-${label}-${k ? 'phone' : 'desktop'}-skills`);

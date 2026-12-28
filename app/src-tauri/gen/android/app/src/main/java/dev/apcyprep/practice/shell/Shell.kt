@@ -314,11 +314,15 @@ class Shell(private val context: Context, saved: Bundle?, private val onDrawn: (
     bridge.send(Intent.Look(look.dark, look.colors(), insets))
   }
 
-  /** A touch to feel: choosing, a right answer, a wrong one. */
+  /**
+   * A touch to feel: choosing, a right answer, a wrong one, a key of the scratch paper. The system gives none where
+   * its touch feedback is off.
+   */
   fun haptic(kind: String) {
     val view = web ?: return
     view.performHapticFeedback(
       when {
+        kind == "key" -> HapticFeedbackConstants.KEYBOARD_TAP
         kind == "right" && Build.VERSION.SDK_INT >= 30 -> HapticFeedbackConstants.CONFIRM
         kind == "wrong" && Build.VERSION.SDK_INT >= 30 -> HapticFeedbackConstants.REJECT
         kind == "choose" && Build.VERSION.SDK_INT >= 34 -> HapticFeedbackConstants.SEGMENT_TICK

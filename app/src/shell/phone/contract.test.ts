@@ -124,7 +124,7 @@ it('keeps to a length the phone offers', () => {
 
 it('reads every intent as the phone writes it', () => {
   const written = read('intents.json') as Intent[];
-  expect(new Set(written.map(({ type }) => type))).toEqual(new Set(['at', 'look', 'restored', 'length', 'start', 'start-in', 'retry', 'practise', 'drill', 'focus', 'clock', 'pass', 'flag', 'program', 'exam', 'placement', 'begin', 'strikeout']));
+  expect(new Set(written.map(({ type }) => type))).toEqual(new Set(['at', 'look', 'restored', 'length', 'start', 'start-in', 'retry', 'practise', 'drill', 'focus', 'clock', 'pass', 'flag', 'program', 'exam', 'placement', 'begin', 'strikeout', 'back']));
   for (const intent of written) expect(readIntent(JSON.stringify(intent))).toEqual(intent);
 });
 
@@ -137,7 +137,7 @@ it.each([
   '{"type":"at","page":"sheet","skill":"a","serial":1,"trap":7}', '{"type":"practise","program":null,"skills":[],"now":1}',
   '{"type":"drill"}', '{"type":"focus","skill":"a","minutes":0}', '{"type":"focus","skill":"a"}', '{"type":"clock","shown":"no"}',
   '{"type":"flag","reason":"boring","on":true}', '{"type":"program","program":"cy","on":"yes"}', '{"type":"exam","program":"cy","date":"13 March"}',
-  '{"type":"placement","program":"art"}',
+  '{"type":"placement","program":"art"}', '{"type":"back","move":"jump","by":0}', '{"type":"back","move":"pull","by":2}', '{"type":"back","move":"pull"}',
   '{"type":"begin","programs":["cy"],"exams":[{"program":"cy","date":"soon"}],"placement":true}',
 ])('acts on nothing it does not know: %s', message => {
   expect(readIntent(message)).toBeNull();
@@ -146,7 +146,7 @@ it.each([
 it('names in the fixtures every signal the engine sends', () => {
   const sent = read('signals.json') as Signal[];
   expect(new Set(sent.map(({ type }) => type))).toEqual(new Set(['haptic', 'drawn', 'leave', 'begun', 'placed', 'ended', 'fault', 'open']));
-  expect(sent.flatMap(signal => signal.type === 'haptic' ? [signal.kind] : [])).toEqual(['choose', 'right', 'wrong']);
+  expect(sent.flatMap(signal => signal.type === 'haptic' ? [signal.kind] : [])).toEqual(['choose', 'right', 'wrong', 'key']);
   expect(sent.flatMap(signal => signal.type === 'fault' ? [signal.kind] : [])).toEqual(['open', 'start', 'save']);
 });
 

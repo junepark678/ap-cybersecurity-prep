@@ -90,7 +90,8 @@
    },
    "trap": null,
    "clock": null,
-   "strikeout": false
+   "strikeout": false,
+   "layers": 0
   },
   "summary": {
    "answers": 3,

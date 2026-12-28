@@ -38,6 +38,10 @@ describe('a line of text and its tree', () => {
   it.each(texts)('keeps what %s means', text => { expect(meaning(again(text))).toEqual(meaning(text)); });
   it.each(texts)('reads its own line of %s the same way', text => { expect(read(again(text)).row).toEqual(read(again(again(text))).row); });
 
+  it.each(['ans(0.3333333333333333)*3', '2ans(1.5e+20)', 'x ans(-1.5)^2', 'ans(0.1)/ans(0.2)', 'x^ans(-2)', 'log_ans(2)(8)'])('keeps the result of another row in %s', text => {
+    expect(meaning(again(text))).toEqual(meaning(text));
+    expect(read(again(text)).row).toEqual(read(text).row);
+  });
   it.each([
     'a = 1', 'y = a x^2 + b x + c', 'f(x) = x^2', 'x2', 'ab', 'x_1 + x_max', 'log_2(x)', 'a_1 x', '2 e+3', '2e+3', '2e-3x', '1/2 x', '-x/2', 'a/b/c', 'a*b/c',
     '2^3!', '(2^3)!', '3!^2', '(1/2)^3', '(x^2)^3', '-2^2', '2^-1', 'x^-y^2', 'e^(2x)(3)', '2(1/3)', 'sqrt(x)^2/3', 'nthroot(8,3)', '(x+1)(x-1)/(2(x+3))',

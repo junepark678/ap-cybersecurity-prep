@@ -1,8 +1,9 @@
 // Striking a choice out in the Trainer (#714), as the exam does: a choice the learner has ruled out gets a line
 // through it and fades, and stays there to read. What is struck is the learner's own note on the open question: it is
-// written to no record and goes nowhere, and lasts as long as the app does. The desktop has the exam's buttons and
+// written to no record and goes nowhere, and is kept on this device with the question (`notes.ts`). The desktop has the exam's buttons and
 // keys for it (`Answer.tsx`), the phone a swipe across the choice and the same buttons (`shell/phone/strike.ts`).
 import { useEffect, useState } from 'preact/hooks';
+import { notes } from './notes';
 
 /** Kept on this device, as its other notes are: whether each choice shows its button. */
 const MODE = 'apcy:trainer-strikeout';
@@ -69,18 +70,12 @@ export function useStrikeKeys(): string | null {
   return question;
 }
 
-/** What is struck in the questions that were last on the page: one stays open under a sheet, or under another set. */
-const KEPT = 8;
-const open = new Map<string, readonly string[]>();
+/** What is struck in the questions that were last on the page: one stays open under a sheet, or under another set. It is one of the notes on a question (`notes.ts`). */
 const NONE: readonly string[] = [];
 
 export const strikes = {
-  of: (question: string): readonly string[] => open.get(question) ?? NONE,
-  keep(question: string, struck: readonly string[]): void {
-    open.delete(question);
-    if (struck.length) open.set(question, struck);
-    for (const old of open.keys()) { if (open.size <= KEPT) break; open.delete(old); }
-  },
+  of: (question: string): readonly string[] => notes.of(question).struck ?? NONE,
+  keep(question: string, struck: readonly string[]): void { notes.keep(question, { struck }); },
 };
 
 /** The answer that is chosen and the choices that are struck. */

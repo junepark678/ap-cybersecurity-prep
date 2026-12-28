@@ -1,5 +1,6 @@
 import { calculatorFieldText as own } from '../../text/calculator-field';
 import { fillMath, mathFunctions, mathSpeech, mathWords } from '../../text/math';
+import { keptShown, keptValue } from '../kept';
 import { isCall, NO_NAMES, type Names } from '../names';
 import { INVERSE, isFunction, letterOf, nameOf, SIGN_NAMES, tokens, type Atom, type Box, type Row, type Token } from './tree';
 
@@ -12,7 +13,13 @@ const functionName = (name: string): string => {
   const inverse = INVERSES.get(name);
   return inverse ? fillMath(own.inverse, { name: mathFunctions[inverse]! }) : mathFunctions[name] ?? name;
 };
-const wordName = (name: string): string => (SIGN_NAMES[name] ? mathWords[SIGN_NAMES[name]]! : functionName(name));
+/** The result of another row: its digits, and its power of ten. */
+const result = (value: number): string => {
+  const { digits, exponent } = keptShown(value);
+  const said = digits.startsWith('−') ? `${sign('-')} ${digits.slice(1)}` : digits;
+  return exponent === null ? said : fillMath(mathSpeech.power, { base: `${said} ${sign('*')} 10`, sup: String(exponent).replace('-', `${sign('-')} `) });
+};
+const wordName = (name: string): string => (keptValue(name) !== null ? result(keptValue(name)!) : SIGN_NAMES[name] ? mathWords[SIGN_NAMES[name]]! : functionName(name));
 /** One number or name needs no word that says where it ends. */
 const simple = (row: Row): boolean => tokens(row).length === 1 && row.every(atom => atom.t === 'char' || atom.t === 'word');
 

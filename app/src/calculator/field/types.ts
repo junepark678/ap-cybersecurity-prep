@@ -66,4 +66,6 @@ export interface MathFieldHandle {
    * Letters and names pressed one after the other multiply: `x` then `pi` is x times π, and never the name `xpi`.
    */
   press(key: FieldCommand | (string & {})): void;
+  /** Text put in at the caret, as one that is pasted: a formula of the question. */
+  insert(text: string): void;
 }

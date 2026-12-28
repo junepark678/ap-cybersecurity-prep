@@ -1,8 +1,9 @@
 import { ENDLESS, isEndless } from '../functions';
+import { KEPT } from '../kept';
 import { isCall, nameLength, NO_NAMES, rowNames, type Names } from '../names';
 import { box, char, chars, factorStart, isFunction, isWord, stands, STRUCTURES, word, WORDY, type Atom, type Box, type Row, type Spans } from './tree';
 
-interface Piece { readonly kind: 'number' | 'name' | 'sign'; readonly text: string; readonly start: number; readonly end: number; readonly apart: boolean }
+interface Piece { readonly kind: 'number' | 'name' | 'kept' | 'sign'; readonly text: string; readonly start: number; readonly end: number; readonly apart: boolean }
 
 const PIECE = /(\s+)|((?:\d+\.?\d*|\.\d+)(?:[eE][+-]?\d+)?)|([A-Za-z_][A-Za-z0-9_]*)|(<=|>=|[^])/uy;
 
@@ -10,7 +11,13 @@ function split(text: string, names: Names): Piece[] {
   const list: Piece[] = [];
   let apart = false;
   for (let start = 0; start < text.length;) {
-    PIECE.lastIndex = start;
+    KEPT.lastIndex = PIECE.lastIndex = start;
+    const kept = KEPT.exec(text)?.[0];
+    if (kept) {
+      list.push({ kind: 'kept', text: kept, start, end: start += kept.length, apart });
+      apart = false;
+      continue;
+    }
     const match = PIECE.exec(text)!;
     if (match[3] === 'log10' && text[start + 5] === '(') {
       // As other tools write a logarithm to the base 10.
@@ -65,7 +72,7 @@ export function read(text: string, names: Names = NO_NAMES, byHand = false): { r
       const start = pieces[at]!.start;
       at += 1;
       const first = pieces[at];
-      const base = first?.kind === 'number' || first?.kind === 'name' || next('(') ? bare(one(), here()) : slot([], here());
+      const base = first?.kind === 'number' || first?.kind === 'name' || first?.kind === 'kept' || next('(') ? bare(one(), here()) : slot([], here());
       return [mark(word('log'), piece.start, piece.end), mark(box('sub', [base]), start, pieces[at - 1]!.end), ...argument()];
     }
     if (piece.text === CUBE_ROOT) {
@@ -181,6 +188,7 @@ export function read(text: string, names: Names = NO_NAMES, byHand = false): { r
   function one(): Atom[] {
     const piece = pieces[at]!;
     if (piece.kind === 'number') { at += 1; return letters(piece); }
+    if (piece.kind === 'kept') { at += 1; return [mark(word(piece.text), piece.start, piece.end)]; }
     if (piece.kind === 'name') { at += 1; return name(piece); }
     if (piece.text === '(') return [paren()];
     if (piece.text === '{') return [cases()];

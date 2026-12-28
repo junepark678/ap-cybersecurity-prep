@@ -1,23 +1,11 @@
 import type { ComponentChildren } from 'preact';
 import { useEffect, useRef, useState } from 'preact/hooks';
-import { CalculatorPanel, CalculatorStore, type CalculatorState } from '../calculator/ui';
+import { CalculatorPanel } from '../calculator/ui';
 import { CALCULATOR_KEY, QuestionTool } from '../screens/trainer';
+import { practiceStore } from './practice-store';
 
 type Held = Pick<Storage, 'getItem' | 'setItem'>;
-const KEY = 'apcy:calculator';
-
-/**
- * The calculator of the practice questions (#719): one for every question, graphing. What is typed stays for the next
- * question and after a restart, on this device only: it is in no log, no sync folder and no report.
- */
-export function practiceStore(storage: Held): CalculatorStore {
-  let stored: unknown;
-  try { stored = JSON.parse(storage.getItem(KEY) ?? 'null') ?? undefined; } catch { stored = undefined; }
-  return new CalculatorStore({
-    stored, modes: ['graphing'],
-    onChange(state: CalculatorState) { try { storage.setItem(KEY, JSON.stringify(state)); } catch { /* It then lasts as long as the app is open. */ } }
-  });
-}
+export { practiceStore };
 
 /**
  * Gives the question pages below it the calculator. Closing it puts the focus back where it was. While the focus is in
