@@ -44,6 +44,8 @@ export function Written({ ink }: { ink: Ink }) {
 export interface Pending {
   /** Takes the last stroke back. Says whether there was one. */
   back: () => boolean;
+  /** Brings back the stroke that was taken back last. Says whether there was one. */
+  again: () => boolean;
   /** Puts it on the line now, as a key that follows it needs it there. */
   land: () => void;
 }
@@ -70,6 +72,8 @@ export function InkArea({ caret, onInk, onTap, onScroll, pending }: {
     const box = area.current!;
     let group = box.appendChild(document.createElementNS(SVG, 'g'));
     let strokes: number[][] = [];
+    /** The strokes that delete took back since the last one was drawn. */
+    let gone: { points: number[]; path: Element }[] = [];
     let pen: { pointer: number; points: number[]; path: SVGPolylineElement } | null = null;
     /** Two fingers: the paper is scrolled, and nothing is written. */
     const fingers = new Map<number, number>();
@@ -82,6 +86,7 @@ export function InkArea({ caret, onInk, onTap, onScroll, pending }: {
       if (!strokes.length) return;
       const flying = group, { ink, left, middle } = shrunk(strokes);
       strokes = [];
+      gone = [];
       group = box.appendChild(document.createElementNS(SVG, 'g'));
       const to = asks.current.caret(), from = box.getBoundingClientRect();
       const land = () => { flying.remove(); asks.current.onInk(ink); };
@@ -104,13 +109,22 @@ export function InkArea({ caret, onInk, onTap, onScroll, pending }: {
     pending.current = {
       back() {
         if (!pen && !strokes.length) return false;
-        if (pen) drop(); else { strokes.pop(); group.lastElementChild?.remove(); }
+        if (pen) drop(); else { gone.push({ points: strokes.pop()!, path: group.lastElementChild! }); group.lastElementChild!.remove(); }
+        wait();
+        return true;
+      },
+      again() {
+        const last = gone.pop();
+        if (!last) return false;
+        strokes.push(last.points);
+        group.append(last.path);
         wait();
         return true;
       },
       land() {
         clearTimeout(timer);
         timer = undefined;
+        gone = [];
         if (!strokes.length) return;
         const { ink } = shrunk(strokes);
         strokes = [];
@@ -152,7 +166,7 @@ export function InkArea({ caret, onInk, onTap, onScroll, pending }: {
       for (let k = 2; k < points.length; k += 2) reach = Math.max(reach, Math.hypot(points[k] - points[0], points[k + 1] - points[1]));
       // With nothing else written, a touch that did not move may mean what lies under it.
       if (reach < DOT && !strokes.length && asks.current.onTap(event.clientX, event.clientY)) drop();
-      else { strokes.push(points); pen = null; }
+      else { strokes.push(points); gone = []; pen = null; }
       wait();
     }
     function cancel(event: PointerEvent) {

@@ -172,14 +172,14 @@ html.Phone body { overflow-x: clip; background: none; }
  * Something wider than the page scrolls sideways in its own box, and fades out at the side where it goes on, as a row
  * of the system does: a table, code, a log, a formula. Nothing is cut at a border and so looks whole.
  */
-.Phone :is(.Blocks__scroll, .Math__scroll, .Math__inline, .Flow__label, .PlanFigure__scroll)[data-overflow] { --phone-fade: 28px; box-shadow: none; }
-.Phone :is(.Blocks__scroll, .Math__scroll, .Math__inline, .Flow__label, .PlanFigure__scroll)[data-overflow="end"] {
+.Phone :is(.Blocks__scroll, .Math__scroll, .Math__inline, .Flow__label, .PlanFigure__scroll, .PaperLine)[data-overflow] { --phone-fade: 28px; box-shadow: none; }
+.Phone :is(.Blocks__scroll, .Math__scroll, .Math__inline, .Flow__label, .PlanFigure__scroll, .PaperLine)[data-overflow="end"] {
   -webkit-mask-image: linear-gradient(to left, transparent, #000 var(--phone-fade)); mask-image: linear-gradient(to left, transparent, #000 var(--phone-fade));
 }
-.Phone :is(.Blocks__scroll, .Math__scroll, .Math__inline, .Flow__label, .PlanFigure__scroll)[data-overflow="start"] {
+.Phone :is(.Blocks__scroll, .Math__scroll, .Math__inline, .Flow__label, .PlanFigure__scroll, .PaperLine)[data-overflow="start"] {
   -webkit-mask-image: linear-gradient(to right, transparent, #000 var(--phone-fade)); mask-image: linear-gradient(to right, transparent, #000 var(--phone-fade));
 }
-.Phone :is(.Blocks__scroll, .Math__scroll, .Math__inline, .Flow__label, .PlanFigure__scroll)[data-overflow="start end"] {
+.Phone :is(.Blocks__scroll, .Math__scroll, .Math__inline, .Flow__label, .PlanFigure__scroll, .PaperLine)[data-overflow="start end"] {
   -webkit-mask-image: linear-gradient(to right, transparent, #000 var(--phone-fade), #000 calc(100% - var(--phone-fade)), transparent);
   mask-image: linear-gradient(to right, transparent, #000 var(--phone-fade), #000 calc(100% - var(--phone-fade)), transparent);
 }
@@ -350,6 +350,10 @@ html.Phone body { overflow-x: clip; background: none; }
 .PhoneKey--word .PhoneKey__face { font-size: calc(14px * min(var(--phone-zoom, 1), 1.15) / var(--phone-zoom, 1)); }
 .PhoneKey__face .Icon { width: 22px; height: 22px; }
 .PhoneKey__sign { position: absolute; color: var(--md-on-surface-variant); font: 400 calc(10px * var(--zoom) / var(--phone-zoom, 1))/1 var(--font-ui); pointer-events: none; }
+.PhoneKey__sign .Icon { display: block; width: 12px; height: 12px; margin: 0 auto; }
+.PhoneKey__pop .Icon { width: 22px; height: 22px; }
+.PhoneKey__sign--idle { opacity: 0.38; }
+.PhoneKey__pop--idle { color: color-mix(in srgb, var(--md-inverse-on-surface, var(--md-surface)) 45%, transparent); }
 /* A sign stands clear of the letter, by 2px and more at every text size: a tall letter under a sign alone stands a little lower. */
 .PhoneKey__sign--up { top: 2px; left: 0; right: 0; text-align: center; }
 .PhoneKey__sign--down { bottom: 2px; left: 0; right: 0; text-align: center; }

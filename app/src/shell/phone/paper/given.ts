@@ -96,6 +96,8 @@ export interface Block { readonly type: string; readonly text?: unknown; readonl
 const wordsOf = (text: unknown): string | null => typeof text === 'string' ? text
   : Array.isArray(text) ? text.map((run: string | { em?: string; code?: string }) => typeof run === 'string' ? run : run.em ?? run.code ?? '').join('') : null;
 
+/** Blocks that show a drawing. */
+const FIGURES = new Set(['figure', 'diagram']);
 const NUMBER = /\d[\d,]*(?:\.\d+)?|\.\d+/g;
 
 /** A number that a chip saves keys for: two digits and more. One digit is a key away already. */
@@ -145,11 +147,14 @@ export function givens(stem: readonly Block[], onKeys: ReadonlySet<string>): Giv
     for (const formula of formulas) signsOf(formula.node, letters, numbers);
     // The numbers of the words too: a word problem gives most of its numbers there.
     for (const found of text.matchAll(NUMBER)) numbers.add(digitsOf(found[0].replace(/[,.]+$/, '')).join(''));
-    const first: Given[] = [];
+    const first: Given[] = [], points: Given[] = [];
+    // The points of a figure are named more often than they are written: its numbers come before them.
+    const drawn = stem.some(({ type }) => FIGURES.has(type));
     for (const letter of letters) {
-      if (!onKeys.has(letter)) first.push({ kind: 'formula', node: letter === PRIME ? { t: 'mo', text: PRIME, role: 'ord' } : { t: 'mi', text: letter }, line: [letter], tex: letter });
+      if (!onKeys.has(letter)) (drawn && /^[A-Z]$/.test(letter) ? points : first).push({ kind: 'formula', node: letter === PRIME ? { t: 'mo', text: PRIME, role: 'ord' } : { t: 'mi', text: letter }, line: [letter], tex: letter });
     }
     for (const number of [...numbers].filter(number => number.length > 1).slice(0, NUMBERS)) first.push({ kind: 'number', text: number, line: [...number] });
+    first.push(...points);
     // A formula that is one letter or one number stands at the beginning already, or on a key.
     const alone = (node: MathNode): boolean => (node.t === 'mi' && [...node.text].length === 1) || node.t === 'mn';
     return [...first, ...formulas.filter(formula => !alone(formula.node))];

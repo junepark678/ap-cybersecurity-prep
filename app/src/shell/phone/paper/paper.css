@@ -23,6 +23,11 @@ html.Phone--paper { overflow: hidden; }
 .Paper__asked--away { visibility: hidden; opacity: 0; transition: none; }
 .Paper__asked .Blocks { --type-reading: 16px; --line-stem: 24px; font-family: var(--font-ui); }
 .Paper__asked .Math:active { border-radius: 6px; background: var(--md-secondary-container); }
+/* Its drawing alone, small, while there is no room for the words. */
+.Paper__asked--drawing { pointer-events: none; }
+.Paper__asked--drawing :is(.Blocks > :not(:has(.PlanFigure, .Figure), .PlanFigure, .Figure), figcaption, .PlanFigure__description) { display: none; }
+.Paper__asked--drawing :is(.PlanFigure, .Figure) { margin: 0; }
+.Paper__asked--drawing :is(.PlanFigure__image, .Figure__image) { width: auto; max-width: 100%; height: var(--paper-drawing); object-fit: contain; object-position: left; }
 html.Phone--beside .Paper__asked { display: none; }
 .Paper__sheet {
   flex: 1 1 0; min-height: 0; display: flex; flex-direction: column; overflow: hidden auto; overscroll-behavior: contain;
@@ -38,6 +43,9 @@ html.Phone--beside .Paper__asked { display: none; }
   color: var(--md-on-surface-variant); font-size: calc(var(--paper-size) / var(--phone-zoom, 1)); white-space: nowrap;
 }
 .PaperLine::-webkit-scrollbar { display: none; }
+/* A line that runs on past the screen is drawn sideways, and fades at the side where it goes on (`phone.css`). */
+.PaperLine { touch-action: pan-x pan-y; overscroll-behavior-x: contain; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+.PaperLine__mend { position: absolute; left: 0; bottom: 0; width: 1px; height: 1px; margin: 0; padding: 0; border: 0; overflow: hidden; clip-path: inset(50%); pointer-events: none; }
 .PaperLine--live { --paper-size: calc(24px * var(--zoom)); min-height: calc(46px * var(--zoom)); color: var(--md-on-surface); }
 .PaperPiece {
   flex: none; display: inline-flex; align-items: center; min-height: calc(26px * var(--zoom)); margin: 0; padding: 0 1px; border: 0; border-radius: 6px;
@@ -84,8 +92,10 @@ button.PaperPiece:active { background: var(--md-surface-container-highest); colo
   background: var(--md-surface-container-high); color: var(--md-on-surface); font: 400 calc(15px * min(var(--phone-zoom, 1), 1.3) / var(--phone-zoom, 1))/20px var(--font-ui);
 }
 .PaperGiven__chip:active { background: var(--md-secondary-container); }
-/* One that the keys cannot write is read, and not tapped. */
-.PaperGiven__chip--shown { background: none; padding: 0 4px; }
+/* One that the keys cannot write is read, and not tapped. Neither is one that the calculator cannot read, while it is there. */
+.PaperGiven__chip[aria-disabled="true"]:active { background: var(--md-surface-container-high); }
+.Paper--calc .PaperGiven__chip[aria-disabled="true"] { opacity: 0.38; }
+.PaperGiven__chip--shown, .PaperGiven__chip--shown[aria-disabled="true"]:active { background: none; padding: 0 4px; }
 /* More of a held key's kind, in the line's place: one letter or sign each, wide enough for a thumb. */
 .PaperGiven--more { gap: 4px; padding-left: var(--phone-inset-left, 0px); }
 /* The signs of `=` stand at its side of the line. */

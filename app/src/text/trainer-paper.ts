@@ -22,6 +22,8 @@ export const paperText = {
   keys: 'Keys',
 
   back: 'Delete',
+  undo: 'Undo',
+  mend: 'Edit line {n}',
   enter: 'New line',
   sameAbove: 'Same as the line above',
   write: 'Write with a finger',
@@ -61,6 +63,10 @@ export const paperText = {
   letters: 'Letters',
   signs: 'More signs',
   functions: 'Functions',
+  limit: 'Limit',
+  unequal: 'Not equal to',
+  about: 'About equal to',
+  index: 'Subscript',
   capitals: 'Capital letters',
 
   lastAnswer: 'The answer of the row above',

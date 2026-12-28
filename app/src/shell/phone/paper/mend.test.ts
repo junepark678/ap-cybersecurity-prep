@@ -74,7 +74,11 @@ describe('a caret in a line', () => {
     // Parentheses that somebody typed say it already.
     expect(told(settle(from('( x + 1 ) / 2').line, 4))).toBe('( x + 1 | ) / [ 2 ]');
     // What was tapped says which side of a slot's edge is meant.
-    expect(told(settle(from('2 r d r / d t').line, 2, [1, 2]))).toBe('2 r | d r / d t');
+    expect(told(settle(from('2 r d r / d t').line, 2, [1, 2]))).toBe('2 r | [ d r ] / [ d t ]');
+    expect(told(settle(from('1 / 2 + 1').line, 3, [3, 4]))).toBe('[ 1 ] / [ 2 ] | + 1');
+    expect(told(settle(from('x ^ 2 + 1').line, 3, [3, 4]))).toBe('x ^ 2 › | + 1');
+    expect(told(settle(from('1 / 2').line, 0, null))).toBe('| [ 1 ] / [ 2 ]');
+    expect(told(settle(from('1 /').line, 2))).toBe('[ 1 ] / [ | ]');
     expect(told(settle(from('2 r d r / d t').line, 2, [2, 3]))).toBe('2 r [ | d r ] / [ d t ]');
     // Between two things of the line itself nothing is needed.
     expect(told(settle(from('x + 1').line, 2))).toBe('x + | 1');
@@ -100,6 +104,9 @@ describe('a caret in a line', () => {
   it('is at the end again by a tap behind the line, out of what is raised there', () => {
     expect(told(leave(from('x ^ 2').line))).toBe('x ^ 2 ›');
     expect(told(leave(from('√ 2 x').line))).toBe('√ 2 x ›');
+    expect(told(leave(from('1 / 2').line))).toBe('[ 1 ] / [ 2 ]');
+    expect(shown(press(leave(from('1 / 2').line), '3').line)).toBe('1/2 3');
+    expect(told(leave(from('1 / √ 2').line))).toBe('[ 1 ] / [ √ 2 › ]');
     expect(told(leave(from('3 e ^').line))).toBe('3 e');
     expect(told(leave(from('x ^').line))).toBe('x ^');
     expect(told(leave(from('x + 1').line))).toBe('x + 1');

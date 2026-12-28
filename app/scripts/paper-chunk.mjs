@@ -15,6 +15,7 @@ export const SHARED_SOURCES = {
   'text/trainer': { file: 'src/text/trainer', names: ['fill', 'trainerText'] },
   'text/trainer-paper': { file: 'src/text/trainer-paper', names: ['paperText'] },
   'text/trainer-set': { file: 'src/text/trainer-set', names: ['setText'] },
+  'shell/phone/finish': { file: 'src/shell/phone/finish', names: ['hiddenSides', 'useFinish'] },
   'shell/phone/Keys': { file: 'src/shell/phone/Keys', names: ['Keys', 'useTextZoom'] },
   'shell/phone/swipe': { file: 'src/shell/phone/swipe', names: ['EDGE', 'still'] },
 };

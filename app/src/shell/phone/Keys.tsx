@@ -7,7 +7,7 @@ import { useEffect, useLayoutEffect, useRef, useState } from 'preact/hooks';
 import { Icon, type IconName } from '../../components';
 
 export type Way = 'up' | 'down' | 'left' | 'right';
-export interface Flick<Act> { face: string; name: string; act: Act }
+export interface Flick<Act> { face: string | { icon: IconName }; name: string; act: Act; /** Nothing to do now. */ idle?: boolean }
 export interface Key<Act> extends Partial<Record<Way, Flick<Act>>> {
   id: string;
   face: string | { icon: IconName };
@@ -29,8 +29,8 @@ export interface Key<Act> extends Partial<Record<Way, Flick<Act>>> {
   gap?: boolean;
 }
 
-/** How far a finger moves before it is a flick, and how long it rests before the signs around the key show. */
-const FLICK_PX = 14, HOLD_MS = 350;
+/** How far a finger moves before it is a flick, how long it rests before the signs around the key show, and how long before what the key holds does: a slow tap is still a tap. */
+const FLICK_PX = 14, SIGNS_MS = 350, HOLD_MS = 450;
 const REPEAT_MS = 420, EVERY_MS = 70;
 const WAYS: readonly Way[] = ['up', 'left', 'right', 'down'];
 
@@ -136,7 +136,7 @@ export function Keys<Act>({ keys, columns, label, class: look = '', onAct, onTic
     press.taken = true;
     clearTimeout(press.timer);
     const flick = press.way ? press.key[press.way] : undefined;
-    if ((press.way && !flick) || (press.held && !press.way)) return;
+    if ((press.way && !flick) || flick?.idle || (press.held && !press.way)) return;
     tick.current?.();
     act.current((flick ?? press.key).act);
   };
@@ -166,25 +166,31 @@ export function Keys<Act>({ keys, columns, label, class: look = '', onAct, onTic
     box.classList.add('PhoneKey--down');
     try { box.setPointerCapture(event.pointerId); } catch { /* A pointer that is already gone. */ }
     if (key.repeat) {
-      tick.current?.();
-      act.current(key.act);
-      press.taken = true;
       const again = () => { act.current(key.act, true); press.timer = setTimeout(again, EVERY_MS); };
-      press.timer = setTimeout(again, REPEAT_MS);
+      if (WAYS.some(way => key[way])) {
+        // With a sign around it, it is taken as the others are, and again and again once the finger has rested on it.
+        open.current = press;
+        press.timer = setTimeout(() => { if (press.way) return; take(press); press.timer = setTimeout(again, EVERY_MS); }, REPEAT_MS);
+      } else { take(press); press.timer = setTimeout(again, REPEAT_MS); }
     } else if (key.hold || WAYS.some(way => key[way])) {
       open.current = press;
       press.timer = setTimeout(() => {
         if (open.current !== press || press.way) return;
         setPop({ id: key.id, way: 'all' });
-        if (key.hold && hold.current) { press.held = true; tick.current?.(); hold.current(key.id); }
-      }, HOLD_MS);
+        if (key.hold) press.timer = setTimeout(() => {
+          if (open.current !== press || press.way || !hold.current) return;
+          press.held = true; tick.current?.(); hold.current(key.id);
+        }, HOLD_MS - SIGNS_MS);
+      }, SIGNS_MS);
     } else take(press);
   }
   function onPointerMove(event: PointerEvent) {
     const press = down.current.get(event.pointerId);
     if (!press || press.taken) return;
     const dx = event.clientX - press.x, dy = event.clientY - press.y;
-    const way: Way | null = Math.hypot(dx, dy) < FLICK_PX ? null : Math.abs(dx) > Math.abs(dy) ? dx < 0 ? 'left' : 'right' : dy < 0 ? 'up' : 'down';
+    const moved: Way | null = Math.hypot(dx, dy) < FLICK_PX ? null : Math.abs(dx) > Math.abs(dy) ? dx < 0 ? 'left' : 'right' : dy < 0 ? 'up' : 'down';
+    // Delete is meant wherever the finger slips to, but for its own sign.
+    const way = press.key.repeat && moved && !press.key[moved] ? null : moved;
     if (way === press.way) return;
     press.way = way;
     setPop(way && press.key[way] ? { id: press.key.id, way } : null);
@@ -202,7 +208,8 @@ export function Keys<Act>({ keys, columns, label, class: look = '', onAct, onTic
     if (!key || key.idle) return;
     if ((event.target as Element).closest('[data-hold]')) { hold.current?.(key.id); return; }
     const way = (event.target as Element).closest<HTMLElement>('[data-way]')?.dataset.way as Way | undefined;
-    act.current((way ? key[way]! : key).act);
+    const meant = way ? key[way]! : key;
+    if (!meant.idle) act.current(meant.act);
   }
 
   return <div ref={root} class={`PhoneKeys ${look}`} role="group" aria-label={label} style={{ '--phone-keys': columns }}
@@ -214,12 +221,12 @@ export function Keys<Act>({ keys, columns, label, class: look = '', onAct, onTic
       return <div key={key.id} class={`PhoneKey${key.tone ? ` PhoneKey--${key.tone}` : ''}${key.small ? ' PhoneKey--word' : ''}${key.idle ? ' PhoneKey--idle' : ''}${key.up && !key.down ? ' PhoneKey--low' : ''}`} data-key={key.id}
         style={key.span ? { gridColumn: `span ${key.span}` } : undefined}>
         <button type="button" class="PhoneKey__face" tabIndex={-1} aria-label={key.name} aria-disabled={key.idle || undefined}>{face(key.face)}</button>
-        {WAYS.map(way => key[way] ? <span key={way} class={`PhoneKey__sign PhoneKey__sign--${way}`} aria-hidden="true">{key[way].face}</span> : null)}
+        {WAYS.map(way => key[way] ? <span key={way} class={`PhoneKey__sign PhoneKey__sign--${way}${key[way].idle ? ' PhoneKey__sign--idle' : ''}`} aria-hidden="true">{face(key[way].face)}</span> : null)}
         {/* The signs around it, for a screen reader, which makes no flick. */}
-        {WAYS.map(way => key[way] ? <button key={way} type="button" class="PhoneKey__more" tabIndex={-1} data-way={way} aria-label={key[way].name} /> : null)}
+        {WAYS.map(way => key[way] ? <button key={way} type="button" class="PhoneKey__more" tabIndex={-1} data-way={way} aria-label={key[way].name} aria-disabled={key[way].idle || undefined} /> : null)}
         {key.hold ? <button type="button" class="PhoneKey__more" tabIndex={-1} data-hold="" aria-label={key.hold} /> : null}
-        {shown === 'all' ? <span class="PhoneKey__around" aria-hidden="true">{WAYS.map(way => key[way] ? <span key={way} class={`PhoneKey__pop PhoneKey__pop--${way}`}>{key[way].face}</span> : null)}</span>
-          : shown ? <span class="PhoneKey__pop PhoneKey__pop--taken" aria-hidden="true">{key[shown]!.face}</span> : null}
+        {shown === 'all' ? <span class="PhoneKey__around" aria-hidden="true">{WAYS.map(way => key[way] ? <span key={way} class={`PhoneKey__pop PhoneKey__pop--${way}${key[way].idle ? ' PhoneKey__pop--idle' : ''}`}>{face(key[way].face)}</span> : null)}</span>
+          : shown ? <span class={`PhoneKey__pop PhoneKey__pop--taken${key[shown]!.idle ? ' PhoneKey__pop--idle' : ''}`} aria-hidden="true">{face(key[shown]!.face)}</span> : null}
       </div>;
     })}
   </div>;

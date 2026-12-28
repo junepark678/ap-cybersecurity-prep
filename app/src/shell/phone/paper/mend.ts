@@ -12,8 +12,8 @@ const at = (line: Line, caret: number): Place => ({ line, caret: caret >= line.l
 /** Something that a slash, a root or a raised place would take, if nothing kept it apart. */
 const slips = (token: Token | undefined): boolean => token !== undefined && !isInk(token) && !isOperator(token) && ![OUT, SHUT, APART, UP, DOWN, OVER, ')', ']', '}'].includes(token);
 /** The innermost slot that holds these tokens, or the caret. */
-const around = (line: Line, [from, to]: Origin, only: (slot: Slot) => boolean = () => true): Slot | undefined =>
-  read(line).slots.filter(slot => only(slot) && slot.from <= from && to <= slot.to).sort((a, b) => (a.to - a.from) - (b.to - b.from) || b.from - a.from)[0];
+const around = (slots: readonly Slot[], [from, to]: Origin, only: (slot: Slot) => boolean = () => true): Slot | undefined =>
+  slots.filter(slot => only(slot) && slot.from <= from && to <= slot.to).sort((a, b) => (a.to - a.from) - (b.to - b.from) || b.from - a.from)[0];
 
 /** A change that is made at the caret as it would be at the end of a line. */
 export function change(place: Place, how: (before: Line) => Line): Place {
@@ -46,7 +46,7 @@ export function raisingAt({ line, caret }: Place): ReturnType<typeof raising> {
   const way = raising(line.slice(0, caret));
   if (way !== 'none') return way;
   // At the beginning of what is raised there.
-  const slot = around(line, [caret, caret], scripts);
+  const slot = around(read(line).slots, [caret, caret], scripts);
   return slot && slot.from < slot.to && slot.from === caret ? 'leave' : way;
 }
 
@@ -59,7 +59,7 @@ export function raiseAt(place: Place): Place {
   const mark = way === 'raise' ? UP : way === 'bounds' ? DOWN : null;
   if (mark) return line[caret] === mark ? at(line, caret + (line[caret + 1] === OPEN ? 2 : 1)) : change(place, raise);
   if (ended(before) !== before) return change(place, raise);
-  const slot = around(line, [caret, caret], scripts);
+  const slot = around(read(line).slots, [caret, caret], scripts);
   if (!slot) return place;
   const whole = slot.ended ? line : [...line.slice(0, slot.to), OUT, ...line.slice(slot.to)];
   const next = slot.to + 1;
@@ -124,41 +124,55 @@ export function backAt(place: Place): Place | null {
   return at(next.line, next.caret ?? next.line.length);
 }
 
+/** An end that a slot is given. `holds`: the caret is in that slot. */
+interface Border { readonly at: number; readonly token: Token; readonly holds: boolean }
+
 /**
  * The caret at `offset`, put there by a tap on something in the line. The slot it is in is given its ends, so that what
  * is written there next stays there: `x + 1` over a line needs no parentheses that anybody typed. `on` is what was tapped:
- * before a fraction and at the beginning of its top the caret is between the same two tokens.
+ * before a fraction and at the beginning of its top the caret is between the same two tokens. Null is beside all of it.
  */
-export function settle(line: Line, offset: number, on: Origin = [offset, offset]): Place {
-  const slot = around(line, on);
-  if (!slot) return at(line, offset);
-  const { slots } = read(line);
-  const insert: { at: number; token: Token; opens: boolean }[] = [], cut: number[] = [];
-  const enclose = ({ from, to, grouped }: Slot): void => { if (!grouped) insert.push({ at: from, token: OPEN, opens: true }, { at: to, token: SHUT, opens: false }); };
-  if (slot.kind === 'top' || slot.kind === 'low') {
-    const over = slot.kind === 'top' ? slot.to : slot.from - 1;
-    for (const part of slots) if ((part.kind === 'top' && part.to === over) || (part.kind === 'low' && part.from === over + 1)) enclose(part);
-  } else if (slot.kind === 'under') {
+export function settle(line: Line, offset: number, on: Origin | null = [offset, offset]): Place {
+  const { slots } = read(line), slot = on ? around(slots, on) : undefined;
+  const borders: Border[] = [], cut: number[] = [], done = new Set<Slot>();
+  const enclose = (part: Slot): void => {
+    if (part.grouped || done.has(part) || (part !== slot && part.from === part.to)) return;
+    done.add(part);
+    borders.push({ at: part.from, token: OPEN, holds: part === slot }, { at: part.to, token: SHUT, holds: part === slot });
+  };
+  /** Over the line of a fraction and under it. */
+  const fraction = (over: number): void => { for (const part of slots) if ((part.kind === 'top' && part.to === over) || (part.kind === 'low' && part.from === over + 1)) enclose(part); };
+  if (slot?.kind === 'top' || slot?.kind === 'low') fraction(slot.kind === 'top' ? slot.to : slot.from - 1);
+  else if (slot?.kind === 'under') {
     enclose(slot);
     if (slot.ended && !slot.grouped) cut.push(slot.to);
-  } else {
+  } else if (slot) {
     if (!slot.bound) enclose(slot);
-    if (!slot.ended) insert.push({ at: slot.to, token: OUT, opens: false });
+    if (!slot.ended) borders.push({ at: slot.to, token: OUT, holds: true });
+  }
+  // What ends right before the caret, or begins right behind it, is given its end as well: what is written there stands beside it.
+  for (const near of slots) {
+    if ((on && near.from <= on[0] && on[1] <= near.to) || (slot && !(slot.from <= near.from && near.to <= slot.to))) continue;
+    if (near.kind === 'top') { if (near.from === offset) fraction(near.to); }
+    else if (near.to !== offset || near.from === near.to) continue;
+    else if (near.kind === 'low') fraction(near.from - 1);
+    else if (!near.ended && !(near.kind === 'under' && near.grouped)) borders.push({ at: near.to, token: OUT, holds: false });
   }
   const made: Token[] = [];
   let caret = 0;
   for (let k = 0; k <= line.length; k += 1) {
-    const here = insert.filter(mark => mark.at === k), opens = here.filter(mark => mark.opens);
-    // Behind what begins a slot here, and before what ends one.
-    if (k === offset) caret = made.length + (opens.length ? here.length : 0);
-    made.push(...here.filter(mark => !mark.opens).map(({ token }) => token), ...opens.map(({ token }) => token));
+    const here = (opens: boolean, holds: boolean): Token[] => borders.filter(mark => mark.at === k && (mark.token === OPEN) === opens && mark.holds === holds).map(({ token }) => token);
+    // What stands before the caret ends, and the caret is in its own slot; what ends that slot and what begins next is behind it.
+    made.push(...here(false, false), ...here(true, true));
+    if (k === offset) caret = made.length;
+    made.push(...here(false, true), ...here(true, false));
     if (k < line.length && !cut.includes(k)) made.push(line[k]);
   }
   return at(made, caret);
 }
 
-/** The end of the line, by a tap behind it: what is raised or under a root there is left. */
+/** The end of the line, by a tap behind it: what is raised or under a root or a fraction's line there is left. */
 export function leave(line: Line): Place {
-  const plain = ended(line), { inside } = read(plain);
-  return { line: inside.length && !inside.some(({ empty }) => empty) ? [...plain, ...inside.map(() => OUT)] : plain, caret: null };
+  const plain = ended(line);
+  return read(plain).inside.some(({ empty }) => empty) ? { line: plain, caret: null } : settle(plain, plain.length, null);
 }

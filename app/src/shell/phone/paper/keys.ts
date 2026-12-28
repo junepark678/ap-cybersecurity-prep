@@ -2,18 +2,23 @@
 // writes one of the small signs around it. They only write: nothing here computes.
 import { paperText } from '../../../text/trainer-paper';
 import type { Flick, Key } from '../Keys';
-import { OUT, OVER, ROOT, UP, DOWN } from './line';
+import type { MathNode } from '../../../content/math';
+import { DOWN, OUT, OVER, ROOT, UP } from './line';
+import type { More } from './Strip';
 
 /** What a key of the paper does. */
 export type Stroke =
   | { put: readonly string[] }
   /** `x²` after something: its exponent and out of it again. */
   | { power: string }
-  | { do: 'raise' | 'bracket' | 'back' | 'enter' | 'same' | 'ink' };
+  | { do: 'raise' | 'bracket' | 'back' | 'undo' | 'enter' | 'same' | 'ink' };
 
 const put = (...tokens: string[]): Stroke => ({ put: tokens });
 const sign = (face: string, name: string, act: Stroke = put(face)): Flick<Stroke> => ({ face, name, act });
 const digit = (n: string, extra: Partial<Key<Stroke>> = {}): Key<Stroke> => ({ id: n, face: n, name: n, act: put(n), tone: 'digit', ...extra });
+
+/** Delete, and what brings back what it took. */
+const BACK: Key<Stroke> = { id: 'back', face: { icon: 'backspace' }, name: paperText.back, act: { do: 'back' }, repeat: true, tone: 'act', up: { face: { icon: 'undo' }, name: paperText.undo, act: { do: 'undo' } } };
 
 /** The programs whose questions are worked out on paper. */
 export type Program = 'sat-math' | 'bc';
@@ -39,8 +44,8 @@ export function paperKeys(program: Program): readonly Key<Stroke>[] {
   return [
     first,
     digit('7'), digit('8'), digit('9'),
-    { id: 'bracket', face: '( )', name: paperText.parenthesis, act: { do: 'bracket' }, left: sign('(', paperText.opens), right: sign(')', paperText.closes) },
-    { id: 'back', face: { icon: 'backspace' }, name: paperText.back, act: { do: 'back' }, repeat: true, tone: 'act' },
+    { id: 'bracket', face: '( )', name: paperText.parenthesis, act: { do: 'bracket' }, left: sign('(', paperText.opens), right: sign(')', paperText.closes), hold: paperText.functions },
+    BACK,
 
     second,
     digit('4'), digit('5'), digit('6'),
@@ -78,13 +83,29 @@ export function letters(program: Program, capitals: boolean): readonly string[] 
   const all = [...(program === 'bc' ? ['C', 'v'] : []), ...USUAL, ...REST].filter((letter, at, list) => !ON_KEYS[program].has(letter) && list.indexOf(letter) === at);
   return capitals ? [...new Set(all.map(letter => letter === 'θ' ? 'Δ' : /^[a-z]$/.test(letter) ? letter.toUpperCase() : null).filter((letter): letter is string => letter !== null))] : all;
 }
-/** The signs that `=` holds: the ones that are no flick away come first. */
-export const SIGNS: readonly string[] = ['≤', '≥', '≠', '≈', '<', '>'];
+
+const more = (node: MathNode, name: string, ...tokens: string[]): More<Stroke> => ({ id: name, node, name, act: put(...tokens) });
+const named = (name: string, ...after: string[]): More<Stroke> => more({ t: 'fn', name, limits: false }, name, name, ...after);
+const relation = (text: string, name: string): More<Stroke> => more({ t: 'mo', text, role: 'rel' }, name, text);
+/** The letters of a strip. */
+export const letterItems = (program: Program, capitals: boolean): readonly More<Stroke>[] => letters(program, capitals).map(text => more({ t: 'mi', text }, text, text));
+/** The functions that `( )` holds: each waits for its parenthesis there. Calculus begins with the limit, whose arrow stands under it. */
+const FUNCTIONS: Readonly<Record<Program, readonly More<Stroke>[]>> = {
+  bc: [named('sin'), named('cos'), named('tan'), more({ t: 'fn', name: 'lim', limits: false }, paperText.limit, 'lim', DOWN), named('sec'), named('csc'), named('cot'), named('arcsin'), named('arctan'), named('log')],
+  'sat-math': [named('sin'), named('cos'), named('tan')],
+};
+export const functionItems = (program: Program): readonly More<Stroke>[] => FUNCTIONS[program];
+/** The signs that `=` holds: the ones that are no flick away come first. Calculus has a bar and a letter's index with them. */
+export const signItems = (program: Program): readonly More<Stroke>[] => [
+  relation('≤', paperText.atMost), relation('≥', paperText.atLeast), relation('≠', paperText.unequal), relation('≈', paperText.about),
+  ...(program === 'bc' ? [more({ t: 'mo', text: '|', role: 'ord' }, paperText.bar, '|'), more({ t: 'scripts', base: { t: 'mi', text: '□' }, sub: { t: 'mi', text: 'n' } }, paperText.index, DOWN)] : []),
+  relation('<', paperText.less), relation('>', paperText.greater),
+];
 
 /** While a finger writes: back to the keys, and the two that a line needs. They stand where they stand among the keys. */
 export const INK_KEYS: readonly Key<Stroke>[] = [
   { id: 'ink', face: '123', name: paperText.typing, act: { do: 'ink' }, tone: 'act' },
   { id: 'gap', face: '', name: '', act: { do: 'ink' }, gap: true, span: 3 },
-  { id: 'back', face: { icon: 'backspace' }, name: paperText.back, act: { do: 'back' }, repeat: true, tone: 'act' },
+  BACK,
   { id: 'enter', face: { icon: 'return' }, name: paperText.enter, act: { do: 'enter' }, tone: 'act' },
 ];

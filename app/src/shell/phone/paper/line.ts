@@ -152,7 +152,8 @@ export function read(line: Line): Reading {
     const items: Item[] = [];
     while (at < n) {
       const token = line[at];
-      if (isInk(token)) { items.push({ node: null, ink: token, from: at, to: at += 1, kind: 'ink' }); continue; }
+      // Ink stands on the line itself: what was opened before it goes on behind it, and is closed there by its own sign.
+      if (isInk(token)) { if (stop !== never) break; items.push({ node: null, ink: token, from: at, to: at += 1, kind: 'ink' }); continue; }
       if (stop(token)) break;
       const last = items[items.length - 1];
       if (token === OUT) { if (last) last.to = at + 1; at += 1; continue; }
@@ -188,8 +189,8 @@ export function read(line: Line): Reading {
       }
       if (CLOSERS.has(token) || token === UP || token === DOWN || token === PRIME || POSTFIX.has(token)) {
         // With nothing to close, to raise or to mark: as it stands.
-        const shown = token === UP || token === DOWN ? scripted(gap(at), at, stop) : null;
-        items.push({ node: shown?.node ?? leaf({ t: 'mo', text: token === SHUT ? ')' : token, role: CLOSERS.has(token) ? 'fence' : 'ord' }, at), from: at, to: at = shown?.to ?? at + 1, kind: 'operand' });
+        const shown = token === UP || token === DOWN ? scripted(gap(at), at, stop) : scripted(leaf({ t: 'mo', text: token === SHUT ? ')' : token, role: CLOSERS.has(token) ? 'fence' : 'ord' }, at), at + 1, stop);
+        items.push({ node: shown.node, from: at, to: at = shown.to, kind: 'operand' });
         continue;
       }
       const found = power(at, stop, false);

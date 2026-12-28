@@ -9,6 +9,7 @@ import { linear, mathElement, mathLayout, speak } from '../../../render/math';
 import { fill, trainerText } from '../../../text/trainer';
 import { paperText } from '../../../text/trainer-paper';
 import { setText } from '../../../text/trainer-set';
+import { hiddenSides, useFinish } from '../finish';
 import { Keys, useTextZoom } from '../Keys';
 import { EDGE, still } from '../swipe';
 
@@ -20,6 +21,7 @@ export const SHARED = {
   'text/trainer': { fill, trainerText },
   'text/trainer-paper': { paperText },
   'text/trainer-set': { setText },
+  'shell/phone/finish': { hiddenSides, useFinish },
   'shell/phone/Keys': { Keys, useTextZoom },
   'shell/phone/swipe': { EDGE, still },
 } as const;

@@ -3,7 +3,7 @@ import { parseTex } from '../../../content/math';
 import { linear } from '../../../render/math';
 import { givens, lastFormula, written } from './given';
 import { letters, ON_KEYS, paperKeys } from './keys';
-import { back, bracket, drawn, ended, put, raise, raising, read, repeat, same, type Line } from './line';
+import { back, bracket, drawn, ended, put, raise, raising, read, repeat, same, DOWN, OUT, UP, type Line } from './line';
 
 /** A line as its keys, one character each unless parted by spaces in brackets. */
 const keys = (text: string): string[] => text.split(' ').filter(Boolean);
@@ -17,6 +17,14 @@ describe('a line of the paper', () => {
     expect(shown(keys('( x − 3 ) ^ 2 = 2'))).toBe('(x - 3)^2 = 2');
     expect(shown(keys('x = 3 ± √ 2'))).toBe('x = 3 +- sqrt(2)');
     expect(shown(keys('1 2 . 5 / 4'))).toBe('12.5/4');
+  });
+
+  it('shows ink wherever it was written: behind an open parenthesis, in a bound, in an exponent', () => {
+    const ink = { ink: [[0, 0, 5, 5]] };
+    expect(shown(['f', '(', ink, ')', '+', '1'])).toBe('f ( ink ) + 1');
+    expect(shown(['(', 'x', ink, ')', UP, '2'])).toBe('(x ink )^2');
+    expect(read(['∫', DOWN, ink, OUT, 'x']).pieces.filter(piece => piece.ink)).toHaveLength(1);
+    expect(read(['e', UP, '(', ink]).pieces.filter(piece => piece.ink)).toHaveLength(1);
   });
 
   it('sets what stands before a slash over what follows it', () => {
