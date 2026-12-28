@@ -1,4 +1,4 @@
-import { BUILTINS, CONSTANTS } from '../functions';
+import { BUILTINS, CONSTANTS, ENDLESS, isReservedName } from '../functions';
 import { isCall, nameLength, NO_NAMES, onlyLetter, type Names } from '../names';
 
 /**
@@ -61,11 +61,13 @@ const BY_KIND = new Map(Object.entries(STRUCTURES).map(([name, { kind, order }])
 export const callOf = (kind: BoxKind) => BY_KIND.get(kind);
 
 export const isFunction = (name: string): boolean => BUILTINS.has(name);
-/** Names that are drawn as a word: the functions, π and θ. The constant e stays a letter. */
-export const isWord = (name: string): boolean => name === 'theta' || (name !== 'e' && (BUILTINS.has(name) || CONSTANTS.has(name)));
+/** The names that are drawn as one sign. */
+export const SIGN_NAMES: Readonly<Record<string, string>> = { pi: 'π', theta: 'θ', [ENDLESS]: '∞' };
+/** Names that are drawn as a word: the functions, π, θ and ∞. The constant e stays a letter. */
+export const isWord = (name: string): boolean => SIGN_NAMES[name] !== undefined || (name !== 'e' && (BUILTINS.has(name) || CONSTANTS.has(name)));
 
 /** `sin` with −1 raised is the inverse. */
-export const INVERSE: Readonly<Record<string, string>> = { sin: 'asin', cos: 'acos', tan: 'atan' };
+export const INVERSE: Readonly<Record<string, string>> = { sin: 'asin', cos: 'acos', tan: 'atan', sec: 'asec', csc: 'acsc', cot: 'acot' };
 
 export const RELATION = /^[=<>≤≥]$/;
 export const LETTER = /^[A-Za-z]$/;
@@ -132,7 +134,7 @@ function freeIn(row: Row, names: Names, into: Set<string> = new Set()): Set<stri
       const name = nameOf(row, token) + (last.t === 'sub' ? `_${nameOf(last.slots[0]!, { kind: 'name', from: 0, to: last.slots[0]!.length })}` : '');
       const next = all[index + 1];
       const calls = next && row[next.from]!.t === 'paren' && isCall(name, names);
-      if (!calls && !names.has(name) && !isFunction(name.replace(/_.*/, '')) && !CONSTANTS.has(name)) into.add(name);
+      if (!calls && !names.has(name) && !isReservedName(name.replace(/_.*/, ''))) into.add(name);
     } else if (isBox(atom)) {
       const own = letterOf(atom, names) ?? (atom.t === 'sum' ? letters(atom.slots[0]!) : null);
       const inside = CALCULUS[atom.t] ?? 3;

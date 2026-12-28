@@ -1,4 +1,4 @@
-import { COORDINATES } from '../ast';
+import { COORDINATES, PATH_PARAMETER } from '../ast';
 import { fitRows, type FitResult, type FittedModel } from '../fit/fit';
 import { BUILTINS, CONSTANTS } from '../functions';
 import { drawnRows, type GraphPoints, type GraphRow } from '../graph';
@@ -9,6 +9,7 @@ import { planRowModel, type RowModel } from '../row-model';
 import { namesOf, type Names } from '../names';
 import { finish } from '../scheduler';
 import { isFailure, isValue, type Angle, type Failure, type RowOutput } from '../types';
+import { plainRows } from './plain';
 import { colourOf, type DataTable, type Sheet } from './sheet';
 import type { CalculatorExpression, CalculatorState } from './state';
 
@@ -33,6 +34,12 @@ export interface FitLine {
 /** A letter of a row that has no value: a tap gives it one, and a slider. */
 export interface Offer { readonly name: string }
 
+/** The range a path is drawn over while it has none written: 0 to `to`, a whole turn as the row would write it. */
+export interface PathRange { readonly name: string; readonly to: string }
+
+/** The range as the row takes it after its formula. */
+export const rangeText = (path: PathRange): string => `:0<=${path.name}<=${path.to}`;
+
 export interface Reading {
   /** The rows the engine computes: the typed rows, then the fitted curves as definitions. */
   readonly engine: readonly CalculatorExpression[];
@@ -42,6 +49,8 @@ export interface Reading {
   readonly sliders: ReadonlyMap<string, { readonly row: ParameterRow; readonly spec: ParameterSpec }>;
   /** Rows whose right side is only a number they state: there is no result to show beside it. */
   readonly stated: ReadonlySet<string>;
+  /** Drawn paths without a written range, by row. */
+  readonly paths: ReadonlyMap<string, PathRange>;
   readonly offers: ReadonlyMap<string, readonly Offer[]>;
   readonly fits: ReadonlyMap<string, FitLine>;
   /** Every row as the graph takes it: numbers are not drawn, and a fit comes with its definition. */
@@ -94,7 +103,9 @@ const isNumber = (row: RowModel['rows'][number]): boolean =>
   row.kind === 'expression' && !row.references.some(reference => reference.name === 'x' && !reference.isCall);
 
 export function readRows(state: CalculatorState, sheet: Sheet, angle: Angle, graph: boolean): Reading {
-  const rows = state.expressions;
+  // Without a graph x and y can have a value: the engine then takes them under other letters (`plainRows`).
+  const plain = graph ? null : plainRows(state.expressions, finish(planRowModel(state.expressions, parseRow)));
+  const rows = plain?.rows ?? state.expressions;
   const model = finish(planRowModel(rows, parseRow));
 
   // The fits, each under the first name no row and no earlier fit has.
@@ -127,7 +138,9 @@ export function readRows(state: CalculatorState, sheet: Sheet, angle: Angle, gra
 
   const ranges = readParameters(state.tables);
   const sliders = new Map<string, { row: ParameterRow; spec: ParameterSpec }>();
-  for (const row of parameterRows(engine)) {
+  for (const found of parameterRows(engine)) {
+    // The slider has the letter as it is written.
+    const row = { ...found, name: plain?.letters.get(found.name) ?? found.name };
     sliders.set(row.id, { row, spec: ranges.find(spec => spec.name === row.name) ?? defaultSpec(row.name, row.value) });
   }
 
@@ -150,12 +163,19 @@ export function readRows(state: CalculatorState, sheet: Sheet, angle: Angle, gra
   // A row stays a curve while its dot hides it.
   const drawn = graph ? drawnRows(typed.map(row => ({ ...row, visible: !numbers.has(row.id) })), angle) : new Set<string>();
   const curves = new Set(rows.filter(row => drawn.has(row.id)).map(row => row.id));
+  const paths = new Map<string, PathRange>();
+  for (const row of model.rows) {
+    const parsed = row.parsed;
+    if ((parsed?.kind === 'parametric' || parsed?.kind === 'polar') && !parsed.range && curves.has(row.id)) {
+      paths.set(row.id, { name: PATH_PARAMETER[parsed.kind], to: angle === 'degrees' ? '360' : '2pi' });
+    }
+  }
   const functions = new Set<string>();
   if (graph) for (const fn of compileAll(engine, angle)) if (fn.ok && !fn.region && curves.has(fn.id)) functions.add(fn.id);
 
   return {
-    engine, curves, sliders, stated, offers: offersOf(model, new Set(defined.map(fit => fit.name))), fits, graphRows, graphPoints, functions,
-    names: namesOf(engine.map(row => row.text)),
+    engine, curves, sliders, stated, paths, offers: offersOf(model, new Set(defined.map(fit => fit.name))), fits, graphRows, graphPoints, functions,
+    names: namesOf([...state.expressions, ...engine.slice(rows.length)].map(row => row.text)),
     drawable: graph && (rows.some(row => row.visible && curves.has(row.id)) || graphPoints.some(table => table.visible && table.points.length > 0))
   };
 }

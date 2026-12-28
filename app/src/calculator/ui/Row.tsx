@@ -7,7 +7,7 @@ import type { Names } from '../names';
 import type { RowOutput } from '../types';
 import { Cell, type Typing } from './Cell';
 import { Digits, Result } from './Result';
-import type { Offer, Shown } from './reading';
+import type { Offer, PathRange, Shown } from './reading';
 import { VALUE_ROWS } from './sheet';
 import { Slider } from './Slider';
 import type { CalculatorExpression } from './state';
@@ -36,6 +36,8 @@ export interface RowHandlers {
   readonly onSlide: (id: string, text: string) => void;
   readonly onSlideDone: () => void;
   readonly onRange: (spec: ParameterSpec) => void;
+  /** Writes the range of a path into its row. */
+  readonly onPathRange?: (id: string) => void;
   readonly onValueCell: (id: string, index: number, text: string) => void;
   readonly onTyping: (typing: Typing) => void;
   readonly fieldRef: (id: string, handle: MathFieldHandle | null) => void;
@@ -61,6 +63,8 @@ export interface RowProps {
   readonly asFraction: boolean;
   readonly slider: { readonly row: ParameterRow; readonly spec: ParameterSpec } | undefined;
   readonly offers: readonly Offer[];
+  /** The range the row's path is drawn over, while the row writes none. */
+  readonly path?: PathRange | undefined;
   /** The row can be shown as a table of values. */
   readonly isFunction: boolean;
   /** Its table of values, when it is shown: the x's typed and what the function gives at each. */
@@ -85,7 +89,7 @@ export function DashMark({ dash }: { dash: readonly number[] }) {
  * One row (#717): its dot, the formula, and at its right end the number it has. Under it, whatever belongs to it: the
  * slider of the letter it states, the letters it lacks, its table of values, or a few words once it was left unfinished.
  */
-export function Row({ row, number, idPrefix, colour, dash, curve, shown, caret, marked, removable, kind, asFraction, slider, offers, isFunction, values, names, systemKeyboard, handlers, itemRef }: RowProps) {
+export function Row({ row, number, idPrefix, colour, dash, curve, shown, caret, marked, removable, kind, asFraction, slider, offers, path, isFunction, values, names, systemKeyboard, handlers, itemRef }: RowProps) {
   const fieldId = `${idPrefix}-field-${row.id}`;
   const noteId = `${idPrefix}-note-${row.id}`;
   const wordsId = `${idPrefix}-words-${row.id}`;
@@ -126,6 +130,13 @@ export function Row({ row, number, idPrefix, colour, dash, curve, shown, caret, 
     {slider ? <div class="WkRow__under">
       <Slider name={slider.row.name} value={slider.row.value} spec={slider.spec} systemKeyboard={systemKeyboard} onTyping={handlers.onTyping}
         onValue={value => handlers.onSlide(row.id, rowText(slider.row.name, value, slider.spec))} onDone={handlers.onSlideDone} onRange={handlers.onRange} />
+    </div> : null}
+    {path ? <div class="WkRow__under">
+      <button type="button" class="WkRange" data-part={PART.range} aria-label={wt('pathRange', { name: path.name, to: path.to === '360' ? path.to : wt('wholeTurn') })}
+        onMouseDown={event => event.preventDefault()} onClick={() => handlers.onPathRange?.(row.id)}>
+        <span>{SIGNS.zero}</span><span>{SIGNS.atMost}</span><span class="WkRange__letter">{path.name === THETA ? SIGNS.theta : path.name}</span>
+        <span>{SIGNS.atMost}</span><span>{path.to === '360' ? path.to : SIGNS.turn}</span>
+      </button>
     </div> : null}
     {offers.length ? <div class="WkRow__under WkRow__offers">
       {offers.map(offer => <button key={offer.name} type="button" class="WkChip" data-offer={offer.name} aria-label={wt('offer', { name: offer.name })}

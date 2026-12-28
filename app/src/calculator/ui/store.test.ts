@@ -104,11 +104,27 @@ describe('the calculator store (#347, #719)', () => {
     expect(texts(store)).toEqual(['7*8+y=x^2', '1', '2', '3', 'a=3', '2*a']);
     store.undo();
     expect(texts(store)).toEqual(['7*8+y=x^2', 'a=3', '2*a']);
-    // What does not fit is left out, and the last row that was made is told.
+  });
+
+  it('takes nothing of pasted lines that do not all fit, and no step for a row that is as it was (#720 T7)', () => {
     const full = setup();
-    for (let index = 1; index < LIMITS.maxRows - 1; index += 1) full.store.insert();
-    expect(full.store.insertLines('e1', ['1', '2', '3'])).toBe(ids(full.store).find(id => full.store.state.expressions.find(row => row.id === id)!.text === '1'));
-    expect(texts(full.store).filter(text => text)).toEqual(['1']);
+    for (let index = 1; index < LIMITS.maxRows - 2; index += 1) full.store.insert();
+    expect(full.store.room).toBe(2);
+    full.store.edit('e1', '7*8');
+    full.advance(TYPING_BURST_MS);
+    const before = full.store.state;
+    // The field puts the first line into the row; the others do not fit, and the field takes its line back.
+    full.store.edit('e1', '7*8+1');
+    expect(full.store.insertLines('e1', ['2', '3', '4'])).toBeNull();
+    full.store.edit('e1', '7*8');
+    expect(full.store.state).toEqual(before);
+    full.store.undo();
+    expect(texts(full.store)[0]).toBe('');
+    full.store.redo();
+    // Lines that fit are taken, to the last row there is.
+    expect(full.store.insertLines('e1', ['2', '3'])).not.toBeNull();
+    expect(texts(full.store).filter(text => text)).toEqual(['7*8', '2', '3']);
+    expect(full.store.room).toBe(0);
     expect(full.store.insertLines('e1', ['4'])).toBeNull();
   });
 

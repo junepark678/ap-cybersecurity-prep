@@ -1,0 +1,53 @@
+import type { Page } from '@playwright/test';
+import { expect, test } from './fixtures.ts';
+import { wt } from '../src/text/calculator-workspace.ts';
+
+/** Secants, unknown names and infinity in the whole calculator (#720: N2 and K3 of the second look), typed with real keys. */
+async function type(page: Page, appUrl: string, ...rows: string[]) {
+  await page.setViewportSize({ width: 960, height: 540 });
+  await page.goto(new URL('gallery-calculator.html?bare&fresh', appUrl).href);
+  await page.getByRole('textbox', { name: wt('rowLabel', { number: 1 }), exact: true }).focus();
+  for (const [index, text] of rows.entries()) {
+    if (index) await page.keyboard.press('Enter');
+    await page.keyboard.type(text);
+  }
+  await page.keyboard.press('Enter');
+}
+const line = (page: Page, number: number) => page.locator('.WkRow').nth(number - 1);
+const result = (page: Page, number: number) => line(page, number).locator('.WkResult');
+const chips = (page: Page) => page.locator('.WkChip[data-offer]');
+
+test('sec, csc and cot have their values, and no letter of theirs asks for one', async ({ page, appUrl }) => {
+  await type(page, appUrl, 'sec(pi/3)', 'csc(1)', 'cot(pi/4)');
+  await expect(result(page, 1)).toContainText('2');
+  await expect(result(page, 2)).toContainText('1.188395106');
+  await expect(result(page, 3)).toContainText('1');
+  await expect(chips(page)).toHaveCount(0);
+});
+
+test('a name the calculator does not know has no value and offers none for its letters', async ({ page, appUrl }) => {
+  await type(page, appUrl, 'sgn(3)', 'a(3+1)');
+  await expect(line(page, 1)).toContainText(wt('unknownName', { name: 'sgn' }));
+  await expect(result(page, 1)).toHaveCount(0);
+  await expect(chips(page)).toHaveCount(1);
+  await expect(line(page, 2).locator('.WkChip[data-offer="a"]')).toBeVisible();
+});
+
+test('infinity is a sign, and an integral up to it has a value only where it has one', async ({ page, appUrl }) => {
+  await type(page, appUrl);
+  const integral = async (integrand: string) => {
+    await page.keyboard.type('int1');
+    await page.keyboard.press('Tab');
+    await page.keyboard.type('infinity');
+    await page.keyboard.press('Tab');
+    await page.keyboard.type(integrand);
+    await page.keyboard.press('Enter');
+  };
+  await integral('1/x^2');
+  await integral('1/x');
+  await expect(line(page, 1)).toContainText('∞');
+  await expect(result(page, 1)).toContainText('1');
+  await expect(line(page, 2)).toContainText(wt('noAnswer'));
+  await expect(result(page, 2)).toHaveCount(0);
+  await expect(chips(page)).toHaveCount(0);
+});

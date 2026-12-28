@@ -9,6 +9,7 @@ import { wt } from '../../text/calculator-workspace';
 import type { Angle } from '../types';
 import type { Typing } from './Cell';
 import { useEvaluation } from './evaluation';
+import { useFocusNet } from './focus';
 import { useHeld } from './held';
 import { typedSign } from './keys';
 import { layoutOf, MEASURES, splitAt, type Layout, type Look } from './layout';
@@ -16,7 +17,7 @@ import { MainMenu } from './MainMenu';
 import { Pad } from './Pad';
 import type { PadPage } from './pad-keys';
 import { anchorAt, anchorOf, Choices, Popup, type Anchor, type ChoiceItem } from './Popup';
-import { readRows, shownOf, valuesAt, type Reading } from './reading';
+import { rangeText, readRows, shownOf, valuesAt, type Reading } from './reading';
 import { Row, type RowHandlers } from './Row';
 import { colourOf } from './sheet';
 import type { CalculatorStore } from './store';
@@ -194,6 +195,18 @@ function GraphPane({ store, reading, angle, chosen, onChoose, dark, active, flus
     }} />;
 }
 
+/** The height of the list that nothing lies on. */
+const roomOf = (holder: HTMLElement): number => holder.clientHeight - (Number.parseFloat(getComputedStyle(holder).paddingBottom) || 0);
+
+/** Brings `part` of the list into sight, clear of what lies in the list's lower corner. */
+function reveal(holder: HTMLElement, part: HTMLElement): void {
+  const box = part.getBoundingClientRect();
+  const top = box.top - holder.getBoundingClientRect().top + holder.scrollTop;
+  const room = roomOf(holder);
+  if (top < holder.scrollTop || box.height > room) holder.scrollTop = Math.floor(top);
+  else if (top + box.height > holder.scrollTop + room) holder.scrollTop = Math.ceil(top + box.height - room);
+}
+
 type Open =
   | { readonly kind: 'main'; readonly anchor: Anchor }
   | { readonly kind: 'add'; readonly anchor: Anchor }
@@ -245,6 +258,10 @@ export function Calculator({ store, look = 'exam', dark = false, ownKeyboard = l
   const [open, setOpen] = useState<Open | null>(null);
   const [page, setPage] = useState<PadPage>('numbers');
   const [undoUntil, setUndoUntil] = useState(0);
+  /** The row or table under which "full" stands: one more was asked for there and did not fit. */
+  const [full, setFull] = useState<string | null>(null);
+  /** The table whose fit was just chosen: its foot comes into view. */
+  const [fitted, setFitted] = useState<{ readonly id: string } | null>(null);
   const [dragSplit, setDragSplit] = useState<number | null>(null);
   const [message, announce] = useAnnouncer();
   const wanted = useRef<{ id: string; place: Parameters<MathFieldHandle['focus']>[0] } | null>(null);
@@ -292,23 +309,38 @@ export function Calculator({ store, look = 'exam', dark = false, ownKeyboard = l
   // The row with the caret stays in sight: as the caret goes to it, as the keypad or the graph takes room, and as the
   // row grows under what is typed. What lies in the corner of the rows stays clear of it.
   const rowsHeight = layout?.rows.height;
+  const undoShown = undoUntil > 0;
   useLayoutEffect(() => {
     const holder = list.current;
     const line = caret ? holder?.querySelector<HTMLElement>(`[data-row="${CSS.escape(caret)}"], [data-table="${CSS.escape(caret)}"]`) : null;
-    if (!holder || !line || line.dataset.table !== undefined) return;
+    if (!holder || !line) return;
+    const table = line.dataset.table !== undefined;
     const show = () => {
-      const box = line.getBoundingClientRect();
-      const top = box.top - holder.getBoundingClientRect().top + holder.scrollTop;
-      const room = holder.clientHeight - (Number.parseFloat(getComputedStyle(holder).paddingBottom) || 0);
-      if (top < holder.scrollTop || box.height > room) holder.scrollTop = Math.floor(top);
-      else if (top + box.height > holder.scrollTop + room) holder.scrollTop = Math.ceil(top + box.height - room);
+      if (!table) { reveal(holder, line); return; }
+      // Of a table, the cell that is written in, and with it the fit under the table where both have room.
+      const cell = line.contains(document.activeElement) ? document.activeElement as HTMLElement : null;
+      if (!cell) return;
+      const foot = line.querySelector<HTMLElement>('.WkTable__fit');
+      if (foot && foot.getBoundingClientRect().bottom - cell.getBoundingClientRect().top <= roomOf(holder)) reveal(holder, foot);
+      reveal(holder, cell);
     };
     show();
     if (typeof ResizeObserver !== 'function') return;
     const observer = new ResizeObserver(show);
     observer.observe(line);
     return () => observer.disconnect();
-  }, [caret, rowsHeight, items.length]);
+  }, [caret, rowsHeight, items.length, undoShown]);
+  // So does the fit that was just chosen, under its table, and the word that says there is no room for a row.
+  useLayoutEffect(() => {
+    const holder = list.current;
+    const foot = fitted ? holder?.querySelector<HTMLElement>(`[data-table="${CSS.escape(fitted.id)}"] .WkTable__fit`) : null;
+    if (holder && foot) reveal(holder, foot);
+  }, [fitted]);
+  useLayoutEffect(() => {
+    const holder = list.current;
+    const word = full ? holder?.querySelector<HTMLElement>('.Wk__full') : null;
+    if (holder && word) reveal(holder, word);
+  }, [full]);
   // The curve of the row that is written in is the chosen one, from the moment it is a curve.
   const writtenCurve = focused !== null && reading.curves.has(focused) ? focused : null;
   useEffect(() => { if (writtenCurve) setChosen(writtenCurve); }, [writtenCurve]);
@@ -318,10 +350,21 @@ export function Calculator({ store, look = 'exam', dark = false, ownKeyboard = l
     if (autoFocus && items[0]) fields.current.get(items[0].id)?.focus('end');
     // Once, as it comes up.
   }, []);
+  // Whatever had the focus and went: the caret is in its row again, or in the first; with no row, the calculator has it.
+  useFocusNet(root, () => {
+    const id = items.some(item => item.id === caret) ? caret! : items[0]?.id;
+    const field = id === undefined ? undefined : fields.current.get(id);
+    if (field) { field.focus(); return; }
+    const cell = id === undefined ? null : list.current?.querySelector<HTMLElement>(`[data-table="${CSS.escape(id)}"] .WkTable__cell`);
+    (cell ?? root.current)?.focus({ preventScroll: true });
+  });
 
   // A row that is typed in has no mark until the hand rests.
   const rested = useRef<ReturnType<typeof setTimeout> | null>(null);
   const typed = () => {
+    setFull(null);
+    // What Undo would now take back is what was typed: it is no longer offered for the row that went.
+    setUndoUntil(0);
     setQuiet(false);
     if (rested.current) clearTimeout(rested.current);
     rested.current = setTimeout(() => setQuiet(true), QUIET_MS);
@@ -357,6 +400,7 @@ export function Calculator({ store, look = 'exam', dark = false, ownKeyboard = l
     const restore = direction === 'undo' ? store.undo() : store.redo();
     if (!restore) return;
     setUndoUntil(0);
+    setFull(null);
     announce(wt(direction === 'undo' ? 'undone' : 'redone'));
     const now = store.sheet.items;
     const target = restore.id && now.some(item => item.id === restore.id) ? restore.id : now.find(item => item.id === caret)?.id ?? now[0]?.id;
@@ -368,6 +412,7 @@ export function Calculator({ store, look = 'exam', dark = false, ownKeyboard = l
     const table = items.find(item => item.id === id)?.kind === 'table';
     const next = store.removeItem(id);
     if (!next) return;
+    setFull(null);
     focusItem(next);
     offerUndo();
     announce(table ? wt('tableDeleted') : wt('deleted', { number }));
@@ -385,6 +430,13 @@ export function Calculator({ store, look = 'exam', dark = false, ownKeyboard = l
     if (row && row.text.trim() === '') { if (after) focusItem(after.id); return; }
     const added = store.insert(id);
     if (added) focusItem(added);
+    else refused(id);
+  }
+
+  /** No room for one more: the word for it stands under `id`, and is said. */
+  function refused(id: string) {
+    setFull(id);
+    announce(wt('rowLimit'));
   }
 
   function move(id: string, direction: 'up' | 'down', x?: number) {
@@ -427,7 +479,7 @@ export function Calculator({ store, look = 'exam', dark = false, ownKeyboard = l
       announce(wt('deleted', { number }));
     },
     onFocus(id) {
-      if (id !== caret) store.checkpoint();
+      if (id !== caret) { store.checkpoint(); setFull(null); }
       setCaret(id);
       setFocused(id);
       setQuiet(true);
@@ -444,25 +496,40 @@ export function Calculator({ store, look = 'exam', dark = false, ownKeyboard = l
     onDotDown: dotDown,
     onDelete: remove,
     onMenu(id, from) { openAt({ kind: 'row', id, anchor: anchorOf(from) }, from); },
-    onOffer(id, name) { offer(id, [name]); },
-    onOfferAll(id) { offer(id, (reading.offers.get(id) ?? []).map(one => one.name)); },
+    // A chip goes once it is pressed: the caret is in its row again.
+    onOffer(id, name) { offer(id, [name]); focusItem(id); },
+    onOfferAll(id) { offer(id, (reading.offers.get(id) ?? []).map(one => one.name)); focusItem(id); },
     onLines(id, lines) {
       // Each line that was pasted after the first is a row of its own, and the caret ends in the last.
       const last = store.insertLines(id, lines);
-      if (last !== null) focusItem(last);
+      if (last !== null) { focusItem(last); return; }
+      // They do not all fit: none is taken, and the first goes out of its row again.
+      fields.current.get(id)?.press('Undo');
+      refused(id);
     },
     onFraction(id) { store.toggleFraction(id); },
     onSlide(id, text) { store.edit(id, text); },
     onSlideDone() { store.checkpoint(); },
     onRange(spec) { store.setRange(spec); },
+    onPathRange(id) {
+      const path = reading.paths.get(id);
+      const row = state.expressions.find(candidate => candidate.id === id);
+      if (!path || !row) return;
+      const text = row.text.trimEnd();
+      store.checkpoint();
+      store.edit(id, text + rangeText(path));
+      store.checkpoint();
+      // The caret stands in the first end, after its 0.
+      focusItem(id, text.length + 2);
+    },
     onValueCell(id, index, text) { store.setValueCell(id, index, text); },
     onTyping(next) { typing.current = next; },
     fieldRef(id, handle) { if (handle) fields.current.set(id, handle); else fields.current.delete(id); }
   };
 
   const tableHandlers: TableHandlers = {
-    onCell(id, row, column, text) { store.setCell(id, row, column, text); },
-    onFocus(id) { if (id !== caret) store.checkpoint(); setCaret(id); setFocused(id); setChosen(id); },
+    onCell(id, row, column, text) { store.setCell(id, row, column, text); setFull(null); setUndoUntil(0); },
+    onFocus(id) { if (id !== caret) { store.checkpoint(); setFull(null); } setCaret(id); setFocused(id); setChosen(id); },
     onBlur(id, left) { setFocused(now => (now === id ? null : now)); if (left) showTable(id); },
     onDot(id) {
       if (draggedDot.current) return;
@@ -538,7 +605,7 @@ export function Calculator({ store, look = 'exam', dark = false, ownKeyboard = l
     if (event.pointerType !== 'touch' || !event.isPrimary) return;
     const target = event.target as HTMLElement;
     const line = target.closest<HTMLElement>('.WkRow');
-    if (!line || target.closest('.WkRow__dot, .WkSlider, .WkTool, .WkChip')) return;
+    if (!line || target.closest('.WkRow__dot, .WkSlider, .WkRange, .WkTool, .WkChip')) return;
     const id = (line.dataset.row ?? line.dataset.table)!;
     // A long formula that scrolls sideways keeps its own swipe.
     for (let node: HTMLElement | null = target; node && node !== line; node = node.parentElement) {
@@ -654,7 +721,8 @@ export function Calculator({ store, look = 'exam', dark = false, ownKeyboard = l
   const rowItems = (id: string): ChoiceItem[] => [
     ...(reading.functions.has(id) ? [{
       id: 'table', label: wt('table'), checked: sheet.values[id] !== undefined,
-      onSelect() { store.setValues(id, sheet.values[id] === undefined ? undefined : null); }
+      // The choice goes with the menu, so the caret goes back into its row.
+      onSelect() { store.setValues(id, sheet.values[id] === undefined ? undefined : null); focusItem(id); }
     }] : []),
     { id: 'delete', label: wt('remove'), danger: true, onSelect() { remove(id); } }
   ];
@@ -662,7 +730,7 @@ export function Calculator({ store, look = 'exam', dark = false, ownKeyboard = l
     const table = sheet.tables.find(candidate => candidate.id === id);
     const word = { linear: 'linear', quadratic: 'quadratic', exponential: 'exponential' } as const;
     return [
-      ...MODELS.map(model => ({ id: model, label: wt(word[model]), checked: table?.model === model, onSelect() { store.setModel(id, model); showTable(id); } })),
+      ...MODELS.map(model => ({ id: model, label: wt(word[model]), checked: table?.model === model, onSelect() { store.setModel(id, model); showTable(id); setFitted({ id }); } })),
       { id: 'none', label: wt('noFit'), checked: table?.model === null, onSelect() { store.setModel(id, null); } }
     ];
   };
@@ -676,7 +744,7 @@ export function Calculator({ store, look = 'exam', dark = false, ownKeyboard = l
   const degrees = state.angle === 'degrees';
   const tableNumber = (id: string) => sheet.tables.findIndex(table => table.id === id) + 1;
 
-  return <section class="Wk" ref={element => { root.current = element; }} id={idPrefix} aria-label={wt('calculator')} style={style}
+  return <section class="Wk" ref={element => { root.current = element; }} id={idPrefix} aria-label={wt('calculator')} style={style} tabIndex={-1}
     data-look={look} data-theme={theme} data-arrange={layout?.arrangement} data-pad={layout?.pad} data-angle={state.angle}
     data-moving={dragSplit === null ? undefined : ''} data-tight={layout && layout.rows.width < TIGHT_UNDER ? '' : undefined}
     data-corner={corner ? '' : undefined}
@@ -717,7 +785,7 @@ export function Calculator({ store, look = 'exam', dark = false, ownKeyboard = l
           <span>{wt('reset')}</span>
           <button type="button" class="WkTool" aria-label={wt('remove')} onClick={() => store.dismissNotice()}><Icon icon="close" /></button>
         </p> : null}
-        <ol class="Wk__list" ref={list} aria-label={wt('rows')} onPointerDown={rowTouch}
+        <ol class="Wk__list" ref={list} aria-label={wt('rows')} data-undo={undoShown ? '' : undefined} onPointerDown={rowTouch}
           // A click under the rows goes on writing there: in the last row while it is empty, or in a new one.
           onMouseDown={event => { if (event.target === event.currentTarget) event.preventDefault(); }}
           onClick={event => {
@@ -727,6 +795,7 @@ export function Calculator({ store, look = 'exam', dark = false, ownKeyboard = l
             if (empty) { fields.current.get(last!.id)?.focus('end'); return; }
             const id = store.insert(null);
             if (id) focusItem(id);
+            else if (last) refused(last.id);
           }}
           onContextMenu={event => {
             const line = (event.target as Element).closest<HTMLElement>('.WkRow');
@@ -746,22 +815,23 @@ export function Calculator({ store, look = 'exam', dark = false, ownKeyboard = l
             if (store.reorder(caret, to)) { announce(wt('moved', { number: to + 1 })); focusItem(caret, undefined); }
           }}>
           {items.map((item, index) => {
+            const word = full === item.id ? <li key={PART.full} class="Wk__full" data-part={PART.full}>{wt('rowLimit')}</li> : null;
             if (item.kind === 'table') {
               const table = sheet.tables.find(candidate => candidate.id === item.id)!;
-              return <Table key={item.id} table={table} number={tableNumber(item.id)} colour={colour(item.id)} caret={caret === item.id}
-                fit={reading.fits.get(item.id)} systemKeyboard={!ownKeyboard} handlers={tableHandlers} />;
+              return [<Table key={item.id} table={table} number={tableNumber(item.id)} colour={colour(item.id)} caret={caret === item.id}
+                fit={reading.fits.get(item.id)} systemKeyboard={!ownKeyboard} handlers={tableHandlers} />, word];
             }
             const row = state.expressions.find(candidate => candidate.id === item.id)!;
             const output = outputs.get(row.id);
             const curve = reading.curves.has(row.id);
             const offers = reading.offers.get(row.id) ?? [];
             const xs = sheet.values[row.id];
-            return <Row key={row.id} row={row} number={index + 1} idPrefix={idPrefix} colour={colour(row.id)} dash={curve ? dashOf(row.id) : undefined} curve={curve}
+            return [<Row key={row.id} row={row} number={index + 1} idPrefix={idPrefix} colour={colour(row.id)} dash={curve ? dashOf(row.id) : undefined} curve={curve}
               shown={shownOf(row, output, curve, reading.stated.has(row.id), offers.length > 0, graphAllowed)} caret={caret === row.id}
               marked={focused !== row.id || quiet} removable={items.length > 1 || row.text !== ''} kind={output?.kind} asFraction={sheet.fractions.includes(row.id)}
-              slider={reading.sliders.get(row.id)} offers={curve ? [] : offers} isFunction={reading.functions.has(row.id)}
+              slider={reading.sliders.get(row.id)} offers={curve ? [] : offers} path={reading.paths.get(row.id)} isFunction={reading.functions.has(row.id)}
               values={xs && reading.functions.has(row.id) ? { xs, ys: valuesAt(reading.engine, state.angle, row.id, xs) } : undefined}
-              names={reading.names} systemKeyboard={!ownKeyboard} handlers={rowHandlers} />;
+              names={reading.names} systemKeyboard={!ownKeyboard} handlers={rowHandlers} />, word];
           })}
         </ol>
         {undoUntil ? <button type="button" class="Wk__undo" data-part={PART.undo} onMouseDown={event => event.preventDefault()} onClick={() => travel('undo')}>

@@ -2,7 +2,7 @@ import { h, type VNode } from 'preact';
 import { calculatorFieldText as words } from '../../text/calculator-field';
 import { NO_NAMES, type Names } from '../names';
 import type { Step } from './edit';
-import { INVERSE, isBox, isChar, isFunction, LETTER, letterOf, nameOf, RELATION, tokens, type Atom, type Box, type Row, type Token } from './tree';
+import { INVERSE, isBox, isChar, isFunction, LETTER, letterOf, nameOf, RELATION, SIGN_NAMES, tokens, type Atom, type Box, type Row, type Token } from './tree';
 
 /**
  * The tree as native MathML, laid out by the engine in the face of the questions' formulas (`render/Math.css`). Each row
@@ -103,7 +103,7 @@ function atoms(row: Row, where: Where): VNode[] {
         const inverse = INVERSES.get(atom.name);
         const upright = m('mi', { mathvariant: NORMAL, 'data-atom': inverse ? undefined : name(at) }, inverse ?? atom.name);
         add(inverse ? m('msup', { 'data-atom': name(at) }, upright, m('mn', null, '−1')) : isFunction(atom.name) ? upright
-          : m('mi', { 'data-atom': name(at) }, atom.name === 'pi' ? 'π' : 'θ'));
+          : m('mi', { 'data-atom': name(at) }, SIGN_NAMES[atom.name]!));
       } else if (atom.t === 'char' && atom.c === "'" && token.kind === 'name' && base) {
         // The primes stand together behind the end of the name: the sign is drawn high as it is.
         const from = at;
@@ -144,7 +144,7 @@ function structure(atom: Box, where: Where, at: number, name: string): VNode {
   /** The letter of an integral or a derivative; an empty place where it is not clear. */
   const over = (): VNode => {
     const letter = letterOf(atom, where.names);
-    return letter ? m('mi', null, letter === 'theta' ? 'θ' : letter) : m('mrow', { class: 'MathField__hole' }, strut(), gap('0.55em'));
+    return letter ? m('mi', null, SIGN_NAMES[letter] ?? letter) : m('mrow', { class: 'MathField__hole' }, strut(), gap('0.55em'));
   };
   const fences = FENCES[atom.t];
   if (fences) return m('mrow', { 'data-atom': name }, fence(fences[0], 'prefix', isTall(slots[0]!)), slot(0, atom.t === 'paren' ? 'room' : 'hole'), fence(fences[1], 'postfix', isTall(slots[0]!), atom.soft));

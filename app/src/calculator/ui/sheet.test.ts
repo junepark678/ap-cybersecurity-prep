@@ -123,6 +123,26 @@ describe('the workspace kept inside the stored shape of version 1 (#717)', () =>
     expect([colourOf(read, 'e1'), colourOf(read, 'e2'), colourOf(read, 'e3'), colourOf(read, 'e4')]).toEqual([0, 35, 2, 3]);
   });
 
+  it('tells the rows of an old sheet apart that have one colour: the later ones get dashes (#720 K7)', () => {
+    const old = {
+      v: 1, angle: 'radians', mode: 'graphing', viewport: null,
+      expressions: ['e1', 'e7', 'e2', 'e13'].map(id => ({ id, text: 'y=x', visible: true })),
+      tables: [null, { kind: 'paired-data', rows: [['1', '2'], ['2', '3']], model: 'linear', prediction: '' }]
+    };
+    const { store, saved } = setup(old);
+    expect(order(store)).toEqual(['e1', 'e7', 'e2', 'e13', 't1']);
+    expect(order(store).map(id => colourOf(store.sheet, id))).toEqual([0, 6, 1, 12, 18]);
+    // Nothing is written for it until something changes, and then it is read back the same.
+    expect(saved).toEqual([]);
+    store.edit('e2', 'y=2x');
+    const again = setup(JSON.parse(JSON.stringify(last(saved)))).store;
+    expect(order(again).map(id => colourOf(again.sheet, id))).toEqual([0, 6, 1, 12, 18]);
+    // A colour that is written stays, and the row without one goes round it.
+    const written = { ...old, tables: [null, { kind: 'workspace', colours: { e7: 0 } }] };
+    const read = readSheet(readCalculatorState(written, ['graphing']).state);
+    expect(['e1', 'e7', 'e2', 'e13'].map(id => colourOf(read, id))).toEqual([6, 0, 1, 12]);
+  });
+
   it('puts the first table in the place of the one empty row, and undo brings the row back', () => {
     const { store } = setup();
     const table = store.addTable(null)!;
@@ -231,10 +251,51 @@ describe('what the rows are read as (#717)', () => {
       const row = store.state.expressions[0]!;
       return shownOf(row, evaluateRows(reading.engine)[0], reading.curves.has('e1'), reading.stated.has('e1'), false, graph).kind;
     };
-    expect(['x = 3', 'y = 2', 'x^2+y^2=4', 'x<3'].map(text => shown(text, false))).toEqual(['graphless', 'graphless', 'graphless', 'graphless']);
+    expect(['y = 2x', 'x^2+y^2=4', 'x<3', '(cos(t), sin(t))'].map(text => shown(text, false))).toEqual(['graphless', 'graphless', 'graphless', 'graphless']);
     expect(['x = 3', 'x^2+y^2=4'].map(text => shown(text, true))).toEqual(['none', 'none']);
     // A number is a number with or without a graph, and a row that cannot be read is a fault in both.
     expect([shown('2+3', false), shown('2+', false), shown('2+', true)]).toEqual(['value', 'problem', 'problem']);
+  });
+
+  it('gives x and y a value where there is no graph, and leaves a curve a curve (#720 T5)', () => {
+    const shownAll = (texts: readonly string[], graph: boolean) => {
+      const { store, reading } = read(texts, [], graph);
+      const outputs = evaluateRows(reading.engine);
+      return store.state.expressions.map((row, index) => {
+        const shown = shownOf(row, outputs[index], reading.curves.has(row.id), reading.stated.has(row.id), false, graph);
+        return shown.kind === 'value' ? shown.value : shown.kind === 'problem' ? shown.failure.code : shown.kind;
+      });
+    };
+    expect(shownAll(['x = 3', '2x+1', 'y = 2', 'x^2+y', 'f(x) = x^2', 'f(4)+x', 'integral(x^2, 0, x)'], false)).toEqual(['none', 7, 'none', 11, 'none', 19, 9]);
+    // A curve and a region still need a graph, and x without a row for it has no value, as before.
+    expect(shownAll(['y = 2x+1', 'x^2+y^2 = 4', 'x < 3', '2x+1'], false)).toEqual(['graphless', 'graphless', 'graphless', 'unknownName']);
+    expect(shownAll(['x = 3', 'y = 2x+1', 'x = y'], false)).toEqual(['none', 'graphless', 'graphless']);
+    // The rows as they are written stay as they are: only the engine has another letter, of the same length.
+    const { store, reading } = read(['x = 3', '2x+1'], [], false);
+    expect(store.state.expressions.map(row => row.text)).toEqual(['x = 3', '2x+1']);
+    expect(reading.engine.map(row => row.text.length)).toEqual([5, 4]);
+    expect(reading.engine[0]!.text).not.toBe('x = 3');
+    expect(reading.sliders.get('e1')?.row.name).toBe('x');
+    expect([...reading.stated]).toEqual(['e1']);
+    // With a graph x = 3 is a line, and nothing is another letter.
+    expect(read(['x = 3', '2x+1']).reading.engine.map(row => row.text)).toEqual(['x = 3', '2x+1']);
+    expect(shownAll(['x = 3', '2x+1'], true)).toEqual(['none', 'none']);
+  });
+
+  it('says the range a path is drawn over while none is written (#720 T3)', () => {
+    const paths = (texts: readonly string[], angle: 'radians' | 'degrees' = 'radians', graph = true) => {
+      const { store } = read(texts);
+      return [...readRows(store.state, store.sheet, angle, graph).paths].map(([id, path]) => [id, path.name, path.to]);
+    };
+    expect(paths(['(t^2, t^3-t)', 'r = 2cos(theta)', 'y = x', '(cos(t), sin(t)): -2<=t<=2', 'r = theta: 0<=theta<=6']))
+      .toEqual([['e1', 't', '2pi'], ['e2', 'theta', '2pi']]);
+    expect(paths(['(t^2, t^3-t)', 'r = 1+cos(theta)'], 'degrees')).toEqual([['e1', 't', '360'], ['e2', 'theta', '360']]);
+    // A path that is not drawn has no range to say: one with a letter that has no value, and any where there is no graph.
+    expect(paths(['(a*t, t)'])).toEqual([]);
+    expect(paths(['(t^2, t^3-t)'], 'radians', false)).toEqual([]);
+    // As it is written, it is the range the engine reads.
+    const { store } = read(['(t^2, t^3-t):0<=t<=2pi']);
+    expect(readRows(store.state, store.sheet, 'radians', true).curves.has('e1')).toBe(true);
   });
 
   it('offers a slider for each letter without a value, and gives the row that states one a slider', () => {
@@ -265,7 +326,8 @@ describe('what the rows are read as (#717)', () => {
     const fit = reading.fits.get('t1')!;
     expect(fit.name).toBe('g');
     expect(fit.result.status).toBe('fit');
-    expect(reading.graphPoints).toEqual([{ id: 't1', colour: 0, visible: true, points: [{ x: 1, y: 2 }, { x: 2, y: 4 }, { x: 3, y: 6 }] }]);
+    // No colour is stored here: the table has the first row's, with dashes.
+    expect(reading.graphPoints).toEqual([{ id: 't1', colour: 6, visible: true, points: [{ x: 1, y: 2 }, { x: 2, y: 4 }, { x: 3, y: 6 }] }]);
     expect(reading.graphRows.filter(row => row.kind === 'fit').map(row => row.id)).toEqual(['t1-fit']);
     expect(reading.drawable).toBe(true);
     expect(valuesAt(reading.engine, 'radians', 'e1', ['2', '', 'x'])).toEqual([2, null, null]);

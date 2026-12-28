@@ -37,6 +37,8 @@ export interface Names {
   readonly error: (name: string) => number | null | undefined;
 }
 
+const ONE: Bounded = { value: 1, error: 0 };
+
 interface Frame { readonly name: string; readonly bound: Bounded; readonly parent: Frame | null }
 
 class Stop {
@@ -112,7 +114,14 @@ export function roundingOf(
       case 'call': {
         if (node.name === 'derivative' || node.name === 'integral' || node.name === 'sum') throw new Stop(false);
         const args = node.args.map(arg => visit(arg, scope));
-        if (BUILTINS.has(node.name)) return track((certified ? builtin : estimatedBuiltin)(node.name, args, angle), node.name, args);
+        if (BUILTINS.has(node.name)) {
+          const call = (name: string, of = args): Bounded => (certified ? builtin : estimatedBuiltin)(name, of, angle);
+          const over = (above: Bounded, below: Bounded): Bounded => (certified ? binary : estimatedBinary)('/', above, below, null);
+          // sec, csc, cot and their inverses are worked out from the others.
+          const made = node.name === 'sec' ? over(ONE, call('cos')) : node.name === 'csc' ? over(ONE, call('sin')) : node.name === 'cot' ? over(call('cos'), call('sin'))
+            : node.name === 'asec' ? call('acos', [over(ONE, args[0]!)]) : node.name === 'acsc' ? call('asin', [over(ONE, args[0]!)]) : call(node.name);
+          return track(made, node.name, args);
+        }
         const binding = names.binding(node.name);
         if (binding?.kind !== 'function' || args.length !== 1) throw new Stop(false);
         return visit(binding.body, { name: binding.parameter, bound: args[0]!, parent: null });

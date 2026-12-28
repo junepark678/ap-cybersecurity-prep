@@ -16,6 +16,12 @@ describe('the keypad\'s keys (#717)', () => {
     expect(keys.find(key => key.id === 'greater')!.held).toMatchObject({ press: '>=' });
   });
 
+  it('gives ∞ on a long press of the integral, whose bound it is, wherever that key stands (#720)', () => {
+    for (const [page, wide] of [['functions', false], ['functions', true], ['numbers', true]] as const) {
+      expect(padOf(page, wide).flat().find(key => key.id === 'integral')!.held, `${page} ${wide}`).toMatchObject({ face: '∞', press: 'infinity', name: 'keyInfinity' });
+    }
+  });
+
   it('has the derivative and the integral on the page that is seen first, where the keys have a desktop\'s room', () => {
     expect(ids(true, 'numbers')).toEqual(expect.arrayContaining(['derivative', 'integral', 'greater', 'abs']));
     expect(padOf('numbers', true).flat().find(key => key.id === 'derivative')?.press).toBe('derivative');
