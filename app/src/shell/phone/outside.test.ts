@@ -41,6 +41,7 @@ async function phone(length: 0 | 5) {
   const shell = {
     hello: () => '[]', signal: (message: string) => { signals.push(JSON.parse(message) as Signal); },
     snapshot: (message: string) => { Object.assign(parts, (JSON.parse(message) as Snapshot).parts); },
+    gestureExclusion: () => {}, clearGestureExclusion: () => {},
   };
   mountPhone(document.body.appendChild(document.createElement('div')), shell, async () => backend = await openBackend({
     index: async () => index, pack: async skill => packs.find(pack => pack.id === index.packs.find(({ skills }) => skills.includes(skill))!.id)!,

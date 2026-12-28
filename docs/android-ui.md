@@ -581,7 +581,7 @@ the native bar: `app/src/shell/phone/paper/` and `Question.tsx`.
 - **Ink** (`paper/Ink.tsx`): ✎ turns the paper into a place to write large with a finger. The ink shrinks onto the
   line after 620 ms, or 2,200 ms for a wide drawing. A stroke from the side of the screen is the system's.
 - **The calculator** (`paper/Calculator.tsx`) mounts `MathField`, `useLines`/`LineValue`, `CalculatorStore` and
-  `GraphSurface` of `app/src/calculator`. Up to three rows; what is typed stays on the device, with the unit of its
+  `GraphSurface` of `app/src/calculator`. It keeps the last three rows that hold something, over an empty one; what is typed stays on the device, with the unit of its
   angles, for each program (`apcy:calculator:<program>`, `shell/practice-store.ts`). `rad` or `deg` stands at the end of
   the row that is written in, and a tap changes it for all rows. It opens with the caret in an empty row at the end,
   a new one where the last holds something. The graph is there while the caret is in a row that draws, with all
@@ -604,8 +604,9 @@ the native bar: `app/src/shell/phone/paper/` and `Question.tsx`.
   `PredictiveBackHandler` and sends the intent `back` (`pull` with how far, `done`, `stop`); the document takes one
   layer away, and the top layer follows the gesture. The arrow in the bar does the same.
 - **Edge Back and keys.** `Keys.tsx` sends the visible key-row bounds through `PhoneShell.gestureExclusion(top, bottom)`
-  in `contract.ts`. `Bridge.kt` maps them to WebView pixels and sets two rectangles, up to 200 dp wide at each edge;
-  `clearGestureExclusion()` removes them when the key rows close. Bounds are observed again when the board resizes.
+  in `contract.ts`. `Bridge.kt` maps them to WebView pixels and sets two rectangles at the left and right edges,
+  limited to the bottom 200 dp; `clearGestureExclusion()` removes them when the key rows close. Bounds are observed
+  again when the board resizes and settles into place.
 - **What is kept.** `screens/trainer/set/notes.ts` keeps the strikes and the paper of the last eight questions in
   `localStorage` (`apcy:trainer-notes`), with a limit on its size. It is in no record, is not synced, and goes with
   its set. The paper is there after a sheet, after Back, after the app was closed and after the check.

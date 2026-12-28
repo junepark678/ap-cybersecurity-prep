@@ -142,7 +142,7 @@ test('open key rows tell the native side their current bounds and clear them whe
     return [rows[0].getBoundingClientRect().top, rows.slice(-1)[0].getBoundingClientRect().bottom];
   });
   await expect.poll(async () => (await told(page)).exclusions.length).toBeGreaterThan(0);
-  expect((await told(page)).exclusions.slice(-1)[0]).toEqual(bounds);
+  await expect.poll(async () => (await told(page)).exclusions.slice(-1)[0]).toEqual(bounds);
   await back(page);
   await expect.poll(async () => (await told(page)).cleared).toBeGreaterThan(0);
 });
@@ -379,6 +379,35 @@ test('held delete stops at its own line, and a new press reaches the line above'
   expect(await kept(page)).toEqual(['8 x +']);
 });
 
+test('the paper keeps its live line in view when the window is resized at the bottom', async ({ page, appUrl }) => {
+  await drill(page, appUrl, CHOICES);
+  await openPaper(page);
+  for (let line = 0; line < 12; line++) await type(page, ['2', 'x', 'enter']);
+  const sheet = page.locator('.Paper__sheet');
+  await sheet.evaluate(node => { const box = node as HTMLElement; box.scrollTop = box.scrollHeight; });
+  await page.setViewportSize({ width: 412, height: 620 });
+  await moved(page);
+  expect(await sheet.evaluate(node => {
+    const box = node as HTMLElement;
+    return box.scrollHeight - box.scrollTop - box.clientHeight;
+  })).toBeLessThanOrEqual(4);
+});
+
+test('checking an answer puts the paper and calculator away and leaves the explanation and Next visible', async ({ page, appUrl }) => {
+  await drill(page, appUrl, CHOICES);
+  await page.locator('.PaperRow__tool').click();
+  await expect(page.locator('.PaperDesk')).toBeVisible();
+  const choice = page.locator('.PhoneChoice').first();
+  await choice.click();
+  await page.clock.runFor(SETTLED);
+  await choice.locator('.PhoneChoice__check').click();
+  await expect(page.locator('.PaperDesk, .Paper')).toHaveCount(0);
+  await expect(page.locator('.PhoneDoc__explanation')).toBeVisible();
+  await expect(next(page)).toBeVisible();
+  await row(page).click();
+  await expect(page.locator('.Paper')).toBeVisible();
+});
+
 test('the question is a line over the keys: its formulas are written by a tap, held it shows the whole question, and a tap beside them opens it to be answered', async ({ page, appUrl }) => {
   await drill(page, appUrl, CHOICES);
   const first = await page.locator('.PhoneChoice').first().innerText();
@@ -425,10 +454,11 @@ test('the question is a line over the keys: its formulas are written by a tap, h
   expect(last.y + last.height, 'the question stands at the bottom of the screen').toBeGreaterThan(PHONE.viewport.height - 80);
   await answer(page);
   expect(await own(page, 'answer')).toHaveLength(1);
-  // Back from it is the paper again, with what was written, and Back again the question's page.
-  await back(page);
+  // Check puts the open tools away. The paper itself is still kept and its row opens it again.
+  await expect(page.locator('.Paper')).toHaveCount(0);
+  await row(page).click();
   await expect(page.locator('.Paper')).toBeVisible();
-  await layers(page, 1);
+  // Back closes the reopened paper, and the paper remains on the question's page.
   await back(page);
   await expect(page.locator('.Paper')).toHaveCount(0);
   await layers(page, 0);
@@ -552,7 +582,7 @@ test('the calculator lies over the question and over the paper, keeps what was t
   await worked(page);
   await expect(page.locator('.PaperCalc__row').nth(0).locator('.PaperCalc__end')).toHaveText('=35');
   await expect(page.locator('.PaperCalc__row').nth(1).locator('.PaperCalc__end')).toHaveText('=7');
-  // The graph is there while the caret is in a row that draws. There are three rows: with the fourth the first one goes.
+  // The graph is there while the caret is in a row that draws. Three rows that hold something are kept, over an empty one.
   await flick(page, 'x', 0, -30, '.CalcKeys');
   await type(page, ['minus', '3'], '.CalcKeys');
   await worked(page);
@@ -560,10 +590,10 @@ test('the calculator lies over the question and over the paper, keeps what was t
   await tap(page, 'enter', '.CalcKeys');
   await worked(page);
   await expect(page.locator('.PaperGraph')).toHaveCount(0);
-  await expect(page.locator('.PaperCalc__row')).toHaveCount(3);
+  await expect(page.locator('.PaperCalc__row')).toHaveCount(4);
   // The row that is written in is whole and in sight under two rows with a fraction.
   expect(await page.locator('.PaperCalc__rows').evaluate(rows => { const here = rows.querySelector('.PaperCalc__row--here')!.getBoundingClientRect(), box = rows.getBoundingClientRect(); return here.top >= box.top - 1 && here.bottom <= box.bottom + 1; })).toBe(true);
-  await expect(page.locator('.PaperCalc__end').filter({ hasText: /^=35$/ })).toHaveCount(0);
+  await expect(page.locator('.PaperCalc__end').filter({ hasText: /^=35$/ })).toHaveCount(1);
   await back(page);
   await expect(page.locator('.PaperDesk')).toHaveCount(0);
   await layers(page, 0);
@@ -580,12 +610,12 @@ test('the calculator lies over the question and over the paper, keeps what was t
   // The graph that was kept does not cover the paper: the caret is in an empty row, and the lines are in sight.
   await expect(page.locator('.PaperGraph')).toHaveCount(0);
   await expect(page.locator('.PaperLine--live')).toBeVisible();
-  expect(await here(page)).toEqual({ place: 2, text: '' });
+  expect(await here(page)).toEqual({ place: 3, text: '' });
   // In the row that draws, the graph is there again.
-  await page.locator('.PaperCalc__row').nth(1).locator('.PaperCalc__field').click();
+  await page.locator('.PaperCalc__row').nth(2).locator('.PaperCalc__field').click();
   await worked(page);
   await expect(page.locator('.PaperGraph')).toBeVisible();
-  await page.locator('.PaperCalc__row').nth(2).locator('.PaperCalc__field').click();
+  await page.locator('.PaperCalc__row').nth(3).locator('.PaperCalc__field').click();
   await expect(page.locator('.PaperGraph')).toHaveCount(0);
   expect(await kept(page)).toEqual(['5 x =']);
   expect(await page.evaluate(() => localStorage.getItem('apcy:calculator:sat-math'))).toContain('35/5');
@@ -614,10 +644,57 @@ test('the calculator lies over the question and over the paper, keeps what was t
   await expect(page.locator('.PaperDesk')).toHaveCount(0);
   await page.locator('.PaperRow__tool').click();
   await worked(page);
-  await expect(page.locator('.PaperCalc__row')).toHaveCount(3);
-  expect(await here(page)).toEqual({ place: 2, text: '' });
+  await expect(page.locator('.PaperCalc__row')).toHaveCount(5);
+  expect(await here(page)).toEqual({ place: 4, text: '' });
   await expect(page.locator('.PaperCalc__end').filter({ hasText: /^=16$/ })).toHaveCount(1);
   await expect(page.locator('.PaperGraph')).toHaveCount(0);
+});
+
+test('opening the calculator with all its rows full keeps every row, and what is typed then joins none of them', async ({ page, appUrl }) => {
+  await inMath(page, appUrl);
+  await page.locator('.PaperRow__tool').click();
+  await moved(page);
+  await type(page, ['1', 'enter', '2', 'enter', '3', 'enter', '4'], '.CalcKeys');
+  await expect(page.locator('.PaperCalc__row')).toHaveCount(4);
+  const rows = await page.locator('.PaperCalc__field').allTextContents();
+  await back(page);
+  await page.locator('.PaperRow__tool').click();
+  await moved(page);
+  await expect(page.locator('.PaperCalc__row')).toHaveCount(5);
+  expect((await page.locator('.PaperCalc__field').allTextContents()).slice(0, 4)).toEqual(rows);
+  expect(await here(page)).toEqual({ place: 4, text: '' });
+  // Only a new row that is finished lets the oldest go.
+  await type(page, ['5', 'enter'], '.CalcKeys');
+  await expect(page.locator('.PaperCalc__row')).toHaveCount(4);
+  expect(await here(page)).toEqual({ place: 3, text: '' });
+});
+
+test('a graph view stays within one question and returns home for the next', async ({ page, appUrl }) => {
+  await inMath(page, appUrl);
+  await page.locator('.PaperRow__tool').click();
+  await moved(page);
+  await flick(page, 'x', 0, -30, '.CalcKeys');
+  await type(page, ['minus', '3'], '.CalcKeys');
+  await worked(page);
+  const graph = page.locator('.PaperGraph');
+  await expect(graph).toBeVisible();
+  const box = (await graph.boundingBox())!;
+  await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
+  await page.mouse.down();
+  await page.mouse.move(box.x + box.width / 2 + 45, box.y + box.height / 2 + 24, { steps: 4 });
+  await page.mouse.up();
+  await expect.poll(() => page.evaluate(() => JSON.parse(localStorage.getItem('apcy:calculator:sat-math') ?? 'null')?.viewport)).not.toBeNull();
+  const view = await page.evaluate(() => JSON.parse(localStorage.getItem('apcy:calculator:sat-math') ?? 'null')?.viewport);
+  await back(page);
+  await page.locator('.PaperRow__tool').click();
+  await expect.poll(() => page.evaluate(() => JSON.parse(localStorage.getItem('apcy:calculator:sat-math') ?? 'null')?.viewport)).toEqual(view);
+  await back(page);
+  const before = await page.locator('.PhoneDoc__stem').innerText();
+  await send(page, { type: 'drill', skill: CHOICES });
+  await expect.poll(() => page.locator('.PhoneDoc__stem').innerText()).not.toEqual(before);
+  await expect(row(page)).toBeVisible();
+  await page.locator('.PaperRow__tool').click();
+  await expect.poll(() => page.evaluate(() => JSON.parse(localStorage.getItem('apcy:calculator:sat-math') ?? 'null')?.viewport)).toBeNull();
 });
 
 test('a number answer is typed on the app’s own keys, with a keyboard that is plugged in as before, and the system’s keyboard stays away', async ({ page, appUrl }) => {
@@ -729,6 +806,11 @@ test('on its side the phone has the question at the left and the paper at the ri
   expect(paper.x).toBeGreaterThanOrEqual(doc.x + doc.width - 1);
   expect(await page.locator('.PhoneDoc').evaluate(doc => (doc as HTMLElement).inert)).toBe(false);
   await expect(page.locator('.Paper__asked')).toBeHidden();
+  expect(await page.locator('.PaperGiven').evaluate(line => {
+    const arrow = line.querySelector('.PaperGiven__whole')!.getBoundingClientRect();
+    const chip = line.querySelector('.PaperGiven__chip')!.getBoundingClientRect();
+    return { inset: getComputedStyle(line).paddingLeft, arrow: Math.round(arrow.left - line.getBoundingClientRect().left), chip: chip.left >= arrow.right - 1 };
+  })).toEqual({ inset: '4px', arrow: 4, chip: true });
   await type(page, ['2', 'x']);
   const line = async () => (await page.locator('.PaperLine--live').boundingBox())!, sheet = async () => (await page.locator('.Paper__sheet').boundingBox())!;
   expect((await sheet()).height).toBeGreaterThanOrEqual((await line()).height);

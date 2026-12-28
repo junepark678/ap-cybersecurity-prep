@@ -23,8 +23,8 @@ import type { Program } from './keys';
 import { Strip } from './Strip';
 
 const LOOK = 'phone';
-/** As many rows as a phone has room for. With the third full, the first one goes when a new one is begun. */
-export const ROWS = 3;
+/** As many rows that hold something as are kept, over an empty one. */
+const ROWS = 3;
 
 /** The stored view as the graph takes it: four numbers it can use, or null for home. */
 function viewOf(stored: unknown): Viewport | null {
@@ -53,7 +53,9 @@ export function useCalculator(program: Program, { open, onTick }: { /** It is on
   const [, redraw] = useReducer((count: number, _: void) => count + 1, 0);
   useEffect(() => store.subscribe(() => redraw()), [store]);
   const { expressions, angle, viewport } = store.state;
-  const shown = expressions.slice(-ROWS);
+  const shown = expressions;
+  /** How many rows hold something. */
+  const filled = expressions.filter(row => row.text.trim()).length;
   const { lines, rows, names } = useLines(shown.map(row => row.text), angle, shown.map(row => row.id));
   const fields = useRef(new Map<string, MathFieldHandle>());
   const [active, setActive] = useState(() => shown[shown.length - 1].id);
@@ -76,12 +78,12 @@ export function useCalculator(program: Program, { open, onTick }: { /** It is on
   // The caret is in the row that is written in, from the first frame and after a row came or went.
   const wanted = useRef<string | null>(null);
   // It is opened to work something out: the caret goes into an empty row at the end, a new one where the last holds
-  // something. What was kept stands over it, and a graph that was kept does not come up over the paper by itself.
+  // something: a new number never joins an old one, and no row goes for it. What was kept stands over it, and a graph
+  // that was kept does not come up over the paper by itself.
   useLayoutEffect(() => {
     if (!open) return;
     const last = shown[shown.length - 1];
     if (!last.text.trim()) return go(last.id);
-    if (expressions.length >= ROWS) store.removeItem(expressions[0].id);
     const made = store.insert(last.id);
     go(made ?? last.id);
   }, [open]);
@@ -101,8 +103,8 @@ export function useCalculator(program: Program, { open, onTick }: { /** It is on
     const place = shown.findIndex(row => row.id === id);
     if (place < shown.length - 1) return go(shown[place + 1].id);
     if (!shown[place].text.trim()) return;
-    // The paper of a calculator runs on: with every row in use, the first one goes.
-    if (expressions.length >= ROWS) store.removeItem(expressions[0].id);
+    // The paper of a calculator runs on: past the rows it keeps, the first ones go.
+    for (const row of expressions.slice(0, Math.max(0, filled - ROWS))) store.removeItem(row.id);
     const made = store.insert(id);
     if (made) go(made);
   }
@@ -185,6 +187,13 @@ export function calculatorStore(program: Program): CalculatorStore {
   const store = kept.get(program) ?? practiceStore(DEVICE, `apcy:calculator:${program}`);
   kept.set(program, store);
   return store;
+}
+let questionOfGraph: string | null = null;
+/** A graph belongs to one question: left alone while that question is open, home again for the next. */
+export function questionChanged(program: Program, question: string): void {
+  if (questionOfGraph === question) return;
+  questionOfGraph = question;
+  calculatorStore(program).setView(null);
 }
 
 /** The calculator over the question, with no paper under it: its graph stands on it. */

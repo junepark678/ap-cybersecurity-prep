@@ -2,6 +2,7 @@ package dev.apcyprep.practice.shell
 
 import android.os.Handler
 import android.os.Looper
+import android.os.Build
 import android.util.Log
 import android.webkit.JavascriptInterface
 import android.webkit.WebView
@@ -91,8 +92,10 @@ class Bridge(private val onSignal: (Signal) -> Unit, private val onParts: (Parts
     val target = page ?: return
     main.post {
       if (page !== target) return@post
+      if (Build.VERSION.SDK_INT < Build.VERSION_CODES.Q) return@post
       val scale = target.scale
-      val upper = (top * scale).toInt().coerceIn(0, target.height)
+      val fromBottom = (200 * target.resources.displayMetrics.density).toInt()
+      val upper = (top * scale).toInt().coerceAtLeast(target.height - fromBottom).coerceIn(0, target.height)
       val lower = (bottom * scale).toInt().coerceIn(upper, target.height)
       val edge = (200 * target.resources.displayMetrics.density).toInt().coerceAtMost(target.width / 2)
       target.systemGestureExclusionRects = if (lower > upper && edge > 0) listOf(
@@ -102,7 +105,9 @@ class Bridge(private val onSignal: (Signal) -> Unit, private val onParts: (Parts
   }
 
   fun clearGestureExclusion() {
-    page?.let { target -> main.post { if (page === target) target.systemGestureExclusionRects = emptyList() } }
+    page?.let { target -> main.post {
+      if (page === target && Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) target.systemGestureExclusionRects = emptyList()
+    } }
   }
 
   fun send(intent: Intent) {

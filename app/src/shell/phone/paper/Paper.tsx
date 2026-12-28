@@ -94,10 +94,10 @@ function Asked({ parts, zoom, able, onPut, onWhole, onPeek }: { parts: readonly 
       const held = hold.current, peeked = done();
       looked.current = peeked;
       if (peeked) return;
-      if (held?.far) { pointerTook.current = true; return; }
+      if (held?.far) { event.preventDefault(); event.stopPropagation(); pointerTook.current = true; setTimeout(() => { pointerTook.current = false; }, 0); return; }
       const chip = (event.target as Element).closest<HTMLElement>('[data-given]');
       const part = chip && parts[Number(chip.dataset.given)];
-      if (part) { event.preventDefault(); event.stopPropagation(); pointerTook.current = true; onPut(part); }
+      if (part) { event.preventDefault(); event.stopPropagation(); pointerTook.current = true; setTimeout(() => { pointerTook.current = false; }, 0); onPut(part); }
     }} onPointerCancel={() => { looked.current = done(); }}
     onContextMenu={event => event.preventDefault()}
     onClick={event => {
@@ -144,6 +144,7 @@ export function Paper({ program, stem, asked, lines, onLines, calculator, calcul
   const parts = useMemo(() => givens(stem, ON_KEYS[program]), [stem, program]);
   const first = useMemo(() => lastFormula(parts), [parts]);
   const sheet = useRef<HTMLDivElement>(null), root = useRef<HTMLDivElement>(null), page = useRef<HTMLDivElement>(null), words = useRef<HTMLDivElement>(null);
+  const atEnd = useRef(true);
   const zoom = useTextZoom(root);
   const place = placeOf(paper);
   const aiming = useRef<Aiming | null>(null);
@@ -168,24 +169,28 @@ export function Paper({ program, stem, asked, lines, onLines, calculator, calcul
       return drawing ? HIGHS.find(size => free >= size + (typeof was === 'number' && was <= size ? 0 : SPARE)) ?? null : null;
     });
   };
+  /** The line being written is in sight: the last one at the paper's end, an older one where it stands. */
+  const follow = () => {
+    const { lines, at } = now.current, box = sheet.current, row = box?.children[at];
+    if (!box || !row) return;
+    if (at === lines.length - 1) { box.scrollTop = box.scrollHeight; atEnd.current = true; return; }
+    const edge = box.getBoundingClientRect(), here = row.getBoundingClientRect();
+    if (here.top < edge.top) box.scrollTop -= edge.top - here.top; else if (here.bottom > edge.bottom) box.scrollTop += here.bottom - edge.bottom;
+  };
   const kept = useRef(all);
   useLayoutEffect(() => {
     if (kept.current !== all) { kept.current = all; onLines(all); }
     // What is being written stays in sight.
-    const box = sheet.current, row = box?.children[at] as HTMLElement | undefined;
-    if (box && row) {
-      if (at === all.length - 1) box.scrollTop = box.scrollHeight;
-      else {
-        const edge = box.getBoundingClientRect(), here = row.getBoundingClientRect();
-        if (here.top < edge.top) box.scrollTop -= edge.top - here.top; else if (here.bottom > edge.bottom) box.scrollTop += here.bottom - edge.bottom;
-      }
-    }
+    follow();
     fit();
   }, [all, at]);
   // The room changes without a key: the calculator comes and goes, the phone is turned, a face arrives late.
   useLayoutEffect(() => {
     if (typeof ResizeObserver === 'undefined' || !page.current || !words.current) return undefined;
-    const sizes = new ResizeObserver(fit);
+    const sizes = new ResizeObserver(() => {
+      if (atEnd.current || now.current.at < now.current.lines.length - 1) follow();
+      fit();
+    });
     sizes.observe(page.current);
     sizes.observe(words.current);
     return () => sizes.disconnect();
@@ -273,7 +278,10 @@ export function Paper({ program, stem, asked, lines, onLines, calculator, calcul
         const drawn = (event.target as Element).closest('.Math'), part = drawn && givenAt(parts, drawn);
         if (part) give(part);
       }}>{asked}</div>
-      <div ref={sheet} class="Paper__sheet" role="group" aria-label={paperText.sheet}>
+      <div ref={sheet} class="Paper__sheet" role="group" aria-label={paperText.sheet} onScroll={event => {
+        const box = event.currentTarget;
+        atEnd.current = box.scrollHeight - box.scrollTop - box.clientHeight <= 4;
+      }}>
         {all.map((line, n) => <Row key={n} line={line} n={n + 1} live={n === at} caret={n === at ? caret : null} aiming={aiming}
           onPiece={piece => { onTick(); write(here => again(here, piece)); }} onAim={to => { if (!calculating) aim(to); }} onTake={to => { if (!calculating) take(n, to); }} />)}
       </div>
