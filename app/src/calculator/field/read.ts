@@ -1,3 +1,4 @@
+import { ENDLESS, isEndless } from '../functions';
 import { isCall, nameLength, NO_NAMES, rowNames, type Names } from '../names';
 import { box, char, chars, factorStart, isFunction, isWord, stands, STRUCTURES, word, WORDY, type Atom, type Box, type Row, type Spans } from './tree';
 
@@ -66,6 +67,7 @@ export function read(text: string, names: Names = NO_NAMES, byHand = false): { r
       const head = isWord(base) ? [mark(word(base), piece.start, piece.start + low)] : letters({ ...piece, text: base });
       return [...head, sub, ...primes];
     }
+    if (isEndless(piece.text)) return [mark(word(ENDLESS), piece.start, piece.end)];
     if (!isWord(piece.text)) return letters(piece);
     const structure = STRUCTURES[piece.text];
     const drawn = mark(word(piece.text), piece.start, piece.end);

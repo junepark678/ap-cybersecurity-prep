@@ -466,6 +466,38 @@ export function* integrate(fn: Sample, a: number, b: number, span: Span): Genera
   }
 }
 
+/** The two ways agree in every digit that is shown, and one more. */
+const SAME_INTEGRAL = 1e-11;
+
+/**
+ * The integral of `fn` with one bound or both at ∞ (#720): from the finite one on, with x = a + ((1 - t) / t)^p for t from 0 to 1,
+ * once with p = 1 and once with p = 3. What the first way does not see of a tail or a peak the second sees elsewhere, so a
+ * value is given only where both have one and it is the same. A tail that goes down as slowly as 1/x never has one.
+ */
+export function* integrateToInfinity(fn: Sample, a: number, b: number, span: Span): Generator<void, number> {
+  if (a === b) throw notConverged(span, 'no interval');
+  if (a > b) return -(yield* integrateToInfinity(fn, b, a, span));
+  if (!Number.isFinite(a) && !Number.isFinite(b)) return (yield* integrateToInfinity(fn, a, 0, span)) + (yield* integrateToInfinity(fn, 0, b, span));
+  const [from, side] = Number.isFinite(a) ? [a, 1] : [b, -1];
+  const along = (p: number): Sample => function* (t) {
+    const s = (1 - t) / t;
+    let value = NaN;
+    try {
+      value = (yield* fn(from + side * s ** p)) * p * s ** (p - 1) / t / t;
+    } catch (error) {
+      // `e^x` in `x / e^x` is too large far out: the function is not undefined there, only out of reach.
+      if (!(error instanceof CalcFailure && error.code === 'overflow')) throw error;
+    }
+    if (!Number.isFinite(value)) throw notConverged(span, 'too far out');
+    return value;
+  };
+  const first = yield* integrate(along(1), 0, 1, span);
+  const second = yield* integrate(along(3), 0, 1, span);
+  // Nothing at all is what a peak far out looks like to both.
+  if (!(Math.abs(first - second) <= SAME_INTEGRAL * Math.abs(first)) || first === 0) throw notConverged(span, 'two ways differ');
+  return first;
+}
+
 interface Context {
   readonly fn: Sample;
   readonly lo: number;

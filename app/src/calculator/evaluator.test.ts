@@ -319,7 +319,7 @@ describe('failures carry a code and the span of the offending text', () => {
     ['max(1)', 'arity', 0, 6],
     ['nthroot(8)', 'arity', 0, 10],
     ['f(1)', 'unknownName', 0, 1],
-    ['foo(1)', 'unknownName', 0, 1],
+    ['foo(1)', 'unknownName', 0, 3],
     ['1+zz', 'unknownName', 2, 3],
     ['x', 'unknownName', 0, 1],
     ['sin+1', 'unknownName', 0, 3]

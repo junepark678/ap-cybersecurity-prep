@@ -53,6 +53,8 @@
     font: var(--weight-regular) calc(var(--wk-type) * var(--wk-text)) / 1.35 var(--font-ui);
     -webkit-tap-highlight-color: transparent;
   }
+  /* The calculator itself has the focus only when no row can take it. */
+  .Wk:focus { outline: none; }
   .Wk[data-look="phone"], .WkLine[data-look="phone"] {
     --wk-page: var(--md-surface);
     --wk-ink: var(--md-on-surface);
@@ -148,6 +150,11 @@
 
   /* The rows. The list scrolls by itself; nothing else in the calculator does. */
   .Wk__list { flex: 1 1 0; min-height: 0; margin: 0; padding: 0 0 8px; list-style: none; overflow: hidden auto; overscroll-behavior: contain; scrollbar-width: thin; }
+  /* Undo lies on no row that is written in: the rows end above it for as long as it is there. */
+  .Wk .Wk__list[data-undo] { padding-bottom: 56px; }
+  .Wk[data-look="phone"] .Wk__list[data-undo] { padding-bottom: 60px; }
+  /* No room for one more row. */
+  .Wk__full { margin: 0; padding: 0 8px 6px 36px; color: var(--wk-quiet); font-size: max(11px, calc(13px * var(--wk-text))); }
   .WkRow { position: relative; border-bottom: 1px solid var(--wk-hair); background: var(--wk-page); transform: translateX(var(--wk-swipe, 0)); touch-action: pan-y; }
   /* Over its neighbours: the grip under the field's caret hangs below the row. */
   .WkRow[data-caret] { z-index: 1; background: var(--wk-soft); }
@@ -250,6 +257,23 @@
   .WkSlider[data-dragging] .WkSlider__thumb { transform: scale(1.25); }
   .WkSlider__track:focus-visible { outline: none; }
   .WkSlider__track:focus-visible .WkSlider__thumb { box-shadow: 0 0 0 2px var(--wk-page), 0 0 0 5px var(--colour-focus); }
+  @media (forced-colors: active) {
+    .WkSlider__rail, .WkSlider__fill, .WkSlider__thumb { forced-color-adjust: none; }
+    .WkSlider__rail { background: CanvasText; opacity: 1; height: 2px; margin-top: -1px; }
+    .WkSlider__fill { background: Highlight; }
+    .WkSlider__thumb { background: Highlight; box-shadow: 0 0 0 2px Canvas; }
+    .WkSlider__track:focus-visible .WkSlider__thumb { box-shadow: 0 0 0 2px Canvas, 0 0 0 5px CanvasText; }
+  }
+
+  /* The range a path is drawn over while its row writes none: as quiet as a slider's ends. */
+  .WkRange {
+    display: inline-flex; align-items: baseline; gap: 0.3em; min-height: 24px; margin-left: -4px; padding: 0 4px; border-radius: 4px; color: var(--wk-quiet);
+    font-size: max(11px, calc(var(--wk-type-small) * var(--wk-text))); font-variant-numeric: tabular-nums; white-space: nowrap;
+  }
+  .WkRange:hover { background: var(--wk-press); color: var(--wk-ink); }
+  .WkRange__letter { font-family: var(--font-symbols), var(--font-ui); font-style: italic; }
+  .Wk[data-look="phone"] .WkRange { position: relative; min-height: 32px; }
+  .Wk[data-look="phone"] .WkRange::after { content: ""; position: absolute; inset: -8px 0; }
 
   /* A cell that a number is typed into. */
   .WkCell {
@@ -327,6 +351,9 @@
     border-radius: 12px; background: var(--wk-raised); color: var(--wk-ink); box-shadow: var(--wk-shadow); transform: translateX(-50%);
     font-size: calc(var(--wk-type-key) * var(--wk-text) * var(--wk-key-text)); pointer-events: none;
   }
+  /* At an end of a row of keys it stands inside the keypad. */
+  .WkPad__row > .WkKey:first-child .WkKey__held { left: 0; transform: none; }
+  .WkPad__row > .WkKey:last-child .WkKey__held { left: auto; right: 0; transform: none; }
   .WkPad[data-page="letters"] .WkKey { padding: 2px 1.5px; }
 
   /* A menu, or a few controls, over the calculator. */
@@ -375,6 +402,7 @@
   /* While the divider is dragged nothing eases: the edge is under the hand. */
   .Wk[data-moving] * { transition: none !important; }
   @media (prefers-reduced-motion: reduce) {
-    .Wk *, .Wk *::before, .Wk *::after { animation-duration: 1ms !important; transition-duration: 1ms !important; }
+    /* Nothing at all, not a short one: a popup that eases in is still hidden when it asks for the focus. */
+    .Wk *, .Wk *::before, .Wk *::after { animation: none !important; transition: none !important; }
   }
 }

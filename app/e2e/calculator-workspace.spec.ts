@@ -940,7 +940,7 @@ test.describe('calculator workspace', () => {
   });
 
   test('says of a row that only a graph shows that it needs one, and calls it no fault (#720)', async ({ page, appUrl, shot }) => {
-    await open(page, appUrl, { query: '&look=exam&rule=scientific', seed: seedOf(['x = 3', 'x^2+y^2=4', '2+', '7*8']) });
+    await open(page, appUrl, { query: '&look=exam&rule=scientific', seed: seedOf(['y = 2x+1', 'x^2+y^2=4', '2+', '7*8']) });
     await box(page, 4).focus();
     for (const number of [1, 2]) {
       await expect(part(line(page, number), 'words')).toHaveText(words.noGraph);
@@ -958,5 +958,311 @@ test.describe('calculator workspace', () => {
     await expect(graph(page)).toBeVisible();
     await expect(line(page, 1)).toHaveAttribute('data-curve', '');
     await expect(part(page, 'words')).toHaveCount(0);
+  });
+
+  /** A text pasted where the caret is. */
+  const paste = (page: Page, text: string) => page.locator(':focus').evaluate((element, pasted) => {
+    const data = new DataTransfer();
+    data.setData('text/plain', pasted);
+    element.dispatchEvent(new ClipboardEvent('paste', { clipboardData: data, bubbles: true, cancelable: true }));
+  }, text);
+  const numbers = (count: number) => Array.from({ length: count }, (_, index) => String(index + 1));
+  /** Whether `inner` lies inside `outer`, to the pixel. */
+  const within = async (inner: Locator, outer: Locator) => {
+    const [a, b] = [(await inner.boundingBox())!, (await outer.boundingBox())!];
+    return a.x >= b.x - 0.5 && a.y >= b.y - 0.5 && a.x + a.width <= b.x + b.width + 0.5 && a.y + a.height <= b.y + b.height + 0.5;
+  };
+
+  test('puts the caret back into its row when what had the focus goes (#720 N1)', async ({ page, appUrl }) => {
+    for (const look of ['exam', 'phone'] as const) {
+      await open(page, appUrl, look === 'exam' ? { query: '&look=exam' } : { query: '&look=phone', width: 412, height: 870 });
+      await box(page, 1).focus();
+      await page.keyboard.type('x^2');
+      await part(line(page, 1), 'menu').click();
+      await page.getByRole('menuitemradio', { name: words.table, exact: true }).click();
+      await expect(box(page, 1), look).toBeFocused();
+      await part(line(page, 1), 'menu').focus();
+      await page.keyboard.press('Enter');
+      await page.keyboard.press('Enter');
+      await expect(box(page, 1), look).toBeFocused();
+      await page.keyboard.press('End');
+      await page.keyboard.press('Enter');
+      await page.keyboard.type('2a+1');
+      await line(page, 2).locator('.WkChip').focus();
+      await page.keyboard.press('Enter');
+      await expect(box(page, 2), look).toBeFocused();
+      expect(await texts(page), look).toEqual(['x^2', '2a+1', 'a = 1']);
+      // A slider's end that was typed: the cell goes, and the caret is in a row again.
+      await page.getByRole('button', { name: wt('sliderTo', { name: 'a' }), exact: true }).click();
+      await page.keyboard.press('Enter');
+      await expect.poll(() => page.evaluate(() => !!document.activeElement?.closest('.MathField')), { message: look }).toBe(true);
+      // A press on the page beside the calculator has the focus, and keeps it.
+      await page.evaluate(() => {
+        const beside = document.createElement('button');
+        beside.id = 'beside';
+        beside.style.cssText = 'position:fixed;right:0;bottom:0;width:4px;height:4px;z-index:99';
+        document.body.append(beside);
+      });
+      await page.locator('#beside').click();
+      await page.locator('#beside').evaluate(element => element.remove());
+      await page.waitForTimeout(100);
+      expect(await page.evaluate(() => !!document.activeElement?.closest('.Wk')), look).toBe(false);
+    }
+  });
+
+  test('gives a popup the keys where motion is reduced: the arrows and Escape (#720 T1)', async ({ page, appUrl }) => {
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    const table = { kind: 'paired-data', id: 't1', rows: [['1', '2'], ['2', '4'], ['3', '7']], model: 'linear', prediction: '', fit: false, visible: true };
+    await open(page, appUrl, { query: '&look=exam', seed: seedOf(['y=x^2'], [null, table]) });
+    await box(page, 1).focus();
+    const item = (name: string) => page.locator('.WkPopup').getByText(name, { exact: true }).locator('xpath=ancestor-or-self::button');
+    const menus: [string, Locator, string, string][] = [
+      ['add', part(page.locator('.WkBar'), 'add'), words.expression, words.table],
+      ['row', part(line(page, 1), 'menu'), words.table, words.remove],
+      ['fit', part(page, 'fit'), words.linear, words.quadratic]
+    ];
+    for (const [name, button, first, second] of menus) {
+      for (const way of ['pointer', 'key'] as const) {
+        await box(page, 1).focus();
+        if (way === 'pointer') await button.click();
+        else { await button.focus(); await page.keyboard.press('Enter'); }
+        await expect(item(first), `${name} ${way}`).toBeFocused();
+        await page.keyboard.press('ArrowDown');
+        await expect(item(second), `${name} ${way}`).toBeFocused();
+        await page.keyboard.press('ArrowUp');
+        await expect(item(first), `${name} ${way}`).toBeFocused();
+        expect(await page.locator('.WkPopup').evaluate(element => { const style = getComputedStyle(element); return [style.animationName, style.transitionDuration, style.visibility]; })).toEqual(['none', '0s', 'visible']);
+        await page.keyboard.press('Escape');
+        await expect(page.locator('.WkPopup'), `${name} ${way}`).toHaveCount(0);
+        await expect(page.locator('.Wk')).toBeVisible();
+        expect(await page.evaluate(() => !!document.activeElement?.closest('.Wk')), `${name} ${way}`).toBe(true);
+      }
+    }
+    // The menu has no list: the box itself has the keys, and Escape puts it away.
+    await part(page.locator('.WkBar'), 'menu').click();
+    await expect(page.locator('.WkPopup')).toBeFocused();
+    await page.keyboard.press('Escape');
+    await expect(page.locator('.WkPopup')).toHaveCount(0);
+    await part(page.locator('.WkBar'), 'menu').focus();
+    await page.keyboard.press('Enter');
+    await expect(page.locator('.WkPopup')).toBeFocused();
+    await page.keyboard.press('Escape');
+    await expect(page.locator('.WkPopup')).toHaveCount(0);
+    await expect(part(page.locator('.WkBar'), 'menu')).toBeFocused();
+  });
+
+  test('says the range a path is drawn over, and writes it into the row at a press (#720 T3)', async ({ page, appUrl, shot }) => {
+    await open(page, appUrl, { query: '&look=exam', seed: seedOf(['(t^2, t^3-t)', 'r = 1+cos(theta)', 'y = x', '(cos(t), sin(t)): -2<=t<=2']) });
+    await box(page, 3).focus();
+    await expect(graph(page)).toBeVisible();
+    await expect(part(line(page, 1), 'range')).toHaveText(/^0\s*≤\s*t\s*≤\s*2π$/);
+    await expect(part(line(page, 2), 'range')).toHaveText(/^0\s*≤\s*θ\s*≤\s*2π$/);
+    await expect(part(page, 'range')).toHaveCount(2);
+    await expect(part(line(page, 1), 'range')).toHaveAccessibleName(wt('pathRange', { name: 't', to: words.wholeTurn }));
+    await shot('t3-range', 'viewport');
+    // A press writes it as the row reads it, and the caret stands in its first end.
+    await part(line(page, 1), 'range').click();
+    await expect.poll(async () => (await texts(page))![0]).toBe('(t^2, t^3-t):0<=t<=2pi');
+    await expect(box(page, 1)).toBeFocused();
+    await expect(part(line(page, 1), 'range')).toHaveCount(0);
+    await expect(line(page, 1)).toHaveAttribute('data-curve', '');
+    await page.keyboard.press('Backspace');
+    await page.keyboard.type('-2');
+    // The field writes the row as it reads it.
+    await expect.poll(async () => (await texts(page))![0]).toBe('(t^2,t^3-t):-2<=t<=2pi');
+    await shot('t3-written', 'viewport');
+    // With the keys, and for a polar curve.
+    await part(line(page, 2), 'range').focus();
+    await page.keyboard.press('Enter');
+    await expect.poll(async () => (await texts(page))![1]).toBe('r = 1+cos(theta):0<=theta<=2pi');
+    await expect(box(page, 2)).toBeFocused();
+    await expect(part(page, 'range')).toHaveCount(0);
+    // One step back takes it out again.
+    await page.keyboard.press('Control+z');
+    await expect.poll(async () => (await texts(page))![1]).toBe('r = 1+cos(theta)');
+    await expect(part(line(page, 2), 'range')).toBeVisible();
+  });
+
+  test('says a path\'s range in degrees as 0 to 360, as quietly as the ends of a slider, and a finger has it (#720 T3)', async ({ page, appUrl }) => {
+    await open(page, appUrl, { query: '&look=phone', width: 412, height: 870, seed: seedOf(['(cos(a*t), sin(t))', 'a = 2'], [], 'degrees') });
+    await expect(part(line(page, 1), 'range')).toHaveText(/^0\s*≤\s*t\s*≤\s*360$/);
+    const look = (element: Element) => [getComputedStyle(element).color, getComputedStyle(element).fontSize];
+    const end = page.getByRole('button', { name: wt('sliderFrom', { name: 'a' }), exact: true });
+    expect(await part(line(page, 1), 'range').evaluate(look)).toEqual(await end.evaluate(look));
+    expect((await part(line(page, 1), 'range').boundingBox())!.height).toBeGreaterThanOrEqual(32);
+    await part(line(page, 1), 'range').click();
+    await expect.poll(async () => (await texts(page))![0]).toBe('(cos(a*t), sin(t)):0<=t<=360');
+  });
+
+  test('takes x = 3 as a value where there is no graph (#720 T5)', async ({ page, appUrl, shot }) => {
+    await open(page, appUrl, { query: '&look=exam&rule=scientific', seed: seedOf(['x = 3', '2x+1', 'y = 2', 'x^2+y', 'y = 2x+1', '']) });
+    await box(page, 6).focus();
+    await expect(result(page, 2)).toHaveAttribute('data-value', '7');
+    await expect(result(page, 4)).toHaveAttribute('data-value', '11');
+    await expect(part(line(page, 1), 'words')).toHaveCount(0);
+    await expect(part(line(page, 5), 'words')).toHaveText(words.noGraph);
+    await expect(part(page, 'mark')).toHaveCount(0);
+    // The rows are stored as they are written.
+    expect(await texts(page)).toEqual(['x = 3', '2x+1', 'y = 2', 'x^2+y', 'y = 2x+1', '']);
+    await shot('t5-values', 'viewport');
+    // Without its row x has no value, as before.
+    await box(page, 1).focus();
+    await page.keyboard.press('Control+a');
+    await page.keyboard.press('Backspace');
+    await box(page, 6).focus();
+    await expect(part(line(page, 2), 'words')).toHaveText(wt('unknownName', { name: 'x' }));
+  });
+
+  test('brings the fit of a table into view when it is chosen (#720 T6)', async ({ page, appUrl, shot }) => {
+    const table = { kind: 'paired-data', id: 't1', rows: [['0', '1'], ['1', '3'], ['2', '5'], ['3', '7.5'], ['', '']], model: 'linear', prediction: '', fit: false, visible: true };
+    await open(page, appUrl, { query: '&look=exam', seed: seedOf(['y = x', 'y = 2x', '1+2', '3*4', '5-1', '6/3', '2^5'], [null, table]) });
+    const list = page.locator('.Wk__list');
+    await page.locator('.WkTable__cell').first().focus();
+    await part(page, 'fit').click();
+    await page.getByRole('menuitemradio', { name: words.linear, exact: true }).click();
+    await expect(part(page, 'equation')).toBeVisible();
+    expect(await within(part(page, 'equation'), list)).toBe(true);
+    expect(await within(part(page, 'r2'), list)).toBe(true);
+    await shot('t6-fit', 'viewport');
+    // Another kind of curve has a longer foot: it is in view as well.
+    await list.evaluate(element => { element.scrollTop = 0; });
+    await part(page, 'fit').click();
+    await page.getByRole('menuitemradio', { name: words.quadratic, exact: true }).click();
+    await expect(part(page, 'r2')).toBeVisible();
+    expect(await within(part(page, 'r2'), list)).toBe(true);
+  });
+
+  test('says "full" where one more row does not fit, and takes nothing of a page that does not fit whole (#720 T7)', async ({ page, appUrl, shot }) => {
+    await open(page, appUrl, { query: '&look=exam', seed: seedOf(numbers(32)) });
+    const list = page.locator('.Wk__list');
+    await box(page, 32).focus();
+    await page.keyboard.press('End');
+    await page.keyboard.press('Enter');
+    await expect(part(page, 'full')).toHaveText(words.rowLimit);
+    expect(await within(part(page, 'full'), list)).toBe(true);
+    await expect(page.locator('.WkRow')).toHaveCount(32);
+    await expect(box(page, 32)).toBeFocused();
+    await shot('t7-full', 'viewport');
+    // It goes as soon as something is typed, and stands under the row that asked.
+    await page.keyboard.type('1');
+    await expect(part(page, 'full')).toHaveCount(0);
+    await box(page, 3).focus();
+    await page.keyboard.press('End');
+    await page.keyboard.press('Enter');
+    await expect(line(page, 3).locator('xpath=following-sibling::*[1]')).toHaveAttribute('data-part', 'full');
+  });
+
+  test('takes nothing of a pasted page that does not fit whole (#720 T7)', async ({ page, appUrl }) => {
+    // Five lines where three rows are left.
+    await open(page, appUrl, { query: '&look=exam', seed: seedOf(numbers(29)) });
+    await box(page, 29).focus();
+    await page.keyboard.press('End');
+    await paste(page, '+1\n40\n41\n42\n43');
+    await expect(part(page, 'full')).toHaveText(words.rowLimit);
+    expect(await texts(page)).toEqual(numbers(29));
+    await expect(box(page, 29)).toBeFocused();
+    await expect(result(page, 29)).toHaveAttribute('data-value', '29');
+    // Four lines fit.
+    await paste(page, '+1\n40\n41\n42');
+    await expect.poll(() => texts(page)).toEqual([...numbers(28), '29+1', '40', '41', '42']);
+    await expect(part(page, 'full')).toHaveCount(0);
+  });
+
+  test('draws the slider in the system\'s colours where they are forced (#720 T8)', async ({ page, appUrl, shot, browserName }) => {
+    test.skip(browserName !== 'chromium', 'forced colours are emulated in Chromium only');
+    await page.emulateMedia({ forcedColors: 'active' });
+    await open(page, appUrl, { query: '&look=exam', seed: seedOf(['a = 2', 'y = a*x', '']) });
+    await box(page, 3).focus();
+    const paint = (name: string) => page.locator(`.WkSlider__${name}`).evaluate(element => {
+      const style = getComputedStyle(element);
+      return { colour: style.backgroundColor, opacity: style.opacity, height: element.getBoundingClientRect().height };
+    });
+    const page_ = await page.locator('.Wk').evaluate(element => getComputedStyle(element).backgroundColor);
+    for (const name of ['rail', 'fill', 'thumb']) {
+      const { colour, opacity, height } = await paint(name);
+      expect(colour, name).not.toBe('rgba(0, 0, 0, 0)');
+      expect(colour, name).not.toBe(page_);
+      expect(opacity, name).toBe('1');
+      expect(height, name).toBeGreaterThanOrEqual(2);
+    }
+    expect((await paint('thumb')).colour).not.toBe((await paint('rail')).colour);
+    await shot('t8-forced-colours', 'viewport');
+  });
+
+  for (const look of ['exam', 'phone'] as const) {
+    test(`keeps Undo off the row that is written in, in the look of the ${look} (#720 K5)`, async ({ page, appUrl, shot }) => {
+      const apart = async () => {
+        const [pill, row] = [(await part(page, 'undo').boundingBox())!, (await page.locator('.WkRow[data-caret]').boundingBox())!];
+        return row.y + row.height <= pill.y + 0.5 || row.y >= pill.y + pill.height - 0.5;
+      };
+      await open(page, appUrl, look === 'exam' ? { query: '&look=exam', seed: seedOf(numbers(16)) } : { query: '&look=phone', width: 412, height: 870, seed: seedOf(numbers(16)) });
+      await box(page, 16).focus();
+      await part(line(page, 16), 'delete').click();
+      await expect(part(page, 'undo')).toBeVisible();
+      await expect(box(page, 15)).toBeFocused();
+      expect(await apart(), look).toBe(true);
+      await shot(`k5-undo-${look}`, 'viewport');
+      // Once something is typed, Undo would take that back and not the row: it is put away.
+      if (look === 'exam') await page.keyboard.type('+1'); else for (const name of ['plus', 'digit-1']) await key(page, name).click();
+      await expect(result(page, 15)).toHaveAttribute('data-value', '16');
+      await expect(part(page, 'undo')).toHaveCount(0);
+      await expect(page.locator('.WkRow')).toHaveCount(15);
+    });
+  }
+
+  test('shows the bubble of a held key whole (#720 K6)', async ({ page, appUrl, shot }) => {
+    for (const look of ['phone', 'exam'] as const) {
+      await open(page, appUrl, look === 'phone' ? { query: '&look=phone', width: 412, height: 870 } : { query: '&look=exam' });
+      if (look === 'exam') await part(page.locator('.WkBar'), 'keypad').click();
+      await key(page, 'page-functions').click();
+      // The first row of keys: the bubble stands over the keypad's upper edge.
+      const sin = (await key(page, 'sin').boundingBox())!;
+      await page.mouse.move(sin.x + sin.width / 2, sin.y + sin.height / 2);
+      await page.mouse.down();
+      const bubble = key(page, 'sin').locator('.WkKey__held');
+      await expect(bubble).toBeVisible();
+      expect(await within(bubble, page.locator('.Wk')), look).toBe(true);
+      // Nothing lies on it and nothing cuts it: the middle of each of its edges is its own.
+      const own = await bubble.evaluate(element => {
+        (element as HTMLElement).style.pointerEvents = 'auto';
+        const box = element.getBoundingClientRect();
+        const [x, y] = [(box.left + box.right) / 2, (box.top + box.bottom) / 2];
+        return [[box.left + 2, y], [box.right - 2, y], [x, box.top + 2], [x, box.bottom - 2], [x, y]]
+          .map(([px, py]) => element.contains(document.elementFromPoint(px!, py!)));
+      });
+      expect(own, look).toEqual([true, true, true, true, true]);
+      await shot(`k6-held-${look}`, 'viewport');
+      await page.mouse.up();
+    }
+  });
+
+  test('gives ∞ on a long press of the integral, and the integral on a short one (#720)', async ({ page, appUrl }) => {
+    await open(page, appUrl, { query: '&look=phone', width: 412, height: 870 });
+    await key(page, 'page-functions').click();
+    await expect(key(page, 'integral').locator('.WkKey__more')).toHaveText('∞');
+    const place = (await key(page, 'integral').boundingBox())!;
+    await page.mouse.move(place.x + place.width / 2, place.y + place.height / 2);
+    await page.mouse.down();
+    await expect(key(page, 'integral').locator('.WkKey__held')).toHaveText('∞');
+    await page.mouse.up();
+    expect(await texts(page)).toEqual(['infinity']);
+    await expect(line(page, 1).locator('.MathField__sheet')).toContainText('∞');
+    await key(page, 'enter').click();
+    await key(page, 'integral').click();
+    await expect.poll(async () => (await texts(page))![1]).toMatch(/^integral\(/);
+  });
+
+  test('gives the rows of an old sheet that have one colour their dashes (#720 K7)', async ({ page, appUrl, shot }) => {
+    const old = seedOf([], [null, { kind: 'paired-data', rows: [['1', '2'], ['2', '4'], ['3', '7']], model: 'linear', prediction: '' }]);
+    old.expressions = [{ id: 'e1', text: 'y = x', visible: true }, { id: 'e7', text: 'y = 2x', visible: true }, { id: 'e2', text: 'y = 3x', visible: true }];
+    await open(page, appUrl, { query: '&look=exam', seed: old });
+    await expect(graph(page)).toBeVisible();
+    await expect(line(page, 1).locator('.WkRow__dash')).toHaveCount(0);
+    await expect(line(page, 2).locator('.WkRow__dash')).toHaveCount(1);
+    await expect(line(page, 3).locator('.WkRow__dash')).toHaveCount(0);
+    const colour = (number: number) => part(line(page, number), 'dot').evaluate(element => getComputedStyle(element).getPropertyValue('--wk-curve'));
+    expect(await colour(2)).toBe(await colour(1));
+    expect(await colour(3)).not.toBe(await colour(1));
+    await shot('k7-old-sheet', 'viewport');
   });
 });

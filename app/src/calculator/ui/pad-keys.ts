@@ -56,7 +56,8 @@ const LETTERS = page('letters', 'abc', 'pageLetters');
 const LESS = sign('less', '<', 'keyLess', '<', { face: '≤', press: '<=', name: 'keyAtMost' });
 const GREATER = sign('greater', '>', 'keyGreater', '>', { face: '≥', press: '>=', name: 'keyAtLeast' });
 const DERIVATIVE = sign('derivative', 'd/dx', 'keyDerivative', 'derivative');
-const INTEGRAL = sign('integral', '∫', 'keyIntegral', 'integral');
+/** Held, the bound that only an integral takes. */
+const INTEGRAL = sign('integral', '∫', 'keyIntegral', 'integral', { face: '∞', press: 'infinity', name: 'keyInfinity' });
 
 /** Each page is rows of keys of one width: the numbers and the functions have eight to a row, the letters ten. */
 const PAD: Readonly<Record<PadPage, readonly (readonly PadKey[])[]>> = {
