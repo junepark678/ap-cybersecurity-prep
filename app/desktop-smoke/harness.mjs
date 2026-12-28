@@ -234,7 +234,15 @@ export async function createHarness(config) {
     setRect: (rect) => state.client.setWindowRect(rect),
     handles: () => state.client.windowHandles(),
     clickSelector: async (selector) => state.client.clickElement(await state.client.css(selector)),
+    elementRect: async (selector) => state.client.elementRect(await state.client.css(selector)),
     sendKeysTo: async (selector, text) => state.client.sendKeys(await state.client.css(selector), text),
+    clickAt: async (x, y) => {
+      await state.client.performActions([{ type: 'pointer', id: 'smoke-mouse', parameters: { pointerType: 'mouse' }, actions: [
+        { type: 'pointerMove', origin: 'viewport', x: Math.round(x), y: Math.round(y) },
+        { type: 'pointerDown', button: 0 }, { type: 'pointerUp', button: 0 },
+      ] }]);
+      await state.client.releaseActions();
+    },
     screenshot: () => state.client.screenshot(),
   };
 

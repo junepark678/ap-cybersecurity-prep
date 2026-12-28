@@ -107,10 +107,9 @@ const finishModule = async () => {
 
 async function checkMathTools() {
     await clickBtn('Calculator');
-    await css('.Calc[data-mode=scientific]');
-    await click('.CalcPanel__modes label:has(input[value=graphing])');
-    await css('.Calc[data-mode=graphing]');
-    await click('.CalcFit summary');
+    await css('.CalcPanel .Wk');
+    await click('.CalcPanel [data-part="add"]');
+    await click('[role="menuitem"][data-choice="table"]');
     const pairs = [
         [1, 14],
         [2, 18],
@@ -127,17 +126,20 @@ async function checkMathTools() {
             ['x', x],
             ['y', y],
         ]) {
-            const field = '.CalcFit input[aria-label="Row ' + (index + 1) + ', ' + name + '"]';
+            const field = `.CalcPanel .WkTable[aria-label="Table 1"] input[aria-label="${name} ${index + 1}"]`;
             await client.sendKeys(await css(field), String(value));
         }
+        if (index < pairs.length - 1) await click(`.CalcPanel .WkTable[aria-label="Table 1"] input[aria-label="x ${index + 2}"]`);
     }
-    await client.sendKeys(await css('.CalcFit__control input'), '4.5');
-    await css('canvas.Graph__canvas[data-render=done][aria-label*="8 data points"]');
+    await click('.CalcPanel .WkTable__fit [data-part="fit"]');
+    await click('[role="menuitemradio"][data-choice="linear"]');
+    await css('.CalcPanel canvas.GraphSurface__canvas');
     const result = await js(() => ({
-        values: [...document.querySelectorAll('.CalcFit__values dd')].slice(0, 2).map((e) => e.textContent.trim()),
-        prediction: document.querySelector('.CalcFit output').textContent.trim(),
+        label: document.querySelector('.CalcPanel canvas.GraphSurface__canvas')?.getAttribute('aria-label'),
+        table: document.querySelector('.CalcPanel .WkTable__equation')?.textContent.trim(),
     }));
-    assert.deepEqual(result, { values: ['3', '12'], prediction: 'Predicted y = 25.5' });
+    assert.match(result.label, /Graph of/);
+    assert.match(result.table, /3x\s*\+\s*12/);
     log('verified regression', result);
     await clickBtn('Close calculator');
 }

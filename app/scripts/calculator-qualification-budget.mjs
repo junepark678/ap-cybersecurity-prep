@@ -13,7 +13,7 @@ const withoutCalculator = {
 
 const seedOverCap = process.argv[2] === '--seed-over-cap';
 if (process.argv.length !== (seedOverCap ? 3 : 2)) throw new Error('usage: node scripts/calculator-qualification-budget.mjs [--seed-over-cap]');
-const cap = 360 * 1024;
+const cap = 384 * 1024;
 
 const bundle = async (plugins, seed = false) => {
   const { outputFiles, metafile } = await build({

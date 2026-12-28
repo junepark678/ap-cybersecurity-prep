@@ -296,6 +296,26 @@ describe('the calculator store (#347, #719)', () => {
     expect(restored.state.tables).toEqual([null, ranges]);
   });
 
+  it('keeps a slider drag in one undo step however long it rests', () => {
+    const { store, advance } = setup({
+      v: 1, angle: 'radians', mode: 'graphing', viewport: null, tables: [null],
+      expressions: [{ id: 'e1', text: 'a = 1', visible: true }, { id: 'e2', text: 'y = a x', visible: true }]
+    }, ['graphing']);
+    store.edit('e1', 'a = 1.1');
+    advance(500);
+    store.edit('e1', 'a = 1.2');
+    store.beginSliderDrag('e1');
+    store.edit('e1', 'a = 2');
+    advance(TYPING_BURST_MS + 500);
+    store.edit('e1', 'a = 3');
+    store.endSliderDrag('e1');
+    expect(store.undo()).toEqual({ id: 'e1', caret: 7 });
+    expect(texts(store)).toEqual(['a = 1.2', 'y = a x']);
+    expect(store.undo()).toEqual({ id: 'e1', caret: 5 });
+    expect(texts(store)).toEqual(['a = 1', 'y = a x']);
+    expect(store.undo()).toBeNull();
+  });
+
   it('reports an unreadable stored value until dismissed', () => {
     const { store } = setup({ v: 2, anything: true });
     expect(store.resetNotice).toBe(true);

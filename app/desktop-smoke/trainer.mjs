@@ -307,6 +307,44 @@ async function main() {
     await heading('Trainer');
   });
 
+  await check('trainer.calculator-key', async () => {
+    await click(button('Settings'));
+    for (const program of ['Cybersecurity', 'Calculus BC', 'Reading and Writing']) {
+      const label = `//label[contains(@class,"Program__switch")][.//span[normalize-space()="${program}"]]`;
+      const control = await shown(`${label}//input[@role="switch"]`);
+      if (await client.elementProperty(control, 'checked')) await client.clickElement(control);
+    }
+    await click(button('Back'));
+    await heading('Trainer');
+    await click('//button[starts-with(@aria-label, "Start 5 minutes")]');
+    await heading('Question 1');
+    await sleep(500);
+    await run('xdotool', ['key', 'k'], { env: profile.env, timeout: 5000 });
+    const field = await shown('//div[contains(@class,"CalcPanel")]//input[@aria-label="Row 1"]');
+    await client.sendKeys(field, 'sec(pi/3)');
+    await until(() => client.execute('return document.querySelector(".CalcPanel .WkResult")?.getAttribute("data-value") === "2"'), 'calculator result 2');
+    await run('xdotool', ['key', 'k'], { env: profile.env, timeout: 5000 });
+    await until(() => client.execute('return !document.querySelector(".CalcPanel")'), 'calculator to close');
+    await heading('Question 1');
+
+    // Reopen for the original N1 path: Table must leave the calculator as the keyboard target.
+    await run('xdotool', ['key', 'k'], { env: profile.env, timeout: 5000 });
+    const row = await shown('//div[contains(@class,"CalcPanel")]//input[@aria-label="Row 1"]');
+    await client.clearElement(row);
+    await client.sendKeys(row, 'y=x');
+    await click('//button[@aria-label="Row 1 menu"]');
+    await click('//button[@role="menuitem" and @data-choice="table"]');
+    assert.equal(await client.execute('return !!document.activeElement?.closest(".CalcPanel")'), true, 'focus remains in the calculator after Table');
+    await run('xdotool', ['key', 'n', 'b'], { env: profile.env, timeout: 5000 });
+    await sleep(150);
+    await heading('Question 1');
+    assert.equal((await client.findElements('xpath', '//div[@class="TrainerQuestion"]//*[@aria-checked="true"]')).length, 0);
+    assert.equal((await client.findElements('xpath', '//*[normalize-space()="Not known yet"]')).length, 0);
+    assert.equal((await client.findElements('xpath', '//h2[normalize-space()="Explanation"]')).length, 0);
+    await click(button('Leave'));
+    await heading('Trainer');
+  });
+
   let answered;
   await check('trainer.journey-answer', async () => {
     await click('//button[starts-with(@aria-label, "Start 5 minutes")]');

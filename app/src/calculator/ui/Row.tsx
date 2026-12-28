@@ -34,7 +34,8 @@ export interface RowHandlers {
   readonly onLines: (id: string, lines: readonly string[]) => void;
   readonly onFraction: (id: string) => void;
   readonly onSlide: (id: string, text: string) => void;
-  readonly onSlideDone: () => void;
+  readonly onSlideStart: (id: string) => void;
+  readonly onSlideEnd: (id: string) => void;
   readonly onRange: (spec: ParameterSpec) => void;
   /** Writes the range of a path into its row. */
   readonly onPathRange?: (id: string) => void;
@@ -129,7 +130,8 @@ export function Row({ row, number, idPrefix, colour, dash, curve, shown, caret, 
     </div>
     {slider ? <div class="WkRow__under">
       <Slider name={slider.row.name} value={slider.row.value} spec={slider.spec} systemKeyboard={systemKeyboard} onTyping={handlers.onTyping}
-        onValue={value => handlers.onSlide(row.id, rowText(slider.row.name, value, slider.spec))} onDone={handlers.onSlideDone} onRange={handlers.onRange} />
+        onValue={value => handlers.onSlide(row.id, rowText(slider.row.name, value, slider.spec))} onDragStart={() => handlers.onSlideStart(row.id)}
+        onDragEnd={() => handlers.onSlideEnd(row.id)} onRange={handlers.onRange} />
     </div> : null}
     {path ? <div class="WkRow__under">
       <button type="button" class="WkRange" data-part={PART.range} aria-label={wt('pathRange', { name: path.name, to: path.to === '360' ? path.to : wt('wholeTurn') })}

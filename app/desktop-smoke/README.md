@@ -63,13 +63,26 @@ in `$APCY_DESKTOP_CACHE/smoke/latest` points to the directory with
 `--only` run can help diagnose a failure but cannot qualify the build.
 Run the harness tests from `app/` with `node --test desktop-smoke/*.test.mjs`.
 
+The calculator checks use the current `CalcPanel` / `Wk` workspace: the
+scientific expression evaluates and remains in `tools.calculator.expressions`,
+the graphing part paints the blue and pink curves and announces their
+intersection, and a row's Table action keeps focus inside the calculator. The
+Trainer check isolates SAT Math, opens the calculator with `K`, evaluates
+`sec(pi/3)`, closes with `K`, then opens a `y=x` row menu, chooses Table and
+presses `n` and `b`; the question stays unanswered without a “Not known yet”
+verdict or explanation.
+These checks still require the real desktop shell for release evidence; the
+WebKit development-page run verifies their page selectors and calculator
+behavior without exercising Tauri or native input.
+
 ## The Trainer's commands
 
 `trainer.mjs` drives the same development AppImage for the native bridge of ADR 0010 section 3.7: the message
 fallback under the unchanged policy, the private store, the GTK folder chooser (answered with `xdotool`), the sync
 folder, and what a relaunch from a second copy of the AppDir keeps. It then empties the Trainer's files and goes through
-the screens as a new learner: dismiss the folder chooser, answer one question, restart the app, continue the set with
-that answer counted, and save the answers to Downloads, where the file must be `trainer-log-<day>.jsonl`. `tools/desktop-linux.sh smoke` runs it after the shell checks, with the same options:
+the screens as a new learner: dismiss the folder chooser, isolate SAT Math and verify the calculator shortcut and
+evaluation without answering the question, answer one question, restart the app, continue the set with that answer
+counted, and save the answers to Downloads, where the file must be `trainer-log-<day>.jsonl`. `tools/desktop-linux.sh smoke` runs it after the shell checks, with the same options:
 
 ```sh
 dbus-run-session -- node desktop-smoke/trainer.mjs --appdir <extracted AppImage> --webkit-driver <wrapper>
@@ -107,6 +120,7 @@ this build or on this platform, with the reason) and `skip` are the outcomes.
 | Export | a marked own-origin blob with a hostile `download` name is saved under `practice-attempt-<stamp>.json` with the exact bytes; a second export never overwrites the first; nothing is written outside Downloads; an unmarked, foreign or non-UUID blob saves nothing |
 | Import | the exported file is read back through a file input, also with a name holding spaces and non-ASCII characters |
 | Home export/import (Linux) | a new sitting survives export, deletion, relaunch and import through Home, including the saved revision, snapshot and work visible on Resume |
+| Calculator | `app.calculator-sitting` evaluates and saves `2^10`; `app.calculator-graph` draws both curve colours and announces their intersection in the graphing part; `app.calculator-keys` proves Table keeps focus in the panel |
 | Storage | values (including 120 000 characters of non-ASCII text) survive a close and a relaunch; the store is in the `.dev` identifier folder of the profile |
 | Instance | a second launch exits 0 at once, the first keeps one window, one main process and its page |
 | Kill | SIGTERM of the app, SIGKILL of the app, SIGKILL of the app and its web helpers, each while a record is written every 100 ms: the store opens, no record below the recovered head is missing, at most `--kill-loss-ms` of writes are lost, and a write after recovery reads back |
