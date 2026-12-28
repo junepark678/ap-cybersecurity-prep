@@ -87,3 +87,7 @@ done
 inventory="$PWD/reviews/sat/study/drills/print.sha256"
 (cd "$out" && grep -E '\.(pdf|json)$' "$inventory" | sha256sum -c -)
 ```
+
+## Calculator worksheet print proof renewed (2026-12-28)
+
+Commit `ee94c7dab` changed calculator use in the graphing and regression labs. Their A4 and Letter proofs and source digests were renewed, with the unchanged print entries retained; no question or key changed. Both refreshed render checks pass with zero failures.
