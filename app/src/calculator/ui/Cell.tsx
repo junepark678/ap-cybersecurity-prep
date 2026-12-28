@@ -1,4 +1,5 @@
 import type { Ref } from 'preact';
+import { useRef } from 'preact/hooks';
 import { SIGNS } from '../../text/calculator-workspace';
 
 /** What the keypad types into: the field of a row, or a cell. */
@@ -39,6 +40,8 @@ export interface CellProps {
   /** An arrow at the edge of the cell: where the caret wants to go next. */
   readonly onEdge?: (direction: 'up' | 'down' | 'left' | 'right') => void;
   readonly onBlur?: () => void;
+  /** Escape in a cell of a row: the edit is dropped. Gets the value that stood there when the cell took the focus. */
+  readonly onEscape?: (value: string) => void;
   readonly onFocus?: () => void;
   readonly class?: string;
   readonly maxLength?: number;
@@ -54,7 +57,8 @@ const KEYBOARD = { shown: 'decimal', hidden: 'none' } as const;
 const PLAIN = { autoComplete: 'off', autoCapitalize: 'off', autoCorrect: 'off', spellcheck: false, enterKeyHint: 'next' } as const;
 
 /** A number typed into a table, a slider's end or an edge of the view. */
-export function Cell({ value, onValue, label, systemKeyboard, onTyping, onEnter, onEdge, onBlur, onFocus, class: extra, maxLength = 64, inputRef, invalid }: CellProps) {
+export function Cell({ value, onValue, label, systemKeyboard, onTyping, onEnter, onEdge, onBlur, onEscape, onFocus, class: extra, maxLength = 64, inputRef, invalid }: CellProps) {
+  const started = useRef(value);
   return <input ref={inputRef} class={`WkCell${extra ? ` ${extra}` : ''}`} value={shown(value)} aria-label={label} aria-invalid={invalid ? 'true' : undefined}
     maxLength={maxLength} {...PLAIN} inputMode={systemKeyboard ? KEYBOARD.shown : KEYBOARD.hidden}
     onInput={event => {
@@ -70,6 +74,7 @@ export function Cell({ value, onValue, label, systemKeyboard, onTyping, onEnter,
     }}
     onFocus={event => {
       const input = event.currentTarget;
+      started.current = kept(input.value);
       onTyping({ press: key => pressInput(input, key, onEnter) });
       onFocus?.();
     }}
@@ -77,6 +82,15 @@ export function Cell({ value, onValue, label, systemKeyboard, onTyping, onEnter,
     onKeyDown={event => {
       const input = event.currentTarget;
       if (event.altKey || event.ctrlKey || event.metaKey) return;
+      const row = input.closest<HTMLElement>('.WkRow');
+      // In a menu Escape is the menu's own, and closes it.
+      if (event.key === 'Escape' && row) {
+        event.preventDefault();
+        event.stopPropagation();
+        if (onEscape) onEscape(started.current); else onValue(started.current);
+        (row.querySelector<HTMLElement>('.MathField input') ?? row).focus();
+        return;
+      }
       if (event.key === 'Enter') { event.preventDefault(); onEnter?.(); return; }
       if (!onEdge) return;
       const [start, end] = [input.selectionStart ?? 0, input.selectionEnd ?? 0];

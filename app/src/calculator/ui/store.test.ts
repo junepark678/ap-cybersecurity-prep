@@ -70,6 +70,28 @@ describe('the calculator store (#347, #719)', () => {
     expect(store.insert(null)).toBeNull();
   });
 
+  it('opens used sheets in an unpersisted trailing row and keeps it out of undo until typing', () => {
+    const { store, saved } = setup({ v: 1, angle: 'radians', mode: 'scientific', viewport: null, tables: [], expressions: [{ id: 'e1', text: '3', visible: true }] });
+    expect(store.ensureTrailingRow()).toBe('e2');
+    expect(texts(store)).toEqual(['3', '']);
+    expect(saved).toEqual([]);
+    expect(store.undo()).toBeNull();
+
+    store.edit('e2', '4');
+    expect(saved).toHaveLength(1);
+    expect(saved[0]?.expressions).toEqual([{ id: 'e1', text: '3', visible: true }, { id: 'e2', text: '4', visible: true }]);
+    expect(store.undo()).toMatchObject({ id: 'e2' });
+    expect(texts(store)).toEqual(['3', '']);
+  });
+
+  it('returns the last row as the typing target when all 32 slots are already used', () => {
+    const { store } = setup();
+    for (let row = 1; row < LIMITS.maxRows; row += 1) store.insert(null, String(row));
+    expect(store.room).toBe(0);
+    expect(store.ensureTrailingRow()).toBe('e32');
+    expect(texts(store)).toHaveLength(LIMITS.maxRows);
+  });
+
   it('undoes a burst of typing in one step, and redoes it, with focus and caret for each', () => {
     const { store, advance } = setup();
     for (const text of ['s', 'si', 'sin', 'sin(', 'sin(1', 'sin(1)']) { store.edit('e1', text); advance(100); }
@@ -126,6 +148,22 @@ describe('the calculator store (#347, #719)', () => {
     expect(texts(full.store).filter(text => text)).toEqual(['7*8', '2', '3']);
     expect(full.store.room).toBe(0);
     expect(full.store.insertLines('e1', ['4'])).toBeNull();
+  });
+
+  it('uses the empty row after a pasted first line when the sheet is near its limit (#720 T7)', () => {
+    const { store, advance } = setup();
+    for (let index = 0; index < LIMITS.maxRows - 4; index += 1) store.insert(null, '2');
+    const last = store.state.expressions[store.state.expressions.length - 1]!.id;
+    store.edit(last, '7*8');
+    advance(TYPING_BURST_MS);
+    const trailing = store.ensureTrailingRow();
+    expect(trailing).toBe('e30');
+    store.edit(last, '7*8+1');
+    expect(store.insertLines(last, ['40', '41', '42'])).toBe('e32');
+    expect(store.room).toBe(0);
+    expect(texts(store).slice(-4)).toEqual(['7*8+1', '40', '41', '42']);
+    store.undo();
+    expect(texts(store).slice(-2)).toEqual(['7*8', '']);
   });
 
   it('starts a new undo step when typing moves to another row or after a checkpoint', () => {

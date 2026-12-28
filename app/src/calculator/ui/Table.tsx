@@ -96,7 +96,7 @@ export function Table({ table, number, colour, caret, fit, systemKeyboard, handl
     if (!go(row + (direction === 'up' ? -1 : 1), column)) handlers.onLeave(table.id, direction);
   };
   const words = fit ? fitWords(fit.result) : null;
-  return <li class="WkRow WkRow--table" ref={itemRef} data-table={table.id} data-caret={caret ? '' : undefined} data-hidden={table.visible ? undefined : ''}>
+  return <li class="WkRow WkRow--table" ref={itemRef} tabIndex={-1} data-table={table.id} data-caret={caret ? '' : undefined} data-hidden={table.visible ? undefined : ''}>
     <div class="WkRow__line">
       <button type="button" class="WkRow__dot WkRow__dot--points" style={{ '--wk-curve': colour }} aria-label={wt('showPoints', { number })}
         aria-pressed={table.visible} data-part={PART.dot} onPointerDown={event => handlers.onDotDown(table.id, event)} onClick={() => handlers.onDot(table.id)}>

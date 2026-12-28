@@ -158,20 +158,51 @@ export class CalculatorStore {
   }
 
   /**
+   * Gives an opened calculator a fresh place to type. The empty row is a live part of the sheet, but is not persisted
+   * or undoable until its first edit; this keeps opening and closing the tool from changing the saved worksheet.
+   */
+  ensureTrailingRow(): string | null {
+    const items = this.sheet.items;
+    const last = items[items.length - 1];
+    if (last?.kind === 'row' && this.current.expressions.find(row => row.id === last.id)?.text.trim() === '') return last.id;
+    if (!this.canInsert) return last?.kind === 'row' ? last.id : null;
+    const id = nextExpressionId(this.allIds());
+    const sheet = this.sheet;
+    const colour = freeColour(sheet, sheet.items.map(item => item.id));
+    const colours = colour === defaultColour(id) ? sheet.colours : { ...sheet.colours, [id]: colour };
+    const expressions = orderedRows([...this.current.expressions, blankExpression(id)], [...sheet.items, { kind: 'row', id }]);
+    this.current = withSheet(this.current, { ...sheet, items: [...sheet.items, { kind: 'row', id }], colours }, expressions);
+    this.read = null;
+    this.notify();
+    return id;
+  }
+
+  /**
    * Adds a row for each of `texts` after row `after`: the lines of a pasted page after its first, which the field has just
    * put into that row. The whole paste is one undo step. Returns the last row added, or null when they do not all fit: then
    * none is taken.
    */
   insertLines(after: string, texts: readonly string[]): string | null {
-    if (texts.length > this.room) return null;
+    const items = this.sheet.items;
+    const at = items.findIndex(item => item.id === after);
+    const next = at >= 0 ? items[at + 1] : undefined;
+    const last = items[items.length - 1];
+    const reusable = next?.kind === 'row' && next === last && this.current.expressions.find(row => row.id === next.id)?.text.trim() === '' ? next : null;
+    if (texts.length - (reusable ? 1 : 0) > this.room) return null;
     let joined = this.burst?.id === after && this.now() - this.burst.at < TYPING_BURST_MS && this.past.length > 0;
-    let last: string | null = null;
-    for (const text of texts) {
-      const id = this.insert(last ?? after, text, !joined);
-      if (id === null) break;
-      [last, joined] = [id, true];
+    let lastId: string | null = null;
+    let start = 0;
+    if (reusable) {
+      const expressions = this.current.expressions.map(row => row.id === reusable.id ? { ...row, text: texts[0]! } : row);
+      this.commit({ ...this.current, expressions }, reusable.id, !joined);
+      [lastId, start, joined] = [reusable.id, 1, true];
     }
-    return last;
+    for (const text of texts.slice(start)) {
+      const id = this.insert(lastId ?? after, text, !joined);
+      if (id === null) break;
+      [lastId, joined] = [id, true];
+    }
+    return lastId;
   }
 
   /**

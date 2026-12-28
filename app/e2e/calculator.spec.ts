@@ -36,9 +36,10 @@ const box = (scope: Page | Locator, number: number) => scope.getByRole('textbox'
 const result = (scope: Page | Locator, number: number) => scope.locator('.WkRow').nth(number - 1).locator('.WkResult');
 const graph = (scope: Page | Locator) => scope.locator('.Wk__graph');
 
-async function openPanel(page: Page) {
+async function openPanel(page: Page, focusedRow: number | 'last' = 1) {
   await opener(page).click();
-  await expect(box(dialog(page), 1)).toBeFocused();
+  if (focusedRow === 'last') await expect(dialog(page).locator('.WkRow').last().locator('.MathField__box')).toBeFocused();
+  else await expect(box(dialog(page), focusedRow)).toBeFocused();
   return dialog(page);
 }
 
@@ -165,7 +166,7 @@ test.describe('the Calculator tool in the exam frame', () => {
     await expect(panel).toHaveCount(0);
     await expect(opener(page)).toBeFocused();
     await opener(page).click();
-    await expect(box(dialog(page), 1)).toBeFocused();
+    await expect(box(dialog(page), 2)).toBeFocused();
     expect(await storedTexts(page)).toEqual(['2^10']);
     await expect(result(dialog(page), 1)).toHaveAttribute('data-value', '1024');
     await page.getByRole('button', { name: words.closeCalculator }).click();
@@ -233,6 +234,166 @@ test.describe('the Calculator tool in the exam frame', () => {
     await expect(opener(page)).toBeFocused();
   });
 
+  test('reopening after a question puts new work in an empty row at the end', async ({ page, appUrl, shot }) => {
+    await openFrame(page, appUrl, 'graphing');
+    let panel = await openPanel(page);
+    await typeRows(page, ['k', '(17-5)/3', '7*8']);
+    await expect(result(panel, 2)).toHaveAttribute('data-value', '4');
+    await expect(result(panel, 3)).toHaveAttribute('data-value', '56');
+    await page.keyboard.press('Escape');
+    await expect(panel).toHaveCount(0);
+
+    panel = await openPanel(page, 4);
+    await expect(box(panel, 4)).toBeFocused();
+    await shot('d-reopened-empty-row', panel);
+    await page.keyboard.type('k');
+    await page.keyboard.press('Enter');
+    await page.keyboard.type('(37-2)/5');
+    await expect(result(panel, 5)).toHaveAttribute('data-value', '7');
+    expect(await storedTexts(page)).toEqual(['k', '(17-5)/3', '7*8', 'k', '(37-2)/5']);
+  });
+
+  test('a table at the end gets a fresh row on reopen', async ({ page, appUrl }) => {
+    await openFrame(page, appUrl, 'graphing', 'table-last');
+    let panel = await openPanel(page);
+    await panel.locator('[data-part="add"]').click();
+    await page.getByRole('menuitem', { name: rowWords.table, exact: true }).click();
+    await page.keyboard.type('1');
+    await page.keyboard.press('Enter');
+    await page.keyboard.type('2');
+    await page.keyboard.press('Escape');
+    await expect(panel).toBeVisible();
+    await page.keyboard.press('Escape');
+    await expect(panel).toHaveCount(0);
+    panel = await openPanel(page, 2);
+    await page.keyboard.type('4*5');
+    await expect(result(panel, 2)).toHaveAttribute('data-value', '20');
+    await page.keyboard.press('Escape');
+    await expect(panel).toHaveCount(0);
+  });
+
+  test('a slider row at the end gets a fresh row on reopen', async ({ page, appUrl }) => {
+    await openFrame(page, appUrl, 'graphing', 'slider-last');
+    let panel = await openPanel(page);
+    await page.keyboard.type('y=ax');
+    await panel.locator('.WkRow').first().locator('[data-offer="a"]').click();
+    await page.keyboard.press('Escape');
+    await expect(panel).toHaveCount(0);
+    panel = await openPanel(page, 3);
+    await page.keyboard.type('2+2');
+    await expect(result(panel, 3)).toHaveAttribute('data-value', '4');
+  });
+
+  test('Escape in a slider end cancels that edit and returns typing to the row', async ({ page, appUrl, shot }) => {
+    await openFrame(page, appUrl, 'graphing');
+    const panel = await openPanel(page);
+    await page.keyboard.type('y=ax+b');
+    await panel.locator('.WkRow').first().locator('[data-offer="a"]').click();
+    const slider = panel.getByRole('slider', { name: /a/ });
+    await expect(slider).toBeVisible();
+    await panel.getByRole('button', { name: /from/ }).click();
+    const end = panel.locator('.WkSlider__end--edit');
+    await expect(end).toBeFocused();
+    await page.keyboard.press('Control+a');
+    await page.keyboard.type('9');
+    await page.keyboard.press('Escape');
+    await expect(panel).toBeVisible();
+    await expect(box(panel, 2)).toBeFocused();
+    await shot('e-slider-edit-cancelled', panel);
+    await page.keyboard.type('8');
+    await expect(box(panel, 2)).toHaveValue('a equals 18');
+    await page.keyboard.press('Escape');
+    await expect(panel).toHaveCount(0);
+  });
+
+  for (const [width, height] of [[360, 800], [412, 915], [960, 540], [1440, 900]] as const) {
+    test(`a slider end returns focus to its row at ${width}×${height}`, async ({ page, appUrl, shot }) => {
+      await openFrame(page, appUrl, 'graphing', `escape-${width}`, { width, height });
+      await opener(page).click();
+      const panel = dialog(page);
+      await expect(panel).toBeVisible();
+      await box(panel, 1).focus();
+      await page.keyboard.type('y=ax');
+      await panel.locator('.WkRow').first().locator('[data-offer="a"]').click();
+      await panel.getByRole('button', { name: /from/ }).click();
+      await page.keyboard.press('Control+a');
+      await page.keyboard.type('9');
+      await page.keyboard.press('Escape');
+      await expect(panel).toBeVisible();
+      await expect(box(panel, 2)).toBeFocused();
+      await shot(`e-slider-cancelled-${width}x${height}`, panel);
+      await page.keyboard.press('Escape');
+      await expect(panel).toHaveCount(0);
+    });
+  }
+
+  test('Escape in a table cell restores its value, leaves the calculator open and gives the cell back', async ({ page, appUrl, shot }) => {
+    await openFrame(page, appUrl, 'graphing');
+    const panel = await openPanel(page);
+    await panel.locator('[data-part="add"]').click();
+    await page.getByRole('menuitem', { name: rowWords.table, exact: true }).click();
+    const cell = panel.locator('.WkTable__cell').first();
+    await cell.fill('12');
+    await page.keyboard.press('Enter');
+    await cell.focus();
+    await cell.fill('99');
+    await page.keyboard.press('Escape');
+    await expect(panel).toBeVisible();
+    await expect(cell).toHaveValue('12');
+    await expect(panel.locator('.WkRow--table')).toBeFocused();
+    await shot('e-table-cell-cancelled', panel);
+    await page.keyboard.press('Escape');
+    await expect(panel).toHaveCount(0);
+  });
+
+  test('Escape in a function value cell restores the value and returns to its expression', async ({ page, appUrl }) => {
+    await openFrame(page, appUrl, 'graphing');
+    const panel = await openPanel(page);
+    await page.keyboard.type('y=x^2');
+    await panel.locator('.WkRow').first().locator('[data-part="menu"]').click();
+    await page.getByRole('menuitemradio', { name: rowWords.table, exact: true }).click();
+    const cell = panel.locator('.WkValues__x').first();
+    const original = await cell.inputValue();
+    await cell.fill('99');
+    await page.keyboard.press('Escape');
+    await expect(panel).toBeVisible();
+    await expect(cell).toHaveValue(original);
+    await expect(box(panel, 1)).toBeFocused();
+    await page.keyboard.press('Escape');
+    await expect(panel).toHaveCount(0);
+  });
+
+  test('Escape in a path range returns to its expression before the next Escape closes the calculator', async ({ page, appUrl, shot }) => {
+    await openFrame(page, appUrl, 'graphing');
+    const panel = await openPanel(page);
+    await page.keyboard.type('r=2+cos(theta)');
+    const range = panel.locator('[data-part="range"]');
+    await expect(range).toBeVisible();
+    await range.focus();
+    await page.keyboard.press('Escape');
+    await expect(panel).toBeVisible();
+    await expect(box(panel, 1)).toBeFocused();
+    await shot('e-path-range-cancelled', panel);
+    await page.keyboard.press('Escape');
+    await expect(panel).toHaveCount(0);
+  });
+
+  test('closing a sideways scrolled long row does not call the removed field scroller', async ({ page, appUrl, shot }) => {
+    const errors: string[] = [];
+    page.on('pageerror', error => errors.push(error.message));
+    await openFrame(page, appUrl, 'scientific');
+    const panel = await openPanel(page);
+    await page.keyboard.type(`${'1+'.repeat(100)}1`);
+    const scroller = panel.locator('.MathField__line').first();
+    await expect.poll(() => scroller.evaluate(element => element.scrollWidth > element.clientWidth)).toBe(true);
+    await shot('long-row-scrolled-before-close', panel);
+    await page.keyboard.press('Escape');
+    await expect(panel).toHaveCount(0);
+    await page.waitForTimeout(50);
+    expect(errors).toEqual([]);
+    await shot('long-row-closed-without-error', 'viewport');
+  });
+
   test('closing and reloading keep each attempt as it was, and attempts never share a state', async ({ page, appUrl }) => {
     await openFrame(page, appUrl, 'graphing', 'A');
     let panel = await openPanel(page);
@@ -246,7 +407,7 @@ test.describe('the Calculator tool in the exam frame', () => {
     await page.keyboard.press('Escape');
     await expect(dialog(page)).toHaveCount(0);
     expect(await stored(page, 'A')).toEqual(storedA);
-    panel = await openPanel(page);
+    panel = await openPanel(page, 3);
     await expect(result(panel, 2)).toHaveAttribute('data-value', '9');
 
     // Attempt B starts empty and its typing never reaches A.
@@ -260,8 +421,8 @@ test.describe('the Calculator tool in the exam frame', () => {
 
     // A reload builds A again from its stored text alone.
     await openFrame(page, appUrl, 'graphing', 'A');
-    panel = await openPanel(page);
-    await expect(panel.locator('.WkRow')).toHaveCount(2);
+    panel = await openPanel(page, 3);
+    await expect(panel.locator('.WkRow')).toHaveCount(3);
     await expect(result(panel, 2)).toHaveAttribute('data-value', '9');
     expect(await stored(page, 'A')).toEqual(storedA);
     expect(await storedTexts(page, 'B')).toEqual(['k=100']);
@@ -286,9 +447,9 @@ test.describe('the Calculator tool in the exam frame', () => {
     };
     await seed(page, old);
     await openFrame(page, appUrl, 'graphing');
-    const panel = await openPanel(page);
+    const panel = await openPanel(page, 'last');
     await expect(panel.getByRole('note')).toHaveCount(0);
-    await expect(panel.locator('.WkRow:not(.WkRow--table)')).toHaveCount(3);
+    await expect(panel.locator('.WkRow:not(.WkRow--table)')).toHaveCount(4);
     await expect(result(panel, 2)).toHaveAttribute('data-value', '1');
     await expect(result(panel, 3)).toHaveAttribute('data-value', '0.5');
     await expect(panel.locator('.WkBar__deg')).toBeVisible();

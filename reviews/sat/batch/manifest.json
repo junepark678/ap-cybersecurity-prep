@@ -7,11 +7,11 @@
   },
   "drill_print": {
     "path": "reviews/sat/study/drills/print.sha256",
-    "sha256": "38609d9d9e360bf6b905fa3f552fde0f93a26a6817c3bff08ba73131ca54bd24"
+    "sha256": "31e4a3eed338847f6a48ae23ab8847868ba842b585c24ccfdb69e1d7b08d1e37"
   },
   "drill_sources": {
     "path": "reviews/sat/study/drills/sources.sha256",
-    "sha256": "3eacf32bfa162e6b6ec525aeacc5e9873452780c93771b8321db52fc0fbd4fb9"
+    "sha256": "d332f20f522b521419bdbcf5c198c7d09201629068ef629d1703d625049e741e"
   },
   "forms": [
     {

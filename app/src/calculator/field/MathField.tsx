@@ -257,8 +257,11 @@ export function MathField(props: MathFieldProps) {
   }
 
   function overlay(): void {
+    const line = scroller.current;
+    const rowSheet = sheet.current;
+    if (!line || !rowSheet) return;
     places.current = null;
-    tighten(sheet.current!);
+    tighten(rowSheet);
     const { state } = model;
     const show = (element: HTMLElement, area: { left: number; top: number; width?: number; height?: number } | null) => {
       element.hidden = !area;
@@ -268,7 +271,6 @@ export function MathField(props: MathFieldProps) {
       if (area.width !== undefined) element.style.width = `${area.width}px`;
       if (area.height !== undefined) element.style.height = `${area.height}px`;
     };
-    const line = scroller.current!;
     const collapsed = isCaret(state);
     if (active.current) {
       const { rows, atoms } = measured();
@@ -297,7 +299,8 @@ export function MathField(props: MathFieldProps) {
   }
   /** Which sides of a long line go on. */
   function edges(): void {
-    const line = scroller.current!;
+    const line = scroller.current;
+    if (!line) return;
     const more = [line.scrollLeft > 1 && 'start', line.scrollLeft + line.clientWidth < line.scrollWidth - 1 && 'end'].filter(Boolean).join(' ');
     if (more) line.setAttribute('data-more', more); else line.removeAttribute('data-more');
   }
@@ -315,7 +318,7 @@ export function MathField(props: MathFieldProps) {
 
   return <div ref={field} class={`MathField${active.current ? ' MathField--active' : ''}`} onPointerDown={onPointerDown} onPointerMove={onPointerMove}
     onPointerUp={onPointerEnd} onPointerCancel={() => { touched.current = false; onPointerEnd(); }} onMouseDown={onMouseDown} onClick={onClick}>
-    <div ref={scroller} class="MathField__line" onScroll={() => { edges(); if (!grip.current!.hidden) over.current(); }}>
+    <div ref={scroller} class="MathField__line" onScroll={() => { edges(); if (grip.current && !grip.current.hidden) over.current(); }}>
       <div ref={sheet} class="MathField__sheet">
         <div ref={chosen} class="MathField__chosen" hidden />
         {draw(model.state.row, model.names)}
