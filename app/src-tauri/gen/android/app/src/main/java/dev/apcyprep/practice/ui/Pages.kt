@@ -8,6 +8,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.RowScope
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.WindowInsetsSides
 import androidx.compose.foundation.layout.displayCutout
@@ -39,6 +40,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.input.nestedscroll.nestedScroll
+import androidx.compose.ui.layout.layout
 import androidx.compose.ui.layout.onPlaced
 import androidx.compose.ui.layout.positionInParent
 import androidx.compose.ui.platform.LocalConfiguration
@@ -79,7 +81,7 @@ fun TabPage(shell: Shell, at: Place, title: String, actions: @Composable RowScop
   Scaffold(
     modifier = Modifier.fillMaxSize().nestedScroll(scroll.nestedScrollConnection),
     topBar = { TopAppBar(title = { Text(title) }, actions = actions, windowInsets = topEdges, scrollBehavior = scroll) },
-    bottomBar = { TabBar(shell, at) },
+    bottomBar = { PageBar(shell, at) },
     contentWindowInsets = pageEdges,
     content = content,
   )
@@ -88,12 +90,20 @@ fun TabPage(shell: Shell, at: Place, title: String, actions: @Composable RowScop
 /** A top page whose top bar is its own, as a search field is, or the bar of a selection. The navigation bar is the same. */
 @Composable
 fun TabPage(shell: Shell, at: Place, topBar: @Composable () -> Unit, content: @Composable (PaddingValues) -> Unit) {
-  Scaffold(modifier = Modifier.fillMaxSize(), topBar = topBar, bottomBar = { TabBar(shell, at) }, contentWindowInsets = pageEdges, content = content)
+  Scaffold(modifier = Modifier.fillMaxSize(), topBar = topBar, bottomBar = { PageBar(shell, at) }, contentWindowInsets = pageEdges, content = content)
+}
+
+/** During a fade both scaffolds leave room for the same bar, measured first by the shell. Under a gesture
+ * or another page each tab takes its own bar with it. */
+@Composable
+private fun PageBar(shell: Shell, at: Place) {
+  if (shell.nav.sharedTab == null) TabBar(shell, at)
+  else Spacer(Modifier.layout { _, constraints -> layout(constraints.maxWidth, shell.tabBarHeight) {} })
 }
 
 @Composable
-private fun TabBar(shell: Shell, at: Place) {
-  NavigationBar(windowInsets = bottomEdges) {
+internal fun TabBar(shell: Shell, at: Place, modifier: Modifier = Modifier) {
+  NavigationBar(modifier = modifier, windowInsets = bottomEdges) {
     for ((place, name, icon) in TABS) NavigationBarItem(
       selected = place == at, onClick = { shell.nav.go(place) },
       icon = { Icon(icon, contentDescription = null) }, label = { Text(stringResource(name)) },

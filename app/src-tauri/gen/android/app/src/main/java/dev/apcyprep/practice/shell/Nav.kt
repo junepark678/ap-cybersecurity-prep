@@ -10,7 +10,9 @@ import androidx.compose.runtime.mutableStateListOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.snapshots.Snapshot
+import androidx.compose.ui.MotionDurationScale
 import kotlinx.coroutines.NonCancellable
+import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.withContext
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
@@ -203,12 +205,17 @@ class Navigator(saved: String?, private val tell: (place: Place, over: Boolean) 
    */
   var gestured by mutableStateOf(false)
     private set
+
   val pull = Animatable(0f)
   var fromRight by mutableStateOf(false)
     private set
   var drift by mutableFloatStateOf(0f)
     private set
   private var touched = 0f
+
+  /** A single bar at rest and through a change of tab. A gesture moves two complete pages instead. */
+  internal val sharedTab: Place?
+    get() = (toward ?: shown).takeIf { shown.tab && it.tab && !gestured }
 
   /** A place with a document that waits for it to be drawn, and the serial that says so. */
   var awaited by mutableStateOf<Pair<Place, Int>?>(null)
@@ -218,8 +225,14 @@ class Navigator(saved: String?, private val tell: (place: Place, over: Boolean) 
   private fun say(place: Place, under: List<Place> = stack.dropLast(1)): Int = tell(place, !place.tab && Place.Question in under)
 
   /** The serial of what the engine was last told. */
-  var serial = say(top)
+  var serial by mutableStateOf(say(top))
     private set
+
+  /** The engine may already be drawing the next document before it acknowledges it. From the moment we ask,
+   * the page going away uses its picture. A page still waiting off screen cannot show its document either. */
+  internal fun documentOwner(drawn: Int?): Place? = top.takeIf {
+    it.document && awaited == null && drawn == serial && (it == shown || it == toward)
+  }
 
   fun save(): String = wire.encodeToString(ListSerializer(Place.serializer()), stack.toList())
 
@@ -271,8 +284,9 @@ class Navigator(saved: String?, private val tell: (place: Place, over: Boolean) 
     awaited = null
     instead = null
     reached = if (top.tab) Move.TAB else Move.POP
+    // Tell while the page that goes can still have its picture taken.
+    serial = say(to, stack.dropLast(2))
     if (stack.size > 1) stack.removeAt(stack.size - 1) else stack[0] = to
-    serial = say(to)
     return true
   }
 
@@ -295,18 +309,24 @@ class Navigator(saved: String?, private val tell: (place: Place, over: Boolean) 
   fun open(places: List<Place>) {
     awaited = null
     instead = null
+    serial = say(places.last(), places.dropLast(1))
     stack.clear()
     stack += places
     shown = top
     toward = null
     gestured = false
-    serial = say(top)
   }
 
   /** Draws the move to the top of the stack. Called by the shell whenever the top changes. */
   suspend fun settle() {
     val to = top
     if (to == shown && toward == null) return
+    if (currentCoroutineContext()[MotionDurationScale]?.scaleFactor == 0f) {
+      shown = to
+      toward = null
+      gestured = false
+      return
+    }
     // A gesture may have begun this move already: it goes on from where the finger left it.
     if (toward != to || !gestured) {
       gestured = false
@@ -317,9 +337,12 @@ class Navigator(saved: String?, private val tell: (place: Place, over: Boolean) 
     try {
       fraction.animateTo(1f, tween(((if (gestured) LET_GO_MS else MOVE_MS) * (1 - fraction.value)).toInt().coerceAtLeast(1), easing = LinearEasing))
     } finally {
-      shown = to
-      toward = null
-      gestured = false
+      // An outside entry can already have replaced the whole stack without a move.
+      if (toward == to) {
+        shown = to
+        toward = null
+        gestured = false
+      }
       withContext(NonCancellable) { fraction.snapTo(0f) }
     }
   }
