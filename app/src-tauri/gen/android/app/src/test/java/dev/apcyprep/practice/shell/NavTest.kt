@@ -158,6 +158,22 @@ class NavTest {
   }
 
   @Test
+  fun `an outside start changes the set before asking for a fresh question even over a question`() {
+    val calls = mutableListOf<String>()
+    val outside = Navigator(null) { place, _ -> calls += place.page; ++serial }
+    for (from in listOf(Place.Practice, Place.Skills, sheet, Place.Question)) {
+      outside.open(listOf(Place.Practice, Place.Skill(sheet.id), from))
+      val old = serial
+      calls.clear()
+      outside.startQuestion { calls += "start" }
+      assertEquals(listOf("start", "question"), calls)
+      assertNull(outside.documentOwner(old))
+      assertEquals(Place.Question, outside.documentOwner(serial))
+      assertEquals(if (from == Place.Question) Place.Skill(sheet.id) else Place.Practice, outside.below)
+    }
+  }
+
+  @Test
   fun `a shortcut and a return to the same question both need a fresh document`() {
     val stack = listOf(Place.Practice, Place.Question)
     nav.open(stack)

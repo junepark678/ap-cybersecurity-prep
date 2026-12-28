@@ -250,8 +250,7 @@ class Shell(private val context: Context, saved: Bundle?, private val onDrawn: (
     // It wins over the question that a return after a long time away opens.
     led = true
     if (entry == Entry.Skills) return nav.open(listOf(Place.Skills))
-    if (nav.top != Place.Question) nav.open(listOf(Place.Practice, Place.Question))
-    send(if (entry is Entry.Program) Intent.StartIn(entry.id) else Intent.Start)
+    nav.startQuestion { send(if (entry is Entry.Program) Intent.StartIn(entry.id) else Intent.Start) }
   }
 
   fun save(state: Bundle) = state.putString(STACK, nav.save())
@@ -275,9 +274,8 @@ class Shell(private val context: Context, saved: Bundle?, private val onDrawn: (
     if (SystemClock.elapsedRealtime() - since < awayMs || led || nav.save() != stackThen || bridge.deaf) return
     if (!kept.getBoolean(AT_QUESTION, false) || parts.question?.unsaved == true) return
     if (parts.question?.own == true && nav.holds(Place.Question)) return
-    if (nav.top != Place.Question) nav.open(listOf(Place.Practice, Place.Question))
     // A question that was answered then gives way to the next one.
-    send(Intent.Start)
+    nav.startQuestion { send(Intent.Start) }
   }
 
   fun send(intent: Intent) {
@@ -309,6 +307,8 @@ class Shell(private val context: Context, saved: Bundle?, private val onDrawn: (
   }
 
   fun attach(webView: WebView, look: Look) {
+    // Include the theme in hello even when the engine starts before Compose measures the insets.
+    bridge.send(Intent.Look(look.dark, look.colors(), Insets(0f, 0f, 0f, 0f)))
     bridge.attach(webView)
     // Check at dispatch too: the stack can change before Compose next updates the view.
     webView.setOnTouchListener { _, event ->

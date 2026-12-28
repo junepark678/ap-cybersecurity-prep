@@ -37,12 +37,14 @@ class Parts {
   var onboarding by mutableStateOf<OnboardingPart?>(null)
   var level by mutableStateOf<LevelPart?>(null)
   var document by mutableStateOf<DocumentPart?>(null)
+    private set
+  private var requested: DocumentPart? = null
 
   /** Whether the engine has said anything yet. */
   var heard by mutableStateOf(false)
 
   /** Takes a snapshot: the parts it holds replace what was there, and the others stay. */
-  fun take(message: String) {
+  fun take(message: String, afterPaint: (() -> Unit) -> Unit = { it() }) {
     val snapshot = wire.parseToJsonElement(message).jsonObject
     if (snapshot.getValue("v").jsonPrimitive.int != CONTRACT_VERSION) return
     val sent = snapshot.getValue("parts").jsonObject
@@ -64,7 +66,13 @@ class Parts {
     read("settings", SettingsPart.serializer()) { settings = it }
     read("onboarding", OnboardingPart.serializer()) { onboarding = it }
     read("level", LevelPart.serializer()) { level = it }
-    read("document", DocumentPart.serializer()) { document = it }
+    read("document", DocumentPart.serializer()) { next ->
+      // A JS animation frame runs before paint. Keep the surface up until the next web view draw
+      // includes it. A withdrawn acknowledgement may be reissued even for the same serial.
+      document = null
+      requested = next
+      if (next != null) afterPaint { if (requested === next) document = next }
+    }
     heard = true
   }
 }
@@ -150,7 +158,11 @@ class Bridge(private val onSignal: (Signal) -> Unit, private val onParts: (Parts
     fun snapshot(message: String) {
       main.post {
         if (deaf) return@post
-        parts.take(message)
+        parts.take(message) { ready ->
+          page?.postVisualStateCallback(0L, object : WebView.VisualStateCallback() {
+            override fun onComplete(requestId: Long) = ready()
+          })
+        }
         onParts(parts)
       }
     }
