@@ -102,7 +102,7 @@ html.Phone--beside .PaperGiven__whole { left: 0; }
 .Paper--calc .PaperGiven__chip[aria-disabled="true"] { opacity: 0.38; }
 .PaperGiven__chip--shown, .PaperGiven__chip--shown[aria-disabled="true"]:active { background: none; padding: 0 4px; }
 /* A comma and a prime are small already: at the size of the other signs nobody can tell them. */
-.PaperKeys [data-key="point"] .PhoneKey__sign { font-size: calc(17px * var(--zoom) / var(--phone-zoom, 1)); }
+.PaperKeys [data-key="point"] .PhoneKey__sign { font-size: calc(17px * var(--zoom)); }
 .PaperKeys [data-key="point"] .PhoneKey__sign--right { right: 9px; }
 /* The comma hangs low in its letter's height: up, clear of the point. */
 .PaperKeys [data-key="point"] .PhoneKey__sign--up { top: calc(-6px * var(--zoom)); }

@@ -859,6 +859,26 @@ test('every key has a name, the signs of a flick are keys of their own for a scr
   expect(await page.locator('.PhoneDoc').evaluate(doc => (doc as HTMLElement).inert)).toBe(true);
 });
 
+test('at twice the text size the signs still fit above and below a key', async ({ page, appUrl }) => {
+  await drill(page, appUrl, TOLERANT);
+  await openPaper(page);
+  for (const id of ['x', 'sin']) {
+    if (id === 'sin') await page.locator('.Paper__tool').click();
+    const key = page.locator(`.PhoneKeys [data-key="${id}"]`);
+    // Android's web view floors a font at 8px before doubling it, even the little signs.
+    const space = await key.evaluate(place => {
+      place.parentElement!.style.setProperty('--phone-zoom', '2');
+      for (const text of place.querySelectorAll<HTMLElement>('.PhoneKey__face, .PhoneKey__sign')) {
+        text.style.fontSize = `${Math.max(8, parseFloat(getComputedStyle(text).fontSize)) * 2}px`;
+      }
+      const upper = place.querySelector('.PhoneKey__sign--up')!.getBoundingClientRect();
+      const lower = place.querySelector('.PhoneKey__sign--down')!.getBoundingClientRect();
+      return lower.top - upper.bottom;
+    });
+    expect.soft(space, id).toBeGreaterThanOrEqual(17);
+  }
+});
+
 test('button labels are not selectable, while the question stays selectable', async ({ page, appUrl }) => {
   await drill(page, appUrl, CHOICES);
   expect(await page.locator('.PhoneChoice__mark').first().evaluate(node => getComputedStyle(node).userSelect)).toBe('none');
