@@ -298,7 +298,8 @@
     font-family: var(--font-symbols), var(--font-ui); font-style: italic; font-size: calc(14px * var(--wk-text));
   }
   .WkRow[data-caret] .WkTable__head, .WkRow[data-caret] .WkValues__head { background: var(--wk-press); }
-  .WkValues { flex: 1 1 100%; margin: 0; }
+  /* A value of ten digits with its power of ten has the room it needs; x gives it up. */
+  .WkValues { grid-template-columns: minmax(3em, 1fr) minmax(max-content, 1fr); flex: 1 1 100%; margin: 0; }
   .WkValues__y { display: flex; align-items: center; justify-content: flex-end; min-height: 30px; padding: 0 8px; background: var(--wk-soft); }
   .WkValues__none { color: var(--wk-quiet); }
   .WkTable__fit { padding-top: 2px; }
