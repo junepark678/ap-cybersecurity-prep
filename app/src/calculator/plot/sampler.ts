@@ -43,6 +43,8 @@ export const SAMPLING = {
   curvaturePx: 0.4,
   /** Halvings of one column, so the finest interval is 2^-28 of a column. */
   maxDepth: 28,
+  /** The same for a function that takes long (`grow`): a pole is chased to a 65,536th of a column (#720). */
+  longDepth: 16,
   /** A remaining step between the two ends of the finest interval that counts as a jump or pole, in pixels. */
   jumpPx: 0.5,
   /** Most midpoint evaluations for one column; fewer when the function's steps would not last. */
@@ -54,7 +56,7 @@ export const SAMPLING = {
   /** A settled interval of an audited column is checked at two off-centre points; one further than this from its chord is unresolved. */
   verifyPx: 1,
   /** Roots reported per function. */
-  maxRoots: 32,
+  maxRoots: 128,
   /** The first look at a curve that takes long: every so many columns. */
   firstStride: 8,
   /** Most pixel columns sampled, however wide the plot. */
@@ -123,6 +125,8 @@ export interface Curve {
   readonly coarse: boolean;
   /** Set while the rest of the curve is still to come. */
   readonly growing?: true;
+  /** Set with `growing` where the steps of a function that takes long ran out: this is as far as it comes (#720). */
+  readonly cut?: true;
   /** Set when the function could not be drawn at all (its step budget ran out); then `segments` is empty. */
   readonly failure: Failure | null;
 }
@@ -349,6 +353,8 @@ export function* sampleFunction(
       const right = yield* boundary(interval.xb, interval.yb, hole);
       let numerical = left.numerical || right.numerical;
       if (numerical) {
+        // Values that fail here and there are many small gaps, so what finding them costs is part of the column's work (#720).
+        used += 28;
         const near = tidy(Math.round(hole / unit) * unit);
         if (near !== hole && left.x < near && near < right.x) {
           const value = yield* evaluate(near);
@@ -367,7 +373,7 @@ export function* sampleFunction(
     function* look(interval: Interval, depth: number, probing = false): Generator<void> {
       const width = interval.xb - interval.xa;
       const middle = interval.xa + width / 2;
-      if (depth >= SAMPLING.maxDepth || !(middle > interval.xa && middle < interval.xb)) {
+      if (depth >= (grow ? SAMPLING.longDepth : SAMPLING.maxDepth) || !(middle > interval.xa && middle < interval.xb)) {
         leaves.push(yield* finest(interval));
         return;
       }
@@ -752,6 +758,8 @@ export function* sampleFunction(
     return best;
   }
 
+  const xs: number[] = [];
+  const ys: (number | undefined)[] = [];
   /** The samples so far, joined where the curve does not leap past the whole view. */
   const chords = (xs: readonly number[], ys: readonly (number | undefined)[]): Curve => {
     const pieces: number[][] = [];
@@ -769,8 +777,6 @@ export function* sampleFunction(
   };
 
   try {
-    const xs: number[] = [];
-    const ys: (number | undefined)[] = [];
     let perEval = 1;
     let shownAt = budget.remaining;
     for (const stride of grow ? [SAMPLING.firstStride, 1] : [1]) {
@@ -1166,6 +1172,8 @@ export function* sampleFunction(
   } catch (error) {
     allowance.remaining = 0;
     if (error instanceof Abandon) {
+      const drawn = chords(xs, ys);
+      if (grow && drawn.segments.length) return { ...drawn, cut: true };
       return { id: fn.id, label: fn.label, segments: [], roots: [], rootsLimited: false, breaks: [], unresolved: [], zeroSpans: [], coarse: false, failure: error.failure };
     }
     throw error;

@@ -12,7 +12,7 @@ type PointFilter = 'all' | 'roots' | 'intersections' | 'extrema' | 'endpoints';
 
 const KIND_WORD: Record<PointKind, GraphTextId> = {
   root: 'kindRoot', intersection: 'kindIntersection', maximum: 'kindMaximum', minimum: 'kindMinimum', endpoint: 'kindEndpoint',
-  intercept: 'kindIntercept', left: 'kindLeft', right: 'kindRight'
+  intercept: 'kindIntercept', left: 'kindLeft', right: 'kindRight', pole: 'kindPole'
 };
 
 /** Whether a point is one the filter shows. A point of several kinds (a root and minimum) shows under each. */

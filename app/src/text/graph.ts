@@ -26,6 +26,7 @@ export const graphText = {
   kindXIntercept: 'x-intercept',
   kindLeft: 'leftmost point',
   kindRight: 'rightmost point',
+  kindPole: 'pole',
   kindsJoin: '{first} and {second}',
   pointOne: '{kinds} of {name}',
   pointTwo: '{kinds} of {first} and {second}',

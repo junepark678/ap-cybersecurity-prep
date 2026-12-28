@@ -246,6 +246,7 @@ export function compileAll(inputs: readonly PlotFunction[], angle: Angle): Compi
   assertUniqueIds(inputs);
   const model = finish(planRowModel(inputs, bareAsDefinition()));
   const definitions = new Definitions(model, angle);
+  const polar = model.rows.some(row => row.parsed?.kind === 'polar');
   const result: CompiledFunction[] = [];
   for (const [position, input] of inputs.entries()) {
     if (input.visible === false) continue;
@@ -254,6 +255,11 @@ export function compileAll(inputs: readonly PlotFunction[], angle: Angle): Compi
     const unplottable = refusal(input, fallback);
     const parsed = row.parsed;
     if (row.kind === 'blank') { result.push(unplottable('blank', null)); continue; }
+    // Beside a polar row `r = 2` is the circle as well as the value (#720).
+    if (parsed?.kind === 'variable' && parsed.name === 'r' && polar && !row.staticFailure) {
+      result.push(pathRow(input, row, { kind: 'polar', radius: parsed.expression, range: null, span: parsed.expression.span }, position, definitions, angle));
+      continue;
+    }
     if (parsed?.kind === 'variable') { result.push(unplottable('notFunction', null, { label: parsed.name })); continue; }
     if (parsed?.kind === 'relation') { result.push(relationRow(input, row, parsed.comparison, position, definitions, model, angle)); continue; }
     if (parsed?.kind === 'parametric' || parsed?.kind === 'polar') { result.push(pathRow(input, row, parsed, position, definitions, angle)); continue; }

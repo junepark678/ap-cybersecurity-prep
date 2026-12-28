@@ -567,12 +567,16 @@ export class Surface {
       if (!entry) continue;
       if (entry.curve?.coarse || entry.relation?.coarse || entry.path?.coarse) notes.push({ text: graphText.surfaceTooFine, colour: row.colour });
       else if (entry.failure?.code === 'budgetExceeded') notes.push({ text: graphText.surfaceTooLong, colour: row.colour });
-      else rows.push({ entry, colour: row.colour, chosen: row.id === props.chosen });
+      else {
+        rows.push({ entry, colour: row.colour, chosen: row.id === props.chosen });
+        // What was drawn of a curve that takes too long stays, and is said to be a part (#720).
+        if (entry.curve?.cut) notes.push({ text: graphText.surfaceTooLong, colour: row.colour });
+      }
     }
     const { found, late } = this.sampling;
     const { chosen } = props;
     // Dots that are left out are said: where the steps ran out, and where there are more points than are listed (#720).
-    const short = (kind: string): boolean => kind === 'unfinished' || kind === 'more';
+    const short = (kind: string): boolean => kind === 'unfinished' || kind === 'more' || kind === 'rootBand';
     if (chosen !== null && late) notes.push({ text: graphText.surfaceSearching, colour: null });
     else if (chosen !== null && !this.sampling.busy && found?.whole && found.result.notes.some(note => short(note.kind) && note.ids.includes(chosen))) notes.push({ text: graphText.surfaceUnfinished, colour: null });
     return { rows, notes };
@@ -627,9 +631,15 @@ export class Surface {
   }
 
   /** `at` with the value of the row's parameter before it: "θ = 1.047  (1.5, 2.598)". */
-  private along(path: PlottablePath, value: string, at: string): string {
-    const polar = path.parameter === 'theta';
-    return graphLine('surfaceAlong', { name: polar ? 'θ' : 't', value: value + (polar && path.angle === 'degrees' ? '°' : ''), at });
+  private along(path: PlottablePath, value: string | readonly string[], at: string): string {
+    const polar = path.parameter === 'theta', unit = polar && path.angle === 'degrees' ? '°' : '';
+    return graphLine('surfaceAlong', { name: polar ? 'θ' : 't', value: [value].flat().map(each => each + unit).join(', '), at });
+  }
+
+  /** The parameters of a point of a path, five digits each: at the pole a path can have many, and the first eight are written. */
+  private angles(value: string): string[] {
+    const all = value.split(', ').map(each => short(Number(each), each, 1e-6));
+    return all.length > 8 ? [...all.slice(0, 7), `${all[7]!}…`] : all;
   }
 
   private dotOf(point: GraphPoint): Dot {
@@ -637,7 +647,7 @@ export class Surface {
     const owner = chosen !== null && point.ids.includes(chosen) ? chosen : point.ids[0]!;
     const path = this.pathOf(owner), value = point.params?.[point.ids.indexOf(owner)];
     const at = this.pairOf(point.x, point.y, point.xText, point.yText);
-    const text = path && value ? this.along(path, short(Number(value), value), at) : at;
+    const text = path && value ? this.along(path, this.angles(value), at) : at;
     const relation = point.ids.length === 1 && this.compiled.some(row => row.id === owner && !row.ok && !!row.relation);
     return { key: `p:${point.key}`, x: point.x, y: point.y, text, owner, say: graphLine('surfacePoint', { what: pointName(point, this.labelOf, relation), at: text }) };
   }
@@ -687,7 +697,7 @@ export class Surface {
 
   /** Everything that a tap can open, the points of the curves first. */
   private dots(): Dot[] {
-    const dots = [...this.pointDots(), ...this.holeDots()];
+    const dots = [...this.pointDots(), ...this.holeDots()], unit = this.unit();
     for (const table of this.props.points ?? []) {
       if (!table.visible) continue;
       for (const [index, point] of table.points.entries()) dots.push(this.plain(`t:${table.id}:${index}:${point.x}:${point.y}`, table.id, point.x, point.y, this.pairOf(point.x, point.y)));
@@ -695,6 +705,8 @@ export class Surface {
     for (const entry of this.drawnEntries()) {
       for (const term of entry.sequence?.terms ?? []) dots.push(this.plain(`s:${entry.id}:${term.n}`, entry.id, term.n, term.y, pair(short(term.n), this.yOf(term.y))));
       for (const mark of [...(entry.marks?.marks ?? []), ...(entry.path?.ends ?? [])]) {
+        // A path that begins or ends at the pole has its dot there already, with every angle (#720).
+        if (entry.path && dots.some(({ owner, x, y }) => owner === entry.id && Math.abs(x - mark.x) < unit.x / 1000 && Math.abs(y - mark.y) < unit.y / 1000)) continue;
         const dot = this.endDot(entry, mark);
         if (dot) dots.push(dot);
       }
@@ -1054,7 +1066,7 @@ export class Surface {
     const own = chosen === null ? [] : all.filter(({ ids }) => ids.includes(chosen));
     const list = (own.length ? own : all).map(({ dot }) => dot).sort((a, b) => a.x - b.x || a.y - b.y);
     if (!list.length) {
-      if (around) this.tell(graphText.surfaceNoPoints);
+      if (around) this.tell(this.sampling.busy ? graphText.surfaceSearching : graphText.surfaceNoPoints);
       return false;
     }
     const at = list.findIndex(dot => dot.key === this.keyed);
