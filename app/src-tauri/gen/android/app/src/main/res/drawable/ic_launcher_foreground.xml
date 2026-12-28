@@ -1,34 +1,30 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- The document and check of src/assets/own/app-icon.svg (original artwork),
-     scaled into the adaptive icon's safe zone: a circle of 66dp, which no mask cuts. -->
+<!-- The pencil of src/assets/own/app-icon.svg (original artwork). Its point stays inside the
+     adaptive icon's safe zone, a circle of 66dp, which no mask cuts. The mask cuts its lower end, as it is meant to. -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="108dp"
     android:height="108dp"
     android:viewportWidth="108"
     android:viewportHeight="108">
-    <group
-        android:scaleX="0.13"
-        android:scaleY="0.13"
-        android:translateX="19.68"
-        android:translateY="20.72">
-        <path
-            android:fillColor="#FCF9EF"
-            android:pathData="M132 88h177l79 79v225a32 32 0 0 1-32 32H132a32 32 0 0 1-32-32V120a32 32 0 0 1 32-32Z" />
-        <path
-            android:fillColor="#8ACCC0"
-            android:pathData="M309 88v55a24 24 0 0 0 24 24h55Z" />
-        <path
-            android:pathData="M158 166h86M158 231h141M158 296h47"
-            android:strokeColor="#153652"
-            android:strokeLineCap="round"
-            android:strokeWidth="24" />
-        <path
-            android:pathData="M242 315l50 50 128-134"
-            android:strokeColor="#153652"
-            android:strokeWidth="72" />
-        <path
-            android:pathData="M242 315l50 50 128-134"
-            android:strokeColor="#54DBC1"
-            android:strokeWidth="36" />
-    </group>
+    <path
+        android:fillColor="#FDE8C8"
+        android:pathData="M35 65.32V60L46.19 38.89H61.81L73 60V65.32Z" />
+    <path
+        android:fillColor="#F3CF9C"
+        android:pathData="M57 38.89L60.34 65.32H73V60L61.81 38.89Z" />
+    <path
+        android:fillColor="#22201D"
+        android:pathData="M46.19 38.89L51.7 28.5a2.6 2.6 0 0 1 4.6 0L61.81 38.89q-7.81 3.9 -15.62 0Z" />
+    <path
+        android:fillColor="#FFC01F"
+        android:pathData="M35 108V64.32H73V108Z" />
+    <path
+        android:fillColor="#FFDC6B"
+        android:pathData="M35 64.32q6.33 -10.21 12.67 0V108H35Z" />
+    <path
+        android:fillColor="#FFC01F"
+        android:pathData="M47.67 64.32q6.33 -10.21 12.67 0V108H47.67Z" />
+    <path
+        android:fillColor="#EB9C0A"
+        android:pathData="M60.34 64.32q6.33 -10.21 12.67 0V108H60.34Z" />
 </vector>

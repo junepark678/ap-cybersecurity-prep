@@ -1,26 +1,30 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- The document and check of the launcher's icon, for the status bar. -->
+<!-- The pencil of the launcher's icon, for the status bar. -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="24dp"
     android:height="24dp"
     android:viewportWidth="24"
     android:viewportHeight="24">
     <group
-        android:scaleX="0.05"
-        android:scaleY="0.05"
-        android:translateX="-1"
-        android:translateY="-0.4">
+        android:scaleX="0.36"
+        android:scaleY="0.36"
+        android:translateX="-7.44"
+        android:translateY="-8.07">
         <path
-            android:pathData="M388 226V167l-79 -79H132a32 32 0 0 0 -32 32v272a32 32 0 0 0 32 32h110M158 166h86M158 231h141M158 296h47"
-            android:strokeColor="#FFFFFFFF"
-            android:strokeLineCap="round"
-            android:strokeLineJoin="round"
-            android:strokeWidth="36" />
+            android:fillColor="#FFFFFFFF"
+            android:pathData="M46.19 38.89L51.7 28.5a2.6 2.6 0 0 1 4.6 0L61.81 38.89q-7.81 3.91 -15.62 0Z" />
         <path
-            android:pathData="M242 315l50 50 128 -134"
-            android:strokeColor="#FFFFFFFF"
-            android:strokeLineCap="round"
-            android:strokeLineJoin="round"
-            android:strokeWidth="48" />
+            android:fillAlpha="0.42"
+            android:fillColor="#FFFFFFFF"
+            android:pathData="M45.19 41.09L35 60V63.52q6.33 -10.21 12.67 0q6.33 -10.21 12.67 0q6.33 -10.21 12.67 0V60L62.81 41.09q-8.81 4.51 -17.62 0Z" />
+        <path
+            android:fillColor="#FFFFFFFF"
+            android:pathData="M35 85V65.32q5.33 -9.82 10.67 0V85Z" />
+        <path
+            android:fillColor="#FFFFFFFF"
+            android:pathData="M49.67 85V65.32q4.33 -9.82 8.67 0V85Z" />
+        <path
+            android:fillColor="#FFFFFFFF"
+            android:pathData="M62.34 85V65.32q5.33 -9.82 10.67 0V85Z" />
     </group>
 </vector>

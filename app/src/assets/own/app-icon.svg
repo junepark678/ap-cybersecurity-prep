@@ -1,8 +1,12 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
-  <rect x="16" y="16" width="480" height="480" rx="112" fill="#153652"/>
-  <path fill="#fcf9ef" d="M132 88h177l79 79v225a32 32 0 0 1-32 32H132a32 32 0 0 1-32-32V120a32 32 0 0 1 32-32Z"/>
-  <path fill="#8accc0" d="M309 88v55a24 24 0 0 0 24 24h55Z"/>
-  <path stroke="#153652" stroke-width="24" stroke-linecap="round" d="M158 166h86m-86 65h141m-141 65h47"/>
-  <path fill="none" stroke="#153652" stroke-width="72" d="m242 315 50 50 128-134"/>
-  <path fill="none" stroke="#54dbc1" stroke-width="36" d="m242 315 50 50 128-134"/>
+  <rect x="16" y="16" width="480" height="480" rx="112" fill="#1D5C46"/>
+  <g transform="translate(-104 -104) scale(6.6667)">
+    <path fill="#FDE8C8" d="M35 65.32V60L46.19 38.89H61.81L73 60V65.32Z"/>
+    <path fill="#F3CF9C" d="M57 38.89L60.34 65.32H73V60L61.81 38.89Z"/>
+    <path fill="#22201D" d="M46.19 38.89L51.7 28.5a2.6 2.6 0 0 1 4.6 0L61.81 38.89q-7.81 3.9 -15.62 0Z"/>
+    <path fill="#FFC01F" d="M35 90V64.32H73V90Z"/>
+    <path fill="#FFDC6B" d="M35 64.32q6.33 -10.21 12.67 0V90H35Z"/>
+    <path fill="#FFC01F" d="M47.67 64.32q6.33 -10.21 12.67 0V90H47.67Z"/>
+    <path fill="#EB9C0A" d="M60.34 64.32q6.33 -10.21 12.67 0V90H60.34Z"/>
+  </g>
 </svg>
