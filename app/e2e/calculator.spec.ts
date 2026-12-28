@@ -233,6 +233,45 @@ test.describe('the Calculator tool in the exam frame', () => {
     await expect(opener(page)).toBeFocused();
   });
 
+  test('reopening after a question puts new work in an empty row at the end', async ({ page, appUrl }) => {
+    await openFrame(page, appUrl, 'graphing');
+    let panel = await openPanel(page);
+    await typeRows(page, ['k', '(17-5)/3', '7*8']);
+    await expect(result(panel, 2)).toHaveAttribute('data-value', '4');
+    await expect(result(panel, 3)).toHaveAttribute('data-value', '56');
+    await page.keyboard.press('Escape');
+    await expect(panel).toHaveCount(0);
+
+    panel = await openPanel(page);
+    await expect(box(panel, 4)).toBeFocused();
+    await page.keyboard.type('k');
+    await page.keyboard.press('Enter');
+    await page.keyboard.type('(37-2)/5');
+    await expect(result(panel, 5)).toHaveAttribute('data-value', '7');
+    expect(await storedTexts(page)).toEqual(['k', '(17-5)/3', '7*8', 'k', '(37-2)/5']);
+  });
+
+  test('Escape in a slider end cancels that edit and returns typing to the row', async ({ page, appUrl }) => {
+    await openFrame(page, appUrl, 'graphing');
+    const panel = await openPanel(page);
+    await page.keyboard.type('y=ax+b');
+    await panel.locator('.WkRow').first().locator('[data-offer="a"]').click();
+    const slider = panel.getByRole('slider', { name: /a/ });
+    await expect(slider).toBeVisible();
+    await panel.getByRole('button', { name: /from/ }).click();
+    const end = panel.locator('.WkSlider__end--edit');
+    await expect(end).toBeFocused();
+    await page.keyboard.press('Control+a');
+    await page.keyboard.type('9');
+    await page.keyboard.press('Escape');
+    await expect(panel).toBeVisible();
+    await expect(box(panel, 1)).toBeFocused();
+    await page.keyboard.type('z');
+    await expect(box(panel, 1)).toHaveValue('y=ax+bz');
+    await page.keyboard.press('Escape');
+    await expect(panel).toHaveCount(0);
+  });
+
   test('closing and reloading keep each attempt as it was, and attempts never share a state', async ({ page, appUrl }) => {
     await openFrame(page, appUrl, 'graphing', 'A');
     let panel = await openPanel(page);
