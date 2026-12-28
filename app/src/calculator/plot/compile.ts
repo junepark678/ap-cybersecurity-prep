@@ -40,7 +40,7 @@ export interface PlottableFunction {
   readonly drawn?: (width: number) => PlottableFunction['evaluate'];
   /** With `drawn`: everything the values depend on, so that a curve can be known again. */
   readonly source?: string;
-  /** Evaluates at one point at once, with a fresh budget. For readouts, where one point costs microseconds. */
+  /** Evaluates at one point at once, with a fresh budget. For readouts, where one point costs microseconds: `sin(pi x)` at 1 is 0, as in a row. */
   readonly valueAt: (x: number) => number | Failure;
   /**
    * A bound on how far `evaluate(x)` can be from the function's exact value at x through rounding alone, output and arguments
@@ -200,7 +200,7 @@ class Definitions {
     const budget: Budget = { remaining: LIMITS.maxSteps };
     for (const index of this.model.order) {
       const row = this.model.rows[index]!;
-      const { binding } = yield* evaluateRow(row, { angle: this.angle, budget, nesting: { depth: 0 }, bindingFor: name => bindings.get(name) });
+      const { binding } = yield* evaluateRow(row, { angle: this.angle, shown: true, budget, nesting: { depth: 0 }, bindingFor: name => bindings.get(name) });
       if (!binding || !row.defines || this.model.definers.get(row.defines)?.length !== 1) continue;
       bindings.set(row.defines, binding);
       if (binding.kind === 'value' && row.parsed?.kind === 'variable') {
@@ -296,8 +296,8 @@ function plottable(
     const binding = (yield* definitions.ready()).get(name);
     return binding?.kind === 'error' ? binding.failure : null;
   }
-  function* evaluate(x: number, budget: Budget, pieces?: Pieces): Generator<void, number | Failure> {
-    const ctx = yield* definitions.context(budget, pieces && { pieces, moving: direct ? parameter : null });
+  function* evaluate(x: number, budget: Budget, pieces?: Pieces, shown?: true): Generator<void, number | Failure> {
+    const ctx = { ...(yield* definitions.context(budget, pieces && { pieces, moving: direct ? parameter : null })), shown };
     const { result } = yield* direct
       ? evaluateRow(bodyRow, { ...ctx, bindingFor: key => (key === parameter ? { kind: 'value', value: x } : ctx.bindingFor(key)) })
       : evaluateRow(callRow(x), ctx);
@@ -312,7 +312,7 @@ function plottable(
     yield;
     return bound === 'budget' ? TOO_LONG : bound;
   }
-  const valueAt = (x: number): number | Failure => finish(evaluate(x, { remaining: LIMITS.maxSteps }));
+  const valueAt = (x: number): number | Failure => finish(evaluate(x, { remaining: LIMITS.maxSteps }, undefined, true));
   return { ok: true, id: input.id, text: input.text, label, evaluate: (x, budget) => evaluate(x, budget), valueAt, definition, rounding,
     ...drawnWith(row, model, angle, evaluate),
     rootRounding: (x, budget, checkOutside) => rounding(x, budget, true, checkOutside) };

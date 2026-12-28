@@ -47,7 +47,7 @@ Limits are 32 rows, 512 characters per row, 256 syntax nodes per row, nesting de
 - A row shows of a slope the digits that are known: `f'(1.000001)` for x³ − 3x is 0.000006000003.
 - `x'(t)` works for a function named x, as in x(t) and y(t).
 - An integral up to ∞ whose integrand grows too large for a number, or loses its digits, far out has a value if next to nothing is left there: `1/(1 + e^x)`, `cos(x) e^(-x)`.
-- In a row, sin, cos, tan and cot are 0 at the quarter turns where they are: `sin(pi)` is 0. `log10(8)` is read as log₁₀ 8, and a pasted `cbrt(8)` as a cube root.
+- In a row and in the cells of a function's table, sin, cos, tan and cot are 0 at the quarter turns where they are: `sin(pi)` is 0. `log10(8)` is read as log₁₀ 8, and a pasted `cbrt(8)` as a cube root.
 
 ## 3. Values, diagnostics and numerical behavior
 

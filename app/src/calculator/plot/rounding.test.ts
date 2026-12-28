@@ -1,4 +1,6 @@
 import { describe, expect, it } from 'vitest';
+import { LIMITS } from '../limits';
+import { finish } from '../scheduler';
 import type { Failure } from '../types';
 import { compileAll, type PlottableFunction } from './compile';
 
@@ -12,7 +14,7 @@ function boundOf(fn: PlottableFunction, x: number, certified = false): number | 
   return step.value;
 }
 
-const value = (fn: PlottableFunction, x: number): number => fn.valueAt(x) as number;
+const value = (fn: PlottableFunction, x: number): number => finish(fn.evaluate(x, { remaining: LIMITS.maxSteps })) as number;
 const xs = Array.from({ length: 2001 }, (_, index) => -10 + index / 100);
 
 describe('the rounding bound of a row (review round 5 of #460)', () => {
