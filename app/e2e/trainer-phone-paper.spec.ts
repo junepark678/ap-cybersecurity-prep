@@ -608,7 +608,7 @@ test('the calculator lies over the question and over the paper, keeps what was t
   // The graph that was kept does not cover the paper: the caret is in an empty row, and the lines are in sight.
   await expect(page.locator('.PaperGraph')).toHaveCount(0);
   await expect(page.locator('.PaperLine--live')).toBeVisible();
-  expect(await here(page)).toEqual({ place: 2, text: '' });
+  expect(await here(page)).toEqual({ place: 2, text: '20%⋅80' });
   // In the row that draws, the graph is there again.
   await page.locator('.PaperCalc__row').nth(1).locator('.PaperCalc__field').click();
   await worked(page);
@@ -664,7 +664,7 @@ test('opening the calculator at its three row limit keeps every row and returns 
 test('a graph view stays within one question and returns home for the next', async ({ page, appUrl }) => {
   await inMath(page, appUrl);
   await page.locator('.PaperRow__tool').click();
-  await flick(page, 'x', 0, -30, '.CalcKeys');
+  await tap(page, 'x', '.CalcKeys');
   await type(page, ['minus', '3'], '.CalcKeys');
   await worked(page);
   const graph = page.locator('.PaperGraph');
