@@ -1040,7 +1040,7 @@ if (process.env.APCY_ME17_NATIVE === '1') {
       a.match(graph.label, /y=x\^2-3, y=2x\+5/);
       a.ok(graph.curvePixels.blue > 0, `first curve colour is painted on the canvas (${graph.curvePixels.blue} blue pixels)`);
       a.ok(graph.curvePixels.pink > 0, `second curve colour is painted on the canvas (${graph.curvePixels.pink} pink pixels)`);
-      const range = graph.label.match(/x from ([−-]?[\d.]+) to ([−-]?[\d.]+), y from ([−-]?[\d.]+) to ([−-]?[\d.]+)/);
+      const range = graph.label.match(/x from ([−-]?\d+(?:\.\d+)?) to ([−-]?\d+(?:\.\d+)?), y from ([−-]?\d+(?:\.\d+)?) to ([−-]?\d+(?:\.\d+)?)/);
       a.ok(range, `graph canvas exposes its axes (${graph.label})`);
       if (!range) return;
       const [xMin, xMax, yMin, yMax] = range.slice(1).map(value => Number(value.replace('−', '-')));
