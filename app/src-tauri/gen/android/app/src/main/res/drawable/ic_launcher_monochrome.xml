@@ -1,26 +1,20 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- The same document and check in outline, for launchers that tint their icons. -->
+<!-- The same bubble, for launchers that tint their icons. -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="108dp"
     android:height="108dp"
     android:viewportWidth="108"
     android:viewportHeight="108">
-    <group
-        android:scaleX="0.13"
-        android:scaleY="0.13"
-        android:translateX="19.68"
-        android:translateY="20.72">
-        <path
-            android:pathData="M388 226V167l-79 -79H132a32 32 0 0 0 -32 32v272a32 32 0 0 0 32 32h110M158 166h86M158 231h141M158 296h47"
-            android:strokeColor="#FFFFFFFF"
-            android:strokeLineCap="round"
-            android:strokeLineJoin="round"
-            android:strokeWidth="24" />
-        <path
-            android:pathData="M242 315l50 50 128 -134"
-            android:strokeColor="#FFFFFFFF"
-            android:strokeLineCap="round"
-            android:strokeLineJoin="round"
-            android:strokeWidth="40" />
-    </group>
+    <path
+        android:pathData="M54 32a22 22 0 1 1 0 44a22 22 0 1 1 0 -44Z"
+        android:strokeColor="#FFFFFFFF"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:strokeWidth="4.5" />
+    <path
+        android:pathData="M39.54 52.9L57.66 39.97L41.49 61.33L64.25 43.75L46.67 66.51L68.03 50.34L55.1 68.46"
+        android:strokeColor="#FFFFFFFF"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:strokeWidth="4.4" />
 </vector>

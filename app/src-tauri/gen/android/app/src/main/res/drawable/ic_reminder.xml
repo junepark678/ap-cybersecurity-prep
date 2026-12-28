@@ -1,26 +1,26 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- The document and check of the launcher's icon, for the status bar. -->
+<!-- The pencilled-in bubble of the launcher's icon, for the status bar. -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="24dp"
     android:height="24dp"
     android:viewportWidth="24"
     android:viewportHeight="24">
     <group
-        android:scaleX="0.05"
-        android:scaleY="0.05"
-        android:translateX="-1"
-        android:translateY="-0.4">
+        android:scaleX="0.45"
+        android:scaleY="0.45"
+        android:translateX="-12.3"
+        android:translateY="-12.3">
         <path
-            android:pathData="M388 226V167l-79 -79H132a32 32 0 0 0 -32 32v272a32 32 0 0 0 32 32h110M158 166h86M158 231h141M158 296h47"
+            android:pathData="M54 32a22 22 0 1 1 0 44a22 22 0 1 1 0 -44Z"
             android:strokeColor="#FFFFFFFF"
             android:strokeLineCap="round"
             android:strokeLineJoin="round"
-            android:strokeWidth="36" />
+            android:strokeWidth="4" />
         <path
-            android:pathData="M242 315l50 50 128 -134"
+            android:pathData="M39.54 52.9L57.66 39.97L41.49 61.33L64.25 43.75L46.67 66.51L68.03 50.34L55.1 68.46"
             android:strokeColor="#FFFFFFFF"
             android:strokeLineCap="round"
             android:strokeLineJoin="round"
-            android:strokeWidth="48" />
+            android:strokeWidth="4" />
     </group>
 </vector>

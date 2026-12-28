@@ -5,5 +5,5 @@
     <dimen name="widget_radius">24dp</dimen>
     <!-- The shortcuts' icons, in the colours that launchers give a themed icon. -->
     <color name="shortcut_ground">@color/launcher_background</color>
-    <color name="shortcut_glyph">#FFFCF9EF</color>
+    <color name="shortcut_glyph">#FF2A2620</color>
 </resources>

@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="launcher_background">#FF153652</color>
+    <color name="launcher_background">#FFFFC629</color>
     <!-- The surface of the scheme in ui/Theme.kt, which Android 12 and later replace with the phone's own. -->
     <color name="page">#FFF9FAEF</color>
 </resources>
