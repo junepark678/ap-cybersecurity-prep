@@ -544,8 +544,9 @@ the native bar: `app/src/shell/phone/paper/` and `Question.tsx`.
   then its formulas, or those numbers and its words with their numbers; a tap writes one, a hold shows the whole
   question for as long as the finger rests, the arrow opens the whole question low on the screen to be answered and
   stays in its place while the line is moved); the lines, the one being written large. While the lines leave room,
-  the question's words stand at the top as its page draws them, whole; then the words with a smaller drawing, 168,
-  124 or 88 px high; then the drawing alone; then nothing. In a question with a drawing the numbers come before the letters of its points.
+  the question's words stand at the top as its page draws them, whole; then the words with a smaller drawing, 248,
+  168, 124 or 88 px high; then the drawing alone; then nothing. In a question with a drawing
+  the numbers come before the letters of its points.
 - **Mending a line** (`paper/mend.ts`, `paper/sheet.ts`, `paper/places.ts`). A tap in the line being written puts the
   caret there: between two signs, between two digits, in a fraction, a root, an exponent, a bound. The keys and delete
   work from there. A tap behind the line leads back to its end; Enter begins the new line from anywhere in the last

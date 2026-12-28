@@ -159,9 +159,9 @@ test('a letter keeps its value for the question, and stands over the keys once i
   await expect(asked(page)).toBeVisible();
   await desk(page);
   await expect(values).toHaveText('a=7');
-  const stem = await asked(page).innerText();
+  const stem = page.locator('.PhoneDoc__stem'), before = await stem.innerText();
   await send(page, { type: 'drill', skill: FORMULA });
-  await expect.poll(() => asked(page).innerText()).not.toBe(stem);
+  await expect.poll(() => stem.innerText()).not.toBe(before);
   if (!await page.locator('.PaperCalc').count()) await desk(page);
   await expect(page.locator('.PaperCalc')).toBeVisible();
   await expect(values).toHaveCount(0);

@@ -54,7 +54,7 @@ const CLEAR = 12;
 /** Once the words have gone, this much more must be free before they come back: a line that grows and shrinks by a fraction does not make them come and go. */
 const SPARE = 20;
 /** A question's drawing gets smaller before its words go, and stays when they have gone: in the largest of these heights that is free. */
-const HIGHS = [168, 124, 88], SMALL = 'Paper__asked--small', DRAWING = 'Paper__asked--drawing', FIGURE = ':is(.PlanFigure__image, .Figure__image)';
+const HIGHS = [248, 168, 124, 88], SMALL = 'Paper__asked--small', DRAWING = 'Paper__asked--drawing', FIGURE = ':is(.PlanFigure__image, .Figure__image)';
 /** What of the question stands over the lines: its words or its drawing alone, and how high the drawing is. Null is as high as it is. */
 interface Room { words: boolean; high: number | null }
 /** The formula of the question that stands drawn in `drawn`: by its source, or by how it is read. */
