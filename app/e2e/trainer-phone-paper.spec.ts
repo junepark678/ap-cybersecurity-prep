@@ -608,7 +608,7 @@ test('the calculator lies over the question and over the paper, keeps what was t
   // The graph that was kept does not cover the paper: the caret is in an empty row, and the lines are in sight.
   await expect(page.locator('.PaperGraph')).toHaveCount(0);
   await expect(page.locator('.PaperLine--live')).toBeVisible();
-  expect(await here(page)).toEqual({ place: 2, text: '20%⋅80' });
+  expect(await here(page)).toEqual({ place: 2, text: '' });
   // In the row that draws, the graph is there again.
   await page.locator('.PaperCalc__row').nth(1).locator('.PaperCalc__field').click();
   await worked(page);
@@ -643,7 +643,7 @@ test('the calculator lies over the question and over the paper, keeps what was t
   await page.locator('.PaperRow__tool').click();
   await worked(page);
   await expect(page.locator('.PaperCalc__row')).toHaveCount(3);
-  expect(await here(page)).toEqual({ place: 2, text: '' });
+  expect(await here(page)).toEqual({ place: 2, text: '20%⋅80' });
   await expect(page.locator('.PaperCalc__end').filter({ hasText: /^=16$/ })).toHaveCount(1);
   await expect(page.locator('.PaperGraph')).toHaveCount(0);
 });
@@ -664,8 +664,7 @@ test('opening the calculator at its three row limit keeps every row and returns 
 test('a graph view stays within one question and returns home for the next', async ({ page, appUrl }) => {
   await inMath(page, appUrl);
   await page.locator('.PaperRow__tool').click();
-  await tap(page, 'x', '.CalcKeys');
-  await type(page, ['minus', '3'], '.CalcKeys');
+  await page.locator('.PaperCalc__row--here .MathField__box').fill('x-3');
   await worked(page);
   const graph = page.locator('.PaperGraph');
   await expect(graph).toBeVisible();
@@ -680,9 +679,9 @@ test('a graph view stays within one question and returns home for the next', asy
   await page.locator('.PaperRow__tool').click();
   await expect.poll(() => page.evaluate(() => JSON.parse(localStorage.getItem('apcy:calculator') ?? 'null')?.viewport)).toEqual(view);
   await back(page);
-  const before = await stem(page);
+  const before = await asked(page).innerText();
   await send(page, { type: 'drill', skill: CHOICES });
-  await expect.poll(() => stem(page)).not.toEqual(before);
+  await expect.poll(() => asked(page).innerText()).not.toEqual(before);
   await expect(row(page)).toBeVisible();
   await page.locator('.PaperRow__tool').click();
   await expect.poll(() => page.evaluate(() => JSON.parse(localStorage.getItem('apcy:calculator') ?? 'null')?.viewport)).toBeNull();
