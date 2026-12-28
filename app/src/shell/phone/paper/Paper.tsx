@@ -120,8 +120,11 @@ function Asked({ parts, zoom, able, onPut, onWhole, onPeek }: { parts: readonly 
 /** What a held key shows, by the key's id: the letters of `x` and `y`, the functions of `( )`, the signs of `=`. */
 type Held = 'letters' | 'functions' | 'signs';
 const HOLDS: Readonly<Record<string, Held>> = { bracket: 'functions', equals: 'signs' };
-/** What is raised at the caret is one of the keys' own powers: after something, and in the exponent that `e` brings. */
-const powered = (place: Place): boolean => raisingAt(place) === 'raise' || (place.caret ?? place.line.length) > 1 && place.line[(place.caret ?? place.line.length) - 1] === UP && place.line[(place.caret ?? place.line.length) - 2] === 'e';
+/** `□²` has something to do at the caret: after what can be raised, and in the exponent that `e` waits with. */
+function powered(place: Place): boolean {
+  const before = place.line.slice(0, place.caret ?? undefined), n = before.length;
+  return raisingAt(place) === 'raise' || (before[n - 1] === UP && before[n - 2] === 'e');
+}
 
 export function Paper({ program, stem, asked, lines, onLines, calculator, calculating, onCalculator, onWhole, onTick }: PaperProps) {
   const [paper, setPaper] = useState<Sheet>(() => opened(lines));
@@ -216,7 +219,10 @@ export function Paper({ program, stem, asked, lines, onLines, calculator, calcul
     // Any key ends what a held key showed.
     setMore(null);
     if ('put' in key) return type(...key.put);
-    if ('power' in key) return powered(placeOf(now.current)) ? raisingAt(placeOf(now.current)) === 'raise' ? type(UP, key.power, OUT) : type(key.power) : undefined;
+    if ('power' in key) {
+      const here = placeOf(now.current);
+      return !powered(here) ? undefined : raisingAt(here) === 'raise' ? type(UP, key.power, OUT) : type(key.power);
+    }
     switch (key.do) {
       case 'raise': return write(raiseAt);
       case 'bracket': return write(bracketAt);
