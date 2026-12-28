@@ -81,7 +81,7 @@ function Row({ line, n, live, onPiece }: { line: Line; n: number; live: boolean;
   return <div ref={box} class="PaperLine" role="group" aria-label={fill(paperText.line, { n, line: words })}>
     {pieces.map((piece, at) => <button key={at} type="button" class={`PaperPiece${piece.operator ? ' PaperPiece--sign' : ''}`}
       aria-label={fill(paperText.repeat, { piece: piece.node ? speak(piece.node) : paperText.ink })}
-      onPointerUp={event => { event.preventDefault(); pointerTook.current = true; onPiece(line.slice(piece.from, piece.to)); }}
+      onPointerUp={event => { event.preventDefault(); pointerTook.current = true; setTimeout(() => { pointerTook.current = false; }, 0); onPiece(line.slice(piece.from, piece.to)); }}
       onClick={() => { if (pointerTook.current) { pointerTook.current = false; return; } onPiece(line.slice(piece.from, piece.to)); }}><Drawn piece={piece} /></button>)}
   </div>;
 }
@@ -123,10 +123,10 @@ function Asked({ parts, zoom, onPut, onWhole, onPeek }: { parts: readonly Given[
       const held = hold.current, peeked = done();
       looked.current = peeked;
       if (peeked) return;
-      if (held?.moved) { event.preventDefault(); event.stopPropagation(); pointerTook.current = true; return; }
+      if (held?.moved) { event.preventDefault(); event.stopPropagation(); pointerTook.current = true; setTimeout(() => { pointerTook.current = false; }, 0); return; }
       const chip = (event.target as Element).closest<HTMLElement>('[data-given]');
       const part = chip && parts[Number(chip.dataset.given)];
-      if (part) { event.preventDefault(); event.stopPropagation(); pointerTook.current = true; onPut(part); }
+      if (part) { event.preventDefault(); event.stopPropagation(); pointerTook.current = true; setTimeout(() => { pointerTook.current = false; }, 0); onPut(part); }
     }} onPointerCancel={() => { looked.current = done(); }}
     onContextMenu={event => event.preventDefault()}
     onClick={event => {
