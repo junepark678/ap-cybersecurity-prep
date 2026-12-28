@@ -289,8 +289,11 @@ serial in `parts.document`. Until then the engine keeps drawing below an
 opaque surface, out of reach of a screen reader. The surface darkens with
 the page behind a Back gesture. A page that arrives after the 250 ms wait
 shows its bar and its own blank surface until the document is ready.
-Before telling the engine to draw something else, the shell takes a picture
-of the outgoing document for that page's move and any Back preview.
+When the destination has no document, the outgoing page keeps its live web
+view. The engine holds its drawing and serial for 450 ms while Practice can
+already prepare the next question. A new document request ends that hold.
+Only a move between two documents needs a picture of the one going away,
+which the shell takes before telling the engine to draw the next one.
 
 The bar of a document is its own: the name in one size (`titleMedium`) on up
 to two lines. A page of Settings that is read, as "How to set it up" and the

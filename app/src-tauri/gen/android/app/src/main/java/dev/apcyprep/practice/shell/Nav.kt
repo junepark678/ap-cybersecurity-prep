@@ -221,17 +221,21 @@ class Navigator(saved: String?, private val tell: (place: Place, over: Boolean) 
   var awaited by mutableStateOf<Pair<Place, Int>?>(null)
     private set
 
-  /** Tells the engine of `place`, which lies over `under`. */
-  private fun say(place: Place, under: List<Place> = stack.dropLast(1)): Int = tell(place, !place.tab && Place.Question in under)
+  /** Only a request for another document displaces the last one. On a move to a native page the engine
+   * keeps the outgoing document and its serial until that page has covered it. */
+  private var document by mutableStateOf<Pair<Place, Int>?>(null)
 
-  /** The serial of what the engine was last told. */
-  var serial by mutableStateOf(say(top))
-    private set
+  private fun say(place: Place, under: List<Place> = stack.dropLast(1)): Int {
+    val serial = tell(place, !place.tab && Place.Question in under)
+    if (place.document) document = place to serial
+    return serial
+  }
 
-  /** The engine may already be drawing the next document before it acknowledges it. From the moment we ask,
-   * the page going away uses its picture. A page still waiting off screen cannot show its document either. */
-  internal fun documentOwner(drawn: Int?): Place? = top.takeIf {
-    it.document && awaited == null && drawn == serial && (it == shown || it == toward)
+  init { say(top) }
+
+  internal fun documentOwner(drawn: Int?): Place? {
+    val (place, serial) = document ?: return null
+    return place.takeIf { drawn == serial && awaited == null && (place == shown || place == toward && place == top) }
   }
 
   fun save(): String = wire.encodeToString(ListSerializer(Place.serializer()), stack.toList())
@@ -242,7 +246,7 @@ class Navigator(saved: String?, private val tell: (place: Place, over: Boolean) 
   /** Opens a page over this one, or changes to a tab. A page with a document comes once the document is drawn. */
   fun go(place: Place) {
     if (place == top || awaited != null) return
-    serial = say(place, instead ?: stack)
+    val serial = say(place, instead ?: stack)
     if (place.document) awaited = place to serial else arrive(place)
   }
 
@@ -285,7 +289,7 @@ class Navigator(saved: String?, private val tell: (place: Place, over: Boolean) 
     instead = null
     reached = if (top.tab) Move.TAB else Move.POP
     // Tell while the page that goes can still have its picture taken.
-    serial = say(to, stack.dropLast(2))
+    say(to, stack.dropLast(2))
     if (stack.size > 1) stack.removeAt(stack.size - 1) else stack[0] = to
     return true
   }
@@ -302,14 +306,14 @@ class Navigator(saved: String?, private val tell: (place: Place, over: Boolean) 
     if (awaited == null) return
     awaited = null
     instead = null
-    serial = say(top)
+    say(top)
   }
 
   /** Puts `places` in the place of the stack without a move, as when the app opens at a question. */
   fun open(places: List<Place>) {
     awaited = null
     instead = null
-    serial = say(places.last(), places.dropLast(1))
+    say(places.last(), places.dropLast(1))
     stack.clear()
     stack += places
     shown = top

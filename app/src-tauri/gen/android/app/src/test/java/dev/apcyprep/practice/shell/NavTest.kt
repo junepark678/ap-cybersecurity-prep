@@ -37,6 +37,18 @@ class NavTest {
   }
 
   @Test
+  fun `Back keeps the departing document live until Practice covers it`() {
+    nav.open(listOf(Place.Practice, Place.Question))
+    val question = serial
+    nav.back()
+    runBlocking(frames {
+      assertEquals(Place.Question, nav.documentOwner(question))
+      assertNull(nav.documentOwner(serial))
+    }) { nav.settle() }
+    assertNull(nav.documentOwner(question))
+  }
+
+  @Test
   fun `a sheet admitted on timeout gets the web view only when its own serial arrives`() {
     nav.open(listOf(Place.Practice, Place.Question))
     val question = serial

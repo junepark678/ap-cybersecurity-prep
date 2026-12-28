@@ -5,7 +5,7 @@
 // and a second tap just after the page changed does nothing.
 import { useEffect, useLayoutEffect, useRef, useState } from 'preact/hooks';
 import { Icon } from '../../components';
-import { afterChoice, afterStrike, choiceLetter, Content as Drawn, notes, numberProblem, optionOrder, Sentence, shortest, strikes, useEarly, useItem, useLate, useSetView, useSheet, useStrikeMode, type Items, type Owner } from '../../screens/trainer';
+import { afterChoice, afterStrike, choiceLetter, Content as Drawn, notes, numberProblem, optionOrder, Sentence, shortest, strikes, useEarly, useItem, useLate, useSheet, useStrikeMode, type Items, type Owner } from '../../screens/trainer';
 import { fill, trainerText } from '../../text/trainer';
 import { paperText } from '../../text/trainer-paper';
 import { nextText } from '../../text/trainer-next';
@@ -111,7 +111,8 @@ function reveal(first: Element, last: Element): void {
 /** The question of the running set, the piece to read before one, or what is said where there is neither. */
 export function QuestionDocument(props: QuestionDocumentProps) {
   const { sets, nextUp, index, pack, onPage, ready, empty, onShown } = props;
-  const now = useSetView(sets);
+  // The host already subscribes to the set. A second subscription here would redraw the page during Back.
+  const now = sets.view();
   // The last question stays while the end of its set is written and its page goes away.
   const last = useRef<Running | null>(null);
   if (now.phase === 'question' || now.phase === 'checked') last.current = now;

@@ -65,8 +65,8 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.platform.LocalView
+import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.hideFromAccessibility
-import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.IntSize
@@ -132,15 +132,14 @@ class Shell(private val context: Context, saved: Bundle?, private val onDrawn: (
   private var serials = 0
   val nav: Navigator = Navigator(saved?.getString(STACK)) { place, over ->
     // Before the engine draws the document of the new place into the one web view.
-    if (serials > 0) picture(place)
+    if (serials > 0 && place.document) picture(place)
     serials += 1
     bridge.send(Intent.At(place.page, place.skill, serials, place.trap, over))
     serials
   }
 
   /**
-   * The document of a page going away, and of a page behind another during a Back gesture. There is one web view,
-   * and it can change as soon as the engine hears of the next page.
+   * Only a move between two documents needs pictures. Otherwise the outgoing page keeps the live web view.
    */
   internal val pictures = mutableStateMapOf<Place, Under>()
 
@@ -184,7 +183,7 @@ class Shell(private val context: Context, saved: Bundle?, private val onDrawn: (
   /**
    * Where the document begins under the bar of each page that has one, in pixels from the top of the window.
    * `DocumentPage` says it. Until one has, the document stays under the pages: in the first frame of the app it would
-   * lie over the bar. A page that has not said it yet has the document where the last one had it.
+   * lie over the bar. While covered, the web view keeps its last size.
    */
   private val tops = mutableStateMapOf<Place, Int>()
   private var lastTop by mutableIntStateOf(-1)
@@ -194,7 +193,7 @@ class Shell(private val context: Context, saved: Bundle?, private val onDrawn: (
     if (place != null) tops[place] = top
   }
 
-  fun topOf(place: Place?): Int = tops[place] ?: lastTop
+  fun topOf(place: Place?): Int = if (place == null) lastTop else tops[place] ?: -1
 
   /** How far the document is lifted, in pixels, while a snackbar would lie over it. */
   var documentLift by mutableIntStateOf(0)
@@ -424,6 +423,8 @@ private fun GraphicsLayerScope.pulled(nav: Navigator, goes: Boolean, corner: Flo
 /** The place of the page that is being drawn. */
 val LocalPlace = staticCompositionLocalOf<Place?> { null }
 
+private val hidden = Modifier.clearAndSetSemantics { hideFromAccessibility() }
+
 /**
  * The app: the pages of the back stack, the web view where a page shows a document, and the snackbar over both.
  * `page` draws one place. It is the only thing a new page is added to.
@@ -512,8 +513,8 @@ fun PhoneApp(shell: Shell, dark: Boolean, page: @Composable (Place) -> Unit) {
         // A picture goes with the outgoing page, or previews the page behind a gesture. Never use it to
         // fill a new page waiting for the engine, even on a return to the same place.
         val leaving = place == from && (nav.awaited != null || nav.top != from)
-        val kept = shell.pictures[place]?.takeIf { leaving || (gesture && place == to && nav.top == from) }
-        val accessibility = if (to != null && place != nav.top) Modifier.semantics { hideFromAccessibility() } else Modifier
+        val kept = shell.pictures[place]?.takeIf { place != owner && (leaving || (gesture && place == to && nav.top == from)) }
+        val accessibility = if (to != null && place != nav.top) hidden else Modifier
         Box(
           Modifier.fillMaxSize().zIndex(if (upper || to == null) 2f else if (place == to) 1f else 0f).then(accessibility).graphicsLayer {
             val f = nav.fraction.value
@@ -543,7 +544,7 @@ fun PhoneApp(shell: Shell, dark: Boolean, page: @Composable (Place) -> Unit) {
       if (web != null) {
         val ime = WindowInsets.ime.getBottom(density)
         val begins = shell.topOf(owner)
-        val active = owner != null && begins >= 0 && to == null
+        val active = owner == nav.top && begins >= 0 && to == null
         // A snackbar has the bottom of the window to itself while it is there. What the document holds can grow or be
         // scrolled meanwhile, so it is measured again and again.
         LaunchedEffect(told, active, ime, below) {
@@ -555,37 +556,40 @@ fun PhoneApp(shell: Shell, dark: Boolean, page: @Composable (Place) -> Unit) {
           }
         }
         val lift by animateIntAsState(shell.documentLift, MaterialTheme.motionScheme.defaultSpatialSpec(), label = "lift")
-        AndroidView(
-          factory = { web },
-          modifier = Modifier
-            .zIndex(if (owner == null || begins < 0) -1f else if (owner == over || to == null) 3f else 1.5f)
-            // Under a Back gesture the document is part of its page: it shrinks and moves as the page does, about the
-            // middle of the window.
-            .graphicsLayer { if (gesture && owner != null) pulled(nav, goes = owner == over, corner) }
-            .layout { measurable, constraints ->
-              val top = begins.coerceAtLeast(0)
-              val placeable = measurable.measure(Constraints.fixed(constraints.maxWidth, (constraints.maxHeight - top - ime).coerceAtLeast(0)))
-              layout(constraints.maxWidth, constraints.maxHeight) { placeable.place(0, top) }
-            }
-            // A web view that has no frame of its page yet fills all it may draw on with its background: without
-            // this, the whole window, and the bar of the page with it.
-            .clipToBounds()
-            .graphicsLayer {
-              val f = nav.fraction.value
-              translationY = -lift.toFloat()
-              translationX = when {
-                owner == null || to == null || gesture -> 0f
-                owner == over -> size.width * ahead(if (nav.move == Move.PUSH) 1f - f else f)
-                over != null -> -size.width * 0.2f * (1f - ahead(if (nav.move == Move.PUSH) 1f - f else f))
-                else -> 0f
+        val z = if (owner == null || begins < 0) -1f else if (owner == over || to == null) 3f else 1.5f
+        // Compose adds the AndroidView holder to its own accessibility tree. Hide that subtree too, even
+        // where the page covering it has no accessible content of its own yet.
+        Box(Modifier.zIndex(z).then(if (active) Modifier else hidden)) {
+          AndroidView(
+            factory = { web },
+            modifier = Modifier
+              // Under a Back gesture the document is part of its page: it shrinks and moves as the page does, about the
+              // middle of the window.
+              .graphicsLayer { if (gesture && owner != null) pulled(nav, goes = owner == over, corner) }
+              .layout { measurable, constraints ->
+                val top = begins.coerceAtLeast(0)
+                val placeable = measurable.measure(Constraints.fixed(constraints.maxWidth, (constraints.maxHeight - top - ime).coerceAtLeast(0)))
+                layout(constraints.maxWidth, constraints.maxHeight) { placeable.place(0, top) }
               }
+              // A web view that has no frame of its page yet fills all it may draw on with its background: without
+              // this, the whole window, and the bar of the page with it.
+              .clipToBounds()
+              .graphicsLayer {
+                val f = nav.fraction.value
+                translationY = -lift.toFloat()
+                translationX = when {
+                  owner == null || to == null || gesture -> 0f
+                  owner == over -> size.width * ahead(if (nav.move == Move.PUSH) 1f - f else f)
+                  over != null -> -size.width * 0.2f * (1f - ahead(if (nav.move == Move.PUSH) 1f - f else f))
+                  else -> 0f
+                }
+              },
+            update = { view ->
+              view.importantForAccessibility = if (active) View.IMPORTANT_FOR_ACCESSIBILITY_YES else View.IMPORTANT_FOR_ACCESSIBILITY_NO_HIDE_DESCENDANTS
+              (view.parent as? View)?.importantForAccessibility = view.importantForAccessibility
             },
-          update = { view ->
-            // A screen reader meets the document only while its page is the one on screen.
-            view.importantForAccessibility = if (active) View.IMPORTANT_FOR_ACCESSIBILITY_YES else View.IMPORTANT_FOR_ACCESSIBILITY_NO_HIDE_DESCENDANTS
-            (view.parent as? View)?.importantForAccessibility = view.importantForAccessibility
-          },
-        )
+          )
+        }
       }
       // Over the keyboard too, where there is one.
       SnackbarHost(
