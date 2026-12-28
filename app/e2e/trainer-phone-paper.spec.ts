@@ -374,9 +374,11 @@ test('a chip touch ignores its late click at 50, 300 and 600 ms', async ({ page,
     const before = await kept(page);
     await chip.dispatchEvent('pointerdown', { pointerId: 7, pointerType: 'touch', clientX: 10, clientY: 10 });
     await chip.dispatchEvent('pointerup', { pointerId: 7, pointerType: 'touch', clientX: 10, clientY: 10 });
+    const written = await kept(page);
+    expect(written).not.toEqual(before);
     await page.clock.runFor(delay);
     await chip.dispatchEvent('click', { detail: 1 });
-    expect(await kept(page), `late click after ${delay} ms`).toEqual(before);
+    expect(await kept(page), `late click after ${delay} ms`).toEqual(written);
   }
 });
 
@@ -826,7 +828,9 @@ test('every key has a name, the signs of a flick are keys of their own for a scr
 test('button labels are not selectable, while the question stays selectable', async ({ page, appUrl }) => {
   await drill(page, appUrl, CHOICES);
   expect(await page.locator('.PhoneChoice__mark').first().evaluate(node => getComputedStyle(node).userSelect)).toBe('none');
-  expect(await page.locator('.PhoneButton').first().evaluate(node => getComputedStyle(node).userSelect)).toBe('none');
+  await openPaper(page);
+  expect(await page.locator('.PaperRow__open').evaluate(node => getComputedStyle(node).userSelect)).toBe('none');
+  expect(await page.locator('.PaperRow__tool').evaluate(node => getComputedStyle(node).userSelect)).toBe('none');
   expect(await row(page).evaluate(node => getComputedStyle(node).userSelect)).toBe('none');
   expect(await page.locator('.PhoneDoc__stem').evaluate(node => getComputedStyle(node).userSelect)).not.toBe('none');
 });
