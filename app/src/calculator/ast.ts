@@ -1,3 +1,4 @@
+import { ENDLESS } from './functions';
 import type { Span } from './types';
 
 /**
@@ -7,7 +8,13 @@ import type { Span } from './types';
 export type Node = NumberNode | NameNode | UnaryNode | BinaryNode | FactorialNode | CallNode | PiecewiseNode;
 
 export interface NumberNode { readonly type: 'number'; readonly value: number; readonly span: Span; readonly literal?: string }
-export interface NameNode { readonly type: 'name'; readonly name: string; readonly span: Span }
+export interface NameNode {
+  readonly type: 'name';
+  readonly name: string;
+  readonly span: Span;
+  /** Where the letters stand that this one is written with, when they stand right before a parenthesis: `sgn` in `sgn(x)` (#720). */
+  readonly run?: Span;
+}
 export interface UnaryNode { readonly type: 'unary'; readonly op: '+' | '-'; readonly operand: Node; readonly span: Span }
 export interface BinaryNode {
   readonly type: 'binary';
@@ -27,6 +34,8 @@ export interface CallNode {
   readonly span: Span;
   /** Of a derivative or an integral: the letter its expression is a function of, where that is not x (#720). */
   readonly variable?: string;
+  /** As of a name: `tg(x)` with no row that defines g. */
+  readonly run?: Span;
 }
 
 /**
@@ -48,6 +57,12 @@ export const INDEXED_CALLS: readonly string[] = ['sum', 'seq'];
 /** The letter that a derivative or an integral binds in its first argument, or null for any other call. */
 export const boundBy = (node: CallNode): string | null =>
   (node.name === 'derivative' || node.name === 'integral' ? node.variable ?? 'x' : null);
+
+/** The side of a bound that is ∞ or −∞: 1 or -1, and 0 for any other expression. */
+export function endless(node: Node): number {
+  if (node.type === 'unary') return node.op === '-' ? 0 - endless(node.operand) : endless(node.operand);
+  return node.type === 'name' && node.name === ENDLESS ? 1 : 0;
+}
 
 /** The comparison operators, the only place they are named (#376). `=` compares only where a row is not a definition. */
 export type ComparisonOp = '<' | '<=' | '>' | '>=' | '=';

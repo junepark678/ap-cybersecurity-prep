@@ -77,7 +77,9 @@ export class CalculatorStore {
   get removedLast(): boolean { return this.removed; }
 
   /** Whether another row or table fits: rows, tables and fitted curves together are at most 32 (ADR 0004 section 2). */
-  get canInsert(): boolean { return rowsUsed(this.current, this.sheet) < LIMITS.maxRows; }
+  get canInsert(): boolean { return this.room > 0; }
+  /** How many more rows fit. */
+  get room(): number { return Math.max(0, LIMITS.maxRows - rowsUsed(this.current, this.sheet)); }
 
   subscribe(listener: () => void): () => void {
     this.listeners.add(listener);
@@ -99,6 +101,13 @@ export class CalculatorStore {
     if (index < 0 || this.current.expressions[index]!.text === text) return;
     const at = this.now();
     const continuing = this.burst?.id === id && at - this.burst.at < TYPING_BURST_MS && this.past.length > 0;
+    // A burst that ends where it began is no step.
+    const began = continuing ? this.past[this.past.length - 1]! : null;
+    if (began?.state.expressions[index]?.text === text) {
+      this.past.pop();
+      this.commit(began.state, id, false);
+      return;
+    }
     const expressions = this.current.expressions.map(item => item.id === id ? { ...item, text } : item);
     this.commit({ ...this.current, expressions }, id, !continuing);
     this.burst = { id, at };
@@ -134,9 +143,11 @@ export class CalculatorStore {
 
   /**
    * Adds a row for each of `texts` after row `after`: the lines of a pasted page after its first, which the field has just
-   * put into that row. The whole paste is one undo step. Returns the last row added, or null when the calculator is full.
+   * put into that row. The whole paste is one undo step. Returns the last row added, or null when they do not all fit: then
+   * none is taken.
    */
   insertLines(after: string, texts: readonly string[]): string | null {
+    if (texts.length > this.room) return null;
     let joined = this.burst?.id === after && this.now() - this.burst.at < TYPING_BURST_MS && this.past.length > 0;
     let last: string | null = null;
     for (const text of texts) {

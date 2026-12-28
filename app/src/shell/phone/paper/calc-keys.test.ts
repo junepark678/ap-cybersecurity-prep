@@ -24,11 +24,14 @@ describe('the keys of the calculator', () => {
     expect(calculatorKeys('bc').map(({ id }) => id)).toEqual(calculatorKeys('sat-math').map(({ id }) => id));
   });
 
-  it('have an integral and a derivative one flick away in Calculus, |x| in both, and the inverse functions behind sin', () => {
+  it('have an integral, a derivative and ∞ one flick away in Calculus, |x| in both, and the inverse functions behind sin', () => {
     const flick = (program: Program, id: string, way: 'up' | 'down' | 'right') => calculatorKeys(program).find(key => key.id === id)?.[way]?.act;
     expect(flick('bc', 'ln', 'right')).toEqual({ press: ['integral'] });
     expect(flick('bc', 'x', 'down')).toEqual({ press: ['derivative'] });
-    expect([flick('sat-math', 'ln', 'right'), flick('sat-math', 'x', 'down')]).toEqual([undefined, undefined]);
+    expect(flick('bc', 'pi', 'right')).toEqual({ press: ['infinity'] });
+    expect([flick('sat-math', 'ln', 'right'), flick('sat-math', 'x', 'down'), flick('sat-math', 'pi', 'right')]).toEqual([undefined, undefined, undefined]);
+    expect(calculatorFunctions('bc').slice(3).map(({ id }) => id)).toEqual(['sec', 'csc', 'cot']);
+    expect(calculatorFunctions('sat-math')).toHaveLength(3);
     for (const program of ['bc', 'sat-math'] as const) {
       expect(flick(program, 'bracket', 'up')).toEqual({ press: ['abs'] });
       expect(calculatorFunctions(program).slice(0, 3).map(({ act }) => act)).toEqual([{ press: ['asin'] }, { press: ['acos'] }, { press: ['atan'] }]);

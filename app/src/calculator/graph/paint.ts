@@ -3,8 +3,10 @@ import type { PlotEntry } from '../plot/jobs';
 import type { RelationShape } from '../plot/relation';
 import type { Viewport } from '../plot/viewport';
 import { curveLook } from './colours';
+import type { Box } from './corner';
 import { linesOf } from './hit';
-import { axisTicks, type AxisTicks } from './ticks';
+import { axesOf, cut, placeNumbers, type NumberFrame, type WrittenNumber } from './numbers';
+import type { AxisTicks } from './ticks';
 import type { GraphTheme } from './types';
 
 /**
@@ -26,6 +28,9 @@ export function readColour(text: string): Rgb | null {
 
 const css = ([r, g, b]: Rgb, alpha = 1): string => (alpha >= 1 ? `rgb(${Math.round(r)}, ${Math.round(g)}, ${Math.round(b)})` : `rgba(${Math.round(r)}, ${Math.round(g)}, ${Math.round(b)}, ${alpha})`);
 const mix = (a: Rgb, b: Rgb, share: number): Rgb => [a[0] + (b[0] - a[0]) * share, a[1] + (b[1] - a[1]) * share, a[2] + (b[2] - a[2]) * share];
+
+/** What a picture was given that is not in the scene: the numbers of the axes and the boxes of the labels. */
+export interface Written { readonly numbers: readonly WrittenNumber[]; readonly labels: readonly Box[] }
 
 export interface SceneRow { readonly entry: PlotEntry; readonly colour: number; readonly chosen: boolean }
 export interface SceneTable { readonly points: readonly Point[]; readonly colour: number; readonly chosen: boolean }
@@ -61,6 +66,8 @@ export interface Scene {
   readonly notes: readonly SceneNote[];
   /** Where the dashes of each row stood in the last picture: kept by the caller between frames, written here. */
   readonly dashes?: Map<string, DashMemory>;
+  /** The Home button, where it lies over the picture: no number and no label is written under it (#720). */
+  readonly keep?: Box | null;
 }
 
 /**
@@ -70,8 +77,6 @@ export interface Scene {
  */
 export interface DashMemory { readonly sx: number; readonly sy: number; readonly marks: readonly { readonly x: number; readonly phase: number }[] }
 
-/** Pixels between two grid lines with a number, about. */
-const SPACING = 76;
 const LINE = { curve: 2.25, chosen: 3.5, border: 2.25 } as const;
 const STRICT_DASH: readonly number[] = [7, 5];
 /** Directions of the hatching of a region, in degrees, by colour. */
@@ -98,9 +103,10 @@ function crisp(at: number, width: number, dpr: number): number {
 
 /**
  * Paints the whole graph. `dpr` is device pixels a CSS pixel; the canvas is `width * dpr` by `height * dpr`. Returns the
- * keys of the labels that have no place any more (`placeLabels`).
+ * keys of the labels that have no place any more (`placeLabels`). `seen` hears which numbers the axes got and where the
+ * labels are.
  */
-export function paint(ctx: CanvasRenderingContext2D, scene: Scene, dpr: number): string[] {
+export function paint(ctx: CanvasRenderingContext2D, scene: Scene, dpr: number, seen?: (written: Written) => void): string[] {
   const { width, height, view, page, ink } = scene;
   const strong = scene.contrast !== 'normal';
   const frame: Frame = {
@@ -119,8 +125,9 @@ export function paint(ctx: CanvasRenderingContext2D, scene: Scene, dpr: number):
   ctx.setLineDash([]);
   ctx.fillStyle = frame.inks.page;
   ctx.fillRect(0, 0, width, height);
-  const xAxis = fitted(frame);
-  const yAxis = axisTicks(view.yMin, view.yMax, height, SPACING);
+  ctx.font = `${scene.type}px ${scene.family}`;
+  const scale: NumberFrame = { view, width, height, type: scene.type, angles: scene.angles, measure: text => ctx.measureText(text).width };
+  const { xAxis, yAxis } = axesOf(scale);
   grid(frame, xAxis, yAxis);
   ctx.lineJoin = 'round';
   ctx.lineCap = 'butt';
@@ -130,7 +137,7 @@ export function paint(ctx: CanvasRenderingContext2D, scene: Scene, dpr: number):
   // The numbers over the curves, each in a halo of the page's colour: a curve through the origin leaves its 0 to read.
   ctx.setLineDash([]);
   ctx.globalAlpha = 1;
-  numbers(frame, xAxis, yAxis);
+  const written = numbers(frame, scale, xAxis, yAxis);
   ctx.lineJoin = 'round';
   ctx.lineCap = 'butt';
   for (const row of scene.rows) ends(frame, row);
@@ -140,18 +147,9 @@ export function paint(ctx: CanvasRenderingContext2D, scene: Scene, dpr: number):
   notes(frame);
   for (const dot of scene.dots) disc(frame, dot.x, dot.y, dot.open ? 5.5 : 4.5, frame.colourOf(dot.colour), true, dot.hollow);
   if (scene.trace) disc(frame, scene.trace.x, scene.trace.y, 6.5, frame.colourOf(scene.trace.colour), true, scene.trace.hollow);
-  return labels(frame);
-}
-
-/** The x axis, with fewer lines when their numbers would run into each other (1000.0005 beside 1000.001). */
-function fitted(frame: Frame): AxisTicks {
-  const { ctx, scene } = frame;
-  ctx.font = `${scene.type}px ${scene.family}`;
-  for (let spacing = SPACING; ; spacing *= 1.6) {
-    const axis = axisTicks(scene.view.xMin, scene.view.xMax, scene.width, spacing, scene.angles);
-    const widest = Math.max(0, ...axis.ticks.map(tick => ctx.measureText(tick.label).width));
-    if (spacing > SPACING * 6 || widest + 14 <= axis.step / (scene.view.xMax - scene.view.xMin) * scene.width) return axis;
-  }
+  const { gone, boxes } = labels(frame);
+  seen?.({ numbers: written, labels: boxes });
+  return gone;
 }
 
 function grid(frame: Frame, xAxis: AxisTicks, yAxis: AxisTicks): void {
@@ -171,90 +169,28 @@ function grid(frame: Frame, xAxis: AxisTicks, yAxis: AxisTicks): void {
   rule(inks.axis, 1.5, view.xMin <= 0 && view.xMax >= 0 ? [0] : [], view.yMin <= 0 && view.yMax >= 0 ? [0] : []);
 }
 
-/**
- * The numbers of both axes, beside their axis; when an axis is out of sight they stand at the edge it left by. Zero is
- * written once, at the origin. A number a curve passes through stands a little aside, where none does (#720): under its
- * grid line or over it, right of its tick or left of it; with no such place it is left out.
- */
-function numbers(frame: Frame, xAxis: AxisTicks, yAxis: AxisTicks): void {
-  const { ctx, scene, px, py, inks } = frame;
-  const { width, height, view, type } = scene;
-  const xIn = view.xMin <= 0 && view.xMax >= 0, yIn = view.yMin <= 0 && view.yMax >= 0;
-  ctx.font = `${type}px ${scene.family}`;
+/** The numbers of both axes, where `placeNumbers` puts them, each in a halo of the page's colour. */
+function numbers(frame: Frame, lines: NumberFrame, xAxis: AxisTicks, yAxis: AxisTicks): WrittenNumber[] {
+  const { ctx, scene, inks } = frame;
+  ctx.font = `${scene.type}px ${scene.family}`;
   ctx.lineJoin = 'round';
   ctx.lineWidth = 3;
   ctx.strokeStyle = inks.page;
   ctx.fillStyle = inks.number;
   ctx.textBaseline = 'top';
   ctx.textAlign = 'left';
-  // Under the x axis and left of the y axis, held inside the picture.
-  const row = clamp(py(0) + 7, 4, height - type - 4);
-  const widest = Math.max(0, ...yAxis.ticks.map(tick => ctx.measureText(tick.label).width));
-  const column = clamp(px(0) - 6, widest + 4, width - 4);
-  // The stretches of line near where the numbers stand, in pixels: four numbers each.
-  const close: number[] = [];
-  const sx = width / (view.xMax - view.xMin), sy = height / (view.yMax - view.yMin);
-  for (const { entry } of scene.rows) {
-    for (const piece of linesOf(entry)) {
-      let ax = (piece[0]! - view.xMin) * sx, ay = (view.yMax - piece[1]!) * sy;
-      for (let at = 2; at < piece.length; at += 2) {
-        const bx = (piece[at]! - view.xMin) * sx, by = (view.yMax - piece[at + 1]!) * sy;
-        if ((Math.max(ax, bx) > column - widest - 4 && Math.min(ax, bx) < column + 4) || (Math.max(ay, by) > row - 4 && Math.min(ay, by) < row + type + 4)) close.push(ax, ay, bx, by);
-        ax = bx;
-        ay = by;
-      }
-    }
+  const written = placeNumbers(lines, xAxis, yAxis, scene.rows.flatMap(row => linesOf(row.entry)), scene.keep ?? null);
+  for (const number of written) {
+    ctx.strokeText(number.text, number.left, number.top);
+    ctx.fillText(number.text, number.left, number.top);
   }
-  /** Writes `text` at the first of the places (left, top) that no line passes through. A number whose own place is cut by the edge is left out. */
-  const write = (text: string, wide: number, places: readonly (readonly [number, number])[]): void => {
-    for (const [left, top] of places) {
-      if (left < 2 || left + wide > width - 2 || top < 2 || top + type > height - 2) {
-        if (left === places[0]![0] && top === places[0]![1]) return;
-        continue;
-      }
-      let clear = true;
-      for (let at = 0; clear && at < close.length; at += 4) {
-        clear = !cut(close[at]!, close[at + 1]!, close[at + 2]!, close[at + 3]!, left - 3, top - 2, left + wide + 3, top + type + 1);
-      }
-      if (!clear) continue;
-      ctx.strokeText(text, left, top);
-      ctx.fillText(text, left, top);
-      return;
-    }
-  };
-  for (const tick of xAxis.ticks) {
-    if (tick.value === 0 && xIn) continue;
-    const wide = ctx.measureText(tick.label).width;
-    const at = px(tick.value);
-    write(tick.label, wide, [[at - wide / 2, row], [at + 5, row], [at - 5 - wide, row]]);
-  }
-  for (const tick of yAxis.ticks) {
-    if (tick.value === 0 && yIn) continue;
-    const at = py(tick.value) - type / 2;
-    // Not over the numbers of the x axis.
-    if (Math.abs(at - row) < type) continue;
-    const left = column - ctx.measureText(tick.label).width;
-    write(tick.label, column - left, [[left, at], [left, at + type / 2 + 5], [left, at - type / 2 - 5]]);
-  }
-  if (xIn && yIn && row === py(0) + 7 && column === px(0) - 6) write('0', 0, [[column - ctx.measureText('0').width, row]]);
+  return written;
 }
 
 /** Lines are cut this far outside the picture, in pixels: a dashed line is not dashed along what nobody sees. */
 const PAD = 48;
 /** Farther than this from the picture a place is held here, so that the arithmetic of a cut stays finite. */
 const HELD = 1e7;
-
-/** The part of the segment from (ax, ay) to (bx, by) inside the box, as the two shares of its length, or null. */
-function cut(ax: number, ay: number, bx: number, by: number, left: number, top: number, right: number, bottom: number): readonly [number, number] | null {
-  let low = 0, high = 1;
-  const dx = bx - ax, dy = by - ay;
-  for (const [p, q] of [[-dx, ax - left], [dx, right - ax], [-dy, ay - top], [dy, bottom - ay]] as const) {
-    if (p === 0) { if (q < 0) return null; continue; }
-    const share = q / p;
-    if (p < 0) { if (share > high) return null; if (share > low) low = share; } else { if (share < low) return null; if (share < high) high = share; }
-  }
-  return [low, high];
-}
 
 let xs = new Float64Array(1024), ys = new Float64Array(1024), along = new Float64Array(1024);
 
@@ -495,8 +431,6 @@ function notes(frame: Frame): void {
   }
 }
 
-interface Box { readonly left: number; readonly top: number; readonly width: number; readonly height: number }
-
 const overlap = (a: Box, b: Box): number =>
   Math.max(0, Math.min(a.left + a.width, b.left + b.width) - Math.max(a.left, b.left)) * Math.max(0, Math.min(a.top + a.height, b.top + b.height) - Math.max(a.top, b.top));
 
@@ -510,12 +444,12 @@ interface Item { readonly x: number; readonly y: number; readonly width: number;
  * dot is the nearest of all `dots` to it, so that nobody reads it for a neighbour's. The first item is the newest and takes
  * its place first; a later one that has no such place is left out (null). The first, with nothing else to give way to it,
  * takes the place that is least near a neighbour. A label under a finger (`lift`) stands well above it instead, wherever
- * that is free. Undefined for a point that is out of the picture. Exported for its test.
+ * that is free. No label lies on `keep`, the Home button. Undefined for a point that is out of the picture. Exported for its test.
  */
 export function placeLabels(
-  items: readonly Item[], width: number, height: number, dots: readonly { readonly x: number; readonly y: number }[] = []
+  items: readonly Item[], width: number, height: number, dots: readonly { readonly x: number; readonly y: number }[] = [], keep: Box | null = null
 ): (Box | null | undefined)[] {
-  const placed: Box[] = [];
+  const placed: Box[] = keep ? [keep] : [];
   return items.map((item, index) => {
     if (item.x < 0 || item.x > width || item.y < 0 || item.y > height) return undefined;
     const near = 10, far = 44, wide = item.width, tall = item.height;
@@ -544,23 +478,29 @@ export function placeLabels(
   });
 }
 
-/** Draws the labels and returns the keys of those that have no place among the other labels: they are gone. */
-function labels(frame: Frame): string[] {
+/** Draws the labels and returns the keys of those that have no place among the other labels (they are gone), and the boxes of the rest. */
+function labels(frame: Frame): { gone: string[]; boxes: Box[] } {
   const { ctx, scene, px, py, inks } = frame;
   ctx.font = `${scene.type}px ${scene.family}`;
-  const tall = scene.type + 12;
-  const sized = (label: SceneLabel): Item & { readonly label: SceneLabel } =>
-    ({ label, x: px(label.x), y: py(label.y), width: Math.ceil(ctx.measureText(label.text).width) + 16, height: tall, lift: label.lift });
+  const line = scene.type + 4, room = scene.width - 24;
+  const wide = (text: string): number => ctx.measureText(text).width;
+  // A label wider than the graph goes on two lines or three: what comes before the coordinates, then each coordinate.
+  const broken = (text: string): string[] => (wide(text) <= room ? [text]
+    : text.split('  ').flatMap(part => (wide(part) <= room ? [part] : part.replace(', ', ',\n').split('\n'))));
+  const sized = (label: SceneLabel): Item & { readonly label: SceneLabel; readonly lines: readonly string[] } => {
+    const lines = broken(label.text);
+    return { label, lines, x: px(label.x), y: py(label.y), width: Math.ceil(Math.max(...lines.map(wide))) + 16, height: lines.length * line + 8, lift: label.lift };
+  };
   // A label whose point is out of the picture waits there; the others must have a place among themselves.
   let shown = scene.labels.map(sized);
   const trace = scene.trace?.text ? sized(scene.trace) : null;
   const dots = [...scene.dots, ...scene.labels, ...(scene.trace ? [scene.trace] : [])].map(dot => ({ x: px(dot.x), y: py(dot.y) }));
-  let boxes = placeLabels(shown, scene.width, scene.height, dots);
+  let boxes = placeLabels(shown, scene.width, scene.height, dots, scene.keep);
   const gone = shown.filter((_, index) => boxes[index] === null).map(item => item.label.key ?? '');
   // The traced point's label comes before all of them, and one it leaves no room for is only out of sight meanwhile.
   if (trace) {
     shown = [trace, ...shown.filter((_, index) => boxes[index])];
-    boxes = placeLabels(shown, scene.width, scene.height, dots);
+    boxes = placeLabels(shown, scene.width, scene.height, dots, scene.keep);
   }
   ctx.textAlign = 'left';
   ctx.textBaseline = 'middle';
@@ -576,7 +516,7 @@ function labels(frame: Frame): string[] {
     ctx.lineWidth = 1;
     ctx.stroke();
     ctx.fillStyle = inks.ink;
-    ctx.fillText(shown[index]!.label.text, box.left + 8, box.top + box.height / 2 + 0.5);
+    for (const [row, text] of shown[index]!.lines.entries()) ctx.fillText(text, box.left + 8, box.top + 4 + (row + 0.5) * line + 0.5);
   }
-  return gone;
+  return { gone, boxes: boxes.filter((box): box is Box => !!box) };
 }

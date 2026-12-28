@@ -555,6 +555,165 @@ test.describe('dots and their labels (#720)', () => {
   });
 });
 
+test.describe('the last small round (#720)', () => {
+  const lab = (rows: readonly string[], more: string): string => `rows=${encodeURIComponent(rows.join(';'))}${more}`;
+  /** A box of the page a little larger: what must not hold a dot's middle, or touch a number. */
+  type Rect = { x: number; y: number; width: number; height: number };
+  /** Whether the point (x, y) of the graph is under the Home button, or within `room` pixels of it. */
+  async function underHome(page: Page, x: number, y: number, room = 6): Promise<boolean> {
+    const at = await place(page, x, y);
+    const box = (await home(page).boundingBox()) as Rect;
+    return at.x > box.x - room && at.x < box.x + box.width + room && at.y > box.y - room && at.y < box.y + box.height + room;
+  }
+  /** A drag of the mouse from the middle of the graph. */
+  async function drag(page: Page, dx: number, dy: number): Promise<void> {
+    const box = (await canvas(page).boundingBox())!;
+    const x = Math.round(box.x + box.width / 2), y = Math.round(box.y + box.height / 2);
+    await page.mouse.move(x, y);
+    await page.mouse.down();
+    await page.mouse.move(x + dx / 2, y + dy / 2, { steps: 4 });
+    await page.mouse.move(x + dx, y + dy, { steps: 4 });
+    await page.waitForTimeout(150);
+    await page.mouse.up();
+    await settled(page);
+  }
+
+  for (const size of ['400x157', '720x420']) {
+    test(`a curve with many turns has its dots on both halves, at ${size}; where they are too many, the picture says so`, async ({ page, appUrl, shot }) => {
+      // The integral of cos(t^2) turns where t^2 is an odd multiple of pi/2: 32 times on each side of zero before 10.
+      await openLab(page, appUrl, lab(['integral(cos(t^2),0,x)'], `&chosen=1&size=${size}`));
+      await expect(canvas(page)).toHaveAttribute('data-notes', '');
+      for (const [x, y, said] of [
+        [1.2533, 0.97745, 'Maximum of integral(cos(t^2),0,x): (1.2533, 0.97745)'], [9.7887, 0.67773, 'Maximum of integral(cos(t^2),0,x): (9.7887, 0.67773)'],
+        [-9.7887, -0.67773, 'Minimum of integral(cos(t^2),0,x): (−9.7887, −0.67773)']
+      ] as const) {
+        const at = await place(page, x, y);
+        await page.mouse.click(at.x, at.y);
+        await expect(live(page)).toHaveText(said);
+      }
+      await shot(`many-turns-${size}`, page.locator('.GraphSurface'));
+      // Twice as wide a view has four times the turns: the dots stand around the middle, and the rest is said.
+      await canvas(page).focus();
+      await page.keyboard.press('-');
+      await page.keyboard.press('-');
+      await settled(page);
+      await expect(canvas(page)).toHaveAttribute('data-notes', 'Not every point was found');
+      const near = await place(page, -1.2533, -0.97745);
+      await page.mouse.click(near.x, near.y);
+      await expect(live(page)).toHaveText('Minimum of integral(cos(t^2),0,x): (−1.2533, −0.97745)');
+      await shot(`many-turns-out-${size}`, page.locator('.GraphSurface'));
+    });
+  }
+
+  for (const [name, more] of [['the low picture of the exam', '&chosen=1&size=400x157'], ['a tall narrow picture', '&chosen=1&size=343x350']] as const) {
+    test(`the fit shows the ring of a hole, and no point of it is under Home: ${name}`, async ({ page, appUrl, shot }) => {
+      // (x^2 - 4)/(x - 2) is x + 2 with a hole at (2, 4); its root is (-2, 0) and it crosses the y axis at (0, 2).
+      await openLab(page, appUrl, lab(['(x^2-4)/(x-2)'], more));
+      await page.locator('#lab-fit').click();
+      await settled(page);
+      await expect(home(page)).toBeVisible();
+      const view = await viewOf(page);
+      for (const [x, y] of [[2, 4], [-2, 0], [0, 2]] as const) {
+        expect(x > view.xMin && x < view.xMax && y > view.yMin && y < view.yMax, `(${x}, ${y}) in view`).toBe(true);
+        expect(await underHome(page, x, y), `(${x}, ${y}) under Home`).toBe(false);
+      }
+      // The ring is there: the page's colour inside it, the curve's around it.
+      expect(await pixel(page, 2, 4)).toEqual(WHITE);
+      expect(await inked(page, 2, 4, LIGHT[0]!, 6)).toBeGreaterThan(20);
+      await shot(`fit-ring-${more.split('=').pop()}`, page.locator('.GraphSurface'));
+    });
+  }
+
+  test('the fit of a circle is a circle: equal scales in a low picture and a tall one', async ({ page, appUrl, shot }) => {
+    for (const size of ['400x157', '343x350']) {
+      await openLab(page, appUrl, lab(['x^2+y^2=25', 'x+1'], `&chosen=2&size=${size}`));
+      await page.locator('#lab-fit').click();
+      await settled(page);
+      const view = await viewOf(page);
+      const box = (await canvas(page).boundingBox())!;
+      expect((view.xMax - view.xMin) / box.width).toBeCloseTo((view.yMax - view.yMin) / box.height, 6);
+      // The whole circle, and where the line meets it.
+      for (const [x, y] of [[5, 0], [-5, 0], [0, 5], [0, -5], [3, 4], [-4, -3]] as const) {
+        expect(x > view.xMin && x < view.xMax && y > view.yMin && y < view.yMax, `(${x}, ${y})`).toBe(true);
+        expect(await underHome(page, x, y), `(${x}, ${y}) under Home`).toBe(false);
+      }
+      await shot(`fit-circle-${size}`, page.locator('.GraphSurface'));
+    }
+  });
+
+  test('Home goes to the corner that is free of dots and of numbers, and comes back', async ({ page, appUrl, shot }) => {
+    await openLab(page, appUrl, lab(['x^2-3'], '&chosen=1&size=400x157'));
+    // The y axis near the right edge: its numbers and a root are at the top right.
+    await drag(page, 170, -40);
+    await expect(home(page)).toHaveAttribute('data-corner', 'top-left');
+    for (const [x, y] of [[Math.sqrt(3), 0], [-Math.sqrt(3), 0], [0, -3]] as const) expect(await underHome(page, x, y)).toBe(false);
+    await shot('home-top-left', page.locator('.GraphSurface'));
+    // The x axis near the top as well: its numbers run along the top, and the button is below.
+    await drag(page, -20, -25);
+    await expect(home(page)).toHaveAttribute('data-corner', 'bottom-right');
+    for (const [x, y] of [[Math.sqrt(3), 0], [-Math.sqrt(3), 0], [0, -3]] as const) expect(await underHome(page, x, y)).toBe(false);
+    await shot('home-bottom-right', page.locator('.GraphSurface'));
+    // Away from all of it: the top right again. The button still goes home.
+    await drag(page, -150, 60);
+    await expect(home(page)).toHaveAttribute('data-corner', 'top-right');
+    await home(page).click();
+    await settled(page);
+    await expect(home(page)).toHaveCount(0);
+  });
+
+  test.describe('on a phone', () => {
+    test.use({ viewport: { width: 412, height: 700 }, deviceScaleFactor: 2.625 });
+
+    test('Home is over no dot and no number, and the fit leaves it its corner', async ({ page, appUrl, shot }) => {
+      await openLab(page, appUrl, lab(['(x^2-4)/(x-2)'], '&look=phone&chosen=1'));
+      await page.locator('#lab-fit').click();
+      await settled(page);
+      await expect(home(page)).toHaveAttribute('data-corner', 'top-right');
+      for (const [x, y] of [[2, 4], [-2, 0], [0, 2]] as const) expect(await underHome(page, x, y), `(${x}, ${y})`).toBe(false);
+      await shot('phone-fit-ring', page.locator('.GraphSurface'));
+      // One finger brings the ring under the corner: the button leaves it.
+      const ring = await spot(page, 2, 4);
+      const box = (await canvas(page).boundingBox())!;
+      // From a place well off the curve, by as much as the ring is from the corner.
+      const from = { x: 100, y: box.height - 90 }, to = { x: from.x + box.width - 26 - ring.x, y: from.y + 26 - ring.y };
+      await finger(page, 'pointerdown', 11, from.x, from.y);
+      await slide(page, 11, from, to, 8, 20);
+      await page.waitForTimeout(150);
+      await finger(page, 'pointerup', 11, to.x, to.y);
+      await settled(page);
+      await expect(home(page)).not.toHaveAttribute('data-corner', 'top-right');
+      for (const [x, y] of [[2, 4], [-2, 0], [0, 2]] as const) expect(await underHome(page, x, y), `(${x}, ${y}) after`).toBe(false);
+      await shot('phone-home-moved', page.locator('.GraphSurface'));
+    });
+  });
+
+  test('a pan inside what was sampled around the view keeps its curve, and the rest of it is drawn at rest', async ({ page, appUrl }) => {
+    await openLab(page, appUrl, lab(['x^2-3', 'sin(x)'], '&chosen=1&size=720x420'));
+    const from = await place(page, -7, 4);
+    await page.mouse.move(from.x, from.y);
+    await page.mouse.down();
+    // The drag begins where the mouse has moved a little; from there, small steps to and fro with the hand still down.
+    await page.mouse.move(from.x + 5, from.y);
+    for (const [dx, dy] of [[30, 10], [60, 20], [90, 10], [60, -10], [20, -20], [-40, 0], [-90, 20]] as const) {
+      await page.mouse.move(from.x + 5 + dx, from.y + dy, { steps: 3 });
+      await page.waitForTimeout(60);
+      const moved = await canvas(page).evaluate((element, [x, y]) => {
+        const target = element as HTMLCanvasElement;
+        const data = target.getContext('2d')!.getImageData(Math.round(x) - 4, Math.round(y) - 4, 9, 9).data;
+        let count = 0;
+        for (let index = 0; index < data.length; index += 4) if (Math.abs(data[index]! - 0) <= 40 && Math.abs(data[index + 1]! - 93) <= 40 && Math.abs(data[index + 2]! - 190) <= 40) count += 1;
+        return count;
+      }, [360 + dx + 36 * Math.sqrt(3), 210 + dy] as const);
+      expect(moved, `the root at ${dx}, ${dy}`).toBeGreaterThan(4);
+    }
+    await page.mouse.up();
+    await settled(page);
+    expectView(await viewOf(page), { xMin: -10 + 90 / 36, xMax: 10 + 90 / 36, yMin: HOME.yMin + 20 / 36, yMax: HOME.yMax + 20 / 36 });
+    // The edge that came into view is drawn: x^2 - 3 at x = 12.2 is far above, sin(x) is there.
+    expect(await inked(page, 12.3, Math.sin(12.3), LIGHT[1]!)).toBeGreaterThan(4);
+  });
+});
+
 test.describe('how regions look (#720)', () => {
   const sum = (colour: Colour): number => colour[0] + colour[1] + colour[2];
 
@@ -993,5 +1152,136 @@ test.describe('what the caller asks', () => {
     await settled(page);
     expectView(await viewOf(page), { ...HOME, xMin: -12, xMax: 8 }, 6);
     await shot('empty', page.locator('.GraphSurface'));
+  });
+});
+
+test.describe('the second look (#720)', () => {
+  const lab = (rows: readonly string[], more: string): string => `rows=${encodeURIComponent(rows.join(';'))}${more}`;
+  /** A click on the point (x, y) of the graph, and what is then said. */
+  async function says(page: Page, x: number, y: number, text: string): Promise<void> {
+    const at = await place(page, x, y);
+    await page.mouse.click(at.x, at.y);
+    await expect(live(page)).toHaveText(text);
+  }
+  /** The numbers an axis got, as the canvas says them. */
+  async function numbersOf(page: Page, axis: 'x' | 'y'): Promise<string[]> {
+    const said = (await canvas(page).getAttribute('data-numbers')) ?? '';
+    return (said.split(' | ').find(part => part.startsWith(`${axis}: `)) ?? '').slice(3).split(' ').filter(Boolean);
+  }
+
+  test('N3: a second derivative has its zeros, alone and with the first derivative beside it', async ({ page, appUrl, shot }) => {
+    // f = x^4 - 4x^2 + x: f'' = 12x^2 - 8 is zero at plus and minus 0.81650; f' = 4x^3 - 8x + 1 at -1.4730, 0.12600 and 1.3470.
+    await openLab(page, appUrl, lab(['f(x)=x^4-4x^2+x', "y=f''(x)"], '&chosen=2&size=720x420'));
+    await expect(canvas(page)).toHaveAttribute('data-notes', '');
+    await says(page, 0.8165, 0, "Root of y=f''(x): (0.81650, 0)");
+    await says(page, -0.8165, 0, "Root of y=f''(x): (−0.81650, 0)");
+    await shot('n3-second-alone', page.locator('.GraphSurface'));
+    await openLab(page, appUrl, lab(['f(x)=x^4-4x^2+x', "y=f''(x)", "y=f'(x)"], '&chosen=3&size=720x420'));
+    await expect(canvas(page)).toHaveAttribute('data-notes', '');
+    await says(page, 1.347, 0, "Root of y=f'(x): (1.3470, 0)");
+    await says(page, -1.473, 0, "Root of y=f'(x): (−1.4730, 0)");
+    await says(page, 0.126, 0, "Root of y=f'(x): (0.12600, 0)");
+    await shot('n3-second-and-first', page.locator('.GraphSurface'));
+    await openLab(page, appUrl, lab(['f(x)=x^4-4x^2+x', "y=f''(x)", "y=f'(x)"], '&chosen=2&size=720x420'));
+    await expect(canvas(page)).toHaveAttribute('data-notes', '');
+    await says(page, 0.8165, 0, "Root of y=f''(x): (0.81650, 0)");
+  });
+
+  test('N3: f, d/dx f, f\' and f\'\' of x^3 - 3x together: the critical points and the inflection point', async ({ page, appUrl, shot }) => {
+    const rows = ['f(x)=x^3-3x', 'derivative(f(x), x)', "y=f'(x)", "y=f''(x)"];
+    await openLab(page, appUrl, lab(rows, '&chosen=4&size=720x420'));
+    await expect(canvas(page)).toHaveAttribute('data-notes', '');
+    await says(page, 0, 0, "Root of y=f''(x): (0, 0)");
+    await shot('n3-cubic-second', page.locator('.GraphSurface'));
+    await openLab(page, appUrl, lab(rows, '&chosen=3&size=720x420'));
+    await expect(canvas(page)).toHaveAttribute('data-notes', '');
+    await says(page, 1, 0, "Root of y=f'(x): (1, 0)");
+    await says(page, -1, 0, "Root of y=f'(x): (−1, 0)");
+    await says(page, 0, -3, "Minimum of y=f'(x): (0, −3)");
+    await shot('n3-cubic-first', page.locator('.GraphSurface'));
+  });
+
+  for (const [name, rows, view, checks] of [
+    ['x e^(-x)', ['f(x)=x e^(-x)', "y=f'(x)", "y=f''(x)"], '-2,8,-1.5,1.5', [[2, 1, 0, "Root of y=f'(x): (1, 0)"], [3, 2, 0, "Root of y=f''(x): (2, 0)"]]],
+    ['sin(x)/x', ['f(x)=sin(x)/x', "y=f'(x)", "y=f''(x)"], '-10,10,-1.2,1.2', [[2, 4.4934, 0, "Root of y=f'(x): (4.4934, 0)"], [3, 2.0816, 0, "Root of y=f''(x): (2.0816, 0)"], [3, -5.9404, 0, "Root of y=f''(x): (−5.9404, 0)"]]],
+    ['ln(x^2+1)', ['f(x)=ln(x^2+1)', "y=f'(x)", "y=f''(x)"], '-5,5,-2.9,2.9', [[2, 0, 0, "Root of y=f'(x): (0, 0)"], [3, 1, 0, "Root of y=f''(x): (1, 0)"], [3, -1, 0, "Root of y=f''(x): (−1, 0)"]]]
+  ] as const) {
+    test(`N3: f, f' and f'' of ${name} on one sheet`, async ({ page, appUrl, shot }) => {
+      for (const [chosen, x, y, said] of checks) {
+        await openLab(page, appUrl, lab(rows, `&chosen=${chosen}&size=720x420&view=${view}`));
+        await expect(canvas(page)).toHaveAttribute('data-notes', '');
+        await says(page, x, y, said);
+      }
+      await shot(`n3-three-${name.replace(/[^a-z0-9]+/g, '-')}`, page.locator('.GraphSurface'));
+    });
+  }
+
+  for (const size of ['200x182', '200x180', '343x350', '412x300']) {
+    test(`T2: a graph of ${size} has two numbers or more on each axis`, async ({ page, appUrl, shot }) => {
+      await openLab(page, appUrl, lab(['x^2-3', '2x+5'], `&chosen=2&size=${size}${size.startsWith('3') ? '&look=phone' : ''}`));
+      expect((await numbersOf(page, 'x')).length, (await canvas(page).getAttribute('data-numbers'))!).toBeGreaterThanOrEqual(2);
+      expect((await numbersOf(page, 'y')).length, (await canvas(page).getAttribute('data-numbers'))!).toBeGreaterThanOrEqual(2);
+      if (size === '200x182') {
+        expect(await numbersOf(page, 'x')).toEqual(['−5', '5']);
+        expect(await numbersOf(page, 'y')).toEqual(['−5', '5']);
+      }
+      await shot(`t2-numbers-${size}`, page.locator('.GraphSurface'));
+      // After the fit too, with a steep curve through most of them.
+      await openLab(page, appUrl, lab(['x^2-5x-14', '-2x+4'], `&chosen=2&size=${size}`));
+      await page.locator('#lab-fit').click();
+      await settled(page);
+      expect((await numbersOf(page, 'x')).length, (await canvas(page).getAttribute('data-numbers'))!).toBeGreaterThanOrEqual(2);
+      expect((await numbersOf(page, 'y')).length, (await canvas(page).getAttribute('data-numbers'))!).toBeGreaterThanOrEqual(2);
+      await shot(`t2-numbers-fit-${size}`, page.locator('.GraphSurface'));
+    });
+  }
+
+  test('T2: numbers that a curve runs along stand on the other side of their axis', async ({ page, appUrl, shot }) => {
+    // The second derivative of ln(x^2 + 1) runs along the underside of the x axis from 2 on, and its upper side before -2.
+    await openLab(page, appUrl, lab(['f(x)=ln(x^2+1)', "y=f'(x)", "y=f''(x)"], '&chosen=3&size=720x420&view=-5,5,-2.9,2.9'));
+    expect(await numbersOf(page, 'x')).toEqual(['−4', '−2', '2', '4']);
+    expect(await numbersOf(page, 'y')).toEqual(['−2', '2']);
+    await shot('t2-other-side', page.locator('.GraphSurface'));
+  });
+
+  test('T4: the pole reads (0, 0), and a long label stays inside a small graph', async ({ page, appUrl, shot }) => {
+    await openLab(page, appUrl, lab(['r=3sin(theta)'], '&chosen=1&size=720x420'));
+    await says(page, 0.02, 0, 'r=3sin(theta): θ = 6.2832 (0, 0)');
+    await shot('t4-pole', page.locator('.GraphSurface'));
+    // A path far from the origin, in a graph 200 pixels wide: its label is wider than the graph on one line.
+    await openLab(page, appUrl, lab(['(-1234567.891-t, -2345678.912-t)'], '&chosen=1&size=200x180&view=-1234575,-1234565,-2345686,-2345677'));
+    const at = await place(page, -1234570.391, -2345681.412);
+    await page.mouse.click(at.x, at.y);
+    await expect(live(page)).toContainText('t = ');
+    const text = (await live(page).textContent())!;
+    // Three decimals and no more on a number of seven digits.
+    expect(text).toMatch(/\(−12345\d\d\.\d{3}, −23456\d\d\.\d{3}\)$/);
+    const [left, top, width, height] = (await canvas(page).getAttribute('data-labels'))!.split(' ').map(Number);
+    expect(left).toBeGreaterThanOrEqual(0);
+    expect(top).toBeGreaterThanOrEqual(0);
+    expect(left! + width!).toBeLessThanOrEqual(200);
+    expect(top! + height!).toBeLessThanOrEqual(180);
+    // On two lines.
+    expect(height).toBeGreaterThanOrEqual(40);
+    await shot('t4-label-lines', page.locator('.GraphSurface'));
+  });
+
+  test('T4: the end of an accumulation curve is a dot with the value the function has there', async ({ page, appUrl, shot }) => {
+    // The integrand sqrt(1 + t^3) ends at -1, and h(-1) = -0.84131.
+    await openLab(page, appUrl, lab(['h(x)=integral(sqrt(1+t^3),0,x)', "y=h'(x)"], '&chosen=1&size=343x350'));
+    await expect(canvas(page)).toHaveAttribute('data-notes', '');
+    await says(page, -1, -0.8413, 'Endpoint of h(x): (−1, −0.84131)');
+    // A dot, not a ring: the curve's colour in its middle.
+    expect(await inked(page, -1, -0.8413, LIGHT[0]!, 2)).toBeGreaterThan(8);
+    await shot('t4-end', page.locator('.GraphSurface'));
+  });
+
+  test('K10 and K12: the same path twice has one dot where it crosses itself; a circle has x-intercepts', async ({ page, appUrl, shot }) => {
+    await openLab(page, appUrl, lab(['(t^2, t^3-t)', '(t^2, t^3-t) : -2<=t<=2'], '&chosen=2&size=343x350&view=-3,3,-3,3'));
+    await expect(canvas(page)).toHaveAttribute('data-dots', '1');
+    await shot('k10-same-path', page.locator('.GraphSurface'));
+    await openLab(page, appUrl, lab(['x^2+y^2=25'], '&chosen=1&size=720x420'));
+    await says(page, 5, 0, 'X-intercept of x^2+y^2=25: (5, 0)');
+    await says(page, 0, 5, 'Y-intercept of x^2+y^2=25: (0, 5)');
   });
 });

@@ -1,5 +1,5 @@
-import { boundBy, COORDINATES, INDEXED_CALLS, PATH_PARAMETER, type Comparison, type Node, type ParsedRow } from './ast';
-import { BUILTINS, CONSTANTS } from './functions';
+import { boundBy, COORDINATES, endless, INDEXED_CALLS, PATH_PARAMETER, type CallNode, type Comparison, type Node, type ParsedRow } from './ast';
+import { BUILTINS, CONSTANTS, ENDLESS } from './functions';
 import { LIMITS } from './limits';
 import { namesOf, type Names } from './names';
 import type { ParseOutcome } from './parser';
@@ -20,6 +20,8 @@ export interface Reference {
    * depends on a row, and always fails.
    */
   readonly shadowed: boolean;
+  /** Of a letter in letters that stand right before a parenthesis: where they stand. */
+  readonly run?: Span;
 }
 
 /** What the model knows about one row before anything is evaluated. */
@@ -108,6 +110,7 @@ export function* planRowModel(inputs: readonly RowInput[], parse: (text: string,
     yield;
   }
   for (const row of drafts) {
+    row.references = withWords(row.references, definers);
     // A shadowed call refers to the parameter, not to a row.
     row.dependencies = [...new Set(row.references.flatMap(ref => ref.shadowed ? [] : definers.get(ref.name) ?? []))].sort((a, b) => a - b);
     yield;
@@ -149,6 +152,19 @@ export function* planRowModel(inputs: readonly RowInput[], parse: (text: string,
       return result;
     }
   };
+}
+
+/**
+ * `sgn(x)` with no such function is a name that is missing, not s times g times n (#720): where two or more of the letters right
+ * before a parenthesis stand for nothing, those are read as the call of a function that is not there. `ax(x - 1)` is a product.
+ */
+function withWords(references: readonly Reference[], definers: ReadonlyMap<string, unknown>): readonly Reference[] {
+  const missing = (ref: Reference): boolean => ref.name !== ENDLESS && !ref.shadowed && !(ref.isCall && BUILTINS.has(ref.name)) && !definers.has(ref.name) && !(COORDINATES as readonly string[]).includes(ref.name);
+  return references.map(ref => {
+    const { run } = ref;
+    if (!run || !missing(ref) || !references.some(other => other.run?.start === run.start && other.name !== ref.name && missing(other))) return ref;
+    return { ...ref, isCall: true, span: run, callSpan: run };
+  });
 }
 
 type Draft = { -readonly [K in keyof AnalyzedRow]: AnalyzedRow[K] };
@@ -194,6 +210,9 @@ function referencesOf(parsed: Exclude<ParsedRow, { kind: 'blank' }>): Reference[
   }
 }
 
+/** Whether an argument is an integral's bound at ∞ or −∞. */
+const isEndlessBound = (node: CallNode, index: number): boolean => node.name === 'integral' && index > 0 && endless(node.args[index]!) !== 0;
+
 /**
  * `shadowed` lists the names that are not rows here: a function's parameter and, inside the expression of a
  * derivative or an integral, its letter as well. The enclosing names stay visible there, only that letter is added.
@@ -203,7 +222,8 @@ function collectReferences(node: Node, shadowed: readonly string[], into: Refere
     case 'number': break;
     case 'name':
       if (!shadowed.includes(node.name) && !CONSTANTS.has(node.name)) {
-        into.push({ name: node.name, span: node.span, isCall: false, argumentCount: 0, callSpan: node.span, shadowed: false });
+        // ∞ is no letter to give a value, and no value either.
+        into.push({ name: node.name, span: node.span, isCall: node.name === ENDLESS, argumentCount: 0, callSpan: node.span, shadowed: false, run: node.run });
       }
       break;
     case 'unary':
@@ -223,12 +243,12 @@ function collectReferences(node: Node, shadowed: readonly string[], into: Refere
     case 'call': {
       into.push({
         name: node.name, span: node.nameSpan, isCall: true, argumentCount: node.args.length, callSpan: node.span,
-        shadowed: shadowed.includes(node.name)
+        shadowed: shadowed.includes(node.name), run: node.run
       });
       const indexed = INDEXED_CALLS.includes(node.name);
       for (let index = 0; index < node.args.length; index += 1) {
         // The index of a sum is a name of the call's own, never a reference; it shadows rows inside the term.
-        if (indexed && index === 1) continue;
+        if ((indexed && index === 1) || isEndlessBound(node, index)) continue;
         const letter = index === 0 ? boundBy(node) : null;
         const indexName = indexed && index === 0 && node.args[1]?.type === 'name' ? [node.args[1].name] : [];
         collectReferences(node.args[index]!, letter !== null ? [...shadowed, letter] : [...shadowed, ...indexName], into);

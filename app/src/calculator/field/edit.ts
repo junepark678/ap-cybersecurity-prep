@@ -1,3 +1,4 @@
+import { ENDLESS } from '../functions';
 import { keptText, keptValue, plainDigits } from '../kept';
 import { NO_NAMES, type Names } from '../names';
 import { withoutThousands } from '../parser';
@@ -133,11 +134,11 @@ const script = (atom: Box): boolean => atom.t === 'pow' || atom.t === 'sub';
 const SAME: Readonly<Record<string, string>> = {
   '×': '*', '·': '*', '⋅': '*', '∙': '*', '÷': '/', '∕': '/', '−': '-', '–': '-', '—': '-', '‐': '-', '‑': '-', '‒': '-', '―': '-', '﹣': '-', '－': '-', '’': "'", '′': "'", '‘': "'", '％': '%', '≦': '≤', '≧': '≥', '[': '(', ']': ')'
 };
-const NAMED: Readonly<Record<string, string>> = { 'π': 'pi', 'θ': 'theta', 'ϑ': 'theta', '√': 'sqrt', '∛': 'cbrt', '∫': 'integral', '∑': 'sum', 'Σ': 'sum' };
+const NAMED: Readonly<Record<string, string>> = { 'π': 'pi', 'θ': 'theta', 'ϑ': 'theta', '∞': ENDLESS, '√': 'sqrt', '∛': 'cbrt', '∫': 'integral', '∑': 'sum', 'Σ': 'sum' };
 const RAISED: Readonly<Record<string, string>> = { '⁰': '0', '¹': '1', '²': '2', '³': '3', '⁴': '4', '⁵': '5', '⁶': '6', '⁷': '7', '⁸': '8', '⁹': '9' };
 
 /** The names that turn when their last letter is typed: the engine's, and a few a hand writes for them. */
-const ALIASES: Readonly<Record<string, string>> = { arcsin: 'asin', arccos: 'acos', arctan: 'atan', cbrt: 'nthroot' };
+const ALIASES: Readonly<Record<string, string>> = { arcsin: 'asin', arccos: 'acos', arctan: 'atan', arcsec: 'asec', arccsc: 'acsc', arccot: 'acot', inf: ENDLESS, cbrt: 'nthroot' };
 const turns = (name: string): boolean => isWord(name) || ALIASES[name] !== undefined;
 
 /** The rows of a new box; a cube root has its 3. */
@@ -308,6 +309,8 @@ function lower(caret: Caret): Caret {
   return names ? open(now, box('sub', [[]]), 0) : put(now, [char('_')]);
 }
 
+const isEndlessSign = (atom: Atom | undefined): boolean => atom?.t === 'word' && atom.name === ENDLESS;
+
 /** The atoms just before the caret as text; a word or a box is a blank. */
 const textBefore = (caret: Caret): string => here(caret).slice(0, caret.place.at).map(atom => (atom.t === 'char' ? atom.c : '\0')).join('');
 
@@ -407,6 +410,8 @@ function typeOne(state: State, c: string, names: Names): State {
     const said = c === 'a' ? theta(caret) : differential(typed, names);
     if (said) return done(said.caret, { back: done(typed), just: said.just });
     const run = /[A-Za-z]*$/.exec(here(typed).slice(0, typed.place.at).map(atom => (atom.t === 'char' ? atom.c : ' ')).join(''))![0];
+    // The rest of `infinity`: its `inf` is the sign already.
+    if (run === 'inity' && isEndlessSign(here(typed)[typed.place.at - 6])) return done(put(typed, [], 5), { back: done(typed) });
     for (let from = 0; from < run.length; from += 1) {
       const name = run.slice(from);
       if (!turns(name)) continue;
@@ -547,7 +552,7 @@ export function pressKey(state: State, key: string, names: Names = NO_NAMES): St
   if (kept !== null) return putKept(state, kept);
   const caret = caretOf(state);
   const gap = isCaret(state) && around(caret)?.atom.t !== 'sub' ? apart(here(caret).slice(0, state.head.at), key) : '';
-  const parted = gap ? put(caret, [char(gap)]) : caret;
+  const parted = gap ? spelled(caret, key) ?? put(caret, [char(gap)]) : caret;
   let now = gap ? stateOf(parted) : state;
   for (const c of key) now = typeChar(now, c, names);
   if (/\^.+$/.test(key)) {
@@ -557,6 +562,20 @@ export function pressKey(state: State, key: string, names: Names = NO_NAMES): St
   return gap || key.length > 1 ? { ...now, back: bareState(state) } : now;
 }
 const bareState = ({ row, head, anchor, just }: State): State => ({ row, head, anchor, just });
+
+/**
+ * A function spelled with the letters of the keypad, `s`, `e`, `c`: the spaces that part their product go. Two letters stay a
+ * product.
+ */
+function spelled(caret: Caret, key: string): Caret | null {
+  if (!LETTER.test(key)) return null;
+  const run = /(?:[A-Za-z] )*[A-Za-z]$/.exec(textBefore(caret))?.[0] ?? '';
+  for (let from = 0; from < run.length - 2; from += 2) {
+    const letters = run.slice(from).replace(/ /g, '');
+    if (turns(letters + key)) return put(caret, chars(letters), run.length - from);
+  }
+  return null;
+}
 
 /** What parts a key from the name or number before it, so that the two multiply. */
 function apart(row: Row, key: string): string {
@@ -583,7 +602,7 @@ export const lineOf = (text: string, names: Names = NO_NAMES): string => print(i
 
 /** Signs that take no room, and those that leave some. */
 const UNSEEN = /[\u00ad\u200b-\u200f\u2060-\u2064\ufeff]/g;
-const WRITTEN: readonly (readonly [RegExp, string])[] = [[/\$/g, ''], [/″/g, "''"], [/\barc(sin|cos|tan)\b/g, 'a$1'], [/\bint(?=\s*\()/g, 'integral']];
+const WRITTEN: readonly (readonly [RegExp, string])[] = [[/\$/g, ''], [/″/g, "''"], [/\barc(sin|cos|tan|sec|csc|cot)\b/g, 'a$1'], [/\bint(?=\s*\()/g, 'integral']];
 
 function plainLine(text: string, names: Names): string {
   const clean = WRITTEN.reduce((line, [from, to]) => line.replace(from, to), text.replace(UNSEEN, '')).replace(/\s+/g, ' ').trim();

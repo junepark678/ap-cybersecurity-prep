@@ -156,6 +156,15 @@ export function readSheet(state: CalculatorState): Sheet {
       if (seen.has(id) && Number.isInteger(colour) && (colour as number) >= 0 && (colour as number) < COLOUR_NUMBERS) colours[id] = colour as number;
     }
   }
+  // Where an older app left two with one colour, the later has it with dashes.
+  const numbers = new Set(Object.values(colours));
+  for (const { id } of items) {
+    if (id in colours) continue;
+    let number = defaultColour(id);
+    while (numbers.has(number) && number + CURVE_COUNT < COLOUR_NUMBERS) number += CURVE_COUNT;
+    numbers.add(number);
+    if (number !== defaultColour(id)) colours[id] = number;
+  }
   const values: Record<string, readonly string[]> = {};
   if (isRecord(own?.values)) {
     for (const [id, xs] of Object.entries(own.values)) {

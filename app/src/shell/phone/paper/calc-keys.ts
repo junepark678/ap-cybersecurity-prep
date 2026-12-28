@@ -22,7 +22,7 @@ const sign = (face: string, name: string, act: Press): Flick<Press> => ({ face, 
 const digit = (n: string): Key<Press> => ({ id: n, face: n, name: n, act: press(n), tone: 'digit' });
 const letter = (name: string) => wt('keyLetter', { letter: name });
 
-/** The keys of a program's calculator. Calculus has its integral and its derivative one flick away. */
+/** The keys of a program's calculator. Calculus has its integral, its derivative and ∞ one flick away. */
 export function calculatorKeys(program: Program): readonly Key<Press>[] {
   const bc = program === 'bc';
   return [
@@ -41,7 +41,7 @@ export function calculatorKeys(program: Program): readonly Key<Press>[] {
     { id: 'plus', face: '+', name: wt('keyPlus'), act: press('+') },
     { id: 'ans', face: paperText.ans, name: paperText.lastAnswer, act: { ans: true }, tone: 'act', small: true },
 
-    { id: 'pi', face: 'π', name: wt('keyPi'), act: press('pi'), up: sign('e', wt('keyE'), press('e')) },
+    { id: 'pi', face: 'π', name: wt('keyPi'), act: press('pi'), up: sign('e', wt('keyE'), press('e')), ...(bc ? { right: sign('∞', wt('keyInfinity'), press('infinity')) } : {}) },
     digit('0'),
     { id: 'point', face: '.', name: wt('keyPoint'), act: press('.'), tone: 'digit' },
     { id: 'over', face: '/', name: wt('keyDivide'), act: press('/'), up: sign('√', wt('keySqrt'), press('sqrt')), down: sign('%', wt('keyPercent'), press('%')) },

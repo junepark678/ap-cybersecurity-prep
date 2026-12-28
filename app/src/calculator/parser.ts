@@ -1,6 +1,6 @@
 import { freeNames, INDEXED_CALLS, mentionsName, PATH_PARAMETER, type CallNode, type Comparison, type ComparisonOp, type Node, type ParsedRow, type Piece } from './ast';
 import { CalcFailure } from './errors';
-import { ALSO_VALUES, BUILTINS, CONSTANTS, isReservedName, LOG_BASE } from './functions';
+import { ALSO_VALUES, BUILTINS, CONSTANTS, ENDLESS, isEndless, isReservedName, LOG_BASE } from './functions';
 import { LIMITS } from './limits';
 import { isCall, isPair, onlyLetter, rowNames, type Names } from './names';
 import { tokenize, type Token, type TokenKind } from './tokenizer';
@@ -327,7 +327,8 @@ class RowParser {
         if (this.peek().kind === '_') return this.parseLogarithm(token, depth);
         if (this.peek().kind === "'") return this.parsePrimes(token, depth);
         // A name that is no function multiplies the parentheses after it, as a number does.
-        return this.peek().kind === '(' && this.calls(token, this.peek()) ? this.parseCall(token, depth) : this.make({ type: 'name', name: token.text, span: token.span });
+        return this.peek().kind === '(' && this.calls(token, this.peek()) ? this.parseCall(token, depth)
+          : this.make({ type: 'name', name: isEndless(token.text) ? ENDLESS : token.text, span: token.span, ...this.runOf(this.position - 1) });
       case '(': {
         const inner = this.parseExpression(0, this.enter(depth, token));
         const close = this.expect(')');
@@ -345,6 +346,17 @@ class RowParser {
       default:
         throw this.unexpected(token);
     }
+  }
+
+  /** The letters without a gap that the name at `at` is one of, if a parenthesis follows them at once and the last is no function. */
+  private runOf(at: number): { readonly run?: Span } {
+    const joined = (index: number): boolean => this.tokens[index]?.kind === 'name' && this.tokens[index]!.span.end === this.tokens[index + 1]?.span.start;
+    let [first, last] = [at, at];
+    while (joined(first - 1)) first -= 1;
+    while (joined(last) && this.tokens[last + 1]!.kind === 'name') last += 1;
+    const { kind, text } = this.tokens[last]!;
+    if (kind !== 'name' || BUILTINS.has(text) || this.names.get(text) === 'function') return {};
+    return first < last && joined(last) && this.tokens[last + 1]!.kind === '(' ? { run: across(this.tokens[first]!, this.tokens[last]!) } : {};
   }
 
   /** `log_2(x)`, `log_b(x)`, `log_(1/2)(x)`: the base is one number, one name or a group. */
@@ -384,6 +396,7 @@ class RowParser {
 
   private parseCall(name: Token, depth: number): Node {
     const calculus = name.text === 'derivative' || name.text === 'integral';
+    const run = this.runOf(this.position - 1);
     const open = this.take();
     const inner = this.enter(depth, open);
     const args: Node[] = [];
@@ -398,7 +411,7 @@ class RowParser {
     }
     const close = this.expect(')');
     if (calculus && args.length) return this.calculusCall(name, args, across(name, close));
-    const call = this.make<CallNode>({ type: 'call', name: name.text, nameSpan: name.span, args, span: across(name, close) });
+    const call = this.make<CallNode>({ type: 'call', name: name.text, nameSpan: name.span, args, span: across(name, close), ...run });
     if (INDEXED_CALLS.includes(call.name)) this.checkIndexedCall(call);
     return call;
   }

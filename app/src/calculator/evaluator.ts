@@ -1,5 +1,5 @@
-import { boundBy, mentionsName, type BinaryNode, type CallNode, type Comparison, type ComparisonOp, type NameNode, type Node, type NumberNode, type PiecewiseNode } from './ast';
-import { derivative, integrate, isUndefinedSample, type Sample } from './calculus';
+import { boundBy, endless, mentionsName, type BinaryNode, type CallNode, type Comparison, type ComparisonOp, type NameNode, type Node, type NumberNode, type PiecewiseNode } from './ast';
+import { derivative, integrate, integrateToInfinity, isUndefinedSample, type Sample } from './calculus';
 import { CalcFailure, MathFailure } from './errors';
 import { BUILTINS, CONSTANTS, factorial, power, reduce, type Rational } from './functions';
 import { LIMITS } from './limits';
@@ -218,7 +218,9 @@ function visit(node: Node, scope: Scope, tasks: Task[], values: number[], ctx: E
       // The expression of a calculus call is not an operand: it is evaluated at each sample point instead. The same holds for the
       // term of a sum, and its index is a name, not a value.
       const firstOperand = isCalculus(node) ? 1 : isSum(node) ? 2 : 0;
-      for (let index = node.args.length - 1; index >= firstOperand; index -= 1) tasks.push(visiting(node.args[index]!, scope));
+      for (let index = node.args.length - 1; index >= firstOperand; index -= 1) {
+        if (!endlessBound(node, index)) tasks.push(visiting(node.args[index]!, scope));
+      }
       return;
     }
   }
@@ -253,7 +255,10 @@ function* apply(node: Node, scope: Scope, tasks: Task[], values: number[], ctx: 
       if (isCalculus(node)) {
         const expected = node.name === 'derivative' ? 2 : 3;
         if (node.args.length !== expected) throw new CalcFailure('arity', node.span, `${node.name} takes ${expected} arguments.`);
-        const operands = values.splice(values.length - (expected - 1));
+        // A bound at ∞ was not visited: it is no value.
+        const ends = node.args.slice(1).map((_, index) => endlessBound(node, index + 1));
+        const given = values.splice(values.length - ends.filter(end => !end).length);
+        const operands = ends.map(end => (end ? end * Infinity : given.shift()!));
         values.push(yield* calculus(node, operands, scope, ctx));
         return;
       }
@@ -274,6 +279,7 @@ function* apply(node: Node, scope: Scope, tasks: Task[], values: number[], ctx: 
   }
 }
 
+const endlessBound = (node: CallNode, index: number): number => (node.name === 'integral' && index > 0 ? endless(node.args[index]!) : 0);
 const isCalculus = (node: CallNode): boolean => node.name === 'derivative' || node.name === 'integral';
 const isSum = (node: CallNode): boolean => node.name === 'sum';
 
@@ -372,6 +378,7 @@ function* calculus(node: CallNode, operands: readonly number[], scope: Scope, ct
       return slope ?? (yield* derivative(sample, operands[0]!, node.span, ctx.drawing?.pieces.column));
     }
     const [lower, upper] = operands as [number, number];
+    if (!Number.isFinite(lower) || !Number.isFinite(upper)) return yield* integrateToInfinity(sample, lower, upper, node.span);
     if (ctx.drawing && !changes(node, scope, ctx.drawing.moving)) {
       return yield* ctx.drawing.pieces.integral(node, lower, upper, { sample, whole: (from, to) => integrate(sample, from, to, node.span) });
     }

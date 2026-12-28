@@ -6,7 +6,7 @@ import { expectNoHorizontalOverflow } from './harness.ts';
 import { appRoot } from './support/paths.ts';
 import './support/trainer-boundary.ts';
 import { calculatorText } from '../src/text/calculator.ts';
-import { wt } from '../src/text/calculator-workspace.ts';
+import { workspaceText as words, wt } from '../src/text/calculator-workspace.ts';
 import { fill } from '../src/text/trainer.ts';
 import { setText } from '../src/text/trainer-set.ts';
 
@@ -156,6 +156,288 @@ test('Tab stays in the calculator, and no key pressed in it answers the question
   await heading(page, 1).focus();
   await page.keyboard.press('2');
   await expect(chosen(page)).toHaveCount(1);
+});
+
+test('with reduced motion a menu of the calculator has the keys: Escape puts the menu away, not the calculator (#720 T1)', async ({ page, appUrl }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await open(page, appUrl, [SAT_CHOICE]);
+  await opener(page).click();
+  await page.keyboard.type('x^2');
+  const calc = panel(page);
+  for (const button of [calc.locator('.WkBar [data-part="add"]'), calc.locator('.WkBar [data-part="menu"]'), calc.locator('.WkRow [data-part="menu"]')]) {
+    for (const way of ['pointer', 'key'] as const) {
+      if (way === 'pointer') await button.click();
+      else { await button.focus(); await page.keyboard.press('Enter'); }
+      await expect(calc.locator('.WkPopup')).toBeVisible();
+      expect(await page.evaluate(() => !!document.activeElement?.closest('.WkPopup'))).toBe(true);
+      await page.keyboard.type('nb');
+      await page.keyboard.press('Escape');
+      await expect(calc.locator('.WkPopup')).toHaveCount(0);
+      await expect(calc).toBeVisible();
+      await expect(chosen(page)).toHaveCount(0);
+      await expect(page.getByText(setText.notKnown)).toHaveCount(0);
+      await row(page, 1).focus();
+    }
+  }
+});
+
+test('after every action in the calculator the next key is still the calculator\'s (#720 N1)', async ({ page, appUrl }) => {
+  test.slow();
+  await open(page, appUrl, [SAT_CHOICE]);
+  await opener(page).click();
+  const calc = panel(page);
+  const wk = (name: string, scope: Locator = calc) => scope.locator(`[data-part="${name}"]`);
+  const line = (number: number) => calc.locator('.WkRow').nth(number - 1);
+  const choice = (name: string) => calc.getByRole('menu').getByText(name, { exact: true });
+  const byKey = async (target: Locator, key = 'Enter') => { await target.focus(); await page.keyboard.press(key); };
+  const at = () => page.evaluate(() => {
+    const active = document.activeElement;
+    return { inside: !!active?.closest('.CalcPanel'), field: !!active?.closest('.MathField'), cell: active instanceof HTMLInputElement && active.matches('.WkCell') ? active.value : null };
+  });
+  /** The keys of "I don't know" and of choice B, pressed at once after an action: they answer nothing, and the focus is in the calculator. */
+  const untouched = async (after: string) => {
+    await page.keyboard.type('nb');
+    await expect(chosen(page), after).toHaveCount(0);
+    await expect(page.locator('.TrainerVerdict'), after).toHaveCount(0);
+    await expect(page.getByText(setText.notKnown), after).toHaveCount(0);
+    const now = await at();
+    expect(now.inside, after).toBe(true);
+    // The letters went into a row or a cell: they come out again.
+    if (now.field || now.cell?.endsWith('nb')) for (const key of ['Backspace', 'Backspace']) await page.keyboard.press(key);
+  };
+  /** A new row at the end with `text` in it. */
+  const write = async (text: string) => {
+    await calc.locator('.MathField__box').last().focus();
+    await page.keyboard.press('End');
+    await page.keyboard.press('Enter');
+    await page.keyboard.type(text);
+  };
+  const rowMenu = wk('menu', calc.locator('.WkRow'));
+  const mainMenu = wk('menu', calc.locator('.WkBar'));
+  const bar = calc.locator('.WkBar__space, .WkBar__grip').first();
+
+  // A row's menu: its table of values on and off, and put away with Escape and with a press beside it.
+  await page.keyboard.type('x^2');
+  await untouched('typing');
+  await rowMenu.click();
+  await choice(words.table).click();
+  await untouched('Table, pointer');
+  await expect(calc.locator('.WkValues')).toHaveCount(1);
+  await byKey(rowMenu);
+  await page.keyboard.press('Enter');
+  await untouched('Table, keys');
+  await expect(calc.locator('.WkValues')).toHaveCount(0);
+  await rowMenu.click();
+  await page.keyboard.press('Escape');
+  await untouched('row menu, Escape');
+  await byKey(rowMenu);
+  await page.keyboard.press('Escape');
+  await untouched('row menu by key, Escape');
+  await rowMenu.click();
+  await bar.click();
+  await untouched('row menu, a press beside it');
+  await expect(calc.getByRole('menu')).toHaveCount(0);
+
+  // The letters a row lacks, one and all.
+  await write('2a+1');
+  await calc.locator('.WkChip[data-offer="a"]').click();
+  await untouched('a chip, pointer');
+  await write('3c+d');
+  await byKey(wk('all'));
+  await untouched('all chips, key');
+  await write('u+v');
+  await byKey(calc.locator('.WkChip[data-offer="u"]'));
+  await untouched('a chip, key');
+  await wk('all').or(calc.locator('.WkChip[data-offer="v"]')).first().click();
+  await untouched('the last chip, pointer');
+  await expect(calc.locator('.WkChip')).toHaveCount(0);
+
+  // A slider: moved, and an end of it typed.
+  const slider = calc.getByRole('slider', { name: 'a', exact: true });
+  await byKey(slider, 'ArrowRight');
+  await untouched('slider, key');
+  await slider.click({ position: { x: 12, y: 8 } });
+  await untouched('slider, pointer');
+  await calc.getByRole('button', { name: wt('sliderTo', { name: 'a' }), exact: true }).click();
+  await page.keyboard.type('20');
+  await page.keyboard.press('Enter');
+  await untouched('slider end, Enter');
+  await byKey(calc.getByRole('button', { name: wt('sliderFrom', { name: 'a' }), exact: true }));
+  await page.keyboard.type('-20');
+  await page.keyboard.press('Enter');
+  await untouched('slider end by key, Enter');
+
+  // A curve hidden and shown, a number as a fraction, the range of a path.
+  await wk('dot', line(1)).click();
+  await untouched('dot, pointer');
+  await byKey(wk('dot', line(1)));
+  await untouched('dot, key');
+  await write('3*0.25');
+  await calc.locator('.WkResult').last().click();
+  await untouched('fraction, pointer');
+  await byKey(calc.locator('.WkResult').last());
+  await untouched('fraction, key');
+  await write('(cos(t), sin(t))');
+  await wk('range').click();
+  await untouched('range, pointer');
+  await write('(t, t^2)');
+  await byKey(wk('range'));
+  await untouched('range, key');
+  await expect(wk('range')).toHaveCount(0);
+
+  // A row taken away: with its cross, from its menu, with Backspace; and brought back with Undo and with Ctrl+Z.
+  const rows = () => calc.locator('.WkRow').count();
+  let count = await rows();
+  await wk('delete').click();
+  await untouched('cross, pointer');
+  expect(await rows()).toBe(count -= 1);
+  await wk('delete').click();
+  await wk('undo').click();
+  await untouched('Undo, pointer');
+  expect(await rows()).toBe(count);
+  await byKey(wk('delete'));
+  await untouched('cross, key');
+  expect(await rows()).toBe(count -= 1);
+  await wk('delete').click();
+  await byKey(wk('undo'));
+  await untouched('Undo, key');
+  expect(await rows()).toBe(count);
+  await wk('delete').click();
+  await page.keyboard.press('Control+z');
+  await untouched('Ctrl+Z');
+  expect(await rows()).toBe(count);
+  await calc.locator('.MathField__box').first().focus();
+  await rowMenu.click();
+  await choice(words.remove).click();
+  await untouched('Delete, pointer');
+  expect(await rows()).toBe(count -= 1);
+  await write('x^3');
+  await byKey(rowMenu);
+  await page.keyboard.press('ArrowDown');
+  await page.keyboard.press('Enter');
+  await untouched('Delete, keys');
+  expect(await rows()).toBe(count);
+  await write('');
+  await page.keyboard.press('Backspace');
+  await untouched('Backspace in an empty row');
+  expect(await rows()).toBe(count);
+
+  // The plus: a row, a table, and put away.
+  await wk('add').click();
+  await choice(words.expression).click();
+  await untouched('Expression, pointer');
+  await byKey(wk('add'));
+  await page.keyboard.press('Enter');
+  await untouched('Expression, keys');
+  await wk('add').click();
+  await page.keyboard.press('Escape');
+  await untouched('plus, Escape');
+  await byKey(wk('add'));
+  await page.keyboard.press('Escape');
+  await untouched('plus by key, Escape');
+  await wk('add').click();
+  await bar.click();
+  await untouched('plus, a press beside it');
+  await wk('add').click();
+  await choice(words.table).click();
+  await untouched('Table, pointer');
+  for (const cell of ['1', '2', '2', '4', '3', '7']) { await page.keyboard.type(cell); await page.keyboard.press('Enter'); }
+  await untouched('table, Enter');
+  await byKey(wk('add'));
+  await page.keyboard.press('ArrowDown');
+  await page.keyboard.press('Enter');
+  await untouched('Table, keys');
+
+  // A table: its fit chosen and taken away, its points hidden, the table itself deleted.
+  const table = calc.locator('.WkRow--table').first();
+  await wk('fit', table).click();
+  await choice(words.linear).click();
+  await untouched('Line, pointer');
+  await expect(wk('equation', table)).toBeVisible();
+  await byKey(wk('fit', table));
+  await page.keyboard.press('ArrowDown');
+  await page.keyboard.press('Enter');
+  await untouched('Parabola, keys');
+  await wk('fit', table).click();
+  await choice(words.noFit).click();
+  await untouched('None, pointer');
+  await wk('fit', table).click();
+  await page.keyboard.press('Escape');
+  await untouched('fit menu, Escape');
+  await byKey(wk('fit', table));
+  await page.keyboard.press('Escape');
+  await untouched('fit menu by key, Escape');
+  await wk('fit', table).click();
+  await bar.click();
+  await untouched('fit menu, a press beside it');
+  await wk('dot', table).click();
+  await untouched('points, pointer');
+  await byKey(wk('dot', table));
+  await untouched('points, key');
+  const empty = calc.locator('.WkRow--table').last();
+  await empty.locator('.WkTable__cell').first().focus();
+  await byKey(wk('delete', empty));
+  await untouched('table cross, key');
+  await expect(calc.locator('.WkRow--table')).toHaveCount(1);
+  await table.locator('.WkTable__cell').first().focus();
+  await wk('delete', table).click();
+  await wk('undo').click();
+  await untouched('table back, pointer');
+  await expect(calc.locator('.WkRow--table')).toHaveCount(1);
+  await table.locator('.WkTable__cell').first().focus();
+  await wk('delete', table).click();
+  await untouched('table cross, pointer');
+  await expect(calc.locator('.WkRow--table')).toHaveCount(0);
+  await write('y=x');
+
+  // The keypad: shown, a key of it, another page of it, put away.
+  await wk('keypad').click();
+  await untouched('keypad, pointer');
+  await calc.locator('.WkKey[data-key="digit-7"]').click();
+  await untouched('a key of the keypad');
+  await calc.locator('.WkKey[data-key="page-functions"]').click();
+  await untouched('functions page');
+  await calc.locator('.WkKey[data-key="page-letters"]').click();
+  await untouched('letters page');
+  await byKey(wk('keypad'));
+  await untouched('keypad, key');
+  await expect(calc.locator('.WkPad')).toHaveCount(0);
+
+  // The menu: the angle, the view that shows all, put away, and Clear.
+  await mainMenu.click();
+  await calc.getByRole('radio', { name: words.degrees, exact: true }).click();
+  await untouched('Degrees, pointer');
+  await byKey(calc.getByRole('radio', { name: words.radians, exact: true }));
+  await untouched('Radians, key');
+  await page.keyboard.press('Escape');
+  await untouched('menu, Escape');
+  await byKey(mainMenu);
+  await page.keyboard.press('Escape');
+  await untouched('menu by key, Escape');
+  await mainMenu.click();
+  await bar.click();
+  await untouched('menu, a press beside it');
+  await mainMenu.click();
+  await wk('zoom').click();
+  await untouched('Zoom to fit, pointer');
+  await byKey(mainMenu);
+  await byKey(wk('zoom'));
+  await untouched('Zoom to fit, key');
+  await mainMenu.click();
+  await wk('clear').click();
+  await untouched('Clear, pointer');
+  await expect(calc.locator('.WkRow')).toHaveCount(1);
+  await page.keyboard.type('y=x');
+  await byKey(mainMenu);
+  await byKey(wk('clear'));
+  await untouched('Clear, key');
+  await expect(calc.locator('.WkRow')).toHaveCount(1);
+  await page.keyboard.type('y=x');
+  await mainMenu.click();
+  await wk('clear').click();
+  await wk('undo').click();
+  await untouched('Clear undone');
+  await expect(row(page, 1)).toBeFocused();
 });
 
 for (const [width, height] of [[1440, 900], [1280, 800], [960, 540], [720, 900], [412, 915]] as const) {

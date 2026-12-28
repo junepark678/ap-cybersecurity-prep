@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { pxToX, pxToY, type Viewport } from '../plot/viewport';
-import { homeView, mixView, movedView, nearView, resizedView, stretchedView, viewAround, widerView } from './view';
+import { CORNER } from './corner';
+import { homeView, mixView, movedView, nearView, resizedView, slidWithin, stretchedView, viewAround, widerView } from './view';
 
 const SIZE = { width: 800, height: 400 };
 const HOME: Viewport = { xMin: -10, xMax: 10, yMin: -5, yMax: 5 };
@@ -53,6 +54,22 @@ describe('a drag and a pinch', () => {
   });
 });
 
+describe('a pan inside what was sampled around the view (#720)', () => {
+  it('is a view of the same scales that has not gone far', () => {
+    const dragged = (dx: number, dy: number): Viewport => movedView(HOME, SIZE, 400, 200, 400 + dx, 200 + dy);
+    expect(slidWithin(HOME, HOME, 0.15)).toBe(true);
+    // 800 pixels wide: 0.15 of the view is 120 pixels, and 60 of its 400 in height.
+    expect(slidWithin(dragged(110, -50), HOME, 0.15)).toBe(true);
+    expect(slidWithin(dragged(-130, 0), HOME, 0.15)).toBe(false);
+    expect(slidWithin(dragged(0, 70), HOME, 0.15)).toBe(false);
+  });
+
+  it('is not a pinch or a stretch, however small', () => {
+    expect(slidWithin(movedView(HOME, SIZE, 400, 200, 400, 200, 1.01), HOME, 0.15)).toBe(false);
+    expect(slidWithin(stretchedView(HOME, SIZE, 'x', 1.01, 400, 200), HOME, 0.15)).toBe(false);
+  });
+});
+
 describe('views beside each other', () => {
   it('are near when they differ by less than a hundredth of a pixel', () => {
     expect(nearView(HOME, { ...HOME, xMin: -10.0002 }, SIZE)).toBe(true);
@@ -93,5 +110,45 @@ describe('views beside each other', () => {
     expect(one.xMax).toBeGreaterThan(3);
     expect(one.yMin).toBeLessThan(0);
     expect(one.yMax).toBeGreaterThan(0);
+  });
+});
+
+describe('a view around points, in a picture of a size (#720)', () => {
+  const at = (view: Viewport, size: { width: number; height: number }, point: { x: number; y: number }) =>
+    ({ x: (point.x - view.xMin) / (view.xMax - view.xMin) * size.width, y: (view.yMax - point.y) / (view.yMax - view.yMin) * size.height });
+  const underHome = (view: Viewport, size: { width: number; height: number }, point: { x: number; y: number }): boolean => {
+    const place = at(view, size, point);
+    return place.x > size.width - CORNER && place.y < CORNER;
+  };
+
+  it('leaves no point under the Home button, in a wide picture, a narrow one and a low one', () => {
+    const points = [{ x: -2, y: 0 }, { x: 0, y: 2 }, { x: 2, y: 4 }];
+    for (const size of [{ width: 800, height: 400 }, { width: 400, height: 157 }, { width: 343, height: 350 }, { width: 412, height: 300 }]) {
+      // As it was: the point at the top right is under the button in the smaller pictures.
+      if (size.width <= 412) expect(underHome(viewAround(points)!, size, points[2]!), `${size.width} before`).toBe(true);
+      const view = viewAround(points, { size, equal: false })!;
+      for (const point of points) {
+        const place = at(view, size, point);
+        expect(underHome(view, size, point), `${size.width}`).toBe(false);
+        expect(place.x > 8 && place.x < size.width - 8 && place.y > 8 && place.y < size.height - 8).toBe(true);
+      }
+    }
+  });
+
+  it('is the view of the points alone where none of them is in that corner', () => {
+    const points = [{ x: 0, y: 10 }, { x: 10, y: 0 }];
+    expect(viewAround(points, { size: SIZE, equal: false })).toEqual(viewAround(points));
+  });
+
+  it('has equal scales when asked, with every point still in it', () => {
+    const points = [{ x: -5, y: 0 }, { x: 5, y: 0 }, { x: 0, y: 5 }, { x: 0, y: -5 }];
+    for (const size of [{ width: 800, height: 400 }, { width: 400, height: 157 }, { width: 343, height: 350 }, { width: 300, height: 600 }]) {
+      const view = viewAround(points, { size, equal: true })!;
+      expect((view.xMax - view.xMin) / size.width).toBeCloseTo((view.yMax - view.yMin) / size.height, 9);
+      for (const point of points) {
+        expect(point.x > view.xMin && point.x < view.xMax && point.y > view.yMin && point.y < view.yMax).toBe(true);
+        expect(underHome(view, size, point)).toBe(false);
+      }
+    }
   });
 });

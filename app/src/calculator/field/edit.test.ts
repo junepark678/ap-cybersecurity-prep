@@ -167,12 +167,21 @@ describe('what a hand writes (#720)', () => {
   });
 });
 
+describe('secants and infinity (N2, K3)', () => {
+  it.each([
+    ['sec x', 'sec(x)'], ['sec^2 x', 'sec(x)^2'], ['sec2x', 'sec(2x)'], ['csc(pi/2)', 'csc(pi/2)'], ['cot^-1→1', 'acot(1)'], ['arcsec2', 'asec(2)'], ['2sec(1)', '2sec(1)'],
+    ['inf', 'infinity'], ['infinity', 'infinity'], ['-infinity', '-infinity'], ['∞', 'infinity'], ['infinit', 'infinity i n i t'], ['inf⌫', 'i n f'], ['inf⌫inity', 'infinity'],
+    ['int1⇆infinity⇆1/x^2', 'integral(1/x^2,1,infinity)'], ['int1⇆inf⇆1/t^2→→dt', 'integral(1/t^2,1,infinity,t)']
+  ])('%s is %s', (keys, line) => { expect(text(hand(keys)).replace(/ /g, '')).toBe(line.replace(/ /g, '')); });
+});
+
 describe('the keypad', () => {
   const press = (...keys: string[]) => keys.reduce((state, key) => (key === '→' ? move(state, 1) : key === '⌫' ? backspace(state) : pressKey(state, key)), hand(''));
   it.each([
     [['x', 'y'], 'x y'], [['x', 'pi'], 'x pi'], [['1', '2'], '12'], [['2', 'x'], '2x'], [['x', '2'], 'x 2'], [['2', 'e', '+', '3'], '2 e+3'], [['x', '^2', '+', '1'], 'x^2+1'],
     [['2', '10^', '3'], '2*10^3'], [['e^', 'x', '+', '1'], 'e^x+1'], [['sin', 'x', ')', '^2'], 'sin(x)^2'], [['1', '/', '2', '→', '+'], '1/2+'], [['sqrt', '2'], 'sqrt(2)'],
-    [['x', '^-1'], 'x^(-1)'], [['a', '_', '1', '→', 'x'], 'a_1 x'], [['x', '<='], 'x<='], [['e', 'x'], 'e x']
+    [['x', '^-1'], 'x^(-1)'], [['a', '_', '1', '→', 'x'], 'a_1 x'], [['x', '<='], 'x<='], [['e', 'x'], 'e x'],
+    [['s', 'e', 'c', 'x'], 'sec(x)'], [['2', 'x', 'c', 'o', 't', '1'], '2x cot(1)'], [['a', 'r', 'c', 'c', 's', 'c', '2'], 'acsc(2)'], [['i', 'n', 'f'], 'infinity'], [['s', 'e'], 's e'], [['s', 'e', 'c', '⌫'], 's e']
   ])('%j is %s', (keys, line) => { expect(text(press(...keys))).toBe(line); });
   it.each([
     [['ans(0.3333333333333333)', '*', '3'], 'ans(0.3333333333333333)*3'], [['ans(-1.4142135623730951)', '^2'], 'ans(-1.4142135623730951)^2'], [['2', 'ans(0.3333333333333333)'], '2*ans(0.3333333333333333)'],
@@ -197,7 +206,7 @@ describe('text from elsewhere', () => {
   it.each([
     ['|x - 1| + |x|', 'abs(x-1)+abs(x)'], ['||x| - 2|', 'abs(abs(x)-2)'], ['2|x|', '2abs(x)'], ['∣x∣', 'abs(x)'], ['$1,250.50 * 3', '1250.50*3'], ['(1,200)', '(1,200)'], ['max(1,200)', 'max(1,200)'],
     ['5 – 3 — 1 ‑ 1 － 1', '5-3-1-1-1'], ['x\u00a0+\u20091\u200b', 'x+1'], ['sin x', 'sin(x)'], ['sin^2 x', 'sin(x)^2'], ['log_2 8', 'log_2(8)'], ['ln x + 1', 'ln(x)+1'], ['f’(2)', "f'(2)"],
-    ['arcsin(1)', 'asin(1)'], ['int(x^2, 0, 1)', 'integral(x^2,0,1)'], ['50％', '50%']
+    ['arcsin(1)', 'asin(1)'], ['arcsec(2)', 'asec(2)'], ['∫(1/x^2, 1, ∞)', 'integral(1/x^2,1,infinity)'], ['inf', 'infinity'], ['sec^-1 2', 'asec(2)'], ['int(x^2, 0, 1)', 'integral(x^2,0,1)'], ['50％', '50%']
   ])('%s is %s', (from, line) => { expect(text(insertText(hand(''), from)).replace(/ /g, '')).toBe(line); });
   it('is a row for each line', () => {
     expect(linesOf('y = x²\r\n\n a = 3\u2028|x|')).toEqual(['y = x²', ' a = 3', '|x|']);

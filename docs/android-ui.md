@@ -586,7 +586,7 @@ the native bar: `app/src/shell/phone/paper/` and `Question.tsx`.
   the row that is written in, and a tap changes it for all rows. It opens with the caret in an empty row at the end,
   a new one where the last holds something. The graph is there while the caret is in a row that draws, with all
   rows that draw in it: a graph that was kept does not come up over the paper by itself. Its keys (`paper/calc-keys.ts`)
-  stand where the paper has them; the integral, the derivative and `|x|` are a flick away, any letter behind `x`, the
+  stand where the paper has them; the integral, the derivative, ∞ and `|x|` are a flick away, any letter behind `x`, the
   inverse functions behind `sin`. `ans` writes the number of the row above with every digit it has: the engine reads
   `ans(<number>)` (`src/calculator/kept.ts`) as one number, shown as its first six digits and `…`. A chip of the
   question writes into the calculator while it is there, and is dim where the calculator cannot read it.
