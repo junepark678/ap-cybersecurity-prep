@@ -1,12 +1,12 @@
 # Acceptance of the phone app
 
-## Calculator and scratch paper, 29974114 (#718, #721)
+## Calculator and scratch paper, 29974210 (#718, #721)
 
-**Hold the phone release.** At 200% text size, a result can lose the whole power of ten at the edge of the screen. The [calculator acceptance](calculator.md) gives the steps, the files and the results for both devices.
+The delivered phone build is **29974210** from `7cea8cfea`. It keeps the entire result, including the power of ten and angle unit, in view at 100%, 115%, 130% and 200% text. The desktop stays at `1b40e4145`. The [calculator acceptance](calculator.md) lists the signed files, the checks on the results and the cold starts.
 
-On the signed x86_64 update over 29973372, all 4,045 stored lines survived. Next up reopened the same question with the same choice. The old app held the strike only in memory, so it disappeared at the update. The folder stayed in use in both directions. The pinned widget updated and opened a question. All four shortcuts remained registered. The new phone exchanged records with both desktop releases.
+On the Android 17 emulator I installed the signed x86_64 build over 29973372 and then tested a separate update from 29974114. Both kept all 4,046 lines of the learner's record, the open question and the typed answer. The update from 29974114 also kept two lines on the paper and two calculator rows. I worked a SAT Math question and a Calculus BC question with both tools on 29974210. Both final answers were judged right.
 
-The delivered phone app remains 29973372. In the signed 29974114 candidate from `1b40e4145`, the number field stayed clear on rotation, all 20 slow dot-first division signs were read correctly, and the flick hints stayed clear of the keys at 200%. The clipped calculator result is a separate problem.
+The following checks were on 29974114. The number field stayed clear on rotation, all 20 slow dot-first division signs were read correctly, and the flick hints stayed clear of the keys at 200%. An update from 29973372 kept the selected choice but lost a strike that the old app held only in memory. The folder worked in both directions, the pinned widget updated and opened a question, and all four shortcuts remained registered. That build exchanged records with both desktop releases.
 
 ## Native pages, 29973372 (#713)
 
