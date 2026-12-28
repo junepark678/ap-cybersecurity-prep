@@ -238,6 +238,9 @@ class Navigator(saved: String?, private val tell: (place: Place, over: Boolean) 
     return place.takeIf { drawn == serial && awaited == null && (place == shown || place == toward && place == top) }
   }
 
+  /** Only the settled page takes input, even while another page still shows its live document. */
+  internal fun documentActive(drawn: Int?): Boolean = toward == null && documentOwner(drawn) == top
+
   fun save(): String = wire.encodeToString(ListSerializer(Place.serializer()), stack.toList())
 
   /** Whether that page is open, on top or under another. */

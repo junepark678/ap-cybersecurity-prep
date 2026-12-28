@@ -107,6 +107,31 @@ class NavTest {
   }
 
   @Test
+  fun `a live document takes input only at rest on its own page`() = runBlocking(frames {}) {
+    nav.open(listOf(Place.Practice, Place.Question))
+    val question = serial
+    assertEquals(false, nav.documentActive(null))
+    assertEquals(true, nav.documentActive(question))
+    nav.peek(0.55f, false, 600f)
+    assertEquals(false, nav.documentActive(question))
+    nav.unpeek()
+    assertEquals(true, nav.documentActive(question))
+    nav.peek(0.55f, false, 600f)
+    nav.back()
+    nav.fraction.snapTo(185f / 300f)
+    assertEquals(Place.Question, nav.documentOwner(question))
+    assertEquals(false, nav.documentActive(question))
+    nav.settle()
+    assertEquals(false, nav.documentActive(question))
+    nav.go(Place.Question)
+    assertEquals(false, nav.documentActive(serial))
+    nav.admit()
+    nav.settle()
+    assertEquals(false, nav.documentActive(question))
+    assertEquals(true, nav.documentActive(serial))
+  }
+
+  @Test
   fun `Back keeps the departing document live until Practice covers it`() {
     nav.open(listOf(Place.Practice, Place.Question))
     val question = serial
