@@ -25,6 +25,7 @@ html.Phone--paper { overflow: hidden; }
 .Paper__asked .Math:active { border-radius: 6px; background: var(--md-secondary-container); }
 /* Its drawing alone, small, while there is no room for the words. */
 .Paper__asked--drawing { pointer-events: none; }
+.Paper__asked--small :is(.PlanFigure__image, .Figure__image) { width: auto; max-width: 100%; height: var(--paper-drawing); object-fit: contain; object-position: left; }
 .Paper__asked--drawing :is(.Blocks > :not(:has(.PlanFigure, .Figure), .PlanFigure, .Figure), figcaption, .PlanFigure__description) { display: none; }
 .Paper__asked--drawing :is(.PlanFigure, .Figure) { margin: 0; }
 .Paper__asked--drawing :is(.PlanFigure__image, .Figure__image) { width: auto; max-width: 100%; height: var(--paper-drawing); object-fit: contain; object-position: left; }
@@ -43,6 +44,8 @@ html.Phone--beside .Paper__asked { display: none; }
   color: var(--md-on-surface-variant); font-size: calc(var(--paper-size) / var(--phone-zoom, 1)); white-space: nowrap;
 }
 .PaperLine::-webkit-scrollbar { display: none; }
+/* One that is taller than its letters stands clear of the next: a fraction under a fraction is no ladder. */
+.PaperLine--tall { padding: 14px 0; }
 /* A line that runs on past the screen is drawn sideways, and fades at the side where it goes on (`phone.css`). */
 .PaperLine { touch-action: pan-x pan-y; overscroll-behavior-x: contain; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
 .PaperLine__mend { position: absolute; left: 0; bottom: 0; width: 1px; height: 1px; margin: 0; padding: 0; border: 0; overflow: hidden; clip-path: inset(50%); pointer-events: none; }
@@ -98,6 +101,11 @@ html.Phone--beside .PaperGiven__whole { left: 0; }
 .PaperGiven__chip[aria-disabled="true"]:active { background: var(--md-surface-container-high); }
 .Paper--calc .PaperGiven__chip[aria-disabled="true"] { opacity: 0.38; }
 .PaperGiven__chip--shown, .PaperGiven__chip--shown[aria-disabled="true"]:active { background: none; padding: 0 4px; }
+/* A letter that the calculator gives a value, in the calculator's own tint. */
+.PaperLetters { flex: none; display: flex; align-items: center; gap: 6px; }
+.PaperLetters__chip { background: color-mix(in srgb, var(--md-primary) 22%, var(--md-surface)); }
+.PaperLetters__chip:active { background: color-mix(in srgb, var(--md-primary) 38%, var(--md-surface)); }
+.PaperLetters__chip .MathField { cursor: inherit; }
 /* More of a held key's kind, in the line's place: one letter or sign each, wide enough for a thumb. */
 .PaperGiven--more { gap: 4px; padding-left: var(--phone-inset-left, 0px); }
 /* The signs of `=` and the functions stand at their key's side of the line. */
@@ -119,6 +127,8 @@ html.Phone--beside .PaperGiven__whole { left: 0; }
 .Paper { transform: translateY(calc(var(--phone-back, 0) * 56px)); opacity: calc(1 - var(--phone-back, 0) * 0.35); }
 .Paper__sheet { animation: PaperSheetIn 180ms ease-out both; }
 .Paper__given, .Paper > .PhoneKeys { animation: PaperKeysIn 220ms cubic-bezier(0.05, 0.7, 0.1, 1) both; }
+/* One board stands where the other stood: only the paper's coming moves its keys. */
+.Paper--turned > .PhoneKeys, .Paper--turned > .Paper__given { animation: none; }
 @keyframes PaperSheetIn { from { opacity: 0; } }
 @keyframes PaperKeysIn { from { transform: translateY(100%); } }
 
@@ -135,7 +145,8 @@ html.Phone--beside .PaperGiven__whole { left: 0; }
 .PaperCalc {
   --calc: color-mix(in srgb, var(--md-primary) 22%, var(--md-surface));
   position: relative; flex: none; display: flex; flex-direction: column; border-radius: 16px 16px 0 0; background: var(--calc); color: var(--md-on-surface);
-  animation: PaperKeysIn 220ms cubic-bezier(0.05, 0.7, 0.1, 1) both;
+  /* It is there at once, where the thumb expects its keys, and only fades in. */
+  animation: PaperSheetIn 140ms ease-out both;
 }
 .PaperCalc__rows { position: relative; display: flex; flex-direction: column; max-height: min(176px, calc(var(--phone-height, 100vh) * 0.24)); overflow: hidden auto; overscroll-behavior: contain; padding: 4px calc(8px + var(--phone-inset-right, 0px)) 0 calc(8px + var(--phone-inset-left, 0px)); }
 .PaperCalc__row { flex: none; display: flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 8px; border-radius: 10px; }
@@ -161,11 +172,13 @@ html.Phone--beside .PaperGiven__whole { left: 0; }
 /* Over the question, with no paper: it stands at the bottom of the screen, its graph on it, and the question ends over it. */
 .PaperDesk { position: fixed; inset: auto 0 0; z-index: 3; display: flex; flex-direction: column; transform: translateY(calc(var(--phone-back, 0) * 56px)); opacity: calc(1 - var(--phone-back, 0) * 0.35); }
 .PaperDesk .PaperGraph { position: relative; inset: auto; height: min(calc(var(--phone-height, 100vh) * 0.34), 240px); border-top: 1px solid var(--md-outline-variant); }
+.PaperDesk__letters { flex: none; box-sizing: border-box; height: 46px; padding-left: calc(16px + var(--phone-inset-left, 0px)); border-top: 1px solid var(--md-outline-variant); background: var(--md-surface); }
 .PhoneDoc--desk { padding-bottom: calc(404px + var(--phone-inset-bottom, 0px)); }
+.PhoneDoc--desk:has(~ .PaperDesk .PaperDesk__letters) { padding-bottom: calc(450px + var(--phone-inset-bottom, 0px)); }
 @media (prefers-reduced-motion: reduce) { .PaperCalc { animation: none; } }
 /* While a number answer is typed, the calculator keeps its rows in sight over the number's keys: a result is read and typed. */
 html.Phone--pad .PaperDesk { bottom: calc(211px + var(--phone-inset-bottom, 0px)); }
-html.Phone--pad .PaperDesk :is(.CalcKeys, .PaperGraph) { display: none; }
+html.Phone--pad .PaperDesk :is(.CalcKeys, .PaperGraph, .PaperDesk__letters) { display: none; }
 html.Phone--pad .PaperDesk .PaperCalc { border-radius: 16px 16px 0 0; padding-bottom: 4px; animation: none; }
 html.Phone--pad .PhoneDoc--desk { padding-bottom: calc(424px + var(--phone-inset-bottom, 0px)); }
 

@@ -3,7 +3,7 @@
 import { paperText } from '../../../text/trainer-paper';
 import type { Flick, Key } from '../Keys';
 import type { MathNode } from '../../../content/math';
-import { DOWN, OUT, OVER, ROOT, UP } from './line';
+import { DOWN, OUT, OVER, PRIME, ROOT, UP } from './line';
 import type { More } from './Strip';
 
 /** What a key of the paper does. */
@@ -11,6 +11,8 @@ export type Stroke =
   | { put: readonly string[] }
   /** `x²` after something: its exponent and out of it again. */
   | { power: string }
+  /** A sign with its bounds. */
+  | { bounds: string }
   | { do: 'raise' | 'bracket' | 'back' | 'undo' | 'enter' | 'same' | 'ink' };
 
 const put = (...tokens: string[]): Stroke => ({ put: tokens });
@@ -29,7 +31,7 @@ const OWN: Readonly<Record<Program, readonly Key<Stroke>[]>> = {
   bc: [
     x({ left: sign('u', 'u'), right: sign('y', 'y'), down: sign('dx', paperText.dx, put('d', 'x')) }),
     { id: 'e', face: 'e', name: paperText.eTo, act: put('e', UP), up: sign('ln', paperText.log), right: sign('π', paperText.pi) },
-    { id: 'integral', face: '∫', name: paperText.integral, act: put('∫'), up: sign('∣₀¹', paperText.between, put('|', DOWN)), right: sign('d', 'd') },
+    { id: 'integral', face: '∫', name: paperText.integral, act: put('∫'), up: sign('∫₀¹', paperText.integralBounds, { bounds: '∫' }), left: sign('∣₀¹', paperText.between, put('|', DOWN)), right: sign('d', 'd') },
   ],
   'sat-math': [
     x({ right: sign('|', paperText.bar) }),
@@ -61,7 +63,7 @@ export function paperKeys(program: Program): readonly Key<Stroke>[] {
 
     { id: 'ink', face: { icon: 'pencil' }, name: paperText.write, act: { do: 'ink' }, tone: 'act' },
     digit('0'),
-    { id: 'point', face: '.', name: paperText.point, act: put('.'), tone: 'digit', up: sign(',', paperText.comma) },
+    { id: 'point', face: '.', name: paperText.point, act: put('.'), tone: 'digit', up: sign(',', paperText.comma), ...(program === 'bc' ? { right: sign(PRIME, paperText.prime) } : {}) },
     { id: 'over', face: '/', name: paperText.over, act: put(OVER), up: sign('√', paperText.root, put(ROOT)), down: sign('%', paperText.percent) },
     { id: 'equals', face: '=', name: paperText.equals, act: put('='), up: sign('→', paperText.arrow), left: sign('<', paperText.less), right: sign('>', paperText.greater), hold: paperText.signs },
     { id: 'enter', face: { icon: 'return' }, name: paperText.enter, act: { do: 'enter' }, tone: 'act' },
@@ -76,11 +78,11 @@ export const ON_KEYS: Readonly<Record<Program, ReadonlySet<string>>> = {
 
 /**
  * Any letter without the pencil: holding `x` (or `y`) shows these in the place of the question's line, the usual
- * ones first. Calculus begins with the constant of an integral and the letter that left its key.
+ * ones first. Calculus begins with the constant of an integral, the time and the letter that left its key.
  */
 const USUAL = ['a', 'b', 'c', 'd', 'h', 'k', 'm', 'n', 'p', 'r', 't', 'θ'], REST = ['f', 'g', 'w', 's', 'z', 'i', 'j', 'l', 'o', 'q', 'u', 'v', 'e', 'α', 'β', 'λ', 'μ', 'σ'];
 export function letters(program: Program, capitals: boolean): readonly string[] {
-  const all = [...(program === 'bc' ? ['C', 'v'] : []), ...USUAL, ...REST].filter((letter, at, list) => !ON_KEYS[program].has(letter) && list.indexOf(letter) === at);
+  const all = [...(program === 'bc' ? ['C', 't', 'v'] : []), ...USUAL, ...REST].filter((letter, at, list) => !ON_KEYS[program].has(letter) && list.indexOf(letter) === at);
   return capitals ? [...new Set(all.map(letter => letter === 'θ' ? 'Δ' : /^[a-z]$/.test(letter) ? letter.toUpperCase() : null).filter((letter): letter is string => letter !== null))] : all;
 }
 

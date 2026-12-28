@@ -185,6 +185,9 @@ function Asked({ name, view, ending, moved, sets, nextUp, index, items, onPage, 
   // The calculator (#718), where the exam this question trains for gives one: over the paper, or over the question.
   const tool = !!item && !!program && calculatorFor(program, item);
   const [calculating, setCalculating] = useState(false);
+  // A finger writes on the paper: that ends with the paper, and Back ends it first.
+  const [inking, setInking] = useState(false);
+  useEffect(() => { if (layer !== 'paper') setInking(false); }, [layer]);
   useEffect(() => {
     if (!locked) return;
     setLayer(null);
@@ -206,7 +209,7 @@ function Asked({ name, view, ending, moved, sets, nextUp, index, items, onPage, 
   // A number answer has its own keys while its field has the caret.
   const [typing, setTyping] = useState(false);
   const numbers = typing && item?.answer.kind === 'numeric' && !locked && (!writing || beside);
-  const layers = (layer === 'whole' ? 2 : layer ? 1 : 0) + (calculating ? 1 : 0) + (numbers ? 1 : 0);
+  const layers = (layer === 'whole' ? 2 : layer ? 1 : 0) + (calculating ? 1 : 0) + (numbers ? 1 : 0) + (writing && inking ? 1 : 0);
   /** Where the caret goes once the field shows what a key changed. */
   const caret = useRef<number | null>(null);
   useLayoutEffect(() => {
@@ -315,10 +318,12 @@ function Asked({ name, view, ending, moved, sets, nextUp, index, items, onPage, 
   actions.asked = () => here() ? { item: pick.item, rev: pick.rev } : null;
   // Back takes away what lies on top: the whole question gives way to the paper, and the paper to the page.
   actions.back = (move, by) => {
-    document.documentElement.style.setProperty('--phone-back', move === 'pull' ? String(Math.min(1, Math.max(0, by))) : '0');
+    // The paper stays where it is when only the pencil is put away.
+    const pencil = writing && inking && !calculating && !numbers;
+    document.documentElement.style.setProperty('--phone-back', move === 'pull' && !pencil ? String(Math.min(1, Math.max(0, by))) : '0');
     if (move !== 'done') return;
     // The keys of a number go first, as a keyboard does.
-    if (numbers) field.current?.blur(); else if (calculating) setCalculating(false); else setLayer(now => now === 'whole' ? 'paper' : null);
+    if (numbers) field.current?.blur(); else if (calculating) setCalculating(false); else if (pencil) setInking(false); else setLayer(now => now === 'whole' ? 'paper' : null);
   };
   // The last question of a set that ends has nothing after it to pull in: a swipe across ends the set as Done does.
   useSwipe(page, () => !writing && free() && !(view.phase === 'checked' && view.last && !nextUp), goOn);
@@ -412,7 +417,7 @@ function Asked({ name, view, ending, moved, sets, nextUp, index, items, onPage, 
       </div> : null}
     </> : null}
   </div>
-  {!paper ? null : writing && item && (program === 'sat-math' || program === 'bc') ? <paper.Paper program={program} stem={typeset(item.stem)} asked={<Content item={item} id="asked" blocks={item.stem} />} lines={scratch} calculator={tool} calculating={calculating} onCalculator={() => setCalculating(on => !on)}
+  {!paper ? null : writing && item && (program === 'sat-math' || program === 'bc') ? <paper.Paper program={program} stem={typeset(item.stem)} asked={<Content item={item} id="asked" blocks={item.stem} />} lines={scratch} calculator={tool} calculating={calculating} onCalculator={() => setCalculating(on => !on)} inking={inking} onInking={setInking}
     onWhole={() => { setCalculating(false); setLayer('whole'); }} onTick={tick} onLines={lines => { setScratch(lines); notes.keep(name, { paper: lines }); }} />
     : calculating && (program === 'sat-math' || program === 'bc') ? <paper.CalculatorAlone program={program} onTick={tick} /> : null}
   {numbers ? <div class="PhonePad"><Keys keys={NUMBER_KEYS} columns={4} label={setText.answer} onAct={number} onTick={tick} /></div> : null}</>;

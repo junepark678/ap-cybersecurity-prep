@@ -1,7 +1,8 @@
 // Writing in the middle of a line of the paper (#721): the caret between two tokens, and what the keys do there. A key
 // writes at the caret as it writes at the end of a line; what stands after the caret stays what it was.
 import {
-  APART, back, bracket, DOWN, ended, isDigit, isInk, isOperator, last, OPEN, OUT, OVER, raise, raising, read, repeat, ROOT, SHUT, UP,
+  APART, back, bracket, DOWN, ended, isDigit, isInk, isOperator, isSign, last, OPEN, OUT, OVER, put, raise, raising, read, repeat, ROOT, SHUT, standsAlone,
+  takesBounds, UP, waits,
   type Line, type Origin, type Slot, type Token
 } from './line';
 
@@ -27,6 +28,8 @@ export function change(place: Place, how: (before: Line) => Line): Place {
   for (; more < 0 && rest[0] === OUT; more += 1) rest = rest.slice(1);
   if (more > 0) rest = [...Array.from({ length: more }, () => OUT), ...rest];
   const end = last(next);
+  // What kept a sign out of an empty place under a line has nothing to keep it out of now.
+  if (rest[0] === APART && isSign(rest[1]) && end !== OVER) rest = rest.slice(1);
   if ((end === OVER || end === ROOT) && slips(rest[0])) { next = [...next, OPEN]; rest = [SHUT, ...rest]; }
   return at([...next, ...rest], next.length);
 }
@@ -47,7 +50,7 @@ export function raisingAt({ line, caret }: Place): ReturnType<typeof raising> {
   if (way !== 'none') return way;
   // At the beginning of what is raised there.
   const slot = around(read(line).slots, [caret, caret], scripts);
-  return slot && slot.from < slot.to && slot.from === caret ? 'leave' : way;
+  return slot && (slot.from < slot.to || slot.bound) && slot.from === caret ? 'leave' : way;
 }
 
 /** The key for raising: it leads into what is raised already, and past the end of what the caret is in. */
@@ -63,10 +66,72 @@ export function raiseAt(place: Place): Place {
   if (!slot) return place;
   const whole = slot.ended ? line : [...line.slice(0, slot.to), OUT, ...line.slice(slot.to)];
   const next = slot.to + 1;
-  // An upper bound that is left empty goes.
-  if (slot.from === slot.to && slot.bound && slot.kind === 'raised') return at([...whole.slice(0, slot.from - 1), ...whole.slice(next)], slot.from - 1);
+  // An upper bound that is left empty goes, and the lower one with it where that is empty too.
+  if (slot.from === slot.to && slot.bound && slot.kind === 'raised') {
+    const both = whole[slot.from - 2] === OUT && whole[slot.from - 3] === DOWN, from = slot.from - (both ? 3 : 1);
+    return at([...whole.slice(0, from), ...whole.slice(next)], from);
+  }
   if (!slot.more) return at(whole, next);
   return whole[next] === UP ? at(whole, next + 1) : at([...whole.slice(0, next), UP, OUT, ...whole.slice(next)], next + 1);
+}
+
+/** A sign with both its bounds, and the caret in the lower one. */
+export function bounded(place: Place, sign: Token): Place {
+  const { line, caret } = change(place, before => put(before, sign)), from = caret ?? line.length;
+  return at([...line.slice(0, from), DOWN, OUT, UP, OUT, ...line.slice(from)], from + 1);
+}
+
+/** What has something to come after its bounds: Enter leads there. */
+const LED = new Set<Token | undefined>(['∫', '∑', '∏']);
+/** Enter in a bound of an integral that is still being written: to the upper one, and from there behind the sign. Null anywhere else. */
+export function led(place: Place): Place | null {
+  const { line, caret } = place, here = caret ?? line.length, { slots } = read(line);
+  const slot = around(slots, [here, here], part => part.bound && (caret !== null || !part.ended));
+  if (!slot) return null;
+  const lower = slot.kind === 'raised' ? slots.find(part => part.bound && part.kind === 'lowered' && part.to === slot.from - 2) : slot;
+  if (!LED.has(line[(lower ?? slot).from - 2])) return null;
+  const upper = slot.kind === 'raised' ? slot : slots.find(part => part.bound && part.kind === 'raised' && part.from === slot.to + 2);
+  // One that is finished, with what is integrated behind it, is only mended there.
+  const finished = !upper || upper.from < upper.to || slot === upper;
+  if (finished && line.slice((upper ?? slot).to).some(token => ![OUT, SHUT, APART].includes(token as string))) return null;
+  if (caret === null && slot.from === slot.to && slot !== upper) return { line: [...line, OUT, UP], caret: null };
+  let now = place;
+  for (let k = 0; k < 9; k += 1) {
+    const next = raiseAt(now), end = next.caret ?? next.line.length;
+    if (next === now) return null;
+    now = next;
+    const still = read(now.line).slots.find(part => part.bound && part.kind === slot.kind && part.from === slot.from);
+    if (!still || end > still.to || (now.caret === null && still.ended)) return now;
+  }
+  return null;
+}
+
+/** Whether `□²` has something to raise before the caret: also in an exponent, and in the one that e waits with. */
+export function powers({ line, caret }: Place): boolean {
+  const before = line.slice(0, caret ?? undefined);
+  return waits(before) || (standsAlone(before) && !takesBounds(last(before)));
+}
+/** `□²`: it raises what stands before the caret and is out of it again. In an exponent all of it stays up there; a letter's index is left first. */
+export function powerAt(place: Place, power: string): Place {
+  if (!powers(place)) return place;
+  const { line, caret } = place, here = caret ?? line.length;
+  if (waits(line.slice(0, here))) return change(place, before => put(before, power));
+  const slot = around(read(line).slots, [here, here], part => caret !== null || !part.ended);
+  const raised = (from: Place): Place => change(from, before => [...before, UP, power, OUT]);
+  if (!slot || slot.bound || !scripts(slot)) return raised(place);
+  if (slot.kind === 'lowered') return raised(raiseAt(place));
+  if (line[slot.from - 2] === 'e' || (line[slot.from] === OPEN && here < slot.to)) return raised(place);
+  // Only one thing is raised after anything but e: the two are held together, and what follows stands beside them.
+  const rest = line.slice(slot.ended ? slot.to + 1 : slot.to), made = [...line.slice(0, slot.from), OPEN, ...line.slice(slot.from, here), UP, power, OUT, ...line.slice(here, slot.to), SHUT, OUT];
+  return at([...made, ...rest], made.length);
+}
+/** Several signs that one key writes, `x²`: in an exponent that is empty they are held together. */
+export function putAll(place: Place, tokens: Line): Place {
+  const { line, caret } = place, here = caret ?? line.length;
+  const slot = tokens.length > 1 && last(tokens) === OUT ? around(read(line).slots, [here, here], part => scripts(part) && !part.bound && (caret !== null || !part.ended)) : undefined;
+  if (!slot || slot.from !== slot.to || line[slot.from - 2] === 'e') return change(place, before => put(before, ...tokens));
+  const made = [...line.slice(0, here), OPEN, ...tokens, SHUT, OUT];
+  return at([...made, ...line.slice(slot.ended ? here + 1 : here)], made.length);
 }
 
 /** The key for parentheses: it goes past the one that closes here already. */
@@ -106,6 +171,8 @@ export function backAt(place: Place): Place | null {
     // The mark of its slot goes, or for what is over a fraction's line what stands before the fraction.
     return backAt({ line, caret: caret - 1 });
   } else if (token === UP || token === DOWN || token === ROOT || token === OVER) {
+    // The two bounds that an integral came with go together while neither holds anything.
+    if (token === DOWN && line[caret] === OUT && line[caret + 1] === UP && line[caret + 2] === OUT) return at([...line.slice(0, caret - 1), ...line.slice(caret + 3)], caret - 1);
     const slot = held(token === ROOT ? ['under'] : token === OVER ? ['low'] : ['raised', 'lowered'], caret);
     const top = token === OVER ? slots.find(({ kind, to }) => kind === 'top' && to === caret - 1) : undefined;
     // e came with its exponent.
@@ -118,7 +185,7 @@ export function backAt(place: Place): Place | null {
   const { caret: here } = next, rest = next.line.slice(here!), end = next.line[here! - 1];
   // A slot that is empty now takes nothing in from behind the caret.
   if (rest.length && (end === UP || end === DOWN) && rest[0] !== OUT && rest[0] !== OPEN) next = { line: [...next.line.slice(0, here!), OUT, ...rest], caret: here };
-  if ((end === OVER || end === ROOT) && slips(rest[0])) next = { line: [...next.line.slice(0, here!), APART, ...rest], caret: here };
+  if (((end === OVER || end === ROOT) && slips(rest[0])) || (end === OVER && isSign(rest[0]))) next = { line: [...next.line.slice(0, here!), APART, ...rest], caret: here };
   // At the end of the line nothing has to say where a slot ends.
   if (next.line.slice(here!).every(left => left === OUT)) next = { line: next.line.slice(0, here!), caret: null };
   return at(next.line, next.caret ?? next.line.length);

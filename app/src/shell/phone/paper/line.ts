@@ -170,7 +170,10 @@ export function read(line: Line): Reading {
         const top: Item[] = [];
         while (items.length && items[items.length - 1].kind === 'operand' && !(top.length && line[at - 1] === SHUT)) top.unshift(items.pop()!);
         const own = differential(top);
-        let low: { node: MathNode; to: number } | null = begins(at + 1, stop) ? power(at + 1, stop, true) : null;
+        // A sign right after the slash belongs to what stands under the line, as one in an exponent does.
+        const first = text(at + 1), sign = first !== null && SIGNS.has(first) && !stop(first) ? leaf({ t: 'mo', text: first, role: 'bin' }, at + 1) : null;
+        const start = sign ? at + 2 : at + 1;
+        let low: { node: MathNode; to: number } | null = begins(start, stop) ? power(start, stop, !sign) : null;
         // dy/dx: the d and its letter are one piece, under the line and over it. What stands before them is beside the fraction.
         if (own && (!low || line[at + 1] === 'd')) {
           if (low && LETTER.test(text(low.to) ?? '') && !stop(text(low.to)!)) {
@@ -179,6 +182,7 @@ export function read(line: Line): Reading {
           }
           items.push(...top.splice(0, top.length - own));
         }
+        if (sign) low = { node: low ? row([sign, low.node]) : sign, to: low?.to ?? start };
         const only = top.length === 1 ? top[0].node : null;
         const above = only?.t === 'fenced' && only.open === '(' && only.close === ')' ? only.body : top.length ? row(top.map(item => item.node!)) : gap(at);
         const from = top[0]?.from ?? at, to = low?.to ?? at + 1;
@@ -343,6 +347,9 @@ export function ended(line: Line): Line {
   const at = unraised(line);
   return at < 0 ? line : [...line.slice(0, at), ...line.slice(at + 1)];
 }
+/** The exponent that e came with, and nothing in it yet. */
+export const waits = (line: Line): boolean => last(line) === UP && line[line.length - 2] === 'e';
+export const isSign = (token: Token | undefined): boolean => typeof token === 'string' && SIGNS.has(token);
 /** What cannot begin an exponent after e: it stands beside the letter. A minus can. */
 const beside = (token: Token, next: Token | undefined, signed: boolean): boolean => isInk(token) || (token === '−' ? signed : isOperator(token))
   || token === OVER || token === PRIME || token === 'd' || token === 'e' || POSTFIX.has(token) || CLOSERS.has(token) || token in LARGE || UNDER.has(token) || (token === BAR && next === DOWN);
@@ -355,7 +362,7 @@ export function put(line: Line, ...tokens: Token[]): Line {
 }
 
 /** The line ends in something that the next thing would multiply. */
-function standsAlone(line: Line): boolean {
+export function standsAlone(line: Line): boolean {
   const end = last(line);
   return end !== undefined && !isInk(end) && !isOperator(end) && !(end in FENCES) && ![UP, DOWN, OVER, ROOT, APART].includes(end);
 }
@@ -441,7 +448,7 @@ export function bracket(line: Line): Line {
 }
 
 /** Whether it stands taller than a letter: a fraction, a sum's sign, a table, or something that holds one. */
-function tall(node: MathNode): boolean {
+export function tall(node: MathNode): boolean {
   switch (node.t) {
     case 'frac': case 'binom': case 'table': return true;
     case 'mo': return node.role === 'large';

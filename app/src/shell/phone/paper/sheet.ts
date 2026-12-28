@@ -1,7 +1,7 @@
 // The lines of the scratch paper with the one that is being written (#721), and what came before: a line is mended
 // where it stands, and what was taken away can be brought back, one step after another.
 import { ended, same, type Line } from './line';
-import { backAt, change, leave, type Place } from './mend';
+import { backAt, change, led, type Place } from './mend';
 
 /** All lines, which of them is written in, and where in it. Null is its end. */
 export interface Sheet { readonly lines: readonly Line[]; readonly at: number; readonly caret: number | null }
@@ -27,11 +27,11 @@ export function taken(sheet: Sheet, at: number, place: Place): Sheet {
   return { ...next, lines: without(next.lines, left), at: at > left ? at - 1 : at };
 }
 
-/** The key for a new line. From the middle of the last line it leads to its end, and from an older line back to the last one. */
+/** The key for a new line, from anywhere in the last one. From an older line it leads back to the last one, and in an integral's bounds from one to the next. */
 export function entered(sheet: Sheet): Sheet {
-  const { lines, at, caret } = sheet, line = lines[at];
+  const { lines, at } = sheet, line = lines[at], next = led(placeOf(sheet));
+  if (next) return written(sheet, () => next);
   if (at < lines.length - 1) return resume(line.length ? lines.map((old, k) => k === at ? ended(old) : old) : without(lines, at));
-  if (caret !== null) return written(sheet, () => leave(line));
   return line.length ? resume([...lines.slice(0, -1), ended(line), []]) : sheet;
 }
 

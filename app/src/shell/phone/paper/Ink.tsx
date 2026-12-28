@@ -8,8 +8,13 @@ import type { Ink } from './line';
 /** How wide the finger writes, in px, and how much smaller the writing stands on the line. */
 const WIDE = 7;
 export const SHRINK = 0.24;
-/** How long after the last stroke it goes to the line, and how long after one that is wide: a drawing takes longer. */
-const SETTLE_MS = 620, WIDE_MS = 2200, WIDE_PART = 0.55;
+/**
+ * How long after the last stroke any other one still belongs to it, and how much longer one does that begins over it or
+ * close beside it: the second stroke of a slow "=" or "+". One that begins elsewhere then sends it to the line at once.
+ */
+const ANY_MS = 620, NEAR_MS = 1500;
+/** Close is this part of its size, and so many px at the least and at the most. */
+const NEAR_PART = 0.7, NEAR_PX = 44, NEAR_MOST_PX = 90;
 const FLY_MS = 190;
 /** The units of ink on a line: so many to a px of the line being written. */
 export const UNITS = 10;
@@ -17,15 +22,24 @@ export const UNITS = 10;
 const DOT = 5;
 const SVG = 'http://www.w3.org/2000/svg';
 
-/** What was written, as it stands on the line: from its left edge, around its middle. */
-export function shrunk(strokes: readonly (readonly number[])[]): { ink: Ink; left: number; middle: number; width: number } {
+type Strokes = readonly (readonly number[])[];
+function around(strokes: Strokes): { left: number; right: number; top: number; bottom: number } {
   let left = Infinity, right = -Infinity, top = Infinity, bottom = -Infinity;
   for (const stroke of strokes) for (let at = 0; at < stroke.length; at += 2) {
     left = Math.min(left, stroke[at]); right = Math.max(right, stroke[at]);
     top = Math.min(top, stroke[at + 1]); bottom = Math.max(bottom, stroke[at + 1]);
   }
-  const middle = (top + bottom) / 2, by = SHRINK * UNITS;
-  return { ink: { ink: strokes.map(stroke => stroke.map((value, at) => Math.round((value - (at % 2 ? middle : left)) * by))) }, left, middle, width: right - left };
+  return { left, right, top, bottom };
+}
+/** Whether a stroke that begins at a point belongs to what was written a while ago. */
+export function near(strokes: Strokes, x: number, y: number): boolean {
+  const { left, right, top, bottom } = around(strokes), by = Math.min(NEAR_MOST_PX, Math.max(NEAR_PX, NEAR_PART * Math.max(right - left, bottom - top)));
+  return x > left - by && x < right + by && y > top - by && y < bottom + by;
+}
+/** What was written, as it stands on the line: from its left edge, around its middle. */
+export function shrunk(strokes: Strokes): { ink: Ink; left: number; middle: number } {
+  const { left, top, bottom } = around(strokes), middle = (top + bottom) / 2, by = SHRINK * UNITS;
+  return { ink: { ink: strokes.map(stroke => stroke.map((value, at) => Math.round((value - (at % 2 ? middle : left)) * by))) }, left, middle };
 }
 
 /** Ink on a line. Its size follows the line's: an older line is smaller. */
@@ -80,6 +94,8 @@ export function InkArea({ caret, onInk, onTap, onScroll, pending }: {
     /** Two fingers: the paper is scrolled, and nothing is written. */
     const fingers = new Map<number, number>();
     let timer: ReturnType<typeof setTimeout> | undefined;
+    /** When the last stroke ended. */
+    let ended = 0;
     const flights = new Set<ReturnType<typeof setTimeout>>();
     const at = (event: PointerEvent): [number, number] => { const from = box.getBoundingClientRect(); return [event.clientX - from.left, event.clientY - from.top]; };
 
@@ -103,8 +119,8 @@ export function InkArea({ caret, onInk, onTap, onScroll, pending }: {
     const wait = () => {
       clearTimeout(timer);
       if (!strokes.length) return;
-      const { width } = shrunk(strokes);
-      timer = setTimeout(settle, width > WIDE_PART * box.clientWidth ? WIDE_MS : SETTLE_MS);
+      ended = performance.now();
+      timer = setTimeout(settle, ANY_MS + NEAR_MS);
     };
     const drop = () => { pen?.path.remove(); pen = null; };
     // Delete takes back the stroke that was drawn last, while it still stands large.
@@ -138,6 +154,7 @@ export function InkArea({ caret, onInk, onTap, onScroll, pending }: {
     function down(event: PointerEvent) {
       fingers.set(event.pointerId, event.clientY);
       if (fingers.size > 1) { drop(); wait(); return; }
+      if (strokes.length && performance.now() - ended > ANY_MS && !near(strokes, ...at(event))) { clearTimeout(timer); settle(); }
       // A stroke from the side of the screen is the system's. A touch there may still mean what lies under it.
       if (event.clientX < EDGE || event.clientX > window.innerWidth - EDGE) { edge = { pointer: event.pointerId, x: event.clientX, y: event.clientY }; return; }
       event.preventDefault();

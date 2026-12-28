@@ -16,8 +16,8 @@ import { givens, lastFormula, type Block, type Given } from './given';
 import { useCalculator } from './Calculator';
 import { InkArea, type Pending } from './Ink';
 import { functionItems, INK_KEYS, letterItems, ON_KEYS, paperKeys, signItems, type Program, type Stroke } from './keys';
-import { drawn, OUT, put, read, UP, type Ink, type Line } from './line';
-import { again, bracketAt, change, leave, raiseAt, raisingAt, settle, type Place } from './mend';
+import { drawn, put, read, type Ink, type Line } from './line';
+import { again, bounded, bracketAt, change, leave, powerAt, powers, putAll, raiseAt, raisingAt, settle, type Place } from './mend';
 import type { Aim } from './places';
 import { Drawn, Row, said, SLIP_PX, type Aiming } from './Row';
 import { copied, deleted, entered, opened, Past, placeOf, taken, written, type Sheet } from './sheet';
@@ -39,6 +39,9 @@ export interface PaperProps {
   calculating: boolean;
   /** Puts it there, or away. */
   onCalculator: () => void;
+  /** Writing with a finger is on. Back ends it before it ends the paper. */
+  inking: boolean;
+  onInking: (on: boolean) => void;
   /** The whole question, with its answers. */
   onWhole: () => void;
   onTick: () => void;
@@ -50,15 +53,17 @@ const PEEK_MS = 450;
 const CLEAR = 12;
 /** Once the words have gone, this much more must be free before they come back: a line that grows and shrinks by a fraction does not make them come and go. */
 const SPARE = 20;
-/** A question's drawing stays when its words have gone, in the largest of these heights that is free. */
-const HIGHS = [168, 124, 88], DRAWING = 'Paper__asked--drawing', FIGURE = '.PlanFigure, .Figure';
+/** A question's drawing gets smaller before its words go, and stays when they have gone: in the largest of these heights that is free. */
+const HIGHS = [168, 124, 88], SMALL = 'Paper__asked--small', DRAWING = 'Paper__asked--drawing', FIGURE = ':is(.PlanFigure__image, .Figure__image)';
+/** What of the question stands over the lines: its words or its drawing alone, and how high the drawing is. Null is as high as it is. */
+interface Room { words: boolean; high: number | null }
 /** The formula of the question that stands drawn in `drawn`: by its source, or by how it is read. */
 const givenAt = (parts: readonly Given[], drawn: Element): Given | undefined => {
   const source = drawn.getAttribute(ATOM_ATTRIBUTE)?.replace(/\s+/g, ''), label = drawn.querySelector('math')?.getAttribute('aria-label');
   return parts.find(part => part.kind === 'formula' && (part.tex === source || (!!label && speak(part.node) === label)));
 };
 /** The question as one line: what it gives can be tapped to write it. Held, the whole question shows; a tap beside what it gives opens it. */
-function Asked({ parts, zoom, able, onPut, onWhole, onPeek }: { parts: readonly Given[]; zoom: number; /** Whether it can be written where the keys write now. */ able: (part: Given) => boolean; onPut: (part: Given) => void; onWhole: () => void; onPeek: (on: boolean) => void }) {
+function Asked({ parts, letters, zoom, able, onPut, onWhole, onPeek }: { parts: readonly Given[]; /** What the calculator still holds. */ letters: ComponentChildren; zoom: number; /** Whether it can be written where the keys write now. */ able: (part: Given) => boolean; onPut: (part: Given) => void; onWhole: () => void; onPeek: (on: boolean) => void }) {
   const hold = useRef<{ timer: ReturnType<typeof setTimeout>; x: number; peeked: boolean; far: boolean } | null>(null);
   const done = () => {
     const held = hold.current;
@@ -108,6 +113,7 @@ function Asked({ parts, zoom, able, onPut, onWhole, onPeek }: { parts: readonly 
       if (part) onPut(part); else if (!chip) onWhole();
     }}>
     <button type="button" class="PaperGiven__whole" aria-label={paperText.whole}><Icon icon="chevron-up" /></button>
+    {letters}
     {parts.map((part, at) => part.kind === 'words' ? <span key={at} class="PaperGiven__words">{part.text}</span>
       : part.kind === 'number' ? <button key={at} type="button" class="PaperGiven__chip" data-given={at} aria-disabled={!able(part) || undefined} aria-label={fill(paperText.repeat, { piece: part.text })}>{part.text}</button>
       : <button key={at} type="button" class={`PaperGiven__chip${part.line ? '' : ' PaperGiven__chip--shown'}`} data-given={at} aria-disabled={!able(part) || undefined}
@@ -120,13 +126,8 @@ function Asked({ parts, zoom, able, onPut, onWhole, onPeek }: { parts: readonly 
 /** What a held key shows, by the key's id: the letters of `x` and `y`, the functions of `( )`, the signs of `=`. */
 type Held = 'letters' | 'functions' | 'signs';
 const HOLDS: Readonly<Record<string, Held>> = { bracket: 'functions', equals: 'signs' };
-/** `□²` has something to do at the caret: after what can be raised, and in the exponent that `e` waits with. */
-function powered(place: Place): boolean {
-  const before = place.line.slice(0, place.caret ?? undefined), n = before.length;
-  return raisingAt(place) === 'raise' || (before[n - 1] === UP && before[n - 2] === 'e');
-}
 
-export function Paper({ program, stem, asked, lines, onLines, calculator, calculating, onCalculator, onWhole, onTick }: PaperProps) {
+export function Paper({ program, stem, asked, lines, onLines, calculator, calculating, onCalculator, inking, onInking, onWhole, onTick }: PaperProps) {
   const [paper, setPaper] = useState<Sheet>(() => opened(lines));
   const { lines: all, at, caret } = paper;
   /** The paper as it is now: two keys may come before it is drawn again. */
@@ -137,8 +138,6 @@ export function Paper({ program, stem, asked, lines, onLines, calculator, calcul
   /** A finger rests on delete: all that it takes is one step back. */
   const resting = useRef(false);
   const [peek, setPeek] = useState(false);
-  /** Writing with a finger is on. */
-  const [inking, setInking] = useState(false);
   /** What a held key shows in the place of the question's line. */
   const [more, setMore] = useState<Held | null>(null);
   const parts = useMemo(() => givens(stem, ON_KEYS[program]), [stem, program]);
@@ -152,21 +151,27 @@ export function Paper({ program, stem, asked, lines, onLines, calculator, calcul
 
   /** What the finger wrote that is not on the line yet (`Ink.tsx`). */
   const unwritten = useRef<Pending | null>(null);
-  /** The question's words stand over the lines: whole, or their drawing alone, so many px high, or not at all. */
-  const [room, setRoom] = useState<'whole' | number | null>(null);
+  const [room, setRoom] = useState<Room | null>(null);
   const fit = () => {
     const box = sheet.current, top = words.current, whole = page.current;
     if (!box || !top || !whole) return;
     const first = box.firstElementChild, last = box.lastElementChild;
     const written = first && last ? last.getBoundingClientRect().bottom - first.getBoundingClientRect().top : 0;
     const free = whole.clientHeight - written - CLEAR, look = top.className;
-    // Measured as they are whole.
-    top.classList.remove(DRAWING);
-    const high = top.offsetHeight, drawing = high > 0 && !!top.querySelector(FIGURE);
+    // Measured as they are whole, and then with a smaller drawing.
+    top.classList.remove(DRAWING, SMALL);
+    const all = top.offsetHeight, drawing = top.querySelector(FIGURE), high = drawing?.getBoundingClientRect().height ?? 0;
+    const ways: { room: Room; needs: number }[] = all ? [{ room: { words: true, high: null }, needs: all }] : [];
+    if (all && high) {
+      for (const size of HIGHS) if (size < high) ways.push({ room: { words: true, high: size }, needs: all - high + size });
+      for (const size of HIGHS) ways.push({ room: { words: false, high: size }, needs: size });
+    }
     top.className = look;
     setRoom(was => {
-      if (high > 0 && free >= high + (was === 'whole' ? 0 : SPARE)) return 'whole';
-      return drawing ? HIGHS.find(size => free >= size + (typeof was === 'number' && was <= size ? 0 : SPARE)) ?? null : null;
+      const now = ways.findIndex(({ room }) => room.words === was?.words && room.high === was.high);
+      // What is there stays while it fits, and what was larger comes back only with room to spare.
+      const next = ways.find(({ needs }, at) => free >= needs + (now >= 0 && at >= now ? 0 : SPARE))?.room ?? null;
+      return next && now >= 0 && next === ways[now].room ? was : next;
     });
   };
   /** The line being written is in sight: the last one at the paper's end, an older one where it stands. */
@@ -205,9 +210,10 @@ export function Paper({ program, stem, asked, lines, onLines, calculator, calcul
     setPaper(next);
   };
   const write = (how: (place: Place) => Place) => make(written(now.current, how));
-  const type = (...tokens: string[]) => {
+  /** One key that writes several signs. */
+  const writeAll = (how: (place: Place) => Place) => {
     const before = now.current;
-    write(here => change(here, line => put(line, ...tokens)));
+    write(how);
     const after = now.current;
     if (after.lines[after.at].length > before.lines[before.at].length + 1) wrote.current = { before, after };
   };
@@ -223,11 +229,9 @@ export function Paper({ program, stem, asked, lines, onLines, calculator, calcul
   function stroke(key: Stroke, repeated = false) {
     // Any key ends what a held key showed.
     setMore(null);
-    if ('put' in key) return type(...key.put);
-    if ('power' in key) {
-      const here = placeOf(now.current);
-      return !powered(here) ? undefined : raisingAt(here) === 'raise' ? type(UP, key.power, OUT) : type(key.power);
-    }
+    if ('put' in key) return writeAll(here => putAll(here, key.put));
+    if ('bounds' in key) return writeAll(here => bounded(here, key.bounds));
+    if ('power' in key) return writeAll(here => powerAt(here, key.power));
     switch (key.do) {
       case 'raise': return write(raiseAt);
       case 'bracket': return write(bracketAt);
@@ -243,7 +247,7 @@ export function Paper({ program, stem, asked, lines, onLines, calculator, calcul
         if (before) { now.current = before; setPaper(before); }
         return undefined;
       }
-      case 'ink': return setInking(on => !on);
+      case 'ink': return onInking(!inking);
     }
   }
   /** The caret where the finger was, in a line. */
@@ -251,8 +255,11 @@ export function Paper({ program, stem, asked, lines, onLines, calculator, calcul
   const aim = (to: Aim) => { onTick(); make(written(now.current, here => settled(here.line, to)), true); };
   const take = (n: number, to: Aim) => { onTick(); make(taken(now.current, n, settled(now.current.lines[n], to)), true); };
 
+  // The keys come up with the paper. After that one board stands where the other stood: what the thumb is on its way to stays where it is.
+  const turned = useRef(false), board = useRef(calculating);
+  if (board.current !== calculating) turned.current = true;
   const desk = useCalculator(program, { open: calculating, onTick });
-  const way = raisingAt(place), power = powered(place);
+  const way = raisingAt(place), power = powers(place);
   const keys = useMemo<readonly Key<Stroke>[]>(() => paperKeys(program).map(key => key.id === 'raise'
     ? { ...key, face: way === 'leave' ? '↘' : key.face, name: way === 'leave' ? paperText.leave : way === 'bounds' ? paperText.bounds : paperText.raise, idle: way === 'none' }
     : !power && key.up && 'power' in key.up.act ? { ...key, up: { ...key.up, idle: true } } : key), [way, power, program]);
@@ -272,9 +279,9 @@ export function Paper({ program, stem, asked, lines, onLines, calculator, calcul
     if (calculating) desk.take(part); else write(here => again(here, part.line!));
   };
   const items = more === 'signs' ? signItems(program) : more === 'functions' ? functionItems(program) : letterItems(program, false);
-  return <div ref={root} class={`Paper${peek ? ' Paper--peek' : ''}${inking ? ' Paper--ink' : ''}${calculating ? ' Paper--calc' : ''}`}>
+  return <div ref={root} class={`Paper${turned.current ? ' Paper--turned' : ''}${peek ? ' Paper--peek' : ''}${inking ? ' Paper--ink' : ''}${calculating ? ' Paper--calc' : ''}`}>
     <div ref={page} class="Paper__page">
-      <div ref={words} class={`Paper__asked${room === null ? ' Paper__asked--away' : typeof room === 'number' ? ` ${DRAWING}` : ''}`} style={typeof room === 'number' ? { '--paper-drawing': `${room}px` } : undefined} onClick={event => {
+      <div ref={words} class={`Paper__asked${!room ? ' Paper__asked--away' : room.high === null ? '' : ` ${room.words ? SMALL : DRAWING}`}`} style={room?.high ? { '--paper-drawing': `${room.high}px` } : undefined} onClick={event => {
         const drawn = (event.target as Element).closest('.Math'), part = drawn && givenAt(parts, drawn);
         if (part) give(part);
       }}>{asked}</div>
@@ -290,7 +297,7 @@ export function Paper({ program, stem, asked, lines, onLines, calculator, calcul
     </div>
     <div class="Paper__given">
       {more && !calculating && !inking ? <Strip key={more} items={items} {...(more === 'letters' ? { capitals: letterItems(program, true) } : {})} label={paperText[more]} end={more !== 'letters'} onTake={key => { onTick(); stroke(key); }} />
-        : <Asked parts={parts} zoom={zoom} able={able} onWhole={onWhole} onPeek={setPeek} onPut={give} />}
+        : <Asked parts={parts} letters={calculating ? desk.letters : null} zoom={zoom} able={able} onWhole={onWhole} onPeek={setPeek} onPut={give} />}
       {calculator ? <button type="button" class="Paper__tool" aria-label={setText.calculator} aria-pressed={calculating} onClick={onCalculator}><Icon icon="calculator" /></button> : null}
     </div>
     {calculating ? desk.panel : <Keys keys={inking ? INK_KEYS : keys} columns={6} label={paperText.keys} class="PaperKeys" onAct={stroke} onTick={onTick} onHold={id => setMore(shown => { const kind = HOLDS[id] ?? 'letters'; return shown === kind ? null : kind; })} />}

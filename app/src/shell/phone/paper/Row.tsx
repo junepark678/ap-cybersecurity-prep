@@ -5,8 +5,8 @@ import { mathElement, speak } from '../../../render/math';
 import { fill } from '../../../text/trainer';
 import { paperText } from '../../../text/trainer-paper';
 import { hiddenSides } from '../finish';
-import { Written } from './Ink';
-import { drawn, last, read, ROOT, type Line, type Piece } from './line';
+import { UNITS, Written } from './Ink';
+import { drawn, last, read, ROOT, tall, type Line, type Piece } from './line';
 import { aimAt, standOf, type Aim } from './places';
 
 /** How far a finger may slip and still have tapped: farther, and the phone scrolls. */
@@ -17,6 +17,8 @@ const HOLD_MS = 450, REST_PX = 8, CLICK_MS = 700;
 const BESIDE = 28;
 const OVERFLOW = 'data-overflow';
 
+/** Taller than a line of letters: a fraction, an integral, or ink that reaches as far. Its line has more room over and under it. */
+const high = ({ node, ink }: Piece): boolean => node ? tall(node) : !!ink && ink.ink.some(stroke => stroke.some((value, at) => at % 2 === 1 && Math.abs(value) > 17 * UNITS));
 export const said = (pieces: readonly Piece[]): string => pieces.map(piece => piece.node ? speak(piece.node) : paperText.ink).join(' ') || paperText.empty;
 
 export function Drawn({ piece }: { piece: Piece }) {
@@ -108,12 +110,12 @@ export function Row({ line, n, live, caret, aiming, onPiece, onAim, onTake }: {
   /** A screen reader and a keyboard press a piece with a click, which no finger made here. */
   const clicked = (act: () => void) => () => { if (performance.now() - touched.current >= CLICK_MS) act(); };
 
-  const words = said(pieces);
-  if (live) return <div ref={box} class="PaperLine PaperLine--live" role="math" aria-label={fill(paperText.writing, { line: words })} {...fingers}>
+  const words = said(pieces), look = `PaperLine${pieces.some(high) ? ' PaperLine--tall' : ''}`;
+  if (live) return <div ref={box} class={`${look} PaperLine--live`} role="math" aria-label={fill(paperText.writing, { line: words })} {...fingers}>
     {pieces.map((piece, at) => <span key={at} class={`PaperPiece${piece.operator ? ' PaperPiece--sign' : ''}`} aria-hidden="true"><Drawn piece={piece} /></span>)}
     <span ref={mark} class="PaperCaret" aria-hidden="true" />
   </div>;
-  return <div ref={box} class="PaperLine" role="group" aria-label={fill(paperText.line, { n, line: words })} {...fingers}>
+  return <div ref={box} class={look} role="group" aria-label={fill(paperText.line, { n, line: words })} {...fingers}>
     {pieces.map((piece, at) => <button key={at} type="button" class={`PaperPiece${piece.operator ? ' PaperPiece--sign' : ''}`} data-piece={at}
       aria-label={fill(paperText.repeat, { piece: piece.node ? speak(piece.node) : paperText.ink })}
       onClick={clicked(() => onPiece(line.slice(piece.from, piece.to)))}><Drawn piece={piece} /></button>)}

@@ -1,7 +1,8 @@
 import type { Page } from '@playwright/test';
 import { expect, test } from './fixtures.ts';
-import { PHONE, restart } from './support/trainer-phone.ts';
-import { drill, flick, hold, kept, more, openPaper, tap, type } from './support/phone-paper.ts';
+import { asked, at, LOOK, part, phone, PHONE, restart, send } from './support/trainer-phone.ts';
+import { center, drill, flick, hold, kept, more, openPaper, tap, type } from './support/phone-paper.ts';
+import { fill } from '../src/text/trainer.ts';
 import { paperText } from '../src/text/trainer-paper.ts';
 
 /**
@@ -111,4 +112,68 @@ test('with the calculator on the paper the question’s formulas go into it, and
   await worked(page);
   await expect(page.locator('.PaperCalc__row--here .PaperCalc__field')).toContainText('x');
   expect((await kept(page)).join('')).toBe('');
+});
+
+test('a letter keeps its value for the question, and stands over the keys once its row has gone', async ({ page, appUrl }) => {
+  // The day's own set: its question is still open after the app was closed.
+  await phone(page, appUrl);
+  await part(page, 'practice');
+  await send(page, at('question'));
+  await send(page, { type: 'start-in', program: 'sat-math' });
+  await part(page, 'question', question => question.canPass);
+  await desk(page);
+  const letter = async (name: string) => { await hold(page, 'x', CALC); await more(page).getByRole('button', { name: fill(paperText.repeat, { piece: name }), exact: true }).click(); };
+  await letter('a');
+  await type(page, 'equals 3 enter 1 enter 2 enter', CALC);
+  const values = page.locator('.PaperLetters__chip');
+  await expect(values, 'its row is there').toHaveCount(0);
+  await type(page, '5 enter', CALC);
+  await expect(values).toHaveCount(1);
+  await expect(values).toHaveText('a=3');
+  await expect(page.locator('.PaperCalc__row')).toHaveCount(4);
+  // The letter by a tap on it, once: the click that a slow phone sends later writes nothing.
+  const [x, y] = await center(page, '.PaperLetters__chip');
+  await page.mouse.click(x, y);
+  await page.clock.runFor(300);
+  await values.dispatchEvent('click');
+  await type(page, 'plus 1', CALC);
+  await worked(page);
+  await expect(end(page, 3)).toContainText(/^=4(?!\d|\.)/);
+  // Beside the question's own chips over the paper, and only while the calculator is there.
+  await send(page, { type: 'back', move: 'done', by: 1 });
+  await openPaper(page);
+  await expect(values).toHaveCount(0);
+  await page.locator('.Paper__tool').click();
+  await expect(page.locator('.Paper__given .PaperLetters__chip')).toHaveText('a=3');
+  // Given a value again, it has the new one alone.
+  await letter('a');
+  await type(page, 'equals 7 enter', CALC);
+  await expect(values).toHaveCount(0);
+  await worked(page);
+  await expect(page.locator('.PaperCalc__mark')).toHaveCount(0);
+  // The app closed and opened: still this question's. The next question begins without it.
+  await type(page, '1 enter 1 enter 1 enter', CALC);
+  await expect(values).toHaveText('a=7');
+  await page.evaluate(first => sessionStorage.setItem('e2e:hello', first), JSON.stringify([LOOK, at('question')].map(intent => JSON.stringify(intent))));
+  await page.reload();
+  await expect(asked(page)).toBeVisible();
+  await desk(page);
+  await expect(values).toHaveText('a=7');
+  const stem = await asked(page).innerText();
+  await send(page, { type: 'drill', skill: FORMULA });
+  await expect.poll(() => asked(page).innerText()).not.toBe(stem);
+  if (!await page.locator('.PaperCalc').count()) await desk(page);
+  await expect(page.locator('.PaperCalc')).toBeVisible();
+  await expect(values).toHaveCount(0);
+});
+
+test('the calculator’s keys stand where the paper’s stood from the first moment', async ({ page, appUrl }) => {
+  await drill(page, appUrl, SAT);
+  await openPaper(page);
+  const places = (keys: string) => page.locator(`${keys} [data-key]`).evaluateAll(all => all.map(key => { const { left, top, width, height } = key.getBoundingClientRect(); return [left, top, width, height].map(Math.round); }));
+  const paper = await places('.PaperKeys');
+  await page.locator('.Paper__tool').click();
+  expect(await places(CALC)).toEqual(paper);
+  await page.locator('.Paper__tool').click();
+  expect(await places('.PaperKeys')).toEqual(paper);
 });

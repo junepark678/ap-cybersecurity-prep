@@ -276,9 +276,9 @@ test('Calculus has its own three keys above the pencil, and every other key wher
   await flick(page, 'equals', -30, 0);
   await flick(page, 'equals', 30, 0);
   expect(await kept(page)).toEqual(['y u d x π < >']);
-  // The constant of an integral and the letter that left its key come first.
+  // The constant of an integral, the time and the letter that left its key come first.
   await hold(page, 'x');
-  expect((await signs(page)).slice(0, 4)).toEqual(['C', 'v', 'a', 'b']);
+  expect((await signs(page)).slice(0, 4)).toEqual(['C', 't', 'v', 'a']);
   expect(await signs(page)).not.toContain('u');
 });
 
@@ -491,7 +491,7 @@ test('while the paper leaves room the question’s words stand at its top, go in
   expect(sheet.y, 'the words stand clear of the first line').toBeGreaterThanOrEqual(box.y + box.height);
 });
 
-test('a finger writes large over the paper and the ink shrinks onto the line, at once for a sign and later for a wide drawing', async ({ page, appUrl }) => {
+test('a finger writes large over the paper and the ink shrinks onto the line a moment after its last stroke', async ({ page, appUrl }) => {
   await drill(page, appUrl, CHOICES);
   await openPaper(page);
   await type(page, ['2', 'ink']);
@@ -513,19 +513,16 @@ test('a finger writes large over the paper and the ink shrinks onto the line, at
   await expect(area.locator('polyline')).toHaveCount(0);
 
   await stroke([[150, 300], [190, 350], [210, 290]]);
-  await page.clock.runFor(600);
+  await page.clock.runFor(2050);
   await expect(ink).toHaveCount(0);
-  await page.clock.runFor(30);
+  await page.clock.runFor(80);
   await page.clock.runFor(200);
   await expect(ink).toHaveCount(1);
   expect(await kept(page)).toEqual(['2 ✎']);
   await expect(page.locator('.PaperLine--live')).toHaveAccessibleName(new RegExp(paperText.ink));
 
-  // A wide drawing is given time: it may not be finished.
   await stroke([[40, 320], [200, 300], [380, 330]]);
-  await page.clock.runFor(1500);
-  await expect(ink).toHaveCount(1);
-  await page.clock.runFor(700);
+  await page.clock.runFor(2130);
   await page.clock.runFor(200);
   await expect(ink).toHaveCount(2);
 
@@ -565,7 +562,7 @@ test('with animations removed the ink is on the line with no flight, and the key
   await page.mouse.down();
   await page.mouse.move(200, 340, { steps: 4 });
   await page.mouse.up();
-  await page.clock.runFor(620);
+  await page.clock.runFor(2130);
   await expect(page.locator('.PaperLine--live .PaperInk')).toHaveCount(1);
   expect(await kept(page)).toEqual(['✎']);
 });

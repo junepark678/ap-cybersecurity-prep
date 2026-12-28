@@ -270,7 +270,10 @@ describe('what the question gives', () => {
     const calculus = paperKeys('bc'), sat = paperKeys('sat-math');
     expect(calculus.map(key => key.id)).toEqual(['x', '7', '8', '9', 'bracket', 'back', 'e', '4', '5', '6', 'minus', 'raise', 'integral', '1', '2', '3', 'plus', 'same', 'ink', '0', 'point', 'over', 'equals', 'enter']);
     expect(sat.map(key => key.id).filter((id, at) => id !== calculus[at].id)).toEqual(['y', 'less']);
-    expect(sat.filter((_, at) => at % 6 !== 0)).toEqual(calculus.filter((_, at) => at % 6 !== 0));
+    // The point has the prime beside it in Calculus.
+    const plain = ({ right, ...key }: (typeof sat)[number]) => key.id === 'point' ? key : { ...key, right };
+    expect(sat.filter((_, at) => at % 6 !== 0).map(plain)).toEqual(calculus.filter((_, at) => at % 6 !== 0).map(plain));
+    expect([sat, calculus].map(keys => keys.find(key => key.id === 'point')?.right?.act)).toEqual([undefined, { put: ['′'] }]);
     expect(sat.find(key => key.id === 'over')?.down?.face).toBe('%');
     // No letter of a strip is one a key writes, and none is there twice.
     for (const program of ['bc', 'sat-math'] as const) for (const capitals of [false, true]) {
@@ -278,7 +281,7 @@ describe('what the question gives', () => {
       expect(new Set(strip).size).toBe(strip.length);
       if (!capitals) expect(strip.filter(letter => ON_KEYS[program].has(letter))).toEqual([]);
     }
-    expect(letters('bc', false).slice(0, 4)).toEqual(['C', 'v', 'a', 'b']);
+    expect(letters('bc', false).slice(0, 6)).toEqual(['C', 't', 'v', 'a', 'b', 'c']);
     expect(letters('sat-math', false).slice(0, 12)).toEqual(['a', 'b', 'c', 'd', 'h', 'k', 'm', 'n', 'p', 'r', 't', 'θ']);
   });
 });

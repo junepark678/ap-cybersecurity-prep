@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { linear } from '../../../render/math';
 import { OPEN, put, read, SHUT, type Line, type Token } from './line';
-import { again, backAt, bracketAt, change, leave, raiseAt, settle, type Place } from './mend';
+import { again, backAt, bracketAt, change, leave, powerAt, powers, putAll, raiseAt, settle, type Place } from './mend';
 
 /** A line as its keys; `|` is the caret, and `[` and `]` the ends of a slot that are not drawn. */
 const from = (text: string): Place => {
@@ -132,5 +132,48 @@ describe('a caret in a line', () => {
         }
       }
     }
+  });
+});
+
+describe('a square by one flick', () => {
+  const square = (text: string): string => told(powerAt(from(text), '2')), reads = (text: string): string => shown(powerAt(from(text), '2').line);
+  it('raises what stands before it, in an exponent too, and the exponent stays one', () => {
+    expect(square('x')).toBe('x ^ 2 ›');
+    expect(square('e ^')).toBe('e ^ 2');
+    expect(square('e ^ x')).toBe('e ^ x ^ 2 ›');
+    expect(reads('e ^ x')).toBe('e^(x^2)');
+    expect(reads('e ^ − x')).toBe('e^(-x^2)');
+    expect(square('2 ^ x')).toBe('2 ^ [ x ^ 2 › ] ›');
+    expect(reads('2 ^ x')).toBe('2^(x^2)');
+    expect(shown(press(powerAt(from('2 ^ x'), '2'), '+ 1').line)).toBe('2^(x^2) + 1');
+    expect(reads('2 ^ ( x + 1 )')).toBe('2^((x + 1)^2)');
+    expect(square('2 ^ [ x + 1 | ] › y')).toBe('2 ^ [ x + 1 ^ 2 › | ] › y');
+    expect(reads('∫ _ 0 › ^ x')).toBe(shown(from('∫ _ 0 › ^ x ^ 2').line));
+    // An index is no exponent: the letter with it is squared.
+    expect(square('a _ n')).toBe('a _ n › ^ 2 ›');
+  });
+  it('has nothing to do where nothing stands before it', () => {
+    for (const text of ['', 'x +', '2 ^', 'e ^ −', '∫', '√', 'x /', '(']) { expect(powers(from(text)), text).toBe(false); expect(square(text)).toBe(text); }
+    for (const text of ['e ^', 'e ^ x', '2 ^ x', 'a _ n', ')']) expect(powers(from(text)), text).toBe(true);
+  });
+  it('is held together with its letter in an exponent that is empty', () => {
+    const put2 = (text: string): string => shown(putAll(from(text), ['x', '^', '2', '›']).line);
+    expect(put2('2 ^')).toBe('2^(x^2)');
+    expect(put2('e ^')).toBe('e^(x^2)');
+    expect(put2('3')).toBe('3 x^2');
+  });
+});
+
+describe('a sign after the line of a fraction', () => {
+  it('begins what stands under it', () => {
+    expect(shown(from('6 / − 2').line)).toBe('6/(-2)');
+    expect(shown(from('6 / − 2 + 1').line)).toBe('6/(-2) + 1');
+    expect(shown(from('1 / − ( x + 1 )').line)).toBe('1/(-(x + 1))');
+    expect(shown(from('d y / d x').line)).toBe('(dy)/(dx)');
+  });
+  it('is not taken in from behind the caret', () => {
+    const emptied = press(from('6 / 2 | − x'), '<');
+    expect(shown(emptied.line)).toBe('6/□ - x');
+    expect(told(press(emptied, '3'))).toBe('6 / 3 | − x');
   });
 });

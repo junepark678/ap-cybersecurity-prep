@@ -1,6 +1,8 @@
+import type { Page } from '@playwright/test';
 import { expect, test } from './fixtures.ts';
 import { answer, next, part, PHONE, restart, send, told } from './support/trainer-phone.ts';
 import { caret, center, chosen, drill, flick, hold, kept, more, openPaper, sign, tap, touch, type } from './support/phone-paper.ts';
+import { fill } from '../src/text/trainer.ts';
 import { paperText } from '../src/text/trainer-paper.ts';
 
 /**
@@ -11,9 +13,10 @@ test.use(PHONE);
 test.beforeEach(restart);
 
 const SAT = 'sat-m-a-02', BC = 'bc-u6-ftc-evaluate', POINT = 'bc-u3-implicit';
+const layers = (page: Page, n: number) => expect.poll(async () => (await told(page)).parts.question?.layers).toBe(n);
 const live = '.PaperLine--live', older = '.PaperLine:not(.PaperLine--live)';
 
-test('a tap in the line puts the caret there, a wrong sign is mended, and Enter or a tap behind the line leads to its end', async ({ page, appUrl }) => {
+test('a tap in the line puts the caret there, a wrong sign is mended, a tap behind the line leads to its end, and Enter begins a new one from anywhere', async ({ page, appUrl }) => {
   await drill(page, appUrl, SAT);
   await openPaper(page);
   await type(page, '2 x plus 5 equals 1 1');
@@ -26,15 +29,20 @@ test('a tap in the line puts the caret there, a wrong sign is mended, and Enter 
   await touch(page, 0, '11', 'left');
   await tap(page, '3');
   expect(await kept(page)).toEqual(['2 x − 5 = 3 1 1']);
-  await tap(page, 'enter');
+  const end = (await page.locator(live).boundingBox())!;
+  await page.mouse.click(end.x + end.width - 20, end.y + end.height / 2);
   await tap(page, '0');
-  expect(await kept(page), 'Enter led to the end of the line').toEqual(['2 x − 5 = 3 1 1 0']);
+  expect(await kept(page), 'a tap behind the line led to its end').toEqual(['2 x − 5 = 3 1 1 0']);
   await touch(page, 0, 'x', 'left');
   await tap(page, '4');
   const box = (await page.locator(live).boundingBox())!;
   await page.mouse.click(box.x + box.width - 20, box.y + box.height / 2);
   await type(page, 'plus enter 7');
   expect(await kept(page)).toEqual(['2 4 x − 5 = 3 1 1 0 +', '7']);
+  await touch(page, 1, '7', 'left');
+  await type(page, 'enter 8');
+  expect(await kept(page), 'the next line does not run into this one').toEqual(['2 4 x − 5 = 3 1 1 0 +', '7', '8']);
+  await type(page, 'back back');
   // Delete stops at the beginning of a line, and joins no two of them.
   await touch(page, 1, '7', 'left');
   await tap(page, 'back');
@@ -58,7 +66,6 @@ test('the caret goes into a fraction, a root, an exponent and a bound, stands th
   await tap(page, '9');
   expect(await kept(page)).toEqual(['[ x + 1 ] / [ 2 − 7 ] 9 = √ [ 3 + 6 ^ 4 ] +']);
   await tap(page, 'enter');
-  await tap(page, 'enter');
   await type(page, 'integral raise 0 raise 5 raise x');
   await touch(page, 1, '5', 'right');
   await type(page, 'plus 1');
@@ -66,7 +73,6 @@ test('the caret goes into a fraction, a root, an exponent and a bound, stands th
   await tap(page, 'minus');
   expect((await kept(page))[1]).toBe('∫ _ − 0 › ^ 5 + 1 › x');
   // An empty place has the caret in it.
-  await tap(page, 'enter');
   await tap(page, 'enter');
   await type(page, '1 over');
   const gap = await sign(page, 2, '□'), stands = await caret(page);
@@ -260,7 +266,16 @@ test('the drawing of a question stays over the lines, small, when its words have
   const words = page.locator('.Paper__asked'), drawing = words.locator('img');
   await expect(words.locator('p').first()).toBeVisible();
   const large = (await drawing.boundingBox())!.height;
-  await type(page, 'x enter x enter x enter x enter x enter x enter');
+  // The drawing gets smaller first, and the words stay beside it for as long as both have room.
+  let shrank = false;
+  for (let k = 0; k < 20 && await words.locator('p').first().isVisible(); k += 1) {
+    const high = (await drawing.boundingBox())!.height;
+    if (high < large - 1) shrank = true;
+    const top = await page.locator('.PaperLine').first().evaluate(row => row.getBoundingClientRect().top), box = (await words.boundingBox())!;
+    expect(box.y + box.height, 'the words and the lines do not touch').toBeLessThanOrEqual(top + 1);
+    await type(page, 'x enter');
+  }
+  expect(shrank).toBe(true);
   await expect(words.locator('p').first()).toBeHidden();
   const small = (await drawing.boundingBox())!;
   expect(small.height).toBeLessThan(large);
@@ -290,13 +305,130 @@ test('delete takes back the stroke of a finger that is not on the line yet, and 
   await expect(page.locator('.PaperInkArea polyline')).toHaveCount(1);
   await flick(page, 'back', 0, -30);
   await expect(page.locator('.PaperInkArea polyline')).toHaveCount(2);
-  await page.clock.runFor(1200);
+  await page.clock.runFor(2400);
   await page.waitForTimeout(250);
   expect(await kept(page)).toEqual(['x ✎']);
   // A touch on a sign of the line puts the caret there while a finger writes, too.
   await touch(page, 0, 'x', 'left');
   await stroke(100);
-  await page.clock.runFor(1200);
+  await page.clock.runFor(2400);
   await page.waitForTimeout(250);
   expect(await kept(page)).toEqual(['✎ x ✎']);
+});
+
+test('an integral comes with its bounds by a flick, and Enter leads from the lower one to the upper one and on', async ({ page, appUrl }) => {
+  await drill(page, appUrl, BC);
+  await openPaper(page);
+  await flick(page, 'integral', 0, -30);
+  // Both places are there to see and to tap, and the caret is in the lower one.
+  const low = await sign(page, 0, '□', 0), high = await sign(page, 0, '□', 1), stands = await caret(page);
+  expect(low.middle).toBeGreaterThan(high.middle);
+  expect(Math.abs(stands.middle - low.middle)).toBeLessThan(4);
+  await type(page, '0 enter 4 enter x');
+  await flick(page, 'x', 0, 30);
+  expect(await kept(page)).toEqual(['∫ _ 0 › ^ 4 › x d x']);
+  await type(page, 'enter');
+  // One delete takes back what one flick wrote; a tap leads to the upper bound as well.
+  await flick(page, 'integral', 0, -30);
+  await tap(page, 'back');
+  expect(await kept(page)).toEqual(['∫ _ 0 › ^ 4 › x d x', '']);
+  await flick(page, 'integral', 0, -30);
+  await tap(page, '1');
+  await touch(page, 1, '□', 'left');
+  await tap(page, '2');
+  expect((await kept(page))[1]).toBe('∫ _ 1 › ^ 2 ›');
+  // The key for raising still gives a plain integral its bounds, and the bar has its flick to the left.
+  await type(page, 'enter integral raise 3 raise 5 raise');
+  await flick(page, 'integral', -30, 0);
+  await type(page, '1 raise 2 enter');
+  expect((await kept(page))[1]).toMatch(/^∫ _ 1 › \^ 2 › ∫ _ 3 › \^ 5 › \| _ 1 › \^ 2/);
+});
+
+test('Calculus has the prime one flick from the point', async ({ page, appUrl }) => {
+  await drill(page, appUrl, BC);
+  await openPaper(page);
+  await tap(page, 'e');
+  await flick(page, 'x', 30, 0);
+  await flick(page, 'point', 30, 0);
+  await tap(page, 'enter');
+  await hold(page, 'x');
+  await chosen(page, fill(paperText.repeat, { piece: 'g' }));
+  await flick(page, 'point', 30, 0);
+  await type(page, 'bracket 4 bracket');
+  expect(await kept(page)).toEqual(['e ^ y ′', 'g ′ ( 4 )']);
+});
+
+test('a flick squares what stands in an exponent, and a sign after the slash goes under the line', async ({ page, appUrl }) => {
+  await drill(page, appUrl, BC);
+  await openPaper(page);
+  await type(page, 'e x');
+  const two = page.locator('.PaperKeys [data-key="2"] .PhoneKey__sign--up');
+  await expect(two).not.toHaveClass(/idle/);
+  await flick(page, '2', 0, -30);
+  const x = await sign(page, 0, 'x'), raised = await sign(page, 0, '2');
+  expect(raised.middle).toBeLessThan(x.middle);
+  await type(page, 'enter 6 over minus');
+  await expect(two).toHaveClass(/idle/);
+  await tap(page, '2');
+  expect(await kept(page)).toEqual(['e ^ x ^ 2 ›', '6 / − 2']);
+  expect(await page.locator(live).locator('mfrac').evaluate(all => [...all.children].map(part => part.textContent))).toEqual(['6', '−2']);
+});
+
+test('lines with fractions stand clear of each other', async ({ page, appUrl }) => {
+  await drill(page, appUrl, BC);
+  await openPaper(page);
+  await type(page, 'x over 2 enter x over 3 enter 7 enter 8 enter');
+  const [upper, lower, seven, eight] = [await sign(page, 0, '2'), await sign(page, 1, 'x'), await sign(page, 2, '7'), await sign(page, 3, '8')];
+  const within = (lower.middle - upper.middle), over = await sign(page, 0, 'x');
+  expect(within, 'farther from the next line than the two halves are from each other').toBeGreaterThan((upper.middle - over.middle) * 1.35);
+  expect(eight.middle - seven.middle, 'plain lines stay close').toBeLessThan(40);
+});
+
+test('a slow second stroke belongs to the sign it is written over, one farther away begins the next', async ({ page, appUrl }) => {
+  await drill(page, appUrl, SAT);
+  await openPaper(page);
+  await tap(page, 'ink');
+  const sheet = (await page.locator('.Paper__sheet').boundingBox())!;
+  const stroke = async (from: [number, number], to: [number, number]) => { await page.mouse.move(sheet.x + from[0], sheet.y + from[1]); await page.mouse.down(); await page.mouse.move(sheet.x + to[0], sheet.y + to[1], { steps: 5 }); await page.mouse.up(); };
+  // "=", then "+", each with a second and a half between its strokes.
+  await stroke([60, 100], [130, 100]);
+  await page.clock.runFor(1500);
+  await stroke([60, 130], [130, 130]);
+  await page.clock.runFor(1500);
+  await stroke([260, 110], [330, 110]);
+  await page.clock.runFor(1500);
+  await stroke([295, 70], [295, 150]);
+  await page.clock.runFor(2400);
+  await page.waitForTimeout(250);
+  expect(await kept(page)).toEqual(['✎ ✎']);
+  expect(await page.locator('.PaperLine--live .PaperInk').evaluateAll(all => all.map(one => one.childElementCount))).toEqual([2, 2]);
+  // Written on without a pause it is one drawing, however far the finger goes.
+  await stroke([60, 100], [130, 100]);
+  await page.clock.runFor(300);
+  await stroke([300, 100], [330, 130]);
+  await page.clock.runFor(2400);
+  await page.waitForTimeout(250);
+  expect(await kept(page)).toEqual(['✎ ✎ ✎']);
+});
+
+test('Back ends the writing with a finger first, and then the paper', async ({ page, appUrl }) => {
+  await drill(page, appUrl, SAT);
+  await openPaper(page);
+  await layers(page, 1);
+  await tap(page, 'ink');
+  await layers(page, 2);
+  const sheet = (await page.locator('.Paper__sheet').boundingBox())!;
+  await page.mouse.move(sheet.x + 100, sheet.y + 80);
+  await page.mouse.down();
+  await page.mouse.move(sheet.x + 150, sheet.y + 120, { steps: 5 });
+  await page.mouse.up();
+  await send(page, { type: 'back', move: 'pull', by: 1 });
+  expect(await page.locator('.Paper').evaluate(paper => new DOMMatrix(getComputedStyle(paper).transform).f)).toBe(0);
+  await send(page, { type: 'back', move: 'done', by: 1 });
+  await layers(page, 1);
+  await expect(page.locator('.PaperKeys [data-key="x"]')).toBeVisible();
+  expect(await kept(page), 'what was written is on the line').toEqual(['✎']);
+  await send(page, { type: 'back', move: 'done', by: 1 });
+  await layers(page, 0);
+  await expect(page.locator('.Paper')).toHaveCount(0);
 });

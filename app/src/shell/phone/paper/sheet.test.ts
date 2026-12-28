@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { put, read, type Line } from './line';
-import { change, type Place } from './mend';
+import { bounded, change, type Place } from './mend';
 import { copied, deleted, entered, opened, taken, written, type Sheet } from './sheet';
 
 const line = (text: string): Line => text.split(' ').filter(Boolean);
@@ -22,11 +22,30 @@ describe('the lines of the paper', () => {
     expect(told(entered(sheet))).toEqual(['2 x − 3 = 7', '2 x = 4', 'x = |']);
   });
 
-  it('leads from the middle of the last line to its end first', () => {
+  it('begins the new line from the middle of the last one too', () => {
     const sheet = written(paper('x + 1'), ({ line: held }) => ({ line: held, caret: 1 }));
-    expect(told(entered(sheet))).toEqual(['x + 1 |']);
-    expect(told(entered(entered(sheet)))).toEqual(['x + 1', '|']);
+    expect(told(entered(sheet))).toEqual(['x + 1', '|']);
     expect(told(entered(paper('x ^ 2', '')))).toEqual(['x ^ 2', '|']);
+  });
+
+  it('leads through the bounds of an integral that is being written, and not through those of a finished one', () => {
+    let sheet = written(paper(''), place => bounded(place, '∫'));
+    expect(told(sheet)).toEqual(['∫ _ | › ^ ›']);
+    sheet = entered(type(sheet, '0'));
+    expect(told(sheet)).toEqual(['∫ _ 0 › ^ | ›']);
+    sheet = entered(type(sheet, '4'));
+    expect(told(sheet)).toEqual(['∫ _ 0 › ^ 4 › |']);
+    expect(told(entered(type(sheet, 'x')))).toEqual(['∫ _ 0 › ^ 4 › x', '|']);
+    const mended = written(paper('∫ _ 0 › ^ 4 › x'), ({ line: held }) => ({ line: held, caret: 3 }));
+    expect(told(entered(mended))).toEqual(['∫ _ 0 › ^ 4 › x', '|']);
+    // Nothing in either: it was an integral without bounds.
+    expect(told(entered(entered(written(paper(''), place => bounded(place, '∫')))))).toEqual(['∫ |']);
+    expect(told(deleted(written(paper('2'), place => bounded(place, '∫'))))).toEqual(['2 ∫ |']);
+    // The bounds by the key for raising, and a power in one of them.
+    expect(told(entered(paper('∫ _ 0')))).toEqual(['∫ _ 0 › ^ |']);
+    expect(told(entered(paper('∫ _ x ^ 2')))).toEqual(['∫ _ x ^ 2 › › ^ |']);
+    // A bar, a limit and an index end the line as they did.
+    for (const held of ['x | _ 2', 'lim _ x → 0', 'a _ n', 'x ^ 2']) expect(told(entered(paper(held)))).toHaveLength(2);
   });
 
   it('takes an older line that was emptied away, and never joins two lines', () => {

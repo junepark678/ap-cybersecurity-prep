@@ -41,7 +41,9 @@ export const paperText = {
   root: 'Square root',
   over: 'Fraction',
   integral: 'Integral',
+  integralBounds: 'Integral with bounds',
   between: 'Bar with bounds',
+  prime: 'Prime',
   minus: 'Minus',
   plus: 'Plus',
   plusMinus: 'Plus or minus',
@@ -72,6 +74,7 @@ export const paperText = {
   lastAnswer: 'The answer of the row above',
   calculatorKeys: 'Calculator keys',
   rows: 'Calculator',
+  values: 'Letters with a value',
   graph: 'Graph',
   notYet: 'Not a number yet',
   /** The unit of an angle, at the end of the calculator's row: a tap changes it. */
