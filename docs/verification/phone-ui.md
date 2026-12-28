@@ -1,8 +1,36 @@
 # Acceptance of the phone app
 
+## Page changes and icon, 29974741 (#724, #725)
+
+Phone build **29974741** came from `b6fba8b7e`. The desktop app came from `eb565015e`. I used synthetic learners on an Android 17 emulator with gesture navigation. Both new APKs matched their checksums and kept the signing certificate and permissions of 29974210. I ran the signed x86_64 build. I did not run the arm64 build.
+
+The extra question at the end of quick checks is gone. One limit is known and accepted for delivery: when Android closes the app less than about a second after it was left, it can forget that a sheet was open. No answer is lost.
+
+With Next up on, I practised one Math skill, selected an answer, opened Read about it and went Home. I revoked the notification permission to make Android close the app, then reopened it from Recents. With a short pause on Home, three of six attempts opened the question directly. In the recording, the Recents preview still showed the sheet. The selected answer survived. Back took me to Practice, so I would have to reopen the sheet to go on reading. In all four attempts with a longer pause, the sheet came back and Back showed the question with its choice. I saw both outcomes on the same question. The short test waited 0.6 seconds after the Home command before revoking permission. Host load was 6.57 in the recorded failure. The longer tests waited 4 to 10 seconds at loads of 4.54 to 8.31. I did not establish whether Android had saved the page before it closed the app.
+
+I installed the update over 29974210 twice. I left a number entered on the first run and an option selected on the second. Both updates kept the learner’s record, the open question, the answer, two scratch lines and two calculator rows. I added a line and a calculator row after the second update. The widget and the pinned Next up shortcut placed before each update still opened the question.
+
+With Next up on, I recorded the end of the quick checks on three Calculus sheets. I went through each recording frame by frame. The last question kept its text and title as Result slid in. No third question or unrelated menu appeared. I saw the same behavior at the end of practice on one skill, after Again and when I tapped Finish after the last question of a focus session. I also pressed Back immediately after Done in quick checks and in practice on one skill. Both kept the outgoing title. I went Home as Result opened. Start on the widget opened a question.
+
+After twelve questions in Find my level, Done opened Your level. With Next up off, I finished one five-minute set with time left after all 40 questions on the selected skill. In another set the clock reached zero. The question stayed open until I checked my answer and tapped Done. All three recordings kept the outgoing question and title until the next page covered them. I also left each kind of set after one answer by the Back gesture and by the arrow. Both worked on quick checks, practice on one skill, a focus session, a set opened by Again, Find my level and a five-minute set.
+
+I moved the emulator date forward one day at a time while the app was in the background. I tried leaving a question untouched, choosing an option and checking an answer. Each time Next up let me answer and move on. The chosen answer kept its text but moved to a different letter. In practice on one skill the first two returns took me back to the skill page. The third showed the result of the one answer. Start worked from Practice in all three cases. With Next up off, I left a sheet open over a question for a day. Back from the sheet went straight to the skill page. I restored automatic date and time.
+
+I went through ten Next up questions with short readings in between. A double tap on Next advanced once. A pull across the page advanced to the next question. The chosen answer survived a turn, a change to dark theme and a quick return from Home. I revoked the notification permission in the background to have Android close the app. Recents restored the choice. When I repeated this on a sheet over a Next up question, Recents restored the sheet and Back showed my selection.
+
+I recorded nine openings from Reading and Math shortcuts, including two consecutive openings of each. The title and question belonged to the requested program each time. In three dark cold starts I saw no white frame. The time from the first Back arrow on plain ground to the question was 350 to 552 ms at host load 6.72 to 7.31.
+
+I changed between Practice, Skills and Progress in all six directions. The bottom bar stayed in place and no question showed through. Five times I swiped Back and immediately tapped where Check had been. The answer count stayed at 200.
+
+### Earlier checks
+
+On **29974608** (`480f9a892`), two sets of quick checks briefly showed another question as Result opened. That build had the full set of 40 recorded openings from shortcuts and the widget, five cancelled Back gestures followed by the arrow, ten dark and three light cold starts and five fresh installs each of that build and 29974210. At host load 5.8 to 7.9, median first display was 182 ms on 29974210 and 197 ms on 29974608. Median time to fully drawn on first run was 783 ms and 803 ms respectively. The longest wait with only the Back arrow in the 40 openings was 410 ms at host load 7.35. Cold starts showed the arrow alone for 648 to 978 ms in dark and 799 to 976 ms in light at host loads of 5.8 to 8.8.
+
+On **29974515** (`eb565015e`), the Reading shortcut briefly showed the previous answer and one of two dark starts flashed white. Only that build had the full review of Settings, rapid tab taps in both themes, a tab tap after a cancelled swipe, the daily reminder and the icon under round and square masks, in the app list, in Recents and on the splash screen. That launcher offered no wallpaper-themed icons.
+
 ## Calculator and scratch paper, 29974210 (#718, #721)
 
-The delivered phone build is **29974210** from `7cea8cfea`. It keeps the entire result, including the power of ten and angle unit, in view at 100%, 115%, 130% and 200% text. The desktop stays at `1b40e4145`. The [calculator acceptance](calculator.md) lists the signed files, the checks on the results and the cold starts.
+Phone build 29974210 came from `7cea8cfea`. It keeps the entire result, including the power of ten and angle unit, in view at 100%, 115%, 130% and 200% text. The desktop at the time was `1b40e4145`. The [calculator acceptance](calculator.md) lists the signed files, the checks on the results and the cold starts.
 
 On the Android 17 emulator I installed the signed x86_64 build over 29973372 and then tested a separate update from 29974114. Both kept all 4,046 lines of the learner's record, the open question and the typed answer. The update from 29974114 also kept two lines on the paper and two calculator rows. I worked a SAT Math question and a Calculus BC question with both tools on 29974210. Both final answers were judged right.
 

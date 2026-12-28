@@ -27,6 +27,8 @@ internal object Shortcuts {
     }
     fun names(shortcuts: List<ShortcutInfo>) = shortcuts.sortedBy { it.rank }.map { Triple(it.id, it.shortLabel.toString(), it.longLabel?.toString()) }
     // Out of sight the system counts how often they are set, so only when they are others.
-    if (names(manager.dynamicShortcuts) != names(all)) manager.dynamicShortcuts = all
+    // Replace old shortcuts without a destination extra once, even where the labels stayed the same.
+    val old = manager.dynamicShortcuts
+    if (names(old) != names(all) || old.any { it.intent?.extras == null }) manager.dynamicShortcuts = all
   }
 }

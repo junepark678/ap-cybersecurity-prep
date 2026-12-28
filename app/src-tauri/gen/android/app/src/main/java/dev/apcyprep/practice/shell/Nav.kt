@@ -10,7 +10,9 @@ import androidx.compose.runtime.mutableStateListOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.snapshots.Snapshot
+import androidx.compose.ui.MotionDurationScale
 import kotlinx.coroutines.NonCancellable
+import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.withContext
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
@@ -203,6 +205,7 @@ class Navigator(saved: String?, private val tell: (place: Place, over: Boolean) 
    */
   var gestured by mutableStateOf(false)
     private set
+
   val pull = Animatable(0f)
   var fromRight by mutableStateOf(false)
     private set
@@ -210,16 +213,33 @@ class Navigator(saved: String?, private val tell: (place: Place, over: Boolean) 
     private set
   private var touched = 0f
 
+  /** A single bar at rest and through a change of tab. A gesture moves two complete pages instead. */
+  internal val sharedTab: Place?
+    get() = (toward ?: shown).takeIf { shown.tab && it.tab && !gestured }
+
   /** A place with a document that waits for it to be drawn, and the serial that says so. */
   var awaited by mutableStateOf<Pair<Place, Int>?>(null)
     private set
 
-  /** Tells the engine of `place`, which lies over `under`. */
-  private fun say(place: Place, under: List<Place> = stack.dropLast(1)): Int = tell(place, !place.tab && Place.Question in under)
+  /** Only a request for another document displaces the last one. On a move to a native page the engine
+   * keeps the outgoing document and its serial until that page has covered it. */
+  private var document by mutableStateOf<Pair<Place, Int>?>(null)
 
-  /** The serial of what the engine was last told. */
-  var serial = say(top)
-    private set
+  private fun say(place: Place, under: List<Place> = stack.dropLast(1)): Int {
+    val serial = tell(place, !place.tab && Place.Question in under)
+    if (place.document) document = place to serial
+    return serial
+  }
+
+  init { say(top) }
+
+  internal fun documentOwner(drawn: Int?): Place? {
+    val (place, serial) = document ?: return null
+    return place.takeIf { drawn == serial && awaited == null && (place == shown || place == toward && place == top) }
+  }
+
+  /** Only the settled page takes input, even while another page still shows its live document. */
+  internal fun documentActive(drawn: Int?): Boolean = toward == null && documentOwner(drawn) == top
 
   fun save(): String = wire.encodeToString(ListSerializer(Place.serializer()), stack.toList())
 
@@ -229,7 +249,7 @@ class Navigator(saved: String?, private val tell: (place: Place, over: Boolean) 
   /** Opens a page over this one, or changes to a tab. A page with a document comes once the document is drawn. */
   fun go(place: Place) {
     if (place == top || awaited != null) return
-    serial = say(place, instead ?: stack)
+    val serial = say(place, instead ?: stack)
     if (place.document) awaited = place to serial else arrive(place)
   }
 
@@ -271,8 +291,9 @@ class Navigator(saved: String?, private val tell: (place: Place, over: Boolean) 
     awaited = null
     instead = null
     reached = if (top.tab) Move.TAB else Move.POP
+    // Tell while the page that goes can still have its picture taken.
+    say(to, stack.dropLast(2))
     if (stack.size > 1) stack.removeAt(stack.size - 1) else stack[0] = to
-    serial = say(to)
     return true
   }
 
@@ -288,39 +309,62 @@ class Navigator(saved: String?, private val tell: (place: Place, over: Boolean) 
     if (awaited == null) return
     awaited = null
     instead = null
-    serial = say(top)
+    say(top)
+  }
+
+  /** An outside start can change the question without changing the page. Ask for a new serial either way. */
+  internal fun startQuestion(start: () -> Unit) {
+    start()
+    open(if (top == Place.Question) stack.toList() else listOf(Place.Practice, Place.Question))
   }
 
   /** Puts `places` in the place of the stack without a move, as when the app opens at a question. */
   fun open(places: List<Place>) {
     awaited = null
     instead = null
+    say(places.last(), places.dropLast(1))
     stack.clear()
     stack += places
     shown = top
     toward = null
     gestured = false
-    serial = say(top)
   }
 
   /** Draws the move to the top of the stack. Called by the shell whenever the top changes. */
   suspend fun settle() {
     val to = top
     if (to == shown && toward == null) return
+    if (currentCoroutineContext()[MotionDurationScale]?.scaleFactor == 0f) {
+      shown = to
+      toward = null
+      gestured = false
+      pull.snapTo(0f)
+      fraction.snapTo(0f)
+      return
+    }
     // A gesture may have begun this move already: it goes on from where the finger left it.
-    if (toward != to || !gestured) {
+    if (toward != to || !gestured || pull.isRunning) {
       gestured = false
       move = reached
       toward = to
+      pull.snapTo(0f)
       fraction.snapTo(0f)
     }
     try {
       fraction.animateTo(1f, tween(((if (gestured) LET_GO_MS else MOVE_MS) * (1 - fraction.value)).toInt().coerceAtLeast(1), easing = LinearEasing))
     } finally {
-      shown = to
-      toward = null
-      gestured = false
-      withContext(NonCancellable) { fraction.snapTo(0f) }
+      // A new move may already own both animations. Resetting either would cancel it.
+      if (toward == to) {
+        shown = to
+        toward = null
+        gestured = false
+      }
+      if (toward == null) {
+        withContext(NonCancellable) {
+          fraction.snapTo(0f)
+          pull.snapTo(0f)
+        }
+      }
     }
   }
 
@@ -331,8 +375,8 @@ class Navigator(saved: String?, private val tell: (place: Place, over: Boolean) 
   suspend fun peek(progress: Float, right: Boolean, y: Float) {
     val to = below ?: return
     // A page is on its way, or the gesture is let go already: this one shows nothing, and goes back at its end.
-    if (toward != null && (!gestured || fraction.value > 0f)) return
-    if (!gestured) {
+    if (top != shown || (toward != null && (!gestured || fraction.value > 0f))) return
+    if (!gestured || pull.isRunning) {
       move = if (shown.tab) Move.TAB else Move.POP
       toward = to
       fromRight = right
@@ -345,8 +389,9 @@ class Navigator(saved: String?, private val tell: (place: Place, over: Boolean) 
 
   /** The gesture was taken back. */
   suspend fun unpeek() {
-    if (!gestured || fraction.value > 0f) return
+    if (!gestured || top != shown) return
     pull.animateTo(0f, tween(TAKEN_BACK_MS))
+    if (!gestured || top != shown) return
     toward = null
     gestured = false
   }

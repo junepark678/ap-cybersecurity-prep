@@ -180,6 +180,12 @@ predictive Back gesture and the moves between pages are the shell's. The stack
 survives the system closing the app. `shell.nav.replace(place)` opens a page in
 the place of this one.
 
+At rest and when changing tabs, the shell draws one navigation bar. Each
+`TabPage` leaves room for its measured height. Above it the old tab fades out
+in the first 35% of the move and the new one fades in over the page colour.
+When another page comes over a tab, or during predictive Back, the bar moves
+with its page. With animations off the shell goes straight to the destination.
+
 Under a Back gesture the pages stand as the system's own do (`pulled` in
 `Shell.kt`, measured on films of Settings): the page follows the finger at
 once, shrinks toward the other side with the corners of the display, and the
@@ -277,6 +283,31 @@ There is one web view. `DocumentPage(shell, title, actions)` draws the bar and
 leaves the room under it, and the shell puts the web view there. A page never
 touches the web view.
 
+`Navigator.documentOwner` gives the web view to a page on screen only when
+that page has a document and the engine has acknowledged its current `at`
+serial in `parts.document` and the web view's visual state callback says the
+next draw includes that frame. The web view starts with the page colour,
+also before the script loads. A shortcut or a long absence starts the set
+before asking for a fresh serial, even on the question page itself. The
+name waits with the document. Until then the engine keeps drawing below an
+opaque surface, out of reach of a screen reader. The surface darkens with
+the page behind a Back gesture. A page that arrives after the 250 ms wait
+shows its bar and its own blank surface until the document is ready.
+Once a question is acknowledged, its document and the bar above it follow
+the same controller until that has nothing more to ask: another question
+comes with a step in the document, or when the app is seen again after a
+night. What Next up prepares for Practice meanwhile does not touch them.
+An end, a departure or a placement result holds the last frame while
+Practice and the result can already show what comes next. The next `at` or
+start releases the visit even if the phone ignored the signal. The title
+of a question that is left stays for the same 450 ms. An end that could
+not be saved is tried again by a tap on the page or a return to the app.
+When the destination has no document, the outgoing page keeps its live web
+view. The engine holds its drawing and serial for 450 ms while Practice can
+already prepare the next question. A new document request ends that hold.
+Only a move between two documents needs a picture of the one going away,
+which the shell takes before telling the engine to draw the next one.
+
 The bar of a document is its own: the name in one size (`titleMedium`) on up
 to two lines. A page of Settings that is read, as "How to set it up" and the
 text of a licence, has the size of the pages beside it (`ofPage`), and opens
@@ -313,7 +344,7 @@ is there, the shell lifts the document by as much as what it holds reaches
 into the snackbar's strip (`Shell.makeRoom`). Confirm what the learner did
 with `shell.snackbars` and an action that takes it back, as the flag does.
 
-- The place must say `document = true` (`Place.Question`, `Place.Sheet`).
+- The place must say `document = true` (`Place.Question`, `Place.Sheet`, `Place.Read`).
 - The engine draws the document for the place it was told with `at`: in
   `draw` in `host.tsx`. `Question.tsx` is the question's and `Sheet.tsx` the
   sheet's.
@@ -327,8 +358,7 @@ with `shell.snackbars` and an action that takes it back, as the flag does.
   it away from its top. `body` clips its sides for that. Something wide (a
   table, a long formula) scrolls sideways in its own box.
 - A native header above a document, inside the same scroll, is not built.
-- Only one document shows at a time. Going from one document page to another,
-  the document travels with the page on top.
+- Each document travels with its own page. Only one is live during a move.
 
 Styles of a document go in `phone.css`, under `.Phone`. Use the phone's colours
 there, `var(--md-primary)` and the other roles that `Look.colors()` in

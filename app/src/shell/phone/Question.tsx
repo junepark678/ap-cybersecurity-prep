@@ -5,7 +5,7 @@
 // and a second tap just after the page changed does nothing.
 import { useEffect, useLayoutEffect, useRef, useState } from 'preact/hooks';
 import { Icon } from '../../components';
-import { afterChoice, afterStrike, choiceLetter, Content as Drawn, notes, numberProblem, optionOrder, Sentence, shortest, strikes, useEarly, useItem, useLate, useSetView, useSheet, useStrikeMode, type Items, type Owner } from '../../screens/trainer';
+import { afterChoice, afterStrike, choiceLetter, Content as Drawn, notes, numberProblem, optionOrder, Sentence, shortest, strikes, useEarly, useItem, useLate, useSheet, useStrikeMode, type Items, type Owner } from '../../screens/trainer';
 import { fill, trainerText } from '../../text/trainer';
 import { paperText } from '../../text/trainer-paper';
 import { nextText } from '../../text/trainer-next';
@@ -70,6 +70,7 @@ export interface QuestionDocumentProps {
   actions: Actions;
   onShown: (shown: Shown) => void;
   onSignal: (signal: Signal) => void;
+  step: (work: () => Promise<void>) => Promise<void>;
   /** The page has nothing left to show. */
   onLeave: () => void;
 }
@@ -111,7 +112,8 @@ function reveal(first: Element, last: Element): void {
 /** The question of the running set, the piece to read before one, or what is said where there is neither. */
 export function QuestionDocument(props: QuestionDocumentProps) {
   const { sets, nextUp, index, pack, onPage, ready, empty, onShown } = props;
-  const now = useSetView(sets);
+  // The host already subscribes to the set. A second subscription here would redraw the page during Back.
+  const now = sets.view();
   // The last question stays while the end of its set is written and its page goes away.
   const last = useRef<Running | null>(null);
   if (now.phase === 'question' || now.phase === 'checked') last.current = now;
@@ -122,18 +124,15 @@ export function QuestionDocument(props: QuestionDocumentProps) {
   const count = useRef(0), seen = useRef('');
   const key = view ? `${view.plan.set} ${view.n} ${view.pick.item}` : piece ? `read ${piece.skill}` : '';
   if (key !== seen.current) { seen.current = key; if (key) count.current += 1; }
-  // What was noted on the questions of a set goes with the set.
-  const over = now.phase === 'ended' ? now.plan.set : null;
-  useEffect(() => { if (over) notes.drop(over); }, [over]);
   useLayoutEffect(() => { if (!view && !piece) onShown({ key: '', loaded: false, settled: ready }); }, [!view && !piece, ready]);
 
   if (view) return <Asked key={key} name={key} view={view} ending={now.phase === 'ended'} moved={count.current > 1} {...props} />;
-  if (piece) return <Reading key={key} name={key} piece={piece} nextUp={nextUp!} index={index} pack={pack} moved={count.current > 1} onShown={onShown} />;
+  if (piece) return <Reading key={key} name={key} piece={piece} step={props.step} nextUp={nextUp!} index={index} pack={pack} moved={count.current > 1} onShown={onShown} />;
   // Under Practice, which may not be drawn yet, there is nothing to say.
   return <div class="PhoneDoc">{ready && onPage && now.phase === 'idle' ? <p class="PhoneDoc__note">{empty}</p> : null}</div>;
 }
 
-function Asked({ name, view, ending, moved, sets, nextUp, index, items, onPage, restore, actions, onShown, onSignal, onLeave }: QuestionDocumentProps & {
+function Asked({ name, view, ending, moved, sets, nextUp, index, items, onPage, restore, actions, onShown, onSignal, step, onLeave }: QuestionDocumentProps & {
   name: string; view: Running;
   /** The end of the set is being written. */
   ending: boolean;
@@ -325,7 +324,7 @@ function Asked({ name, view, ending, moved, sets, nextUp, index, items, onPage, 
   /** Next is allowed. */
   const free = (): boolean => onPage && !early() && shown && !unsaved && !ending && here();
   /** Goes on, and says when that is done. Null where Next is not allowed. */
-  const goOn = (): Promise<void> | null => free() ? sets.next() : null;
+  const goOn = (): Promise<void> | null => free() ? step(sets.next) : null;
   // From the menu of the page, which takes two taps to reach: no slip is meant for the question before.
   actions.pass = () => {
     if (!item || locked || !onPage || !here()) return;
@@ -361,8 +360,8 @@ function Asked({ name, view, ending, moved, sets, nextUp, index, items, onPage, 
   const open = (what: () => void) => { what(); if (!paper) void loadPaper(); };
   return <><div ref={page} class={`PhoneDoc${moved && !pulled ? ' PhoneDoc--in' : ''}${layer === 'whole' ? ' PhoneDoc--low' : ''}${calculating && !writing ? ' PhoneDoc--desk' : ''}`} inert={(writing && !beside) || undefined}>
     <p class="PhoneDoc__announcer" role="status">{given !== undefined ? ok ? setText.right : given === null ? setText.notKnown : setText.wrong : loading ? setText.loading : ''}</p>
-    {missing ? <Fault words={nextUp ? nextText.missing : setText.missing} action={nextUp ? setText.next : setText.leave} onAction={() => { if (nextUp) void nextUp.pass(); else onLeave(); }} />
-      : failed ? <Fault words={setText.loadFailed} action={trainerText.tryAgain} onAction={retry} other={nextUp ? nextText.another : undefined} onOther={() => { void nextUp?.pass(); }} />
+    {missing ? <Fault words={nextUp ? nextText.missing : setText.missing} action={nextUp ? setText.next : setText.leave} onAction={() => { if (nextUp) void step(nextUp.pass); else onLeave(); }} />
+      : failed ? <Fault words={setText.loadFailed} action={trainerText.tryAgain} onAction={retry} other={nextUp ? nextText.another : undefined} onOther={() => { if (nextUp) void step(nextUp.pass); }} />
       : loading ? <p class="PhoneDoc__note" aria-hidden="true">{setText.loading}</p> : null}
     {item && answer ? <>
       {item.passage ? <section class="PhoneDoc__passage" aria-label={setText.passage}><Content item={item} id="passage" blocks={item.passage} /></section> : null}
@@ -452,13 +451,14 @@ function Fault({ words, action, onAction, other, onOther }: { words: string; act
 }
 
 /** Something short to read between two questions, about the skill that was just missed. It asks nothing, and writes nothing. */
-function Reading({ name, piece, nextUp, index, pack, moved, onShown }: {
+function Reading({ name, piece, nextUp, index, pack, moved, onShown, step }: {
+  step: QuestionDocumentProps['step'];
   name: string; piece: Piece; nextUp: NextUp; index: TrainerIndex; pack: (skill: string) => Promise<TrainerPack>; moved: boolean; onShown: (shown: Shown) => void;
 }) {
   const { skill } = piece, { sheet, failed } = useSheet(index, pack, skill);
   const early = useEarly(true);
   const page = useRef<HTMLDivElement>(null);
-  const goOn = (): Promise<void> | null => early() ? null : nextUp.sets.next();
+  const goOn = (): Promise<void> | null => early() ? null : step(nextUp.sets.next);
   useSwipe(page, () => !early(), goOn);
   const pulled = useArrival(page, sheet !== undefined || failed);
   useLayoutEffect(() => { onShown({ key: name, loaded: false, settled: sheet !== undefined || failed }); }, [sheet !== undefined, failed]);

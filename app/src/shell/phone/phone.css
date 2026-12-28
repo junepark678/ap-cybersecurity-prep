@@ -18,7 +18,7 @@ html.Phone {
   --colour-danger: var(--md-error);
   --font-ui: system-ui, "Roboto", "Noto Sans Math", sans-serif;
   color-scheme: light;
-  background: var(--md-surface);
+  background: var(--md-surface, transparent);
   /* The page itself scrolls: the fling, the stretch at its ends and the scrollbar are the system's. */
   overflow-y: auto;
   /* A swipe across goes on to the next question. */
