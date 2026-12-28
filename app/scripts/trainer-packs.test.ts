@@ -93,7 +93,7 @@ const development = (dist: string, more: Record<string, string> = {}) => spawnSy
 function expectNoMockContent(dist: string) {
   const names = list(dist);
   expect(names.filter(name => !name.startsWith('fonts/') && !name.startsWith('trainer/')))
-    .toEqual(['THIRD-PARTY-LICENSES.txt', 'app.css', 'app.js', 'index.html', 'licences/index.js', 'licences/texts.js']);
+    .toEqual(['THIRD-PARTY-LICENSES.txt', 'app.css', 'app.js', 'index.html', 'licences/index.js', 'licences/texts.js', 'paper.css', 'paper.js']);
   const ids = mockIds();
   for (const prefix of ['exam-1-q', 'bc-1-mcq-a-q', 'sat-1-m1-q']) expect([...ids].some(id => id.startsWith(prefix))).toBe(true);
   expect(ids.size).toBeGreaterThan(1000);
@@ -170,6 +170,10 @@ it('releases the Trainer alone only with the pack of every skill, and checks the
   put(join(dist, 'exams/catalog.js'), '');
   refused(['--trainer-only', all, dist], /not part of a Trainer-only release: exams\/catalog\.js/);
   rmSync(join(dist, 'exams'), { recursive: true });
+  // The scratch paper's own bundle is part of the phone's app; nothing else beside it is.
+  put(join(dist, 'paper-lab.js'), '');
+  refused(['--trainer-only', all, dist], /not part of a Trainer-only release: paper-lab\.js/);
+  rmSync(join(dist, 'paper-lab.js'));
   const pack = join(dist, 'trainer/packs/bc-u3-chain.js');
   const text = readFileSync(pack, 'utf8');
   put(pack, text.replace('It is 1.', 'It is 2.'));

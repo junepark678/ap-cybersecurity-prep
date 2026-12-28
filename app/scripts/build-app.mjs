@@ -188,7 +188,7 @@ export async function buildApp({ release, loadExams, extraFixturePlans = [], com
   // Give Help the very same text even under file://, where a separate fetch cannot be relied on.
   define.__LICENCE_NOTICES__ = JSON.stringify(noticeText);
   const main = await bundle('src/main.tsx', 'app.js');
-  if (release) await checkRelease(dist, main, bank ? [`--programs=${releasePrograms}`] : [], `${exams.length + plans.length} exams`);
+  if (release) await checkRelease(dist, [main], bank ? [`--programs=${releasePrograms}`] : [], `${exams.length + plans.length} exams`);
 }
 
 // Font files are not bundled: app.css names them by a URL relative to itself, and they are copied by copyFonts.
@@ -266,9 +266,9 @@ async function writeNotices(dist, release) {
   return noticeText;
 }
 
-async function checkRelease(dist, main, options, holds) {
+async function checkRelease(dist, bundles, options, holds) {
   // Minification can erase the names of harness functions. Check imports too.
-  for (const name of Object.keys(main.metafile.inputs)) {
+  for (const name of bundles.flatMap(({ metafile }) => Object.keys(metafile.inputs))) {
     if (/(?:^|\/)(?:e2e|testing|fixtures|gallery)(?:\/|\.)|\.(?:test|spec)\.[jt]sx?$/.test(name))
       throw new Error(`development input in release: ${name}`);
   }
@@ -317,5 +317,5 @@ async function buildTrainer({ release, releasePrograms, bank, fonts, dist }) {
       if (bytesInOutput && EXAM_CODE.test(name)) throw new Error(`exam code in the Trainer build: ${name}`);
     }
   }
-  if (release) await checkRelease(dist, main, ['--trainer-only', `--programs=${releasePrograms}`], `${bank.index.packs.length} packs`);
+  if (release) await checkRelease(dist, [main, paper], ['--trainer-only', `--programs=${releasePrograms}`], `${bank.index.packs.length} packs`);
 }
