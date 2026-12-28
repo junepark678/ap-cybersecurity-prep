@@ -2,7 +2,10 @@ package dev.apcyprep.practice.shell
 
 import androidx.compose.runtime.MonotonicFrameClock
 import androidx.compose.ui.MotionDurationScale
+import kotlinx.coroutines.CoroutineStart
+import kotlinx.coroutines.launch
 import kotlinx.coroutines.runBlocking
+import kotlinx.coroutines.yield
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
 import org.junit.Test
@@ -17,10 +20,77 @@ class NavTest {
     private var now = 0L
 
     override suspend fun <R> withFrameNanos(onFrame: (Long) -> R): R {
+      yield()
       check()
       now += 16_666_667
       return onFrame(now)
     }
+  }
+
+  private fun atRest(place: Place) {
+    assertEquals(place, nav.top)
+    assertEquals(place, nav.shown)
+    assertNull(nav.toward)
+    assertEquals(false, nav.gestured)
+    assertEquals(0f, nav.pull.value)
+    assertEquals(0f, nav.fraction.value)
+  }
+
+  @Test
+  fun `taking Back back cannot end the arrow or tab move that follows it`() = runBlocking(frames {}) {
+    for (from in listOf(Place.Question, Place.Skills)) {
+      nav.open(if (from.tab) listOf(from) else listOf(Place.Practice, from))
+      nav.peek(0.25f, false, 500f)
+      val undo = launch(start = CoroutineStart.UNDISPATCHED) { nav.unpeek() }
+      repeat(3) { yield() }
+      if (from.tab) nav.go(Place.Progress) else nav.back()
+      nav.settle()
+      undo.join()
+      atRest(if (from.tab) Place.Progress else Place.Practice)
+    }
+  }
+
+  @Test
+  fun `a second gesture can start from the other edge during the return`() = runBlocking(frames {}) {
+    nav.open(listOf(Place.Skills))
+    nav.peek(0.3f, false, 500f)
+    val undo = launch(start = CoroutineStart.UNDISPATCHED) { nav.unpeek() }
+    repeat(3) { yield() }
+    nav.peek(0.2f, true, 600f)
+    undo.join()
+    assertEquals(true, nav.fromRight)
+    assertEquals(0f, nav.drift)
+    assertEquals(Place.Practice, nav.toward)
+    nav.back()
+    nav.settle()
+    atRest(Place.Practice)
+  }
+
+  @Test
+  fun `an outside entry interrupts a gesture without leaving it partly drawn`() = runBlocking(frames {}) {
+    nav.open(listOf(Place.Skills))
+    nav.peek(0.3f, false, 500f)
+    nav.back()
+    val back = launch(start = CoroutineStart.UNDISPATCHED) { nav.settle() }
+    repeat(3) { yield() }
+    nav.open(listOf(Place.Practice, Place.Question))
+    back.cancel()
+    back.join()
+    atRest(Place.Question)
+  }
+
+  @Test
+  fun `a tab tapped while Back finishes wins`() = runBlocking(frames {}) {
+    nav.open(listOf(Place.Skills))
+    nav.peek(0.3f, false, 500f)
+    nav.back()
+    val back = launch(start = CoroutineStart.UNDISPATCHED) { nav.settle() }
+    repeat(3) { yield() }
+    nav.go(Place.Progress)
+    back.cancel()
+    nav.settle()
+    back.join()
+    atRest(Place.Progress)
   }
 
   @Test

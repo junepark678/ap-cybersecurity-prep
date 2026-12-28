@@ -329,25 +329,33 @@ class Navigator(saved: String?, private val tell: (place: Place, over: Boolean) 
       shown = to
       toward = null
       gestured = false
+      pull.snapTo(0f)
+      fraction.snapTo(0f)
       return
     }
     // A gesture may have begun this move already: it goes on from where the finger left it.
-    if (toward != to || !gestured) {
+    if (toward != to || !gestured || pull.isRunning) {
       gestured = false
       move = reached
       toward = to
+      pull.snapTo(0f)
       fraction.snapTo(0f)
     }
     try {
       fraction.animateTo(1f, tween(((if (gestured) LET_GO_MS else MOVE_MS) * (1 - fraction.value)).toInt().coerceAtLeast(1), easing = LinearEasing))
     } finally {
-      // An outside entry can already have replaced the whole stack without a move.
+      // A new move may already own both animations. Resetting either would cancel it.
       if (toward == to) {
         shown = to
         toward = null
         gestured = false
       }
-      withContext(NonCancellable) { fraction.snapTo(0f) }
+      if (toward == null) {
+        withContext(NonCancellable) {
+          fraction.snapTo(0f)
+          pull.snapTo(0f)
+        }
+      }
     }
   }
 
@@ -358,8 +366,8 @@ class Navigator(saved: String?, private val tell: (place: Place, over: Boolean) 
   suspend fun peek(progress: Float, right: Boolean, y: Float) {
     val to = below ?: return
     // A page is on its way, or the gesture is let go already: this one shows nothing, and goes back at its end.
-    if (toward != null && (!gestured || fraction.value > 0f)) return
-    if (!gestured) {
+    if (top != shown || (toward != null && (!gestured || fraction.value > 0f))) return
+    if (!gestured || pull.isRunning) {
       move = if (shown.tab) Move.TAB else Move.POP
       toward = to
       fromRight = right
@@ -372,8 +380,9 @@ class Navigator(saved: String?, private val tell: (place: Place, over: Boolean) 
 
   /** The gesture was taken back. */
   suspend fun unpeek() {
-    if (!gestured || fraction.value > 0f) return
+    if (!gestured || top != shown) return
     pull.animateTo(0f, tween(TAKEN_BACK_MS))
+    if (!gestured || top != shown) return
     toward = null
     gestured = false
   }
