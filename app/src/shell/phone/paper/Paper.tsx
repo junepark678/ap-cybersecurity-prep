@@ -99,14 +99,14 @@ function Asked({ parts, letters, zoom, able, onPut, onWhole, onPeek }: { parts: 
       const held = hold.current, peeked = done();
       looked.current = peeked;
       if (peeked) return;
-      if (held?.far) { event.preventDefault(); event.stopPropagation(); pointerTook.current = true; setTimeout(() => { pointerTook.current = false; }, 0); return; }
+      if (held?.far) { event.preventDefault(); event.stopPropagation(); pointerTook.current = true; return; }
       const chip = (event.target as Element).closest<HTMLElement>('[data-given]');
       const part = chip && parts[Number(chip.dataset.given)];
-      if (part) { event.preventDefault(); event.stopPropagation(); pointerTook.current = true; setTimeout(() => { pointerTook.current = false; }, 0); onPut(part); }
+      if (part) { event.preventDefault(); event.stopPropagation(); pointerTook.current = true; onPut(part); }
     }} onPointerCancel={() => { looked.current = done(); }}
     onContextMenu={event => event.preventDefault()}
     onClick={event => {
-      if (pointerTook.current) { pointerTook.current = false; event.preventDefault(); event.stopPropagation(); return; }
+      if (pointerTook.current && event.detail > 0) { pointerTook.current = false; event.preventDefault(); event.stopPropagation(); return; }
       if (looked.current) { looked.current = false; return; }
       const chip = (event.target as Element).closest<HTMLElement>('[data-given]');
       const part = chip && parts[Number(chip.dataset.given)];

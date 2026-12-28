@@ -365,6 +365,23 @@ test('chips and old pieces take a short hold on pointer up, while a sideways chi
   expect((await kept(page)).slice(-1)[0]).not.toBe('');
 });
 
+test('a chip touch ignores its late click at 50, 300 and 600 ms', async ({ page, appUrl }) => {
+  await drill(page, appUrl, TOLERANT);
+  await openPaper(page);
+  const chip = page.locator('.PaperGiven__chip').first();
+  await expect(chip).toBeVisible();
+  for (const delay of [50, 300, 600]) {
+    const before = await kept(page);
+    await chip.dispatchEvent('pointerdown', { pointerId: 7, pointerType: 'touch', clientX: 10, clientY: 10 });
+    await chip.dispatchEvent('pointerup', { pointerId: 7, pointerType: 'touch', clientX: 10, clientY: 10 });
+    const written = await kept(page);
+    expect(written).not.toEqual(before);
+    await page.clock.runFor(delay);
+    await chip.dispatchEvent('click', { detail: 1 });
+    expect(await kept(page), `late click after ${delay} ms`).toEqual(written);
+  }
+});
+
 test('held delete stops at its own line, and a new press reaches the line above', async ({ page, appUrl }) => {
   await drill(page, appUrl, CHOICES);
   await openPaper(page);
@@ -735,6 +752,17 @@ test('a number answer is typed on the app’s own keys, with a keyboard that is 
   expect(await own(page, 'answer')).toHaveLength(1);
 });
 
+test('the number answer stays above its keys after their entrance animation', async ({ page, appUrl }) => {
+  await drill(page, appUrl, NUMBERS);
+  const entry = page.locator('.PhoneEntry');
+  await entry.locator('input').click();
+  await expect(page.locator('.PhonePad')).toBeVisible();
+  await page.clock.runFor(250);
+  const field = (await entry.boundingBox())!;
+  const keys = (await page.locator('.PhonePad').boundingBox())!;
+  expect(field.y + field.height + 12, 'the answer field is clear of the number keys').toBeLessThanOrEqual(keys.y + 1);
+});
+
 test('the paper is there after the check, after Back and after the app was closed, and nothing of it is in the record', async ({ page, appUrl }) => {
   await inMath(page, appUrl);
   const files = () => page.evaluate(() => [...window.native!.files].map(([path, text]) => [path, text] as const));
@@ -792,6 +820,16 @@ test('every key has a name, the signs of a flick are keys of their own for a scr
   await expect(page.locator('.PaperGiven')).toHaveAccessibleName(paperText.given);
   // The question under the paper is not reached while the paper lies over it.
   expect(await page.locator('.PhoneDoc').evaluate(doc => (doc as HTMLElement).inert)).toBe(true);
+});
+
+test('button labels are not selectable, while the question stays selectable', async ({ page, appUrl }) => {
+  await drill(page, appUrl, CHOICES);
+  expect(await page.locator('.PhoneChoice__mark').first().evaluate(node => getComputedStyle(node).userSelect)).toBe('none');
+  await openPaper(page);
+  expect(await page.locator('.PaperRow__open').evaluate(node => getComputedStyle(node).userSelect)).toBe('none');
+  expect(await page.locator('.PaperRow__tool').evaluate(node => getComputedStyle(node).userSelect)).toBe('none');
+  expect(await row(page).evaluate(node => getComputedStyle(node).userSelect)).toBe('none');
+  expect(await page.locator('.PhoneDoc__stem').evaluate(node => getComputedStyle(node).userSelect)).not.toBe('none');
 });
 
 test('on its side the phone has the question at the left and the paper at the right, and on half a screen the paper keeps a line', async ({ page, appUrl }) => {

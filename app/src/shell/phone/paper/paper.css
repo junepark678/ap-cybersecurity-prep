@@ -18,7 +18,7 @@ html.Phone--paper { overflow: hidden; }
 .Paper__asked {
   position: absolute; inset: 0 0 auto; z-index: 1; box-sizing: border-box;
   padding: 4px calc(16px + var(--phone-inset-right, 0px)) 0 calc(16px + var(--phone-inset-left, 0px));
-  color: var(--md-on-surface-variant); transition: opacity 160ms linear;
+  background: var(--md-surface); color: var(--md-on-surface-variant); transition: opacity 160ms linear;
 }
 .Paper__asked--away { visibility: hidden; opacity: 0; transition: none; }
 .Paper__asked .Blocks { --type-reading: 16px; --line-stem: 24px; font-family: var(--font-ui); }

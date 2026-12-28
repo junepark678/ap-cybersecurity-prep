@@ -598,7 +598,7 @@ items:
     'check':
       'kind': 'blind'
   - 'id': 'bc-u10-absolute-conditional-s15'
-    'rev': 1
+    'rev': 2
     'difficulty': 'medium'
     'est_seconds': 90
     'tags':
@@ -619,7 +619,7 @@ items:
         'content':
         - 'type': 'paragraph'
           'text': '\(\sum a_{n}^{2}\) converges.'
-        'feedback': 'With a_n = (−1)^n/√n the squares are 1/n.'
+        'feedback': 'With \(a_{n} = \dfrac{(-1)^{n}}{\sqrt{n}}\) the squares are 1/n.'
       - 'id': 'b'
         'correct': false
         'content':

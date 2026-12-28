@@ -216,7 +216,8 @@ export function Keys<Act>({ keys, columns, label, class: look = '', onAct, onTic
   }
 
   return <div ref={root} class={`PhoneKeys ${look}`} role="group" aria-label={label} style={{ '--phone-keys': columns }}
-    onPointerDown={onPointerDown} onPointerMove={onPointerMove} onPointerUp={onPointerUp} onPointerCancel={event => leave(event.pointerId)}
+    onPointerDown={onPointerDown} onPointerMove={onPointerMove} onPointerUp={onPointerUp}
+    onPointerCancel={event => leave(event.pointerId)} onLostPointerCapture={event => leave(event.pointerId)}
     onClick={onClick} onContextMenu={event => event.preventDefault()}>
     {keys.map(key => {
       if (key.gap) return <span key={key.id} style={{ gridColumn: `span ${key.span ?? 1}` }} />;
