@@ -21,12 +21,12 @@ import type { CalculatorStore } from '../../../calculator/ui/store';
 import { wt } from '../../../text/calculator-workspace';
 import { paperText } from '../../../text/trainer-paper';
 import { practiceStore } from '../../practice-store';
-import { Keys } from '../Keys';
+import { Keys, useTextZoom } from '../Keys';
 import { calculatorFunctions, calculatorKeys, calculatorLetters, readable, type Press } from './calc-keys';
 import type { Given } from './given';
 import type { Program } from './keys';
 import { SLIP_PX } from './Row';
-import { Strip } from './Strip';
+import { Strip, useChipStrip } from './Strip';
 
 const LOOK = 'phone';
 /** As many rows that hold something as are kept, over an empty one. */
@@ -77,12 +77,31 @@ export function useCalculator(program: Program, { open, onTick }: { /** It is on
   const [fractions, setFractions] = useState<readonly string[]>([]);
   const [view, setView] = useState<Viewport | null>(() => viewOf(viewport));
   const panel = useRef<HTMLDivElement>(null), list = useRef<HTMLDivElement>(null);
-  // The row that is written in is in sight, however tall the rows over it are.
+  // The width can change without a keystroke, for instance when turning the phone or enlarging its text.
   useLayoutEffect(() => {
     const box = list.current, row = box?.querySelector<HTMLElement>('.PaperCalc__row--here');
     if (!box || !row) return;
-    const low = row.offsetTop + row.offsetHeight - box.clientHeight;
-    if (box.scrollTop < low) box.scrollTop = low; else if (box.scrollTop > row.offsetTop) box.scrollTop = row.offsetTop;
+    const field = row.querySelector<HTMLElement>('.PaperCalc__field')!, end = row.querySelector<HTMLElement>('.PaperCalc__end')!;
+    const results = box.querySelectorAll<HTMLElement>('.WkResult');
+    const fit = () => {
+      // Once the number has gone below, keep its place while writing, even between two complete expressions.
+      const width = String(row.clientWidth);
+      if (row.dataset.wrapped !== width || !shown[at].text) delete row.dataset.wrapped;
+      if (end.offsetTop >= field.offsetTop + field.offsetHeight) row.dataset.wrapped = width;
+      // Only a number too wide even on its own line needs reducing. Measure the unscaled width each time.
+      for (const result of results) {
+        const room = result.parentElement!.clientWidth;
+        result.style.scale = room < result.offsetWidth ? String(Math.max(12 / parseFloat(getComputedStyle(result).fontSize), room / result.offsetWidth)) : '';
+      }
+      box.style.minHeight = `${row.offsetHeight}px`;
+      const low = row.offsetTop + row.offsetHeight - box.clientHeight;
+      if (box.scrollTop < low) box.scrollTop = low; else if (box.scrollTop > row.offsetTop) box.scrollTop = row.offsetTop;
+    };
+    fit();
+    const sizes = new ResizeObserver(fit);
+    sizes.observe(box);
+    for (const part of box.querySelectorAll('.PaperCalc__row, .WkLine, .WkResult')) sizes.observe(part);
+    return () => sizes.disconnect();
   });
 
   // The caret is in the row that is written in, from the first frame and after a row came or went.
@@ -235,6 +254,9 @@ export function questionChanged(program: Program, question: string): void {
 
 /** The calculator over the question, with no paper under it: its graph stands on it. */
 export function CalculatorAlone({ program, onTick }: { program: Program; onTick: () => void }) {
+  const root = useRef<HTMLDivElement>(null);
+  const zoom = useTextZoom(root);
   const { panel, graph, letters } = useCalculator(program, { open: true, onTick });
-  return <div class="PaperDesk">{graph}{letters ? <div class="PaperGiven PaperDesk__letters">{letters}</div> : null}{panel}</div>;
+  const strip = useChipStrip(zoom, letters);
+  return <div ref={root} class="PaperDesk">{graph}{letters ? <div ref={strip} class="PaperGiven PaperDesk__letters">{letters}</div> : null}{panel}</div>;
 }

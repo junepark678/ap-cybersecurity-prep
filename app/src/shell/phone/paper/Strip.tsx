@@ -1,10 +1,35 @@
 // What a held key holds, in the place of the question's line (#721, #718): one letter, sign or name each, wide enough
 // for a thumb. A tap takes one, and the line is back.
+import type { ComponentChildren } from 'preact';
 import { useLayoutEffect, useRef, useState } from 'preact/hooks';
 import type { MathNode } from '../../../content/math';
 import { mathElement } from '../../../render/math';
 import { fill } from '../../../text/trainer';
 import { paperText } from '../../../text/trainer-paper';
+import type { Given } from './given';
+
+/** A formula taller than the strip is drawn smaller and whole. A stored letter may hold a fraction too. */
+export function useChipStrip(zoom: number, letters: ComponentChildren, parts?: readonly Given[]) {
+  const box = useRef<HTMLDivElement>(null);
+  useLayoutEffect(() => {
+    const line = box.current;
+    if (!line) return;
+    const fit = () => {
+      const room = line.clientHeight - 6;
+      if (room <= 0) return;
+      for (const chip of line.querySelectorAll<HTMLElement>('.PaperGiven__chip')) {
+        chip.style.removeProperty('zoom');
+        const high = chip.querySelector('math')?.getBoundingClientRect().height ?? 0;
+        if (high > room) chip.style.setProperty('zoom', String(Math.max(0.55, Math.floor(room / high * 100) / 100)));
+      }
+    };
+    fit();
+    const sizes = new ResizeObserver(fit);
+    sizes.observe(line);
+    return () => sizes.disconnect();
+  }, [parts, letters, zoom]);
+  return box;
+}
 
 export interface More<Act> { readonly id: string; readonly node: MathNode; readonly name: string; readonly act: Act }
 

@@ -154,10 +154,13 @@ html.Phone--beside .PaperGiven__whole { left: 0; }
   animation: PaperSheetIn 140ms ease-out both;
 }
 .PaperCalc__rows { position: relative; display: flex; flex-direction: column; max-height: min(176px, calc(var(--phone-height, 100vh) * 0.24)); overflow: hidden auto; overscroll-behavior: contain; padding: 4px calc(8px + var(--phone-inset-right, 0px)) 0 calc(8px + var(--phone-inset-left, 0px)); }
-.PaperCalc__row { flex: none; display: flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 8px; border-radius: 10px; }
+.PaperCalc__row { flex: none; display: flex; flex-wrap: wrap; align-items: center; column-gap: 8px; min-height: 44px; padding: 0 8px; border-radius: 10px; }
 .PaperCalc__row--here { background: color-mix(in srgb, var(--md-surface) 70%, transparent); }
-.PaperCalc__field { flex: 1; min-width: 0; font-size: calc(20px * min(var(--phone-zoom, 1), 1.3) / var(--phone-zoom, 1)); }
-.PaperCalc__end { flex: none; display: flex; align-items: center; max-width: 55%; color: var(--md-on-surface); font-size: calc(18px * min(var(--phone-zoom, 1), 1.3) / var(--phone-zoom, 1)); }
+.PaperCalc__field { flex: 1 1 max-content; min-width: 0; max-width: 100%; font-size: calc(20px * min(var(--phone-zoom, 1), 1.3) / var(--phone-zoom, 1)); }
+.PaperCalc__row--here[data-wrapped] .PaperCalc__field { flex-basis: 100%; }
+.PaperCalc__end { flex: none; display: flex; align-items: center; margin-left: auto; max-width: 100%; color: var(--md-on-surface); font-size: calc(18px * min(var(--phone-zoom, 1), 1.3) / var(--phone-zoom, 1)); }
+.PaperCalc__end .WkLine { min-width: 0; justify-content: flex-end; }
+.PaperCalc__end .WkResult { flex: none; font-size: inherit; transform-origin: right center; }
 .PaperCalc__mark { display: grid; color: var(--md-on-surface-variant); }
 .PaperCalc__mark .Icon { width: 18px; height: 18px; }
 .PaperCalc .CalcKeys { background: none; }
@@ -167,7 +170,7 @@ html.Phone--beside .PaperGiven__whole { left: 0; }
 .CalcKeys .PhoneKey--down { background: color-mix(in srgb, var(--md-primary) 50%, var(--md-surface)); }
 /* The unit of an angle, at the end of the row that is written in: a tap changes it. */
 .PaperCalc__angle {
-  flex: none; align-self: stretch; min-width: 40px; min-height: 40px; margin: 0 -8px 0 0; padding: 0 6px; border: 0; background: none; color: var(--md-primary);
+  flex: none; align-self: stretch; min-width: 40px; min-height: 40px; padding: 0 6px; border: 0; background: none; color: var(--md-primary);
   font: 500 calc(13px * min(var(--phone-zoom, 1), 1.3) / var(--phone-zoom, 1))/1 var(--font-ui);
 }
 /* What a held key holds stands where the paper has it: over the question's line, or the page's end. */
@@ -209,5 +212,12 @@ html.Phone--short .PaperCalc__rows { max-height: 88px; }
 html.Phone--short .Paper .PaperCalc__rows { max-height: clamp(44px, calc(var(--phone-height, 100vh) - 108px - 144px * min(var(--phone-zoom, 1), 1.25) - var(--phone-inset-bottom, 0px)), 88px); }
 html.Phone--short .Paper--calc .Paper__page { min-height: 0; overflow: hidden; }
 html.Phone--short .PaperCalc__row { min-height: 40px; }
+/* Leave room for a fraction over the result after the keys (166), the strip (up to 46) and the unit (40). */
+html.Phone--short .PaperDesk__letters + .PaperCalc .PaperCalc__rows { max-height: min(88px, calc(var(--phone-height, 100vh) - 212px - var(--phone-inset-bottom, 0px))); }
+html.Phone--short :is(.Paper, .PaperDesk__letters + .PaperCalc) .PaperCalc__field {
+  --room: calc(var(--phone-height, 100vh) - 252px - var(--phone-inset-bottom, 0px));
+  font-size: calc(min(20px * min(var(--phone-zoom, 1), 1.3), max(16px, var(--room) / 2.7)) / var(--phone-zoom, 1));
+}
+html.Phone--short :is(.Paper, .PaperDesk__letters + .PaperCalc) .PaperCalc__field .MathField__sheet { padding-block: 1px; }
 html.Phone--short .PaperDesk .PaperGraph { display: none; }
 html.Phone--short .PhoneDoc--desk { padding-bottom: calc(300px + var(--phone-inset-bottom, 0px)); }

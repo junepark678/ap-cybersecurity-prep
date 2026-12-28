@@ -21,7 +21,7 @@ import { again, bounded, bracketAt, change, leave, powerAt, powers, putAll, rais
 import type { Aim } from './places';
 import { Drawn, Row, said, SLIP_PX, type Aiming } from './Row';
 import { copied, deleted, entered, opened, Past, placeOf, taken, written, type Sheet } from './sheet';
-import { Strip } from './Strip';
+import { Strip, useChipStrip } from './Strip';
 
 export interface PaperProps {
   /** Whose question it is: three of the keys are the program's own. */
@@ -76,17 +76,7 @@ function Asked({ parts, letters, zoom, able, onPut, onWhole, onPeek }: { parts: 
   /** A finger that looked at the question meant no tap. */
   const looked = useRef(false);
   const pointerTook = useRef(false);
-  const box = useRef<HTMLDivElement>(null);
-  // A formula taller than the line is drawn smaller and whole: a cut one is never shown. Fitted again with the text size.
-  useLayoutEffect(() => {
-    const line = box.current;
-    if (!line) return;
-    for (const chip of line.querySelectorAll<HTMLElement>('.PaperGiven__chip')) {
-      chip.style.removeProperty('zoom');
-      const high = chip.querySelector('math')?.getBoundingClientRect().height ?? 0, room = line.clientHeight - 6;
-      if (high > room) chip.style.setProperty('zoom', String(Math.max(0.55, Math.floor(room / high * 100) / 100)));
-    }
-  }, [parts, zoom]);
+  const box = useChipStrip(zoom, letters, parts);
   return <div ref={box} class="PaperGiven" role="group" aria-label={paperText.given}
     onPointerDown={event => {
       done();
