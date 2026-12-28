@@ -823,6 +823,14 @@ test('every key has a name, the signs of a flick are keys of their own for a scr
   expect(await page.locator('.PhoneDoc').evaluate(doc => (doc as HTMLElement).inert)).toBe(true);
 });
 
+test('button labels are not selectable, while the question stays selectable', async ({ page, appUrl }) => {
+  await drill(page, appUrl, CHOICES);
+  expect(await page.locator('.PhoneChoice__mark').first().evaluate(node => getComputedStyle(node).userSelect)).toBe('none');
+  expect(await page.locator('.PhoneButton').first().evaluate(node => getComputedStyle(node).userSelect)).toBe('none');
+  expect(await row(page).evaluate(node => getComputedStyle(node).userSelect)).toBe('none');
+  expect(await page.locator('.PhoneDoc__stem').evaluate(node => getComputedStyle(node).userSelect)).not.toBe('none');
+});
+
 test('on its side the phone has the question at the left and the paper at the right, and on half a screen the paper keeps a line', async ({ page, appUrl }) => {
   await page.setViewportSize({ width: 915, height: 412 });
   await drill(page, appUrl, CHOICES);

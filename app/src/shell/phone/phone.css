@@ -127,7 +127,7 @@ html.Phone body { overflow-x: clip; background: none; }
 .PhoneButton {
   position: relative; flex: none; min-height: 40px; padding: 0 20px; border-radius: 20px;
   background: var(--md-primary); color: var(--md-on-primary);
-  font: 500 14px/20px var(--font-ui); text-align: center;
+  font: 500 14px/20px var(--font-ui); text-align: center; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none;
   transition: border-radius 180ms;
 }
 /* As tall to the finger as any control. */
@@ -395,11 +395,12 @@ html.Phone--pad .PhoneDoc { padding-bottom: calc(238px + var(--phone-inset-botto
 .PaperRow { display: flex; align-items: stretch; min-height: 48px; margin-top: 20px; border-top: 1px solid var(--md-outline-variant); color: var(--md-on-surface-variant); }
 .PaperRow__open {
   flex: 1; min-width: 0; display: flex; align-items: center; gap: 12px; margin: 0; padding: 0; border: 0; background: none;
-  color: inherit; font: 400 14px/20px var(--font-ui); text-align: left;
+  color: inherit; font: 400 14px/20px var(--font-ui); text-align: left; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none;
 }
 .PaperRow__open .Icon, .PaperRow__tool .Icon { flex: none; width: 20px; height: 20px; }
 .PaperRow__line { --paper-size: calc(16px * var(--phone-zoom, 1)); min-width: 0; display: flex; align-items: center; overflow: hidden; color: var(--md-on-surface); font-size: 16px; white-space: nowrap; }
-.PaperRow__tool { flex: none; display: grid; place-items: center; width: 48px; margin: 0 -12px 0 0; padding: 0; border: 0; background: none; color: inherit; }
+.PaperRow__tool { flex: none; display: grid; place-items: center; width: 48px; margin: 0 -12px 0 0; padding: 0; border: 0; background: none; color: inherit; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+.PhoneChoice__mark, .PhoneChoice__strike { user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
 
 /* The whole question read from the paper stands low, where the thumb answers it. */
 .PhoneDoc--low { display: flex; flex-direction: column; justify-content: flex-end; min-height: var(--phone-height, 100vh); }
