@@ -320,7 +320,7 @@ async function main() {
     await heading('Question 1');
     await sleep(500);
     await run('xdotool', ['key', 'k'], { env: profile.env, timeout: 5000 });
-    const field = await shown('//div[contains(@class,"CalcPanel")]//*[@role="textbox" and @aria-label="Row 1"]');
+    const field = await shown('//div[contains(@class,"CalcPanel")]//input[@aria-label="Row 1"]');
     await client.sendKeys(field, 'sec(pi/3)');
     await until(() => client.execute('return document.querySelector(".CalcPanel .WkResult")?.getAttribute("data-value") === "2"'), 'calculator result 2');
     await run('xdotool', ['key', 'k'], { env: profile.env, timeout: 5000 });
@@ -329,7 +329,7 @@ async function main() {
 
     // Reopen for the original N1 path: Table must leave the calculator as the keyboard target.
     await run('xdotool', ['key', 'k'], { env: profile.env, timeout: 5000 });
-    const row = await shown('//div[contains(@class,"CalcPanel")]//*[@role="textbox" and @aria-label="Row 1"]');
+    const row = await shown('//div[contains(@class,"CalcPanel")]//input[@aria-label="Row 1"]');
     await client.clearElement(row);
     await client.sendKeys(row, 'y=x');
     await click('//button[@aria-label="Row 1 menu"]');

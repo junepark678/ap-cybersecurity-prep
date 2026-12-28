@@ -947,7 +947,7 @@ if (process.env.APCY_ME17_NATIVE === '1') {
       await click('.Setup--plan .Pill--primary');
       await click('.SectionIntro__actions .Pill--primary');
       await click('.ExamFrame__tool--calculator button');
-      const field = '.CalcPanel .WkRow [role="textbox"][aria-label="Row 1"]';
+      const field = '.CalcPanel .WkRow input[aria-label="Row 1"]';
       await waitForApp(ctx, field);
       await ctx.drive.sendKeysTo(field, '2^10');
       await waitForApp(ctx, '.CalcPanel .WkRow .WkResult[data-value="1024"]');
@@ -975,7 +975,7 @@ if (process.env.APCY_ME17_NATIVE === '1') {
       await ctx.drive.clickSelector('.SectionIntro__actions .Pill--primary');
       await waitForApp(ctx, '.QuestionPane [role="radio"]');
       await ctx.drive.clickSelector('.ExamFrame__tool--calculator button');
-      const field = '.CalcPanel .WkRow [role="textbox"][aria-label="Row 1"]';
+      const field = '.CalcPanel .WkRow input[aria-label="Row 1"]';
       await waitForApp(ctx, field);
       await ctx.drive.sendKeysTo(field, 'y=x');
       await waitForApp(ctx, '.CalcPanel .WkRow [aria-label="Row 1 menu"]');
@@ -1026,13 +1026,13 @@ if (process.env.APCY_ME17_NATIVE === '1') {
       await ctx.drive.clickSelector('.SectionIntro__actions .Pill--primary');
       await waitForApp(ctx, '.ExamFrame__tool--calculator button');
       await ctx.drive.clickSelector('.ExamFrame__tool--calculator button');
-      const first = '.CalcPanel .WkRow [role="textbox"][aria-label="Row 1"]';
+      const first = '.CalcPanel .WkRow input[aria-label="Row 1"]';
       await waitForApp(ctx, first);
       await ctx.drive.sendKeysTo(first, 'y=x^2-3');
       await ctx.drive.clickSelector('.CalcPanel [data-part="add"]');
       await waitForApp(ctx, '[role="menuitem"][data-choice="expression"]');
       await ctx.drive.clickSelector('[role="menuitem"][data-choice="expression"]');
-      const second = '.CalcPanel .WkRow [role="textbox"][aria-label="Row 2"]';
+      const second = '.CalcPanel .WkRow input[aria-label="Row 2"]';
       await waitForApp(ctx, second);
       await ctx.drive.sendKeysTo(second, 'y=2x+5');
       await waitForApp(ctx, '.CalcPanel canvas.GraphSurface__canvas[aria-label*="x^2-3"]');

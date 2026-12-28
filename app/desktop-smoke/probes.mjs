@@ -498,10 +498,6 @@ export function calculatorGraph() {
     }
     return count;
   };
-  if (pixels) for (let i = 0; i < pixels.length; i += 4) {
-    const [r, g, b] = [pixels[i], pixels[i + 1], pixels[i + 2]];
-    if (Math.max(r, g, b) - Math.min(r, g, b) > 45) colours.add(`${r},${g},${b}`);
-  }
   return {
     label: canvas.getAttribute('aria-label'),
     live: document.querySelector('.CalcPanel .GraphSurface__live')?.textContent.trim() ?? '',
