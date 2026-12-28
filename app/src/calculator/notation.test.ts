@@ -72,6 +72,10 @@ describe('sec, csc and cot (N2)', () => {
     ['sec(pi/3)', 2], ['csc(1)', 1.1883951057781212], ['cot(pi/4)', 1], ['sec(0)', 1], ['csc(-pi/2)', -1], ['sec(1)^2 - tan(1)^2', 1], ['derivative(sec(x), 1)', Math.tan(1) / Math.cos(1)],
     ['integral(sec(x)^2, 0, pi/4)', 1], ['2sec(1)cot(1)', 2 / Math.sin(1)], ['asec(2)', Math.PI / 3], ['acsc(-2)', -Math.PI / 6], ['acot(1)', Math.PI / 4], ['acot(-1)', 3 * Math.PI / 4], ['acot(0)', Math.PI / 2]
   ])('%s is %d', (text, value) => { expect(last(text)).toBeCloseTo(value, 9); });
+  it('is 0 where a whole quarter turn makes it so, and nowhere beside it', () => {
+    expect(['sin(pi)', 'sin(100pi)', 'cos(pi/2)', 'cos(-3pi/2)', 'tan(pi)', 'cot(pi/2)', 'cot(3pi/2)'].map(text => last(text))).toEqual(Array(7).fill(0));
+    expect(['sin(1e-20)', 'sin(3.14159265358979)', 'cos(1.5707963)', 'cot(1.5707963)'].map(text => last(text) === 0)).toEqual([false, false, false, false]);
+  });
   it('is exact in degrees, and has no value at a pole in either unit', () => {
     const degrees = (text: string) => { const { result } = evaluateRows([{ id: 'a', text }], 'degrees')[0]!; return isValue(result) ? result.value : (result as { code: string }).code; };
     expect(degrees('sec(60)')).toBeCloseTo(2, 14);
@@ -95,7 +99,9 @@ describe('infinity (K3)', () => {
   it.each<[string, number]>([
     ['integral(1/x^2, 1, infinity)', 1], ['integral(x e^(-x), 0, inf)', 1], ['integral(e^(-x^2), -infinity, infinity)', Math.sqrt(Math.PI)], ['integral(1/(1 + x^2), -infinity, 0)', Math.PI / 2],
     ['integral(1/(1 + x^2), -infinity, infinity)', Math.PI], ['integral(e^(-t), infinity, 0)', -1], ['integral(1/(x^2 - 1), 2, infinity)', Math.log(3) / 2], ['integral(1/(sqrt(x)(1 + x)), 0, infinity)', Math.PI],
-    ['integral(e^(-(x - 100)^2/450)/(15sqrt(2pi)), -infinity, infinity)', 1], ['integral(ln(x)/x^2, 1, infinity)', 1]
+    ['integral(e^(-(x - 100)^2/450)/(15sqrt(2pi)), -infinity, infinity)', 1], ['integral(ln(x)/x^2, 1, infinity)', 1],
+    // Where a part of it is too large, or has no digits, the whole is next to nothing.
+    ['integral(x/e^x, 0, infinity)', 1], ['integral(1/(1 + e^x), 0, infinity)', Math.LN2], ['integral(x^3/(e^x - 1), 0, infinity)', Math.PI ** 4 / 15], ['integral(cos(x) e^(-x), 0, infinity)', 0.5], ['integral(1/(e^x + e^(-x)), -infinity, infinity)', Math.PI / 2]
   ])('%s is %d', (text, value) => { expect(Math.abs(last(text) as number / value - 1)).toBeLessThan(1e-11); });
   it('gives a function of its lower bound', () => { expect(last('g(x) = integral(e^(-t), x, infinity)', 'g(2)')).toBeCloseTo(Math.exp(-2), 11); });
   it.each([
@@ -105,6 +111,9 @@ describe('infinity (K3)', () => {
     'integral(e^(-x) + 10^(-9)/(1 + x), 0, infinity)', 'integral(1/(x - 2)^2, 0, infinity)', 'integral(sec(x)^2, 0, infinity)', 'integral(tan(x), 0, infinity)', 'integral(sin(1/x), 1, infinity)', 'integral(e^(-(x - 2000)^2), 0, infinity)',
     'integral(1/x^2, infinity, infinity)', 'infinity', '1/infinity', 'e^(-infinity)', 'atan(infinity)', 'infinity - infinity', 'integral(1/x^2, 1, 2infinity)', 'derivative(x, infinity)', 'sum(1/k^2, k, 1, infinity)', '-inf', 'abs(-infinity)'
   ])('%s has no value', text => { expect(typeof last(text)).toBe('string'); });
-  it('does not call a function undefined that is only too large far out', () => { expect(last('integral(x/e^x, 0, infinity)')).toBe('notConverged'); });
+  it('does not take a tail for nothing where the numbers end', () => {
+    expect(['e^x/e^(x + 1/x^2)', 'e^x e^(-x)', 'sin(x)/x', 'cos(x)/x^2', '1/(x ln(x)^2)'].map(f => last(`integral(${f}, 3, infinity)`))).toEqual(Array(5).fill('notConverged'));
+    expect(last('integral(1/(e^x - 1), 0, infinity)')).toBe('notConverged');
+  });
   it('is no name for a row', () => { expect([last('inf = 3'), last('a = infinity')]).toEqual(['syntax', 'unknownName']); });
 });

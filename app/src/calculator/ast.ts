@@ -1,4 +1,4 @@
-import { ENDLESS } from './functions';
+import { ENDLESS, reduce, type Rational } from './functions';
 import type { Span } from './types';
 
 /**
@@ -164,4 +164,46 @@ export function freeNames(node: Node, known: (name: string) => boolean, into: Se
     }
   }
   return into;
+}
+
+/** Whether `a op b` holds. `=` is exact equality of the two doubles. */
+export function compares(op: ComparisonOp, a: number, b: number): boolean {
+  switch (op) {
+    case '<': return a < b;
+    case '<=': return a <= b;
+    case '>': return a > b;
+    case '>=': return a >= b;
+    case '=': return a === b;
+  }
+}
+
+/** Whether every comparison of a chain holds, given the values of its operands in order (`1 < x <= 3` holds when both do). */
+export function chainHolds(condition: Comparison, values: readonly number[]): boolean {
+  return condition.ops.every((op, index) => compares(op, values[index]!, values[index + 1]!));
+}
+
+/**
+ * An exponent written as a ratio of integer literals, such as `1/3`, `-2/5` or `-(1/3)`, with any number of
+ * unary signs in front; null for anything else (a computed exponent has no exact ratio).
+ */
+export function literalRatio(node: Node, exact?: (node: NumberNode) => boolean): Rational | null {
+  if (node.type === 'unary') {
+    const inner = literalRatio(node.operand, exact);
+    return inner && node.op === '-' ? { numerator: -inner.numerator, denominator: inner.denominator } : inner;
+  }
+  const whole = literalInteger(node, exact);
+  if (whole !== null) return { numerator: whole, denominator: 1 };
+  if (node.type !== 'binary' || node.op !== '/') return null;
+  const numerator = literalInteger(node.left, exact);
+  const denominator = literalInteger(node.right, exact);
+  return numerator === null || denominator === null || denominator === 0 ? null : reduce(numerator, denominator);
+}
+
+function literalInteger(node: Node, exact?: (node: NumberNode) => boolean): number | null {
+  if (node.type === 'number') return Number.isInteger(node.value) && (exact?.(node) ?? true) ? node.value : null;
+  if (node.type === 'unary' && node.operand.type === 'number') {
+    const operand = literalInteger(node.operand, exact);
+    return operand === null || node.op === '+' ? operand : -operand;
+  }
+  return null;
 }

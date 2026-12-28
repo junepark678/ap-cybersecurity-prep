@@ -72,7 +72,7 @@ describe('a curve that takes long', () => {
   }, 60_000);
 
   it('grows to its end, comes after the short ones, and takes its place among them', () => {
-    const rows = texts('integral(sin(cos(t)), 0, x)', 'x^2', "f(x) = integral(e^(sin(t)), 0, x)", "f''(x)");
+    const rows = texts('integral(sin(cos(t)), 0, x)', 'x^2', "f(x) = integral(e^(sin(t)), 0, x)", 'integral(e^(sin(x t)), 0, 3, t)');
     const heard: { id: string; growing: boolean; end: number }[] = [];
     const entries = finish(plotJob(rows, spec(), entry => {
       heard.push({ id: entry.id.split('-')[1]!, growing: entry.curve?.growing ?? false, end: back(back(entry.curve?.segments), 2) ?? NaN });

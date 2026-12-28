@@ -51,3 +51,22 @@ test('infinity is a sign, and an integral up to it has a value only where it has
   await expect(result(page, 2)).toHaveCount(0);
   await expect(chips(page)).toHaveCount(0);
 });
+
+test('an arc length written with the derivative has its value, and a slope beside its zero the digits that are known', async ({ page, appUrl }) => {
+  await type(page, appUrl, 'f(x)=x^3-3x', "f'(1.000001)");
+  await page.keyboard.type('int0');
+  await page.keyboard.press('Tab');
+  await page.keyboard.type('1');
+  await page.keyboard.press('Tab');
+  await page.keyboard.type("sqrt(1+f'(x)^2)");
+  await page.keyboard.press('Enter');
+  await expect(result(page, 2)).toContainText('0.000006000003');
+  await expect(result(page, 3)).toContainText('2.296011208');
+});
+
+test('log10( is the logarithm to the base 10', async ({ page, appUrl }) => {
+  await type(page, appUrl, 'log10(100)', 'cot(pi/2)');
+  await expect(result(page, 1)).toContainText('2');
+  await expect(line(page, 1).locator('msub > :nth-child(2)')).toHaveText('10');
+  await expect(result(page, 2)).toContainText('0');
+});

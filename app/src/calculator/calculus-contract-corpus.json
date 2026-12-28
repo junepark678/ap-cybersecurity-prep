@@ -97,13 +97,20 @@
    "astra-428#06",
    "fable-428#D19"
   ],
-  "outcome": "failure",
+  "outcome": "value-or-failure",
+  "oracle": "cos-one",
+  "expected": "0.540302305868139717400936607443",
+  "tolerance": {
+   "kind": "relative",
+   "value": "1e-8"
+  },
   "codes": [
    "notConverged"
   ],
+  "ruling": "K12",
   "gate": true,
   "class": "offset hides the function",
-  "derivation": "ulp(1e15) = 0.125 hides sin(x)"
+  "derivation": "ulp(1e15) = 0.125 hides sin(x) from samples; the rules for slopes do not see the offset (#720)"
  },
  {
   "id": "cc07",
@@ -1048,13 +1055,17 @@
   "sources": [
    "astra-428#59"
   ],
-  "outcome": "failure",
-  "codes": [
-   "notConverged"
-  ],
+  "outcome": "zero",
+  "oracle": "zero",
+  "expected": "0",
+  "tolerance": {
+   "kind": "exact",
+   "value": "0"
+  },
+  "ruling": "K13",
   "gate": true,
-  "class": "nested failure survives",
-  "derivation": "nested derivative at the corner fails with notConverged"
+  "class": "corner of a nested derivative",
+  "derivation": "-1 on (-1,0) and 1 on (0,1); one place without a slope has no measure (#720)"
  },
  {
   "id": "cc62",

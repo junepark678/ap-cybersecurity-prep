@@ -185,6 +185,7 @@ export class RecomputeJob {
     const cached = this.previous?.rows;
     const ctx: EvalContext = {
       angle,
+      shown: true,
       budget: { remaining: LIMITS.maxSteps },
       nesting: { depth: 0 },
       bindingFor: name => {
