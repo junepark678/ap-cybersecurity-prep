@@ -397,6 +397,7 @@ test('checking an answer puts the paper and calculator away and leaves the expla
   await expect(page.locator('.PaperDesk')).toBeVisible();
   const choice = page.locator('.PhoneChoice').first();
   await choice.click();
+  await page.clock.runFor(SETTLED);
   await choice.locator('.PhoneChoice__check').click();
   await expect(page.locator('.PaperDesk, .Paper')).toHaveCount(0);
   await expect(page.locator('.PhoneDoc__explanation')).toBeVisible();

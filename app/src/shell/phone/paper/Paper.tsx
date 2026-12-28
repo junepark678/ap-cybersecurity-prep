@@ -227,9 +227,9 @@ export function Paper({ program, stem, asked, lines, onLines, calculator, calcul
         return setAll(now => now[now.length - 1].length ? [...now, []] : now);
       // An empty line gives way to the one above it.
       case 'back':
-        if (repeated && !live.length) return;
         if (unwritten.current?.back()) return undefined;
         return setAll(now => {
+          if (repeated && !now[now.length - 1]!.length) return now;
           const cut = back(now[now.length - 1]);
           if (cut) return [...now.slice(0, -1), cut];
           if (repeated && now.length > 1) return [...now.slice(0, -1), []];
