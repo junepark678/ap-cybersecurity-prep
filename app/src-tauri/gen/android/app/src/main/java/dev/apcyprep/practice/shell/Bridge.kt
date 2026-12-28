@@ -18,6 +18,10 @@ import kotlinx.serialization.json.int
 import kotlinx.serialization.json.jsonObject
 import kotlinx.serialization.json.jsonPrimitive
 
+/** The first excluded pixel keeps the whole key row inside the 200 dp band ending at the keys' bottom. */
+internal fun gestureExclusionTop(rowTop: Int, keysBottom: Int, band: Int, viewHeight: Int): Int =
+  maxOf(rowTop, keysBottom - band).coerceIn(0, viewHeight)
+
 /**
  * What the engine last said, part by part. Each is Compose state: a page that reads one is drawn again when it changes,
  * and only then. Null: the engine has not sent it, or took it away.
@@ -95,8 +99,8 @@ class Bridge(private val onSignal: (Signal) -> Unit, private val onParts: (Parts
       if (Build.VERSION.SDK_INT < Build.VERSION_CODES.Q) return@post
       val scale = target.scale
       val fromBottom = (200 * target.resources.displayMetrics.density).toInt()
-      val upper = (top * scale).toInt().coerceAtLeast(target.height - fromBottom).coerceIn(0, target.height)
-      val lower = (bottom * scale).toInt().coerceIn(upper, target.height)
+      val lower = (bottom * scale).toInt().coerceIn(0, target.height)
+      val upper = gestureExclusionTop((top * scale).toInt(), lower, fromBottom, target.height).coerceAtMost(lower)
       val edge = (200 * target.resources.displayMetrics.density).toInt().coerceAtMost(target.width / 2)
       target.systemGestureExclusionRects = if (lower > upper && edge > 0) listOf(
         Rect(0, upper, edge, lower), Rect(target.width - edge, upper, target.width, lower),
