@@ -432,3 +432,75 @@ test('Back ends the writing with a finger first, and then the paper', async ({ p
   await layers(page, 0);
   await expect(page.locator('.Paper')).toHaveCount(0);
 });
+
+test('a finger beside a key is on it: in the gaps around it and in the margins, on all three boards', async ({ page, appUrl }) => {
+  /** A finger down and up at a place, or flicked from it, or rested there. */
+  const touchAt = async (x: number, y: number, [dx, dy]: readonly [number, number] = [0, 0], rests = 0) => {
+    await page.mouse.move(x, y);
+    await page.mouse.down();
+    if (rests) await page.clock.runFor(rests);
+    if (dx || dy) await page.mouse.move(x + dx, y + dy, { steps: 3 });
+    await page.mouse.up();
+  };
+  const place = async (board: string, id: string) => (await page.locator(`${board} [data-key="${id}"]`).boundingBox())!;
+  const around = async (board: string, id: string) => {
+    const { x, y, width, height } = await place(board, id);
+    for (const [px, py] of [[x + width / 2, y - 2], [x + width / 2, y + height + 2], [x - 2, y + height / 2], [x + width + 2, y + height / 2]]) await touchAt(px, py);
+  };
+  const wide = page.viewportSize()!.width;
+  const middle = async (board: string, id: string) => { const { y, height } = await place(board, id); return y + height / 2; };
+
+  await drill(page, appUrl, SAT);
+  await openPaper(page);
+  const paper = '.PaperKeys';
+  await around(paper, '5');
+  await touchAt(1, await middle(paper, 'x'));
+  await touchAt(1, await middle(paper, 'x'), [4, -30]);
+  await touchAt(wide - 1, await middle(paper, 'back'));
+  await touchAt(wide - 1, await middle(paper, 'enter'));
+  // What a key holds shows for a finger beside it as well.
+  await touchAt(1, await middle(paper, 'x'), [0, 0], 500);
+  await expect(more(page)).toBeVisible();
+  await touchAt(1, await middle(paper, 'x'), [0, 0], 500);
+  await expect(more(page)).toHaveCount(0);
+  expect(await kept(page)).toEqual(['5 5 5 5 x', '']);
+  // Delete held from the margin takes one after the other.
+  await type(page, '1 2 3');
+  await touchAt(wide - 1, await middle(paper, 'back'), [0, 0], 1200);
+  expect((await kept(page))[1] ?? '').toBe('');
+  // The strip of the system under the board is the system's: a swipe home writes nothing.
+  const zero = await place(paper, '0');
+  await touchAt(zero.x + zero.width / 2, zero.y + zero.height + 10);
+  expect((await kept(page))[1] ?? '').toBe('');
+
+  // While a finger writes there are places without a key: nothing is taken there, and beside a key it is.
+  await tap(page, '7');
+  await tap(page, 'ink');
+  const back = await place(paper, 'back');
+  await touchAt(back.x - 60, back.y + back.height / 2);
+  expect((await kept(page))[1]).toBe('7');
+  await touchAt(back.x - 1, back.y + back.height / 2);
+  expect((await kept(page))[1] ?? '').toBe('');
+  await tap(page, 'ink');
+
+  await page.locator('.Paper__tool').click();
+  await expect(page.locator('.PaperCalc')).toBeVisible();
+  await page.waitForTimeout(320);
+  const calculator = '.CalcKeys', written = page.locator('.PaperCalc__row--here .PaperCalc__field');
+  await around(calculator, '5');
+  await expect(written).toContainText('5555');
+  await touchAt(1, await middle(calculator, 'x'), [4, -30]);
+  await expect(written).toContainText(/5555.*2/);
+  await touchAt(wide - 1, await middle(calculator, 'enter'));
+  await expect(page.locator('.PaperCalc__row')).toHaveCount(2);
+
+  await drill(page, appUrl, 'sat-m-a-01');
+  const answer = page.locator('.PhoneEntry__field');
+  await answer.click();
+  await expect(page.locator('.PhonePad')).toBeVisible();
+  await page.waitForTimeout(320);
+  await around('.PhonePad', '5');
+  await touchAt(1, await middle('.PhonePad', '4'));
+  await touchAt(wide - 1, await middle('.PhonePad', 'minus'));
+  await expect(answer).toHaveValue('55554-');
+});

@@ -602,6 +602,8 @@ the native bar: `app/src/shell/phone/paper/` and `Question.tsx`.
   question writes into the calculator while it is there, and is dim where the calculator cannot read it.
 - **Keys** (`Keys.tsx`) are one component for the paper, the calculator and the keys of a number answer. A key with
   no flick is taken when the finger touches it, one with flicks when it leaves or when the next finger comes down.
+  A finger that comes down in a gap or a margin of the board is on the nearest key, up to 14 px away; a place without
+  a key stays empty, and so does the system's strip under the board.
   Each key sends the signal `haptic` with `key`, which the phone plays as the keyboard's tick
   (`HapticFeedbackConstants.KEYBOARD_TAP`: silent where the system's touch feedback is off). The click that a
   finger's touch ends in is stopped: a key is taken before it, and what the key put away (the number keys at Check)

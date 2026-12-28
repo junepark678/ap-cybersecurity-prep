@@ -32,6 +32,8 @@ export interface Key<Act> extends Partial<Record<Way, Flick<Act>>> {
 /** How far a finger moves before it is a flick, how long it rests before the signs around the key show, and how long before what the key holds does: a slow tap is still a tap. */
 const FLICK_PX = 14, SIGNS_MS = 350, HOLD_MS = 450;
 const REPEAT_MS = 420, EVERY_MS = 70;
+/** A finger that comes down on the board beside a key is on the nearest one, up to so far. */
+const BESIDE_PX = 14;
 const WAYS: readonly Way[] = ['up', 'left', 'right', 'down'];
 
 interface Press<Act> { pointer: number; key: Key<Act>; box: HTMLElement; x: number; y: number; way: Way | null; taken: boolean; /** It was held until it opened more of its kind: lifted where it is, it writes nothing. */ held: boolean; timer: ReturnType<typeof setTimeout> | undefined }
@@ -86,6 +88,19 @@ function noClickAfter(event: PointerEvent): void {
     click.stopPropagation();
     click.preventDefault();
   }, true);
+}
+
+/** The key that a touch at a place of the board is on. A place without a key is nobody's, and so is the strip of the system under the board. */
+function keyAt(board: HTMLElement, x: number, y: number): HTMLElement | null {
+  const inset = parseFloat(getComputedStyle(board).getPropertyValue('--phone-inset-bottom')) || 0;
+  if (y > board.getBoundingClientRect().bottom - inset) return null;
+  let nearest: HTMLElement | null = null, least = BESIDE_PX;
+  for (const place of board.querySelectorAll<HTMLElement>('[data-key], [data-gap]')) {
+    const box = place.getBoundingClientRect();
+    const far = Math.hypot(Math.max(box.left - x, 0, x - box.right), Math.max(box.top - y, 0, y - box.bottom));
+    if (far < least) { least = far; nearest = place; }
+  }
+  return nearest?.dataset.key ? nearest : null;
 }
 
 const face = (shown: string | { icon: IconName }): ComponentChildren => typeof shown === 'string' ? shown : <Icon icon={shown.icon} />;
@@ -154,7 +169,7 @@ export function Keys<Act>({ keys, columns, label, class: look = '', onAct, onTic
   useEffect(() => () => { for (const press of down.current.values()) clearTimeout(press.timer); }, []);
 
   function onPointerDown(event: PointerEvent) {
-    const box = (event.target as Element).closest<HTMLElement>('[data-key]');
+    const box = (event.target as Element).closest<HTMLElement>('[data-key]') ?? keyAt(root.current!, event.clientX, event.clientY);
     const key = box && list.current.find(({ id }) => id === box.dataset.key);
     if (!box || !key) return;
     // The page keeps what has the keyboard's place, and no mouse event follows.
@@ -220,7 +235,7 @@ export function Keys<Act>({ keys, columns, label, class: look = '', onAct, onTic
     onPointerCancel={event => leave(event.pointerId)} onLostPointerCapture={event => leave(event.pointerId)}
     onClick={onClick} onContextMenu={event => event.preventDefault()}>
     {keys.map(key => {
-      if (key.gap) return <span key={key.id} style={{ gridColumn: `span ${key.span ?? 1}` }} />;
+      if (key.gap) return <span key={key.id} data-gap="" style={{ gridColumn: `span ${key.span ?? 1}` }} />;
       const shown = pop?.id === key.id ? pop.way : null;
       return <div key={key.id} class={`PhoneKey${key.tone ? ` PhoneKey--${key.tone}` : ''}${key.small ? ' PhoneKey--word' : ''}${key.idle ? ' PhoneKey--idle' : ''}${key.up && !key.down ? ' PhoneKey--low' : ''}`} data-key={key.id}
         style={key.span ? { gridColumn: `span ${key.span}` } : undefined}>
