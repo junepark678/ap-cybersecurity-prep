@@ -12,8 +12,17 @@ function split(text: string, names: Names): Piece[] {
   for (let start = 0; start < text.length;) {
     PIECE.lastIndex = start;
     const match = PIECE.exec(text)!;
+    if (match[3] === 'log10' && text[start + 5] === '(') {
+      // As other tools write a logarithm to the base 10.
+      const [low, end] = [start + 3, start + 5];
+      list.push({ kind: 'name', text: 'log', start, end: low, apart }, { kind: 'sign', text: '_', start: low, end: low, apart: false }, { kind: 'number', text: '10', start: low, end, apart: false });
+      apart = false;
+      start = end;
+      continue;
+    }
     const base = match[3]?.[0] === '_' && list[list.length - 1]?.text === 'log' && !apart;
-    const name = match[3] && !base ? match[3].slice(0, nameLength(match[3], names)) : '';
+    const cube = match[3] === CUBE_ROOT && text[start + CUBE_ROOT.length] === '(' && !names.has(CUBE_ROOT);
+    const name = cube ? CUBE_ROOT : match[3] && !base ? match[3].slice(0, nameLength(match[3], names)) : '';
     const piece = base ? '_' : name && !isFunction(name) ? name + PRIMES.exec(text.slice(start + name.length))![0] : name || match[0];
     const end = start + piece.length;
     if (match[1]) apart = true;
@@ -28,6 +37,8 @@ function split(text: string, names: Names): Piece[] {
 
 const SIGNS: Readonly<Record<string, string>> = { '<=': '≤', '>=': '≥' };
 const PRIMES = /^'*/;
+/** Not a name of the engine's: it is drawn as a root with a 3. */
+const CUBE_ROOT = 'cbrt';
 const ENDS = ['+', '-', '*', '=', '<', '>', '<=', '>=', ',', ':', ')', '}'];
 
 /**
@@ -56,6 +67,11 @@ export function read(text: string, names: Names = NO_NAMES, byHand = false): { r
       const first = pieces[at];
       const base = first?.kind === 'number' || first?.kind === 'name' || next('(') ? bare(one(), here()) : slot([], here());
       return [mark(word('log'), piece.start, piece.end), mark(box('sub', [base]), start, pieces[at - 1]!.end), ...argument()];
+    }
+    if (piece.text === CUBE_ROOT) {
+      const inside = one()[0] as Box;
+      const three = mark(chars('3').map(atom => mark(atom, piece.start, piece.end)), piece.start, piece.end);
+      return [mark(box('root', [three, inside.slots[0]!]), piece.start, pieces[at - 1]!.end)];
     }
     const low = piece.text.indexOf('_');
     if (low > 0) {

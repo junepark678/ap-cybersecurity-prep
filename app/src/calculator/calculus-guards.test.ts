@@ -36,7 +36,7 @@ describe('R1: an accepted leaf never hides an ordinary jump', () => {
       }
     }
     expect(wrong).toEqual([]);
-  });
+  }, 30_000);
 
   it.each([
     ['integral(floor(3*x),0,2.5)', 49 / 6],

@@ -1191,7 +1191,7 @@ test.describe('the second look (#720)', () => {
     const rows = ['f(x)=x^3-3x', 'derivative(f(x), x)', "y=f'(x)", "y=f''(x)"];
     await openLab(page, appUrl, lab(rows, '&chosen=4&size=720x420'));
     await expect(canvas(page)).toHaveAttribute('data-notes', '');
-    await says(page, 0, 0, "Root of y=f''(x): (0, 0)");
+    await says(page, 0, 0, "Intersection of f(x) and y=f''(x): (0, 0)");
     await shot('n3-cubic-second', page.locator('.GraphSurface'));
     await openLab(page, appUrl, lab(rows, '&chosen=3&size=720x420'));
     await expect(canvas(page)).toHaveAttribute('data-notes', '');

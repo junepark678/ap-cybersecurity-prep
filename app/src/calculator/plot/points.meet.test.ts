@@ -424,8 +424,7 @@ describe('functions that take long are searched on their drawn values: a second 
     expectAt(result, 'minimum', 'r3', [[-Math.sqrt(3), -0.25], [Math.sqrt(3), -0.25]], 1e-4);
   });
 
-  it('the zeros of a second derivative are there in a narrow view too, where it does not settle for columns around them', () => {
-    // The function's own value does not settle within about 0.0035 of the zero, whatever the view.
+  it('the zeros of a second derivative are there in a narrow view too', () => {
     const r = Math.sqrt(2 / 3);
     for (const view of [{ xMin: -5, xMax: 5, yMin: -2.9, yMax: 2.9 }, { xMin: -1.5, xMax: 1.5, yMin: -1, yMax: 1 }, { xMin: 0.5, xMax: 1.5, yMin: -0.5, yMax: 0.5 }]) {
       const ln = run(['f(x)=ln(x^2+1)', "y=f'(x)", "y=f''(x)"], view, { chosen: 'r3' });
@@ -435,18 +434,15 @@ describe('functions that take long are searched on their drawn values: a second 
     }
   }, 30_000);
 
-  it('where the drawing leaves a gap around the zero, the zero is known to that gap and printed with as few digits', () => {
-    // A column wide: 0.8164966 is 0.8165 to a column of this view.
+  it('the zeros of a second derivative are known to the last digits in a very narrow view', () => {
     const near = run(['f(x)=x^4-4x^2+x', "y=f''(x)"], { xMin: 0.81, xMax: 0.82, yMin: -0.05, yMax: 0.05 }, { chosen: 'r2' });
     const [root] = of(near, 'root', 'r2');
     expect(Math.abs(root!.x - Math.sqrt(2 / 3))).toBeLessThanOrEqual(root!.xError);
-    expect(root!.xError).toBeLessThanOrEqual(0.01 / 720 + 1e-12);
-    expect(root!.xText).toBe('0.8165');
-    // Five columns wide.
+    expect(root!.xText).toBe('0.816496580928');
     const wide = run(['f(x)=ln(x^2+1)', "y=f''(x)"], { xMin: 0.7, xMax: 1.1, yMin: -0.1, yMax: 0.1 }, { chosen: 'r2' });
     const [one] = of(wide, 'root', 'r2');
     expect(Math.abs(one!.x - 1)).toBeLessThanOrEqual(one!.xError);
-    expect(one!.xError).toBeLessThanOrEqual(8 * 0.4 / 720);
+    expect(one!.xError).toBeLessThanOrEqual(1e-9);
     expect(one!.xText).toBe('1');
     // A pole and a jump through zero have none.
     expect(of(run(['f(x)=ln(abs(x))', "y=f'(x)"]), 'root', 'r2')).toEqual([]);
@@ -466,8 +462,8 @@ describe('functions that take long are searched on their drawn values: a second 
 
   it('a second derivative that is zero everywhere is not a chain of roots', () => {
     const result = run(['f(x)=3x+1', "y=f''(x)"]);
-    // Only where it crosses the y axis, as any level line has.
-    expect(result.points.filter(point => point.ids.includes('r2')).map(point => `${point.kinds.join('+')} (${point.xText}, ${point.yText})`)).toEqual(['intercept (0, 0)']);
+    // Only where it crosses the y axis, as any level line has, and where f is zero too.
+    expect(result.points.filter(point => point.ids.includes('r2')).map(point => `${point.kinds.join('+')} (${point.xText}, ${point.yText})`)).toEqual(['intersection (-0.333333333333, 0)', 'intercept (0, 0)']);
   });
 
   it('the derivative of an accumulation function has its zeros around the middle of the view first, and says when there are more', () => {

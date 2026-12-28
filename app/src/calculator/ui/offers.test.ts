@@ -51,3 +51,9 @@ describe('letters before a parenthesis that are no name (N2)', () => {
     expect(problemWords(results('1 + inf')[0] as Failure, '1 + inf', 'expression')).toContain('inf');
   });
 });
+
+it('says of a name that two rows define that it is there twice', () => {
+  for (const [text, kind] of [["f'(3)", 'expression'], ["y=f'(x)", 'relation']] as const) {
+    expect(problemWords(results(text, 'f(x)=x^2', 'f(x)=x^3')[0] as Failure, text, kind)).toBe('f is there twice');
+  }
+});

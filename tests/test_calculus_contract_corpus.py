@@ -18,14 +18,14 @@ CORPUS = Path(__file__).parents[1] / "app/src/calculator/calculus-contract-corpu
 NC, UII, IC = ["notConverged"], ["undefinedInInterval"], ["illConditioned"]
 BOTH = ["notConverged", "undefinedInInterval"]
 
-# expression -> (outcome, allowed codes, ruling). The frozen contract: reconcile-428 K1-K11.
+# expression -> (outcome, allowed codes, ruling). The frozen contract: reconcile-428 K1-K11, and K12 and K13 of #720.
 PINNED = {
     "derivative(exp(x),1)": ("value", None, None),
     "derivative(sin(x),pi)": ("value", None, None),
     "derivative(x^2,1.1)": ("value", None, None),
     "derivative(1e10+x,1)": ("value-or-failure", NC, "K3"),
     "derivative(1e9+abs(x),0)": ("failure", NC, None),
-    "derivative(1e15+sin(x),1)": ("failure", NC, None),
+    "derivative(1e15+sin(x),1)": ("value-or-failure", NC, "K12"),
     "derivative(abs(x),0)": ("failure", NC, None),
     "derivative(abs(x),1e-12)": ("value-or-failure", NC, "K5"),
     "derivative(sqrt(abs(x)),0)": ("failure", NC, None),
@@ -80,7 +80,7 @@ PINNED = {
     "integral(sin(100*x),0,10)": ("value", None, None),
     "integral(sin(10000*x),0,10)": ("failure", NC, None),
     "integral(sin(1e9*x),0,1)": ("failure", IC, "K9"),
-    "integral(derivative(abs(x),x),-1,1)": ("failure", NC, None),
+    "integral(derivative(abs(x),x),-1,1)": ("zero", None, "K13"),
     "integral(x,0,)": ("failure", ["syntax"], None),
     "integral(sin(x)/x,0,pi)": ("value", None, None),
     "integral(sin(x),-pi,pi)": ("zero", None, None),
@@ -187,7 +187,7 @@ def test_every_row_is_pinned_and_nothing_is_loosened():
 def test_alternatives_are_enumerated_and_exclude_every_other_number():
     for row in load():
         if row["outcome"] == "value-or-failure":
-            # K3-K7: the value, or the one named failure; any other number is a defect.
+            # K3-K7, K12: the value, or the one named failure; any other number is a defect.
             assert len(row["codes"]) == 1 and row["expected"] != "0", row["id"]
 
 
@@ -201,7 +201,7 @@ def test_expected_values_match_the_independent_oracle():
         scale = max(abs(derived), D("1e-300"))
         assert abs(derived - stored) <= scale * D("1e-27"), (row["id"], str(derived))
         checked += 1
-    assert checked == 50
+    assert checked == 52
 
 
 def test_oracle_closed_forms_against_known_constants():

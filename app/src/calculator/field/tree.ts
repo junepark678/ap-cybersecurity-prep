@@ -124,8 +124,12 @@ export function factorStart(row: Row): number {
 /** Which slot of an integral or a derivative its letter runs through. */
 const CALCULUS: Partial<Record<BoxKind, number>> = { integral: 2, derivative: 0 };
 
-/** Adds the names of values in a row that `names` does not have and nothing in the row binds, as the engine's `freeNames`. */
-function freeIn(row: Row, names: Names, into: Set<string> = new Set()): Set<string> {
+/**
+ * The names of values in a row that `names` does not have and nothing in the row binds, as the engine's `freeNames`, and
+ * `letter` even if it has a value. The x of `x'(t)` calls a function: it is no letter (#720).
+ */
+function freeIn(row: Row, names: Names, letter = ''): Set<string> {
+  const into = new Set<string>();
   const all = tokens(row, names);
   all.forEach((token, index) => {
     const atom = row[token.from]!;
@@ -134,13 +138,13 @@ function freeIn(row: Row, names: Names, into: Set<string> = new Set()): Set<stri
       const name = nameOf(row, token) + (last.t === 'sub' ? `_${nameOf(last.slots[0]!, { kind: 'name', from: 0, to: last.slots[0]!.length })}` : '');
       const next = all[index + 1];
       const calls = next && row[next.from]!.t === 'paren' && isCall(name, names);
-      if (!calls && !names.has(name) && !isReservedName(name.replace(/_.*/, ''))) into.add(name);
+      if (!calls && (name === letter || !names.has(name)) && !isReservedName(name.replace(/_.*/, ''))) into.add(name);
     } else if (isBox(atom)) {
       const own = letterOf(atom, names) ?? (atom.t === 'sum' ? letters(atom.slots[0]!) : null);
       const inside = CALCULUS[atom.t] ?? 3;
       atom.slots.forEach((slot, at) => {
         if (atom.t === 'sum' && at === 0) return;
-        for (const name of freeIn(slot, names)) if (own === null || at !== inside || name !== own) into.add(name);
+        for (const name of freeIn(slot, names, letter)) if (own === null || at !== inside || name !== own) into.add(name);
       });
     }
   });
@@ -162,7 +166,7 @@ export function letterOf(atom: Box, names: Names): string | null {
 
 /** Whether the letter that was said stands in the expression. */
 export function stands({ t, slots }: Pick<Box, 't' | 'slots'>, letter: string, names: Names): boolean {
-  return freeIn(slots[CALCULUS[t]!]!, new Map([...names].filter(([name]) => name !== letter))).has(letter);
+  return freeIn(slots[CALCULUS[t]!]!, names, letter).has(letter);
 }
 
 /** The letter as the text has to say it, or '' where the engine finds the same one whatever the other rows define. */
