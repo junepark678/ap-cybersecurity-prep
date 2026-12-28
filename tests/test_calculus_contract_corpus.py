@@ -18,7 +18,8 @@ CORPUS = Path(__file__).parents[1] / "app/src/calculator/calculus-contract-corpu
 NC, UII, IC = ["notConverged"], ["undefinedInInterval"], ["illConditioned"]
 BOTH = ["notConverged", "undefinedInInterval"]
 
-# expression -> (outcome, allowed codes, ruling). The frozen contract: reconcile-428 K1-K11, and K12 and K13 of #720.
+# expression -> (outcome, allowed codes, ruling).
+# The frozen contract: reconcile-428 K1-K11, and K12 and K13 of #720.
 PINNED = {
     "derivative(exp(x),1)": ("value", None, None),
     "derivative(sin(x),pi)": ("value", None, None),

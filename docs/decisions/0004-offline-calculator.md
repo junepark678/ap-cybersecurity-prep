@@ -181,7 +181,7 @@ In the graph lab's counted-clock test, a redraw of `1/x`, `tan(x)` and `1/(x - 2
   - A relation meets a function f where h(x) = F(x, f(x)) is zero, and meets the x axis where F(x, 0) is zero.
   - A relation `x = g(y)` meets any other relation where F(g(y), y) is zero, searched along y.
   - h goes through the same sampler, root checks and rounding rules as f - g, so a pole or a jump is never a point.
-  - Two relations of which neither is `x = g(y)` (two circles) are not searched for where they meet, and the panel says so for that pair.
+  - Two relations of which neither is `x = g(y)` (two circles) meet where the other changes sign along the drawn border of one, closed in on with Newton's method (#720). A place where two such relations only touch is not found.
   - A point on a relation can be chosen and read like any other. Only a relation of form `y op f(x)` is traced.
 - Pinned cases.
   - `app/src/calculator/plot/relations-corpus.json` pins 16 views with points, inside and outside samples, notes and overlap outcomes, all derived by hand.
