@@ -8,6 +8,53 @@ import { asked, begun, drillOn, drilling, eachTest, index, OTHER, phone, rightOf
 eachTest();
 
 describe('an answer goes to the question it was given to', () => {
+  it('a choice takes neither a tap nor a key after Back, and works again at once on return', async () => {
+    const app = await begun();
+    await vi.waitFor(() => expect(app.parts.document?.serial).toBe(2));
+    app.at('practice');
+    app.tap('.PhoneChoice');
+    app.root.querySelector('.PhoneChoice__answer')!.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', bubbles: true }));
+    await settle();
+    expect(app.up.view()).toMatchObject({ phase: 'question', text: '' });
+    expect(app.root.inert).toBe(true);
+    app.send({ type: 'start' });
+    const serial = app.at('question');
+    await vi.waitFor(() => expect(app.parts.document?.serial).toBe(serial));
+    app.tap('.PhoneChoice');
+    await settle();
+    expect(app.root.inert).toBe(false);
+    expect(app.up.view()).toMatchObject({ phase: 'question', text: app.root.querySelector<HTMLElement>('.PhoneChoice')!.dataset.option });
+  });
+
+  it('Check and the native pass action cannot record an answer from a departing question', async () => {
+    const app = await begun();
+    app.tap('.PhoneChoice');
+    await settle();
+    app.at('practice');
+    await settle(185);
+    app.tap('.PhoneChoice__check');
+    app.send({ type: 'pass' });
+    await settle();
+    expect(app.log('answer')).toHaveLength(0);
+  });
+
+  it('a departing sheet cannot start checks, and the question after it takes input', async () => {
+    const app = await begun();
+    app.at('skill', SKILL);
+    app.at('sheet', SKILL);
+    const checks = '.PhoneDoc__end .PhoneButton';
+    await vi.waitFor(() => expect(app.root.querySelector(checks)).toBeTruthy());
+    app.at('skill', SKILL);
+    app.tap(checks);
+    await settle();
+    expect(app.signals).not.toContainEqual({ type: 'open', page: 'question' });
+    const serial = app.at('question');
+    await vi.waitFor(() => expect(app.parts.document?.serial).toBe(serial));
+    app.tap('.PhoneChoice');
+    await settle();
+    expect(app.root.querySelector('.PhoneChoice--chosen')).toBeTruthy();
+  });
+
   it('drops a check on the question that is still on screen while the set of another skill begins', async () => {
     const app = await drilling();
     await vi.waitFor(() => { expect(app.root.querySelector('[data-option="a"]')).toBeTruthy(); });

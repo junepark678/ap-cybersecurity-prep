@@ -7,6 +7,7 @@ import android.os.Handler
 import android.os.Looper
 import android.os.SystemClock
 import android.view.HapticFeedbackConstants
+import android.view.MotionEvent
 import android.view.View
 import android.webkit.WebView
 import android.graphics.Bitmap
@@ -132,7 +133,10 @@ class Shell(private val context: Context, saved: Bundle?, private val onDrawn: (
   private var serials = 0
   val nav: Navigator = Navigator(saved?.getString(STACK)) { place, over ->
     // Before the engine draws the document of the new place into the one web view.
-    if (serials > 0 && place.document) picture(place)
+    if (serials > 0) {
+      web?.let(::cancelTouch)
+      if (place.document) picture(place)
+    }
     serials += 1
     bridge.send(Intent.At(place.page, place.skill, serials, place.trap, over))
     serials
@@ -289,8 +293,33 @@ class Shell(private val context: Context, saved: Bundle?, private val onDrawn: (
     nav.open(if (place == Place.Onboarding) listOf(place) else listOfNotNull(Place.Practice, place))
   }
 
+  internal val documentActive: Boolean get() = nav.documentActive(parts.document?.serial) && topOf(nav.top) >= 0
+  private var down: Long? = null
+
+  /** End a contact already in the web view before another page can inherit its release. */
+  internal fun cancelTouch(view: WebView) {
+    val start = down ?: return
+    val cancel = MotionEvent.obtain(start, SystemClock.uptimeMillis(), MotionEvent.ACTION_CANCEL, 0f, 0f, 0)
+    try {
+      view.dispatchTouchEvent(cancel)
+    } finally {
+      down = null
+      cancel.recycle()
+    }
+  }
+
   fun attach(webView: WebView, look: Look) {
     bridge.attach(webView)
+    // Check at dispatch too: the stack can change before Compose next updates the view.
+    webView.setOnTouchListener { _, event ->
+      val action = event.actionMasked
+      if (action == MotionEvent.ACTION_DOWN) down = event.downTime.takeIf { documentActive }
+      val accept = down != null && (action == MotionEvent.ACTION_CANCEL || documentActive)
+      if (action == MotionEvent.ACTION_CANCEL || (accept && action == MotionEvent.ACTION_UP)) down = null
+      !accept
+    }
+    webView.setOnKeyListener { _, _, _ -> !documentActive }
+    webView.setOnGenericMotionListener { _, _ -> !documentActive }
     // The colour under the page before the page has any, so that nothing flashes white in the dark.
     webView.setBackgroundColor(look.scheme.surface.toArgb())
     webView.isVerticalScrollBarEnabled = true
@@ -544,7 +573,7 @@ fun PhoneApp(shell: Shell, dark: Boolean, page: @Composable (Place) -> Unit) {
       if (web != null) {
         val ime = WindowInsets.ime.getBottom(density)
         val begins = shell.topOf(owner)
-        val active = owner == nav.top && begins >= 0 && to == null
+        val active = shell.documentActive
         // A snackbar has the bottom of the window to itself while it is there. What the document holds can grow or be
         // scrolled meanwhile, so it is measured again and again.
         LaunchedEffect(told, active, ime, below) {
@@ -585,6 +614,7 @@ fun PhoneApp(shell: Shell, dark: Boolean, page: @Composable (Place) -> Unit) {
                 }
               },
             update = { view ->
+              if (!active) shell.cancelTouch(view)
               view.importantForAccessibility = if (active) View.IMPORTANT_FOR_ACCESSIBILITY_YES else View.IMPORTANT_FOR_ACCESSIBILITY_NO_HIDE_DESCENDANTS
               (view.parent as? View)?.importantForAccessibility = view.importantForAccessibility
             },

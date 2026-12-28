@@ -406,7 +406,9 @@ export function mountPhone(element: HTMLElement, shell: PhoneShell, open: () => 
     // Start found nothing to ask: the page it led to goes away without the question that was there before.
     if (!known || !sets || (blank && at.page === 'question')) return render(null, element);
     if (items?.of !== known.index) items = { of: known.index, items: createItems(known.index, backend!.pack) };
-    const { pack, log, clock: time } = backend!, onRead = ({ skill, rev }: { skill: string; rev: number }, ms: number) => log.append({ type: 'sheet', skill, rev, ms });
+    const { pack, log, clock: time } = backend!, page = at;
+    const onRead = ({ skill, rev }: { skill: string; rev: number }, ms: number) => page === at && !element.inert
+      ? log.append({ type: 'sheet', skill, rev, ms }) : Promise.reject(new Error('Sheet closed'));
     const sheet = at.page === 'sheet' ? at : null;
     if (sheet?.skill) return render(<SheetDocument key={sheet.serial} skill={sheet.skill} trap={sheet.trap ?? null} inSet={!!sheet.over} index={known.index} pack={pack} memory={memory} clock={time}
       checks={(of, asOf) => checksNow(of, known.state, known.index, asOf, resumable)} onChecks={of => beginOwn((now, engine) => quickChecks(now, engine, of, time), true)} onRead={onRead}
@@ -737,12 +739,23 @@ export function mountPhone(element: HTMLElement, shell: PhoneShell, open: () => 
     }
   }
 
+  // Stop queued events too. Keep the active document free of blocking touch listeners while it scrolls.
+  function refuse(event: Event) {
+    event.preventDefault();
+    event.stopImmediatePropagation();
+  }
+
   function arrive(to: At) {
     const from = at;
     at = to;
+    element.inert = !hasDocument(to.page);
+    for (const type of ['click', 'keydown', 'keyup', 'input', 'submit', 'pointerdown', 'pointerup', 'touchstart', 'touchend']) {
+      if (element.inert) element.addEventListener(type, refuse, true);
+      else element.removeEventListener(type, refuse, true);
+    }
     awake();
     if (to.page !== 'question') blank = false;
-    if (hasDocument(to.page)) {
+    if (!element.inert) {
       if (leaving) clearTimeout(leaving);
       leaving = null;
     } else if (hasDocument(from.page)) {
@@ -774,6 +787,7 @@ export function mountPhone(element: HTMLElement, shell: PhoneShell, open: () => 
     }
     const known = learner();
     if (!known || settings?.act(intent, known)) return;
+    if (at.page !== 'question' && (intent.type === 'pass' || intent.type === 'back' || intent.type === 'flag')) return;
     switch (intent.type) {
       case 'start': return onceMore(known) || void start();
       case 'start-in': {
