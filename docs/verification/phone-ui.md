@@ -1,8 +1,18 @@
 # Acceptance of the phone app
 
+## Page changes and icon, 29974515 (#724, #725)
+
+The delivered phone build is **29974210**. I installed signed x86_64 build **29974515** from `eb565015e` over it on an Android 17 emulator. The two saved answers, the open question, the selected choice, two lines of scratch paper and two calculator rows came back. Both new APKs have the same signing certificate and permissions as before.
+
+I checked the frames of all six tab changes and quick taps in light and dark. The bar stayed still and no question showed through. The first question, sheets, skills, Settings, the result and the widget also passed. Tapping where Check had been just after swiping back added no answers in ten tries. After a cancelled swipe, the arrow and a tap on another tab each worked ten times out of ten.
+
+The Reading shortcut still showed the last question briefly. I answered a Math question, went back to Practice, went Home and tapped Reading on the icon. The old answer appeared under the Reading title. I saw the old question again after Calculus. On one of two dark cold starts, the area below the title flashed white for about a quarter of a second.
+
+The new icon was clear under round and square masks in light and dark, in the app list, in Recents and on the splash screen. I also checked the shortcuts and the daily reminder in the status bar and notification. This launcher offered no wallpaper-themed icons. I did not slow the engine, measure dropped frames or run the arm64 build.
+
 ## Calculator and scratch paper, 29974210 (#718, #721)
 
-The delivered phone build is **29974210** from `7cea8cfea`. It keeps the entire result, including the power of ten and angle unit, in view at 100%, 115%, 130% and 200% text. The desktop stays at `1b40e4145`. The [calculator acceptance](calculator.md) lists the signed files, the checks on the results and the cold starts.
+Phone build 29974210 came from `7cea8cfea`. It keeps the entire result, including the power of ten and angle unit, in view at 100%, 115%, 130% and 200% text. The desktop at the time was `1b40e4145`. The [calculator acceptance](calculator.md) lists the signed files, the checks on the results and the cold starts.
 
 On the Android 17 emulator I installed the signed x86_64 build over 29973372 and then tested a separate update from 29974114. Both kept all 4,046 lines of the learner's record, the open question and the typed answer. The update from 29974114 also kept two lines on the paper and two calculator rows. I worked a SAT Math question and a Calculus BC question with both tools on 29974210. Both final answers were judged right.
 
