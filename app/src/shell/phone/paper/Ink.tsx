@@ -15,6 +15,8 @@ export const SHRINK = 0.24;
 const ANY_MS = 620, NEAR_MS = 1500;
 /** Close is this part of its size, and so many px at the least and at the most. */
 const NEAR_PART = 0.7, NEAR_PX = 44, NEAR_MOST_PX = 90;
+/** A dot gives no measure of the sign yet. Leave half a large division bar on either side of it. */
+const NEAR_DOT_PX = 64;
 const FLY_MS = 190;
 /** The units of ink on a line: so many to a px of the line being written. */
 export const UNITS = 10;
@@ -33,7 +35,8 @@ function around(strokes: Strokes): { left: number; right: number; top: number; b
 }
 /** Whether a stroke that begins at a point belongs to what was written a while ago. */
 export function near(strokes: Strokes, x: number, y: number): boolean {
-  const { left, right, top, bottom } = around(strokes), by = Math.min(NEAR_MOST_PX, Math.max(NEAR_PX, NEAR_PART * Math.max(right - left, bottom - top)));
+  const { left, right, top, bottom } = around(strokes), size = Math.max(right - left, bottom - top);
+  const by = size < DOT ? NEAR_DOT_PX : Math.min(NEAR_MOST_PX, Math.max(NEAR_PX, NEAR_PART * size));
   return x > left - by && x < right + by && y > top - by && y < bottom + by;
 }
 /** What was written, as it stands on the line: from its left edge, around its middle. */

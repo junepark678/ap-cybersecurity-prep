@@ -409,6 +409,15 @@ test('a slow second stroke belongs to the sign it is written over, one farther a
   await page.clock.runFor(2400);
   await page.waitForTimeout(250);
   expect(await kept(page)).toEqual(['✎ ✎ ✎']);
+  // A large division sign begun with its upper dot. The bar starts half its width to the left.
+  await stroke([160, 70], [160, 70]);
+  await page.clock.runFor(1500);
+  await stroke([100, 114], [220, 114]);
+  await page.clock.runFor(1500);
+  await stroke([160, 158], [160, 158]);
+  await page.clock.runFor(2400);
+  await page.waitForTimeout(250);
+  expect(await page.locator('.PaperLine--live .PaperInk').evaluateAll(all => all.map(one => one.childElementCount))).toEqual([2, 2, 2, 3]);
 });
 
 test('Back ends the writing with a finger first, and then the paper', async ({ page, appUrl }) => {
