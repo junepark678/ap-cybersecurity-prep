@@ -346,9 +346,14 @@ export function Calculator({ store, look = 'exam', dark = false, ownKeyboard = l
   useEffect(() => { if (writtenCurve) setChosen(writtenCurve); }, [writtenCurve]);
   const focusItem = (id: string, place: Parameters<MathFieldHandle['focus']>[0] = 'end') => { wanted.current = { id, place }; setCaret(id); };
 
-  useEffect(() => {
-    if (autoFocus && items[0]) fields.current.get(items[0].id)?.focus('end');
-    // Once, as it comes up.
+  useLayoutEffect(() => {
+    if (!autoFocus) return;
+    const id = store.ensureTrailingRow();
+    if (id) { focusItem(id); return; }
+    const last = items[items.length - 1];
+    if (last?.kind === 'table') list.current?.querySelector<HTMLInputElement>(`[data-table="${CSS.escape(last.id)}"] .WkTable__cell:last-of-type`)?.focus();
+    else if (last?.kind === 'row') fields.current.get(last.id)?.focus('end');
+    // The open-only trailing row is added without persistence or an undo step.
   }, []);
   // Whatever had the focus and went: the caret is in its row again, or in the first; with no row, the calculator has it.
   useFocusNet(root, () => {
