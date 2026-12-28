@@ -3,6 +3,7 @@
 // Android can still be drawing the question on its way out, even if the result is already known (#724).
 import { expect, it, vi } from 'vitest';
 import { begun, eachTest, index, packs, phone, SKILL, settle, time, type Phone } from './driver';
+import { droppedItem, droppedPack } from '../../testing/dropped-pack';
 import { lineWriter } from '../../testing/trainer-log';
 import type { SetController } from '../../trainer/set';
 
@@ -343,6 +344,39 @@ it.each(['alive', 'closed by the system'])('leaves a question whose set was over
   app.send({ type: 'start' });
   serial = app.at('question');
   await wait(() => app.parts.document?.serial === serial);
+  expect(app.root.inert).toBe(false);
+});
+
+it('waits under a closed sheet for a question of Next up whose pack is still being read', async () => {
+  const before = await begun(), { folder } = before.native;
+  before.at('practice');
+  folder.files.set('packs/mine.json', JSON.stringify(droppedPack('mine', Array.from({ length: 40 }, (_, n) => droppedItem('mine', n + 1, SKILL)))));
+  folder.setState('ready');
+  await before.backend.sync!.retry();
+  before.send({ type: 'practise', program: null, skills: [SKILL], now: true });
+  let serial = before.at('question');
+  await wait(() => before.parts.document?.serial === serial);
+  before.tap('[data-option="a"]');
+  await settle(80);
+  const left = before.up.view();
+  expect(left).toMatchObject({ phase: 'question', text: 'a', pick: { item: expect.stringMatching(/^x-/) } });
+  serial = before.at('sheet', SKILL);
+  await wait(() => before.parts.document?.serial === serial);
+  before.close();
+  const read = folder.read.bind(folder);
+  let arrived = () => {};
+  const late = new Promise<void>(done => { arrived = done; });
+  vi.spyOn(folder, 'read').mockImplementation(async (...asked) => {
+    if (asked[0] === 'packs/mine.json') await late;
+    return read(...asked);
+  });
+  const app = await phone(before.native, 'sheet', true, { skill: SKILL, over: true });
+  await wait(() => app.parts.document?.serial === 1);
+  serial = app.at('question');
+  arrived();
+  await wait(() => app.parts.document?.serial === serial && !!app.parts.question);
+  expect(app.up.view()).toMatchObject({ phase: 'question', text: 'a', pick: (left as Extract<typeof left, { phase: 'question' }>).pick });
+  expect(app.signals).not.toContainEqual({ type: 'leave' });
   expect(app.root.inert).toBe(false);
 });
 

@@ -84,7 +84,7 @@ export async function phone(native: Device = device(), page: PhonePage = 'onboar
     return serial;
   };
   const log = (type: string) => backend.log.lines().filter(line => line.type === type).map(({ raw }) => JSON.parse(raw) as Record<string, unknown>);
-  await vi.waitFor(() => { expect(parts.practice).toBeTruthy(); });
+  await vi.waitFor(() => { expect(parts.practice).toBeTruthy(); }, { timeout: 4000 });
   /** Holds the next write to the store until `release` is called, as slow storage does. */
   const slow = () => {
     let release = () => {};

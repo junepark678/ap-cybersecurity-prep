@@ -847,9 +847,10 @@ export function mountPhone(element: HTMLElement, shell: PhoneShell, open: () => 
     if (to.page !== from.page) settings?.arrive(to.page);
     clock();
     publish();
-    // The set of the question under the sheet was over meanwhile, as after a night, and nothing took its place.
+    // The set of the question under the sheet was over meanwhile, as after a night, and nothing took its place. Next up
+    // asks on by itself, and may still wait for a pack from the sync folder.
     const known = learner();
-    if (to.page === 'question' && from.page === 'sheet' && known && ready && !starting && !questionNow(known)) signal({ type: 'leave' });
+    if (to.page === 'question' && from.page === 'sheet' && known && ready && !nextOn() && !starting && !questionNow(known)) signal({ type: 'leave' });
   }
 
   function act(intent: Intent) {
