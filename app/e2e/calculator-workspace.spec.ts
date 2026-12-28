@@ -310,9 +310,7 @@ test.describe('calculator workspace', () => {
     await expect(part(page, 'menu')).toBeFocused();
     // From a cell of a table, the fit's menu gives the caret back to that cell.
     await part(page, 'add').click();
-    const tableChoice = page.getByRole('menuitem', { name: words.table, exact: true });
-    await expect(tableChoice).toBeVisible();
-    await tableChoice.click({ force: true });
+    await page.getByRole('menuitem', { name: words.table, exact: true }).click();
     await page.keyboard.type('5');
     const cell = page.locator('.WkTable__cell').first();
     await part(page, 'fit').click();
