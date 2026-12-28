@@ -312,6 +312,12 @@ class Navigator(saved: String?, private val tell: (place: Place, over: Boolean) 
     say(top)
   }
 
+  /** An outside start can change the question without changing the page. Ask for a new serial either way. */
+  internal fun startQuestion(start: () -> Unit) {
+    start()
+    open(if (top == Place.Question) stack.toList() else listOf(Place.Practice, Place.Question))
+  }
+
   /** Puts `places` in the place of the stack without a move, as when the app opens at a question. */
   fun open(places: List<Place>) {
     awaited = null

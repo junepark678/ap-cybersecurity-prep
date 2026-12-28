@@ -70,6 +70,36 @@ beforeEach(() => {
 });
 afterEach(() => { vi.unstubAllGlobals(); document.body.replaceChildren(); });
 
+it.each(['before', 'after'])('a shortcut %s the acknowledgement keeps the old answer out of its document', async when => {
+  const { parts, send, at, sets, asked, programOf } = await phone(0);
+  send({ type: 'start-in', program: 'sat-math' });
+  at('question');
+  await vi.waitFor(() => expect(parts.document?.serial).toBe(2));
+  await sets().check({ kind: 'choice', given: 'a', ok: true });
+  await settle();
+  const old = document.querySelector('.PhoneDoc__stem');
+  const frames: FrameRequestCallback[] = [];
+  vi.stubGlobal('requestAnimationFrame', (frame: FrameRequestCallback) => frames.push(frame));
+  at('question');
+  await settle();
+  const paint = () => frames.splice(0).forEach(frame => frame(0));
+  expect(frames.length).toBeGreaterThan(0);
+  if (when === 'after') {
+    paint();
+    await settle();
+    expect(parts.document?.serial).toBe(3);
+  }
+  send({ type: 'start-in', program: 'sat-rw' });
+  // A frame queued by the old question runs after Start, before the new question can be drawn.
+  paint();
+  await settle();
+  expect(parts.document).toBeNull();
+  expect(programOf((await asked()).pick.skill)).toBe('sat-rw');
+  expect(document.querySelector('.PhoneDoc__stem')).not.toBe(old);
+  paint();
+  await vi.waitFor(() => expect(parts.document?.serial).toBe(3));
+});
+
 it('prepares the next question without drawing it on the question leaving for Practice', async () => {
   const { parts, send, at, sets, asked } = await phone(0);
   at('question');

@@ -338,22 +338,25 @@ export function mountPhone(element: HTMLElement, shell: PhoneShell, open: () => 
     if (drawnFor === at.serial) parts.document = at.page === 'sheet' && at.skill
       ? { serial: at.serial, skill: at.skill, title: known.index.sheets.find(sheet => sheet.skill === at.skill)?.title ?? skillRef(known, at.skill).title }
       : { serial: at.serial, skill: null, title: null };
+    else if (at.page === 'question') parts.document = null;
     return parts;
   }
 
   /** Whether the document of the page is all there. A page without one has nothing to wait for. A set that is being begun is waited for. */
-  const settled = (): boolean => at.page === 'question' ? !!shown?.settled && !starting
+  const settled = (): boolean => at.page === 'question' ? ready && !!shown?.settled && !starting && !blank
     : at.page === 'sheet' ? readFor === at.serial : at.page === 'read' ? !!settings?.settled() : true;
 
   function flush() {
     queued = false;
     // Practice can prepare and publish the next question while the document and its serial stay together.
     if (!leaving) draw();
+    // A start can also arrive after the page request. Withdraw an earlier acknowledgement while it runs.
+    if (at.page === 'question' && starting) drawnFor = -1;
     if (!leaving && drawnFor !== at.serial && settled()) {
-      const { serial } = at;
+      const { serial } = at, frame = shown;
       // After the frame that holds it: the phone shows the web view at once.
       requestAnimationFrame(() => {
-        if (serial !== at.serial || drawnFor === serial) return;
+        if (serial !== at.serial || drawnFor === serial || !settled() || (at.page === 'question' && frame !== shown)) return;
         drawnFor = serial;
         publish();
       });

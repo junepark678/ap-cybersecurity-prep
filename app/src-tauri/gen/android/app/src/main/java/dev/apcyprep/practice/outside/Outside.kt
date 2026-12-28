@@ -47,7 +47,14 @@ sealed interface Entry {
 
   fun intent(context: Context): Intent = Intent(context, MainActivity::class.java).apply {
     action = when (this@Entry) { Start -> START; is Program -> PROGRAM; Skills -> SKILLS }
-    if (this@Entry is Program) putExtra(ID, id)
+    // Android can replay a picture of the last page on a repeated intent with no extras
+    // (ActivityRecord.allowTaskSnapshot). These taps name a destination even on a second Start.
+    // Keep reading the action, so older shortcuts and widgets still work.
+    when (this@Entry) {
+      Start -> putExtra("page", "question")
+      Skills -> putExtra("page", "skills")
+      is Program -> putExtra(ID, id)
+    }
   }
 
   fun pending(context: Context): PendingIntent = opening(context, intent(context))
