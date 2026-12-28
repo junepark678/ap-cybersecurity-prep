@@ -365,6 +365,21 @@ test('chips and old pieces take a short hold on pointer up, while a sideways chi
   expect((await kept(page)).slice(-1)[0]).not.toBe('');
 });
 
+test('a chip touch ignores its late click at 50, 300 and 600 ms', async ({ page, appUrl }) => {
+  await drill(page, appUrl, TOLERANT);
+  await openPaper(page);
+  const chip = page.locator('.PaperGiven__chip').first();
+  await expect(chip).toBeVisible();
+  for (const delay of [50, 300, 600]) {
+    const before = await kept(page);
+    await chip.dispatchEvent('pointerdown', { pointerId: 7, pointerType: 'touch', clientX: 10, clientY: 10 });
+    await chip.dispatchEvent('pointerup', { pointerId: 7, pointerType: 'touch', clientX: 10, clientY: 10 });
+    await page.clock.runFor(delay);
+    await chip.dispatchEvent('click', { detail: 1 });
+    expect(await kept(page), `late click after ${delay} ms`).toEqual(before);
+  }
+});
+
 test('held delete stops at its own line, and a new press reaches the line above', async ({ page, appUrl }) => {
   await drill(page, appUrl, CHOICES);
   await openPaper(page);

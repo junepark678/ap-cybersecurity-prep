@@ -2,7 +2,7 @@
 // one line between them. It lies over the question's page and is worked with one thumb. It writes down, and nothing
 // else: no line is ever computed, checked, completed or corrected, and nothing comes from the calculator by itself.
 import type { ComponentChildren } from 'preact';
-import { useLayoutEffect, useMemo, useRef, useState } from 'preact/hooks';
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'preact/hooks';
 import { Icon } from '../../../components';
 import { ATOM_ATTRIBUTE } from '../../../render/dom-contract';
 import { mathElement, speak } from '../../../render/math';
@@ -71,6 +71,13 @@ function Asked({ parts, zoom, able, onPut, onWhole, onPeek }: { parts: readonly 
   /** A finger that looked at the question meant no tap. */
   const looked = useRef(false);
   const pointerTook = useRef(false);
+  const clickTimer = useRef<number | undefined>(undefined);
+  const takePointerClick = () => {
+    pointerTook.current = true;
+    window.clearTimeout(clickTimer.current);
+    clickTimer.current = window.setTimeout(() => { pointerTook.current = false; }, 700);
+  };
+  useEffect(() => () => window.clearTimeout(clickTimer.current), []);
   const box = useRef<HTMLDivElement>(null);
   // A formula taller than the line is drawn smaller and whole: a cut one is never shown. Fitted again with the text size.
   useLayoutEffect(() => {
@@ -87,6 +94,7 @@ function Asked({ parts, zoom, able, onPut, onWhole, onPeek }: { parts: readonly 
       done();
       const held = { timer: setTimeout(() => { held.peeked = true; onPeek(true); }, PEEK_MS), x: event.clientX, peeked: false, far: false };
       hold.current = held;
+      window.clearTimeout(clickTimer.current);
       looked.current = pointerTook.current = false;
     }}
     onPointerMove={event => { const held = hold.current; if (!held) return; const by = Math.abs(event.clientX - held.x); if (by > 8) clearTimeout(held.timer); if (by > SLIP_PX) held.far = true; }}
@@ -94,10 +102,10 @@ function Asked({ parts, zoom, able, onPut, onWhole, onPeek }: { parts: readonly 
       const held = hold.current, peeked = done();
       looked.current = peeked;
       if (peeked) return;
-      if (held?.far) { event.preventDefault(); event.stopPropagation(); pointerTook.current = true; setTimeout(() => { pointerTook.current = false; }, 0); return; }
+      if (held?.far) { event.preventDefault(); event.stopPropagation(); takePointerClick(); return; }
       const chip = (event.target as Element).closest<HTMLElement>('[data-given]');
       const part = chip && parts[Number(chip.dataset.given)];
-      if (part) { event.preventDefault(); event.stopPropagation(); pointerTook.current = true; setTimeout(() => { pointerTook.current = false; }, 0); onPut(part); }
+      if (part) { event.preventDefault(); event.stopPropagation(); takePointerClick(); onPut(part); }
     }} onPointerCancel={() => { looked.current = done(); }}
     onContextMenu={event => event.preventDefault()}
     onClick={event => {
