@@ -130,9 +130,9 @@ export function mountPhone(element: HTMLElement, shell: PhoneShell, open: () => 
   /** The question whose answer, given in a set of its own, Next up has looked again after. */
   let looksAfter: string | null = null;
 
-  // Once the phone owns a question, background work may change what Start will open, but cannot
-  // give that visit another set or question. Only a step in its document may advance it.
-  let visit: { sets: SetController; set: string; key: string; part: QuestionPart; stepping: boolean } | null = null;
+  // Once the phone owns a question, background work may change what Start will open, but the page stays with the
+  // controller it was opened with, and shows what that one asks until it asks nothing more.
+  let visit: { sets: SetController; set: string; part: QuestionPart; stepping: boolean } | null = null;
   let finished = false;
   function release() {
     visit = null;
@@ -374,28 +374,21 @@ export function mountPhone(element: HTMLElement, shell: PhoneShell, open: () => 
   const settled = (): boolean => at.page === 'question' ? ready && !!shown?.settled && !starting && !blank && !finished
     : at.page === 'sheet' ? readFor === at.serial : at.page === 'read' ? !!settings?.settled() : true;
 
-  /** A question and its feedback have one key. Reading and the other stages of a session have their own. */
-  function identity(view: SetView) {
-    if (view.phase === 'idle' || view.phase === 'ended') return null;
-    const key = view.phase === 'question' || view.phase === 'checked' ? `${view.n} ${view.pick.item} ${view.pick.rev}`
-      : view.phase === 'reading' ? `read ${view.skill}` : view.phase;
-    return { set: view.plan.set, key };
-  }
+  /** The set that still has something to show. */
+  const openSet = (view: SetView): string | null => view.phase === 'idle' || view.phase === 'ended' ? null : view.plan.set;
 
   /** Keep both halves of the last frame, including while the end is being saved. A signal need not
    * lead to a move: the next page request or start releases the visit in either case. */
   function hold(): boolean {
     if (finished) return true;
     if (!visit) return false;
-    const now = identity(visit.sets.view());
-    if (now?.set === visit.set && now.key === visit.key) return false;
-    if (!visit.stepping) return true;
-    if (!now) {
+    const set = openSet(visit.sets.view());
+    if (!set) {
       if (asksNext()) signal({ type: 'leave' });
       return true;
     }
-    visit.set = now.set;
-    visit.key = now.key;
+    // Not only a step of the learner leads to another set: Next up asks in a new one when the app comes back after a night.
+    visit.set = set;
     return false;
   }
 
@@ -421,8 +414,8 @@ export function mountPhone(element: HTMLElement, shell: PhoneShell, open: () => 
     if (!held && at.page === 'question' && drawnFor === at.serial && parts.question) {
       if (visit) visit.part = parts.question;
       else {
-        const sets = running()!, now = identity(sets.view());
-        if (now) visit = { sets, ...now, part: parts.question, stepping: false };
+        const sets = running()!, set = openSet(sets.view());
+        if (set) visit = { sets, set, part: parts.question, stepping: false };
       }
     }
     for (const name of PARTS) {

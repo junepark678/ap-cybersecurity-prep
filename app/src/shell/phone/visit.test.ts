@@ -177,21 +177,55 @@ it.each(rows)('$way, Next up $on, $exit', async ({ way, on, exit }) => {
   expect(app.root.textContent).toBe(last);
 });
 
-it('keeps a taken-over question and title together until a new start on that page', async () => {
+it('follows its own set to another question, with the title, and never stands dead', async () => {
   const app = await begun();
   app.at('skill', SKILL);
   app.send({ type: 'drill', skill: SKILL });
   const serial = app.at('question');
   await wait(() => app.parts.document?.serial === serial);
-  const seen = watch(app, app.sets, serial);
   await app.sets.start({ mode: 'skill', minutes: 5, skills: ['cy-1-1'], program: null });
   await settle();
-  seen.same();
-  expect(app.root.inert).toBe(true);
-  seen.stop();
+  expect(app.root.inert).toBe(false);
+  watch(app, app.sets, serial).same();
+  expect(app.parts.question).toMatchObject({ skill: { id: 'cy-1-1' }, own: true });
   app.send({ type: 'start-in', program: 'sat-rw' });
-  await wait(() => app.parts.document?.serial === serial && !app.root.inert);
-  expect(app.parts.question?.own).toBe(false);
+  await wait(() => app.parts.question?.own === false && app.parts.document?.serial === serial);
+  expect(app.root.inert).toBe(false);
+});
+
+// The set of Next up is over after half a day out of sight, and it asks on in a new one.
+it.each([['a first question', 1, false], ['a first question with a choice', 1, true], ['a later question', 2, false],
+  ['a later question with a choice', 2, true], ['an answer', 1, null]] as const)('goes on after a night on %s', async (_, n, chosen) => {
+  const app = await begun();
+  app.at('practice');
+  app.send({ type: 'start' });
+  const serial = app.at('question');
+  await wait(() => app.parts.document?.serial === serial);
+  const check = async () => {
+    if (!app.root.querySelector('[data-option][aria-checked="true"]')) app.tap('[data-option]');
+    await settle();
+    app.tap('.PhoneChoice__check');
+    await wait(() => { const view = app.up.view(); return view.phase === 'checked' && view.saved === 'saved'; });
+    await settle();
+  };
+  if (n === 2 || chosen === null) await check();
+  if (n === 2) { app.tap(button); await settle(); }
+  if (chosen) { app.tap('[data-option]'); await settle(); }
+  const before = app.up.view(), answers = app.log('answer').length;
+  app.hide(true);
+  await settle();
+  time.now += 13 * 3_600_000;
+  app.hide(false);
+  await settle(60);
+  const view = app.up.view();
+  expect(view.phase).toBe('question');
+  if (before.phase === 'question' && view.phase === 'question') expect(view.pick.item).toBe(before.pick.item);
+  expect(app.root.inert).toBe(false);
+  watch(app, app.up, serial).same();
+  await check();
+  expect(app.log('answer')).toHaveLength(answers + 1);
+  app.tap(button);
+  await wait(() => app.up.view().phase !== 'checked');
 });
 
 it('holds a failed end for Try again, then frees it even if the phone ignores the result', async () => {

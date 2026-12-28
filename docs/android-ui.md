@@ -294,8 +294,10 @@ opaque surface, out of reach of a screen reader. The surface darkens with
 the page behind a Back gesture. A page that arrives after the 250 ms wait
 shows its bar and its own blank surface until the document is ready.
 Once a question is acknowledged, its document and the bar above it follow
-the same set, question and stage. Only a step in that document can advance
-them. An end, a departure or a placement result holds the last frame while
+the same controller until that has nothing more to ask: another question
+comes with a step in the document, or when the app is seen again after a
+night. What Next up prepares for Practice meanwhile does not touch them.
+An end, a departure or a placement result holds the last frame while
 Practice and the result can already show what comes next. The next `at` or
 start releases the visit even if the phone ignored the signal.
 When the destination has no document, the outgoing page keeps its live web
