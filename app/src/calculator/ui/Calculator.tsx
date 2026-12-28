@@ -509,7 +509,8 @@ export function Calculator({ store, look = 'exam', dark = false, ownKeyboard = l
     },
     onFraction(id) { store.toggleFraction(id); },
     onSlide(id, text) { store.edit(id, text); },
-    onSlideDone() { store.checkpoint(); },
+    onSlideStart(id) { store.beginSliderDrag(id); },
+    onSlideEnd(id) { store.endSliderDrag(id); },
     onRange(spec) { store.setRange(spec); },
     onPathRange(id) {
       const path = reading.paths.get(id);

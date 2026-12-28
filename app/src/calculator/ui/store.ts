@@ -48,6 +48,7 @@ export class CalculatorStore {
   private past: Step[] = [];
   private future: Step[] = [];
   private burst: { id: string; at: number } | null = null;
+  private sliderDrag: { id: string; changed: boolean } | null = null;
   private reset: boolean;
   private removed = false;
   private read: { readonly state: CalculatorState; readonly sheet: Sheet } | null = null;
@@ -100,17 +101,32 @@ export class CalculatorStore {
     const index = this.indexOf(id);
     if (index < 0 || this.current.expressions[index]!.text === text) return;
     const at = this.now();
-    const continuing = this.burst?.id === id && at - this.burst.at < TYPING_BURST_MS && this.past.length > 0;
+    const continuing = (this.sliderDrag?.id === id && this.sliderDrag.changed) ||
+      (this.burst?.id === id && at - this.burst.at < TYPING_BURST_MS && this.past.length > 0);
     // A burst that ends where it began is no step.
     const began = continuing ? this.past[this.past.length - 1]! : null;
     if (began?.state.expressions[index]?.text === text) {
       this.past.pop();
       this.commit(began.state, id, false);
+      if (this.sliderDrag?.id === id) this.sliderDrag.changed = false;
       return;
     }
     const expressions = this.current.expressions.map(item => item.id === id ? { ...item, text } : item);
     this.commit({ ...this.current, expressions }, id, !continuing);
     this.burst = { id, at };
+    if (this.sliderDrag?.id === id) this.sliderDrag.changed = true;
+  }
+
+  /** Starts one undo step for all changes made while a slider pointer is held. */
+  beginSliderDrag(id: string): void {
+    this.burst = null;
+    this.sliderDrag = { id, changed: false };
+  }
+
+  /** Ends the pointer gesture, including a cancelled drag. */
+  endSliderDrag(id: string): void {
+    if (this.sliderDrag?.id === id) this.sliderDrag = null;
+    this.burst = null;
   }
 
   /** Shows or hides expression `id`. A hidden expression still defines its names; only its result is not shown. */

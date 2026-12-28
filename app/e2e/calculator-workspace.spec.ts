@@ -147,6 +147,7 @@ test.describe('calculator workspace', () => {
     const track = (await slider.boundingBox())!;
     await page.mouse.move(track.x + track.width / 2, track.y + track.height / 2);
     await page.mouse.down();
+    await page.waitForTimeout(1700);
     await page.mouse.move(track.x + track.width * 0.75, track.y + track.height / 2, { steps: 6 });
     await page.mouse.up();
     expect(await texts(page)).toEqual(['y=ax+b', 'a = 5', 'b = 1']);

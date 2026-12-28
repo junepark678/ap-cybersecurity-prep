@@ -14,8 +14,8 @@ export interface SliderProps {
   readonly onValue: (value: number) => void;
   /** New ends, with the step that goes with them. */
   readonly onRange: (spec: ParameterSpec) => void;
-  /** The drag is over: the next one is another step of undo. */
-  readonly onDone: () => void;
+  readonly onDragStart: () => void;
+  readonly onDragEnd: () => void;
   readonly systemKeyboard: boolean;
   readonly onTyping: (typing: Typing) => void;
 }
@@ -36,7 +36,7 @@ export function snapped(value: number, spec: ParameterSpec): number {
  * The slider of a letter (#717): the thumb follows the finger from wherever it lands on the track, the arrows step,
  * and each end is a number that a tap turns into a cell.
  */
-export function Slider({ name, value, spec, onValue, onRange, onDone, systemKeyboard, onTyping }: SliderProps) {
+export function Slider({ name, value, spec, onValue, onRange, onDragStart, onDragEnd, systemKeyboard, onTyping }: SliderProps) {
   const track = useRef<HTMLDivElement>(null);
   const [edit, setEdit] = useState<{ end: 'min' | 'max'; text: string } | null>(null);
   const [dragging, setDragging] = useState(false);
@@ -55,6 +55,7 @@ export function Slider({ name, value, spec, onValue, onRange, onDone, systemKeyb
     target.focus({ preventScroll: true });
     try { target.setPointerCapture(event.pointerId); } catch { /* the pointer is already gone */ }
     setDragging(true);
+    onDragStart();
     onValue(at(event.clientX));
     const move = (next: PointerEvent) => { if (next.pointerId === event.pointerId) onValue(at(next.clientX)); };
     const end = (next: PointerEvent) => {
@@ -63,7 +64,7 @@ export function Slider({ name, value, spec, onValue, onRange, onDone, systemKeyb
       target.removeEventListener('pointerup', end);
       target.removeEventListener('pointercancel', end);
       setDragging(false);
-      onDone();
+      onDragEnd();
     };
     target.addEventListener('pointermove', move);
     target.addEventListener('pointerup', end);
@@ -74,11 +75,10 @@ export function Slider({ name, value, spec, onValue, onRange, onDone, systemKeyb
     const big = (spec.max - spec.min) / 10;
     const by = event.key === 'ArrowLeft' || event.key === 'ArrowDown' ? -spec.step : event.key === 'ArrowRight' || event.key === 'ArrowUp' ? spec.step
       : event.key === 'PageDown' ? -big : event.key === 'PageUp' ? big : null;
-    if (event.key === 'Home' || event.key === 'End') { event.preventDefault(); onValue(event.key === 'Home' ? spec.min : spec.max); onDone(); return; }
+    if (event.key === 'Home' || event.key === 'End') { event.preventDefault(); onValue(event.key === 'Home' ? spec.min : spec.max); return; }
     if (by === null) return;
     event.preventDefault();
     onValue(snapped(value + by, spec));
-    onDone();
   };
 
   const commit = () => {
