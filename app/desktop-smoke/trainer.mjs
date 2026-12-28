@@ -314,7 +314,7 @@ async function main() {
       const control = await shown(`${label}//input[@role="switch"]`);
       if (await client.elementProperty(control, 'checked')) await client.clickElement(control);
     }
-    await click(button('Back'));
+    await click(button('Start'));
     await heading('Trainer');
     await click('//button[starts-with(@aria-label, "Start 5 minutes")]');
     await heading('Question 1');
@@ -323,17 +323,18 @@ async function main() {
     const field = await shown('//div[contains(@class,"CalcPanel")]//input[@aria-label="Row 1"]');
     await client.sendKeys(field, 'sec(pi/3)');
     await until(() => client.execute('return document.querySelector(".CalcPanel .WkResult")?.getAttribute("data-value") === "2"'), 'calculator result 2');
-    await run('xdotool', ['key', 'k'], { env: profile.env, timeout: 5000 });
+    // In the field k is a letter. Escape closes the calculator and gives the question its keys back.
+    await run('xdotool', ['key', 'Escape'], { env: profile.env, timeout: 5000 });
     await until(() => client.execute('return !document.querySelector(".CalcPanel")'), 'calculator to close');
     await heading('Question 1');
 
-    // Reopen for the original N1 path: Table must leave the calculator as the keyboard target.
+    // Opened again it keeps the row and gives the keys to a new one under it. Table must leave them in the calculator.
     await run('xdotool', ['key', 'k'], { env: profile.env, timeout: 5000 });
-    const row = await shown('//div[contains(@class,"CalcPanel")]//input[@aria-label="Row 1"]');
-    await client.clearElement(row);
+    const row = await shown('//div[contains(@class,"CalcPanel")]//input[@aria-label="Row 2"]');
+    await until(() => client.execute('return document.activeElement?.getAttribute("aria-label") === "Row 2"'), 'the new row to have the keys');
     await client.sendKeys(row, 'y=x');
-    await click('//button[@aria-label="Row 1 menu"]');
-    await click('//button[@role="menuitem" and @data-choice="table"]');
+    await click('//button[@aria-label="Row 2 menu"]');
+    await click('//button[@data-choice="table"]');
     assert.equal(await client.execute('return !!document.activeElement?.closest(".CalcPanel")'), true, 'focus remains in the calculator after Table');
     await run('xdotool', ['key', 'n', 'b'], { env: profile.env, timeout: 5000 });
     await sleep(150);
@@ -376,7 +377,7 @@ async function main() {
     await click(button('Leave'));
     await heading('Trainer');
     await click(button('Progress'));
-    await click(button('Save to Downloads'));
+    await click(button('Save'));
     // The shell's stage in Downloads is hidden, and the file appears under its public name only when it is whole.
     const saved = () => readdirSync(profile.downloads).filter((name) => !name.startsWith('.'));
     await until(() => saved().length, 'the file in Downloads');
