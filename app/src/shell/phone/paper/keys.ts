@@ -89,9 +89,9 @@ const named = (name: string, ...after: string[]): More<Stroke> => more({ t: 'fn'
 const relation = (text: string, name: string): More<Stroke> => more({ t: 'mo', text, role: 'rel' }, name, text);
 /** The letters of a strip. */
 export const letterItems = (program: Program, capitals: boolean): readonly More<Stroke>[] => letters(program, capitals).map(text => more({ t: 'mi', text }, text, text));
-/** The functions that `( )` holds: each waits for its parenthesis there. Calculus begins with the limit, whose arrow stands under it. */
+/** The functions that `( )` holds: the usual ones stand last, at the thumb. The arrow of a limit stands under it. */
 const FUNCTIONS: Readonly<Record<Program, readonly More<Stroke>[]>> = {
-  bc: [named('sin'), named('cos'), named('tan'), more({ t: 'fn', name: 'lim', limits: false }, paperText.limit, 'lim', DOWN), named('sec'), named('csc'), named('cot'), named('arcsin'), named('arctan'), named('log')],
+  bc: [named('log'), named('arcsin'), named('arctan'), named('cot'), named('csc'), named('sec'), more({ t: 'fn', name: 'lim', limits: false }, paperText.limit, 'lim', DOWN), named('sin'), named('cos'), named('tan')],
   'sat-math': [named('sin'), named('cos'), named('tan')],
 };
 export const functionItems = (program: Program): readonly More<Stroke>[] => FUNCTIONS[program];

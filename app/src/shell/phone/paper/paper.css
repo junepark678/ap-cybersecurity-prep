@@ -98,8 +98,9 @@ button.PaperPiece:active { background: var(--md-surface-container-highest); colo
 .PaperGiven__chip--shown, .PaperGiven__chip--shown[aria-disabled="true"]:active { background: none; padding: 0 4px; }
 /* More of a held key's kind, in the line's place: one letter or sign each, wide enough for a thumb. */
 .PaperGiven--more { gap: 4px; padding-left: var(--phone-inset-left, 0px); }
-/* The signs of `=` stand at its side of the line. */
-.PaperGiven--signs { justify-content: flex-end; padding-right: 6px; -webkit-mask-image: none; mask-image: none; }
+/* The signs of `=` and the functions stand at their key's side of the line. */
+.PaperGiven--signs { padding-right: 6px; -webkit-mask-image: linear-gradient(to right, transparent, #000 12px); mask-image: linear-gradient(to right, transparent, #000 12px); }
+.PaperGiven--signs > :first-child { margin-left: auto; }
 .PaperGiven__chip--one { justify-content: center; min-width: 36px; min-height: 36px; padding: 0 6px; font-size: calc(17px * min(var(--phone-zoom, 1), 1.3) / var(--phone-zoom, 1)); }
 .PaperGiven__case {
   position: sticky; left: 0; z-index: 1; flex: none; align-self: stretch; min-width: 46px; margin: 0; padding: 0 8px; border: 0; background: var(--md-surface);

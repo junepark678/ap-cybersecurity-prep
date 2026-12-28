@@ -544,30 +544,52 @@ the native bar: `app/src/shell/phone/paper/` and `Question.tsx`.
   then its formulas, or those numbers and its words with their numbers; a tap writes one, a hold shows the whole
   question for as long as the finger rests, the arrow opens the whole question low on the screen to be answered and
   stays in its place while the line is moved); the lines, the one being written large. While the lines leave room,
-  the question's words stand at the top as its page draws them, whole or not at all.
+  the question's words stand at the top as its page draws them, whole; then its drawing alone, 168, 124 or 88 px
+  high; then nothing. In a question with a drawing the numbers come before the letters of its points.
+- **Mending a line** (`paper/mend.ts`, `paper/sheet.ts`, `paper/places.ts`). A tap in the line being written puts the
+  caret there: between two signs, between two digits, in a fraction, a root, an exponent, a bound. The keys and delete
+  work from there. A tap behind the line, or Enter, leads back to its end. A hold of 450 ms on an older line takes it
+  up again where the finger is, and Enter puts it back in its place; a tap on one of its pieces still writes that piece
+  at the caret. The slot that the caret is put into is given its ends (`⟮ ⟯`, drawn only where the slot is gone), so
+  that `+ 1` written over a line stays there. The caret has no model in the MathML: it is placed by the boxes of the
+  drawn signs.
+- **Undo.** A flick up on delete brings back what the last change took, step by step (100 of them, until the paper is
+  closed); all that a held delete took is one step. Delete right after a flick, or after a sign from a held key, takes
+  away all that it wrote.
+- **A long line** can be drawn sideways and fades at the side where it goes on. An older one is read from its beginning.
 - **Keys by program** (`paperKeys(program)`). The digits, the operators and the right-hand column stand in the same
   places in both. The three keys above the pencil are the program's: `x`, `e`, `∫` in Calculus (`y`, `u`, `dx`, `ln`,
   `π`, `d` and the bounds bar by a flick), and `x`, `y`, `<` in SAT Math (`x²`, `y²`, `π`, `|`, `≤`, `>`, `≥` by a
-  flick). `=` has `<` and `>` by a flick in both.
+  flick). `=` has `<` and `>` by a flick in both. `□²` and `□³` are dim where nothing can be raised.
+- **d and e.** `d` with the letter after it is one piece over a slash and under it: `d y / d x`, `2 π r d r / d t`,
+  `d ² y / d x ²`. `e` comes with its exponent; a sign, `=`, `)`, `^` or a second `e` right after it leaves the letter
+  plain. A root takes a product, as a slash does, up to the next sign.
 - **Any letter, any relation.** Holding `x` or `y` puts the letters in the place of the question's line (`letters()`:
-  the usual ones first, without those that have a key; "ABC" turns them into capitals), and holding `=` puts
-  `≤ ≥ ≠ ≈ < >` there. A tap writes one and the question's line is back; any key, or the same hold again, puts them
+  the usual ones first, without those that have a key; "ABC" turns them into capitals), holding `=` puts
+  `≤ ≥ ≠ ≈ < >` there (in Calculus a bar and an index too), and holding `( )` the functions: `sin cos tan`, in Calculus
+  also `lim` with its arrow under it, `sec csc cot arcsin arctan log`. The signs around a key show after 350 ms, what it
+  holds after 450 ms. A tap writes one and the question's line is back; any key, or the same hold again, puts them
   away. A screen reader has a button for each on the key.
 - **Lines** are the paper's own model (`paper/line.ts`): the keys that were typed and the strokes that were drawn,
   in order, read into the question's formula renderer. It is not the calculator's field: a line holds ink between
-  typed pieces, any sign, unfinished and wrong things, and is written from left to right with no caret to steer. The
-  one key for parentheses closes one that is open and holds something and opens one otherwise, and opens one after
+  typed pieces, any sign, unfinished and wrong things. The one key for parentheses closes one that is open and holds something and opens one otherwise, and opens one after
   the name of a function (`f(g(x))`) and after what waits for something (a sign, a root, a fraction's line, `^`); a
   flick from it writes the one or the other outright. A line with a fraction is taller; parentheses around what is a
   letter high are drawn a letter high, as the question's are. A minus after ink is set as a sign, close to what
-  follows it: what the finger wrote cannot be told.
+  follows it: what the finger wrote cannot be told. Ink always stands on the line itself: behind an open parenthesis
+  or in a bound it ends what was open there.
 - **Ink** (`paper/Ink.tsx`): ✎ turns the paper into a place to write large with a finger. The ink shrinks onto the
   line after 620 ms, or 2,200 ms for a wide drawing. A stroke from the side of the screen is the system's.
 - **The calculator** (`paper/Calculator.tsx`) mounts `MathField`, `useLines`/`LineValue`, `CalculatorStore` and
-  `GraphSurface` of `app/src/calculator`. Up to three rows; what is typed stays on the device (`apcy:calculator`,
-  `shell/practice-store.ts`, the same place as the desktop's). It opens with the caret in an empty row at the end,
+  `GraphSurface` of `app/src/calculator`. Up to three rows; what is typed stays on the device, with the unit of its
+  angles, for each program (`apcy:calculator:<program>`, `shell/practice-store.ts`). `rad` or `deg` stands at the end of
+  the row that is written in, and a tap changes it for all rows. It opens with the caret in an empty row at the end,
   a new one where the last holds something. The graph is there while the caret is in a row that draws, with all
-  rows that draw in it: a graph that was kept does not come up over the paper by itself.
+  rows that draw in it: a graph that was kept does not come up over the paper by itself. Its keys (`paper/calc-keys.ts`)
+  stand where the paper has them; the integral, the derivative and `|x|` are a flick away, any letter behind `x`, the
+  inverse functions behind `sin`. `ans` writes the number of the row above with every digit it has: the engine reads
+  `ans(<number>)` (`src/calculator/kept.ts`) as one number, shown as its first six digits and `…`. A chip of the
+  question writes into the calculator while it is there, and is dim where the calculator cannot read it.
 - **Keys** (`Keys.tsx`) are one component for the paper, the calculator and the keys of a number answer. A key with
   no flick is taken when the finger touches it, one with flicks when it leaves or when the next finger comes down.
   Each key sends the signal `haptic` with `key`, which the phone plays as the keyboard's tick

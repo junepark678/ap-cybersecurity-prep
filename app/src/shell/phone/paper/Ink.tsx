@@ -75,6 +75,8 @@ export function InkArea({ caret, onInk, onTap, onScroll, pending }: {
     /** The strokes that delete took back since the last one was drawn. */
     let gone: { points: number[]; path: Element }[] = [];
     let pen: { pointer: number; points: number[]; path: SVGPolylineElement } | null = null;
+    /** A finger that came down at the side of the screen. */
+    let edge: { pointer: number; x: number; y: number } | null = null;
     /** Two fingers: the paper is scrolled, and nothing is written. */
     const fingers = new Map<number, number>();
     let timer: ReturnType<typeof setTimeout> | undefined;
@@ -136,8 +138,8 @@ export function InkArea({ caret, onInk, onTap, onScroll, pending }: {
     function down(event: PointerEvent) {
       fingers.set(event.pointerId, event.clientY);
       if (fingers.size > 1) { drop(); wait(); return; }
-      // A stroke from the side of the screen is the system's.
-      if (event.clientX < EDGE || event.clientX > window.innerWidth - EDGE) return;
+      // A stroke from the side of the screen is the system's. A touch there may still mean what lies under it.
+      if (event.clientX < EDGE || event.clientX > window.innerWidth - EDGE) { edge = { pointer: event.pointerId, x: event.clientX, y: event.clientY }; return; }
       event.preventDefault();
       clearTimeout(timer);
       const path = group.appendChild(document.createElementNS(SVG, 'polyline'));
@@ -160,6 +162,7 @@ export function InkArea({ caret, onInk, onTap, onScroll, pending }: {
     }
     function up(event: PointerEvent) {
       fingers.delete(event.pointerId);
+      if (edge?.pointer === event.pointerId) { if (!strokes.length && Math.hypot(event.clientX - edge.x, event.clientY - edge.y) < DOT) asks.current.onTap(edge.x, edge.y); edge = null; }
       if (!pen || pen.pointer !== event.pointerId) return;
       const { points } = pen;
       let reach = 0;
@@ -171,6 +174,7 @@ export function InkArea({ caret, onInk, onTap, onScroll, pending }: {
     }
     function cancel(event: PointerEvent) {
       fingers.delete(event.pointerId);
+      edge = null;
       if (pen?.pointer === event.pointerId) drop();
       wait();
     }

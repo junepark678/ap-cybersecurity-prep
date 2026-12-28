@@ -122,9 +122,12 @@ export function Keys<Act>({ keys, columns, label, class: look = '', onAct, onTic
     const sizes = typeof ResizeObserver === 'undefined' ? null : new ResizeObserver(tell);
     sizes?.observe(box);
     window.addEventListener('resize', tell);
+    // They slide up as they come: where they stand is known when that has ended.
+    document.addEventListener('animationend', tell);
     return () => {
       sizes?.disconnect();
       window.removeEventListener('resize', tell);
+      document.removeEventListener('animationend', tell);
       window.PhoneShell?.clearGestureExclusion();
     };
   }, []);
@@ -197,7 +200,7 @@ export function Keys<Act>({ keys, columns, label, class: look = '', onAct, onTic
   }
   function onPointerUp(event: PointerEvent) {
     const press = down.current.get(event.pointerId);
-    if (press) take(press);
+    if (press) { take(press); touched.current = performance.now(); }
     leave(event.pointerId);
   }
   /** A screen reader and a keyboard press a key with a click, which no finger made. */

@@ -9,8 +9,10 @@ import { Written } from './Ink';
 import { drawn, last, read, ROOT, type Line, type Piece } from './line';
 import { aimAt, standOf, type Aim } from './places';
 
-/** How long a finger rests on a line before it is taken up, and how far it may slip. After a finger, its click is nobody's. */
-const HOLD_MS = 450, SLIP_PX = 8, CLICK_MS = 700;
+/** How far a finger may slip and still have tapped: farther, and the phone scrolls. */
+export const SLIP_PX = 15;
+/** How long a finger rests on a line before it is taken up, and how far it moves before it does not rest. After a finger, its click is nobody's. */
+const HOLD_MS = 450, REST_PX = 8, CLICK_MS = 700;
 /** What stays in sight beside the caret in a line that runs on past the screen. */
 const BESIDE = 28;
 const OVERFLOW = 'data-overflow';
@@ -85,14 +87,18 @@ export function Row({ line, n, live, caret, aiming, onPiece, onAim, onTake }: {
       const { clientX: x, clientY: y } = event;
       press.current = { x, y, timer: live ? undefined : setTimeout(() => { press.current = null; onTake(aim(x, y)); }, HOLD_MS) };
     },
-    onPointerMove(event: PointerEvent) { const held = press.current; if (held && Math.hypot(event.clientX - held.x, event.clientY - held.y) > SLIP_PX) lift(); },
-    onPointerUp(event: PointerEvent) {
+    onPointerMove(event: PointerEvent) {
+      const held = press.current, by = held ? Math.hypot(event.clientX - held.x, event.clientY - held.y) : 0;
+      if (by > REST_PX) clearTimeout(held!.timer);
+      if (by > SLIP_PX) lift();
+    },
+    onPointerUp() {
       const held = press.current;
       lift();
       touched.current = performance.now();
       if (!held) return;
       if (live) { onAim(aim(held.x, held.y)); return; }
-      const at = (event.target as Element).closest<HTMLElement>('[data-piece]')?.dataset.piece, piece = at === undefined ? undefined : pieces[Number(at)];
+      const at = document.elementFromPoint(held.x, held.y)?.closest<HTMLElement>('[data-piece]')?.dataset.piece, piece = at === undefined ? undefined : pieces[Number(at)];
       if (piece) onPiece(line.slice(piece.from, piece.to));
     },
     onPointerCancel: lift,

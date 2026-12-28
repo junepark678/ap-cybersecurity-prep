@@ -19,7 +19,7 @@ import { functionItems, INK_KEYS, letterItems, ON_KEYS, paperKeys, signItems, ty
 import { drawn, OUT, put, read, UP, type Ink, type Line } from './line';
 import { again, bracketAt, change, leave, raiseAt, raisingAt, settle, type Place } from './mend';
 import type { Aim } from './places';
-import { Drawn, Row, said, type Aiming } from './Row';
+import { Drawn, Row, said, SLIP_PX, type Aiming } from './Row';
 import { copied, deleted, entered, opened, Past, placeOf, taken, written, type Sheet } from './sheet';
 import { Strip } from './Strip';
 
@@ -59,7 +59,7 @@ const givenAt = (parts: readonly Given[], drawn: Element): Given | undefined => 
 };
 /** The question as one line: what it gives can be tapped to write it. Held, the whole question shows; a tap beside what it gives opens it. */
 function Asked({ parts, zoom, able, onPut, onWhole, onPeek }: { parts: readonly Given[]; zoom: number; /** Whether it can be written where the keys write now. */ able: (part: Given) => boolean; onPut: (part: Given) => void; onWhole: () => void; onPeek: (on: boolean) => void }) {
-  const hold = useRef<{ timer: ReturnType<typeof setTimeout>; x: number; peeked: boolean; moved: boolean } | null>(null);
+  const hold = useRef<{ timer: ReturnType<typeof setTimeout>; x: number; peeked: boolean; far: boolean } | null>(null);
   const done = () => {
     const held = hold.current;
     hold.current = null;
@@ -85,15 +85,16 @@ function Asked({ parts, zoom, able, onPut, onWhole, onPeek }: { parts: readonly 
   return <div ref={box} class="PaperGiven" role="group" aria-label={paperText.given}
     onPointerDown={event => {
       done();
-      const held = { timer: setTimeout(() => { held.peeked = true; onPeek(true); }, PEEK_MS), x: event.clientX, peeked: false, moved: false };
+      const held = { timer: setTimeout(() => { held.peeked = true; onPeek(true); }, PEEK_MS), x: event.clientX, peeked: false, far: false };
       hold.current = held;
-      looked.current = false;
+      looked.current = pointerTook.current = false;
     }}
-    onPointerMove={event => { const held = hold.current; if (held && Math.abs(event.clientX - held.x) > 8) { held.moved = true; clearTimeout(held.timer); } }}
+    onPointerMove={event => { const held = hold.current; if (!held) return; const by = Math.abs(event.clientX - held.x); if (by > 8) clearTimeout(held.timer); if (by > SLIP_PX) held.far = true; }}
     onPointerUp={event => {
       const held = hold.current, peeked = done();
       looked.current = peeked;
-      if (peeked || held?.moved) return;
+      if (peeked) return;
+      if (held?.far) { pointerTook.current = true; return; }
       const chip = (event.target as Element).closest<HTMLElement>('[data-given]');
       const part = chip && parts[Number(chip.dataset.given)];
       if (part) { event.preventDefault(); event.stopPropagation(); pointerTook.current = true; onPut(part); }

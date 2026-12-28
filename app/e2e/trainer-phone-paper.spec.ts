@@ -84,7 +84,7 @@ const signs = (page: Page) => more(page).locator('.PaperGiven__chip').evaluateAl
 /** A finger rests on a key until it shows what it holds, and is lifted where it was. */
 async function hold(page: Page, id: string) {
   await flickTo(page, id, 0, 0);
-  await page.clock.runFor(400);
+  await page.clock.runFor(500);
   await expect(more(page)).toBeVisible();
   await page.mouse.up();
 }
@@ -139,10 +139,10 @@ test('open key rows tell the native side their current bounds and clear them whe
   await openPaper(page);
   const bounds = await page.locator('.PaperKeys').evaluate(box => {
     const rows = [...box.querySelectorAll<HTMLElement>('[data-key]')];
-    return [rows[0].getBoundingClientRect().top, rows.at(-1)!.getBoundingClientRect().bottom];
+    return [rows[0].getBoundingClientRect().top, rows.slice(-1)[0].getBoundingClientRect().bottom];
   });
   await expect.poll(async () => (await told(page)).exclusions.length).toBeGreaterThan(0);
-  expect((await told(page)).exclusions.at(-1)).toEqual(bounds);
+  expect((await told(page)).exclusions.slice(-1)[0]).toEqual(bounds);
   await back(page);
   await expect.poll(async () => (await told(page)).cleared).toBeGreaterThan(0);
 });
@@ -174,7 +174,7 @@ test('keys write at once, a flick takes the sign it shows while the finger is do
   // it was, it writes nothing: the letter that is tapped is written, and the question's line is back.
   await page.mouse.move(...await center(page, '.PaperKeys [data-key="x"]'));
   await page.mouse.down();
-  await page.clock.runFor(400);
+  await page.clock.runFor(500);
   await expect(page.locator('.PaperKeys [data-key="x"] .PhoneKey__around .PhoneKey__pop')).toHaveText(['x²', '|']);
   await expect(more(page)).toBeVisible();
   await page.mouse.up();
@@ -224,11 +224,11 @@ test('keys write at once, a flick takes the sign it shows while the finger is do
   // Held once more, the key puts them away again and nothing is written.
   await hold(page, 'x');
   await flickTo(page, 'x', 0, 0);
-  await page.clock.runFor(400);
+  await page.clock.runFor(500);
   await expect(more(page)).toHaveCount(0);
   await page.mouse.up();
   await flickTo(page, 'x', 0, 0);
-  await page.clock.runFor(400);
+  await page.clock.runFor(500);
   await expect(more(page)).toBeVisible();
   await page.mouse.move(...(await center(page, '.PaperKeys [data-key="x"]')).map((at, way) => at - 30 * way) as [number, number], { steps: 3 });
   await page.mouse.up();
@@ -362,7 +362,7 @@ test('chips and old pieces take a short hold on pointer up, while a sideways chi
   await page.mouse.down();
   await page.clock.runFor(300);
   await page.mouse.up();
-  expect((await kept(page)).at(-1)).not.toBe('');
+  expect((await kept(page)).slice(-1)[0]).not.toBe('');
 });
 
 test('held delete stops at its own line, and a new press reaches the line above', async ({ page, appUrl }) => {
@@ -373,6 +373,8 @@ test('held delete stops at its own line, and a new press reaches the line above'
   await page.clock.runFor(1800);
   await page.mouse.up();
   expect(await kept(page)).toEqual(['8 x + 2', '']);
+  await tap(page, 'back');
+  expect(await kept(page)).toEqual(['8 x + 2']);
   await tap(page, 'back');
   expect(await kept(page)).toEqual(['8 x +']);
 });
@@ -586,7 +588,7 @@ test('the calculator lies over the question and over the paper, keeps what was t
   await page.locator('.PaperCalc__row').nth(2).locator('.PaperCalc__field').click();
   await expect(page.locator('.PaperGraph')).toHaveCount(0);
   expect(await kept(page)).toEqual(['5 x =']);
-  expect(await page.evaluate(() => localStorage.getItem('apcy:calculator'))).toContain('35/5');
+  expect(await page.evaluate(() => localStorage.getItem('apcy:calculator:sat-math'))).toContain('35/5');
   // Back: the calculator, then the paper.
   await back(page);
   await expect(page.locator('.PaperCalc')).toHaveCount(0);
@@ -707,7 +709,7 @@ test('every key has a name, the signs of a flick are keys of their own for a scr
   expect(await kept(page)).toEqual(['2 x ^ 2 ›']);
   await expect(page.locator('.PaperLine--live')).toHaveAccessibleName(/^Writing: 2 x squared/);
   // What a held key opens is a key of its own for a screen reader too, and the letters are buttons with their names.
-  expect(await page.locator('.PaperKeys .PhoneKey__more[data-hold]').evaluateAll(more => more.map(key => key.getAttribute('aria-label')))).toEqual([paperText.letters, paperText.letters, paperText.signs]);
+  expect(await page.locator('.PaperKeys .PhoneKey__more[data-hold]').evaluateAll(more => more.map(key => key.getAttribute('aria-label')))).toEqual([paperText.letters, paperText.functions, paperText.letters, paperText.signs]);
   await page.locator('.PaperKeys [data-key="y"] .PhoneKey__more[data-hold]').evaluate(key => (key as HTMLElement).click());
   await expect(page.locator('.PaperGiven--more')).toHaveAccessibleName(paperText.letters);
   await expect(page.locator('.PaperGiven--more').getByRole('button', { name: paperText.capitals })).toHaveAttribute('aria-pressed', 'false');
