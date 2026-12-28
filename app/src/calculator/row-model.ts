@@ -1,6 +1,7 @@
-import { COORDINATES, INDEXED_CALLS, PATH_PARAMETER, type Comparison, type Node, type ParsedRow } from './ast';
-import { BUILTINS, CONSTANTS } from './functions';
+import { boundBy, COORDINATES, endless, INDEXED_CALLS, PATH_PARAMETER, type CallNode, type Comparison, type Node, type ParsedRow } from './ast';
+import { BUILTINS, CONSTANTS, ENDLESS } from './functions';
 import { LIMITS } from './limits';
+import { namesOf, type Names } from './names';
 import type { ParseOutcome } from './parser';
 import type { Failure, RowInput, RowKind, Span } from './types';
 
@@ -19,6 +20,8 @@ export interface Reference {
    * depends on a row, and always fails.
    */
   readonly shadowed: boolean;
+  /** Of a letter in letters that stand right before a parenthesis: where they stand. */
+  readonly run?: Span;
 }
 
 /** What the model knows about one row before anything is evaluated. */
@@ -42,6 +45,8 @@ export interface AnalyzedRow {
 
 export interface RowModel {
   readonly rows: readonly AnalyzedRow[];
+  /** What the rows define, as `parseRow` and the calculator's field take it. */
+  readonly names: Names;
   /** Names to the indexes of the rows defining them. More than one definer makes the name ambiguous. */
   readonly definers: ReadonlyMap<string, readonly number[]>;
   /**
@@ -75,7 +80,7 @@ function overflowRow(input: RowInput, index: number): AnalyzedRow {
   return {
     index, id: input.id, text: input.text, kind: 'invalid', parsed: null, defines: null, references: NONE,
     usesAngle: false, dependencies: NONE,
-    staticFailure: { code: 'limitExceeded', span: wholeRow(input.text), message: `A calculator can have at most ${LIMITS.maxRows} rows.` }
+    staticFailure: { code: 'limitExceeded', span: wholeRow(input.text), message: `at most ${LIMITS.maxRows} rows` }
   };
 }
 
@@ -83,18 +88,20 @@ function overflowRow(input: RowInput, index: number): AnalyzedRow {
  * Builds the row model of one request: classifies each row, finds the names rows define and use, links
  * rows into a dependency graph, flags cycles and orders the rows so each follows what it depends on.
  * The order of the rows in the request never changes what any row means (row 33 onward is the one
- * exception: ADR 0004 caps the number of rows). `parse` is injected so the caller can cache parses.
+ * exception: ADR 0004 caps the number of rows). `parse` is injected so the caller can cache parses; it is given the names the
+ * rows define, which say what a run of letters means.
  *
  * Cooperative: it yields after each unit of work (parsing one row, linking one row, visiting one row of the
  * ordering, marking one row past the limit), so a scheduler can interleave other work and cancel it. Only the
  * first `LIMITS.maxRows` rows are parsed and linked; the rest are marked and nothing more. The caller is
  * responsible for `assertUniqueIds`, which must run before the first step.
  */
-export function* planRowModel(inputs: readonly RowInput[], parse: (text: string) => ParseOutcome): Generator<void, RowModel> {
+export function* planRowModel(inputs: readonly RowInput[], parse: (text: string, names: Names) => ParseOutcome): Generator<void, RowModel> {
   const count = Math.min(inputs.length, LIMITS.maxRows);
+  const names = namesOf(inputs.slice(0, count).map(({ text }) => text));
   const drafts: Draft[] = [];
   for (let index = 0; index < count; index += 1) {
-    drafts.push(draft(inputs[index]!, index, parse));
+    drafts.push(draft(inputs[index]!, index, text => parse(text, names)));
     yield;
   }
   const definers = new Map<string, number[]>();
@@ -103,6 +110,7 @@ export function* planRowModel(inputs: readonly RowInput[], parse: (text: string)
     yield;
   }
   for (const row of drafts) {
+    row.references = withWords(row.references, definers);
     // A shadowed call refers to the parameter, not to a row.
     row.dependencies = [...new Set(row.references.flatMap(ref => ref.shadowed ? [] : definers.get(ref.name) ?? []))].sort((a, b) => a - b);
     yield;
@@ -129,7 +137,7 @@ export function* planRowModel(inputs: readonly RowInput[], parse: (text: string)
   }
 
   return {
-    rows, definers, order,
+    rows, names, definers, order,
     withDependents(seeds) {
       const result = new Set<number>(seeds);
       const pending = [...result];
@@ -144,6 +152,19 @@ export function* planRowModel(inputs: readonly RowInput[], parse: (text: string)
       return result;
     }
   };
+}
+
+/**
+ * `sgn(x)` with no such function is a name that is missing, not s times g times n (#720): where two or more of the letters right
+ * before a parenthesis stand for nothing, those are read as the call of a function that is not there. `ax(x - 1)` is a product.
+ */
+function withWords(references: readonly Reference[], definers: ReadonlyMap<string, unknown>): readonly Reference[] {
+  const missing = (ref: Reference): boolean => ref.name !== ENDLESS && !ref.shadowed && !(ref.isCall && BUILTINS.has(ref.name)) && !definers.has(ref.name) && !(COORDINATES as readonly string[]).includes(ref.name);
+  return references.map(ref => {
+    const { run } = ref;
+    if (!run || !missing(ref) || !references.some(other => other.run?.start === run.start && other.name !== ref.name && missing(other))) return ref;
+    return { ...ref, isCall: true, span: run, callSpan: run };
+  });
 }
 
 type Draft = { -readonly [K in keyof AnalyzedRow]: AnalyzedRow[K] };
@@ -167,7 +188,7 @@ const referencesOfComparison = (comparison: Comparison | null, shadowed: readonl
 
 /**
  * The names a non-blank row uses. A function's parameter is not a reference to any row: it shadows a row of the same name. A
- * relation is drawn in x and y, which it shadows the same way (#376): `x^2 + y^2 = 25` beside a row `x = 3` is still a circle.
+ * relation is drawn in x and y (#376).
  * A parametric row shadows `t`, a polar row `theta`, and a sequence its own index in its term (#363); the bounds of a sequence and
  * of a range are ordinary expressions in the rows.
  */
@@ -189,16 +210,20 @@ function referencesOf(parsed: Exclude<ParsedRow, { kind: 'blank' }>): Reference[
   }
 }
 
+/** Whether an argument is an integral's bound at ∞ or −∞. */
+const isEndlessBound = (node: CallNode, index: number): boolean => node.name === 'integral' && index > 0 && endless(node.args[index]!) !== 0;
+
 /**
  * `shadowed` lists the names that are not rows here: a function's parameter and, inside the expression of a
- * derivative or an integral, `x` as well. The enclosing names stay visible there, only `x` is added.
+ * derivative or an integral, its letter as well. The enclosing names stay visible there, only that letter is added.
  */
 function collectReferences(node: Node, shadowed: readonly string[], into: Reference[] = []): Reference[] {
   switch (node.type) {
     case 'number': break;
     case 'name':
       if (!shadowed.includes(node.name) && !CONSTANTS.has(node.name)) {
-        into.push({ name: node.name, span: node.span, isCall: false, argumentCount: 0, callSpan: node.span, shadowed: false });
+        // ∞ is no letter to give a value, and no value either.
+        into.push({ name: node.name, span: node.span, isCall: node.name === ENDLESS, argumentCount: 0, callSpan: node.span, shadowed: false, run: node.run });
       }
       break;
     case 'unary':
@@ -218,15 +243,15 @@ function collectReferences(node: Node, shadowed: readonly string[], into: Refere
     case 'call': {
       into.push({
         name: node.name, span: node.nameSpan, isCall: true, argumentCount: node.args.length, callSpan: node.span,
-        shadowed: shadowed.includes(node.name)
+        shadowed: shadowed.includes(node.name), run: node.run
       });
       const indexed = INDEXED_CALLS.includes(node.name);
       for (let index = 0; index < node.args.length; index += 1) {
         // The index of a sum is a name of the call's own, never a reference; it shadows rows inside the term.
-        if (indexed && index === 1) continue;
-        const calculusExpression = index === 0 && (node.name === 'derivative' || node.name === 'integral');
+        if ((indexed && index === 1) || isEndlessBound(node, index)) continue;
+        const letter = index === 0 ? boundBy(node) : null;
         const indexName = indexed && index === 0 && node.args[1]?.type === 'name' ? [node.args[1].name] : [];
-        collectReferences(node.args[index]!, calculusExpression ? [...shadowed, 'x'] : [...shadowed, ...indexName], into);
+        collectReferences(node.args[index]!, letter !== null ? [...shadowed, letter] : [...shadowed, ...indexName], into);
       }
       break;
     }
@@ -288,7 +313,7 @@ function cycleFailure(row: Draft, cyclic: ReadonlyMap<number, readonly number[]>
   const reference = row.references.find(ref => names.includes(ref.name));
   return {
     code: 'cycle', span: reference?.span ?? wholeRow(row.text),
-    message: `Rows that depend on each other cannot be evaluated (cycle: ${names.join(', ')}).`
+    message: `cycle: ${names.join(', ')}`
   };
 }
 
@@ -302,16 +327,16 @@ function resolutionFailure(row: Draft, rows: readonly Draft[], definers: Readonl
 }
 
 function checkVariable(ref: Reference, rows: readonly Draft[], definers: ReadonlyMap<string, readonly number[]>): Failure | null {
-  if (BUILTINS.has(ref.name)) return fail('unknownName', ref.span, `'${ref.name}' is a function; write ${ref.name}(...) to call it.`);
   const found = definers.get(ref.name);
+  if (!found && BUILTINS.has(ref.name)) return fail('unknownName', ref.span, `'${ref.name}' is a function`);
   if (!found) return fail('unknownName', ref.span, `Unknown name '${ref.name}'.`);
-  if (found.length > 1) return fail('unknownName', ref.span, `'${ref.name}' is defined by more than one row.`);
-  if (rows[found[0]!]!.kind === 'function') return fail('unknownName', ref.span, `'${ref.name}' is a function; write ${ref.name}(...) to call it.`);
+  if (found.length > 1) return { ...fail('unknownName', ref.span, `'${ref.name}' is defined by more than one row.`), twice: true };
+  if (rows[found[0]!]!.kind === 'function') return fail('unknownName', ref.span, `'${ref.name}' is a function`);
   return null;
 }
 
 function checkCall(ref: Reference, rows: readonly Draft[], definers: ReadonlyMap<string, readonly number[]>): Failure | null {
-  if (ref.shadowed) return fail('unknownName', ref.span, `'${ref.name}' is a variable, not a function; write ${ref.name}*(...) to multiply.`);
+  if (ref.shadowed) return fail('unknownName', ref.span, `'${ref.name}' is not a function`);
   const builtin = BUILTINS.get(ref.name);
   if (builtin) {
     if (ref.argumentCount >= builtin.minArgs && ref.argumentCount <= builtin.maxArgs) return null;
@@ -320,9 +345,9 @@ function checkCall(ref: Reference, rows: readonly Draft[], definers: ReadonlyMap
   }
   const found = definers.get(ref.name);
   if (!found) return fail('unknownName', ref.span, `Unknown function '${ref.name}'.`);
-  if (found.length > 1) return fail('unknownName', ref.span, `'${ref.name}' is defined by more than one row.`);
+  if (found.length > 1) return { ...fail('unknownName', ref.span, `'${ref.name}' is defined by more than one row.`), twice: true };
   if (rows[found[0]!]!.kind !== 'function') {
-    return fail('unknownName', ref.span, `'${ref.name}' is a variable, not a function; write ${ref.name}*(...) to multiply.`);
+    return fail('unknownName', ref.span, `'${ref.name}' is not a function`);
   }
   if (ref.argumentCount !== 1) return fail('arity', ref.callSpan, `${ref.name} takes 1 argument, not ${ref.argumentCount}.`);
   return null;

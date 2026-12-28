@@ -81,7 +81,8 @@ export function findPoints(rows: readonly string[], view: Viewport, columns: num
   const job = pointsJob(compiled.filter((fn): fn is PlottableFunction => fn.ok), drawn.value, spec);
   let found = job.next();
   while (!found.done) found = job.next();
-  return found.value;
+  // The corpus is of the kinds of #349: where a curve crosses the y axis (#720) has its own tests (points.meet.test.ts).
+  return { ...found.value, points: found.value.points.filter(point => !point.kinds.includes('intercept')) };
 }
 
 const KIND_ORDER: PointKind[] = ['root', 'intersection', 'maximum', 'minimum', 'endpoint'];

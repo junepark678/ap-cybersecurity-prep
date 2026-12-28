@@ -471,7 +471,7 @@ export function appView(selector) {
       student: text('.Attempt__name', row),
     })),
     notice: text('#home-outcome'),
-    calculatorResult: text('.CalcRow__result'),
+    calculatorResult: document.querySelector('.CalcPanel .WkResult')?.getAttribute('data-value') ?? null,
     dialog: [
       text('[role="dialog"] .Dialog__title'), text('[role="dialog"] .Dialog__body p'),
       text('[role="dialog"] .Dialog__actions .Pill--primary'),
@@ -482,6 +482,33 @@ export function appView(selector) {
       marked: question.querySelector('.QuestionBar__mark button')?.getAttribute('aria-pressed'),
     },
   };
+}
+
+/** Calculator-owned graph evidence: its accessible label, rendered row markers, live announcement and curve pixels. */
+export function calculatorGraph() {
+  const canvas = document.querySelector('.CalcPanel canvas.GraphSurface__canvas');
+  if (!canvas) return null;
+  const context = canvas.getContext('2d');
+  const pixels = context?.getImageData(0, 0, canvas.width, canvas.height).data;
+  const near = (target) => {
+    let count = 0;
+    if (pixels) for (let i = 0; i < pixels.length; i += 4) {
+      const dr = pixels[i] - target[0], dg = pixels[i + 1] - target[1], db = pixels[i + 2] - target[2];
+      if (dr * dr + dg * dg + db * db < 80 * 80) count += 1;
+    }
+    return count;
+  };
+  return {
+    label: canvas.getAttribute('aria-label'),
+    live: document.querySelector('.CalcPanel .GraphSurface__live')?.textContent.trim() ?? '',
+    curvePixels: { blue: near([0, 93, 190]), pink: near([243, 75, 137]) },
+  };
+}
+
+/** Whether the keyboard target stayed in the calculator after a workspace action. */
+export function calculatorFocus() {
+  const active = document.activeElement;
+  return { inPanel: !!active?.closest('.CalcPanel'), label: active?.getAttribute('aria-label') ?? null };
 }
 
 /** Storage round-trip helpers. */

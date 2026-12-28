@@ -3,6 +3,8 @@ import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import * as blocksWords from './blocks';
 import * as calculatorWords from './calculator';
+import * as calculatorFieldWords from './calculator-field';
+import * as calculatorWorkspaceWords from './calculator-workspace';
 import * as catalogueWords from './catalogue';
 import * as fitWords from './fit';
 import * as graphWords from './graph';
@@ -13,6 +15,7 @@ import * as trainerChooseWords from './trainer-choose';
 import * as trainerGoalsWords from './trainer-goals';
 import * as trainerLicencesWords from './trainer-licences';
 import * as trainerNextWords from './trainer-next';
+import * as trainerPaperWords from './trainer-paper';
 import * as trainerPacksWords from './trainer-packs';
 import * as trainerProgressWords from './trainer-progress';
 import * as trainerSetWords from './trainer-set';
@@ -41,9 +44,9 @@ function strings(value: unknown, at: string, found: [string, string][]) {
 
 /** The modules of words a learner sees, by file. */
 const MODULES: Record<string, unknown> = {
-  blocks: blocksWords, calculator: calculatorWords, catalogue: catalogueWords, fit: fitWords, graph: graphWords, math: mathWords, reference: referenceWords,
+  blocks: blocksWords, calculator: calculatorWords, 'calculator-field': calculatorFieldWords, 'calculator-workspace': calculatorWorkspaceWords, catalogue: catalogueWords, fit: fitWords, graph: graphWords, math: mathWords, reference: referenceWords,
   trainer: trainerWords, 'trainer-choose': trainerChooseWords, 'trainer-goals': trainerGoalsWords, 'trainer-licences': trainerLicencesWords,
-  'trainer-next': trainerNextWords, 'trainer-packs': trainerPacksWords, 'trainer-progress': trainerProgressWords, 'trainer-set': trainerSetWords, 'trainer-sheets': trainerSheetsWords,
+  'trainer-next': trainerNextWords, 'trainer-packs': trainerPacksWords, 'trainer-paper': trainerPaperWords, 'trainer-progress': trainerProgressWords, 'trainer-set': trainerSetWords, 'trainer-sheets': trainerSheetsWords,
   'trainer-skills': trainerSkillsWords, 'trainer-start': trainerStartWords, 'trainer-sync': trainerSyncWords,
 };
 

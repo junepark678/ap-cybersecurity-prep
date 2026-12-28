@@ -1,5 +1,6 @@
 import { evaluateRow, type Binding, type EvalContext } from './evaluator';
 import { LIMITS } from './limits';
+import type { Names } from './names';
 import { parseRow, type ParseOutcome } from './parser';
 import { assertUniqueIds, planRowModel, type AnalyzedRow, type RowModel } from './row-model';
 import { finish } from './scheduler';
@@ -87,11 +88,14 @@ export class RowEngine {
   private *planning(rows: readonly RowInput[], angle: Angle, snapshot: Snapshot | null, version: number): Generator<void, RecomputeJob> {
     const previous = snapshot && !snapshot.budgetLimited ? snapshot : null;
     const parses = new Map<string, ParseOutcome>();
-    const model = yield* planRowModel(rows, text => {
+    let known: boolean | undefined;
+    const model = yield* planRowModel(rows, (text, names) => {
+      // What a text means depends on the names there are, so the parses are kept only while those are the same.
+      known ??= !!previous && sameNames(names, previous.model.names);
       // A row over the character limit fails at once; its text is never used as a key.
-      if (text.length > LIMITS.maxCharacters) return parseRow(text);
-      let outcome = parses.get(text) ?? previous?.parses.get(text);
-      if (!outcome) outcome = parseRow(text);
+      if (text.length > LIMITS.maxCharacters) return parseRow(text, names);
+      let outcome = parses.get(text) ?? (known ? previous?.parses.get(text) : undefined);
+      if (!outcome) outcome = parseRow(text, names);
       parses.set(text, outcome);
       return outcome;
     });
@@ -118,10 +122,14 @@ function* invalidated(model: RowModel, angle: Angle, previous: Snapshot): Genera
   // no edge to a definition existed before (or exists now).
   const before = definersByName(previous.model);
   const after = definersByName(model);
+  const old = new Map(previous.model.rows.slice(0, LIMITS.maxRows).map(row => [row.id, row]));
+  const uses = (row: AnalyzedRow | undefined, name: string): boolean => row?.references.some(reference => reference.name === name && !reference.shadowed) === true;
   for (const name of new Set([...before.keys(), ...after.keys()])) {
     if (before.get(name) === after.get(name)) continue;
     for (let index = 0; index < evaluated; index += 1) {
-      if (model.rows[index]!.references.some(reference => reference.name === name && !reference.shadowed)) seeds.add(index);
+      const row = model.rows[index]!;
+      // Without `ab = 2`, `ab` is a product: the row used the name before and does not now. A row that cannot be read names nothing.
+      if (uses(row, name) || uses(old.get(row.id), name) || row.kind === 'invalid') seeds.add(index);
     }
     yield;
   }
@@ -134,6 +142,8 @@ function* invalidated(model: RowModel, angle: Angle, previous: Snapshot): Genera
   }
   return recompute;
 }
+
+const sameNames = (a: Names, b: Names): boolean => a.size === b.size && [...a].every(([name, kind]) => b.get(name) === kind);
 
 function definersByName(model: RowModel): Map<string, string> {
   const result = new Map<string, string>();
@@ -175,6 +185,7 @@ export class RecomputeJob {
     const cached = this.previous?.rows;
     const ctx: EvalContext = {
       angle,
+      shown: true,
       budget: { remaining: LIMITS.maxSteps },
       nesting: { depth: 0 },
       bindingFor: name => {

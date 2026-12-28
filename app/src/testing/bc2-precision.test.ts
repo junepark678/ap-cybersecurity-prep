@@ -58,12 +58,6 @@ describe.each(['bc-2', 'bc-3', 'bc-4', 'bc-5'])('%s authored calculator steps', 
           expect(x).toBeGreaterThanOrEqual(val(range[0]));
           expect(x).toBeLessThanOrEqual(val(range[1]));
           const margin = kind === 'minimum' || kind === 'maximum' ? tolerance('extremum', x) : error;
-          // The exponential crossing is returned as a checked root interval.
-          if (id === 'bc-5-mcq-b-q02.2') {
-            expect(notes.some(note => note.kind === 'rootBand' && !note.unresolved
-              && note.from <= x && x <= note.to && note.to - note.from <= margin)).toBe(true);
-            continue;
-          }
           expect(points.some(p => p.kinds.includes(kind) && Math.abs(p.x - x) <= margin
             && (y === undefined || Math.abs(p.y - y) <= margin)), JSON.stringify({points, notes})).toBe(true);
         }

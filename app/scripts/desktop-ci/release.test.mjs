@@ -214,11 +214,11 @@ for (const selected of [[], ids]) {
     const expected = expectedPage(catalogue);
     const lines = selected.length ? [
       'Practice Exam', text.homePrivacy, text.homeStorage,
-      'Trainer', 'Short sets on the skills that need work.', 'Open the Trainer', 'Available practice exams', text.examsLead,
+      'Trainer', 'Open the Trainer', 'Available practice exams', text.examsLead,
       ...[3, 1].flatMap(n => ['Practice Exam ' + n, '60 multiple-choice questions and a written section', 'Choose', 'Not started']),
       text.filesHeading, text.filesLead, text.importAttempt,
-    ] : ['Available practice exams', 'The exam catalogue could not be loaded.',
-      'The exam catalogue is invalid at exams: the value is outside the allowed size or range.'];
+    ] : ['Available practice exams', 'The exam catalog could not be loaded.',
+      'The exam catalog is invalid at exams: the value is outside the allowed size or range.'];
     const page = { title: 'Practice Exam', origin: 'tauri://localhost', items: selected, catalogue, lines, alerts: selected.length ? 0 : 1 };
     checkPage(page, expected);
     const defects = [

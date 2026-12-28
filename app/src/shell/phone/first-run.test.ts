@@ -32,6 +32,7 @@ async function start(native = device()): Promise<Phone> {
   const parts: Told = {}, signals: Signal[] = [];
   const shell: PhoneShell = {
     hello: () => '[]', snapshot: message => { Object.assign(parts, (JSON.parse(message) as Snapshot).parts); }, signal: message => { signals.push(JSON.parse(message) as Signal); },
+    gestureExclusion: () => {}, clearGestureExclusion: () => {},
   };
   const backend = await openBackend(loader, native, localStorage);
   mountPhone(document.createElement('div'), shell, async () => backend);

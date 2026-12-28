@@ -110,7 +110,7 @@ export function checkEmbedded(native, build, hashes) {
 export function expectedPage(catalogue, plans = []) {
   const items = catalogue.exams.map(exam => exam.id);
   // The Trainer stands above the exams (#674).
-  const top = [text.windowTitle, text.homePrivacy, text.homeStorage, trainerText.area, trainerText.homeLead, trainerText.homeOpen,
+  const top = [text.windowTitle, text.homePrivacy, text.homeStorage, trainerText.area, trainerText.homeOpen,
     text.heading, text.examsLead];
   // Home uses the form number, independently of the package title. An empty
   // registration has a specific detail that a missing script does not show.

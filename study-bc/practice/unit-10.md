@@ -9,22 +9,21 @@ For \(a_n=(2n+1)/(n+1)\), find \(\lim a_n\) and decide whether \(\sum_{n=1}^\inf
 **Calculator lab — Trace geometric partial sums**
 
 For \(a_n=(1/2)^n\), predict \(S_5=\sum_{n=1}^5a_n\) by hand and write its
-finite geometric sum setup. Then graph and trace the sequence of partial sums.
-Each term is dimensionless, so the partial sums are dimensionless too. Use the
-text readout to report \(S_1\), \(S_3\), and \(S_5\), and explain how the trace
-supports your hand calculation without proving the infinite-series result.
+finite geometric sum setup. Then graph the sequence of partial sums and read its
+points. Each term is dimensionless, so the partial sums are dimensionless too.
+Report \(S_1\), \(S_3\), and \(S_5\), and explain how the points
+support your hand calculation without proving the infinite-series result.
 
-Open **Calculator** in a section that allows graphing, choose **Graphing** under
-**Mode** if needed, start with an empty workspace, select **Radians**, and press
-**Reset view**. Enter the whole sequence row and press **Enter**.
+In a section that allows graphing, open **Calculator** with no rows (**Clear**
+in its menu removes them), choose **Radians** in the menu, and type the whole
+sequence row.
 
 ```text
 seq(1-1/2^n,n,1,5)
 ```
 
-Under **Trace a path or sequence**, choose the sequence and enter \(n=1\), then
-\(n=3\), then \(n=5\), pressing **Enter** after each. Read the point and its
-accessible text readout at every trace value.
+The graph shows one dot for each \(n\). Click the first, third and fifth dots,
+or press **Tab** on the graph, and read each point.
 
 **Paper route.** Compute the three requested finite sums directly and use
 the finite geometric sum formula as an independent check.

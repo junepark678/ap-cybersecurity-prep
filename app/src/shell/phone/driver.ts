@@ -66,6 +66,7 @@ export async function phone(native: Device = device(), page: PhonePage = 'onboar
     hello: () => JSON.stringify([{ type: 'at', page, skill: place?.skill ?? null, serial, over: under }, ...restored ? [{ type: 'restored' }] : []].map(intent => JSON.stringify(intent))),
     snapshot: message => { Object.assign(parts, (JSON.parse(message) as Snapshot).parts); },
     signal: message => { signals.push(JSON.parse(message) as Signal); },
+    gestureExclusion: () => {}, clearGestureExclusion: () => {},
   }, async () => backend);
   const listeners = listens.mock.calls.filter(([type]) => type === 'visibilitychange').map(([, listener]) => listener);
   listens.mockRestore();

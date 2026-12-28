@@ -1047,8 +1047,9 @@ def test_adr_0004_facts_cited_by_the_constants_exist() -> None:
     assert "100,000 evaluation steps per job" in adr[29]
     assert "`limitExceeded` or `budgetExceeded`" in adr[29]
     assert K.ADR_STEP_BUDGET == 100_000
+    codes = next(line for line in adr if line.startswith("**Ruling.** An operation returns either"))
     for code in K.ADR_REJECTED_CODES:
-        assert f"`{code}`" in adr[33]
+        assert f"`{code}`" in codes
     phrases = {
         "root": "simple root coordinate: 1e-8",
         "extremum": "extremum coordinate: 1e-6",
@@ -1056,7 +1057,8 @@ def test_adr_0004_facts_cited_by_the_constants_exist() -> None:
         "integral": "integral and regression: 1e-9",
     }
     assert set(K.ADR_TOLERANCES) == set(phrases)
+    tolerances = next(line for line in adr if phrases["root"] in line)
     for op, phrase in phrases.items():
-        assert phrase in adr[39]
+        assert phrase in tolerances
         assert phrase.split(": ")[1].split(" ")[0] == K.ADR_TOLERANCES[op], op
     assert marker_of("ADR_STEP_BUDGET") == marker_of("ADR_TOLERANCES") == "FACT"

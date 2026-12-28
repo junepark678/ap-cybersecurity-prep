@@ -1,0 +1,82 @@
+/*
+ * The graph (#716) fills the box it is put in. Page and ink are the colours around it (`--colour-page`, `--colour-ink`:
+ * the exam's, or the phone's Material roles); grid, axes and numbers are mixed from the two when the picture is drawn.
+ * `font-size` here is the size of the numbers on the picture; `--graph-text` is how much larger the reader's text is.
+ */
+.GraphSurface {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  overflow: hidden;
+  font-family: var(--font-ui, sans-serif);
+  font-size: calc(12px * var(--graph-text, 1));
+  color: var(--colour-ink, #1c1c1c);
+  background-color: var(--colour-page, #ffffff);
+}
+
+.GraphSurface__canvas {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  color: inherit;
+  background-color: inherit;
+  outline: none;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.GraphSurface__canvas[data-hand="point"] { cursor: pointer; }
+.GraphSurface__canvas[data-hand="hold"] { cursor: grabbing; }
+.GraphSurface__canvas:focus-visible { outline: 2px solid var(--colour-focus, #9095d1); outline-offset: -2px; }
+
+.GraphSurface__home {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border: 1px solid color-mix(in srgb, currentColor 22%, transparent);
+  border-radius: 50%;
+  color: inherit;
+  background-color: color-mix(in srgb, var(--colour-page, #ffffff) 92%, transparent);
+  cursor: pointer;
+  animation: GraphSurface-in 120ms ease-out;
+}
+
+/* It covers no dot and no number (#720): where one is at the top right, it is in the corner that is free. */
+.GraphSurface__home[data-corner="top-left"] { right: auto; left: 8px; }
+.GraphSurface__home[data-corner="bottom-right"] { top: auto; bottom: 8px; }
+.GraphSurface__home[data-corner="bottom-left"] { top: auto; right: auto; bottom: 8px; left: 8px; }
+
+/* A finger gets 48 pixels to land on; the button looks no larger. */
+.GraphSurface__home::before { content: ""; position: absolute; inset: -6px; }
+.GraphSurface__home:hover { background-color: color-mix(in srgb, currentColor 8%, var(--colour-page, #ffffff)); }
+.GraphSurface__home:active { background-color: color-mix(in srgb, currentColor 16%, var(--colour-page, #ffffff)); }
+.GraphSurface__home:focus-visible { outline: 2px solid var(--colour-focus, #9095d1); outline-offset: 2px; }
+.GraphSurface__home svg { display: block; width: 20px; height: 20px; fill: currentColor; }
+
+@keyframes GraphSurface-in { from { opacity: 0; transform: scale(0.85); } }
+
+.GraphSurface__live {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .GraphSurface__home { animation: none; }
+}

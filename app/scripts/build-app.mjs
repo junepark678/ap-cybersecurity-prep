@@ -8,6 +8,7 @@ import { basename, dirname, resolve } from 'node:path';
 import { build } from 'esbuild';
 import { rustStd, writeLicences } from './licences.mjs';
 import { catalogueScript, FIXTURE_DISPLAY, FIXTURE_PLANS, planCatalogue, readCompiledPlan, readPlanDisplay } from './plan-catalogue.mjs';
+import { buildPaper, CHUNK_CODE, noDesktopCalculator } from './paper-chunk.mjs';
 import { bankSizes, FIXTURE_BANK, readBank, RELEASE_PROGRAMS, writeBank } from './trainer-packs.mjs';
 
 export async function buildApp({ release, loadExams, extraFixturePlans = [], compiledPlanDirectories = [], releasePlansRoot, isolatedTestRunner = false, includeFixturePlans = true,
@@ -75,6 +76,8 @@ export async function buildApp({ release, loadExams, extraFixturePlans = [], com
     const trainerHtml = await readFile('index-trainer.html', 'utf8');
     await writeFile(resolve(dist, 'gallery-trainer.html'), trainerHtml.replace('"app.css"', '"gallery-trainer.css"').replace('"app.js"', '"gallery-trainer.js"'));
     await bundle('src/main-trainer.tsx', 'gallery-trainer.js');
+    // The phone's scratch paper and calculator, which that page fetches when a math question is drawn (#721).
+    await buildPaper(dist, define);
     const galleryHtml = await readFile('gallery.html', 'utf8');
     const policy = html => /<meta http-equiv="Content-Security-Policy" content="([^"]+)">/i.exec(html)?.[1];
     if (!policy(galleryHtml) || policy(galleryHtml) !== policy(indexHtml)) throw new Error('gallery.html must carry the same Content-Security-Policy meta as index.html');
@@ -90,11 +93,11 @@ export async function buildApp({ release, loadExams, extraFixturePlans = [], com
     if (policy(labHtml) !== policy(indexHtml)) throw new Error('gallery-editor.html must carry the same Content-Security-Policy meta as index.html');
     await writeFile(resolve(dist, 'gallery-editor.html'), labHtml);
     await bundle('src/gallery/editor-lab.tsx', 'gallery-editor.js');
-    // The graph lab (#348): the calculator's graph panel on its own, for the browser tests.
-    const graphHtml = await readFile('gallery-graph.html', 'utf8');
-    if (policy(graphHtml) !== policy(indexHtml)) throw new Error('gallery-graph.html must carry the same Content-Security-Policy meta as index.html');
-    await writeFile(resolve(dist, 'gallery-graph.html'), graphHtml);
-    await bundle('src/gallery/graph-lab.tsx', 'gallery-graph.js');
+    // The surface lab (#716): the new graph alone, at any size and in both looks, for the browser tests and for showing it.
+    const surfaceHtml = await readFile('gallery-surface.html', 'utf8');
+    if (policy(surfaceHtml) !== policy(indexHtml)) throw new Error('gallery-surface.html must carry the same Content-Security-Policy meta as index.html');
+    await writeFile(resolve(dist, 'gallery-surface.html'), surfaceHtml);
+    await bundle('src/gallery/surface-lab.tsx', 'gallery-surface.js');
 
 
     // The formula lab (#342): the synthetic formula exam, as compiled into e2e/fixtures/plans/fx-math by
@@ -109,11 +112,16 @@ export async function buildApp({ release, loadExams, extraFixturePlans = [], com
     const plan = registry['cyber/1/fx-math/plan'];
     const entry = { id: 'cyber/1/fx-math', directory: 'gallery-math/fx-math', hash: plan.exam_hash, manifestHash: plan.payload.manifest_hash };
     await writeFile(resolve(dist, 'gallery-math/catalog.js'), `(function(r){r.mathLab=${JSON.stringify(entry)};})(self.APCY_DATA=self.APCY_DATA||{});\n`);
-    // The calculator lab (#347): the calculator workspace alone and in the exam frame, for the browser tests.
+    // The calculator lab (#717, #719): the calculator in a box of any size and in the exam frame, for the browser tests.
     const calculatorHtml = await readFile('gallery-calculator.html', 'utf8');
     if (policy(calculatorHtml) !== policy(indexHtml)) throw new Error('gallery-calculator.html must carry the same Content-Security-Policy meta as index.html');
     await writeFile(resolve(dist, 'gallery-calculator.html'), calculatorHtml);
     await bundle('src/gallery/calculator-lab.tsx', 'gallery-calculator.js');
+    // The field lab (#715): the calculator's field alone, in the exam's look and in the phone's.
+    const fieldHtml = await readFile('gallery-field.html', 'utf8');
+    if (policy(fieldHtml) !== policy(indexHtml)) throw new Error('gallery-field.html must carry the same Content-Security-Policy meta as index.html');
+    await writeFile(resolve(dist, 'gallery-field.html'), fieldHtml);
+    await bundle('src/gallery/field-lab.tsx', 'gallery-field.js');
     // The plan lab (#341): the v2 fixture forms through the subject view, the frame and the score providers.
     const planHtml = await readFile('gallery-plan.html', 'utf8');
     if (policy(planHtml) !== policy(indexHtml)) throw new Error('gallery-plan.html must carry the same Content-Security-Policy meta as index.html');
@@ -180,7 +188,7 @@ export async function buildApp({ release, loadExams, extraFixturePlans = [], com
   // Give Help the very same text even under file://, where a separate fetch cannot be relied on.
   define.__LICENCE_NOTICES__ = JSON.stringify(noticeText);
   const main = await bundle('src/main.tsx', 'app.js');
-  if (release) await checkRelease(dist, main, bank ? [`--programs=${releasePrograms}`] : [], `${exams.length + plans.length} exams`);
+  if (release) await checkRelease(dist, [main], bank ? [`--programs=${releasePrograms}`] : [], `${exams.length + plans.length} exams`);
 }
 
 // Font files are not bundled: app.css names them by a URL relative to itself, and they are copied by copyFonts.
@@ -258,9 +266,9 @@ async function writeNotices(dist, release) {
   return noticeText;
 }
 
-async function checkRelease(dist, main, options, holds) {
+async function checkRelease(dist, bundles, options, holds) {
   // Minification can erase the names of harness functions. Check imports too.
-  for (const name of Object.keys(main.metafile.inputs)) {
+  for (const name of bundles.flatMap(({ metafile }) => Object.keys(metafile.inputs))) {
     if (/(?:^|\/)(?:e2e|testing|fixtures|gallery)(?:\/|\.)|\.(?:test|spec)\.[jt]sx?$/.test(name))
       throw new Error(`development input in release: ${name}`);
   }
@@ -293,12 +301,21 @@ async function buildTrainer({ release, releasePrograms, bank, fonts, dist }) {
     onLoad({ filter: /[\\/]content[\\/]generated[\\/]validators\.js$/ },
       async () => ({ contents: await generateValidators(name => name.startsWith('validateTrainer')), loader: 'js' }));
   } };
-  const main = await bundler(dist, { __APCY_RELEASE__: JSON.stringify(release), __APCY_VERSION__: JSON.stringify(appVersion(release)) }, true, [trainerValidators])('src/main-trainer.tsx', 'app.js');
+  const define = { __APCY_RELEASE__: JSON.stringify(release), __APCY_VERSION__: JSON.stringify(appVersion(release)) };
+  const main = await bundler(dist, define, true, [trainerValidators, noDesktopCalculator])('src/main-trainer.tsx', 'app.js');
+  const paper = await buildPaper(dist, define);
   // What is left in the bundle after tree shaking: nothing of the exam engine, its storage, its screens or its words.
   for (const output of Object.values(main.metafile.outputs)) {
     for (const [name, { bytesInOutput }] of Object.entries(output.inputs)) {
       if (bytesInOutput && EXAM_CODE.test(name)) throw new Error(`exam code in the Trainer build: ${name}`);
+      // The scratch paper and the calculator come later, in their own chunk (#721): the start does not load them.
+      if (bytesInOutput && CHUNK_CODE.test(name)) throw new Error(`in what the phone loads at its start: ${name}`);
     }
   }
-  if (release) await checkRelease(dist, main, ['--trainer-only', `--programs=${releasePrograms}`], `${bank.index.packs.length} packs`);
+  for (const output of Object.values(paper.metafile.outputs)) {
+    for (const [name, { bytesInOutput }] of Object.entries(output.inputs)) {
+      if (bytesInOutput && EXAM_CODE.test(name)) throw new Error(`exam code in the Trainer build: ${name}`);
+    }
+  }
+  if (release) await checkRelease(dist, [main, paper], ['--trainer-only', `--programs=${releasePrograms}`], `${bank.index.packs.length} packs`);
 }

@@ -1,8 +1,10 @@
 import { CalcFailure } from './errors';
+import { KEPT } from './kept';
+import { nameLength, type Names } from './names';
 import type { Span } from './types';
 
 /** Punctuation tokens carry their own characters as `kind`: one character, or two for `<=` and `>=`. */
-export type TokenKind = 'number' | 'name' | '+' | '-' | '*' | '/' | '^' | '!' | '(' | ')' | '{' | '}' | ':' | ',' | '=' | '<' | '<=' | '>' | '>=' | 'end';
+export type TokenKind = 'number' | 'name' | '+' | '-' | '*' | '/' | '^' | '!' | '%' | "'" | '(' | ')' | '{' | '}' | ':' | ',' | '=' | '<' | '<=' | '>' | '>=' | '_' | 'end';
 
 export interface Token {
   readonly kind: TokenKind;
@@ -15,14 +17,15 @@ export interface Token {
 // Decimal or scientific notation. `2e` is the number 2 followed by the constant e, not a malformed exponent.
 const NUMBER = /(?:\d+\.?\d*|\.\d+)(?:[eE][+-]?\d+)?/y;
 const NAME = /[A-Za-z_][A-Za-z0-9_]*/y;
-const PUNCTUATION = '+-*/^!(){}:,=<>';
+const PUNCTUATION = "+-*/^!%'(){}:,=<>";
 
 /**
  * Splits one row of text into tokens, ending with an `end` token whose empty span sits at the end of the
  * text (the position reported for "input ended too early"). Only ASCII syntax is accepted; any other
- * character is a `syntax` failure on that character. Length limits are the caller's business.
+ * character is a `syntax` failure on that character. Length limits are the caller's business. With `names`, a run of letters
+ * is cut into the names it is made of; `_` is a token of its own only after `log`, where it begins the base.
  */
-export function tokenize(text: string): Token[] {
+export function tokenize(text: string, names?: Names): Token[] {
   const tokens: Token[] = [];
   let position = 0;
   while (position < text.length) {
@@ -40,8 +43,22 @@ export function tokenize(text: string): Token[] {
       position = end;
       continue;
     }
-    const nameMatch = match(NAME, text, position);
-    if (nameMatch) {
+    const kept = match(KEPT, text, position);
+    if (kept) {
+      const digits = kept.slice(4, -1);
+      const end = position + kept.length;
+      tokens.push({ kind: 'number', text: digits, span: { start: position, end }, value: Number(digits) });
+      position = end;
+      continue;
+    }
+    if (char === '_' && names && tokens[tokens.length - 1]?.text === 'log' && text[position - 1] === 'g') {
+      tokens.push({ kind: '_', text: char, span: { start: position, end: position + 1 } });
+      position += 1;
+      continue;
+    }
+    const run = match(NAME, text, position);
+    if (run) {
+      const nameMatch = names ? run.slice(0, nameLength(run, names)) : run;
       tokens.push({ kind: 'name', text: nameMatch, span: { start: position, end: position + nameMatch.length } });
       position += nameMatch.length;
       continue;

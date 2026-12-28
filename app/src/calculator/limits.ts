@@ -25,6 +25,12 @@ export const LIMITS = {
   /** Evaluation steps all functions together may spend in one graph job (ADR 0004 amendment, section 4). */
   plotJobSteps: 200_000,
   /**
+   * Evaluation steps for one function with a derivative, an integral or a sum in it (#720). They are its own: the other rows are
+   * drawn first, and none of them has less for it. The curve is shown as far as it has come, a piece every `plotPieceSteps`.
+   */
+  plotLongSteps: 16_000_000,
+  plotPieceSteps: 40_000,
+  /**
    * Evaluation steps all functions and pairs together may spend in one points job: roots, extrema, endpoints and
    * intersections of the drawn functions (ADR 0004 amendment, section 4, #349). Each function and each pair is granted at most
    * `plotFunctionSteps` of it.

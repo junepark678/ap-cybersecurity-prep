@@ -48,9 +48,10 @@ enter them. The browser tests read the inputs directly from all ten worksheets
 and use the public Calculator controls. In Unit 9 the displayed roots become
 the integration bounds. For each new lab, use the same controls in
 [study-bc-calculator.spec.ts](../app/e2e/study-bc-calculator.spec.ts) and compare
-the trace, points or row result with values derived independently of the app.
-Allow for the displayed precision. For a sequence, the test shows how to enter
-`seq(1-1/2^n,n,1,5)` as a whole row and trace `n=3` to see `0.875`. For a
+the points or row result with values derived independently of the app.
+Allow for the displayed precision: a point shows five digits. For a sequence,
+the test shows how to type `seq(1-1/2^n,n,1,5)` as a whole row and read the
+point at `n=3` to see `0.875`. For a
 numerical derivative, it checks the scalar row `derivative(x^2+1,2)` against
 `4`. Integration uses `integral(expression,lower,upper)`. Write the
 expression in `x` even when the worksheet uses another variable.
@@ -67,12 +68,13 @@ pnpm exec playwright test study-bc-calculator.spec.ts --project chromium-file
 
 The checked entry is the development calculator gallery, which runs from local
 files after the build. The file project guards against non-file requests.
-In a sitting the available mode depends on the section policy. For polar paths
-and sequences, the graph provides a text trace. Use a Cartesian row for point
-search, as the Unit 9 lab does with the radial difference. Point search samples
-the current view. Derivatives and integrals give numerical estimates, so check
+In a sitting a section without graphing has no graph. The graph marks the
+points of the row being written: a sequence's terms, and a Cartesian row's
+roots, turns and crossings. A polar path has none, so use a value row for a
+radius and a Cartesian row for point search, as the Unit 9 lab does with the
+radial difference. Point search samples the current view. Derivatives and integrals give numerical estimates, so check
 the domain and use a hand result or an independent bound when designing a task.
-Use Graphing for `seq` and keep its whole-number range within 500 terms.
+Keep the whole-number range of `seq` within 500 terms.
 
 ## Print and verify
 

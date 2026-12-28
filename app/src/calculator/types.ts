@@ -20,7 +20,13 @@ export interface Span { readonly start: number; readonly end: number }
  * Syntax and expression errors always carry the offending span; for a limit on the number of rows the span
  * covers the whole row.
  */
-export interface Failure { readonly code: ErrorCode; readonly span: Span; readonly message: string }
+export interface Failure {
+  readonly code: ErrorCode;
+  readonly span: Span;
+  readonly message: string;
+  /** With `unknownName`: more than one row defines the name. */
+  readonly twice?: true;
+}
 
 /** A numeric result. */
 export interface ValueResult { readonly value: number }

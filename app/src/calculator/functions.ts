@@ -4,6 +4,14 @@ import type { Angle } from './types';
 /** Constants of ADR 0004 section 2. They cannot be redefined. */
 export const CONSTANTS: ReadonlyMap<string, number> = new Map([['pi', Math.PI], ['e', Math.E]]);
 
+/** The name of ∞ and what a hand writes for it (#720). Only a bound of an integral takes it: it is no number. */
+export const ENDLESS = 'infinity';
+const ENDLESS_NAMES: ReadonlySet<string> = new Set([ENDLESS, 'inf']);
+export const isEndless = (name: string): boolean => ENDLESS_NAMES.has(name);
+
+/** The function of `log_2(x)`, with the arguments x and 2. */
+export const LOG_BASE = 'log base';
+
 export interface BuiltinFunction {
   readonly minArgs: number;
   readonly maxArgs: number;
@@ -16,9 +24,12 @@ export interface BuiltinFunction {
 const unary = (apply: (x: number, angle: Angle) => number, usesAngle = false): BuiltinFunction =>
   ({ minArgs: 1, maxArgs: 1, usesAngle, apply: ([x], angle) => apply(x!, angle) });
 
+const list = (minArgs: number, apply: (values: readonly number[]) => number): BuiltinFunction => ({ minArgs, maxArgs: Infinity, usesAngle: false, apply });
+
 /**
  * Calls of ADR 0004 section 2. Judgment calls where the ADR is silent: `log` is base 10 and takes one
- * argument; `min` and `max` take two or more arguments; `floor` rounds toward minus infinity.
+ * argument; `min` and `max` take two or more arguments; `floor` rounds toward minus infinity;
+ * `stdev` is the sample's standard deviation and `stdevp` the population's (#720).
  */
 export const BUILTINS: ReadonlyMap<string, BuiltinFunction> = new Map<string, BuiltinFunction>([
   ['derivative', { minArgs: 2, maxArgs: 2, usesAngle: true, apply: () => { throw new Error('derivative is evaluated cooperatively'); } }],
@@ -28,7 +39,7 @@ export const BUILTINS: ReadonlyMap<string, BuiltinFunction> = new Map<string, Bu
   ['sum', { minArgs: 4, maxArgs: 4, usesAngle: true, apply: () => { throw new Error('sum is evaluated cooperatively'); } }],
   ['seq', { minArgs: 4, maxArgs: 4, usesAngle: true, apply: () => { throw new Error('seq is a whole row'); } }],
   ['sqrt', unary(x => {
-    if (x < 0) throw new MathFailure('invalidDomain', 'The real square root of a negative number is undefined.');
+    if (x < 0) throw new MathFailure('invalidDomain', 'root of a negative number');
     return Math.sqrt(x);
   })],
   ['nthroot', { minArgs: 2, maxArgs: 2, usesAngle: false, apply: ([x, n]) => nthRoot(x!, n!) }],
@@ -36,27 +47,76 @@ export const BUILTINS: ReadonlyMap<string, BuiltinFunction> = new Map<string, Bu
   ['exp', unary(Math.exp)],
   ['ln', unary(x => Math.log(positive(x, 'ln')))],
   ['log', unary(x => Math.log10(positive(x, 'log')))],
+  // `log_2(x)`: the parser puts the base second. No row can spell this name.
+  [LOG_BASE, { minArgs: 2, maxArgs: 2, usesAngle: false, apply: ([x, base]) => logarithm(x!, base!) }],
   ['sin', unary((x, angle) => (reliableAngle(x, angle, 'sin'), angle === 'degrees' ? sinDegrees(x) : Math.sin(x)), true)],
   ['cos', unary((x, angle) => (reliableAngle(x, angle, 'cos'), angle === 'degrees' ? cosDegrees(x) : Math.cos(x)), true)],
   ['tan', unary((x, angle) => (reliableAngle(x, angle, 'tan'), angle === 'degrees' ? tanDegrees(x) : tanRadians(x)), true)],
+  ['sec', unary((x, angle) => (reliableAngle(x, angle, 'sec'), 1 / cosine(x, angle)), true)],
+  ['csc', unary((x, angle) => (reliableAngle(x, angle, 'csc'), 1 / sine(x, angle)), true)],
+  ['cot', unary((x, angle) => (reliableAngle(x, angle, 'cot'), (angle === 'degrees' ? cosDegrees(x) : Math.cos(x)) / sine(x, angle)), true)],
   ['asin', unary((x, angle) => fromRadians(Math.asin(unitInterval(x, 'asin')), angle), true)],
   ['acos', unary((x, angle) => fromRadians(Math.acos(unitInterval(x, 'acos')), angle), true)],
   ['atan', unary((x, angle) => fromRadians(Math.atan(x), angle), true)],
+  ['asec', unary((x, angle) => fromRadians(Math.acos(unitInterval(1 / x, 'asec')), angle), true)],
+  ['acsc', unary((x, angle) => fromRadians(Math.asin(unitInterval(1 / x, 'acsc')), angle), true)],
+  // Between 0 and pi, as calculus has it: it falls without a jump.
+  ['acot', unary((x, angle) => fromRadians(x === 0 ? Math.PI / 2 : Math.atan(1 / x) + (x < 0 ? Math.PI : 0), angle), true)],
   ['floor', unary(Math.floor)],
+  ['mean', list(1, values => mean(values))],
+  ['median', list(1, values => median(values))],
+  ['stdev', list(2, values => Math.sqrt(squares(values) / (values.length - 1)))],
+  ['stdevp', list(1, values => Math.sqrt(squares(values) / values.length))],
   ['min', { minArgs: 2, maxArgs: Infinity, usesAngle: false, apply: args => Math.min(...args) }],
   ['max', { minArgs: 2, maxArgs: Infinity, usesAngle: false, apply: args => Math.max(...args) }]
 ]);
 
-/** Names a row may not define: constants and built-in functions. */
-export const isReservedName = (name: string): boolean => CONSTANTS.has(name) || BUILTINS.has(name);
+/** Names a row may not define: constants, ∞ and built-in functions. */
+export const isReservedName = (name: string): boolean => CONSTANTS.has(name) || BUILTINS.has(name) || isEndless(name);
+
+/** Functions whose name a row may still give a value: `mean = 86.6` was one before `mean(...)` was there, and `sec = 30` seconds. */
+export const ALSO_VALUES: ReadonlySet<string> = new Set(['mean', 'median', 'stdev', 'stdevp', 'sec', 'csc', 'cot']);
+
+/** Added with compensation, so the mean of a list does not depend on its order in the last digit. */
+function total(values: readonly number[]): number {
+  let sum = 0;
+  let lost = 0;
+  for (const value of values) {
+    const next = sum + value;
+    lost += Math.abs(sum) >= Math.abs(value) ? (sum - next) + value : (value - next) + sum;
+    sum = next;
+  }
+  return sum + lost;
+}
+const mean = (values: readonly number[]): number => total(values) / values.length;
+function median(values: readonly number[]): number {
+  const sorted = [...values].sort((a, b) => a - b);
+  const middle = sorted.length >> 1;
+  return sorted.length % 2 ? sorted[middle]! : (sorted[middle - 1]! + sorted[middle]!) / 2;
+}
+/** The sum of the squared distances from the mean. */
+function squares(values: readonly number[]): number {
+  const centre = mean(values);
+  return total(values.map(value => (value - centre) ** 2));
+}
 
 function positive(x: number, name: string): number {
-  if (x <= 0) throw new MathFailure('invalidDomain', `${name} is only defined for positive numbers.`);
+  if (x <= 0) throw new MathFailure('invalidDomain', `${name} needs a positive number`);
   return x;
 }
 
+/** Exact where the base has a whole power that is x: log_3(243) is 5. */
+function logarithm(x: number, base: number): number {
+  positive(x, 'log');
+  if (base <= 0 || base === 1) throw new MathFailure('invalidDomain', 'base of a logarithm', 1);
+  if (base === 10) return Math.log10(x);
+  if (base === 2) return Math.log2(x);
+  const value = Math.log(x) / Math.log(base);
+  return Math.pow(base, Math.round(value)) === x ? Math.round(value) : value;
+}
+
 function unitInterval(x: number, name: string): number {
-  if (x < -1 || x > 1) throw new MathFailure('invalidDomain', `${name} is only defined for arguments from -1 to 1.`);
+  if (x < -1 || x > 1) throw new MathFailure('invalidDomain', `${name} needs -1 to 1`);
   return x;
 }
 
@@ -100,7 +160,7 @@ function cosDegrees(degrees: number): number {
 function tanDegrees(degrees: number): number {
   const { turns, rest } = quarterTurns(degrees, 180);
   if (turns % 2 === 0) return Math.tan(radiansOf(rest)) + 0;
-  if (rest === 0) throw new MathFailure('invalidDomain', 'tan is undefined at odd multiples of 90 degrees.');
+  if (rest === 0) throw new MathFailure('invalidDomain', 'tan is undefined');
   return -1 / Math.tan(radiansOf(rest)); // tan(rest + 90 degrees) is -cot(rest)
 }
 
@@ -131,7 +191,7 @@ function reliableAngle(x: number, angle: Angle, name: string): void {
   if (Math.abs(x) < (angle === 'degrees' ? RELIABLE_DEGREES : RELIABLE_RADIANS)) return;
   const unit = angle === 'degrees' ? 'degrees' : 'radians';
   const limit = angle === 'degrees' ? RELIABLE_DEGREES_TEXT : RELIABLE_RADIANS_TEXT;
-  throw new MathFailure('illConditioned', `${name} of an angle this large is ill-conditioned: use an angle below ${limit} ${unit}.`, 0);
+  throw new MathFailure('illConditioned', `${name} needs an angle below ${limit} ${unit}`, 0);
 }
 
 /**
@@ -141,12 +201,35 @@ function reliableAngle(x: number, angle: Angle, name: string): void {
  * is exact, so the multiple of pi/2 below is never too large for it.
  */
 function tanRadians(x: number): number {
-  const multiple = Math.round(x / (Math.PI / 2));
-  if (Math.abs(multiple) % 2 === 1) {
-    const distance = (x - multiple * HALF_PI_HIGH) - multiple * HALF_PI_LOW;
-    if (Math.abs(distance) <= 2 * ulp(x)) throw new MathFailure('invalidDomain', 'tan is undefined at odd multiples of pi/2.');
-  }
+  if (atQuarterTurn(x, 1)) throw new MathFailure('invalidDomain', 'tan is undefined');
   return Math.tan(x);
+}
+/** Whether a function is 0 at the angle that x is written for: the double nearest pi is not pi either, and its sine is 1.2e-16. */
+const ZERO_TURNS: ReadonlyMap<string, 0 | 1> = new Map([['sin', 0], ['tan', 0], ['cos', 1], ['cot', 1]]);
+export function isZeroThere(name: string, x: number): boolean {
+  const parity = ZERO_TURNS.get(name);
+  return parity !== undefined && atQuarterTurn(x, parity);
+}
+
+/** Whether x is a whole number of quarter turns, an odd one (`parity` 1) or an even one (0), as near as a double can be. */
+function atQuarterTurn(x: number, parity: 0 | 1): boolean {
+  const multiple = Math.round(x / (Math.PI / 2));
+  const distance = (x - multiple * HALF_PI_HIGH) - multiple * HALF_PI_LOW;
+  return Math.abs(multiple) % 2 === parity && Math.abs(distance) <= (x === 0 ? 0 : 2 * ulp(x));
+}
+
+/** What sec, csc and cot divide by: a cosine or a sine that is not 0. */
+function cosine(x: number, angle: Angle): number {
+  if (angle === 'radians' && atQuarterTurn(x, 1)) throw new MathFailure('invalidDomain', 'undefined there');
+  return nonzero(angle === 'degrees' ? cosDegrees(x) : Math.cos(x));
+}
+function sine(x: number, angle: Angle): number {
+  if (angle === 'radians' && atQuarterTurn(x, 0)) throw new MathFailure('invalidDomain', 'undefined there');
+  return nonzero(angle === 'degrees' ? sinDegrees(x) : Math.sin(x));
+}
+function nonzero(value: number): number {
+  if (value === 0) throw new MathFailure('invalidDomain', 'undefined there');
+  return value;
 }
 
 /** Spacing of doubles at `x` (x is not zero here). */
@@ -154,10 +237,10 @@ const ulp = (x: number): number => 2 ** (Math.floor(Math.log2(Math.abs(x))) - 52
 
 /** Real n-th root: odd n takes the real root of a negative number, even n needs x >= 0, n must be a non-zero integer. */
 function nthRoot(x: number, n: number): number {
-  if (!Number.isInteger(n) || n === 0) throw new MathFailure('invalidDomain', 'nthroot needs a non-zero whole-number root index.');
+  if (!Number.isInteger(n) || n === 0) throw new MathFailure('invalidDomain', 'root index');
   if (n < 0) return 1 / nthRoot(x, -n);
   if (x < 0) {
-    if (n % 2 === 0) throw new MathFailure('invalidDomain', 'An even root of a negative number is not real.');
+    if (n % 2 === 0) throw new MathFailure('invalidDomain', 'even root of a negative number');
     return -Math.pow(-x, 1 / n);
   }
   return n === 3 ? Math.cbrt(x) : Math.pow(x, 1 / n);
@@ -168,8 +251,8 @@ function nthRoot(x: number, n: number): number {
  * bound, so a factorial is one evaluator step without yielding per iteration (see `evaluateNode`).
  */
 export function factorial(n: number): number {
-  if (!Number.isInteger(n) || n < 0) throw new MathFailure('invalidDomain', 'Factorial needs a whole number that is not negative.');
-  if (n > 170) throw new MathFailure('overflow', 'The factorial is too large to represent.');
+  if (!Number.isInteger(n) || n < 0) throw new MathFailure('invalidDomain', 'factorial needs a whole number');
+  if (n > 170) throw new MathFailure('overflow', 'too large');
   let product = 1;
   for (let k = 2; k <= n; k += 1) product *= k;
   return product;
@@ -184,10 +267,10 @@ export interface Rational { readonly numerator: number; readonly denominator: nu
  * is odd. `rational` is that literal ratio, or null when the exponent is not one.
  */
 export function power(base: number, exponent: number, rational: Rational | null): number {
-  if (base === 0 && exponent < 0) throw new MathFailure('divisionByZero', 'Zero cannot be raised to a negative power.');
+  if (base === 0 && exponent < 0) throw new MathFailure('divisionByZero', 'zero to a negative power');
   if (base < 0 && !Number.isInteger(exponent)) {
     if (!rational || rational.denominator % 2 === 0) {
-      throw new MathFailure('invalidDomain', 'A negative base needs a whole-number exponent or a literal ratio with an odd denominator.');
+      throw new MathFailure('invalidDomain', 'power of a negative base');
     }
     const magnitude = Math.pow(-base, rational.numerator / rational.denominator);
     return Math.abs(rational.numerator) % 2 === 1 ? -magnitude : magnitude;

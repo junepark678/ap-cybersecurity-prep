@@ -35,43 +35,40 @@ if (process.env.APCY_STUDY_SAT === '1') test('untimed SAT-1 study: reference, gr
   }
   await page.getByRole('button', button('Close reference sheet')).press('Enter');
 
+  // The two labs of the SAT worksheets (study-sat/sets), done as they are written.
   await page.getByRole('button', button('Calculator')).press('Enter');
-  const calculator = page.getByRole('region', { name: 'Calculator workspace' });
-  const mode = page.getByRole('dialog', { name: 'Calculator' });
-  await mode.getByRole('radio', { name: 'Graphing', exact: true }).check();
-  await expect(calculator).toHaveAttribute('data-mode', 'graphing');
-  const graph = calculator.locator('canvas.Graph__canvas');
-  const firstExpression = calculator.getByRole('textbox', { name: 'Expression 1', exact: true });
-  await firstExpression.fill('y=18+4*x');
-  await calculator.getByRole('button', button('Add expression')).click();
-  await calculator.getByRole('textbox', { name: 'Expression 2', exact: true }).fill('y=6+6*x');
-  const bounds = calculator.getByRole('form', { name: 'Bounds' });
-  await bounds.getByRole('textbox', { name: 'x min', exact: true }).fill('0');
-  await bounds.getByRole('textbox', { name: 'x max', exact: true }).fill('12');
-  await bounds.getByRole('textbox', { name: 'y min', exact: true }).fill('0');
-  await bounds.getByRole('textbox', { name: 'y max', exact: true }).fill('100');
-  await bounds.getByRole('button', button('Apply bounds')).click();
+  const calculator = page.getByRole('dialog', { name: 'Calculator' }).locator('.Wk');
+  const graph = calculator.locator('.Wk__graph canvas');
+  await expect(calculator.getByRole('textbox', { name: 'Row 1', exact: true })).toBeFocused();
+  await page.keyboard.type('y=18+4*x');
+  await page.keyboard.press('Enter');
+  await page.keyboard.type('y=6+6*x');
+  await calculator.locator('.WkBar [data-part="menu"]').click();
+  for (const [name, edge] of [['x from', '0'], ['x to', '12'], ['y from', '0'], ['y to', '100']] as const) {
+    await page.getByRole('textbox', { name, exact: true }).fill(edge);
+  }
+  await page.keyboard.press('Escape');
   await expect(graph).toHaveAttribute('data-render', 'done');
   await expect(graph).toHaveAccessibleName(/x from 0 to 12, y from 0 to 100/);
-  const points = calculator.getByRole('combobox', { name: 'Show', exact: true });
-  await points.selectOption({ label: 'Intersections' });
-  await expect(calculator.getByRole('listbox', { name: 'Points found' })).toContainText('(6, 42)');
+  await graph.focus();
+  await page.keyboard.press('Tab');
+  await expect(calculator.locator('.GraphSurface__live')).toHaveText(/^Intersection of .+: \(6, 42\)$/);
 
-  await calculator.locator('.CalcFit summary').click();
-  const fit = calculator.getByRole('table', { name: 'Fit paired data' });
-  await calculator.getByRole('combobox', button('Model')).selectOption({ label: 'Linear' });
-  const pairs = [[1, 2.5], [2, 2.75], [4, 4.25], [5, 5.5]];
-  for (const [index, [x, y]] of pairs.entries()) {
-    if (index > 0) await calculator.getByRole('button', button('Add data row')).click();
-    await fit.getByRole('textbox', { name: `Row ${index + 1}, x` }).fill(String(x));
-    await fit.getByRole('textbox', { name: `Row ${index + 1}, y` }).fill(String(y));
+  await calculator.locator('[data-part="add"]').click();
+  await page.getByRole('menuitem', { name: 'Table', exact: true }).click();
+  for (const cell of [1, 2.5, 2, 2.75, 4, 4.25, 5, 5.5]) {
+    await page.keyboard.type(String(cell));
+    await page.keyboard.press('Enter');
   }
-  const values = calculator.locator('.CalcFit__values dd');
-  await expect(values.nth(0)).toHaveText('0.75');
-  await expect(values.nth(1)).toHaveText('1.5');
-  const predictAt = calculator.getByRole('textbox', { name: 'Predict at x', exact: true });
-  await predictAt.fill('3.5');
-  await expect(calculator.locator('.CalcFit output')).toHaveText('Predicted y = 4.125');
-  await predictAt.fill('4');
-  await expect(calculator.locator('.CalcFit output')).toHaveText('Predicted y = 4.5');
+  await calculator.locator('[data-part="fit"]').click();
+  await page.getByRole('menuitemradio', { name: 'Line', exact: true }).click();
+  await expect(calculator.locator('[data-part="equation"]')).toContainText('f(x) = 0.75x + 1.5');
+  await calculator.locator('[data-part="add"]').click();
+  await page.getByRole('menuitem', { name: 'Expression', exact: true }).click();
+  const value = calculator.locator('.WkRow').last().locator('.WkResult');
+  await page.keyboard.type('f(3.5)');
+  await expect(value).toHaveAttribute('data-value', '4.125');
+  await page.keyboard.press('Enter');
+  await page.keyboard.type('f(4)');
+  await expect(value).toHaveAttribute('data-value', '4.5');
 });

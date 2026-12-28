@@ -129,7 +129,7 @@ describe('slices of at most 8 ms inside calculus', () => {
 });
 
 describe('cancellation within 50 ms of work inside calculus', () => {
-  it.each([['an integral', HEAVY, 3000], ['a derivative', 'derivative(x^1000,1)', 60], ['a nested integral', 'integral(integral(x^2,0,x),0,1)', 600]])(
+  it.each([['an integral', HEAVY, 3000], ['a derivative', 'derivative(x^1000,1)', 12], ['a nested integral', 'integral(integral(x^2,0,x),0,1)', 600]])(
     'stops %s at the next step, not later than the bound', (_name, text, cancelAfterMs) => {
       const sim = simulation(() => 3);
       const engine = new RowEngine();
@@ -202,7 +202,7 @@ describe('an over-budget job keeps its own code through nested calculus', () => 
     expect(result).toMatchObject({ code: 'budgetExceeded' });
   });
   it('is not reported as undefinedInInterval or notConverged from a stale outer sample', () => {
-    const result = evaluateExpression('integral(derivative(integral(sin(100*x),0,1),x),0,1)');
+    const result = evaluateExpression('integral(derivative(integral(sin(100*x*t),0,1,t),x),0,1)');
     expect(isFailure(result) && result.code).toBe('budgetExceeded');
   });
 });

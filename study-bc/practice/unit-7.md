@@ -20,16 +20,16 @@ from the differential equation. Check that slope numerically, then verify the
 initial condition and the equation for all real \(x\) by hand. Both variables
 are dimensionless. Explain why a check at one point can miss an error.
 
-In a section that allows graphing, open **Calculator** and choose **Graphing**
-under **Mode** if needed. Start with an empty workspace, select **Radians**, and
-press **Reset view**. Type each row and press **Enter** after each.
+In a section that allows a calculator, open **Calculator** with no rows
+(**Clear** in its menu removes them), choose **Radians** in the menu, and type
+the row below.
 
 ```text
 derivative(2*x^3-3*x^2+1,1)
 ```
 
-Read the displayed scalar value and its accessible text label. State what it
-checks and what it cannot establish.
+Read the value at the end of the row. State what it checks and what it cannot
+establish.
 
 **Paper route.** Differentiate the polynomial term by term, then evaluate at
 \(x=1\). Compare the derivative to the right side for arbitrary \(x\). Check the

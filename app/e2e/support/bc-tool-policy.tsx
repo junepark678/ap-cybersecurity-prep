@@ -1,6 +1,6 @@
 import { useState } from 'preact/hooks';
 import { render } from 'preact';
-import { CalculatorStores, CalculatorWorkspace, type CalculatorPolicy } from '../../src/calculator/ui';
+import { Calculator, CalculatorStores, type CalculatorPolicy } from '../../src/calculator/ui';
 import { CalculatorSession, type SessionUpdate } from '../../src/calculator/session';
 import { createVersionedDataLoader, type VersionedCatalogueEntry } from '../../src/content/versioned';
 import { fitsPlanSnapshot, inspectPlanSnapshot } from '../../src/engine/plan-snapshot';
@@ -19,7 +19,7 @@ function FitWorkspace({ session, policy }: { session: PlanSession; policy: Calcu
   }));
   if (policy !== 'graphing') return null;
   const store = stores.get(session.id, ['graphing']);
-  return <CalculatorWorkspace store={store} />;
+  return <Calculator store={store} />;
 }
 
 void createVersionedDataLoader().open(entry).then(async exam => {

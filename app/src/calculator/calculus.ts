@@ -87,6 +87,12 @@ function fromOrdinal(position: bigint): number {
 
 /** Relative tolerance of a derivative (ADR 0004). */
 const DERIVATIVE_TOLERANCE = 1e-8;
+/** The same for a curve that is drawn. */
+const DRAWN_TOLERANCE = 1e-7;
+/** For a slope that an integral asks for: an error that is this part of the steepest slope near by is as good. */
+const INSIDE_TOLERANCE = 1e-10;
+/** What is still good enough for a curve, once closer steps no longer make it better: the samples have a noise of their own. */
+const DRAWN_ENOUGH = 1e-4;
 /** Each one-sided estimate must itself converge, and agree with the central one, to this fraction of the local slope scale. */
 const SIDE_TOLERANCE = 1e-6;
 /** A derivative that is zero is certified when its error is below this (absolute) and no larger than the estimate. */
@@ -111,11 +117,22 @@ interface Row { readonly central: number[]; readonly right: number[]; readonly l
  * counts only when the central estimate meets the tolerance by its own error estimate and both one-sided
  * estimates converge on their own and agree with it. Two adjacent rows must agree, so a cusp, a corner or a jump
  * (whose side slopes differ, or diverge) fails with `notConverged`, as does rounding that hides the derivative.
+ *
+ * `part` is there for a slope that is a part of something larger (#720), an integral or a curve: the tolerance is also met by
+ * an error that is a small part of the `steepest` slope known or seen. Beside a zero of the derivative its own size says nothing,
+ * and the integral would have no value, the curve a hole. For a curve `column` is about the width of one: the ladder begins
+ * there. The derivative of a derivative or of an integral has samples that are only nearly right: there the best estimate
+ * is taken when the next is no better.
  */
-export function* derivative(fn: Sample, x: number, span: Span): Generator<void, number> {
+export function* derivative(fn: Sample, x: number, span: Span, part?: { readonly column: number | undefined; readonly steepest: number }): Generator<void, number> {
+  const drawn = part?.column;
   const center = yield* fn(x);
-  const base = 2 ** exponentOf(Math.max(1, Math.abs(x)));
+  const whole = 2 ** exponentOf(Math.max(1, Math.abs(x)));
+  const base = drawn === undefined ? whole : Math.min(whole, Math.max(32 * drawn, whole / 64));
   let firstMiss: CalcFailure | null = null;
+  // The curve of an integral ends where the integral does, and its slope is drawn up to there.
+  const missed = (error: unknown): error is CalcFailure => isUndefinedSample(error)
+    || (drawn !== undefined && error instanceof CalcFailure && (error.code === 'undefinedInInterval' || error.code === 'notConverged'));
 
   // The pilot pair: a local pair that is independent of the ladder, so that a function which is flat only because
   // everything near x has rounded alike cannot pass for a constant.
@@ -124,7 +141,7 @@ export function* derivative(fn: Sample, x: number, span: Span): Generator<void, 
   try {
     pilotFlat = (yield* fn(x + pilotStep)) === center && (yield* fn(x - pilotStep)) === center;
   } catch (error) {
-    if (!isUndefinedSample(error)) throw error;
+    if (!missed(error)) throw error;
     firstMiss ??= error;
   }
 
@@ -146,6 +163,11 @@ export function* derivative(fn: Sample, x: number, span: Span): Generator<void, 
   let candidate: { readonly value: number; readonly zero: boolean } | null = null;
   let anyRow = false;
   let sidesDisagree = false;
+  let steepest = part?.steepest ?? 0;
+  /** For a curve: the last estimate that is good enough, and whether one before it agreed. */
+  let enough: { readonly value: number; readonly error: number; readonly sure: boolean } | null = null;
+  const tolerance = (value: number): number =>
+    (drawn !== undefined ? DRAWN_TOLERANCE * Math.max(Math.abs(value), steepest) : Math.max(DERIVATIVE_TOLERANCE * Math.abs(value), INSIDE_TOLERANCE * steepest));
 
   for (let index = 0; index < LADDER_ROWS; index += 1) {
     const step = base * 2 ** -(FIRST_SHIFT + index);
@@ -159,7 +181,7 @@ export function* derivative(fn: Sample, x: number, span: Span): Generator<void, 
       right = yield* fn(plus);
       left = yield* fn(minus);
     } catch (error) {
-      if (!isUndefinedSample(error)) throw error;
+      if (!missed(error)) throw error;
       firstMiss ??= error;
       // A miss discards the row and the history: nothing is bridged across the gap.
       previous = null; run = 0; equalRun = 0; flatWindows = 0; candidate = null; subnormalRun = false;
@@ -175,6 +197,7 @@ export function* derivative(fn: Sample, x: number, span: Span): Generator<void, 
       right: [(rightScaled - center0) / stepRight],
       left: [(center0 - leftScaled) / stepLeft]
     };
+    if (part && run === 0) steepest = Math.max(steepest, Math.abs(row.right[0]!), Math.abs(row.left[0]!));
     for (let order = 1; order <= Math.min(run, WINDOW - 1); order += 1) {
       const centralRatio = 4 ** order - 1;
       const sideRatio = 2 ** order - 1;
@@ -218,6 +241,7 @@ export function* derivative(fn: Sample, x: number, span: Span): Generator<void, 
     const spread = (table: 'central' | 'right' | 'left'): number =>
       Math.max(Math.abs(row[table][order]! - row[table][order - 1]!), Math.abs(row[table][order]! - prior![table][order - 1]!));
     const value = row.central[order]!;
+    const size = Math.max(Math.abs(value), steepest);
     const centralError = spread('central') + noise;
     const rightValue = row.right[order]!;
     const leftValue = row.left[order]!;
@@ -232,7 +256,7 @@ export function* derivative(fn: Sample, x: number, span: Span): Generator<void, 
     const sideGap = Math.abs(rightValue - leftValue);
     // Only rounding is allowed here, not the truncation spread: a large spread would let two sides that have both
     // extrapolated to different values (9 and 11) pass as one.
-    const sideAllowance = SIDE_TOLERANCE * Math.max(Math.abs(value), Math.abs(rightValue), Math.abs(leftValue)) + 8 * noise;
+    const sideAllowance = SIDE_TOLERANCE * Math.max(size, Math.abs(rightValue), Math.abs(leftValue)) + 8 * noise;
     const sidesAgree = sideGap <= sideAllowance;
     if (rightError <= bound && leftError <= bound && (sideGap > bound || !sidesAgree)) sidesDisagree = true;
 
@@ -240,26 +264,35 @@ export function* derivative(fn: Sample, x: number, span: Span): Generator<void, 
     if (rightResolved && leftResolved && sidesAgree) {
       // A zero is certified only from ordinates that have their full precision: below ~1e-308 they have not.
       if (Math.abs(value) <= centralError && centralError <= ZERO_ERROR * scale) current = subnormalRun ? null : { value: 0, zero: true };
-      else if (centralError <= DERIVATIVE_TOLERANCE * Math.abs(value)) current = { value, zero: false };
+      else if (centralError <= tolerance(value)) current = { value, zero: false };
     }
-    if (current && candidate && agree(candidate, current)) {
+    if (current && candidate && (agree(candidate, current) || (part && Math.abs(current.value - candidate.value) <= tolerance(value)))) {
       if (current.zero) return 0;
       const result = scalb(current.value, -scaleExponent);
       // The extrapolation is finite in the scaled units; converting back can still overflow.
-      if (!Number.isFinite(result)) throw new CalcFailure('overflow', span, 'The derivative is too large to represent.');
+      if (!Number.isFinite(result)) throw new CalcFailure('overflow', span, 'too large');
       // ... or underflow: a slope that rounds onto the sparse subnormals has lost more than the tolerance in that
       // conversion alone, however accurate the working-scale estimate was.
       if (Math.abs(scalb(result, scaleExponent) - current.value) > DERIVATIVE_TOLERANCE * Math.abs(current.value)) {
-        throw new CalcFailure('notConverged', span, 'The derivative is too small to be represented to the required accuracy.');
+        throw new CalcFailure('notConverged', span, 'too small');
       }
       return result;
     }
     candidate = current;
+    if (drawn === undefined) continue;
+    const error = Math.max(centralError, rightError / 4, leftError / 4, sideGap / 4);
+    if (error <= DRAWN_ENOUGH * size) {
+      if (enough?.sure && error >= enough.error) break;
+      const sure: boolean = enough !== null && Math.abs(value - enough.value) <= DRAWN_ENOUGH * size;
+      enough = { value, error, sure };
+    } else if (enough?.sure) break;
+    else enough = null;
   }
+  if (enough?.sure) return scalb(enough.value, -scaleExponent);
   if (!anyRow && firstMiss) throw firstMiss;
   throw new CalcFailure('notConverged', span, sidesDisagree
-    ? 'The derivative did not converge: the slopes on the two sides of this point disagree (a corner, cusp or jump).'
-    : 'The derivative did not converge: the function may have a cusp, a jump, a singularity here, or too large an offset for its derivative to be resolved.');
+    ? 'sides disagree'
+    : 'not converged');
 }
 
 /** Two adjacent qualifying rows agree when both are certified zeros, or both are non-zero and within the tolerance. */
@@ -398,7 +431,8 @@ export function* integrate(fn: Sample, a: number, b: number, span: Span): Genera
       TOTAL_ROUNDOFF_UNITS * EPSILON * total.absolute,
       INTEGRAL_TOLERANCE * Math.min(total.absolute, Math.max(scalb(1, -total.exponent), Math.abs(total.integral)))
     );
-    const diagnosticTarget = INTEGRAL_TOLERANCE * total.diagnosticAbsolute;
+    // What rounding leaves of the ordinates is left in their differences too: cos(x^2) from 0 to 0.01 is 1 to within 5e-9 (#720).
+    const diagnosticTarget = Math.max(TOTAL_ROUNDOFF_UNITS * EPSILON * total.absolute, INTEGRAL_TOLERANCE * total.diagnosticAbsolute);
     const mainExcess = excess(total.error, mainTarget);
     const diagnosticExcess = excess(total.diagnosticError, diagnosticTarget);
     if (mainExcess <= 1 && diagnosticExcess <= 1) {
@@ -411,7 +445,7 @@ export function* integrate(fn: Sample, a: number, b: number, span: Span): Genera
       // A result no larger than the rounding error of the estimate is indistinguishable from zero.
       const snapped = Math.abs(total.integral) <= ROUNDOFF_UNITS * EPSILON * total.absolute ? 0 : total.integral;
       const result = scalb(snapped, total.exponent);
-      if (!Number.isFinite(result)) throw new CalcFailure('overflow', span, 'The result is too large to represent.');
+      if (!Number.isFinite(result)) throw new CalcFailure('overflow', span, 'too large');
       // Converting back from the working scale must not itself cost accuracy: a result that rounds onto the sparse
       // subnormal numbers (or onto zero) has lost more than the tolerance in that conversion alone.
       if (snapped !== 0 && Math.abs(scalb(result, -total.exponent) - snapped) > INTEGRAL_TOLERANCE * Math.abs(snapped)) {
@@ -426,8 +460,8 @@ export function* integrate(fn: Sample, a: number, b: number, span: Span): Genera
     // double is then found and reported as undefined, not as a failure to converge.
     const [low, high] = leafRange(leaf);
     if (ordinal(high) - ordinal(low) <= BigInt(TERMINAL_SCAN)) yield* terminalScan(context, low, high);
-    if (leaves.length >= MAX_LEAVES) throw notConverged(span, `it needed more than ${MAX_LEAVES} intervals`);
-    if (leaf.depth >= MAX_DEPTH) throw notConverged(span, `the integrand near x = ${String(low)} cannot be resolved`);
+    if (leaves.length >= MAX_LEAVES) throw notConverged(span, `too many intervals`);
+    if (leaf.depth >= MAX_DEPTH) throw notConverged(span, `near ${low}`);
     const children = leaf.kind === 'whole'
       ? [bisectWhole(context, leaf, 'near-lo'), bisectWhole(context, leaf, 'near-hi')]
       : [bisectPart(context, leaf, false), bisectPart(context, leaf, true)];
@@ -435,6 +469,69 @@ export function* integrate(fn: Sample, a: number, b: number, span: Span): Genera
     leaves.splice(index, 1, first, second);
     yield;
   }
+}
+
+/** The two ways agree in every digit that is shown, and one more. */
+const SAME_INTEGRAL = 1e-11;
+
+/** What is left of an integrand where numbers end, as a part of the integral, is this small: beyond, it counts as 0. */
+const LEFT_OVER = 1e-20;
+/** As far from the finite bound as this, differences are lost to rounding. */
+const BESIDE = 1e-12;
+
+/**
+ * The integral of `fn` with one bound or both at ∞ (#720): from the finite one on, with x = a + ((1 - t) / t)^p for t from 0 to 1,
+ * once with p = 1 and once with p = 3. What the first way does not see of a tail or a peak the second sees elsewhere, so a
+ * value is given only where both have one and it is the same. A tail that goes down as slowly as 1/x never has one.
+ * `e^x` in `x / e^x` is too large far out, and `cos(x)` has no digits: such an integrand is 0 from there on if it is next to
+ * nothing before.
+ */
+export function* integrateToInfinity(fn: Sample, a: number, b: number, span: Span): Generator<void, number> {
+  if (a === b) throw notConverged(span, 'no interval');
+  if (a > b) return -(yield* integrateToInfinity(fn, b, a, span));
+  if (!Number.isFinite(a) && !Number.isFinite(b)) return (yield* integrateToInfinity(fn, a, 0, span)) + (yield* integrateToInfinity(fn, 0, b, span));
+  const [from, side] = Number.isFinite(a) ? [a, 1] : [b, -1];
+  let reach = Infinity;
+  let left = 0;
+  /** The integrand `far` from the finite bound, or null where numbers have ended. */
+  const height = function* (far: number): Generator<void, number | null> {
+    try {
+      return yield* fn(from + side * far);
+    } catch (error) {
+      if (error instanceof CalcFailure && (error.code === 'overflow' || error.code === 'illConditioned')) return null;
+      // `e^x - 1` is 0 right beside 0. One place there weighs nothing: whether the integrand has an end, those around it say.
+      if (error instanceof CalcFailure && error.code === 'divisionByZero' && far < BESIDE) return 0;
+      throw error;
+    }
+  };
+  /** Finds how far the integrand goes, once it has no value at `far`: to within a hundredth. */
+  const findReach = function* (far: number): Generator<void> {
+    let [near, step] = [far / 2, far / 4];
+    while (near > 1e-3 && (yield* height(near)) === null) [near, step] = [near / 2, near / 4];
+    for (; step > near / 100; step /= 2) if ((yield* height(near + step)) !== null) near += step;
+    reach = near;
+    for (const part of [1, 0.99, 0.97]) left = Math.max(left, Math.abs((yield* height(near * part)) ?? Infinity) * near);
+  };
+  const along = (p: number): Sample => function* (t) {
+    const s = (1 - t) / t;
+    const far = s ** p;
+    if (far > reach) return 0;
+    const value = yield* height(far);
+    if (value !== null) {
+      const weighed = value * p * s ** (p - 1) / t / t;
+      if (Number.isFinite(weighed)) return weighed;
+    } else if (reach === Infinity) {
+      yield* findReach(far);
+      return 0;
+    }
+    throw notConverged(span, 'too far out');
+  };
+  const first = yield* integrate(along(1), 0, 1, span);
+  const second = yield* integrate(along(3), 0, 1, span);
+  // Nothing at all is what a peak far out looks like to both.
+  if (!(Math.abs(first - second) <= SAME_INTEGRAL * Math.abs(first)) || first === 0) throw notConverged(span, 'two ways differ');
+  if (!(left <= LEFT_OVER * Math.abs(first))) throw notConverged(span, 'too far out');
+  return first;
 }
 
 interface Context {
@@ -461,7 +558,7 @@ function* bisectWhole(context: Context, leaf: Leaf, kind: 'near-lo' | 'near-hi')
 
 function* bisectPart(context: Context, leaf: Leaf, upper: boolean): Generator<void, Leaf> {
   const middle = (leaf.first + leaf.last) / 2;
-  if (!(leaf.first < middle && middle < leaf.last)) throw notConverged(context.span, 'the integrand cannot be resolved any finer');
+  if (!(leaf.first < middle && middle < leaf.last)) throw notConverged(context.span, 'no finer');
   return yield* evaluateLeaf(context, leaf.panel, leaf.kind, upper ? middle : leaf.first, upper ? leaf.last : middle, leaf.depth + 1);
 }
 
@@ -578,7 +675,7 @@ function* evaluateLeaf(
       if (x <= context.lo || x >= context.hi) {
         throw root
           ? illConditioned(context.span, 'the interval is too narrow for its position to be sampled')
-          : notConverged(context.span, 'the integrand is unresolved at a limit');
+          : notConverged(context.span, 'at a limit');
       }
     }
   }
@@ -801,6 +898,27 @@ function channel(minus: readonly number[], plus: readonly number[], half: number
   return { integral, absolute: mass, error };
 }
 
+/**
+ * One Kronrod rule over a short piece that is drawn, or null where its two sums do not agree and the piece has to be taken
+ * whole (#720).
+ */
+export function* shortPiece(fn: Sample, from: number, to: number): Generator<void, number | null> {
+  const half = (to - from) / 2;
+  const middle = from + half;
+  let kronrod = 0;
+  let gauss = 0;
+  let mass = 0;
+  for (let index = 0; index < NODE_COUNT; index += 1) {
+    for (const side of index === CENTRE ? [0] : [-1, 1]) {
+      const value = yield* fn(middle + side * half * NODES[index]!);
+      kronrod += KRONROD_WEIGHTS[index]! * value;
+      gauss += GAUSS_WEIGHTS[index]! * value;
+      mass += KRONROD_WEIGHTS[index]! * Math.abs(value);
+    }
+  }
+  return Math.abs(kronrod - gauss) <= INTEGRAL_TOLERANCE * mass ? kronrod * half : null;
+}
+
 /** A sample strictly inside the interval: an undefined value there means the integrand is undefined in it. */
 function* interiorSample(fn: Sample, x: number, span: Span): Generator<void, number> {
   try {
@@ -809,7 +927,7 @@ function* interiorSample(fn: Sample, x: number, span: Span): Generator<void, num
   } catch (error) {
     if (!isUndefinedSample(error)) throw error;
   }
-  throw new CalcFailure('undefinedInInterval', span, `The integrand is undefined at x = ${String(x)}, inside this interval.`);
+  throw new CalcFailure('undefinedInInterval', span, `undefined at ${x}`);
 }
 
 /**
@@ -824,11 +942,11 @@ function* terminalScan(context: Context, low: number, high: number): Generator<v
     yield* interiorSample(context.fn, x, context.span);
     yield;
   }
-  throw notConverged(context.span, `the integrand near x = ${String(low)} cannot be resolved`);
+  throw notConverged(context.span, `near ${low}`);
 }
 
 const notConverged = (span: Span, reason: string): CalcFailure =>
-  new CalcFailure('notConverged', span, `The integral did not converge: ${reason}.`);
+  new CalcFailure('notConverged', span, `not converged: ${reason}`);
 
 const illConditioned = (span: Span, reason: string): CalcFailure =>
-  new CalcFailure('illConditioned', span, `The integral is ill-conditioned: ${reason}.`);
+  new CalcFailure('illConditioned', span, `ill-conditioned: ${reason}`);

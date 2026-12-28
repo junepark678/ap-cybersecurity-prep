@@ -73,6 +73,29 @@ outside the function's domain (`derivative(sqrt(x),0)`) reports that sample's ow
 
 ## Derivatives
 
+### By the rules (#720)
+
+A derivative is first worked out by the rules for slopes (`slope.ts` walks the expression, `jets.ts` has the numbers).
+A function near a place is a *jet*: f, f', f''/2 ... there, as many as are asked for, each with a bound on its rounding error. The
+letter is the jet (x, 1, 0 ...), a constant is one number. Sums, products, quotients, powers and the built-in functions
+make jets from jets; a derivative inside is a jet one longer; the slope of an integral is its integrand at each bound
+times the slope of the bound. Whole numbers and short binary fractions are exact, so x³ − 3x has the slope 0 at 1.
+
+* **No answer from the rules** where they do not hold or cannot tell, within the error: abs, min, max or a condition whose
+  two sides meet, floor at a whole number, a root or a power at 0, asin at ±1, a median or a spread of something that
+  moves, a letter from outside in a derivative or an integral. The measured slope (below) then answers, or refuses.
+* **A value that is shown** needs an error of at most 1e-11 of itself. Up to 1e-8 only its known digits are shown. It is 0 when it is no larger
+  than its error and the error is at most 1e-10. Beyond that the slope is measured, and if that finds none, or 0, the known
+  digits are shown when there are at least two: `f'(1.000001)` for x³ − 3x + 1 is 0.000006000003.
+* **Inside an integral** an error is also small enough at 1e-12 of the steepest slope the integral has met or of
+  |f| / max(1, |x|): beside a zero of f' the value of f' itself says nothing. A measured slope is allowed 1e-10 of the steepest one there.
+  A place where the slope has no value, a corner, becomes a bound of two integrals, at most four times over (ruling K13).
+* **For a curve** the bound is 1e-7 in the same way.
+
+The measured slope can be fooled by an offset, which the rules do not see: `derivative(1e15+sin(x), 1)` is cos 1 (ruling K12).
+
+### Measured
+
 Richardson extrapolation of central differences (Ridders' method) on a ladder of steps that only shrinks.
 
 * **Ladder.** S is the power of two at or just below `max(1, |x|)`. The steps are S/16, S/32, ... S·2^-31 (28
@@ -114,7 +137,7 @@ Richardson extrapolation of central differences (Ridders' method) on a ladder of
   flat only after coarse rows saw the staircase) are not flat, and neither is a stencil with a subnormal ordinate
   (`derivative(1e-320*(1+x/1000), 0)` is `notConverged`, as is the derivative of the constant `1e-320`). A function that is constant only from some step on
   (`floor(x)` at 0.99) is therefore `notConverged`, not 0.
-* **An offset that rounding cannot resolve** (`1e10 + x`, `1e15 + sin(x)`) fails with `notConverged`, never with a
+* **An offset that rounding cannot resolve** (`1e10 + x`, `1e15 + sin(x)`) fails here with `notConverged`, never with a
   plausible 0. For `1e10 + x` the value 1 would need samples hundreds of units away, and stepping outward is what
   produced the zeros of round 1, so the contract accepts 1 *or* `notConverged`. Offsets of order 1e4 relative to
   the slope scale still resolve; from about 1e5 the result is `notConverged`.
@@ -141,6 +164,8 @@ Adaptive Gauss-Kronrod (7, 15) with the standard QUADPACK QK15 nodes and weights
   diagnostic it makes `tan(x)` on [-2, 2], `20 + tan(x)` and `3 + x/(x²-1)` fail instead of cancelling.
 * **Two channels.** The integrand and the integrand less its value at `m`, from the same samples. Both must meet
   their targets (above); the leaf with the largest error in the channel furthest above its target is bisected.
+  The target of the second channel is never below the rounding of the sum itself: over a short range the
+  integrand hardly differs from its value at `m`, and `integral(cos(x^2), 0, 0.01)` was `notConverged` for it (#720).
 * **Poles.** An undefined sample inside is `undefinedInInterval`. A pole that no node lands on is closed in on until
   a leaf spans at most 128 adjacent doubles; those doubles (strictly inside the limits) are then scanned one by
   one. An undefined one is `undefinedInInterval` (`integral(1/(x-0.1), 0, 1)`), and if all are finite the integral

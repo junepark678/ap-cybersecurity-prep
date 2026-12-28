@@ -82,6 +82,8 @@ data class QuestionPart(
   val clock: Clock? = null,
   /** Strikeout in the menu: on or off, and null where the question has nothing to strike. */
   val strikeout: Boolean? = null,
+  /** How much lies over the question in the document: the scratch paper, the whole question read from it, the calculator. Back takes one away. Open key bounds reach the WebView's gesture exclusion through Bridge. */
+  val layers: Int = 0,
 ) {
   @Serializable
   data class Count(val n: Int, val of: Int)
@@ -418,6 +420,14 @@ sealed interface Intent {
   @Serializable
   @SerialName("strikeout")
   data class Strikeout(val on: Boolean) : Intent
+
+  /**
+   * Back while something lies over the question (`QuestionPart.layers`). `pull`: the gesture is held, `by` so much of
+   * its way. `done`: what lies on top goes. `stop`: the gesture was taken back.
+   */
+  @Serializable
+  @SerialName("back")
+  data class Back(val move: String, val by: Float) : Intent
 
   @Serializable
   data class ExamDate(val program: String, val date: String)

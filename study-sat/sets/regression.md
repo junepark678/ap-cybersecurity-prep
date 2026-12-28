@@ -17,24 +17,24 @@ invented measurements.
 
 ## Fit and check a line
 
-1. **Fit.** Open **Calculator**. Choose **Graphing** in the calculator's
-   title bar, then expand **Fit paired data**. Copy each pair into the **x**
-   and **y** columns. Choose **Add data row** for each new pair after the first. Set **Model** to
-   **Linear**.
-2. **Interpret the model.** Record the displayed **m** and **b**. In one
+1. **Fit.** Open **Calculator**. Choose **Add** (the plus), then **Table**.
+   Copy each pair into the **x** and **y** columns; **Enter** goes to the next
+   cell. Choose **Fit**, then **Line**.
+2. **Interpret the model.** The table now shows the line as f(x) = mx + b.
+   Record **m** and **b**. In one
    sentence, explain what **m** means for a 1-gram increase in mass.
 
    m ________ b ________
 
    Meaning ___________________________________________________________
 
-3. **P — predict.** Type `3.5` in **Predict at x**. Record **Predicted y** in
+3. **P — predict.** Type `f(3.5)` in a row. Record its value in
    centimeters as numeric entry P. Is this an interpolation or an
    extrapolation?
 
    P __________ Interpolation or extrapolation _______________________
 
-4. **R — residual.** Replace `3.5` with `4` in **Predict at x**. Subtract the
+4. **R — residual.** Replace `3.5` with `4` in the row. Subtract the
 predicted position from the measured position at 4 grams. Record this
 residual in centimeters as numeric entry R. Use its sign to decide whether
 the data point is above or below the fitted line. You can check in the graph.

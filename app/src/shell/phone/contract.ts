@@ -86,6 +86,12 @@ export interface QuestionPart {
    * which the phone counts down while it `runs`. `shown`: the learner wants to see it.
    */
   clock?: { left: number; runs: boolean; shown: boolean } | null;
+  /**
+   * How much lies over the question in the document (#721): the scratch paper, the whole question read from it, the
+   * calculator. While it is more than none, Back is the document's: the phone sends `back`, and one of them goes.
+   * Open key bounds are sent through `PhoneShell.gestureExclusion` so Android can reserve their edge area.
+   */
+  layers?: number;
 }
 
 /** What the set that has just ended came to. There while its end is the latest thing that happened. */
@@ -312,7 +318,8 @@ export interface Snapshot { v: typeof CONTRACT_VERSION; parts: { [Name in keyof 
 
 /** What happens once and is no state: a touch to feel, the first page being drawn, the document's page being over. */
 export type Signal =
-  | { type: 'haptic'; kind: 'choose' | 'right' | 'wrong' }
+  /** `key`: a key of the scratch paper or of the calculator, as a key of the system's keyboard ticks. */
+  | { type: 'haptic'; kind: 'choose' | 'right' | 'wrong' | 'key' }
   /** The first page can be used: Android logs the cold start as "Fully drawn". */
   | { type: 'drawn' }
   /** The page of the document has nothing left to show, as when a set is over. The phone goes back. */
@@ -390,6 +397,11 @@ export type Intent =
   | { type: 'star'; skill: string; on: boolean }
   /** Takes back the flag of a question. */
   | { type: 'unflag'; item: string }
+  /**
+   * Back while something lies over the question (`QuestionPart.layers`). `pull`: the gesture is held, `by` so much of
+   * its way from 0 to 1. `done`: it was let go, or Back was pressed: what lies on top goes. `stop`: it was taken back.
+   */
+  | { type: 'back'; move: 'pull' | 'done' | 'stop'; by: number }
   /** What was answered stops counting: `all`, or the id of one skill. */
   | { type: 'reset'; scope: string }
   /** What the `read` page shows: `sync`, or the `key` of a licence. `licences` reads their list again. */
@@ -455,6 +467,8 @@ export function readIntent(message: string): Intent | null {
     case 'rename': return isText(given.name) && given.name.trim() !== '' && given.name.length <= NAME_LENGTH ? { type: 'rename', name: given.name } : null;
     case 'star': return isText(given.skill) && typeof given.on === 'boolean' ? { type: 'star', skill: given.skill, on: given.on } : null;
     case 'unflag': return isText(given.item) ? { type: 'unflag', item: given.item } : null;
+    case 'back': return (['pull', 'done', 'stop'] as readonly unknown[]).includes(given.move) && isSize(given.by) && given.by <= 1
+      ? { type: 'back', move: given.move as 'pull' | 'done' | 'stop', by: given.by } : null;
     case 'reset': return isText(given.scope) && given.scope !== '' ? { type: 'reset', scope: given.scope } : null;
     case 'read': return isText(given.what) && given.what !== '' ? { type: 'read', what: given.what } : null;
     default: return null;
@@ -469,6 +483,10 @@ export interface PhoneShell {
   snapshot(message: string): void;
   /** A `Signal` as JSON. */
   signal(message: string): void;
+  /** The top and bottom of the open key rows in web-view pixels, for Android's edge gesture exclusion. */
+  gestureExclusion(top: number, bottom: number): void;
+  /** Clears the edge gesture exclusion when no key rows are open. */
+  clearGestureExclusion(): void;
 }
 /** What the phone calls: `window.phoneEngine`. */
 export interface PhoneEngine { receive(message: string): void }

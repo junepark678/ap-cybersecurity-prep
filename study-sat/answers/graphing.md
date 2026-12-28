@@ -8,8 +8,8 @@ The monthly cost rules are \(C_C(x)=18+4x\) for Cedar and
 
 ## G1. Enter and graph both plans
 
-The two expression rows contain `y=18+4*x` and `y=6+6*x`. Applying **Bounds** with
-**x min** 0, **x max** 12, **y min** 0, and **y max** 100 puts the relevant
+The two rows contain `y=18+4*x` and `y=6+6*x`. Setting the view in the menu to
+**x** from 0 to 12 and **y** from 0 to 100 puts the relevant
 graph in view. Cedar's line has y-intercept \((0,18)\): the monthly cost is
 18 dollars with no bikes. Its slope is 4 dollars per bike. Harbor's line
 has y-intercept \((0,6)\), a 6-dollar monthly cost with no bikes, and slope
@@ -17,7 +17,7 @@ has y-intercept \((0,6)\), a 6-dollar monthly cost with no bikes, and slope
 adds 6 dollars per month, compared with 4 dollars for Cedar.
 
 If a row is typed incorrectly or is not visible, check the text in
-the expression rows and the four values in **Bounds**. A view that omits the
+the rows and the four edges of the view in the menu. A view that omits the
 meeting point cannot support the intersection reading in G2.
 
 Skill: **M-A-02 Linear functions**.
@@ -38,9 +38,8 @@ bikes, either plan costs 42 dollars, so they tie. Thus the integer choices
 are Harbor for 0 through 5 bikes, either plan for 6 bikes, and Cedar for
 7 or more bikes in the modeled range.
 
-The intersection filter reports points it finds in the current view. It is
-the graph's numerical readout; setting the intended bounds keeps the
-relevant meeting point visible. Substitution into both rules checks the
+The graph marks the points it finds in the current view; setting the
+intended view keeps the relevant meeting point visible. Substitution into both rules checks the
 coordinates and the plan decision.
 
 Skill: **M-A-04 Systems of two linear equations in two variables**.

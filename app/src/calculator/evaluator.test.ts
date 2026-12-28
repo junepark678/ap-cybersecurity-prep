@@ -236,11 +236,11 @@ describe('trigonometry and inverse trigonometry', () => {
     it('the ill-conditioned message names fixed limits in both modes, with no locale formatting', () => {
       expect(evaluateExpression('sin(1e10)', 'radians')).toMatchObject({
         code: 'illConditioned',
-        message: 'sin of an angle this large is ill-conditioned: use an angle below 1,647,099 radians.',
+        message: 'sin needs an angle below 1,647,099 radians',
       });
       expect(evaluateExpression('cos(1e10)', 'degrees')).toMatchObject({
         code: 'illConditioned',
-        message: 'cos of an angle this large is ill-conditioned: use an angle below 94,371,840 degrees.',
+        message: 'cos needs an angle below 94,371,840 degrees',
       });
     });
 
@@ -318,8 +318,9 @@ describe('failures carry a code and the span of the offending text', () => {
     ['sqrt()', 'arity', 0, 6],
     ['max(1)', 'arity', 0, 6],
     ['nthroot(8)', 'arity', 0, 10],
+    ['f(1)', 'unknownName', 0, 1],
     ['foo(1)', 'unknownName', 0, 3],
-    ['1+zz', 'unknownName', 2, 4],
+    ['1+zz', 'unknownName', 2, 3],
     ['x', 'unknownName', 0, 1],
     ['sin+1', 'unknownName', 0, 3]
   ])('%s -> %s at [%d, %d)', (text, code, start, end) => {

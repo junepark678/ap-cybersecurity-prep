@@ -2,9 +2,11 @@ package dev.apcyprep.practice.shell
 
 import android.os.Handler
 import android.os.Looper
+import android.os.Build
 import android.util.Log
 import android.webkit.JavascriptInterface
 import android.webkit.WebView
+import android.graphics.Rect
 import androidx.annotation.Keep
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -15,6 +17,10 @@ import kotlinx.serialization.json.JsonNull
 import kotlinx.serialization.json.int
 import kotlinx.serialization.json.jsonObject
 import kotlinx.serialization.json.jsonPrimitive
+
+/** The first excluded pixel keeps the whole key row inside the 200 dp band ending at the keys' bottom. */
+internal fun gestureExclusionTop(rowTop: Int, keysBottom: Int, band: Int, viewHeight: Int): Int =
+  maxOf(rowTop, keysBottom - band).coerceIn(0, viewHeight)
 
 /**
  * What the engine last said, part by part. Each is Compose state: a page that reads one is drawn again when it changes,
@@ -85,6 +91,29 @@ class Bridge(private val onSignal: (Signal) -> Unit, private val onParts: (Parts
     webView.addJavascriptInterface(Calls(), "PhoneShell")
   }
 
+  /** Excludes just the visible key rows from edge Back gestures. Bounds arrive in CSS pixels. */
+  fun gestureExclusion(top: Float, bottom: Float) {
+    val target = page ?: return
+    main.post {
+      if (page !== target) return@post
+      if (Build.VERSION.SDK_INT < Build.VERSION_CODES.Q) return@post
+      val scale = target.scale
+      val fromBottom = (200 * target.resources.displayMetrics.density).toInt()
+      val lower = (bottom * scale).toInt().coerceIn(0, target.height)
+      val upper = gestureExclusionTop((top * scale).toInt(), lower, fromBottom, target.height).coerceAtMost(lower)
+      val edge = (200 * target.resources.displayMetrics.density).toInt().coerceAtMost(target.width / 2)
+      target.systemGestureExclusionRects = if (lower > upper && edge > 0) listOf(
+        Rect(0, upper, edge, lower), Rect(target.width - edge, upper, target.width, lower),
+      ) else emptyList()
+    }
+  }
+
+  fun clearGestureExclusion() {
+    page?.let { target -> main.post {
+      if (page === target && Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) target.systemGestureExclusionRects = emptyList()
+    } }
+  }
+
   fun send(intent: Intent) {
     val message = wire.encodeToString(Intent.serializer(), intent)
     synchronized(waiting) {
@@ -101,6 +130,14 @@ class Bridge(private val onSignal: (Signal) -> Unit, private val onParts: (Parts
   /** `window.PhoneShell`. Its calls arrive on a thread of the web view's. */
   @Keep
   private inner class Calls {
+    @JavascriptInterface
+    fun gestureExclusion(top: Double, bottom: Double) {
+      this@Bridge.gestureExclusion(top.toFloat(), bottom.toFloat())
+    }
+
+    @JavascriptInterface
+    fun clearGestureExclusion() = this@Bridge.clearGestureExclusion()
+
     @JavascriptInterface
     fun hello(): String = synchronized(waiting) {
       val all = standing.values + waiting

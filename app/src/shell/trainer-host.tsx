@@ -23,6 +23,7 @@ import { createNextUp, type NextUp } from '../trainer/next-up';
 import type { Resumable, SetController, Step } from '../trainer/set';
 import { webPrivateStore } from '../trainer/store-web';
 import type { EventLog, FoldLearner, Program, SetPlan, TrainerIndex } from '../trainer/types';
+import { PracticeCalculator } from './practice-calculator';
 import { appVersion } from './version';
 import { mountPhone } from './phone/host';
 import { openPlacement } from './placement';
@@ -207,7 +208,7 @@ export function TrainerHost({ onHome, byItself = false, saveFile, mocks, open = 
   };
   const message = (words: string, action?: preact.ComponentChildren) => <Page title={trainerText.area} action={action}><p>{words}</p></Page>;
   const at = place === 'set' || isInSet(place) ? null : place === 'join' || place === 'placement' ? 'start' : place === 'sync' || place === 'packs' || place === 'licences' || isGoals(place) ? 'settings' : place === 'choose' ? 'skills' : isSheetPlace(place) ? 'sheets' : isProgress(place) ? sectionOf(place) : place;
-  return <TrainerLayout rootRef={root} at={at} onGo={nav.go} onHome={onHome}>
+  return <TrainerLayout rootRef={root} at={at} onGo={nav.go} onHome={onHome}><PracticeCalculator storage={localStorage}>
     {backend === 'opening' ? message(trainerText.opening)
       : backend === 'failed' ? message(trainerText.openFailed, <Button variant="primary" onClick={attempt}>{trainerText.tryAgain}</Button>)
       : place === 'start' || place === 'set' || isSheetPlace(place) ? !index || !backend.sets ? message(trainerText.noQuestions)
@@ -244,7 +245,7 @@ export function TrainerHost({ onHome, byItself = false, saveFile, mocks, open = 
         : <Progress place={place} index={index} log={backend.log} sets={backend.sets} list={list.current} clock={backend.clock} go={nav.go} back={nav.back}
           pack={backend.pack} startSet={choice => startSet(backend.sets!, nav, choice)} next={following} onNextUp={nextOn ? () => nav.go('start') : undefined} saveFile={saveFile} openSheet={skill => nav.go(`sheet/${skill}`)} />
       : null}
-  </TrainerLayout>;
+  </PracticeCalculator></TrainerLayout>;
 }
 
 /** The questions as they now are, drawn again when a dropped pack comes or goes. */

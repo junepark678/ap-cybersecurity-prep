@@ -1,6 +1,7 @@
 export { TrainerLayout, Page, Button, Notice, type Destination } from './layout';
 export { StartScreen } from './start/StartScreen';
 export { SetScreen, type SetScreenProps } from './set/SetScreen';
+export { CALCULATOR_KEY, QuestionTool, type QuestionCalculator } from './set/tool';
 export { Sheets } from './sheets/Sheets';
 export { createSheetMemory, leaveSheets, type SheetMemory } from './sheets/memory';
 export { isInSet, isSheetPlace, type SheetPlace } from './sheets/places';
@@ -29,6 +30,7 @@ export { Content, Sentence, type Owner } from './set/Content';
 export { useEarly, useLate, useSetView } from './set/hooks';
 export { choiceLetter, numberProblem, optionOrder } from './set/question';
 export { afterChoice, afterStrike, strikeKeys, strikeMode, strikes, useStrikeKeys, useStrikeMode } from './set/strike';
+export { notes, type Scratch } from './set/notes';
 export { useItem } from './set/SetScreen';
 export { shortest } from './next/piece';
 export { useSheet } from './sheets/view';

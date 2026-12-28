@@ -86,6 +86,11 @@ a struck choice is fainter and its words are struck line by line; one that holds
 a formula, a table or a figure has no line over it, and the circle of its letter
 is crossed instead.
 
+On the computer, every SAT Math question has a calculator: the button beside
+**Leave**, or **K**. In Calculus only the questions whose answer is a rounded
+decimal have it; the others are from the part of the exam without one. What you
+type in it stays for the next question, on this computer only.
+
 There are two ways to go on, and the switch **Next up** at the top of **Start**
 chooses between them.
 

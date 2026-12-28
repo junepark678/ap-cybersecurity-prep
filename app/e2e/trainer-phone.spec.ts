@@ -1,8 +1,6 @@
 import type { Page } from '@playwright/test';
 import { expect, test } from './fixtures.ts';
-import {
-  answer, asked, at, lastSerial, LOOK, next, NOW, on, own, part, phone, PHONE, restart, send, SETTLED, signalled, stem, told, verdict,
-} from './support/trainer-phone.ts';
+import { answer, asked, at, check, lastSerial, LOOK, next, NOW, on, own, part, phone, PHONE, restart, send, SETTLED, signalled, stem, told, verdict } from './support/trainer-phone.ts';
 import type { Parts } from '../src/shell/phone/contract.ts';
 import { fill } from '../src/text/trainer.ts';
 import { setText } from '../src/text/trainer-set.ts';
@@ -1023,7 +1021,7 @@ test('Check on what is no number says so and leaves the field as it is, to be ty
   const before = (await own(page, 'answer')).length;
   await field.click();
   await field.pressSequentially('ab');
-  await page.locator('.PhoneEntry .PhoneButton').click();
+  await check(page);
   await expect(page.locator('.PhoneEntry__help')).toContainText(/number/i);
   // The keyboard of a phone stays with the field that has the focus.
   await expect(field).toBeFocused();
@@ -1031,7 +1029,7 @@ test('Check on what is no number says so and leaves the field as it is, to be ty
   await expect(verdict(page)).toHaveCount(0);
   expect(await own(page, 'answer')).toHaveLength(before);
   await field.fill('0');
-  await page.locator('.PhoneEntry .PhoneButton').click();
+  await check(page);
   await expect(verdict(page)).toBeVisible();
   await expect(field, 'the answer is taken, and the keyboard would cover what is said of it').not.toBeFocused();
   expect(await own(page, 'answer')).toHaveLength(before + 1);
@@ -1054,7 +1052,7 @@ test('Read about it opens the sheet over the question at the trap the answer ran
       await choice.locator('.PhoneChoice__answer').click();
     } else {
       await page.locator('.PhoneEntry__field').fill('0');
-      await page.locator('.PhoneEntry .PhoneButton').click();
+      await check(page);
     }
     await expect(verdict(page)).toBeVisible();
     await page.waitForTimeout(SETTLED);

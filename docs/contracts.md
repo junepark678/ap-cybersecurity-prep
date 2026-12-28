@@ -1029,9 +1029,9 @@ leaving closes it at once and stops its work, so later keys reach nothing. It op
 band, which narrows by its width. Dragging it, or the arrow keys on its Move and Resize handles (Shift for larger
 steps), make it float over the band, always wholly inside it, even as the window or the five-minute notice changes the
 band's size. Dock returns it to the right. Escape and Close return focus to the Calculator button. Where the panel
-sits and whether it is open belong to the window, never to the attempt. Under `switchable` the panel's title bar holds
-the one Scientific/Graphing switch (#377); the mode it picks is part of the saved state. Under a single mode the bar
-names that mode.
+sits and whether it is open belong to the window, never to the attempt. The panel has no modes (#719): under
+`scientific` it has no graph, and under `graphing` and `switchable` it is the same calculator, which draws a row in x.
+`mode` stays in the saved state and is carried as it was.
 
 A plan sitting offers the reference sheet (#377, ADR 0003 section 5) wherever the open part's `tools.reference` is
 true, and nowhere else: a Reading and Writing module, a break and every legacy sitting draw no Reference control. The

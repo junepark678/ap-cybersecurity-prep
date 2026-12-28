@@ -23,6 +23,19 @@
     .TrainerSet__reason { max-width: 4.375rem; text-align: right; }
     .TrainerSet .TrainerPage__trailing .TrainerButton { padding: 7px 14px; }
   }
+  /* The calculator's button (#719), in the heading's row where the question has one. */
+  .TrainerSet__tool { flex: none; display: inline-flex; align-items: center; justify-content: center; width: var(--trainer-touch); height: var(--trainer-touch);
+    border: 1px solid transparent; border-radius: var(--trainer-radius-small); color: var(--trainer-ink-quiet); }
+  .TrainerSet__tool .Icon { width: 24px; height: 24px; }
+  .TrainerSet__tool[aria-pressed="true"] { background: var(--trainer-soft); color: var(--colour-accent); }
+  .TrainerSet__tool:active { background: var(--trainer-soft); }
+  /* Its panel has room of its own beside the page, or under it in a narrow window: the page is as wide or as tall as
+     what is left, and scrolls there, so nothing of the question lies under the panel. */
+  .TrainerCalc { grid-area: calc; position: relative; min-width: 0; min-height: 0; }
+  .TrainerCalc .CalcPanel--docked { width: 100%; border-left: 0; border-top: 1px solid var(--trainer-rule); box-shadow: none; }
+  .Trainer:has(> .TrainerCalc) { display: grid; grid-template: "page" minmax(0, 1fr) "calc" minmax(260px, 46%) "nav" auto / minmax(0, 1fr); }
+  .Trainer:has(> .TrainerCalc) > .TrainerNav { grid-area: nav; }
+  .Trainer:has(> .TrainerCalc) > .TrainerPage { grid-area: page; }
   .TrainerSet .TrainerPage__body { padding: 14px 0 var(--trainer-space-3); }
   /* A question from a pack says so, quietly, over its stem. */
   .TrainerSet__extra { margin-bottom: var(--trainer-space-1); color: var(--trainer-ink-quiet); font-size: var(--trainer-small); font-weight: var(--weight-medium); line-height: var(--trainer-small-line); }
@@ -137,11 +150,30 @@
     .TrainerSet--split .TrainerPassage:focus-visible { outline-offset: calc(-1 * var(--focus-width)); }
     .TrainerSet--split .TrainerQuestion { grid-area: 3 / 2; padding: 20px 0 var(--trainer-space-3); }
   }
+  @media (min-width: 720px), (min-width: 480px) and (max-height: 480px) {
+    .Trainer:has(> .TrainerCalc) { grid-template: "nav page" minmax(0, 1fr) "nav calc" minmax(260px, 46%) / auto minmax(0, 1fr); }
+  }
+  @media (min-width: 900px) and (min-height: 400px) {
+    /* As wide as the room beside the question where it stands, so that opening it moves nothing; never narrower than a phone. */
+    .Trainer:has(> .TrainerCalc) {
+      --near: var(--trainer-space-3);
+      --calc-room: clamp(320px, calc((100vw - var(--trainer-measure)) / 2 - var(--near)), var(--tool-panel-width));
+      grid-template: "nav page calc" minmax(0, 1fr) / auto minmax(0, 1fr) var(--calc-room);
+    }
+    .TrainerCalc .CalcPanel--docked { border-top: 0; border-left: 1px solid var(--trainer-rule); }
+    /* The question stays where it stood if the panel has room beside it, and else moves only as far as it must. */
+    .Trainer:has(> .TrainerCalc) .TrainerSet.TrainerPage:not(.TrainerSet--next) {
+      --left: max(var(--edge), min(calc((100% + var(--calc-room) - var(--column)) / 2), calc(100% - var(--column) - var(--near))));
+      padding-left: calc(var(--left) + var(--trainer-inset-left));
+      padding-right: calc(max(var(--near), calc(100% - var(--column) - var(--left))) + var(--trainer-inset-right));
+    }
+  }
   @media (min-width: 960px) and (min-height: 481px) {
     .TrainerSet .TrainerPage__header { padding-top: 20px; }
     .TrainerSet--split .TrainerPassage { max-height: calc(100dvh - 88px); }
   }
   @media (hover: hover) {
+    .TrainerSet__tool:hover { color: var(--colour-ink); }
     .TrainerChoiceRow:not(.TrainerChoiceRow--right, .TrainerChoiceRow--wrong, .TrainerChoiceRow--other, :has(.TrainerChoice--selected)):hover { background: var(--trainer-quiet); }
     .TrainerFlag__open:hover { color: var(--colour-ink); }
   }

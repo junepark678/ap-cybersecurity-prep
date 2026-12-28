@@ -1,3 +1,4 @@
+import { ENDLESS, reduce, type Rational } from './functions';
 import type { Span } from './types';
 
 /**
@@ -7,7 +8,13 @@ import type { Span } from './types';
 export type Node = NumberNode | NameNode | UnaryNode | BinaryNode | FactorialNode | CallNode | PiecewiseNode;
 
 export interface NumberNode { readonly type: 'number'; readonly value: number; readonly span: Span; readonly literal?: string }
-export interface NameNode { readonly type: 'name'; readonly name: string; readonly span: Span }
+export interface NameNode {
+  readonly type: 'name';
+  readonly name: string;
+  readonly span: Span;
+  /** Where the letters stand that this one is written with, when they stand right before a parenthesis: `sgn` in `sgn(x)` (#720). */
+  readonly run?: Span;
+}
 export interface UnaryNode { readonly type: 'unary'; readonly op: '+' | '-'; readonly operand: Node; readonly span: Span }
 export interface BinaryNode {
   readonly type: 'binary';
@@ -25,6 +32,10 @@ export interface CallNode {
   readonly nameSpan: Span;
   readonly args: readonly Node[];
   readonly span: Span;
+  /** Of a derivative or an integral: the letter its expression is a function of, where that is not x (#720). */
+  readonly variable?: string;
+  /** As of a name: `tg(x)` with no row that defines g. */
+  readonly run?: Span;
 }
 
 /**
@@ -42,6 +53,16 @@ export interface PiecewiseNode { readonly type: 'piecewise'; readonly pieces: re
 
 /** The calls whose second argument names an index that the first argument (the term) uses: `sum(k^2, k, 1, 10)`. */
 export const INDEXED_CALLS: readonly string[] = ['sum', 'seq'];
+
+/** The letter that a derivative or an integral binds in its first argument, or null for any other call. */
+export const boundBy = (node: CallNode): string | null =>
+  (node.name === 'derivative' || node.name === 'integral' ? node.variable ?? 'x' : null);
+
+/** The side of a bound that is ∞ or −∞: 1 or -1, and 0 for any other expression. */
+export function endless(node: Node): number {
+  if (node.type === 'unary') return node.op === '-' ? 0 - endless(node.operand) : endless(node.operand);
+  return node.type === 'name' && node.name === ENDLESS ? 1 : 0;
+}
 
 /** The comparison operators, the only place they are named (#376). `=` compares only where a row is not a definition. */
 export type ComparisonOp = '<' | '<=' | '>' | '>=' | '=';
@@ -90,28 +111,15 @@ export type ParsedRow =
     readonly expression: Node;
   };
 
-/** The names a relation is drawn in: its coordinates. Inside a relation they are never rows (#376). */
+/** The names a relation is drawn in: its coordinates. No row gives them a value: `x = 3` is a line (#376, #720). */
 export const COORDINATES = ['x', 'y'] as const;
-
-/**
- * The relation a row states, for a graph: a `relation` row's comparison, or a definition of `x` or `y` read as the equation it
- * also is (`y = 2x + 1`, `x = 3`). A definition of `y` still defines `y` for other rows; the graph also draws it. Null for any
- * other row.
- */
-export function relationOf(row: ParsedRow): Comparison | null {
-  if (row.kind === 'relation') return row.comparison;
-  if (row.kind !== 'variable' || !(COORDINATES as readonly string[]).includes(row.name)) return null;
-  const name: Node = { type: 'name', name: row.name, span: row.nameSpan };
-  const equals = { start: row.nameSpan.end, end: row.expression.span.start };
-  return { operands: [name, row.expression], ops: ['='], opSpans: [equals], span: { start: row.nameSpan.start, end: row.expression.span.end } };
-}
 
 /** The names of the parameters of a parametric and of a polar row (#363). */
 export const PATH_PARAMETER = { parametric: 't', polar: 'theta' } as const;
 
 /**
  * True when `node` uses the free name `name`: a name no index or calculus variable of its own shadows. Inside `sum` or `seq`
- * the index name is the call's own, and the expression of a derivative or an integral has its own `x`. Syntax only: a user
+ * the index name is the call's own, and the expression of a derivative or an integral has its own letter. Syntax only: a user
  * function's body is not looked into.
  */
 export function mentionsName(node: Node, name: string): boolean {
@@ -124,14 +132,78 @@ export function mentionsName(node: Node, name: string): boolean {
     case 'piecewise':
       return node.pieces.some(piece => mentionsName(piece.value, name) || (piece.condition?.operands.some(operand => mentionsName(operand, name)) ?? false));
     case 'call': {
-      const calculus = node.name === 'derivative' || node.name === 'integral';
+      const bound = boundBy(node);
       const indexed = INDEXED_CALLS.includes(node.name);
       const index = indexed && node.args[1]?.type === 'name' ? node.args[1].name : null;
       return node.args.some((arg, position) => {
         if (indexed && position === 1) return false;
-        if (position === 0 && ((calculus && name === 'x') || (index !== null && index === name))) return false;
+        if (position === 0 && (bound === name || (index !== null && index === name))) return false;
         return mentionsName(arg, name);
       });
     }
   }
+}
+
+/** Adds the names of values in `node` that `known` does not have and nothing inside `node` binds. */
+export function freeNames(node: Node, known: (name: string) => boolean, into: Set<string> = new Set()): Set<string> {
+  switch (node.type) {
+    case 'number': break;
+    case 'name': if (!known(node.name)) into.add(node.name); break;
+    case 'unary':
+    case 'factorial': freeNames(node.operand, known, into); break;
+    case 'binary': freeNames(node.left, known, into); freeNames(node.right, known, into); break;
+    case 'piecewise':
+      for (const { value, condition } of node.pieces) for (const part of [...(condition?.operands ?? []), value]) freeNames(part, known, into);
+      break;
+    case 'call': {
+      const index = INDEXED_CALLS.includes(node.name) && node.args[1]?.type === 'name' ? node.args[1].name : null;
+      const own = index ?? boundBy(node);
+      node.args.forEach((arg, position) => {
+        if (index === null || position !== 1) freeNames(arg, position === 0 && own !== null ? name => name === own || known(name) : known, into);
+      });
+    }
+  }
+  return into;
+}
+
+/** Whether `a op b` holds. `=` is exact equality of the two doubles. */
+export function compares(op: ComparisonOp, a: number, b: number): boolean {
+  switch (op) {
+    case '<': return a < b;
+    case '<=': return a <= b;
+    case '>': return a > b;
+    case '>=': return a >= b;
+    case '=': return a === b;
+  }
+}
+
+/** Whether every comparison of a chain holds, given the values of its operands in order (`1 < x <= 3` holds when both do). */
+export function chainHolds(condition: Comparison, values: readonly number[]): boolean {
+  return condition.ops.every((op, index) => compares(op, values[index]!, values[index + 1]!));
+}
+
+/**
+ * An exponent written as a ratio of integer literals, such as `1/3`, `-2/5` or `-(1/3)`, with any number of
+ * unary signs in front; null for anything else (a computed exponent has no exact ratio).
+ */
+export function literalRatio(node: Node, exact?: (node: NumberNode) => boolean): Rational | null {
+  if (node.type === 'unary') {
+    const inner = literalRatio(node.operand, exact);
+    return inner && node.op === '-' ? { numerator: -inner.numerator, denominator: inner.denominator } : inner;
+  }
+  const whole = literalInteger(node, exact);
+  if (whole !== null) return { numerator: whole, denominator: 1 };
+  if (node.type !== 'binary' || node.op !== '/') return null;
+  const numerator = literalInteger(node.left, exact);
+  const denominator = literalInteger(node.right, exact);
+  return numerator === null || denominator === null || denominator === 0 ? null : reduce(numerator, denominator);
+}
+
+function literalInteger(node: Node, exact?: (node: NumberNode) => boolean): number | null {
+  if (node.type === 'number') return Number.isInteger(node.value) && (exact?.(node) ?? true) ? node.value : null;
+  if (node.type === 'unary' && node.operand.type === 'number') {
+    const operand = literalInteger(node.operand, exact);
+    return operand === null || node.op === '+' ? operand : -operand;
+  }
+  return null;
 }

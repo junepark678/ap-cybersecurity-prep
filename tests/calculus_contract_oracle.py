@@ -109,6 +109,7 @@ def oracle_table() -> dict[str, Callable[[], D]]:
         "inverse-sqrt-two": lambda: 1 / D(2).sqrt(),
         "exp-700": lambda: D(700).exp(),
         "pi-sqrt3-over-360": lambda: p * D(3).sqrt() / 360,
+        "cos-one": lambda: cos(D(1)),
         "fifty-cos-two": lambda: 50 * cos(D(2)),
         "one-minus-exp-neg-10000": lambda: 1 - D(-10000).exp(),
         "ten-thousand-one-minus-exp": lambda: D(10001) - D(-10000).exp(),

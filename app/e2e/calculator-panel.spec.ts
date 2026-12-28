@@ -5,7 +5,8 @@ import { expectNoHorizontalOverflow } from './harness';
 import {
   beginPlan, endSection, exportFromMore, leavePlan, planEntry, promptPane, resumeButton, routePlans, savedPlans, startSection,
 } from './support/plan-flow';
-import { calculatorText as words, ct } from '../src/text/calculator';
+import { calculatorText as words } from '../src/text/calculator';
+import { wt } from '../src/text/calculator-workspace';
 import { text } from '../src/text/catalogue';
 
 /**
@@ -27,9 +28,9 @@ const TITLE = 'Synthetic Calculator Policies';
 const button = (scope: Page | Locator, name: string) => scope.getByRole('button', { name, exact: true });
 const opener = (page: Page) => button(page, text.toolCalculator);
 const panelOf = (page: Page) => page.getByRole('dialog', { name: words.calculator });
-const field = (scope: Locator, number: number) => scope.getByRole('textbox', { name: ct('expressionLabel', { number }), exact: true });
-const result = (scope: Locator, number: number) => scope.locator('.CalcRow').nth(number - 1).locator('.CalcRow__result');
-const texts = (scope: Locator) => scope.locator('.CalcRow__input').evaluateAll(inputs => inputs.map(input => (input as HTMLInputElement).value));
+const field = (scope: Locator, number: number) => scope.getByRole('textbox', { name: wt('rowLabel', { number }), exact: true });
+const result = (scope: Locator, number: number) => scope.locator('.WkRow').nth(number - 1).locator('.WkResult');
+const graph = (scope: Locator) => scope.locator('.Wk__graph');
 const heading = (page: Page, name: string) => page.getByRole('heading', { name, exact: true });
 
 async function open(page: Page, appUrl: string) {
@@ -37,10 +38,11 @@ async function open(page: Page, appUrl: string) {
   await page.goto(appUrl);
 }
 
-/** Types into expression `number` and presses Enter, which records the result and moves on. */
+/** Types into row `number` and presses Enter, which goes on to the next row. */
 async function commit(panel: Locator, number: number, source: string) {
-  await field(panel, number).fill(source);
-  await field(panel, number).press('Enter');
+  await field(panel, number).focus();
+  await panel.page().keyboard.type(source);
+  await panel.page().keyboard.press('Enter');
 }
 
 /** The open attempt's saved calculator (`tools.calculator`), or the one of attempt `id`. */
@@ -59,13 +61,23 @@ async function storedAtIntro(page: Page, module: string): Promise<Record<string,
 }
 const storedTexts = async (page: Page, id?: string) =>
   ((await stored(page, id))?.expressions as { text: string }[] | undefined)?.map(expression => expression.text);
+/** The panel draws the attempt's saved rows: these texts, and as many rows. `opened`: with an empty one at the end, which is not saved. */
+async function expectRows(panel: Locator, texts: readonly string[], id?: string, opened = false) {
+  await expect.poll(() => storedTexts(panel.page(), id)).toEqual(texts);
+  await expect(panel.locator('.WkRow')).toHaveCount(texts.length + (opened && texts[texts.length - 1] !== '' ? 1 : 0));
+}
+/** The same, for a panel that has just been opened: the caret is in the empty row. */
+async function expectOpenedRows(panel: Locator, texts: readonly string[], id?: string) {
+  await expectRows(panel, texts, id, true);
+  await expect(panel.locator('.WkRow').last().locator('.MathField__box')).toBeFocused();
+}
 
-/** Opens the calculator from its header button: the panel opens with focus in the expression it types into. */
+/** Opens the calculator from its header button: the panel opens with the caret in a row. */
 async function openPanel(page: Page): Promise<Locator> {
   await opener(page).click();
   const panel = panelOf(page);
   await expect(panel).toBeVisible();
-  await expect(panel.locator('.CalcRow__input:focus')).toHaveCount(1);
+  await expect(panel.locator('.WkRow :focus')).toHaveCount(1);
   return panel;
 }
 
@@ -114,53 +126,46 @@ test('each part offers the calculator its policy allows, keeps or clears it as t
   await beginPlan(page, TITLE);
   await startSection(page);
 
-  // Section 1: scientific, keep. Closed, the header offers it; open, the panel says which calculator it is.
+  // Section 1: scientific, keep. Closed, the header offers it; open, it has no graph and asks for no mode.
   await expect(opener(page)).toHaveAttribute('aria-expanded', 'false');
   await shot('closed', 'viewport');
   let panel = await openPanel(page);
   await expect(opener(page)).toHaveAttribute('aria-expanded', 'true');
-  await expect(panel).toHaveAttribute('data-mode', 'scientific');
-  await expect(panel.locator('.CalcPanel__mode')).toHaveText(words.modeScientific);
-  await expect(panel.getByRole('radio', { name: words.modeGraphing })).toHaveCount(0);
+  await expect(panel.getByRole('radio')).toHaveCount(0);
   await commit(panel, 1, '2^10');
-  await expect(result(panel, 1)).toHaveText('= 1024');
+  await expect(result(panel, 1)).toHaveAttribute('data-value', '1024');
   await expect.poll(() => storedTexts(page)).toEqual(['2^10', '']);
+  await page.keyboard.type('y=x');
+  await expect.poll(() => storedTexts(page)).toEqual(['2^10', 'y=x']);
+  await expect(graph(panel)).toHaveCount(0);
   await shot('open-scientific', 'viewport');
 
   // It stays open from prompt to prompt, with the same rows; Close and Escape hand focus back to the button.
   await button(page, text.next).click();
   await expect(promptPane(page)).toHaveAccessibleName('Question 2');
   await expect(panel).toBeVisible();
-  await expect(texts(panel)).resolves.toEqual(['2^10', '']);
+  await expectRows(panel, ['2^10', 'y=x']);
   await button(panel, words.closeCalculator).click();
   await expect(panel).toHaveCount(0);
   await expect(opener(page)).toBeFocused();
   panel = await openPanel(page);
-  await expect(texts(panel)).resolves.toEqual(['2^10', '']);
+  await expectOpenedRows(panel, ['2^10', 'y=x']);
   await page.keyboard.press('Escape');
   await expect(panel).toHaveCount(0);
   await expect(opener(page)).toBeFocused();
   await endSection(page);
 
-  // Section 2: switchable, keep. The rows come with it; the title bar holds the one mode switch (#377, on the #350
-  // seam), and the mode it picks is kept with the attempt.
+  // Section 2: switchable, keep. The rows come with it, and it is the calculator of a graphing part: the row in x is drawn.
   await expect(heading(page, 'Section 2')).toBeFocused();
   await expect(page.locator('.CalcPanel')).toHaveCount(0);
   await startSection(page);
   panel = await openPanel(page);
-  await expect(texts(panel)).resolves.toEqual(['2^10', '']);
-  await expect(panel).toHaveAttribute('data-mode', 'scientific');
-  const modes = panel.locator('.CalcPanel__bar').getByRole('radio');
-  await expect(modes).toHaveCount(2);
-  await expect(panel.getByRole('radio', { name: words.modeScientific })).toBeChecked();
-  await expect(panel.locator('.Calc__toolbar').getByRole('radio', { name: words.modeGraphing })).toHaveCount(0);
-  await shot('switchable-scientific', 'viewport');
-  await panel.locator('.CalcPanel__bar .Segmented__option').filter({ hasText: new RegExp(`^${words.modeGraphing}$`) }).click();
-  await expect(panel).toHaveAttribute('data-mode', 'graphing');
-  await expect(panel.getByRole('radio', { name: words.modeGraphing })).toBeChecked();
-  await expect(panel.locator('.Calc')).toHaveAttribute('data-mode', 'graphing');
-  await expect.poll(async () => (await stored(page))?.mode).toBe('graphing');
-  await shot('switchable-graphing', 'viewport');
+  await expectOpenedRows(panel, ['2^10', 'y=x']);
+  await expect(panel.getByRole('radio')).toHaveCount(0);
+  await expect(graph(panel)).toBeVisible();
+  await commit(panel, 2, '+1');
+  await expect.poll(() => storedTexts(page)).toEqual(['2^10', 'y=x+1', '']);
+  await shot('switchable', 'viewport');
   const kept = await stored(page);
   await endSection(page);
 
@@ -182,9 +187,9 @@ test('each part offers the calculator its policy allows, keeps or clears it as t
   expect(await storedAtIntro(page, 'm4')).toEqual(kept);
   await startSection(page);
   panel = await openPanel(page);
-  await expect(panel).toHaveAttribute('data-mode', 'graphing');
-  await expect(texts(panel)).resolves.toEqual(['2^10', '']);
-  await expect(result(panel, 1)).toHaveText('= 1024');
+  await expectOpenedRows(panel, ['2^10', 'y=x+1', '']);
+  await expect(result(panel, 1)).toHaveAttribute('data-value', '1024');
+  await expect(graph(panel)).toBeVisible();
   expect(await stored(page)).toEqual(kept);
   await shot('graphing-kept-after-off', 'viewport');
   await endSection(page);
@@ -194,9 +199,8 @@ test('each part offers the calculator its policy allows, keeps or clears it as t
   expect(await storedAtIntro(page, 'm5')).toBeUndefined();
   await startSection(page);
   panel = await openPanel(page);
-  await expect(panel).toHaveAttribute('data-mode', 'graphing');
-  await expect(panel.locator('.CalcPanel__mode')).toHaveText(words.modeGraphing);
-  await expect(texts(panel)).resolves.toEqual(['']);
+  await expect(panel.locator('.WkRow')).toHaveCount(1);
+  await expect(graph(panel)).toHaveCount(0);
   await shot('graphing-cleared', 'viewport');
 });
 
@@ -207,7 +211,7 @@ test('the calculator is the attempt\'s own: kept through leaving, resuming, expo
   let panel = await openPanel(page);
   await commit(panel, 1, 'k=7');
   await commit(panel, 2, '3k');
-  await expect(result(panel, 2)).toHaveText('= 21');
+  await expect(result(panel, 2)).toHaveAttribute('data-value', '21');
   await expect.poll(() => storedTexts(page)).toEqual(['k=7', '3k', '']);
   const first = (await savedPlans(page))[0].snapshot.id as string;
   const before = await stored(page);
@@ -225,8 +229,8 @@ test('the calculator is the attempt\'s own: kept through leaving, resuming, expo
   await resumeButton(page, TITLE, 1).press('Enter');
   await expect(promptPane(page)).toBeVisible();
   panel = await openPanel(page);
-  await expect(texts(panel)).resolves.toEqual(['k=7', '3k', '']);
-  await expect(result(panel, 2)).toHaveText('= 21');
+  await expectOpenedRows(panel, ['k=7', '3k', ''], first);
+  await expect(result(panel, 2)).toHaveAttribute('data-value', '21');
   expect(await stored(page, first)).toEqual(before);
   await leavePlan(page);
 
@@ -238,14 +242,14 @@ test('the calculator is the attempt\'s own: kept through leaving, resuming, expo
   await expect(page.getByText('The attempt file was imported.')).toBeVisible();
   await resumeButton(page, TITLE, 2).press('Enter');
   panel = await openPanel(page);
-  await expect(texts(panel)).resolves.toEqual(['k=7', '3k', '']);
+  await expectOpenedRows(panel, ['k=7', '3k', ''], 'imported');
   await leavePlan(page);
 
   // A new attempt starts empty, and what it types never reaches the others.
   await beginPlan(page, TITLE);
   await startSection(page);
   panel = await openPanel(page);
-  await expect(texts(panel)).resolves.toEqual(['']);
+  await expect(panel.locator('.WkRow')).toHaveCount(1);
   await commit(panel, 1, 'z=1');
   const rows = await savedPlans(page) as { snapshot: { id: string } }[];
   const third = rows.find(row => row.snapshot.id !== first && row.snapshot.id !== 'imported')!.snapshot.id;
@@ -352,8 +356,91 @@ test('the panel floats where it is dragged, resized or moved by keyboard, stays 
   const redocked = await box(panel);
   expect(redocked.x + redocked.width).toBeCloseTo(area.x + area.width, 0);
   expect((await box(content)).x + (await box(content)).width).toBeLessThanOrEqual(redocked.x + 0.5);
-  await expect(texts(panel)).resolves.toEqual(['1+2', '']);
+  await expectRows(panel, ['1+2', '']);
   await expect.poll(() => storedTexts(page)).toEqual(['1+2', '']);
+});
+
+test('a key pressed in the panel goes no further, what is typed on a row\'s cross is typed into the row, and the grip lies in the corner of the rows (#719 M1, Look 2)', async ({ page, appUrl, shot }) => {
+  await open(page, appUrl);
+  await beginPlan(page, TITLE);
+  await startSection(page);
+  const panel = await openPanel(page);
+  // What the page behind would hear, were it listening for a key as the practice questions do.
+  await page.evaluate(() => {
+    const heard: string[] = [];
+    (window as unknown as { heard: string[] }).heard = heard;
+    document.addEventListener('keydown', event => heard.push(event.key));
+  });
+  const heard = () => page.evaluate(() => (window as unknown as { heard: string[] }).heard.splice(0));
+  await commit(panel, 1, '1+2');
+  await commit(panel, 2, '7*8');
+  await page.keyboard.type('integral');
+  await page.keyboard.type('0');
+  // Out of the row at its end: the cross. A digit typed there goes into the row, and Enter makes the next row.
+  await page.keyboard.press('End');
+  const cross = (number: number) => button(panel, wt('deleteRow', { number }));
+  for (let step = 0; step < 6 && !(await cross(3).evaluate(element => element === document.activeElement)); step += 1) await page.keyboard.press('Tab');
+  await expect(cross(3)).toBeFocused();
+  await page.keyboard.type('2');
+  await expect(field(panel, 3)).toBeFocused();
+  await page.keyboard.press('Enter');
+  await expect(panel.locator('.WkRow')).toHaveCount(4);
+  await expect.poll(async () => (await storedTexts(page))?.[2]).toMatch(/^integral\(.*2/);
+  expect((await storedTexts(page))!.slice(0, 2)).toEqual(['1+2', '7*8']);
+  await shot('m1-typed-on-the-cross', 'viewport');
+  // The cross that is reached on purpose deletes with Enter.
+  await field(panel, 2).focus();
+  await page.keyboard.press('Tab');
+  await expect(cross(2)).toBeFocused();
+  await page.keyboard.press('Enter');
+  await expect(panel.locator('.WkRow')).toHaveCount(3);
+  await expect.poll(async () => (await storedTexts(page))?.slice(0, 2)).toEqual(['1+2', expect.stringMatching(/^integral/)]);
+  // Tab in a structure goes to its next place, and after the last the caret is still in the row: Enter there deletes nothing.
+  await field(panel, 3).focus();
+  for (const typed of ['integral', '0', '2', 'x']) {
+    await page.keyboard.type(typed);
+    if (typed !== 'integral') await page.keyboard.press('Tab');
+    await expect(field(panel, 3)).toBeFocused();
+  }
+  await page.keyboard.press('Enter');
+  await expect(panel.locator('.WkRow')).toHaveCount(4);
+  await expect.poll(async () => (await storedTexts(page))?.slice(0, 3)).toEqual(['1+2', expect.stringMatching(/^integral/), 'integral(x,0,2)']);
+  // Letters on a button of the panel are the panel's too.
+  await button(panel, words.closeCalculator).focus();
+  await page.keyboard.type('nk1');
+  await expect(panel).toBeVisible();
+  expect(await heard()).toEqual([]);
+  // A function key is the frame's, as before: F6 goes on to the next region.
+  await page.keyboard.press('F6');
+  await expect(panel.locator(':focus')).toHaveCount(0);
+  await expect(panel).toBeVisible();
+
+  // No strip under the calculator: it ends at the panel's lower edge, with the grip in its corner.
+  await field(panel, 1).focus();
+  await expect(panel.locator('.CalcPanel__foot')).toHaveCount(0);
+  const grip = button(panel, words.resizePanel);
+  const [gripBox, body, list] = [await box(grip), await box(panel.locator('.CalcPanel__body')), await box(panel.locator('.Wk__list'))];
+  expect(Math.abs(list.y + list.height - (body.y + body.height))).toBeLessThanOrEqual(1);
+  expectInside(gripBox, list);
+  expect(body.x + body.width - (gripBox.x + gripBox.width)).toBeLessThanOrEqual(4);
+  expect(body.y + body.height - (gripBox.y + gripBox.height)).toBeLessThanOrEqual(4);
+  await shot('look2-grip-in-the-corner', 'viewport');
+  // The cross of the row with the caret is never under it, however many rows there are.
+  await field(panel, 3).focus();
+  for (let index = 0; index < 12; index += 1) {
+    await page.keyboard.press('End');
+    await page.keyboard.press('Enter');
+    await page.keyboard.type(`${index}+1`);
+  }
+  const last = await panel.locator('.WkRow').count();
+  const [crossBox, gripNow] = [await box(cross(last)), await box(grip)];
+  expect(crossBox.y + crossBox.height).toBeLessThanOrEqual(gripNow.y + 1);
+  await shot('look2-last-row-above-the-grip', 'viewport');
+  // With its keys open the grip lies over them, and still in the panel.
+  await panel.locator('.WkBar [data-part="keypad"]').click();
+  const [pad, over] = [await box(panel.locator('.Wk__pad')), await box(grip)];
+  expect(over.y + over.height).toBeLessThanOrEqual(pad.y + 1);
+  expectInside(over, await box(panel));
 });
 
 test('the five-minute notice leaves the panel inside the band, and expiry closes it and stops every key reaching it', async ({ page, appUrl, shot }) => {
@@ -365,7 +452,7 @@ test('the five-minute notice leaves the panel inside the band, and expiry closes
   await expect(timer).toContainText('10:00');
   const panel = await openPanel(page);
   await commit(panel, 1, '6*7');
-  await expect(result(panel, 1)).toHaveText('= 42');
+  await expect(result(panel, 1)).toHaveAttribute('data-value', '42');
   // Float it to the band's bottom, where the notice's room comes from.
   await dragTo(page, panel.locator('.CalcPanel__title'), 640, 799);
   await expect(panel).toHaveAttribute('data-placement', 'floating');
@@ -374,7 +461,7 @@ test('the five-minute notice leaves the panel inside the band, and expiry closes
   const notice = page.locator('.Timer__notice');
   await expect(notice).toContainText(text.fiveMinuteNotice);
   expectInside(await box(panel), await band(page));
-  await expect(panel.locator('.CalcRow__input:focus')).toHaveCount(1);
+  await expect(panel.locator('.WkRow :focus')).toHaveCount(1);
   await shot('five-minute-notice-open', 'viewport');
   await page.keyboard.press('Escape');
   await expect(panel).toHaveCount(0);
@@ -382,13 +469,12 @@ test('the five-minute notice leaves the panel inside the band, and expiry closes
 
   // Open, with focus in an expression, as time runs out.
   await opener(page).click();
-  await expect(field(panel, 1)).toBeFocused();
-  await field(panel, 2).focus();
+  await expect(field(panel, 2)).toBeFocused();
   await expect.poll(() => storedTexts(page)).toEqual(['6*7', '']);
   const before = await stored(page);
   await page.clock.fastForward(5 * 60_000);
   await expect(heading(page, 'Section 2')).toBeFocused();
-  await expect(page.locator('.CalcPanel, .ExamFrame__toolLayer, .Calc')).toHaveCount(0);
+  await expect(page.locator('.CalcPanel, .ExamFrame__toolLayer, .Wk')).toHaveCount(0);
   await shot('expired', 'viewport');
   // Keys typed after the end change nothing, anywhere.
   await page.keyboard.type('99');
@@ -399,7 +485,7 @@ test('the five-minute notice leaves the panel inside the band, and expiry closes
   // The next part, switchable and keep, opens with the rows as they were when time ran out.
   await startSection(page);
   const next = await openPanel(page);
-  await expect(texts(next)).resolves.toEqual(['6*7', '']);
+  await expectOpenedRows(next, ['6*7', '']);
 });
 
 for (const [name, viewport, scale] of [
@@ -423,7 +509,7 @@ for (const [name, viewport, scale] of [
       await expect(field(panel, 1)).toBeFocused();
       await expect(field(panel, 1)).toBeInViewport();
       await commit(panel, 1, '5!');
-      await expect(result(panel, 1)).toHaveText('= 120');
+      await expect(result(panel, 1)).toHaveAttribute('data-value', '120');
       await shot(`${name}-open`, 'viewport');
 
       // Walk the panel from its first control to its last with Tab: each stop shows on screen when it takes focus.
@@ -444,7 +530,7 @@ for (const [name, viewport, scale] of [
       }
       expect(stops[0]).toBe(words.movePanel);
       expect(stops).toContain(words.closeCalculator);
-      expect(stops).toContain(ct('expressionLabel', { number: 2 }));
+      expect(stops).toContain(wt('rowLabel', { number: 2 }));
       expect(stops[stops.length - 1]).toBe(words.resizePanel);
       // Past the panel, the footer.
       await expect(page.locator('.ExamFrame__footer :focus')).toHaveCount(1);

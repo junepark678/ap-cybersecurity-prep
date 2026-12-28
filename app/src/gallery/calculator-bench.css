@@ -1,0 +1,17 @@
+/* The bench of the new calculator (development only). The calculator inside uses only its own styles. */
+@layer screens {
+  html, body, #lab { height: 100%; }
+  .Bench { display: flex; flex-direction: column; height: 100%; min-height: 0; background: var(--colour-bar); }
+  .Bench[data-bare] { background: none; }
+  .Bench__bar { flex: none; display: flex; flex-wrap: wrap; gap: 6px 14px; padding: 8px 12px; background: var(--colour-page); border-bottom: 1px solid var(--colour-divider); font-size: 13px; }
+  .Bench__choice { display: inline-flex; border: 1px solid var(--colour-divider); border-radius: 6px; overflow: hidden; }
+  .Bench__option { height: 26px; padding: 0 8px; }
+  .Bench__option + .Bench__option { border-left: 1px solid var(--colour-divider); }
+  .Bench__option[aria-checked="true"], .Bench__option[aria-pressed="true"] { background: var(--colour-ink); color: var(--colour-page); }
+  .Bench__option--alone { border: 1px solid var(--colour-divider); border-radius: 6px; }
+  .Bench__stage { flex: none; margin: 16px; overflow: hidden; resize: both; border: 1px solid var(--colour-divider); border-radius: 8px; background: var(--colour-page); }
+  .Bench[data-fill] .Bench__stage { flex: 1 1 0; min-height: 0; resize: none; }
+  .Bench[data-bare] .Bench__stage { margin: 0; border: 0; border-radius: 0; }
+  .Bench[data-bare]:not([data-fill]) .Bench__stage { resize: none; }
+  .Bench__card { width: 100%; height: 100%; }
+}

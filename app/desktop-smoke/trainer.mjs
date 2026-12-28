@@ -307,6 +307,45 @@ async function main() {
     await heading('Trainer');
   });
 
+  await check('trainer.calculator-key', async () => {
+    await click(button('Settings'));
+    for (const program of ['Cybersecurity', 'Calculus BC', 'Reading and Writing']) {
+      const label = `//label[contains(@class,"Program__switch")][.//span[normalize-space()="${program}"]]`;
+      const control = await shown(`${label}//input[@role="switch"]`);
+      if (await client.elementProperty(control, 'checked')) await client.clickElement(control);
+    }
+    await click(button('Start'));
+    await heading('Trainer');
+    await click('//button[starts-with(@aria-label, "Start 5 minutes")]');
+    await heading('Question 1');
+    await sleep(500);
+    await run('xdotool', ['key', 'k'], { env: profile.env, timeout: 5000 });
+    const field = await shown('//div[contains(@class,"CalcPanel")]//input[@aria-label="Row 1"]');
+    await client.sendKeys(field, 'sec(pi/3)');
+    await until(() => client.execute('return document.querySelector(".CalcPanel .WkResult")?.getAttribute("data-value") === "2"'), 'calculator result 2');
+    // In the field k is a letter. Escape closes the calculator and gives the question its keys back.
+    await run('xdotool', ['key', 'Escape'], { env: profile.env, timeout: 5000 });
+    await until(() => client.execute('return !document.querySelector(".CalcPanel")'), 'calculator to close');
+    await heading('Question 1');
+
+    // Opened again it keeps the row and gives the keys to a new one under it. Table must leave them in the calculator.
+    await run('xdotool', ['key', 'k'], { env: profile.env, timeout: 5000 });
+    const row = await shown('//div[contains(@class,"CalcPanel")]//input[@aria-label="Row 2"]');
+    await until(() => client.execute('return document.activeElement?.getAttribute("aria-label") === "Row 2"'), 'the new row to have the keys');
+    await client.sendKeys(row, 'y=x');
+    await click('//button[@aria-label="Row 2 menu"]');
+    await click('//button[@data-choice="table"]');
+    assert.equal(await client.execute('return !!document.activeElement?.closest(".CalcPanel")'), true, 'focus remains in the calculator after Table');
+    await run('xdotool', ['key', 'n', 'b'], { env: profile.env, timeout: 5000 });
+    await sleep(150);
+    await heading('Question 1');
+    assert.equal((await client.findElements('xpath', '//div[@class="TrainerQuestion"]//*[@aria-checked="true"]')).length, 0);
+    assert.equal((await client.findElements('xpath', '//*[normalize-space()="Not known yet"]')).length, 0);
+    assert.equal((await client.findElements('xpath', '//h2[normalize-space()="Explanation"]')).length, 0);
+    await click(button('Leave'));
+    await heading('Trainer');
+  });
+
   let answered;
   await check('trainer.journey-answer', async () => {
     await click('//button[starts-with(@aria-label, "Start 5 minutes")]');
@@ -338,7 +377,7 @@ async function main() {
     await click(button('Leave'));
     await heading('Trainer');
     await click(button('Progress'));
-    await click(button('Save to Downloads'));
+    await click(button('Save'));
     // The shell's stage in Downloads is hidden, and the file appears under its public name only when it is whole.
     const saved = () => readdirSync(profile.downloads).filter((name) => !name.startsWith('.'));
     await until(() => saved().length, 'the file in Downloads');

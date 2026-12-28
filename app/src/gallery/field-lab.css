@@ -1,0 +1,16 @@
+/* The field lab's own layout (development only). The phone's look has sample colors of the kind its theme gives. */
+@layer screens {
+  .FieldLab { box-sizing: border-box; min-height: 100vh; padding: 16px; background: var(--colour-page); color: var(--colour-ink); font-family: var(--font-ui); }
+  .FieldLab[data-theme="dark"] { --colour-page: #16181b; --colour-ink: #e6e6e6; --colour-accent: #7cb7f2; --colour-divider: #45494f; color-scheme: dark; }
+  .FieldLab[data-look="phone"] { --colour-page: #fef7ff; --colour-ink: #1d1b20; --colour-accent: #6750a4; --colour-divider: #cac4d0; }
+  .FieldLab[data-look="phone"][data-theme="dark"] { --colour-page: #141218; --colour-ink: #e6e0e9; --colour-accent: #d0bcff; --colour-divider: #49454f; }
+  .FieldLab__controls { display: flex; flex-wrap: wrap; gap: 8px 24px; padding-bottom: 16px; font-size: 14px; }
+  .FieldLab__controls label { display: flex; align-items: center; gap: 6px; }
+  .FieldLab__rows { max-width: 100%; border-top: 1px solid var(--colour-divider); }
+  .FieldLab__row { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 0 12px; padding: 4px 8px; border-bottom: 1px solid var(--colour-divider); }
+  .FieldLab__row[data-active] { box-shadow: inset 3px 0 var(--colour-accent); }
+  .FieldLab__value { font-size: 0.875em; font-variant-numeric: tabular-nums; }
+  .FieldLab__text { grid-column: 1 / -1; min-height: 16px; opacity: 0.65; font-size: 11px; line-height: 16px; overflow-wrap: anywhere; }
+  .FieldLab__keys { display: grid; grid-template-columns: repeat(8, 1fr); gap: 4px; max-width: 480px; padding-top: 16px; }
+  .FieldLab__keys button { height: 48px; border: 0; border-radius: 12px; background: color-mix(in srgb, currentColor 10%, transparent); font-size: 18px; }
+}

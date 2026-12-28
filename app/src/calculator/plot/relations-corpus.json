@@ -195,14 +195,14 @@
     {
       "name": "nested discs",
       "rows": ["x^2+y^2<=25", "x^2+y^2<4"],
-      "derivation": "The disc of radius 2 lies inside the disc of radius 5: they overlap in the smaller one. Roots at x = -5, 5 and -2, 2. Neither is x = g(y), so where they meet is not searched (they do not meet). (0, 0) and (1.5, 0) are in both; (3, 0) in the first only; (6, 0) and (0, -7) in neither.",
+      "derivation": "The disc of radius 2 lies inside the disc of radius 5: they overlap in the smaller one. Roots at x = -5, 5 and -2, 2. Neither is x = g(y) or linear in x or y, so the border of the first is walked for a change of sign of the second (#720): there is none, they do not meet. (0, 0) and (1.5, 0) are in both; (3, 0) in the first only; (6, 0) and (0, -7) in neither.",
       "points": [
         { "kinds": ["root"], "ids": [0], "x": "-5", "y": "0" },
         { "kinds": ["root"], "ids": [1], "x": "-2", "y": "0" },
         { "kinds": ["root"], "ids": [1], "x": "2", "y": "0" },
         { "kinds": ["root"], "ids": [0], "x": "5", "y": "0" }
       ],
-      "notes": [{ "kind": "notSearched", "ids": [0, 1] }],
+      "notes": [],
       "inside": [
         { "x": "0", "y": "0", "in": [0, 1], "out": [] },
         { "x": "1.5", "y": "0", "in": [0, 1], "out": [] },

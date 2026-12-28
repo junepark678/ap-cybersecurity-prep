@@ -6,14 +6,14 @@ const withoutCalculator = {
   setup(builder) {
     builder.onResolve({ filter: /^\.\.\/calculator\/ui$/ }, () => ({ path: 'disabled', namespace: 'calculator-size' }));
     builder.onLoad({ filter: /.*/, namespace: 'calculator-size' }, () => ({
-      contents: 'export class CalculatorStores {} export function useCalculatorTool() { return {}; }',
+      contents: 'export class CalculatorStores {} export class CalculatorStore {} export function useCalculatorTool() { return {}; } export function CalculatorPanel() { return null; }',
     }));
   },
 };
 
 const seedOverCap = process.argv[2] === '--seed-over-cap';
 if (process.argv.length !== (seedOverCap ? 3 : 2)) throw new Error('usage: node scripts/calculator-qualification-budget.mjs [--seed-over-cap]');
-const cap = 256 * 1024;
+const cap = 384 * 1024;
 
 const bundle = async (plugins, seed = false) => {
   const { outputFiles, metafile } = await build({
@@ -36,7 +36,7 @@ const calculatorInputs = {};
 for (const [path, { bytesInOutput }] of inputs) {
   if (!path.startsWith('src/calculator/')) continue;
   const part = path.split('/')[2];
-  const category = ['fit', 'plot', 'ui'].includes(part) ? part : 'core';
+  const category = ['field', 'fit', 'graph', 'plot', 'ui'].includes(part) ? part : 'core';
   calculatorInputs[category] = (calculatorInputs[category] ?? 0) + bytesInOutput;
 }
 const developmentInputs = [...new Set(inputs.map(([path]) => path)

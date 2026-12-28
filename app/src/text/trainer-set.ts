@@ -2,6 +2,7 @@
 export const setText = {
   question: 'Question {n}',
   leave: 'Leave',
+  calculator: 'Calculator',
   passage: 'Passage',
   choices: 'Answer choices',
   answer: 'Your answer',

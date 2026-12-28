@@ -334,14 +334,8 @@ def test_record(record):
         hit = next(((x, y) for x in xs for y in ys if all(row.holds(x, y) for row in shaded)), None)
         assert (hit is not None) is record["overlap"]["found"], f"overlap: found {hit}"
 
-    # The notes the fixture lists: a pair neither of which is searched, and every row not drawn.
-    expected = []
-    for index in unsupported:
-        expected.append({"kind": "notDrawn", "ids": [index]})
-    for i, (a_index, a) in enumerate(drawn):
-        for b_index, b in drawn[i + 1 :]:
-            if a.form == "implicit" and b.form == "implicit":
-                expected.append({"kind": "notSearched", "ids": [a_index, b_index]})
+    # The notes the fixture lists: every row not drawn. Each pair of rows is searched (#720).
+    expected = [{"kind": "notDrawn", "ids": [index]} for index in unsupported]
     assert sorted(map(json.dumps, record["notes"])) == sorted(map(json.dumps, expected)), "notes"
 
     # Nothing missed: every meeting in view, every root, every turn and domain end of a function.

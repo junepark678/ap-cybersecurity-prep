@@ -2,6 +2,7 @@
  * Offline calculator core (ADR 0004). Pure TypeScript, no UI, no browser API, no dynamic code execution.
  *
  *   tokenizer.ts   text to tokens                       parser.ts      Pratt parser, AST with spans, limits
+ *   names.ts       what a run of letters means
  *   functions.ts   scientific operations                row-model.ts   rows, names, dependency graph, cycles
  *   evaluator.ts   step-wise evaluation of one row      engine.ts      incremental recompute and cache
  *   scheduler.ts   cooperative slices                   session.ts     generation tokens, cancel, publish
@@ -14,6 +15,7 @@ export { LIMITS } from './limits';
 export { RowEngine, RecomputeJob, type EngineHooks } from './engine';
 export { CalculatorSession, type SessionOptions, type SessionUpdate } from './session';
 export { drive, finish, type Clock, type Scheduler } from './scheduler';
+export { namesOf, type Names } from './names';
 export { parseRow, type ParseOutcome } from './parser';
 export {
   isDefined, isFailure, isValue,
