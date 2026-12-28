@@ -1,17 +1,27 @@
-# Acceptance of the native phone app (#713)
+# Acceptance of the phone app
 
-The phone app with native pages (#706 to #712), on the signed release for x86_64, on the emulator (API 37). Synthetic learners only. **It can go to the phone: nothing of a learner is lost by the update, and the desktop release in use today understands all that it writes.** The update and the widget were tested on the build that goes out, 29973372. The rest was run on 29973296, the build before it, and not repeated: the two differ only in the two mends named under the results.
+## Calculator and scratch paper, 29974114 (#718, #721)
+
+**Hold the phone release.** At 200% text size, a result can lose the whole power of ten at the edge of the screen. The [calculator acceptance](calculator.md) gives the steps, the files and the results for both devices.
+
+On the signed x86_64 update over 29973372, all 4,045 stored lines survived. Next up reopened the same question with the same choice. The old app held the strike only in memory, so it disappeared at the update. The folder stayed in use in both directions. The pinned widget updated and opened a question. All four shortcuts remained registered. The new phone exchanged records with both desktop releases.
+
+The delivered phone app remains 29973372. In the signed 29974114 candidate from `1b40e4145`, the number field stayed clear on rotation, all 20 slow dot-first division signs were read correctly, and the flick hints stayed clear of the keys at 200%. The clipped calculator result is a separate problem.
+
+## Native pages, 29973372 (#713)
+
+The rest of this page records the earlier acceptance of the native pages (#706 to #712). It used synthetic learners on the API 37 emulator. The update and the widget were tested on 29973372. The other results are from 29973296, the build before the two fixes below. References to the current and previous releases in that account are relative to 29973372.
 
 ## Builds
 
 | Build | Commit, version code | SHA-256 | Bytes |
 | --- | --- | --- | --- |
-| New release APK, arm64 (for the phone) | `1f576958f`, 29973372 | `71dd6cbcaba6d9e8c80a473427d1083cd79da963a42770a39341c1211fc30cd1` | 12,870,550 |
-| New release APK, x86_64 (tested) | the same | `0553957efbdf4fb55c4541a5905fc1fb9cdcec638ba2bfe144dcdf3b49b714df` | 13,484,944 |
+| Delivered 29973372 APK, arm64 (for the phone) | `1f576958f`, 29973372 | `71dd6cbcaba6d9e8c80a473427d1083cd79da963a42770a39341c1211fc30cd1` | 12,870,550 |
+| Delivered 29973372 APK, x86_64 (tested) | the same | `0553957efbdf4fb55c4541a5905fc1fb9cdcec638ba2bfe144dcdf3b49b714df` | 13,484,944 |
 | The build before it, x86_64 (tested, not handed out) | `90252c12c`, 29973296 | `66b46c51943adc2dca4ccfa80eee37f28baa8f6d6c8b44d2076c4075623774b1` | 13,484,944 |
 | Release before, x86_64 | `6f029caab`, 29971768 | `c386f6e0d7bfd679b88b04bc4d2e791a0090a112236dffd2235b46036f7bca26` | 11,787,582 |
-| Release before, arm64 (what the phone has today) | the same | `711c786e7e00d6b07a3a0c165d9d9a87486e7f36aee5b50c48bee54575547123` | 11,173,185 |
-| Desktop AppImage in use today, not changed by this release | `6f029caab` | `daa9ed465b9511ec3a880ba771c1df9cc8a85b3bd5cd1c24829dfcffd38076bf` | 91,609,592 |
+| Release before 29973372, arm64 | the same | `711c786e7e00d6b07a3a0c165d9d9a87486e7f36aee5b50c48bee54575547123` | 11,173,185 |
+| Desktop AppImage used with 29973372 | `6f029caab` | `daa9ed465b9511ec3a880ba771c1df9cc8a85b3bd5cd1c24829dfcffd38076bf` | 91,609,592 |
 | Content of all | `65d0057d41a871e7`: 128 packs | | |
 
 All these APKs are signed with the same certificate, which the update needs.
@@ -34,7 +44,7 @@ On 29973296, not repeated:
 | What | Result | Seen |
 | --- | --- | --- |
 | The widget over the update | Pass | Before the app is opened once it says "Trainer" with Start. After the first start it names the next skill and what is due, and it changes with the first answer. |
-| Two days on the new phone app and today's desktop release, through a plain folder | Pass | 95 equal lines, 80 answers (40 on each), 128 equal skills, "80 answers" and "Up to date" on both Sync pages. The older desktop refused nothing. |
+| Two days on the phone build under test and the 6f029caab desktop release, through a plain folder | Pass | 95 equal lines, 80 answers (40 on each), 128 equal skills, "80 answers" and "Up to date" on both Sync pages. The older desktop refused nothing. |
 | No network | Pass | No socket in 42 looks while it was used, none among 8,467 traced calls, and no permission for the network. |
 | Permissions and receivers | Pass | Asked for: notifications, and to hear that the phone has started, both for the reminder. Receivers: the widget, the reminder, and one of AndroidX that only the system's shell may call. |
 | Closed at a question with one choice struck and one chosen, and at Practice, and opened again | Pass | The same page and the chosen answer. The strike is not kept, as decided in #714. |
