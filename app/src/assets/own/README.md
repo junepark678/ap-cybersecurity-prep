@@ -7,7 +7,7 @@ checks every UI icon on each `pnpm gen`. Each one must start with a `<!-- Functi
 `viewBox`. It may use only plain vector elements, painted with `currentColor`, `none` or white. The checked icons
 become `src/assets/generated/icons.ts`, which `components/Icon` draws as inline SVG.
 
-`app-icon.svg` is the desktop application icon. It is a pencil, point up, on a rounded square. It is not part of
+`app-icon.svg` is the desktop application icon. It is an answer bubble, pencilled in, on a rounded square. It is not part of
 the UI set: it keeps its own colours, and `tauri icon` renders the platform icon files from it (ADR 0002 section 9).
 
 | File | Function |

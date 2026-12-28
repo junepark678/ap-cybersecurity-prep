@@ -1,12 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
-  <rect x="16" y="16" width="480" height="480" rx="112" fill="#1D5C46"/>
-  <g transform="translate(-104 -104) scale(6.6667)">
-    <path fill="#FDE8C8" d="M35 65.32V60L46.19 38.89H61.81L73 60V65.32Z"/>
-    <path fill="#F3CF9C" d="M57 38.89L60.34 65.32H73V60L61.81 38.89Z"/>
-    <path fill="#22201D" d="M46.19 38.89L51.7 28.5a2.6 2.6 0 0 1 4.6 0L61.81 38.89q-7.81 3.9 -15.62 0Z"/>
-    <path fill="#FFC01F" d="M35 90V64.32H73V90Z"/>
-    <path fill="#FFDC6B" d="M35 64.32q6.33 -10.21 12.67 0V90H35Z"/>
-    <path fill="#FFC01F" d="M47.67 64.32q6.33 -10.21 12.67 0V90H47.67Z"/>
-    <path fill="#EB9C0A" d="M60.34 64.32q6.33 -10.21 12.67 0V90H60.34Z"/>
+  <rect x="16" y="16" width="480" height="480" rx="112" fill="#FFC629"/>
+  <g transform="translate(-104 -104) scale(6.6667)" fill="none" stroke="#2A2620" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="54" cy="54" r="22" stroke-width="4.5"/>
+    <path stroke-width="4.4" d="M39.54 52.9L57.66 39.97L41.49 61.33L64.25 43.75L46.67 66.51L68.03 50.34L55.1 68.46"/>
   </g>
 </svg>

@@ -1,30 +1,21 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- The pencil of src/assets/own/app-icon.svg (original artwork). Its point stays inside the
-     adaptive icon's safe zone, a circle of 66dp, which no mask cuts. The mask cuts its lower end, as it is meant to. -->
+<!-- The pencilled-in answer bubble of src/assets/own/app-icon.svg (original artwork), inside the
+     adaptive icon's safe zone: a circle of 66dp, which no mask cuts. -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="108dp"
     android:height="108dp"
     android:viewportWidth="108"
     android:viewportHeight="108">
     <path
-        android:fillColor="#FDE8C8"
-        android:pathData="M35 65.32V60L46.19 38.89H61.81L73 60V65.32Z" />
+        android:pathData="M54 32a22 22 0 1 1 0 44a22 22 0 1 1 0 -44Z"
+        android:strokeColor="#2A2620"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:strokeWidth="4.5" />
     <path
-        android:fillColor="#F3CF9C"
-        android:pathData="M57 38.89L60.34 65.32H73V60L61.81 38.89Z" />
-    <path
-        android:fillColor="#22201D"
-        android:pathData="M46.19 38.89L51.7 28.5a2.6 2.6 0 0 1 4.6 0L61.81 38.89q-7.81 3.9 -15.62 0Z" />
-    <path
-        android:fillColor="#FFC01F"
-        android:pathData="M35 108V64.32H73V108Z" />
-    <path
-        android:fillColor="#FFDC6B"
-        android:pathData="M35 64.32q6.33 -10.21 12.67 0V108H35Z" />
-    <path
-        android:fillColor="#FFC01F"
-        android:pathData="M47.67 64.32q6.33 -10.21 12.67 0V108H47.67Z" />
-    <path
-        android:fillColor="#EB9C0A"
-        android:pathData="M60.34 64.32q6.33 -10.21 12.67 0V108H60.34Z" />
+        android:pathData="M39.54 52.9L57.66 39.97L41.49 61.33L64.25 43.75L46.67 66.51L68.03 50.34L55.1 68.46"
+        android:strokeColor="#2A2620"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:strokeWidth="4.4" />
 </vector>
