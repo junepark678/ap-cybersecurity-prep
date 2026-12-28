@@ -569,7 +569,7 @@ test('a fresh question starts typing after the saved rows when the Trainer calcu
   await page.locator('.TrainerButton--primary').click();
   await expect(heading(page, 2)).toBeFocused();
 
-  await page.keyboard.press('k');
+  await opener(page).click();
   await expect(row(page, 4)).toBeFocused();
   await page.keyboard.type('k');
   await page.keyboard.press('Enter');

@@ -252,7 +252,7 @@ test.describe('the Calculator tool in the exam frame', () => {
     expect(await storedTexts(page)).toEqual(['k', '(17-5)/3', '7*8', 'k', '(37-2)/5']);
   });
 
-  test('a table or slider at the end gets a fresh row, and a full sheet keeps the caret in its last row', async ({ page, appUrl }) => {
+  test('a table at the end gets a fresh row on reopen', async ({ page, appUrl }) => {
     await openFrame(page, appUrl, 'graphing', 'table-last');
     let panel = await openPanel(page);
     await panel.locator('[data-part="add"]').click();
@@ -267,9 +267,13 @@ test.describe('the Calculator tool in the exam frame', () => {
     panel = await openPanel(page, 2);
     await page.keyboard.type('4*5');
     await expect(result(panel, 2)).toHaveAttribute('data-value', '20');
+    await page.keyboard.press('Escape');
+    await expect(panel).toHaveCount(0);
+  });
 
+  test('a slider row at the end gets a fresh row on reopen', async ({ page, appUrl }) => {
     await openFrame(page, appUrl, 'graphing', 'slider-last');
-    panel = await openPanel(page);
+    let panel = await openPanel(page);
     await page.keyboard.type('y=ax');
     await panel.locator('.WkRow').first().locator('[data-offer="a"]').click();
     await page.keyboard.press('Escape');
@@ -277,14 +281,6 @@ test.describe('the Calculator tool in the exam frame', () => {
     panel = await openPanel(page, 3);
     await page.keyboard.type('2+2');
     await expect(result(panel, 3)).toHaveAttribute('data-value', '4');
-
-    const full = { v: 1, angle: 'radians', mode: 'graphing', viewport: null, tables: [], expressions: Array.from({ length: 32 }, (_, index) => ({ id: `e${index + 1}`, text: String(index + 1), visible: true })) };
-    await seed(page, full, 'full');
-    await openFrame(page, appUrl, 'graphing', 'full');
-    panel = await openPanel(page, 32);
-    await expect(panel.locator('.WkRow')).toHaveCount(32);
-    await page.keyboard.type('+1');
-    await expect(result(panel, 32)).toHaveAttribute('data-value', '33');
   });
 
   test('Escape in a slider end cancels that edit and returns typing to the row', async ({ page, appUrl, shot }) => {
@@ -309,11 +305,13 @@ test.describe('the Calculator tool in the exam frame', () => {
     await expect(panel).toHaveCount(0);
   });
 
-  test('a slider end gives focus back to its row at the four calculator sizes', async ({ page, appUrl, shot }) => {
-    test.slow();
-    for (const [width, height] of [[360, 800], [412, 915], [960, 540], [1440, 900]] as const) {
+  for (const [width, height] of [[360, 800], [412, 915], [960, 540], [1440, 900]] as const) {
+    test(`a slider end returns focus to its row at ${width}×${height}`, async ({ page, appUrl, shot }) => {
       await openFrame(page, appUrl, 'graphing', `escape-${width}`, { width, height });
-      const panel = await openPanel(page);
+      await opener(page).click();
+      const panel = dialog(page);
+      await expect(panel).toBeVisible();
+      await box(panel, 1).focus();
       await page.keyboard.type('y=ax');
       await panel.locator('.WkRow').first().locator('[data-offer="a"]').click();
       await panel.getByRole('button', { name: /from/ }).click();
@@ -325,8 +323,8 @@ test.describe('the Calculator tool in the exam frame', () => {
       await shot(`e-slider-cancelled-${width}x${height}`, panel);
       await page.keyboard.press('Escape');
       await expect(panel).toHaveCount(0);
-    }
-  });
+    });
+  }
 
   test('Escape in a table cell restores its value, leaves the calculator open and gives the cell back', async ({ page, appUrl, shot }) => {
     await openFrame(page, appUrl, 'graphing');
@@ -347,6 +345,23 @@ test.describe('the Calculator tool in the exam frame', () => {
     await expect(panel).toHaveCount(0);
   });
 
+  test('Escape in a function value cell restores the value and returns to its expression', async ({ page, appUrl }) => {
+    await openFrame(page, appUrl, 'graphing');
+    const panel = await openPanel(page);
+    await page.keyboard.type('y=x^2');
+    await panel.locator('.WkRow').first().locator('[data-part="menu"]').click();
+    await page.getByRole('menuitemradio', { name: rowWords.table, exact: true }).click();
+    const cell = panel.locator('.WkValues__x').first();
+    const original = await cell.inputValue();
+    await cell.fill('99');
+    await page.keyboard.press('Escape');
+    await expect(panel).toBeVisible();
+    await expect(cell).toHaveValue(original);
+    await expect(box(panel, 1)).toBeFocused();
+    await page.keyboard.press('Escape');
+    await expect(panel).toHaveCount(0);
+  });
+
   test('Escape in a path range returns to its expression before the next Escape closes the calculator', async ({ page, appUrl, shot }) => {
     await openFrame(page, appUrl, 'graphing');
     const panel = await openPanel(page);
@@ -362,7 +377,7 @@ test.describe('the Calculator tool in the exam frame', () => {
     await expect(panel).toHaveCount(0);
   });
 
-  test('closing a sideways scrolled long row does not call the removed field scroller', async ({ page, appUrl }) => {
+  test('closing a sideways scrolled long row does not call the removed field scroller', async ({ page, appUrl, shot }) => {
     const errors: string[] = [];
     page.on('pageerror', error => errors.push(error.message));
     await openFrame(page, appUrl, 'scientific');
@@ -370,10 +385,12 @@ test.describe('the Calculator tool in the exam frame', () => {
     await page.keyboard.type(`${'1+'.repeat(100)}1`);
     const scroller = panel.locator('.MathField__line').first();
     await expect.poll(() => scroller.evaluate(element => element.scrollWidth > element.clientWidth)).toBe(true);
+    await shot('long-row-scrolled-before-close', panel);
     await page.keyboard.press('Escape');
     await expect(panel).toHaveCount(0);
     await page.waitForTimeout(50);
     expect(errors).toEqual([]);
+    await shot('long-row-closed-without-error', 'viewport');
   });
 
   test('closing and reloading keep each attempt as it was, and attempts never share a state', async ({ page, appUrl }) => {

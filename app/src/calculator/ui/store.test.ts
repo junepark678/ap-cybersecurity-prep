@@ -84,6 +84,14 @@ describe('the calculator store (#347, #719)', () => {
     expect(texts(store)).toEqual(['3', '']);
   });
 
+  it('returns the last row as the typing target when all 32 slots are already used', () => {
+    const { store } = setup();
+    for (let row = 1; row < LIMITS.maxRows; row += 1) store.insert(null, String(row));
+    expect(store.room).toBe(0);
+    expect(store.ensureTrailingRow()).toBe('e32');
+    expect(texts(store)).toHaveLength(LIMITS.maxRows);
+  });
+
   it('undoes a burst of typing in one step, and redoes it, with focus and caret for each', () => {
     const { store, advance } = setup();
     for (const text of ['s', 'si', 'sin', 'sin(', 'sin(1', 'sin(1)']) { store.edit('e1', text); advance(100); }

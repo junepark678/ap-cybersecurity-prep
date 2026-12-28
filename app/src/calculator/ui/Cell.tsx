@@ -86,7 +86,7 @@ export function Cell({ value, onValue, label, systemKeyboard, onTyping, onEnter,
         event.preventDefault();
         event.stopPropagation();
         if (onEscape) onEscape(started.current); else onValue(started.current);
-        const row = input.closest('.WkRow');
+        const row = input.closest<HTMLElement>('.WkRow');
         const target = row?.querySelector<HTMLElement>('.MathField input') ?? row;
         target?.focus();
         return;
