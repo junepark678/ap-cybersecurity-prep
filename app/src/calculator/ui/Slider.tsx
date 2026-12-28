@@ -38,6 +38,7 @@ export function snapped(value: number, spec: ParameterSpec): number {
  */
 export function Slider({ name, value, spec, onValue, onRange, onDragStart, onDragEnd, systemKeyboard, onTyping }: SliderProps) {
   const track = useRef<HTMLDivElement>(null);
+  const canceling = useRef(false);
   const [edit, setEdit] = useState<{ end: 'min' | 'max'; text: string } | null>(null);
   const [dragging, setDragging] = useState(false);
   const share = clamp((value - spec.min) / (spec.max - spec.min), 0, 1);
@@ -97,7 +98,9 @@ export function Slider({ name, value, spec, onValue, onRange, onDragStart, onDra
 
   const end = (which: 'min' | 'max') => edit?.end === which
     ? <Cell class="WkSlider__end WkSlider__end--edit" value={edit.text} label={wt(which === 'min' ? 'sliderFrom' : 'sliderTo', { name })}
-      systemKeyboard={systemKeyboard} onTyping={onTyping} maxLength={12} onValue={text => setEdit({ end: which, text })} onEnter={commit} onBlur={commit}
+      systemKeyboard={systemKeyboard} onTyping={onTyping} maxLength={12} onValue={text => setEdit({ end: which, text })} onEnter={commit}
+      onEscape={() => { canceling.current = true; setEdit(null); }}
+      onBlur={() => { if (canceling.current) canceling.current = false; else commit(); }}
       inputRef={element => { if (element && document.activeElement !== element) { element.focus(); element.select(); } }} />
     : <button type="button" class="WkSlider__end" aria-label={wt(which === 'min' ? 'sliderFrom' : 'sliderTo', { name })}
       onClick={() => setEdit({ end: which, text: valueText(spec[which]) })}>{numberText(spec[which], 6)}</button>;

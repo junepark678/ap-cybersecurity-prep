@@ -135,7 +135,12 @@ export function Row({ row, number, idPrefix, colour, dash, curve, shown, caret, 
     </div> : null}
     {path ? <div class="WkRow__under">
       <button type="button" class="WkRange" data-part={PART.range} aria-label={wt('pathRange', { name: path.name, to: path.to === '360' ? path.to : wt('wholeTurn') })}
-        onMouseDown={event => event.preventDefault()} onClick={() => handlers.onPathRange?.(row.id)}>
+        onMouseDown={event => event.preventDefault()} onClick={() => handlers.onPathRange?.(row.id)} onKeyDown={event => {
+          if (event.key !== 'Escape') return;
+          event.preventDefault();
+          event.stopPropagation();
+          event.currentTarget.closest('.WkRow')?.querySelector<HTMLElement>('.MathField input')?.focus();
+        }}>
         <span>{SIGNS.zero}</span><span>{SIGNS.atMost}</span><span class="WkRange__letter">{path.name === THETA ? SIGNS.theta : path.name}</span>
         <span>{SIGNS.atMost}</span><span>{path.to === '360' ? path.to : SIGNS.turn}</span>
       </button>
