@@ -61,10 +61,11 @@ export async function phone(native: Device = device(), page: PhonePage = 'onboar
   const root = document.body.appendChild(document.createElement('div'));
   let serial = 1, under = !!place?.over;
   const listens = vi.spyOn(document, 'addEventListener');
+  const snapshots = new Set<() => void>();
   mountPhone(root, {
     // As `Bridge.kt` says it: where the phone stands, and then what waited.
     hello: () => JSON.stringify([{ type: 'at', page, skill: place?.skill ?? null, serial, over: under }, ...restored ? [{ type: 'restored' }] : []].map(intent => JSON.stringify(intent))),
-    snapshot: message => { Object.assign(parts, (JSON.parse(message) as Snapshot).parts); },
+    snapshot: message => { Object.assign(parts, (JSON.parse(message) as Snapshot).parts); for (const see of snapshots) see(); },
     signal: message => { signals.push(JSON.parse(message) as Signal); },
     gestureExclusion: () => {}, clearGestureExclusion: () => {},
   }, async () => backend);
@@ -110,7 +111,7 @@ export async function phone(native: Device = device(), page: PhonePage = 'onboar
     root.remove();
   };
   running.add(close);
-  return { native, backend, parts, signals, root, send, at, log, slow, tap, hide, close, sets: backend.sets!, up: backend.next!.up.sets };
+  return { native, backend, parts, signals, snapshots, root, send, at, log, slow, tap, hide, close, sets: backend.sets!, up: backend.next!.up.sets };
 }
 export type Phone = Awaited<ReturnType<typeof phone>>;
 

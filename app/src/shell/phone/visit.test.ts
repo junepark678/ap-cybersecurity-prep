@@ -1,0 +1,277 @@
+// @vitest-environment jsdom
+// Let the engine run on after the last tap, without sending the next page. This is the interval in which
+// Android can still be drawing the question on its way out, even if the result is already known (#724).
+import { expect, it, vi } from 'vitest';
+import { begun, eachTest, index, packs, SKILL, settle, time, type Phone } from './driver';
+import { lineWriter } from '../../testing/trainer-log';
+import type { SetController } from '../../trainer/set';
+
+eachTest();
+
+const button = '.PhoneDoc__end .PhoneButton:last-child';
+const wait = (until: () => boolean) => vi.waitFor(() => expect(until()).toBe(true), { interval: 5 });
+
+/** The document has one keyed root per question or stage. Name that node once, when it first appears.
+ * Don't ask the controller what the old node shows after the controller has moved on. */
+function watch(app: Phone, sets: SetController, serial: number) {
+  const names = new WeakMap<Element, { key: string; title: string }>();
+  const changes: string[] = [];
+  const see = () => {
+    const node = app.root.querySelector('.PhoneDoc'), view = sets.view();
+    if (node && !names.has(node) && view.phase !== 'idle' && view.phase !== 'ended') {
+      const ask = view.phase === 'question' || view.phase === 'checked' ? view : null;
+      const skill = ask?.pick.skill ?? (view.phase === 'reading' ? view.skill : view.plan.skills[0]);
+      names.set(node, { key: [view.plan.set, ask?.n, ask?.pick.item ?? view.phase, skill].join('/'),
+        title: index.skills.find(row => row.id === skill)!.title });
+    }
+    const name = node && names.get(node), title = app.parts.question?.skill.title;
+    const line = JSON.stringify([app.parts.document?.serial, title, name?.key]);
+    if (line !== changes[changes.length - 1]) changes.push(line);
+    return { title, name };
+  };
+  const observer = new MutationObserver(see);
+  observer.observe(app.root, { subtree: true, childList: true, characterData: true, attributes: true });
+  app.snapshots.add(see);
+  function same() {
+    const { title, name } = see();
+    expect(app.parts.document?.serial).toBe(serial);
+    expect(name).toBeTruthy();
+    expect(title).toBe(name?.title);
+    expect(changes).toHaveLength(1);
+  }
+  see();
+  return {
+    same,
+    async step(selector = button) {
+      same();
+      const before = changes[0];
+      app.tap(selector);
+      await settle();
+      see();
+      // A learner's step can give the visit one new question. A terminal signal gives it none.
+      if (sets.view().phase === 'ended') expect(changes).toEqual([before]);
+      else {
+        expect(changes).toHaveLength(2);
+        changes.shift();
+      }
+      same();
+    },
+    stop() { observer.disconnect(); app.snapshots.delete(see); },
+  };
+}
+
+const ways = ['checks', 'skill', 'focus', 'placement', 'again', 'focus again', 'next', 5, 10, 20] as const;
+const exits = ['done', 'back', 'answered back', 'empty', 'retry'] as const;
+const rows = ways.flatMap(way => [true, false].flatMap(on => exits.map(exit => ({ way, on, exit }))));
+
+it.each(rows)('$way, Next up $on, $exit', async ({ way, on, exit }) => {
+  const focus = way === 'focus' || way === 'focus again';
+  const app = await begun(), { send, at, parts, signals } = app;
+  at('practice');
+  // Next up and minutes are mutually exclusive lengths. Open the real set first, then also test
+  // a change of that switch behind an acknowledged question.
+  const length = typeof way === 'number' ? way : on || way === 'next' ? 0 : 5;
+  send({ type: 'length', length });
+  await wait(() => parts.practice?.length === length);
+  if (way === 'checks') {
+    at('skill', SKILL);
+    at('sheet', SKILL);
+    await wait(() => !!app.root.querySelector(button));
+    app.tap(button);
+    await wait(() => signals.some(s => s.type === 'open'));
+  } else if (way === 'skill' || way === 'again' || focus) {
+    at('skill', SKILL);
+    if (focus) send({ type: 'focus', skill: SKILL, minutes: 15 });
+    else send({ type: 'drill', skill: SKILL });
+  } else if (way === 'placement') {
+    at('settings');
+    send({ type: 'placement', program: 'cy' });
+  } else send({ type: 'start' });
+  const sets = way === 'next' ? app.up : app.sets;
+  let serial = at('question');
+  await wait(() => parts.document?.serial === serial);
+  if (way === 'again' || way === 'focus again') {
+    if (focus) await sets.next();
+    await sets.dontKnow('choice');
+    await sets.end();
+    await wait(() => !!parts.summary);
+    at('summary');
+    send({ type: 'start' });
+    serial = at('question');
+    await wait(() => parts.document?.serial === serial);
+    expect(sets.view()).toMatchObject({ plan: { mode: focus ? 'focus' : 'skill', skills: [SKILL] } });
+  }
+  const seen = watch(app, sets, serial);
+  const first = signals.length;
+  app.backend.next!.device.set(on);
+  app.hide(true);
+  app.hide(false);
+  await settle();
+  seen.same();
+  if (focus) {
+    expect(sets.view().phase).toBe('reading');
+    await seen.step();
+  }
+  if (exit === 'empty') {
+    const write = lineWriter();
+    await app.backend.log.importLines(packs.flatMap(pack => pack.items.map(({ id, rev }) =>
+      write('00000000000000c1', { type: 'flag', t: time.now, item: id, rev, reason: 'hide', on: true }))));
+    await settle();
+    seen.same();
+  }
+  if (exit !== 'back') {
+    if (exit === 'retry') app.native.store.fail('append', 'no-space');
+    await sets.dontKnow('choice');
+    await settle();
+    seen.same();
+    if (exit === 'retry') {
+      expect(sets.view()).toMatchObject({ phase: 'checked', saved: 'failed' });
+      app.native.store.fail('append', null);
+      app.tap('.PhoneNotice .PhoneButton');
+      await wait(() => !parts.question?.unsaved);
+      seen.same();
+    }
+  }
+  if (exit === 'back' || exit === 'answered back') {
+    seen.stop();
+    at('practice');
+    await settle();
+    expect(signals.slice(first).filter(s => s.type === 'ended')).toEqual([]);
+    return;
+  }
+  if (way === 'next' && exit !== 'empty') {
+    await seen.step();
+    seen.stop();
+    return;
+  }
+  const stages = new Set<string>();
+  for (let count = 0; count < 40 && sets.view().phase !== 'ended'; count++) {
+    stages.add(sets.view().phase);
+    if (sets.view().phase === 'question') {
+      if (exit !== 'empty') for (let i = 0; i < 4; i++) { time.now += 300_000; sets.time(); }
+      await sets.dontKnow('choice');
+      await settle();
+      seen.same();
+    }
+    if (sets.view().phase === 'timeup' && exit === 'retry' && !stages.has('extended')) {
+      stages.add('extended');
+      await seen.step('.PhoneDoc__end .PhoneButton--text');
+    } else await seen.step();
+  }
+  expect(sets.view().phase).toBe('ended');
+  if (focus) expect(stages.has(exit === 'empty' ? 'spare' : 'timeup')).toBe(true);
+  const end = way === 'placement' ? 'placed' : way === 'next' ? 'leave' : 'ended';
+  expect(signals.slice(first)).toContainEqual({ type: end });
+  const last = app.root.textContent, title = structuredClone(parts.question);
+  app.hide(true);
+  app.hide(false);
+  await settle();
+  seen.same();
+  expect(app.root.textContent).toBe(last);
+  expect(parts.question).toEqual(title);
+  seen.stop();
+  if (end === 'ended') expect(parts.summary).toBeTruthy();
+  at(end === 'ended' ? 'summary' : end === 'placed' ? 'level' : 'practice');
+  await settle();
+  expect(parts.question).toEqual(title);
+  expect(app.root.textContent).toBe(last);
+});
+
+it('keeps a taken-over question and title together until a new start on that page', async () => {
+  const app = await begun();
+  app.at('skill', SKILL);
+  app.send({ type: 'drill', skill: SKILL });
+  const serial = app.at('question');
+  await wait(() => app.parts.document?.serial === serial);
+  const seen = watch(app, app.sets, serial);
+  await app.sets.start({ mode: 'skill', minutes: 5, skills: ['cy-1-1'], program: null });
+  await settle();
+  seen.same();
+  expect(app.root.inert).toBe(true);
+  seen.stop();
+  app.send({ type: 'start-in', program: 'sat-rw' });
+  await wait(() => app.parts.document?.serial === serial && !app.root.inert);
+  expect(app.parts.question?.own).toBe(false);
+});
+
+it('holds a failed end for Try again, then frees it even if the phone ignores the result', async () => {
+  const app = await begun();
+  app.at('skill', SKILL);
+  app.send({ type: 'drill', skill: SKILL });
+  const serial = app.at('question');
+  await wait(() => app.parts.document?.serial === serial);
+  await app.sets.dontKnow('choice');
+  await settle();
+  const seen = watch(app, app.sets, serial);
+  app.native.store.fail('append', 'no-space');
+  await app.sets.end();
+  await settle();
+  expect(app.signals).toContainEqual({ type: 'fault', kind: 'save' });
+  expect(app.signals).not.toContainEqual({ type: 'ended' });
+  seen.same();
+  app.native.store.fail('append', null);
+  app.send({ type: 'retry' });
+  await wait(() => !!app.parts.summary);
+  seen.same();
+  seen.stop();
+  const sheet = app.at('sheet', SKILL);
+  await wait(() => app.parts.document?.serial === sheet);
+  expect(app.root.querySelector('.PhoneDoc--sheet')).toBeTruthy();
+  const back = app.at('question');
+  await wait(() => app.parts.document?.serial === back);
+  expect(app.parts.question?.own).toBe(false);
+});
+
+it.each(['skill', 'placement', 'missing'])('releases an ignored leave on the next Start (%s)', async way => {
+  const app = await begun();
+  app.at('practice');
+  if (way === 'missing') {
+    // The bank names the question but the pack no longer contains it.
+    for (const pack of packs) vi.spyOn(pack.items, 'find').mockReturnValue(undefined);
+  }
+  if (way === 'placement') app.send({ type: 'placement', program: 'cy' });
+  else app.send({ type: 'drill', skill: SKILL });
+  const serial = app.at('question');
+  await wait(() => app.parts.document?.serial === serial);
+  const seen = watch(app, app.sets, serial);
+  if (way === 'missing') app.tap(button);
+  else await app.sets.end();
+  await wait(() => app.signals.some(s => s.type === 'leave'));
+  await settle();
+  seen.same();
+  expect(app.root.inert).toBe(true);
+  seen.stop();
+  app.send({ type: 'start-in', program: 'sat-rw' });
+  await wait(() => app.parts.document?.serial === serial && !app.root.inert);
+  expect(app.parts.question?.own).toBe(false);
+});
+
+it.each(['Start', 'away'])('finishes a placement left at the last answer (%s)', async how => {
+  const app = await begun(true);
+  await wait(() => !!app.parts.document);
+  const seen = watch(app, app.sets, app.parts.document!.serial);
+  for (let n = 0; n < 40; n++) {
+    await app.sets.dontKnow('choice');
+    await settle();
+    seen.same();
+    const view = app.sets.view();
+    if (view.phase === 'checked' && view.last) break;
+    await seen.step();
+  }
+  expect(app.sets.view()).toMatchObject({ phase: 'checked', last: true });
+  seen.stop();
+  // The learner either goes Back instead of pressing Done, or goes Back while Done is saving.
+  const release = app.slow();
+  if (how === 'away') {
+    app.tap(button);
+    await wait(() => app.sets.view().phase === 'ended');
+  }
+  app.at('practice');
+  release();
+  await settle();
+  app.send({ type: 'start' });
+  const serial = app.at('question');
+  await wait(() => app.parts.document?.serial === serial);
+  expect(app.parts.question?.own).toBe(false);
+  expect(app.signals).not.toContainEqual({ type: 'placed' });
+});

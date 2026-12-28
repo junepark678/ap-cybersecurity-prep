@@ -5,7 +5,7 @@
 // Like a question it scrolls as the page itself.
 import type { ComponentChildren, RefObject } from 'preact';
 import { useEffect, useLayoutEffect, useRef, useState } from 'preact/hooks';
-import { ExampleList, MoreExamples, NoSheet, openSheet, SheetBody, useEarly, useSetView, useSheet, type OpenSheet, type SheetMemory } from '../../screens/trainer';
+import { ExampleList, MoreExamples, NoSheet, openSheet, SheetBody, useEarly, useSheet, type OpenSheet, type SheetMemory } from '../../screens/trainer';
 import { fill } from '../../text/trainer';
 import { setText } from '../../text/trainer-set';
 import { sheetText } from '../../text/trainer-sheets';
@@ -121,6 +121,7 @@ export const isFocus = (view: SetView): boolean => view.phase !== 'idle' && view
 
 export interface FocusDocumentProps {
   sets: SetController;
+  step: (work: () => Promise<void>) => Promise<void>;
   index: TrainerIndex;
   pack: ReadPack;
   memory: SheetMemory;
@@ -137,7 +138,9 @@ export interface FocusDocumentProps {
  * controller's and ends as every set does.
  */
 export function FocusDocument({ sets, children, ...rest }: FocusDocumentProps) {
-  const view = useSetView(sets);
+  // The host draws each stage together with its native title. A separate subscription would
+  // remove the last stage while Android still shows it behind the result.
+  const view = sets.view();
   // The set counts its time when it is read, and keeps it for a restart.
   useEffect(() => {
     const tick = setInterval(() => sets.time(), 1000);
@@ -148,9 +151,9 @@ export function FocusDocument({ sets, children, ...rest }: FocusDocumentProps) {
   return view.phase === 'reading' || view.phase === 'spare' || view.phase === 'timeup' ? <FocusStage key={stage} view={view} sets={sets} {...rest} /> : <>{children}</>;
 }
 
-function FocusStage({ view, sets, index, pack, memory, clock, onRead, onShown }: Omit<FocusDocumentProps, 'children'> & { view: Stage }) {
+function FocusStage({ view, sets, step, index, pack, memory, clock, onRead, onShown }: Omit<FocusDocumentProps, 'children'> & { view: Stage }) {
   const early = useEarly(view.phase);
-  const act = (work: () => Promise<void>) => () => { if (!early()) void work(); };
+  const act = (work: () => Promise<void>) => () => { if (!early()) void step(work); };
   if (view.phase === 'reading') return <Reading view={view} index={index} pack={pack} memory={memory} clock={clock} onRead={onRead} onShown={onShown} onNext={act(() => sets.next())} />;
   if (view.phase === 'spare') return <Spares view={view} index={index} pack={pack} memory={memory} onShown={onShown} onEnd={act(() => sets.end())} />;
   return <Settled onShown={onShown}>
