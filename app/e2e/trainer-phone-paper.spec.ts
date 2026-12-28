@@ -664,6 +664,129 @@ test('the calculator lies over the question and over the paper, keeps what was t
   await expect(page.locator('.PaperGraph')).toHaveCount(0);
 });
 
+// The web view enlarges text alone, including the letter by which the phone measures its text size.
+async function enlarge(page: Page, zoom: number) {
+  await page.locator('body > span[aria-hidden="true"]').evaluateAll((probes, by) => {
+    for (const probe of probes) if (probe instanceof HTMLElement && probe.style.width === '1em') {
+      probe.style.width = '20px';
+      probe.style.fontSize = `${20 * by}px`;
+      probe.style.height = `${22 * by}px`;
+    }
+  }, zoom);
+  await expect(page.locator('.PaperCalc')).toHaveCSS('--phone-zoom', String(zoom));
+}
+
+async function calculatorText(page: Page, zoom: number) {
+  await page.locator('.PaperCalc').evaluate((panel, by) => {
+    const parts = [...panel.querySelectorAll<HTMLElement>('.PaperCalc__field, .WkResult, .PaperCalc__angle')];
+    for (const part of parts) part.style.removeProperty('font-size');
+    const sizes = parts.map(part => Math.max(8, parseFloat(getComputedStyle(part).fontSize)) * by);
+    parts.forEach((part, i) => { part.style.fontSize = `${sizes[i]}px`; });
+  }, zoom);
+}
+
+for (const zoom of [1, 1.3, 2]) for (const paper of [false, true]) {
+  test(`the whole calculator result over the ${paper ? 'paper' : 'question'} at ${zoom * 100}% text`, async ({ page, appUrl }) => {
+    await drill(page, appUrl, NUMBERS);
+    if (paper) await openPaper(page);
+    await page.locator(paper ? '.Paper__tool' : '.PaperRow__tool').click();
+    await moved(page);
+    await enlarge(page, zoom);
+    const live = page.locator('.PaperCalc__row--here'), result = live.locator('.WkResult');
+    for (const [expression, power] of [['1/3^15', '−8'], ['-1/3^15', '−8'], ['10^20', '19'], ['123456789*987654321', '17'], ['1/3', '']]) {
+      await page.keyboard.type(expression);
+      if (expression === '10^20') {
+        await page.keyboard.press('ArrowRight');
+        await page.keyboard.type('/7');
+      }
+      await worked(page);
+      if (expression === '1/3') {
+        await result.click();
+        await expect(result.locator('.WkFraction')).toBeVisible();
+      } else await expect(result.locator('.WkNumber__power')).toHaveText(power);
+      for (const [width, height] of [[360, 720], [411, 803], [919, 319], [640, 320]]) {
+        await page.setViewportSize({ width, height });
+        await expect(page.locator('html')).toHaveCSS('--phone-height', `${height}px`);
+        await calculatorText(page, zoom);
+        await page.waitForTimeout(100);
+        const problems = await live.evaluate(row => {
+          const box = row.getBoundingClientRect(), list = row.parentElement!.getBoundingClientRect();
+          const field = row.querySelector('.PaperCalc__field')!.getBoundingClientRect();
+          const unit = row.querySelector('.PaperCalc__angle')!.getBoundingClientRect();
+          const number = row.querySelector<HTMLElement>('.WkResult')!, value = number.getBoundingClientRect();
+          const keys = document.querySelector('.CalcKeys')!.getBoundingClientRect();
+          const errors: string[] = [];
+          if (keys.bottom > innerHeight + 1 || box.bottom > keys.top + 1) errors.push(`keys cut by ${keys.bottom - innerHeight}`);
+          const textSize = parseFloat(getComputedStyle(number).fontSize);
+          if (textSize > 23.5 || textSize * value.width / number.offsetWidth < 11.9) errors.push(`size ${textSize}`);
+          if (box.top < Math.max(0, list.top) - 1 || box.bottom > Math.min(innerHeight, list.bottom) + 1) errors.push('row clipped');
+          if (value.top < field.bottom - 1 && value.left < field.right - 1) errors.push('expression covered');
+          if (value.right > unit.left + 1) errors.push('unit covered');
+          for (const part of row.querySelectorAll('.WkResult, .WkNumber, .WkNumber__power, .WkFraction, .PaperCalc__angle')) {
+            const rect = part.getBoundingClientRect();
+            if (rect.left < Math.max(0, box.left) - 1 || rect.right > Math.min(innerWidth, box.right) + 1 ||
+                rect.top < box.top - 1 || rect.bottom > box.bottom + 1) errors.push(`${part.className} outside row`);
+          }
+          return errors;
+        });
+        expect.soft(problems, `${expression} at ${width}×${height}`).toEqual([]);
+      }
+      await page.keyboard.press('Enter');
+    }
+  });
+}
+
+test('a wrapped result stays below as the expression grows and stands above the number keys', async ({ page, appUrl }) => {
+  await page.setViewportSize({ width: 360, height: 800 });
+  await drill(page, appUrl, NUMBERS);
+  await page.locator('.PaperRow__tool').click();
+  await moved(page);
+  await enlarge(page, 2);
+  await page.keyboard.type('-1/3^15');
+  await worked(page);
+  await calculatorText(page, 2);
+  const live = page.locator('.PaperCalc__row--here');
+  const below = () => live.evaluate(row => row.querySelector('.PaperCalc__angle')!.getBoundingClientRect().top >= row.querySelector('.PaperCalc__field')!.getBoundingClientRect().bottom - 1);
+  await expect.poll(below).toBe(true);
+  await page.locator('.PhoneEntry__field').click();
+  await moved(page);
+  const pad = (await page.locator('.PhonePad').boundingBox())!, box = (await live.boundingBox())!;
+  expect(box.y + box.height).toBeLessThanOrEqual(pad.y);
+  await expect(live.locator('.WkNumber__power')).toHaveText('−8');
+  await back(page);
+  await moved(page);
+  await flick(page, 'raise', 30, 0, '.CalcKeys');
+  await flick(page, 'raise', 30, 0, '.CalcKeys');
+  await page.keyboard.type('*0');
+  await worked(page);
+  await expect(live.locator('.WkNumber')).toHaveText('0');
+  expect(await below()).toBe(true);
+});
+
+test('a stored letter with a fraction fits its strip at large text, even on the side', async ({ page, appUrl }) => {
+  await page.setViewportSize({ width: 360, height: 800 });
+  await drill(page, appUrl, NUMBERS);
+  await page.locator('.PaperRow__tool').click();
+  await moved(page);
+  await enlarge(page, 2);
+  for (const expr of ['a=1/3^15', '2', '3', '4']) {
+    await page.keyboard.type(expr);
+    await page.keyboard.press('Enter');
+  }
+  await page.locator('.PaperLetters__chip').evaluate(chip => { chip.style.fontSize = `${parseFloat(getComputedStyle(chip).fontSize) * 2}px`; });
+  await page.keyboard.type('5');
+  await worked(page);
+  await calculatorText(page, 2);
+  for (const [width, height] of [[360, 800], [640, 320]]) {
+    await page.setViewportSize({ width, height });
+    await moved(page);
+    expect.soft(await page.locator('.PaperLetters__chip math').evaluate(math => {
+      const strip = math.closest('.PaperGiven')!.getBoundingClientRect(), value = math.getBoundingClientRect();
+      return value.top >= Math.max(0, strip.top) && value.bottom <= strip.bottom;
+    })).toBe(true);
+  }
+});
+
 test('opening the calculator with all its rows full keeps every row, and what is typed then joins none of them', async ({ page, appUrl }) => {
   await inMath(page, appUrl);
   await page.locator('.PaperRow__tool').click();
