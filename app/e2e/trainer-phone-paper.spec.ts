@@ -684,7 +684,8 @@ test('opening the calculator with all its rows full keeps every row, and what is
 });
 
 test('a graph view stays within one question and returns home for the next', async ({ page, appUrl }) => {
-  await inMath(page, appUrl);
+  // Start in a different skill so the next drill cannot pick the very same question.
+  await drill(page, appUrl, NUMBERS);
   await page.locator('.PaperRow__tool').click();
   await moved(page);
   await flick(page, 'x', 0, -30, '.CalcKeys');
