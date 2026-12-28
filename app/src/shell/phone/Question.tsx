@@ -217,19 +217,32 @@ function Asked({ name, view, ending, moved, sets, nextUp, index, items, onPage, 
     caret.current = null;
   });
   useLayoutEffect(() => {
-    document.documentElement.classList.toggle('Phone--pad', numbers);
+    if (!numbers) return;
+    document.documentElement.classList.add('Phone--pad');
     // The keys push the page as a keyboard does: the field stays in sight over them.
     const line = field.current?.closest('.PhoneEntry'), keys = document.querySelector<HTMLElement>('.PhonePad');
-    if (numbers && line && keys) {
-      // The pad is entering with a transform: its rectangle is below its final place during the slide. Measure its
-      // layout height against the viewport instead, and include the calculator rows when both tools are open.
-      const rows = calculating ? document.querySelector<HTMLElement>('.PaperCalc__rows')?.offsetHeight ?? 0 : 0;
-      const keyTop = window.innerHeight - keys.offsetHeight - rows;
-      const hidden = line.getBoundingClientRect().bottom + 12 - keyTop;
-      if (hidden > 0) window.scrollBy({ top: hidden, behavior: 'instant' });
-    }
-    return () => document.documentElement.classList.remove('Phone--pad');
-  }, [numbers, calculating]);
+    const desk = calculating && !beside ? document.querySelector<HTMLElement>('.PaperDesk') : null;
+    const show = () => {
+      if (!line || !keys) return;
+      // The pad slides in. Its layout height gives its final place. Only rows under the question take room from it.
+      const limit = desk?.offsetTop ?? window.innerHeight - keys.offsetHeight;
+      const { top, bottom } = line.getBoundingClientRect();
+      const shift = Math.min(top, Math.max(0, bottom + 12 - limit));
+      if (shift) window.scrollBy({ top: shift, behavior: 'instant' });
+    };
+    show();
+    // The phone can turn, or the text grow, with the keys still up.
+    const sizes = typeof ResizeObserver === 'undefined' ? null : new ResizeObserver(show);
+    if (page.current) sizes?.observe(page.current);
+    if (keys) sizes?.observe(keys);
+    if (desk) sizes?.observe(desk);
+    window.addEventListener('resize', show);
+    return () => {
+      sizes?.disconnect();
+      window.removeEventListener('resize', show);
+      document.documentElement.classList.remove('Phone--pad');
+    };
+  }, [numbers, calculating, beside]);
   function number(key: Digit) {
     const box = field.current;
     if (!box) return;

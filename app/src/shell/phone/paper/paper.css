@@ -202,6 +202,8 @@ html.Phone--beside .PaperCalc { border-radius: 0; }
 html.Phone--beside.Phone--paper .PhonePad { right: 50%; }
 
 html.Phone--short .Paper__given { height: 40px; }
+/* Four 36px keys, three 4px gaps and the pad's 4px and 6px edges. */
+html.Phone--short.Phone--pad .PaperDesk { bottom: calc(166px + var(--phone-inset-bottom, 0px)); }
 html.Phone--short .PaperCalc__rows { max-height: 88px; }
 /* Short, with the calculator on the paper: its rows give way first, down to one, and then the paper's line. The keys never. */
 html.Phone--short .Paper .PaperCalc__rows { max-height: clamp(44px, calc(var(--phone-height, 100vh) - 108px - 144px * min(var(--phone-zoom, 1), 1.25) - var(--phone-inset-bottom, 0px)), 88px); }

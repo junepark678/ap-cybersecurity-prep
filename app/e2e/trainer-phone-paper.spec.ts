@@ -764,6 +764,42 @@ test('the number answer stays above its keys after their entrance animation', as
   expect(field.y + field.height + 12, 'the answer field is clear of the number keys').toBeLessThanOrEqual(keys.y + 1);
 });
 
+test('turning while typing keeps the number in sight, also with the calculator beside it', async ({ page, appUrl }) => {
+  await drill(page, appUrl, NUMBERS);
+  // The height of a six-line question on the phone.
+  await page.locator('.PhoneDoc__stem').evaluate(stem => { stem.style.minHeight = '164px'; });
+  const field = page.locator('.PhoneEntry__field'), pad = page.locator('.PhonePad');
+  await field.click();
+  await moved(page);
+  await page.setViewportSize({ width: 919, height: 319 });
+  await moved(page);
+  const top = (await pad.boundingBox())!.y;
+  const line = (await field.boundingBox())!;
+  expect.soft(line.y + line.height).toBeLessThanOrEqual(top);
+  await back(page);
+  await page.locator('.PaperRow__tool').click();
+  await moved(page);
+  await type(page, ['1', 'enter', '2', 'enter', '3'], '.CalcKeys');
+  await field.click();
+  await moved(page);
+  const beside = (await field.boundingBox())!, rows = (await page.locator('.PaperCalc__rows').boundingBox())!;
+  expect.soft(beside.y).toBeGreaterThanOrEqual(0);
+  expect.soft(beside.y + beside.height).toBeLessThanOrEqual(top);
+  expect(rows.y).toBeGreaterThanOrEqual(0);
+  // A long table question at larger text: the calculator goes under the field and back beside it.
+  await page.setViewportSize({ width: 411, height: 790 });
+  await page.locator('.PhoneDoc__stem').evaluate(stem => { stem.style.minHeight = '422px'; });
+  await moved(page);
+  const upright = (await field.boundingBox())!;
+  expect(upright.y).toBeGreaterThanOrEqual(0);
+  expect(upright.y + upright.height).toBeLessThanOrEqual((await page.locator('.PaperCalc__rows').boundingBox())!.y);
+  await page.setViewportSize({ width: 919, height: 319 });
+  await moved(page);
+  const turned = (await field.boundingBox())!;
+  expect(turned.y).toBeGreaterThanOrEqual(0);
+  expect(turned.y + turned.height).toBeLessThanOrEqual(top);
+});
+
 test('the paper is there after the check, after Back and after the app was closed, and nothing of it is in the record', async ({ page, appUrl }) => {
   await inMath(page, appUrl);
   const files = () => page.evaluate(() => [...window.native!.files].map(([path, text]) => [path, text] as const));
