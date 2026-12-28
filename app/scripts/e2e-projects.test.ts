@@ -45,7 +45,7 @@ describe('playwright projects (ADR 0002 section 7, R20)', () => {
   it('registers the four opt-in BC replays, the three Trainer bank checks and no other file tests', () => {
     const titles = plain.tests.get('chromium-file') ?? [];
     expect(titles.filter(title => title.startsWith('replays '))).toEqual(
-      [2, 3, 4, 5].map(n => `replays bc-${n} through the standalone graphing calculator`),
+      [2, 3, 4, 5].map(n => `replays bc-${n} through the standalone calculator`),
     );
     expect(titles).toEqual(expect.arrayContaining(['loads and checks every pack under the policy',
       'names a missing, a cut-short and an altered pack and still loads the rest', 'the Trainer page opens on Start with the fixture packs']));
