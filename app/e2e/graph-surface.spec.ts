@@ -1154,3 +1154,134 @@ test.describe('what the caller asks', () => {
     await shot('empty', page.locator('.GraphSurface'));
   });
 });
+
+test.describe('the second look (#720)', () => {
+  const lab = (rows: readonly string[], more: string): string => `rows=${encodeURIComponent(rows.join(';'))}${more}`;
+  /** A click on the point (x, y) of the graph, and what is then said. */
+  async function says(page: Page, x: number, y: number, text: string): Promise<void> {
+    const at = await place(page, x, y);
+    await page.mouse.click(at.x, at.y);
+    await expect(live(page)).toHaveText(text);
+  }
+  /** The numbers an axis got, as the canvas says them. */
+  async function numbersOf(page: Page, axis: 'x' | 'y'): Promise<string[]> {
+    const said = (await canvas(page).getAttribute('data-numbers')) ?? '';
+    return (said.split(' | ').find(part => part.startsWith(`${axis}: `)) ?? '').slice(3).split(' ').filter(Boolean);
+  }
+
+  test('N3: a second derivative has its zeros, alone and with the first derivative beside it', async ({ page, appUrl, shot }) => {
+    // f = x^4 - 4x^2 + x: f'' = 12x^2 - 8 is zero at plus and minus 0.81650; f' = 4x^3 - 8x + 1 at -1.4730, 0.12600 and 1.3470.
+    await openLab(page, appUrl, lab(['f(x)=x^4-4x^2+x', "y=f''(x)"], '&chosen=2&size=720x420'));
+    await expect(canvas(page)).toHaveAttribute('data-notes', '');
+    await says(page, 0.8165, 0, "Root of y=f''(x): (0.81650, 0)");
+    await says(page, -0.8165, 0, "Root of y=f''(x): (−0.81650, 0)");
+    await shot('n3-second-alone', page.locator('.GraphSurface'));
+    await openLab(page, appUrl, lab(['f(x)=x^4-4x^2+x', "y=f''(x)", "y=f'(x)"], '&chosen=3&size=720x420'));
+    await expect(canvas(page)).toHaveAttribute('data-notes', '');
+    await says(page, 1.347, 0, "Root of y=f'(x): (1.3470, 0)");
+    await says(page, -1.473, 0, "Root of y=f'(x): (−1.4730, 0)");
+    await says(page, 0.126, 0, "Root of y=f'(x): (0.12600, 0)");
+    await shot('n3-second-and-first', page.locator('.GraphSurface'));
+    await openLab(page, appUrl, lab(['f(x)=x^4-4x^2+x', "y=f''(x)", "y=f'(x)"], '&chosen=2&size=720x420'));
+    await expect(canvas(page)).toHaveAttribute('data-notes', '');
+    await says(page, 0.8165, 0, "Root of y=f''(x): (0.81650, 0)");
+  });
+
+  test('N3: f, d/dx f, f\' and f\'\' of x^3 - 3x together: the critical points and the inflection point', async ({ page, appUrl, shot }) => {
+    const rows = ['f(x)=x^3-3x', 'derivative(f(x), x)', "y=f'(x)", "y=f''(x)"];
+    await openLab(page, appUrl, lab(rows, '&chosen=4&size=720x420'));
+    await expect(canvas(page)).toHaveAttribute('data-notes', '');
+    await says(page, 0, 0, "Root of y=f''(x): (0, 0)");
+    await shot('n3-cubic-second', page.locator('.GraphSurface'));
+    await openLab(page, appUrl, lab(rows, '&chosen=3&size=720x420'));
+    await expect(canvas(page)).toHaveAttribute('data-notes', '');
+    await says(page, 1, 0, "Root of y=f'(x): (1, 0)");
+    await says(page, -1, 0, "Root of y=f'(x): (−1, 0)");
+    await says(page, 0, -3, "Minimum of y=f'(x): (0, −3)");
+    await shot('n3-cubic-first', page.locator('.GraphSurface'));
+  });
+
+  for (const [name, rows, view, checks] of [
+    ['x e^(-x)', ['f(x)=x e^(-x)', "y=f'(x)", "y=f''(x)"], '-2,8,-1.5,1.5', [[2, 1, 0, "Root of y=f'(x): (1, 0)"], [3, 2, 0, "Root of y=f''(x): (2, 0)"]]],
+    ['sin(x)/x', ['f(x)=sin(x)/x', "y=f'(x)", "y=f''(x)"], '-10,10,-1.2,1.2', [[2, 4.4934, 0, "Root of y=f'(x): (4.4934, 0)"], [3, 2.0816, 0, "Root of y=f''(x): (2.0816, 0)"], [3, -5.9404, 0, "Root of y=f''(x): (−5.9404, 0)"]]],
+    ['ln(x^2+1)', ['f(x)=ln(x^2+1)', "y=f'(x)", "y=f''(x)"], '-5,5,-2.9,2.9', [[2, 0, 0, "Root of y=f'(x): (0, 0)"], [3, 1, 0, "Root of y=f''(x): (1, 0)"], [3, -1, 0, "Root of y=f''(x): (−1, 0)"]]]
+  ] as const) {
+    test(`N3: f, f' and f'' of ${name} on one sheet`, async ({ page, appUrl, shot }) => {
+      for (const [chosen, x, y, said] of checks) {
+        await openLab(page, appUrl, lab(rows, `&chosen=${chosen}&size=720x420&view=${view}`));
+        await expect(canvas(page)).toHaveAttribute('data-notes', '');
+        await says(page, x, y, said);
+      }
+      await shot(`n3-three-${name.replace(/[^a-z0-9]+/g, '-')}`, page.locator('.GraphSurface'));
+    });
+  }
+
+  for (const size of ['200x182', '200x180', '343x350', '412x300']) {
+    test(`T2: a graph of ${size} has two numbers or more on each axis`, async ({ page, appUrl, shot }) => {
+      await openLab(page, appUrl, lab(['x^2-3', '2x+5'], `&chosen=2&size=${size}${size.startsWith('3') ? '&look=phone' : ''}`));
+      expect((await numbersOf(page, 'x')).length, (await canvas(page).getAttribute('data-numbers'))!).toBeGreaterThanOrEqual(2);
+      expect((await numbersOf(page, 'y')).length, (await canvas(page).getAttribute('data-numbers'))!).toBeGreaterThanOrEqual(2);
+      if (size === '200x182') {
+        expect(await numbersOf(page, 'x')).toEqual(['−5', '5']);
+        expect(await numbersOf(page, 'y')).toEqual(['−5', '5']);
+      }
+      await shot(`t2-numbers-${size}`, page.locator('.GraphSurface'));
+      // After the fit too, with a steep curve through most of them.
+      await openLab(page, appUrl, lab(['x^2-5x-14', '-2x+4'], `&chosen=2&size=${size}`));
+      await page.locator('#lab-fit').click();
+      await settled(page);
+      expect((await numbersOf(page, 'x')).length, (await canvas(page).getAttribute('data-numbers'))!).toBeGreaterThanOrEqual(2);
+      expect((await numbersOf(page, 'y')).length, (await canvas(page).getAttribute('data-numbers'))!).toBeGreaterThanOrEqual(2);
+      await shot(`t2-numbers-fit-${size}`, page.locator('.GraphSurface'));
+    });
+  }
+
+  test('T2: numbers that a curve runs along stand on the other side of their axis', async ({ page, appUrl, shot }) => {
+    // The second derivative of ln(x^2 + 1) runs along the underside of the x axis from 2 on, and its upper side before -2.
+    await openLab(page, appUrl, lab(['f(x)=ln(x^2+1)', "y=f'(x)", "y=f''(x)"], '&chosen=3&size=720x420&view=-5,5,-2.9,2.9'));
+    expect(await numbersOf(page, 'x')).toEqual(['−4', '−2', '2', '4']);
+    expect(await numbersOf(page, 'y')).toEqual(['−2', '2']);
+    await shot('t2-other-side', page.locator('.GraphSurface'));
+  });
+
+  test('T4: the pole reads (0, 0), and a long label stays inside a small graph', async ({ page, appUrl, shot }) => {
+    await openLab(page, appUrl, lab(['r=3sin(theta)'], '&chosen=1&size=720x420'));
+    await says(page, 0.02, 0, 'r=3sin(theta): θ = 6.2832 (0, 0)');
+    await shot('t4-pole', page.locator('.GraphSurface'));
+    // A path far from the origin, in a graph 200 pixels wide: its label is wider than the graph on one line.
+    await openLab(page, appUrl, lab(['(-1234567.891-t, -2345678.912-t)'], '&chosen=1&size=200x180&view=-1234575,-1234565,-2345686,-2345677'));
+    const at = await place(page, -1234570.391, -2345681.412);
+    await page.mouse.click(at.x, at.y);
+    await expect(live(page)).toContainText('t = ');
+    const text = (await live(page).textContent())!;
+    // Three decimals and no more on a number of seven digits.
+    expect(text).toMatch(/\(−12345\d\d\.\d{3}, −23456\d\d\.\d{3}\)$/);
+    const [left, top, width, height] = (await canvas(page).getAttribute('data-labels'))!.split(' ').map(Number);
+    expect(left).toBeGreaterThanOrEqual(0);
+    expect(top).toBeGreaterThanOrEqual(0);
+    expect(left! + width!).toBeLessThanOrEqual(200);
+    expect(top! + height!).toBeLessThanOrEqual(180);
+    // On two lines.
+    expect(height).toBeGreaterThanOrEqual(40);
+    await shot('t4-label-lines', page.locator('.GraphSurface'));
+  });
+
+  test('T4: the end of an accumulation curve is a dot with the value the function has there', async ({ page, appUrl, shot }) => {
+    // The integrand sqrt(1 + t^3) ends at -1, and h(-1) = -0.84131.
+    await openLab(page, appUrl, lab(['h(x)=integral(sqrt(1+t^3),0,x)', "y=h'(x)"], '&chosen=1&size=343x350'));
+    await expect(canvas(page)).toHaveAttribute('data-notes', '');
+    await says(page, -1, -0.8413, 'Endpoint of h(x): (−1, −0.84131)');
+    // A dot, not a ring: the curve's colour in its middle.
+    expect(await inked(page, -1, -0.8413, LIGHT[0]!, 2)).toBeGreaterThan(8);
+    await shot('t4-end', page.locator('.GraphSurface'));
+  });
+
+  test('K10 and K12: the same path twice has one dot where it crosses itself; a circle has x-intercepts', async ({ page, appUrl, shot }) => {
+    await openLab(page, appUrl, lab(['(t^2, t^3-t)', '(t^2, t^3-t) : -2<=t<=2'], '&chosen=2&size=343x350&view=-3,3,-3,3'));
+    await expect(canvas(page)).toHaveAttribute('data-dots', '1');
+    await shot('k10-same-path', page.locator('.GraphSurface'));
+    await openLab(page, appUrl, lab(['x^2+y^2=25'], '&chosen=1&size=720x420'));
+    await says(page, 5, 0, 'X-intercept of x^2+y^2=25: (5, 0)');
+    await says(page, 0, 5, 'Y-intercept of x^2+y^2=25: (0, 5)');
+  });
+});

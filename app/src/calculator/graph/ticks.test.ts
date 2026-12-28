@@ -93,4 +93,22 @@ describe('a coordinate as people read it (#720)', () => {
     expect(short(1.0471975511965976, '1.0471975512')).toBe('1.0472');
     expect(short(2.5e-9, '2.5e-9')).toBe('2.5×10⁻⁹');
   });
+
+  it('gives a number written with a power of ten five digits too', () => {
+    expect(short(-7.34788079488e-16)).toBe('−7.3479×10⁻¹⁶');
+    expect(short(1.79971173919423e-31, '1.79971173919423e-31')).toBe('1.7997×10⁻³¹');
+    expect(short(6.02214076e23)).toBe('6.0221×10²³');
+    expect(short(1e-9, '1e-9')).toBe('10⁻⁹');
+  });
+
+  it('reads what is less than a thousandth of a pixel as 0', () => {
+    // The pole of r = 3 sin(theta) at theta = 2 pi, in a view where a pixel is a 36th.
+    expect(short(-7.34788079488e-16, undefined, 1 / 36)).toBe('0');
+    expect(short(1.79971173919423e-31, undefined, 1 / 36)).toBe('0');
+    expect(short(-0.00002, undefined, 1 / 36)).toBe('0');
+    // What a zoom tells apart stays.
+    expect(short(0.00002, undefined, 1 / 36000)).toBe('0.00002');
+    expect(short(0.00012345678, undefined, 1 / 36)).toBe('0.00012346');
+    expect(short(2.5, '2.5', 1 / 36)).toBe('2.5');
+  });
 });
