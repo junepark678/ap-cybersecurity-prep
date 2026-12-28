@@ -307,6 +307,8 @@ class Shell(private val context: Context, saved: Bundle?, private val onDrawn: (
   }
 
   fun attach(webView: WebView, look: Look) {
+    // Include the theme in hello even when the engine starts before Compose measures the insets.
+    bridge.send(Intent.Look(look.dark, look.colors(), Insets(0f, 0f, 0f, 0f)))
     bridge.attach(webView)
     // Check at dispatch too: the stack can change before Compose next updates the view.
     webView.setOnTouchListener { _, event ->

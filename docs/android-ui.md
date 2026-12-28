@@ -285,7 +285,11 @@ touches the web view.
 
 `Navigator.documentOwner` gives the web view to a page on screen only when
 that page has a document and the engine has acknowledged its current `at`
-serial in `parts.document`. Until then the engine keeps drawing below an
+serial in `parts.document` and the web view's visual state callback says the
+next draw includes that frame. The web view starts with the page colour,
+also before the script loads. A shortcut or a long absence starts the set
+before asking for a fresh serial, even on the question page itself. The
+name waits with the document. Until then the engine keeps drawing below an
 opaque surface, out of reach of a screen reader. The surface darkens with
 the page behind a Back gesture. A page that arrives after the 250 ms wait
 shows its bar and its own blank surface until the document is ready.
