@@ -214,7 +214,7 @@ test('after every action in the calculator the next key is still the calculator\
   };
   const rowMenu = wk('menu', calc.locator('.WkRow'));
   const mainMenu = wk('menu', calc.locator('.WkBar'));
-  const bar = calc.locator('.WkBar__space, .WkBar__grip').first();
+  const outsidePopup = calc.locator('.Wk__graph canvas');
 
   // A row's menu: its table of values on and off, and put away with Escape and with a press beside it.
   await page.keyboard.type('x^2');
@@ -234,7 +234,7 @@ test('after every action in the calculator the next key is still the calculator\
   await page.keyboard.press('Escape');
   await untouched('row menu by key, Escape');
   await rowMenu.click();
-  await bar.click();
+  await outsidePopup.click({ position: { x: 10, y: 10 } });
   await untouched('row menu, a press beside it');
   await expect(calc.getByRole('menu')).toHaveCount(0);
 
@@ -336,8 +336,9 @@ test('after every action in the calculator the next key is still the calculator\
   await page.keyboard.press('Escape');
   await untouched('plus by key, Escape');
   await wk('add').click();
-  await bar.click();
+  await outsidePopup.click({ position: { x: 10, y: 10 } });
   await untouched('plus, a press beside it');
+  await expect(calc.getByRole('menu')).toHaveCount(0);
   await wk('add').click();
   await choice(words.table).click();
   await untouched('Table, pointer');
@@ -368,7 +369,7 @@ test('after every action in the calculator the next key is still the calculator\
   await page.keyboard.press('Escape');
   await untouched('fit menu by key, Escape');
   await wk('fit', table).click();
-  await bar.click();
+  await outsidePopup.click({ position: { x: 10, y: 10 } });
   await untouched('fit menu, a press beside it');
   await wk('dot', table).click();
   await untouched('points, pointer');
@@ -415,7 +416,7 @@ test('after every action in the calculator the next key is still the calculator\
   await page.keyboard.press('Escape');
   await untouched('menu by key, Escape');
   await mainMenu.click();
-  await bar.click();
+  await outsidePopup.click({ position: { x: 10, y: 10 } });
   await untouched('menu, a press beside it');
   await mainMenu.click();
   await wk('zoom').click();

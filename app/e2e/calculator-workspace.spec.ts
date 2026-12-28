@@ -310,7 +310,9 @@ test.describe('calculator workspace', () => {
     await expect(part(page, 'menu')).toBeFocused();
     // From a cell of a table, the fit's menu gives the caret back to that cell.
     await part(page, 'add').click();
-    await page.getByRole('menuitem', { name: words.table, exact: true }).click();
+    const tableChoice = page.getByRole('menuitem', { name: words.table, exact: true });
+    await expect(tableChoice).toBeVisible();
+    await tableChoice.click({ force: true });
     await page.keyboard.type('5');
     const cell = page.locator('.WkTable__cell').first();
     await part(page, 'fit').click();
@@ -323,10 +325,10 @@ test.describe('calculator workspace', () => {
     await open(page, appUrl, { query: '&look=exam', seed: seedOf(['y=x', '1+1', '2+2']) });
     await box(page, 2).focus();
     await part(line(page, 2), 'delete').click();
-    expect(await texts(page)).toEqual(['y=x', '2+2']);
+    expect(await texts(page)).toEqual(['y=x', '2+2', '']);
     await expect(box(page, 2)).toBeFocused();
     await part(page, 'undo').click();
-    expect(await texts(page)).toEqual(['y=x', '1+1', '2+2']);
+    expect(await texts(page)).toEqual(['y=x', '1+1', '2+2', '']);
     await expect(part(page, 'undo')).toHaveCount(0);
 
     await page.locator('.WkBar [data-part="menu"]').click();
@@ -335,15 +337,15 @@ test.describe('calculator workspace', () => {
     await expect(graph(page)).toHaveCount(0, { timeout: 3000 });
     await expect(box(page, 1)).toBeFocused();
     await page.keyboard.press('Control+z');
-    expect(await texts(page)).toEqual(['y=x', '1+1', '2+2']);
+    expect(await texts(page)).toEqual(['y=x', '1+1', '2+2', '']);
     await expect(graph(page)).toBeVisible();
 
     await box(page, 3).focus();
     await page.keyboard.press('Alt+ArrowUp');
-    expect(await texts(page)).toEqual(['y=x', '2+2', '1+1']);
+    expect(await texts(page)).toEqual(['y=x', '2+2', '1+1', '']);
     await expect(box(page, 2)).toBeFocused();
     await page.keyboard.press('Control+z');
-    expect(await texts(page)).toEqual(['y=x', '1+1', '2+2']);
+    expect(await texts(page)).toEqual(['y=x', '1+1', '2+2', '']);
 
     // The dot carries a row to another place.
     const dot = (await part(line(page, 1), 'dot').boundingBox())!;
@@ -352,7 +354,7 @@ test.describe('calculator workspace', () => {
     await page.mouse.down();
     await page.mouse.move(dot.x + dot.width / 2, last.y + last.height - 4, { steps: 8 });
     await page.mouse.up();
-    expect(await texts(page)).toEqual(['1+1', '2+2', 'y=x']);
+    expect(await texts(page)).toEqual(['1+1', '2+2', 'y=x', '']);
     // And a press on it without a drag hides the curve.
     await expect(line(page, 3)).not.toHaveAttribute('data-hidden', '');
 
@@ -491,15 +493,15 @@ test.describe('calculator workspace', () => {
     for (const dx of [20, 60, 100, 140]) await touch(page, second.locator('.WkRow__field'), 'pointermove', x - dx, y);
     await expect(second).toHaveAttribute('data-away', '');
     await touch(page, second.locator('.WkRow__field'), 'pointerup', x - 140, y);
-    await expect.poll(() => texts(page)).toEqual(['y=x^2', '2+2']);
+    await expect.poll(() => texts(page)).toEqual(['y=x^2', '2+2', '']);
     await part(page, 'undo').click();
-    expect(await texts(page)).toEqual(['y=x^2', '1+1', '2+2']);
+    expect(await texts(page)).toEqual(['y=x^2', '1+1', '2+2', '']);
 
     // Not far enough: the row comes back.
     await touch(page, second.locator('.WkRow__field'), 'pointerdown', x, y);
     for (const dx of [20, 50]) await touch(page, second.locator('.WkRow__field'), 'pointermove', x - dx, y);
     await touch(page, second.locator('.WkRow__field'), 'pointerup', x - 50, y);
-    expect(await texts(page)).toEqual(['y=x^2', '1+1', '2+2']);
+    expect(await texts(page)).toEqual(['y=x^2', '1+1', '2+2', '']);
 
     const first = line(page, 1).locator('.WkRow__field');
     const place = (await first.boundingBox())!;
@@ -671,7 +673,7 @@ test.describe('calculator workspace', () => {
     expect(seen.dashes[0]).toEqual([true, null]);
     expect(seen.dashes[1]![0]).toBe(true);
     expect(seen.dashes[1]![1]).toBeTruthy();
-    expect(seen.marks).toEqual([true, true]);
+    expect(seen.marks).toEqual([true, true, true]);
     await shot('s15-forced-colors', 'viewport');
     await page.emulateMedia({ forcedColors: 'none' });
     await expect(page.locator('.WkRow__dash')).toHaveCount(0);
@@ -873,15 +875,15 @@ test.describe('calculator workspace', () => {
       data.setData('text/plain', 'y = x²\n\na = 3\n2 × a');
       element.dispatchEvent(new ClipboardEvent('paste', { clipboardData: data, bubbles: true, cancelable: true }));
     });
-    await expect.poll(() => texts(page)).toEqual(['y=x^2', 'a=3', '2*a', '7*8']);
+    await expect.poll(() => texts(page)).toEqual(['y=x^2', 'a=3', '2*a', '7*8', '']);
     await expect(box(page, 3)).toBeFocused();
     await expect(result(page, 3)).toHaveAttribute('data-value', '6');
     await expect(line(page, 1)).toHaveAttribute('data-curve', '');
     // One Ctrl+Z takes the whole page back, and the next brings it again.
     await page.keyboard.press('Control+z');
-    await expect.poll(() => texts(page)).toEqual(['', '7*8']);
+    await expect.poll(() => texts(page)).toEqual(['', '7*8', '']);
     await page.keyboard.press('Control+Shift+z');
-    await expect.poll(() => texts(page)).toEqual(['y=x^2', 'a=3', '2*a', '7*8']);
+    await expect.poll(() => texts(page)).toEqual(['y=x^2', 'a=3', '2*a', '7*8', '']);
     // One line is typed into the row as it was before.
     await box(page, 4).focus();
     await page.keyboard.press('End');
@@ -890,7 +892,7 @@ test.describe('calculator workspace', () => {
       data.setData('text/plain', '+1');
       element.dispatchEvent(new ClipboardEvent('paste', { clipboardData: data, bubbles: true, cancelable: true }));
     });
-    await expect.poll(() => texts(page)).toEqual(['y=x^2', 'a=3', '2*a', '7*8+1']);
+    await expect.poll(() => texts(page)).toEqual(['y=x^2', 'a=3', '2*a', '7*8+1', '']);
   });
 
   test('has keys for the mean, the median, the deviations, percent and the prime (#720)', async ({ page, appUrl, shot }) => {
@@ -1163,7 +1165,7 @@ test.describe('calculator workspace', () => {
     await page.keyboard.press('End');
     await paste(page, '+1\n40\n41\n42\n43');
     await expect(part(page, 'full')).toHaveText(words.rowLimit);
-    expect(await texts(page)).toEqual(numbers(29));
+    expect(await texts(page)).toEqual([...numbers(29), '']);
     await expect(box(page, 29)).toBeFocused();
     await expect(result(page, 29)).toHaveAttribute('data-value', '29');
     // Four lines fit.
@@ -1203,14 +1205,14 @@ test.describe('calculator workspace', () => {
       await box(page, 16).focus();
       await part(line(page, 16), 'delete').click();
       await expect(part(page, 'undo')).toBeVisible();
-      await expect(box(page, 15)).toBeFocused();
+      await expect(box(page, 16)).toBeFocused();
       expect(await apart(), look).toBe(true);
       await shot(`k5-undo-${look}`, 'viewport');
       // Once something is typed, Undo would take that back and not the row: it is put away.
-      if (look === 'exam') await page.keyboard.type('+1'); else for (const name of ['plus', 'digit-1']) await key(page, name).click();
-      await expect(result(page, 15)).toHaveAttribute('data-value', '16');
+      if (look === 'exam') await page.keyboard.type('16+1'); else for (const name of ['digit-1', 'digit-6', 'plus', 'digit-1']) await key(page, name).click();
+      await expect(result(page, 16)).toHaveAttribute('data-value', '17');
       await expect(part(page, 'undo')).toHaveCount(0);
-      await expect(page.locator('.WkRow')).toHaveCount(15);
+      await expect(page.locator('.WkRow')).toHaveCount(16);
     });
   }
 

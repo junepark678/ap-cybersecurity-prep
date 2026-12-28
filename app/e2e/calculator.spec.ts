@@ -36,9 +36,10 @@ const box = (scope: Page | Locator, number: number) => scope.getByRole('textbox'
 const result = (scope: Page | Locator, number: number) => scope.locator('.WkRow').nth(number - 1).locator('.WkResult');
 const graph = (scope: Page | Locator) => scope.locator('.Wk__graph');
 
-async function openPanel(page: Page, focusedRow = 1) {
+async function openPanel(page: Page, focusedRow: number | 'last' = 1) {
   await opener(page).click();
-  await expect(box(dialog(page), focusedRow)).toBeFocused();
+  if (focusedRow === 'last') await expect(dialog(page).locator('.WkRow').last().locator('.MathField__box')).toBeFocused();
+  else await expect(box(dialog(page), focusedRow)).toBeFocused();
   return dialog(page);
 }
 
@@ -165,7 +166,7 @@ test.describe('the Calculator tool in the exam frame', () => {
     await expect(panel).toHaveCount(0);
     await expect(opener(page)).toBeFocused();
     await opener(page).click();
-    await expect(box(dialog(page), 1)).toBeFocused();
+    await expect(box(dialog(page), 2)).toBeFocused();
     expect(await storedTexts(page)).toEqual(['2^10']);
     await expect(result(dialog(page), 1)).toHaveAttribute('data-value', '1024');
     await page.getByRole('button', { name: words.closeCalculator }).click();
@@ -406,7 +407,7 @@ test.describe('the Calculator tool in the exam frame', () => {
     await page.keyboard.press('Escape');
     await expect(dialog(page)).toHaveCount(0);
     expect(await stored(page, 'A')).toEqual(storedA);
-    panel = await openPanel(page);
+    panel = await openPanel(page, 3);
     await expect(result(panel, 2)).toHaveAttribute('data-value', '9');
 
     // Attempt B starts empty and its typing never reaches A.
@@ -420,8 +421,8 @@ test.describe('the Calculator tool in the exam frame', () => {
 
     // A reload builds A again from its stored text alone.
     await openFrame(page, appUrl, 'graphing', 'A');
-    panel = await openPanel(page);
-    await expect(panel.locator('.WkRow')).toHaveCount(2);
+    panel = await openPanel(page, 3);
+    await expect(panel.locator('.WkRow')).toHaveCount(3);
     await expect(result(panel, 2)).toHaveAttribute('data-value', '9');
     expect(await stored(page, 'A')).toEqual(storedA);
     expect(await storedTexts(page, 'B')).toEqual(['k=100']);
@@ -446,9 +447,9 @@ test.describe('the Calculator tool in the exam frame', () => {
     };
     await seed(page, old);
     await openFrame(page, appUrl, 'graphing');
-    const panel = await openPanel(page);
+    const panel = await openPanel(page, 'last');
     await expect(panel.getByRole('note')).toHaveCount(0);
-    await expect(panel.locator('.WkRow:not(.WkRow--table)')).toHaveCount(3);
+    await expect(panel.locator('.WkRow:not(.WkRow--table)')).toHaveCount(4);
     await expect(result(panel, 2)).toHaveAttribute('data-value', '1');
     await expect(result(panel, 3)).toHaveAttribute('data-value', '0.5');
     await expect(panel.locator('.WkBar__deg')).toBeVisible();
