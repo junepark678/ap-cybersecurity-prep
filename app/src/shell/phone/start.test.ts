@@ -228,7 +228,7 @@ const STEPS: Record<string, (walk: Walk) => Promise<string>> = {
     walk.gone = true;
     await question(walk);
     if (how !== 'read') {
-      await walk.app.sets.next();
+      walk.app.tap('.PhoneDoc__end button');
       await rest(walk);
       tick(walk, 300 + Math.floor(walk.chance() * 9_000));
       if (how === 'answered') await solve(walk);
@@ -977,7 +977,8 @@ describe('what is given to read first', () => {
     for (let k = 0; k < 40 && app.up.view().phase !== 'reading'; k += 1) {
       await app.up.check({ kind: 'choice', given: 'a', ok: false });
       await vi.waitFor(() => { expect(app.up.view()).toMatchObject({ phase: 'checked', saved: 'saved' }); });
-      await app.up.next();
+      app.tap('.PhoneDoc__end button');
+      await settle();
     }
     const read = app.up.view();
     if (read.phase !== 'reading') throw new Error('nothing was given to read');
