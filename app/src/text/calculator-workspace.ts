@@ -34,6 +34,7 @@ export const workspaceText = {
   unfinished: 'unfinished',
   unreadable: 'cannot be read',
   unknownName: '{name} has no value',
+  definedTwice: '{name} is there twice',
   arity: 'wrong number of inputs',
   divisionByZero: 'division by zero',
   invalidDomain: 'not a real number',

@@ -90,3 +90,8 @@ test('the length of a path over x(t) and y(t) is drawn with dt, typed and pasted
     await expect(line(page, row).locator('math')).toContainText(/dt$/);
   }
 });
+
+test('a name that two rows define is there twice', async ({ page, appUrl }) => {
+  await type(page, appUrl, 'f(x)=x^2', 'f(x)=x^3', "f'(3)");
+  await expect(line(page, 3)).toContainText('f is there twice');
+});
