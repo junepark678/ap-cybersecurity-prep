@@ -28,9 +28,12 @@ export function shownBy(filter: PointFilter, point: GraphPoint): boolean {
 
 const capital = (text: string): string => text.charAt(0).toUpperCase() + text.slice(1);
 
-/** "Root of f(x)", "Root and minimum of f(x)", "Intersection of f(x) and g(x)". */
-export function pointName(point: GraphPoint, labelOf: (id: string) => string): string {
-  const words: string[] = point.kinds.map(kind => graphText[KIND_WORD[kind]]);
+/**
+ * "Root of f(x)", "Root and minimum of f(x)", "Intersection of f(x) and g(x)". Where a relation (`relation`: a circle, a
+ * line in x and y) meets the x axis that is its x-intercept: a relation has no roots (#720).
+ */
+export function pointName(point: GraphPoint, labelOf: (id: string) => string, relation = false): string {
+  const words: string[] = point.kinds.map(kind => graphText[relation && kind === 'root' ? 'kindXIntercept' : KIND_WORD[kind]]);
   const kinds = capital(words.reduce((joined, word) => graphLine('kindsJoin', { first: joined, second: word })));
   return point.ids.length > 1
     ? graphLine('pointTwo', { kinds, first: labelOf(point.ids[0]!), second: labelOf(point.ids[1]!) })

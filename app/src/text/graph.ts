@@ -23,6 +23,7 @@ export const graphText = {
   kindMinimum: 'minimum',
   kindEndpoint: 'endpoint',
   kindIntercept: 'y-intercept',
+  kindXIntercept: 'x-intercept',
   kindLeft: 'leftmost point',
   kindRight: 'rightmost point',
   kindsJoin: '{first} and {second}',

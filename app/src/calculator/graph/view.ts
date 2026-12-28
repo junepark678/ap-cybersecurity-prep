@@ -1,5 +1,6 @@
 import { tidy } from '../plot/numbers';
 import { panByPixels, viewportProblem, zoomAt, type PlotRect, type Viewport } from '../plot/viewport';
+import { CORNER } from './corner';
 
 /** Half of the width of the home view, in units. */
 const HOME_REACH = 10;
@@ -59,17 +60,49 @@ export function widerView(view: Viewport, share: number): Viewport {
   return viewportProblem(next) ? view : next;
 }
 
-/** The view that shows all of `points` with some room around them, or null for none. */
-export function viewAround(points: readonly { readonly x: number; readonly y: number }[]): Viewport | null {
+/** Whether `view` is `from` moved by at most `share` of its size each way, at the same scales: a pan, and not a long one. */
+export function slidWithin(view: Viewport, from: Viewport, share: number): boolean {
+  const wide = from.xMax - from.xMin, tall = from.yMax - from.yMin;
+  const same = Math.abs(view.xMax - view.xMin - wide) <= wide * 1e-9 && Math.abs(view.yMax - view.yMin - tall) <= tall * 1e-9;
+  return same && Math.abs(view.xMin - from.xMin) <= wide * share && Math.abs(view.yMin - from.yMin) <= tall * share;
+}
+
+/** The picture a view is made for: its size, and whether a unit is as long along y as along x in it, so that a circle is a circle. */
+export interface Framing { readonly size: PlotRect; readonly equal: boolean }
+
+/**
+ * The view that shows all of `points` with some room around them, or null for none. In a picture (`framing`, #720) no point
+ * is under the Home button at the top right: the view grows from its bottom left corner until the points are clear of it.
+ */
+export function viewAround(points: readonly { readonly x: number; readonly y: number }[], framing?: Framing): Viewport | null {
   const inside = points.filter(point => Number.isFinite(point.x) && Number.isFinite(point.y));
   if (!inside.length) return null;
   const axis = (values: number[]): [number, number] => {
     const low = Math.min(...values), high = Math.max(...values);
     const room = high > low ? (high - low) * 0.12 : Math.max(1, Math.abs(low) * 0.1);
-    return [tidy(low - room), tidy(high + room)];
+    return [low - room, high + room];
   };
-  const [xMin, xMax] = axis(inside.map(point => point.x));
-  const [yMin, yMax] = axis(inside.map(point => point.y));
-  const next = { xMin, xMax, yMin, yMax };
+  let [xMin, xMax] = axis(inside.map(point => point.x));
+  let [yMin, yMax] = axis(inside.map(point => point.y));
+  if (framing) {
+    const { width, height } = framing.size;
+    if (framing.equal) {
+      // The axis that shows more of itself in a pixel sets the scale; the other shows more around its middle.
+      const unit = Math.max((xMax - xMin) / width, (yMax - yMin) / height);
+      const xMiddle = (xMin + xMax) / 2, yMiddle = (yMin + yMax) / 2;
+      [xMin, xMax, yMin, yMax] = [xMiddle - unit * width / 2, xMiddle + unit * width / 2, yMiddle - unit * height / 2, yMiddle + unit * height / 2];
+    }
+    if (width > 2 * CORNER && height > 2 * CORNER) {
+      let grow = 1;
+      for (const point of inside) {
+        const px = (point.x - xMin) / (xMax - xMin) * width, py = (yMax - point.y) / (yMax - yMin) * height;
+        // A pixel more than the corner: the rounding of the edges does not bring it back.
+        if (px > width - CORNER && py < CORNER) grow = Math.max(grow, Math.min(px / (width - CORNER - 1), (height - py) / (height - CORNER - 1)));
+      }
+      xMax = xMin + (xMax - xMin) * grow;
+      yMax = yMin + (yMax - yMin) * grow;
+    }
+  }
+  const next = { xMin: tidy(xMin), xMax: tidy(xMax), yMin: tidy(yMin), yMax: tidy(yMax) };
   return viewportProblem(next) ? null : next;
 }

@@ -14,13 +14,13 @@ const HOUSE = 'M12 3.2 2.6 11.4l1.3 1.5L5 12v8h5.4v-5.2h3.2V20H19v-8l1.1.9 1.3-1
  * or the mouse pans, two fingers pinch, the wheel zooms at the pointer, a double tap zooms in; a touch on a curve
  * follows it with a point and its coordinates; the points of the chosen curve are dots to tap. The keyboard has all of
  * it (arrows, + and -, 0, Tab or n through the points) and a screen reader hears what the eye reads. The only control
- * that is shown is Home, once the view was moved.
+ * that is shown is Home, once the view was moved: at the top right, or in another corner when a dot or a number is there.
  */
 export function GraphSurface(props: GraphSurfaceProps) {
   const wrap = useRef<HTMLDivElement>(null);
   const canvas = useRef<HTMLCanvasElement>(null);
   const surface = useRef<Surface | null>(null);
-  const [face, setFace] = useState<Face>({ moved: false, label: '', live: '' });
+  const [face, setFace] = useState<Face>({ moved: false, label: '', live: '', corner: 'top-right' });
 
   // Compiled once for each distinct input; the compiled rows hold no state.
   const signature = JSON.stringify([props.rows.map(row => [row.id, row.text, row.visible, row.kind, row.kind === 'fit' ? row.fit : 0]), props.angle]);
@@ -43,7 +43,7 @@ export function GraphSurface(props: GraphSurfaceProps) {
 
   return <div class="GraphSurface" ref={wrap} data-theme={props.theme}>
     <canvas ref={canvas} class="GraphSurface__canvas" tabIndex={0} role={ROLE} aria-label={face.label} aria-keyshortcuts={KEYS} />
-    {face.moved && <button type="button" class="GraphSurface__home" aria-label={graphText.surfaceHome} onClick={() => { canvas.current?.focus({ preventScroll: true }); surface.current?.home(); }}>
+    {face.moved && <button type="button" class="GraphSurface__home" data-corner={face.corner} aria-label={graphText.surfaceHome} onClick={() => { canvas.current?.focus({ preventScroll: true }); surface.current?.home(); }}>
       <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d={HOUSE} /></svg>
     </button>}
     <p class="GraphSurface__live" role="status">{face.live}</p>

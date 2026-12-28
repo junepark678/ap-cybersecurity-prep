@@ -6,6 +6,7 @@ import type { GraphPoint } from '../plot/points';
 import { pointName } from '../plot/points-text';
 import { panByFraction, pxToX, sameViewport, zoomAt, type PlotRect, type Viewport } from '../plot/viewport';
 import { finish } from '../scheduler';
+import { cornerBox, freeCorner, type Corner } from './corner';
 import { fitJob } from './fit';
 import { followsX, linesOf, nearestOn, nearestRow, placeAbove, type Place } from './hit';
 import { ease, SpeedMeter, throwOf, type Throw } from './motion';
@@ -13,7 +14,7 @@ import { paint, readColour, type DashMemory, type Rgb, type Scene, type SceneDot
 import { Pacer, Sampling, Turns } from './sampling';
 import { short, written } from './ticks';
 import type { GraphSurfaceProps } from './types';
-import { homeView, mixView, movedView, nearView, resizedView, stretchedView, viewAround, viewKey, widerView } from './view';
+import { homeView, mixView, movedView, nearView, resizedView, slidWithin, stretchedView, viewAround, viewKey, widerView } from './view';
 
 /**
  * The graph as a thing that is touched (#716): it owns the canvas, the view of the moment, the fingers on it and the
@@ -30,6 +31,8 @@ export interface Face {
   readonly label: string;
   /** The last thing said: a point, a traced place, the view after a key. */
   readonly live: string;
+  /** Where the Home button is: the top right, unless a dot or a number is there (#720). */
+  readonly corner: Corner;
 }
 
 /** How near a finger or the mouse must be, in pixels: to a curve, and to a dot. */
@@ -44,6 +47,8 @@ const EDGE_PX = 20;
 const VIEW_KEYS: ReadonlySet<string> = new Set(['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown', '+', '=', '-', '_', '0']);
 /** The view is sampled this much wider on every side while it moves, so that a pan uncovers curve and not page. */
 const WIDER = 0.3;
+/** A pan is sampled again when no more than this much of the view is left of that on a side: half of it, for a throw to have room. */
+const SPARE = 0.15;
 const MS = { key: 140, zoom: 220, home: 280, wheel: 130, wheelRest: 160 } as const;
 const ZOOM_KEY = 1.5;
 const PAN_KEY = 0.1;
@@ -149,8 +154,8 @@ export class Surface {
   private awayFor = '';
   /** Home was asked for and may still have to go on to `away`. */
   private homing = false;
-  /** The ends of pieces as dots, by their place: read once for the rows as they are. */
-  private readonly ends = new Map<string, Dot | null>();
+  /** The function's value at the end of each piece, by its place (null: none): read once for the rows as they are. */
+  private readonly ends = new Map<string, number | null>();
   private live = '';
   private inks = FALLBACK;
   private family = 'sans-serif';
@@ -159,6 +164,8 @@ export class Surface {
   private raf = 0;
   private dirty = false;
   private sampledFor = '';
+  /** The view that was last sampled while it moved, and the rows and size it was sampled for. */
+  private slid: { readonly around: string; readonly from: Viewport } | null = null;
   private closed = false;
 
   constructor(private readonly canvas: HTMLCanvasElement, private readonly wrap: HTMLElement, props: GraphSurfaceProps, private readonly onFace: (face: Face) => void) {
@@ -263,6 +270,8 @@ export class Surface {
     // A function that takes long is not searched beyond the view: the points it has here are shown.
     const long = new Set(shown.filter(row => row.ok && row.drawn).map(row => row.id));
     places.push(...(this.sampling.found?.result.points ?? []).filter(point => point.ids.some(id => long.has(id))));
+    // The rings that are on the picture stay on it: the wide search looks for holes at rounder numbers.
+    places.push(...this.holeDots());
     this.fits.run(() => fitJob(shown, { view: this.view, columns: Math.max(1, Math.floor(this.size.width)), height: Math.max(1, this.size.height) }, places), view => {
       done(view);
       this.mark();
@@ -447,6 +456,10 @@ export class Surface {
     if (!this.sized || this.props.active === false) return;
     const key = `${this.signature}|${viewKey(this.view)}|${this.size.width}|${this.size.height}|${this.moving ? 1 : 0}`;
     if (key === this.sampledFor) return;
+    // A pan that is still well inside what was sampled around it asks for nothing: the lines are there already (#720).
+    const around = `${this.signature}|${this.size.width}|${this.size.height}`;
+    if (this.moving && this.slid?.around === around && slidWithin(this.view, this.slid.from, WIDER - SPARE)) return;
+    this.slid = this.moving ? { around, from: this.view } : null;
     this.sampledFor = key;
     const columns = Math.max(1, Math.floor(this.size.width)), height = Math.max(1, this.size.height);
     this.sampling.want({
@@ -469,9 +482,11 @@ export class Surface {
     }
   }
 
-  /** For the browser tests: whether everything is drawn, and which rows have a line or dots on the picture. */
+  /** For the browser tests: whether everything is drawn, which rows have a line or dots on the picture, and the sentences on it. */
   private mark(): void {
     this.canvas.dataset.render = this.moving || this.sampling.busy || this.fits.running ? 'pending' : 'done';
+    this.canvas.dataset.notes = this.drawn().notes.map(note => note.text).join(' | ');
+    this.canvas.dataset.dots = String(this.pointDots().length + this.holeDots().length);
     this.canvas.dataset.drawn = this.drawnEntries().filter(entry => (entry.curve && !entry.curve.coarse) || (entry.relation && !entry.relation.coarse)
       || (entry.path && !entry.path.coarse) || entry.sequence).map(entry => entry.id).join(' ');
   }
@@ -508,7 +523,11 @@ export class Surface {
     this.dirty = false;
     if (!this.moving) this.look();
     // A label that has no place left among newer ones is gone, and its dot is drawn closed.
-    const gone = paint(ctx, this.scene(), this.dpr);
+    // Which numbers the axes got and where the labels are is said on the canvas, for the browser tests.
+    const gone = paint(ctx, this.scene(), this.dpr, ({ numbers, labels }) => {
+      this.canvas.dataset.numbers = (['x', 'y'] as const).map(axis => `${axis}: ${numbers.filter(number => number.axis === axis).map(number => number.text).join(' ')}`).join(' | ');
+      this.canvas.dataset.labels = labels.map(box => [box.left, box.top, box.width, box.height].map(Math.round).join(' ')).join(' | ');
+    });
     if (!gone.length) return;
     for (const key of gone) this.labels.delete(key);
     if (this.keyed && gone.includes(this.keyed)) this.keyed = null;
@@ -538,7 +557,8 @@ export class Surface {
     return entries;
   }
 
-  private scene(): Scene {
+  /** The rows that are drawn, and the sentences on the picture: about a row that is not, and about the points of the chosen one. */
+  private drawn(): { rows: SceneRow[]; notes: SceneNote[] } {
     const { props } = this;
     const rows: SceneRow[] = [];
     const notes: SceneNote[] = [];
@@ -551,17 +571,28 @@ export class Surface {
     }
     const { found, late } = this.sampling;
     const { chosen } = props;
+    // Dots that are left out are said: where the steps ran out, and where there are more points than are listed (#720).
+    const short = (kind: string): boolean => kind === 'unfinished' || kind === 'more';
     if (chosen !== null && late) notes.push({ text: graphText.surfaceSearching, colour: null });
-    else if (chosen !== null && !this.sampling.busy && found?.whole && found.result.notes.some(note => note.kind === 'unfinished' && note.ids.includes(chosen))) notes.push({ text: graphText.surfaceUnfinished, colour: null });
+    else if (chosen !== null && !this.sampling.busy && found?.whole && found.result.notes.some(note => short(note.kind) && note.ids.includes(chosen))) notes.push({ text: graphText.surfaceUnfinished, colour: null });
+    return { rows, notes };
+  }
+
+  private scene(): Scene {
+    const { props } = this;
+    const { rows, notes } = this.drawn();
     const tables: SceneTable[] = (props.points ?? []).filter(table => table.visible).map(table => ({ points: table.points, colour: table.colour, chosen: table.id === props.chosen }));
     const dots: SceneDot[] = [...this.holeDots(), ...this.pointDots()].map(dot => ({ x: dot.x, y: dot.y, colour: this.colourOf(dot.owner), open: this.labels.has(dot.key), hollow: dot.hollow }));
-    const labels: SceneLabel[] = [...this.labels.values()].reverse().map(dot => ({ x: dot.x, y: dot.y, text: dot.text, key: dot.key }));
+    // A label says its point as this view reads it: what was less than a thousandth of a pixel is not after a zoom.
+    const now = new Map(this.labels.size ? this.dots().map(dot => [dot.key, dot.text]) : []);
+    const labels: SceneLabel[] = [...this.labels.values()].reverse().map(dot => ({ x: dot.x, y: dot.y, text: now.get(dot.key) ?? dot.text, key: dot.key }));
     const trace = this.trace;
     const contrast = this.queries[0]?.matches ? 'forced' : this.queries[1]?.matches ? 'more' : 'normal';
     return {
       width: this.size.width, height: this.size.height, view: this.view, theme: props.theme, page: this.inks.page, ink: this.inks.ink,
       family: this.family, type: this.type, contrast, angles: this.angleAxis(), rows, tables, dots, labels,
-      trace: trace ? { x: trace.x, y: trace.y, text: trace.text, colour: this.colourOf(trace.id), lift: trace.lift, hollow: trace.hollow } : null, notes, dashes: this.dashes
+      trace: trace ? { x: trace.x, y: trace.y, text: trace.text, colour: this.colourOf(trace.id), lift: trace.lift, hollow: trace.hollow } : null, notes, dashes: this.dashes,
+      keep: this.face?.moved ? cornerBox(this.face.corner, this.size) : null
     };
   }
 
@@ -605,12 +636,25 @@ export class Surface {
     const chosen = this.props.chosen;
     const owner = chosen !== null && point.ids.includes(chosen) ? chosen : point.ids[0]!;
     const path = this.pathOf(owner), value = point.params?.[point.ids.indexOf(owner)];
-    const at = pair(short(point.x, point.xText), short(point.y, point.yText));
+    const at = this.pairOf(point.x, point.y, point.xText, point.yText);
     const text = path && value ? this.along(path, short(Number(value), value), at) : at;
-    return { key: `p:${point.key}`, x: point.x, y: point.y, text, owner, say: graphLine('surfacePoint', { what: pointName(point, this.labelOf), at: text }) };
+    const relation = point.ids.length === 1 && this.compiled.some(row => row.id === owner && !row.ok && !!row.relation);
+    return { key: `p:${point.key}`, x: point.x, y: point.y, text, owner, say: graphLine('surfacePoint', { what: pointName(point, this.labelOf, relation), at: text }) };
   }
 
   private pointDots(): Dot[] { return this.shownPoints().map(point => this.dotOf(point)); }
+
+  /** What a pixel is along x, and along y. */
+  private unit(): { x: number; y: number } {
+    return { x: (this.view.xMax - this.view.xMin) / Math.max(1, this.size.width), y: (this.view.yMax - this.view.yMin) / Math.max(1, this.size.height) };
+  }
+
+  /** The x of a label: five digits, and 0 for what is less than a thousandth of a pixel from it. */
+  private xOf(x: number, text?: string): string { return short(x, text, this.unit().x); }
+
+  private yOf(y: number, text?: string): string { return short(y, text, this.unit().y); }
+
+  private pairOf(x: number, y: number, xText?: string, yText?: string): string { return pair(this.xOf(x, xText), this.yOf(y, yText)); }
 
   private plain(key: string, owner: string, x: number, y: number, text: string, hollow = false): Dot {
     return { key, x, y, text, owner, hollow, say: graphLine('surfacePlace', { row: this.labelOf(owner), at: text }) };
@@ -619,7 +663,7 @@ export class Surface {
   /** The holes that were found on the rows that are shown: rings, each read as undefined. */
   private holeDots(): Dot[] {
     return (this.sampling.found?.result.holes ?? []).filter(hole => this.props.rows.some(row => row.id === hole.id && row.visible))
-      .map(hole => this.plain(`h:${hole.id}:${hole.xText}`, hole.id, hole.x, hole.y, none(written(hole.xText)), true));
+      .map(hole => this.plain(`h:${hole.id}:${hole.xText}`, hole.id, hole.x, hole.y, none(this.xOf(hole.x, hole.xText)), true));
   }
 
   /**
@@ -628,17 +672,17 @@ export class Surface {
    */
   private endDot(entry: PlotEntry, mark: { readonly x: number; readonly y: number; readonly closed: boolean; readonly parameter?: number }): Dot | null {
     const key = `e:${entry.id}:${mark.x}:${mark.y}`;
-    let dot = this.ends.get(key);
-    if (dot !== undefined) return dot;
     const path = this.pathOf(entry.id);
-    const fn = this.compiled.find((row): row is PlottableFunction => row.ok && row.id === entry.id);
-    const x = tidy(mark.x), value = fn?.valueAt(x);
-    const at = pair(short(x), short(mark.y));
-    if (path) dot = mark.closed ? this.plain(key, entry.id, mark.x, mark.y, this.along(path, short(mark.parameter!), at)) : null;
-    else if (typeof value === 'number') dot = mark.closed ? this.plain(key, entry.id, mark.x, mark.y, pair(short(x), short(value))) : null;
-    else dot = mark.closed ? null : this.plain(key, entry.id, mark.x, mark.y, none(short(x)), true);
-    this.ends.set(key, dot);
-    return dot;
+    const x = tidy(mark.x);
+    if (path) return mark.closed ? this.plain(key, entry.id, mark.x, mark.y, this.along(path, short(mark.parameter!), this.pairOf(x, mark.y))) : null;
+    let value = this.ends.get(key);
+    if (value === undefined) {
+      const read = this.compiled.find((row): row is PlottableFunction => row.ok && row.id === entry.id)?.valueAt(x);
+      value = typeof read === 'number' ? read : null;
+      this.ends.set(key, value);
+    }
+    if (value !== null) return mark.closed ? this.plain(key, entry.id, mark.x, mark.y, this.pairOf(x, value)) : null;
+    return mark.closed ? null : this.plain(key, entry.id, mark.x, mark.y, none(this.xOf(x)), true);
   }
 
   /** Everything that a tap can open, the points of the curves first. */
@@ -646,10 +690,10 @@ export class Surface {
     const dots = [...this.pointDots(), ...this.holeDots()];
     for (const table of this.props.points ?? []) {
       if (!table.visible) continue;
-      for (const [index, point] of table.points.entries()) dots.push(this.plain(`t:${table.id}:${index}:${point.x}:${point.y}`, table.id, point.x, point.y, pair(short(point.x), short(point.y))));
+      for (const [index, point] of table.points.entries()) dots.push(this.plain(`t:${table.id}:${index}:${point.x}:${point.y}`, table.id, point.x, point.y, this.pairOf(point.x, point.y)));
     }
     for (const entry of this.drawnEntries()) {
-      for (const term of entry.sequence?.terms ?? []) dots.push(this.plain(`s:${entry.id}:${term.n}`, entry.id, term.n, term.y, pair(short(term.n), short(term.y))));
+      for (const term of entry.sequence?.terms ?? []) dots.push(this.plain(`s:${entry.id}:${term.n}`, entry.id, term.n, term.y, pair(short(term.n), this.yOf(term.y))));
       for (const mark of [...(entry.marks?.marks ?? []), ...(entry.path?.ends ?? [])]) {
         const dot = this.endDot(entry, mark);
         if (dot) dots.push(dot);
@@ -696,7 +740,7 @@ export class Surface {
       if (!path || !shape || from === undefined || to === undefined || !(near.length > 0) || to === from) return;
       const t = clamp(snapToStep(from + (to - from) * near.share, niceStep(Math.abs(to - from) / near.length, 'down')), shape.range.from, shape.range.to);
       const point = finish(path.evaluate(t, { remaining: 20_000 }));
-      if (!('code' in point)) this.trace = { id, x: point.x, y: point.y, text: this.along(path, short(t), pair(short(point.x), short(point.y))), lift };
+      if (!('code' in point)) this.trace = { id, x: point.x, y: point.y, text: this.along(path, short(t), this.pairOf(point.x, point.y)), lift };
       return;
     }
     // A point of the curve that is under the finger takes it: the root itself, not a place beside it. A hole likewise.
@@ -705,11 +749,11 @@ export class Surface {
     const snap = (result?.points ?? []).filter(point => point.ids.includes(id) && reach(point.x) <= 8).sort((a, b) => reach(a.x) - reach(b.x))[0];
     const hole = (result?.holes ?? []).find(candidate => candidate.id === id && reach(candidate.x) <= 8);
     if (hole && !(snap && reach(snap.x) < reach(hole.x))) {
-      this.trace = { id, x: hole.x, y: hole.y, text: none(written(hole.xText)), lift, hollow: true };
+      this.trace = { id, x: hole.x, y: hole.y, text: none(this.xOf(hole.x, hole.xText)), lift, hollow: true };
       return;
     }
     if (snap) {
-      this.trace = { id, x: snap.x, y: snap.y, text: pair(short(snap.x, snap.xText), short(snap.y, snap.yText)), lift };
+      this.trace = { id, x: snap.x, y: snap.y, text: this.pairOf(snap.x, snap.y, snap.xText, snap.yText), lift };
       return;
     }
     const step = niceStep(xUnit, 'down');
@@ -731,9 +775,10 @@ export class Surface {
     this.turns.run(() => traceJob(fn, x, step), result => {
       const trace = this.trace;
       const { value } = result;
-      if (!trace || trace.id !== id || trace.x !== x || (typeof value !== 'number' && value.code === 'budgetExceeded')) return;
+      // A derivative that does not settle at its own zero has a value there all the same: what was read off the curve stays.
+      if (!trace || trace.id !== id || trace.x !== x || (typeof value !== 'number' && (value.code === 'budgetExceeded' || value.code === 'notConverged'))) return;
       const at = readAt(x, xUnit);
-      this.trace = typeof value === 'number' ? { ...trace, text: pair(at, longer(short(value), readAt(value, yUnit))) } : { ...trace, text: none(at), hollow: true };
+      this.trace = typeof value === 'number' ? { ...trace, text: pair(at, longer(short(value, undefined, yUnit), readAt(value, yUnit))) } : { ...trace, text: none(at), hollow: true };
       this.dirty = true;
       this.ask();
     });
@@ -1069,11 +1114,19 @@ export class Surface {
     }
     const names = this.props.rows.filter(row => row.visible && this.compiled.some(fn => fn.id === row.id && (fn.ok || fn.relation || fn.path || fn.sequence))).map(row => row.text);
     const bounds = this.boundsText();
+    const { view, size } = this;
+    const sx = size.width / (view.xMax - view.xMin), sy = size.height / (view.yMax - view.yMin);
     const face: Face = {
-      moved: !nearView(this.view, this.homeTarget(), this.size),
+      moved: !nearView(view, this.homeTarget(), size),
       label: names.length ? graphLine('surfaceLabel', { rows: names.join(', '), ...bounds }) : graphLine('surfaceLabelEmpty', bounds),
-      live: this.live
+      live: this.live,
+      // Chosen at rest, so that the button does not move away under a hand that reaches for it.
+      corner: freeCorner(view, size, {
+        dots: this.dots().map(dot => ({ x: (dot.x - view.xMin) * sx, y: (view.yMax - dot.y) * sy })), type: this.type, notes: this.drawn().notes.length > 0
+      })
     };
+    // The numbers and labels keep out of the corner the button is in: drawn again when it comes, goes or moves.
+    if (face.moved !== this.face?.moved || face.corner !== this.face.corner) { this.dirty = true; this.ask(); }
     this.canvas.dataset.view = JSON.stringify(this.view);
     const key = JSON.stringify(face);
     if (key === this.lastFace) return;

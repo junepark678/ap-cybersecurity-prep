@@ -77,10 +77,14 @@ export function axisTicks(low: number, high: number, pixels: number, spacing: nu
 /**
  * A coordinate as people read it (#720): five significant digits and never fewer than three decimals, where they are known.
  * `text` is the engine's, which has only the digits that are known; one that is no longer than that stays as it is, and so
- * does a whole number.
+ * does a whole number. A number written with a power of ten has five digits before it at most. `unit` is what a pixel is
+ * along the coordinate's axis: a coordinate below a thousandth of that is 0 (the rounding of sin(2 pi) at the pole).
  */
-export function short(value: number, text = formatNumber(value, 15)): string {
+export function short(value: number, text = formatNumber(value, 15), unit = 0): string {
+  if (Math.abs(value) < unit / 1000) return '0';
+  const [mantissa, exponent] = text.split('e');
+  const known = mantissa!.includes('.') ? mantissa!.length - mantissa!.indexOf('.') - 1 : 0;
+  if (exponent !== undefined) return written(known > 4 ? value.toExponential(4).replace('e+', 'e') : text);
   const places = Math.max(3, 4 - Math.floor(Math.log10(Math.abs(value))));
-  const known = text.includes('.') ? text.length - text.indexOf('.') - 1 : 0;
-  return written(text.includes('e') || !(known > places) ? text : value.toFixed(places));
+  return written(!(known > places) ? text : value.toFixed(places));
 }
