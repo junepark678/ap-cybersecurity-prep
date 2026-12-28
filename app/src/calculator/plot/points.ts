@@ -18,8 +18,9 @@ import { sampleFunction, SAMPLING, type Curve, type SampleSpec } from './sampler
  *   sampler's own root bar, and the root is polished to where |f| is within the rounding noise of zero. Two roots closer
  *   than a column can look like one, or like none, to the sampler: beside every turn of the curve whose lowest (or highest)
  *   value is on the other side of zero from a sample next to it, a root is looked for, and one the sampler did not list is
- *   found by bisection and checked the same way, or said in words when it cannot be. In cancellation regions, the root
- *   output uses reliable-sign samples beyond the propagated error. It keeps a point when its interval contains the bracket.
+ *   found by bisection and checked the same way, or said in words when it cannot be. Where rounding hides a zero, the
+ *   nearest values with a sure sign on both sides bracket it: a bracket too narrow to see is a dot, known to that bracket,
+ *   and a wider one is said in words (`rootBand`, #720).
  * - Intersections of f and g are the roots of h = f - g, sampled by the same sampler over the same view, so a pole or a jump of
  *   either is a break of h and never an intersection. Both f and g must have a value at the point, as printed and as found,
  *   and y must be known to within a pixel: where f and g both run off to infinity, h can still cross zero. Where f and g are
@@ -46,7 +47,8 @@ import { sampleFunction, SAMPLING, type Curve, type SampleSpec } from './sampler
  *   it stands for (`3x + 2y = 16`), one linear in x the function of y, and they are searched as those are. For the rest (two
  *   circles) the drawn border of one is walked, and where the other changes sign along it Newton's method on both finds the
  *   place; a place where they only touch is not found. The top, bottom, left and right of a closed border are found the same
- *   way, and two paths are searched for where their pieces cross, then in their two parameters.
+ *   way, and two paths are searched for where their pieces cross, then in their two parameters. A polar curve has a point at
+ *   the pole where it goes through it, with every angle at which it does (`poleOf`).
  * - A place where a function has no value and its graph runs up to one height is a hole (`Hole`): looked for at the round
  *   numbers of the view, at the sampler's breaks and where a point was left out for it. A function also has a point where it
  *   crosses the y axis, and a relation where its border does.
@@ -65,6 +67,8 @@ export const POINTS = {
   checkShare: 0.5,
   /** The steps of a job are `LIMITS.pointsJobSteps`, or with more tasks than this (eight rows and their pairs), as many for each. */
   sharedTasks: 36,
+  /** The steps of a row alone, for its own points. What it takes beyond its share is not taken from the others (#720). */
+  rowSteps: 400_000,
   /** The steps of one task with a function that takes long in it (`drawn`): not the job's. All such tasks of a job have three times this. */
   longSteps: 1_000_000,
   /** Values taken at most to close in on one sign change of a function that takes long: a handful are enough where the curve is smooth. */
@@ -75,6 +79,8 @@ export const POINTS = {
   endSteps: 4000,
   /** A zero in a gap of its drawing is listed where the gap is at most this many columns wide. */
   gapColumns: 8,
+  /** A zero that rounding hides in a band is a dot where the band is no wider than a column divided by this; a wider one is only said. */
+  dotShare: 1024,
   /** Noise is never taken as less than this many rounding errors (2^-52) of the values near the point. */
   noiseEpsilons: SAMPLING.touchEpsilons,
   /** What a quadratic fit through seven nearby values leaves over, times this, is the rounding noise. */
@@ -96,7 +102,7 @@ export const POINTS = {
   maxDigits: 12
 } as const;
 
-export type PointKind = 'root' | 'intersection' | 'maximum' | 'minimum' | 'endpoint' | 'intercept' | 'left' | 'right';
+export type PointKind = 'root' | 'intersection' | 'maximum' | 'minimum' | 'endpoint' | 'intercept' | 'left' | 'right' | 'pole';
 
 /** One point found and checked. Plain data. */
 export interface GraphPoint {
@@ -116,7 +122,10 @@ export interface GraphPoint {
   readonly yText: string;
   /** A root or intersection where the curves meet without crossing (a tangent, `(x - 1)^2` at 1). */
   readonly touch: boolean;
-  /** Where two paths cross: the parameter of each there, in the order of `ids`, with the digits it is known to. */
+  /**
+   * Where two paths cross: the parameter of each there, in the order of `ids`, with the digits it is known to. At the pole,
+   * every angle at which the path goes through it, `, ` between them.
+   */
   readonly params?: readonly string[];
 }
 
@@ -166,7 +175,7 @@ export interface PointsOptions {
 
 const EPS = Number.EPSILON;
 const GOLDEN = (Math.sqrt(5) - 1) / 2;
-const KIND_ORDER: readonly PointKind[] = ['root', 'intersection', 'maximum', 'minimum', 'endpoint', 'intercept', 'left', 'right'];
+const KIND_ORDER: readonly PointKind[] = ['root', 'intersection', 'maximum', 'minimum', 'endpoint', 'intercept', 'left', 'right', 'pole'];
 
 /** The spacing of doubles at `x`: 2^-52 of its leading power of two, or the smallest subnormal near zero. */
 export function ulp(x: number): number {
@@ -257,8 +266,6 @@ interface Drawn {
   readonly shape?: RelationShape;
   readonly path?: PlottablePath;
   readonly track?: PathShape;
-  /** The largest value on the curve, in size; set when first asked. */
-  size?: number;
   /** How far from a zero of the row its own value last settled again (`driftAt`). */
   calm?: number;
   /** A relation that is linear in y, as the function of x it is; null when it is not. */
@@ -272,8 +279,8 @@ interface Drawn {
  * each other row, then the others from the newest (#720). `functions` are the compiled rows that can be evaluated; `entries`
  * the plot job's outcome for the same view and size (a function without a curve, or with one too coarse to read, has no points,
  * and a note says why). The job's steps are shared out as the plot job shares its own (ADR 0004 section 4, #349 amendment): each
- * row and each pair is granted the smaller of `LIMITS.plotFunctionSteps` and an equal share of what is left of the job's steps
- * (`POINTS.sharedTasks`). A task that runs out says so (`unfinished`).
+ * pair is granted the smaller of `LIMITS.plotFunctionSteps` and an equal share of what is left of the job's steps
+ * (`POINTS.sharedTasks`), a row's own points more (`POINTS.rowSteps`, #720). A task that runs out says so (`unfinished`).
  */
 export function* pointsJob(
   functions: readonly PlottableFunction[], entries: readonly PlotEntry[], spec: SampleSpec, relations: readonly CompiledRelation[] = [],
@@ -298,7 +305,7 @@ export function* pointsJob(
       else drawn.push({ id, relation, shape: entry.relation });
       continue;
     }
-    // A path has no points of its own; a sequence has none at all, and its legend says so (#363).
+    // Of a path only the pole is a point of its own; a sequence has none at all, and its legend says so (#363).
     if ((entry.path || entry.sequence) && !entry.failure) {
       const path = options.paths?.find(candidate => candidate.id === id);
       if (path && entry.path && !entry.path.coarse) drawn.push({ id, path, track: entry.path });
@@ -317,7 +324,7 @@ export function* pointsJob(
   const jobs: (readonly [Drawn, Drawn | null])[] = [];
   turn.forEach((index, place) => {
     const item = drawn[index]!;
-    if (!item.path) jobs.push([item, null]);
+    if (!item.path || item.path.kind === 'polar') jobs.push([item, null]);
     for (const other of turn.slice(place + 1)) {
       const pair = index < other ? [item, drawn[other]!] as const : [drawn[other]!, item] as const;
       // A path is searched against a path only.
@@ -342,7 +349,8 @@ export function* pointsJob(
     // A function that takes long has steps of its own, as its drawing has: the other rows have none the less for it.
     const long = !!(a.whole || b?.whole);
     const light = long && !!a.fn && (!b || !!b.fn);
-    const budget: Budget = { remaining: long ? Math.min(POINTS.longSteps, longLeft) : Math.min(LIMITS.plotFunctionSteps, Math.floor(left / Math.max(1, tasks))) };
+    const share = Math.min(LIMITS.plotFunctionSteps, Math.floor(left / Math.max(1, tasks)));
+    const budget: Budget = { remaining: long ? Math.min(POINTS.longSteps, longLeft) : b ? share : Math.min(POINTS.rowSteps, left) };
     tasks -= 1;
     const granted = budget.remaining;
     const found: Found = { points: [], notes: [] };
@@ -351,6 +359,7 @@ export function* pointsJob(
       // A function that takes long is searched on the values it was drawn with, and sets its points right itself (#720).
       if (light) yield* (b ? drawnMeet(a, b, ids, context, budget, found) : drawnOwn(a, context, budget, found, holes));
       else if (b) yield* meet(a, b, ids, context, budget, found);
+      else if (a.path) yield* poleOf(a.path, a.track!, context, budget, found);
       else if (a.fn) yield* own(a.fn, a.curve!, budget, found);
       else {
         // A relation: where its border meets the two axes, and the top, bottom, left and right of a closed border.
@@ -358,14 +367,18 @@ export function* pointsJob(
         if (view.xMin <= 0 && view.xMax >= 0) yield* meetAlongY(null, a.relation!, ids, spec, budget, found);
         yield* extremes(a.relation!, a.shape!, context, budget, found);
       }
-      if (!light && (a.whole || b?.whole)) yield* settle(a, b, context, budget, found);
+      if (!light && (a.whole || b?.whole)) yield* settle(a, b, context, budget, found, true);
     } catch (error) {
       if (!(error instanceof Exhausted)) throw error;
       found.notes.push({ kind: 'unfinished', ids });
     }
     const spent = granted - Math.max(0, budget.remaining);
-    if (long) longLeft -= spent; else left -= spent;
-    points.push(...found.points);
+    if (long) longLeft -= spent; else left -= Math.min(spent, share);
+    // A coordinate that is not known at all, not even its size, is no number to read: the point is said to be missing (#720).
+    const blind = (value: number, error: number, unit: number): boolean => value !== 0 && error >= Math.abs(value) && error > unit / 1000;
+    const known = !long ? found.points : found.points.filter(point => !blind(point.x, point.xError, context.dx) && !blind(point.y, point.yError, context.pixel));
+    if (known.length < found.points.length) found.notes.push({ kind: 'more', ids, what: b ? 'intersections' : 'roots' });
+    points.push(...known);
     notes.push(...found.notes);
     options.each?.(result());
   }
@@ -384,21 +397,24 @@ export function* pointsJob(
     // Last, every point must be on the graph where it is printed: a hole is said, never listed. A point the steps did not
     // reach to check is not listed either.
     try {
-      for (const { point, parts } of merge(mine.points)) {
+      for (const { point: seen, parts } of merge(mine.points)) {
+        let point = seen;
         let replaced = yield* noteGap(fn, point.x, point.xText, budget, found);
         if (!replaced && point.kinds.includes('root') && !point.kinds.includes('endpoint')) {
           replaced = found.notes.some(note => note.kind === 'rootBand' && note.ids[0] === fn.id && point.x >= note.from && point.x <= note.to);
           if (!replaced && (yield* withinRootError(fn, point.x, budget))) {
             const band = yield* checkedRootBand(fn, curve, { from: point.x, to: point.x }, context, budget, found, point.touch, 1);
-            if (!band || band.unresolved || band.from < point.x - point.xError || band.to > point.x + point.xError) {
+            const reach = band && !band.unresolved ? Math.max(point.x - band.from, band.to - point.x) : Infinity;
+            // The zero is somewhere in the band: a dot, known to the band, unless that could be seen (#720).
+            if (reach > Math.max(point.xError, context.dx / POINTS.dotShare)) {
               if (band) addRootBand(found, point.ids, band);
               replaced = true;
-            }
+            } else if (reach > point.xError) point = pointOf(point.kinds, point.ids, point.x, point.y, reach, point.yError, point.touch);
           }
         }
         if (!replaced) found.points.push(point);
         else for (const part of parts) {
-          if (part !== point && !part.kinds.includes('root') && !(yield* noteGap(fn, part.x, part.xText, budget, found))) found.points.push(part);
+          if (part !== seen && !part.kinds.includes('root') && !(yield* noteGap(fn, part.x, part.xText, budget, found))) found.points.push(part);
         }
       }
       // Where it crosses the y axis, unless a point of its own is there already.
@@ -438,8 +454,7 @@ function* ownValue(fn: PlottableFunction, x: number, budget: Budget): Generator<
 function* driftAt(
   row: Drawn, x: number, context: Context, budget: Budget, thorough: boolean
 ): Generator<void, { readonly off: number; readonly own: number | undefined } | null> {
-  row.size ??= sizeOf(row.curve!);
-  const floor = row.size * 2 ** -50;
+  const floor = sizeNear(row.curve!, x, 2 * context.dx) * 2 ** -50;
   const differ = function* (at: number): Generator<void, number | 'unsettled' | undefined> {
     const own = yield* ownValue(row.whole!, at, budget);
     if (typeof own !== 'number') return own;
@@ -484,14 +499,17 @@ function* driftAt(
  */
 function* settle(a: Drawn, b: Drawn | null, context: Context, budget: Budget, found: Found, thorough = false): Generator<void> {
   const points = found.points.splice(0);
+  const first = (a.fn ?? b?.fn)!, relation = a.relation ?? b?.relation;
   /** The first function's values where `along` was last asked, for how far its y moves across what x is known to. */
   const firsts: number[] = [];
   const along = function* (x: number): Generator<void, number | undefined> {
-    // Against a relation there is no slope to take: the point is then known to a column.
-    if (!a.fn || (b && !b.fn)) return undefined;
-    const p = yield* valueOf(a.fn, x, budget), q = b ? yield* valueOf(b.fn!, x, budget) : 0;
-    if (p !== undefined) firsts.push(p);
-    return p === undefined || q === undefined ? undefined : p - q;
+    const p = yield* valueOf(first, x, budget);
+    if (p === undefined) return undefined;
+    firsts.push(p);
+    // Against a relation: its left side less its right on the curve, zero where the two meet.
+    if (relation) return yield* sideOf(relation, x, p, budget);
+    const q = b ? yield* valueOf(b.fn!, x, budget) : 0;
+    return q === undefined ? undefined : p - q;
   };
   for (const point of points) {
     let off = 0, y = point.y, known = true;
@@ -512,18 +530,24 @@ function* settle(a: Drawn, b: Drawn | null, context: Context, budget: Budget, fo
       const before = yield* along(point.x - h), here = yield* along(point.x), after = yield* along(point.x + h);
       // How steep the first function is there: its y is known no better than x times that.
       if (firsts.length === 3) rise = Math.max(Math.abs(firsts[1]! - firsts[0]!), Math.abs(firsts[2]! - firsts[1]!)) / h;
+      // How far off that leaves the relation, which has a scale of its own.
+      let apart = off;
+      if (relation && firsts.length === 3) {
+        const up = yield* sideOf(relation, point.x, firsts[1]! + off, budget), down = yield* sideOf(relation, point.x, firsts[1]! - off, budget);
+        apart = up === undefined || down === undefined || here === undefined ? Infinity : Math.max(Math.abs(up - here), Math.abs(down - here));
+      }
       shift = context.dx;
       if (before !== undefined && here !== undefined && after !== undefined) {
         const slope = Math.abs(after - before) / (2 * h), bend = Math.abs(after + before - 2 * here) / (h * h);
-        const straight = off / slope;
+        const straight = apart / slope;
         // Where the bend counts within that reach, the curves may touch a little further on: as far as that, and what the bend leaves.
-        shift = Math.min(shift, 4 * bend * straight <= slope ? 2 * straight : slope / bend + Math.sqrt((slope / bend) ** 2 + 2 * off / bend));
+        shift = Math.min(shift, 4 * bend * straight <= slope ? 2 * straight : slope / bend + Math.sqrt((slope / bend) ** 2 + 2 * apart / bend));
       }
       // A crossing that is flat (x^5 at 0) has neither slope nor bend to go by: as far as the values on its two sides stand
       // clear of what they are known to, with opposite signs, the zero is between them.
       for (let reach = Math.max(point.xError, context.dx / 1024); shift > context.dx / 16 && reach <= context.dx; reach *= 2) {
         const low = yield* along(point.x - reach), high = yield* along(point.x + reach);
-        if (low !== undefined && high !== undefined && Math.abs(low) > 2 * off && Math.abs(high) > 2 * off && (low < 0) !== (high < 0)) shift = Math.min(shift, reach);
+        if (low !== undefined && high !== undefined && Math.abs(low) > 2 * apart && Math.abs(high) > 2 * apart && (low < 0) !== (high < 0)) shift = Math.min(shift, reach);
       }
     }
     found.points.push(pointOf(point.kinds, point.ids, point.x, y, point.xError + shift, root ? point.yError : point.yError + off + rise * shift, point.touch, shift ? undefined : point.xText));
@@ -629,10 +653,18 @@ function* sketchZeros(
   return zeros;
 }
 
-/** The largest value on a curve, in size: what its rounding is counted from. */
-function sizeOf(curve: Curve): number {
+/**
+ * The largest value on a curve within `reach` of x, in size, on the straight lines it is drawn with: what its rounding there
+ * is counted from. Not the largest of the whole curve, which beside a pole has no bound (#720).
+ */
+function sizeNear(curve: Curve, x: number, reach: number): number {
   let most = 0;
-  for (const piece of curve.segments) for (let at = 1; at < piece.length; at += 2) most = Math.max(most, Math.abs(piece[at]!));
+  for (const piece of curve.segments) {
+    const from = Math.max(x - reach, piece[0]!), to = Math.min(x + reach, piece[piece.length - 2]!);
+    if (!(from <= to)) continue;
+    most = Math.max(most, Math.abs(between(piece, from)), Math.abs(between(piece, to)));
+    for (let at = 0; at < piece.length; at += 2) if (piece[at]! > from && piece[at]! < to) most = Math.max(most, Math.abs(piece[at + 1]!));
+  }
   return most;
 }
 
@@ -647,10 +679,9 @@ function vertex(p: Sample, q: Sample, r: Sample): { readonly x: number; readonly
 /**
  * The top of a turn of a function that takes long. First roughly: from the three drawn samples around it, the top of the parabola through
  * the best three places so far, until it moves less than a sixteenth of a column. Then five values a 32nd of a column apart
- * around that place: the top is that of the parabola through the middle three. Values so near each other are told apart by
- * what the drawn values are known to (`driftAt`, asked at the top and the two places beside it), and a parabola is not the
- * curve: x is known to twice what the parabola through every other of the five says otherwise, and to what that noise moves
- * a top between places so far apart. The top must stand clear of the samples around the turn by eight times the noise. Its y
+ * around that place: the top is that of the quartic through them, from the top of the parabola through the middle three. It is known to a
+ * sixteenth of what the two differ by, and no better than the noise moves a top between places so far apart: what the drawn
+ * values are known to (`driftAt`, asked at the top and the two places beside it). The top must stand clear of the samples around the turn by eight times the noise. Its y
  * is the function's own value there, where it has one. A top within the noise of zero is a root too: the curve touches the axis.
  */
 function* drawnTop(item: Drawn, turn: Turn, context: Context, budget: Budget): Generator<void, GraphPoint | null> {
@@ -674,19 +705,38 @@ function* drawnTop(item: Drawn, turn: Turn, context: Context, budget: Budget): G
     if (y === undefined) return null;
     five.push({ x, y });
   }
-  const near = vertex(five[1]!, five[2]!, five[3]!), wide = vertex(five[0]!, five[2]!, five[4]!);
-  if (!near || !wide || Math.abs(near.x - middle) > 2 * apart) return null;
-  const drift = yield* driftAt(item, near.x, context, budget, true);
+  const near = vertex(five[1]!, five[2]!, five[3]!);
+  if (!near || Math.abs(near.x - middle) > 2 * apart) return null;
+  const [v0, v1, v2, v3, v4] = five.map(({ y }) => y) as [number, number, number, number, number];
+  // The slopes of the quartic in steps from the middle: the first, and how it changes.
+  const c1 = (v0 - 8 * v1 + 8 * v3 - v4) / 12, c2 = (16 * (v1 + v3) - v0 - v4 - 30 * v2) / 12;
+  const c3 = (2 * v1 - v0 - 2 * v3 + v4) / 2, c4 = v0 + v4 - 4 * (v1 + v3) + 6 * v2;
+  let t = (near.x - middle) / apart;
+  for (let turns = 0; turns < 4; turns += 1) t -= (c1 + t * (c2 + t * (c3 / 2 + t * c4 / 6))) / (c2 + t * (c3 + t * c4 / 2));
+  let x = middle + t * apart;
+  if (!(Math.abs(x - near.x) <= apart)) return null;
+  const drift = yield* driftAt(item, x, context, budget, true);
   if (!drift) return null;
   const { off } = drift;
-  const lift = five[2]!.y - (five[2]!.x - near.x) ** 2 * near.bend / 2 * -sign;
-  const y = drift.own ?? lift;
+  // The slope in the middle from seven values: what it differs by from that of five is what the values are uncertain by.
+  const left = yield* valueOf(fn, middle - 3 * apart, budget), right = yield* valueOf(fn, middle + 3 * apart, budget);
+  if (left === undefined || right === undefined) return null;
+  const doubt = Math.abs((right - left + 9 * (v0 - v4) + 45 * (v3 - v1)) / 60 - c1);
+  const lift = five[2]!.y - (five[2]!.x - x) ** 2 * near.bend / 2 * -sign;
+  let y = drift.own ?? lift;
   if (sign * (y - turn.a.y) <= 8 * off || sign * (y - turn.b.y) <= 8 * off) return null;
-  const xError = 2 * Math.abs(near.x - wide.x) + 2 * off / (near.bend * apart) + ulp(near.x);
+  let xError = Math.abs(near.x - x) / 16 + 4 * (off + doubt) / (near.bend * apart) + ulp(x);
+  if (Math.abs(x) <= xError) {
+    // The top of cos(x²) is so level that its place is known to a hundredth only: it is 0 when 0 is as high.
+    const level = yield* valueOf(fn, 0, budget);
+    if (level !== undefined && sign * (level - y) >= -off) { xError += Math.abs(x); x = 0; y = level; }
+  }
   if (!(xError <= context.dx)) return null;
-  return Math.abs(y) <= 4 * off
-    ? pointOf(['root', turn.extreme], [item.id], near.x, 0, xError, Math.max(off, Math.abs(y)), true)
-    : pointOf([turn.extreme], [item.id], near.x, y, xError, off, false);
+  const point = Math.abs(y) <= 4 * off
+    ? pointOf(['root', turn.extreme], [item.id], x, 0, xError, Math.max(off, Math.abs(y)), true)
+    : pointOf([turn.extreme], [item.id], x, y, xError, off, false);
+  // sin(x)/x has a slope on both sides of 0 and none at 0: a hole, and no minimum of its second derivative.
+  return (yield* valueOf(fn, Number(point.xText), budget)) === undefined ? null : point;
 }
 
 /**
@@ -831,8 +881,7 @@ function* drawnEnds(item: Drawn, context: Context, budget: Budget, found: Found)
       if (value !== undefined) rest.push(value);
     }
     if (rest.length < 5) continue;
-    item.size ??= sizeOf(item.curve!);
-    const noise = POINTS.noiseEpsilons * EPS * Math.max(item.size, ...rest.map(Math.abs));
+    const noise = POINTS.noiseEpsilons * EPS * Math.max(sizeNear(item.curve!, x, 2 * dx), ...rest.map(Math.abs));
     const steps = rest.slice(1).map((value, index) => Math.abs(value - rest[index]!));
     if (!(steps[0]! <= steps[1]! + 2 * noise && steps[1]! <= 0.5 * steps[2]! + 2 * noise && steps[2]! <= 0.5 * steps[3]! + 2 * noise)) continue;
     const beside = yield* own(x + direction * 2 * xError);
@@ -848,7 +897,8 @@ function* drawnEnds(item: Drawn, context: Context, budget: Budget, found: Found)
 /**
  * Where two functions meet, one of them a function that takes long (#720): where the difference of their drawn values changes sign, closed in on
  * with the two functions themselves and set right as any point of a function that takes long is. The y is the first function's;
- * it must be known to within a pixel, as for any intersection. Two curves that touch without crossing are not found this way.
+ * it must be known to within a pixel, as for any intersection. Where the difference turns at zero the two touch: rounding makes
+ * crossings of a touch, which are left out.
  */
 function* drawnMeet(a: Drawn, b: Drawn, ids: readonly string[], context: Context, budget: Budget, found: Found): Generator<void> {
   const f = a.fn!, g = b.fn!;
@@ -856,7 +906,25 @@ function* drawnMeet(a: Drawn, b: Drawn, ids: readonly string[], context: Context
     const p = yield* valueOf(f, x, budget), q = yield* valueOf(g, x, budget);
     return p === undefined || q === undefined ? undefined : p - q;
   };
-  for (const zero of yield* sketchZeros(sketchOfDifference(a.curve!, b.curve!), h, false, context)) {
+  const sketches = sketchOfDifference(a.curve!, b.curve!), touches: GraphPoint[] = [];
+  const both: Drawn = {
+    id: ids.join('−'), fn: difference(f, g), whole: difference(a.whole ?? f, b.whole ?? g),
+    curve: { ...a.curve!, segments: sketches.map(({ xs, ys }) => xs.flatMap((x, at) => [x, ys[at]!])) }
+  };
+  for (const turn of turnsOf(both.curve!, context).turns) {
+    if (!mayCross(turn) || Math.abs(turn.best) > context.pixel) continue;
+    const top = yield* drawnTop(both, turn, context, budget);
+    if (!top?.touch) continue;
+    const drift = yield* driftAt(a.whole ? a : b, top.x, context, budget, true), y = yield* valueOf(f, top.x, budget);
+    const beside = yield* valueOf(f, top.x + context.dx / 32, budget);
+    if (!drift || y === undefined || beside === undefined) continue;
+    // What is not known of x moves y along the slope.
+    const slide = Math.abs(beside - y) / (context.dx / 32) * top.xError;
+    touches.push(pointOf(['intersection'], ids, top.x, (a.whole ? drift.own : undefined) ?? y, top.xError, drift.off + top.yError + slide, true));
+  }
+  found.points.push(...touches);
+  for (const zero of yield* sketchZeros(sketches, h, false, context)) {
+    if (touches.some(touch => Math.abs(touch.x - zero.x) <= context.dx)) continue;
     const y = yield* valueOf(f, zero.x, budget);
     if (y === undefined) continue;
     const one: Found = { points: [pointOf(['intersection'], ids, zero.x, y, Math.max(zero.reach, ulp(zero.x)), Math.abs(zero.y), false)], notes: found.notes };
@@ -1699,6 +1767,12 @@ function* checkedRootBand(
   }
 }
 
+/** The dot of a zero at `x` that rounding hides in a band too narrow to be seen; null where the band has to be said (#720). */
+function dotIn(band: Span & { unresolved: boolean }, x: number, context: Context): CheckedZero | null {
+  const xError = Math.max(x - band.from, band.to - x);
+  return !band.unresolved && xError <= context.dx / POINTS.dotShare ? { x, xError, touch: true } : null;
+}
+
 function addRootBand(found: Found, ids: readonly string[], band: Span & { unresolved: boolean }): void {
   for (let index = found.notes.length - 1; index >= 0; index -= 1) {
     const note = found.notes[index]!;
@@ -1709,10 +1783,30 @@ function addRootBand(found: Found, ids: readonly string[], band: Span & { unreso
   found.notes.push({ kind: 'rootBand', ids, ...band });
 }
 
+/**
+ * Whether the curve goes up and down in a column that the sampling could not settle: then it has points there that are not
+ * listed (sin(1/x) at 0). A pole (e^(1/x) at 0) goes one way on each side (#720).
+ */
+function* waves(fn: PlottableFunction, places: readonly number[], context: Context, budget: Budget): Generator<void, boolean> {
+  for (const at of places) {
+    let last: number | undefined, way = 0, turns = 0;
+    for (let k = -16; k <= 16; k += 1) {
+      const y = yield* valueOf(fn, at + k * context.dx / 32, budget);
+      const next = y === undefined || last === undefined ? 0 : Math.sign(y - last);
+      if (next && next === -way) turns += 1;
+      if (next) way = next;
+      last = y;
+    }
+    if (turns > 2) return true;
+  }
+  return false;
+}
+
 function* functionPoints(fn: PlottableFunction, curve: Curve, context: Context, budget: Budget, found: Found): Generator<void> {
   const ids = [fn.id];
   // Stretches zero to within rounding, with every root, turn and level of the rounding inside them left out.
   const broad: (Span & { unresolved: boolean })[] = [];
+  const dots: CheckedZero[] = [];
   for (const x of [...curve.roots, ...curve.unresolved]) {
     if (broad.some(span => x >= span.from && x <= span.to)) continue;
     const offset = context.dx / 16;
@@ -1722,8 +1816,10 @@ function* functionPoints(fn: PlottableFunction, curve: Curve, context: Context, 
     if (yield* noteGap(fn, x, honestText(x, 0), budget, found)) continue;
     const band = yield* checkedRootBand(fn, curve, { from: x, to: x }, context, budget, found);
     if (!band || band.from === band.to) continue;
+    const dot = dotIn(band, x, context);
+    if (dot && curve.roots.includes(x)) continue;
     broad.push(band);
-    addRootBand(found, ids, band);
+    if (dot) dots.push(dot); else addRootBand(found, ids, band);
   }
   const firstNote = found.notes.length;
   const flats = yield* zeroStretches(fn, [fn], curve, ids, context, budget, found);
@@ -1742,10 +1838,10 @@ function* functionPoints(fn: PlottableFunction, curve: Curve, context: Context, 
   const covered = { ...flats, covered: [...flats.covered, ...broad] };
   const unresolved = curve.unresolved.filter(x => !inFlat(flats.flats, x, context) && !broad.some(band => x >= band.from && x <= band.to));
   if (unresolved.length) found.notes.push({ kind: 'unresolved', ids, at: unresolved });
-  if (moreThanListed(curve, flats, context)) found.notes.push({ kind: 'more', ids, what: 'roots' });
+  if (moreThanListed(curve, flats, context) || (yield* waves(fn, unresolved, context, budget))) found.notes.push({ kind: 'more', ids, what: 'roots' });
 
   // Roots: the sampler's, each checked again, and the ones it joined with a neighbour found again.
-  const zeros = yield* zerosBeside(fn, curve, covered, ids, context, budget, found);
+  const zeros = [...yield* zerosBeside(fn, curve, covered, ids, context, budget, found), ...dots].sort((a, b) => a.x - b.x);
   // Extrema: a turn of the forward differences of the samples of one piece; and beside each turn, any root still missing.
   const { turns, levels } = outsideFlats(turnsOf(curve, context), flats);
   for (const level of levels) {
@@ -1756,9 +1852,16 @@ function* functionPoints(fn: PlottableFunction, curve: Curve, context: Context, 
   for (const { top } of tops) {
     if (Math.abs(top.y) > context.rootBar || inFlat(covered.covered, top.x, context) ||
       zeros.some(zero => Math.abs(top.x - zero.x) <= context.dx / 2)) continue;
-    if ((yield* withinRootError(fn, top.x, budget)) && !(yield* noteGap(fn, top.x, honestText(top.x, 0), budget, found))) {
+    if (yield* noteGap(fn, top.x, honestText(top.x, 0), budget, found)) continue;
+    if (yield* withinRootError(fn, top.x, budget)) {
       const band = yield* checkedRootBand(fn, curve, { from: top.x, to: top.x }, context, budget, found);
-      if (band) addRootBand(found, ids, band);
+      const dot = band && dotIn(band, top.x, context);
+      if (dot) zeros.push(dot); else if (band) addRootBand(found, ids, band);
+    } else {
+      // The top of sin(10x)² beside 0 is a number too small to matter, and its value is one too: 0 itself is the zero.
+      const at = Math.abs(top.x) <= context.dx / POINTS.dotShare ? 0 : top.x;
+      const zero = (yield* valueOf(fn, at, budget)) === 0 ? yield* checkZero(fn, at, context, budget) : null;
+      if (zero) zeros.push(zero);
     }
   }
   for (const zero of zeros) {
@@ -2213,6 +2316,40 @@ function* crossings(
       }
     }
   }
+}
+
+/**
+ * The pole as a point of a polar path that goes through it (#720), with every angle where r is zero there: r as a function
+ * of the angle, sampled over the path's range as any function is, and its zeros checked as roots are. The end of a range of
+ * whole turns is its beginning again.
+ */
+function* poleOf(path: PlottablePath, track: PathShape, context: Context, budget: Budget, found: Found): Generator<void> {
+  const { view, height } = context.spec, { from, to, fromClosed, toClosed } = track.range;
+  if (view.xMin > 0 || view.xMax < 0 || view.yMin > 0 || view.yMax < 0) return;
+  const r = searchable(path.id, function* (angle, steps) {
+    const point = yield* path.evaluate(angle, steps);
+    return 'code' in point ? point : point.r!;
+  }, path.definition);
+  const spec: SampleSpec = { view: { xMin: from, xMax: to, yMin: view.yMin, yMax: view.yMax }, columns: 720, height };
+  const curve = yield* sampleFunction(r, spec, budget);
+  if (curve.failure) throw new Exhausted();
+  const around = contextOf(spec);
+  const zeros = yield* checkedZeros(r, curve.roots, [path.id], around, budget, { points: [], notes: [] });
+  // An end that is zero but for rounding (sin at pi) has no change of sign for the sampler to find.
+  const least = POINTS.noiseEpsilons * EPS * sizeNear(curve, from, to - from);
+  for (const end of [from, to]) {
+    const y = yield* valueOf(r, end, budget);
+    if (y !== undefined && Math.abs(y) <= least && !zeros.some(zero => Math.abs(zero.x - end) <= around.dx / 8)) zeros.push({ x: end, xError: 0, touch: false });
+  }
+  // Where r has a value no further, it may end at zero (sqrt(cos(2 theta))).
+  for (const end of yield* domainEnds(r, curve, around, budget)) {
+    if (end.zero && !end.open && !knownIn(zeros, end.x, end.xError, around)) zeros.push({ x: end.x, xError: end.xError, touch: false });
+  }
+  const beside = (x: number, end: number): boolean => Math.abs(x - end) <= around.dx / 1024;
+  const turns = (to - from) / (path.angle === 'degrees' ? 360 : 2 * Math.PI);
+  const again = Math.abs(turns - Math.round(turns)) < 1e-9 && zeros.some(zero => beside(zero.x, from));
+  const angles = zeros.filter(({ x }) => (fromClosed || !beside(x, from)) && !(beside(x, to) && (again || !toClosed))).sort((p, q) => p.x - q.x);
+  if (angles.length) found.points.push({ ...pointOf(['pole'], [path.id], 0, 0, 0, 0, false), params: [angles.map(({ x, xError }) => honestText(x, xError)).join(', ')] });
 }
 
 /**

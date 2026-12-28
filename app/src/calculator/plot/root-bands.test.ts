@@ -83,7 +83,6 @@ it.each([
 });
 
 it.each([
-  ['nthroot(x,3)+100', 800, -1000001, -999999, -1000000],
   ['(x^3-3*x^2+3*x-1)^(1/3)', 160, 0.99, 1.01, 1],
   ['(x^3-3*x^2+3*x-1)^(1/3)', 261, 0.99, 1.01, 1],
   ['(x^3-3*x^2+3*x-1)^(4/3)', 160, 0.99, 1.01, 1],
@@ -158,31 +157,41 @@ it('does not report a resolved root at the removable hole at any width', () => {
   expect(plot('(x^2-6*x+9)/(x-3)', 980).notes).toContainEqual({ kind: 'gap', ids: ['f'], at: 3, atText: '3' });
 }, 120_000);
 
-it('preserves the original minima beside the four cosine root bands', () => {
-  const { points, notes } = plot('cos(x)+1', 800);
-  const minima = points.filter(point => point.kinds.includes('minimum'));
-  expect(minima.map(point => point.kinds)).toEqual(Array.from({ length: 4 }, () => ['minimum']));
-  for (const [index, x] of [-3 * Math.PI, -Math.PI, Math.PI, 3 * Math.PI].entries()) {
-    expect(Math.abs(minima[index]!.x - x)).toBeLessThanOrEqual(minima[index]!.xError);
-    expect(notes.some(note => note.kind === 'rootBand' && note.from <= x && x <= note.to)).toBe(true);
+it.each([
+  ['cos(x)+1', [-3 * Math.PI, -Math.PI, Math.PI, 3 * Math.PI], ['root', 'minimum']],
+  ['sin(10*x)^2', Array.from({ length: 63 }, (_, k) => (k - 31) * Math.PI / 10), ['root', 'minimum']],
+  ['x-0.0001', [0.0001], ['root']],
+  ['x-1/3', [1 / 3], ['root']],
+] as const)('has a dot at every zero of %s that rounding hides in a band too narrow to see (#720)', (text, expected, kinds) => {
+  for (const columns of [160, 343, 800]) {
+    const { points, notes } = plot(text, columns);
+    const roots = points.filter(point => shownBy('roots', point));
+    expect(roots.map(point => point.kinds)).toEqual(expected.map(() => kinds));
+    for (const [index, root] of roots.entries()) expect(Math.abs(root.x - expected[index]!)).toBeLessThanOrEqual(root.xError + 1e-15);
+    expect(notes).toEqual([]);
   }
 });
 
-it.each([
-  ['x-0.0001', 160, 1e-14],
-  ['x-1/3', 800, 1e-11],
-] as const)('prints tight outward endpoints for %s', (text, columns, maxWidth) => {
-  const { notes } = plot(text, columns);
-  const band = notes.find(note => note.kind === 'rootBand')!;
-  expect(band).toBeDefined();
-  const printed = pointNoteText(band, () => 'y1', DEFAULT, columns);
-  const match = /between ([\de.+-]+) and ([\de.+-]+)\.$/.exec(printed)!;
-  expect(match).not.toBeNull();
-  const [, lower, upper] = match.map(Number);
-  expect(lower).toBeLessThanOrEqual(band.from);
-  expect(upper).toBeGreaterThanOrEqual(band.to);
-  expect(upper! - lower!).toBeLessThan(maxWidth);
+it('has a dot at the one zero of nthroot(x,3)+100, a million away', () => {
+  const { points, notes } = plot('nthroot(x,3)+100', 800, { ...DEFAULT, xMin: -1000001, xMax: -999999 });
+  expect(points).toMatchObject([{ kinds: ['root'], xText: '-1000000' }]);
+  expect(Math.abs(points[0]!.x + 1e6)).toBeLessThanOrEqual(points[0]!.xError);
+  expect(notes).toEqual([]);
 });
+
+it.each([['x^3-3*x^2+3*x-1', 0.99, 1.01, 1e-4], ['x^5-5*x^4+10*x^3-10*x^2+5*x-1', -10, 10, 0.01]] as const)(
+  'prints tight outward endpoints for %s', (text, xMin, xMax, maxWidth) => {
+    const view = { ...DEFAULT, xMin, xMax };
+    const band = plot(text, 800, view).notes.find(note => note.kind === 'rootBand')!;
+    expect(band).toBeDefined();
+    const match = /between ([\de.+-]+) and ([\de.+-]+)\.$/.exec(pointNoteText(band, () => 'y1', view, 800))!;
+    expect(match).not.toBeNull();
+    const [, lower, upper] = match.map(Number);
+    expect(lower).toBeLessThanOrEqual(band.from);
+    expect(upper).toBeGreaterThanOrEqual(band.to);
+    expect(upper! - lower!).toBeLessThan(maxWidth);
+  }
+);
 
 it.each([
   ['max(x,0.1)-0.1', -10, 10, '-10', '0.1'],
@@ -201,7 +210,7 @@ it('keeps a stretch uncertain when distinct decimal spellings round to the same 
 });
 
 it('marks the band being refined when the points budget runs out', () => {
-  const { points, notes } = plot('sin(10*x)^2', 175);
+  const { points, notes } = plot('sin(30*x)^2', 175);
   expect(notes.some(note => note.kind === 'unfinished')).toBe(true);
   const unresolved = notes.filter(note => note.kind === 'rootBand').filter(note => note.unresolved);
   expect(unresolved).toHaveLength(1);
