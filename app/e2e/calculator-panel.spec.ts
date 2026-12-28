@@ -61,10 +61,15 @@ async function storedAtIntro(page: Page, module: string): Promise<Record<string,
 }
 const storedTexts = async (page: Page, id?: string) =>
   ((await stored(page, id))?.expressions as { text: string }[] | undefined)?.map(expression => expression.text);
-/** The panel draws the attempt's saved rows: these texts, and as many rows. */
-async function expectRows(panel: Locator, texts: readonly string[], id?: string) {
+/** The panel draws the attempt's saved rows: these texts, and as many rows. `opened`: with an empty one at the end, which is not saved. */
+async function expectRows(panel: Locator, texts: readonly string[], id?: string, opened = false) {
   await expect.poll(() => storedTexts(panel.page(), id)).toEqual(texts);
-  await expect(panel.locator('.WkRow')).toHaveCount(texts.length);
+  await expect(panel.locator('.WkRow')).toHaveCount(texts.length + (opened && texts[texts.length - 1] !== '' ? 1 : 0));
+}
+/** The same, for a panel that has just been opened: the caret is in the empty row. */
+async function expectOpenedRows(panel: Locator, texts: readonly string[], id?: string) {
+  await expectRows(panel, texts, id, true);
+  await expect(panel.locator('.WkRow').last().locator('.MathField__box')).toBeFocused();
 }
 
 /** Opens the calculator from its header button: the panel opens with the caret in a row. */
@@ -144,7 +149,7 @@ test('each part offers the calculator its policy allows, keeps or clears it as t
   await expect(panel).toHaveCount(0);
   await expect(opener(page)).toBeFocused();
   panel = await openPanel(page);
-  await expectRows(panel, ['2^10', 'y=x']);
+  await expectOpenedRows(panel, ['2^10', 'y=x']);
   await page.keyboard.press('Escape');
   await expect(panel).toHaveCount(0);
   await expect(opener(page)).toBeFocused();
@@ -155,7 +160,7 @@ test('each part offers the calculator its policy allows, keeps or clears it as t
   await expect(page.locator('.CalcPanel')).toHaveCount(0);
   await startSection(page);
   panel = await openPanel(page);
-  await expectRows(panel, ['2^10', 'y=x']);
+  await expectOpenedRows(panel, ['2^10', 'y=x']);
   await expect(panel.getByRole('radio')).toHaveCount(0);
   await expect(graph(panel)).toBeVisible();
   await commit(panel, 2, '+1');
@@ -182,7 +187,7 @@ test('each part offers the calculator its policy allows, keeps or clears it as t
   expect(await storedAtIntro(page, 'm4')).toEqual(kept);
   await startSection(page);
   panel = await openPanel(page);
-  await expectRows(panel, ['2^10', 'y=x+1', '']);
+  await expectOpenedRows(panel, ['2^10', 'y=x+1', '']);
   await expect(result(panel, 1)).toHaveAttribute('data-value', '1024');
   await expect(graph(panel)).toBeVisible();
   expect(await stored(page)).toEqual(kept);
@@ -224,7 +229,7 @@ test('the calculator is the attempt\'s own: kept through leaving, resuming, expo
   await resumeButton(page, TITLE, 1).press('Enter');
   await expect(promptPane(page)).toBeVisible();
   panel = await openPanel(page);
-  await expectRows(panel, ['k=7', '3k', ''], first);
+  await expectOpenedRows(panel, ['k=7', '3k', ''], first);
   await expect(result(panel, 2)).toHaveAttribute('data-value', '21');
   expect(await stored(page, first)).toEqual(before);
   await leavePlan(page);
@@ -237,7 +242,7 @@ test('the calculator is the attempt\'s own: kept through leaving, resuming, expo
   await expect(page.getByText('The attempt file was imported.')).toBeVisible();
   await resumeButton(page, TITLE, 2).press('Enter');
   panel = await openPanel(page);
-  await expectRows(panel, ['k=7', '3k', ''], 'imported');
+  await expectOpenedRows(panel, ['k=7', '3k', ''], 'imported');
   await leavePlan(page);
 
   // A new attempt starts empty, and what it types never reaches the others.
@@ -464,8 +469,7 @@ test('the five-minute notice leaves the panel inside the band, and expiry closes
 
   // Open, with focus in an expression, as time runs out.
   await opener(page).click();
-  await expect(field(panel, 1)).toBeFocused();
-  await field(panel, 2).focus();
+  await expect(field(panel, 2)).toBeFocused();
   await expect.poll(() => storedTexts(page)).toEqual(['6*7', '']);
   const before = await stored(page);
   await page.clock.fastForward(5 * 60_000);
@@ -481,7 +485,7 @@ test('the five-minute notice leaves the panel inside the band, and expiry closes
   // The next part, switchable and keep, opens with the rows as they were when time ran out.
   await startSection(page);
   const next = await openPanel(page);
-  await expectRows(next, ['6*7', '']);
+  await expectOpenedRows(next, ['6*7', '']);
 });
 
 for (const [name, viewport, scale] of [
