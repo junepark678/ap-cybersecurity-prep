@@ -1256,6 +1256,8 @@ test.describe('the second look (#720)', () => {
     const text = (await live(page).textContent())!;
     // Three decimals and no more on a number of seven digits.
     expect(text).toMatch(/\(−12345\d\d\.\d{3}, −23456\d\d\.\d{3}\)$/);
+    // The label is on the picture a frame after it is said.
+    await expect(canvas(page)).toHaveAttribute('data-labels', /\d/);
     const [left, top, width, height] = (await canvas(page).getAttribute('data-labels'))!.split(' ').map(Number);
     expect(left).toBeGreaterThanOrEqual(0);
     expect(top).toBeGreaterThanOrEqual(0);
