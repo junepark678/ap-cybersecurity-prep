@@ -2,7 +2,7 @@
 // Let the engine run on after the last tap, without sending the next page. This is the interval in which
 // Android can still be drawing the question on its way out, even if the result is already known (#724).
 import { expect, it, vi } from 'vitest';
-import { begun, eachTest, index, packs, SKILL, settle, time, type Phone } from './driver';
+import { begun, eachTest, index, packs, phone, SKILL, settle, time, type Phone } from './driver';
 import { lineWriter } from '../../testing/trainer-log';
 import type { SetController } from '../../trainer/set';
 
@@ -256,6 +256,96 @@ it('holds a failed end for Try again, then frees it even if the phone ignores th
   expect(app.parts.question?.own).toBe(false);
 });
 
+/** At the last answer of a set, with Done on the page. */
+async function atDone(way: 'placement' | 'skill' | 'checks') {
+  const app = await begun(way === 'placement');
+  if (way !== 'placement') {
+    app.at('practice');
+    await settle();
+    app.at('skill', SKILL);
+    if (way === 'checks') {
+      app.at('sheet', SKILL);
+      await wait(() => !!app.root.querySelector(button));
+      app.tap(button);
+      await wait(() => app.signals.some(s => s.type === 'open'));
+    } else app.send({ type: 'drill', skill: SKILL });
+    const serial = app.at('question');
+    await wait(() => app.parts.document?.serial === serial);
+  }
+  await wait(() => !!app.parts.document);
+  for (let n = 0; n < 40; n++) {
+    await app.sets.dontKnow('choice');
+    await settle();
+    const view = app.sets.view();
+    if (view.phase === 'checked' && view.last) return app;
+    app.tap(button);
+    await wait(() => app.sets.view().phase === 'question');
+    await settle();
+  }
+  throw new Error('no last question');
+}
+
+it.each(['placement', 'skill', 'checks'] as const)('keeps the title of the page that goes while Done is still saving (%s)', async way => {
+  const app = await atDone(way), title = app.parts.question!.skill.title, text = app.root.textContent;
+  const release = app.slow();
+  app.tap(button);
+  await wait(() => app.sets.view().phase === 'ended');
+  if (way === 'checks') app.at('sheet', SKILL);
+  else if (way === 'skill') app.at('skill', SKILL);
+  else app.at('practice');
+  release();
+  await settle(60);
+  expect(app.sets.view()).toMatchObject({ phase: 'ended', saved: 'saved' });
+  expect(app.parts.question?.skill.title).toBe(title);
+  if (way !== 'checks') expect(app.root.textContent).toBe(text);
+});
+
+it.each([['placement', 'tap'], ['skill', 'tap'], ['skill', 'return']] as const)('tries a failed end again without its bar (%s, %s)', async (way, how) => {
+  const app = await atDone(way), answers = app.log('answer').length, first = app.signals.length;
+  app.native.store.fail('append', 'no-space');
+  app.tap(button);
+  await wait(() => app.signals.slice(first).some(s => s.type === 'fault'));
+  // Still full: it says so once more. The bar is gone by itself each time.
+  document.body.click();
+  await wait(() => app.signals.slice(first).filter(s => s.type === 'fault').length === 2);
+  app.native.store.fail('append', null);
+  if (how === 'tap') document.body.click();
+  else { app.hide(true); app.hide(false); }
+  await wait(() => app.signals.slice(first).some(s => s.type === (way === 'placement' ? 'placed' : 'ended')));
+  expect(app.log('set_end')).toHaveLength(1);
+  expect(app.log('answer')).toHaveLength(answers);
+});
+
+it.each(['alive', 'closed by the system'])('leaves a question whose set was over by the time its sheet is closed (%s)', async how => {
+  let app = await begun();
+  app.at('practice');
+  app.send({ type: 'length', length: 5 });
+  await wait(() => app.parts.practice?.length === 5);
+  app.at('skill', SKILL);
+  app.send({ type: 'drill', skill: SKILL });
+  let serial = app.at('question');
+  await wait(() => app.parts.document?.serial === serial);
+  serial = app.at('sheet', SKILL);
+  await wait(() => app.parts.document?.serial === serial);
+  app.hide(true);
+  await settle();
+  if (how !== 'alive') app.close();
+  time.now += 13 * 3_600_000;
+  if (how === 'alive') app.hide(false);
+  else app = await phone(app.native, 'sheet', true, { skill: SKILL, over: true });
+  await wait(() => app.log('set_end').length === 1 && !!app.parts.document);
+  await settle();
+  const first = app.signals.length;
+  app.at('question');
+  await settle(60);
+  expect(app.signals.slice(first)).toContainEqual({ type: 'leave' });
+  app.at('practice');
+  app.send({ type: 'start' });
+  serial = app.at('question');
+  await wait(() => app.parts.document?.serial === serial);
+  expect(app.root.inert).toBe(false);
+});
+
 it.each(['skill', 'placement', 'missing'])('releases an ignored leave on the next Start (%s)', async way => {
   const app = await begun();
   app.at('practice');
@@ -300,9 +390,11 @@ it.each(['Start', 'away'])('finishes a placement left at the last answer (%s)', 
     app.tap(button);
     await wait(() => app.sets.view().phase === 'ended');
   }
+  const title = app.parts.question!.skill.title;
   app.at('practice');
   release();
   await settle();
+  expect(app.parts.question?.skill.title).toBe(title);
   app.send({ type: 'start' });
   const serial = app.at('question');
   await wait(() => app.parts.document?.serial === serial);

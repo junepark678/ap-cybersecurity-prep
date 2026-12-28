@@ -113,8 +113,9 @@ export function mountPhone(element: HTMLElement, shell: PhoneShell, open: () => 
   /** The `serial` whose sheet is all there. */
   let readFor = -1;
   let leaving: ReturnType<typeof setTimeout> | null = null;
-  /** The title belongs to the outgoing document too, until the result covers it. */
+  /** The title belongs to the page that goes too, until the next one covers it. */
   let departing: QuestionPart | null = null;
+  let departed: ReturnType<typeof setTimeout> | undefined;
   /**
    * The set that the question page shows: one of a skill's page, the quick checks of a sheet, a focus session, a set of
    * so many minutes. Null: the page is Next up's. Whatever puts a set on that page says so with `show`, and nothing
@@ -815,17 +816,24 @@ export function mountPhone(element: HTMLElement, shell: PhoneShell, open: () => 
       else element.removeEventListener(type, refuse, true);
     }
     awake();
-    if (finished && element.inert) departing = visit?.part ?? null;
+    if (from.page === 'question' || to.page === 'question') {
+      clearTimeout(departed);
+      departing = to.page === 'question' ? null : visit?.part ?? null;
+    }
     release();
     if (!element.inert) {
-      departing = null;
       if (leaving) clearTimeout(leaving);
       leaving = null;
     } else if (hasDocument(from.page)) {
       leaving = setTimeout(() => {
-        departing = null;
         leaving = null;
         if (from.page !== 'question') window.scrollTo(0, 0);
+        publish();
+      }, LEAVING_MS);
+    }
+    if (departing && from.page === 'question') {
+      departed = setTimeout(() => {
+        departing = null;
         publish();
       }, LEAVING_MS);
     }
@@ -839,6 +847,9 @@ export function mountPhone(element: HTMLElement, shell: PhoneShell, open: () => 
     if (to.page !== from.page) settings?.arrive(to.page);
     clock();
     publish();
+    // The set of the question under the sheet was over meanwhile, as after a night, and nothing took its place.
+    const known = learner();
+    if (to.page === 'question' && from.page === 'sheet' && known && ready && !starting && !questionNow(known)) signal({ type: 'leave' });
   }
 
   function act(intent: Intent) {
@@ -938,10 +949,18 @@ export function mountPhone(element: HTMLElement, shell: PhoneShell, open: () => 
     }, () => fail('open', attempt));
   }
 
+  /** The bar with "Try again" goes after some seconds, and a page whose end could not be kept stands still until it is. */
+  function keepEnd() {
+    const view = visit?.sets.view();
+    if (at.page === 'question' && view?.phase === 'ended' && view.saved === 'failed') void visit!.sets.retry();
+  }
+  // The document is inert then: a tap on it comes here.
+  document.addEventListener('click', keepEnd);
   window.phoneEngine = { receive };
   document.addEventListener('visibilitychange', () => {
     clock();
     publish();
+    if (!document.hidden) keepEnd();
     // Seen again on Practice: after half a day the set that was left is over, and Practice names what Start begins now.
     if (!document.hidden && at.page === 'practice' && ready) void prepare();
   });

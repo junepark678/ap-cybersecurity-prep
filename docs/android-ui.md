@@ -299,7 +299,9 @@ comes with a step in the document, or when the app is seen again after a
 night. What Next up prepares for Practice meanwhile does not touch them.
 An end, a departure or a placement result holds the last frame while
 Practice and the result can already show what comes next. The next `at` or
-start releases the visit even if the phone ignored the signal.
+start releases the visit even if the phone ignored the signal. The title
+of a question that is left stays for the same 450 ms. An end that could
+not be saved is tried again by a tap on the page or a return to the app.
 When the destination has no document, the outgoing page keeps its live web
 view. The engine holds its drawing and serial for 450 ms while Practice can
 already prepare the next question. A new document request ends that hold.
