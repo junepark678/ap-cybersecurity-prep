@@ -216,13 +216,17 @@ function Asked({ name, view, ending, moved, sets, nextUp, index, items, onPage, 
   useLayoutEffect(() => {
     document.documentElement.classList.toggle('Phone--pad', numbers);
     // The keys push the page as a keyboard does: the field stays in sight over them.
-    const line = field.current?.closest('.PhoneEntry'), keys = document.querySelector('.PhonePad');
+    const line = field.current?.closest('.PhoneEntry'), keys = document.querySelector<HTMLElement>('.PhonePad');
     if (numbers && line && keys) {
-      const hidden = line.getBoundingClientRect().bottom + 12 - keys.getBoundingClientRect().top;
+      // The pad is entering with a transform: its rectangle is below its final place during the slide. Measure its
+      // layout height against the viewport instead, and include the calculator rows when both tools are open.
+      const rows = calculating ? document.querySelector<HTMLElement>('.PaperCalc__rows')?.offsetHeight ?? 0 : 0;
+      const keyTop = window.innerHeight - keys.offsetHeight - rows;
+      const hidden = line.getBoundingClientRect().bottom + 12 - keyTop;
       if (hidden > 0) window.scrollBy({ top: hidden, behavior: 'instant' });
     }
     return () => document.documentElement.classList.remove('Phone--pad');
-  }, [numbers]);
+  }, [numbers, calculating]);
   function number(key: Digit) {
     const box = field.current;
     if (!box) return;

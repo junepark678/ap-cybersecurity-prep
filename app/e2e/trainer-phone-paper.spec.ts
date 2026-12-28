@@ -753,6 +753,17 @@ test('a number answer is typed on the app’s own keys, with a keyboard that is 
   expect(await own(page, 'answer')).toHaveLength(1);
 });
 
+test('the number answer stays above its keys after their entrance animation', async ({ page, appUrl }) => {
+  await drill(page, appUrl, NUMBERS);
+  const entry = page.locator('.PhoneEntry');
+  await entry.locator('input').click();
+  await expect(page.locator('.PhonePad')).toBeVisible();
+  await page.clock.runFor(250);
+  const field = (await entry.boundingBox())!;
+  const keys = (await page.locator('.PhonePad').boundingBox())!;
+  expect(field.y + field.height + 12, 'the answer field is clear of the number keys').toBeLessThanOrEqual(keys.y + 1);
+});
+
 test('the paper is there after the check, after Back and after the app was closed, and nothing of it is in the record', async ({ page, appUrl }) => {
   await inMath(page, appUrl);
   const files = () => page.evaluate(() => [...window.native!.files].map(([path, text]) => [path, text] as const));
