@@ -40,7 +40,7 @@ export interface CellProps {
   /** An arrow at the edge of the cell: where the caret wants to go next. */
   readonly onEdge?: (direction: 'up' | 'down' | 'left' | 'right') => void;
   readonly onBlur?: () => void;
-  /** Cancels the current edit, with the value that was present when the cell took focus. */
+  /** Escape in a cell of a row: the edit is dropped. Gets the value that stood there when the cell took the focus. */
   readonly onEscape?: (value: string) => void;
   readonly onFocus?: () => void;
   readonly class?: string;
@@ -82,13 +82,13 @@ export function Cell({ value, onValue, label, systemKeyboard, onTyping, onEnter,
     onKeyDown={event => {
       const input = event.currentTarget;
       if (event.altKey || event.ctrlKey || event.metaKey) return;
-      if (event.key === 'Escape') {
+      const row = input.closest<HTMLElement>('.WkRow');
+      // In a menu Escape is the menu's own, and closes it.
+      if (event.key === 'Escape' && row) {
         event.preventDefault();
         event.stopPropagation();
         if (onEscape) onEscape(started.current); else onValue(started.current);
-        const row = input.closest<HTMLElement>('.WkRow');
-        const target = row?.querySelector<HTMLElement>('.MathField input') ?? row;
-        target?.focus();
+        (row.querySelector<HTMLElement>('.MathField input') ?? row).focus();
         return;
       }
       if (event.key === 'Enter') { event.preventDefault(); onEnter?.(); return; }

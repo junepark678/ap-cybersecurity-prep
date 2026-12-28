@@ -275,6 +275,9 @@ test.describe('calculator workspace', () => {
     await from.fill('-4');
     await expect(from).toHaveValue('−4');
     await expect.poll(async () => ((await stored(page))?.viewport as { xMin: number } | null)?.xMin).toBe(-4);
+    // Escape in one of them puts the menu away.
+    await page.keyboard.press('Escape');
+    await expect(page.getByRole('dialog', { name: words.menu, exact: true })).toHaveCount(0);
   });
 
   test('gives the caret back to its row when a menu is put away, and to the button only when a key opened the menu from there', async ({ page, appUrl }) => {
