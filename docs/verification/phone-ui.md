@@ -1,14 +1,22 @@
 # Acceptance of the phone app
 
-## Page changes and icon, 29974515 (#724, #725)
+## Page changes and icon, 29974608 (#724, #725)
 
-The delivered phone build is **29974210**. I installed signed x86_64 build **29974515** from `eb565015e` over it on an Android 17 emulator. The two saved answers, the open question, the selected choice, two lines of scratch paper and two calculator rows came back. Both new APKs have the same signing certificate and permissions as before.
+Phone build **29974608** came from `480f9a892`. The desktop app came from `eb565015e`. I installed the signed x86_64 APK over **29974210** on an Android 17 emulator with gesture navigation. The saved answer, open question, selected choice, two lines of scratch paper and two calculator rows came back. Both the widget and the Next up shortcut pinned before the update still opened a question. Both new APKs matched their checksums and kept the signing certificate and permissions of 29974210.
 
-I checked the frames of all six tab changes and quick taps in light and dark. The bar stayed still and no question showed through. The first question, sheets, skills, Settings, the result and the widget also passed. Tapping where Check had been just after swiping back added no answers in ten tries. After a cancelled swipe, the arrow and a tap on another tab each worked ten times out of ten.
+**Hold the phone build.** With Next up on, I went to Skills, opened a Calculus sheet, answered its two quick checks and tapped Done. I repeated this on another sheet. Both times a third question appeared as Result slid in. Part of its graph was still visible about 0.2 seconds later, at host load 5 to 6. The second time the skill name changed 37 ms before the question did. Both sets ended and the results were correct.
 
-The Reading shortcut still showed the last question briefly. I answered a Math question, went back to Practice, went Home and tapped Reading on the icon. The old answer appeared under the Reading title. I saw the old question again after Calculus. On one of two dark cold starts, the area below the title flashed white for about a quarter of a second.
+After answering Math and again after answering Calculus, I left the app on Practice, the question, a sheet and Skills. From Home I held the app icon and tapped Reading, Math or Next up, or tapped Start on the widget. From the question I also used each route twice in a row. In all 40 recorded openings the name, menu and document appeared together. No previous answer or stray title showed through. The longest wait with only the Back arrow was 410 ms on the widget, at host load 7.35.
 
-The new icon was clear under round and square masks in light and dark, in the app list, in Recents and on the splash screen. I also checked the shortcuts and the daily reminder in the status bar and notification. This launcher offered no wallpaper-themed icons. I did not slow the engine, measure dropped frames or run the arm64 build.
+I followed a new learner to the first question and tapped Next five times. Start opened a question with nothing due. I read a sheet and answered a question in a focus session. In all six tab changes the bar stayed still and no question showed through. I swiped back and immediately tapped where Check had been. Five tries added no answers. The arrow worked immediately after each of five cancelled swipes.
+
+The selected answer survived turning the phone, changing the theme and returning from Home and Recents. I revoked a permission while the app was in the background. Android killed its process and Recents brought back the question with the same answer selected.
+
+I checked ten dark and three light cold starts frame by frame. No white flash or unrelated page appeared between the splash screen and the question. The Back arrow stood over an empty page for 648 to 978 ms in dark and 799 to 976 ms in light, at host load 5.8 to 8.8. I measured from the first frame with the arrow on plain ground to the first with the question.
+
+I alternated five fresh installs of each build at host load 5.8 to 7.9. Android reported a median first display of 182 ms on 29974210 and 197 ms on 29974608. The median time to fully drawn on the first run was 783 ms and 803 ms respectively.
+
+The earlier phone build **29974515** from `eb565015e` briefly showed the previous answer on opening Reading and flashed white on one of two dark starts. Only that build had the full review of Settings, rapid tab taps in both themes, a tab tap after a cancelled swipe, the daily reminder and the icon under round and square masks, in the app list, in Recents and on the splash screen. That launcher offered no wallpaper-themed icons. Neither review slowed the engine, counted dropped frames or ran the arm64 build.
 
 ## Calculator and scratch paper, 29974210 (#718, #721)
 
