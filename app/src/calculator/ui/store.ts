@@ -183,15 +183,26 @@ export class CalculatorStore {
    * none is taken.
    */
   insertLines(after: string, texts: readonly string[]): string | null {
-    if (texts.length > this.room) return null;
+    const items = this.sheet.items;
+    const at = items.findIndex(item => item.id === after);
+    const next = at >= 0 ? items[at + 1] : undefined;
+    const last = items[items.length - 1];
+    const reusable = next?.kind === 'row' && next === last && this.current.expressions.find(row => row.id === next.id)?.text.trim() === '' ? next : null;
+    if (texts.length - (reusable ? 1 : 0) > this.room) return null;
     let joined = this.burst?.id === after && this.now() - this.burst.at < TYPING_BURST_MS && this.past.length > 0;
-    let last: string | null = null;
-    for (const text of texts) {
-      const id = this.insert(last ?? after, text, !joined);
-      if (id === null) break;
-      [last, joined] = [id, true];
+    let lastId: string | null = null;
+    let start = 0;
+    if (reusable) {
+      const expressions = this.current.expressions.map(row => row.id === reusable.id ? { ...row, text: texts[0]! } : row);
+      this.commit({ ...this.current, expressions }, reusable.id, !joined);
+      [lastId, start, joined] = [reusable.id, 1, true];
     }
-    return last;
+    for (const text of texts.slice(start)) {
+      const id = this.insert(lastId ?? after, text, !joined);
+      if (id === null) break;
+      [lastId, joined] = [id, true];
+    }
+    return lastId;
   }
 
   /**

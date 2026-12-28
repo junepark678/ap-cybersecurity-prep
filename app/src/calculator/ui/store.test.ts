@@ -150,6 +150,22 @@ describe('the calculator store (#347, #719)', () => {
     expect(full.store.insertLines('e1', ['4'])).toBeNull();
   });
 
+  it('uses the empty row after a pasted first line when the sheet is near its limit (#720 T7)', () => {
+    const { store, advance } = setup();
+    for (let index = 0; index < LIMITS.maxRows - 4; index += 1) store.insert(null, '2');
+    const last = store.state.expressions[store.state.expressions.length - 1]!.id;
+    store.edit(last, '7*8');
+    advance(TYPING_BURST_MS);
+    const trailing = store.ensureTrailingRow();
+    expect(trailing).toBe('e30');
+    store.edit(last, '7*8+1');
+    expect(store.insertLines(last, ['40', '41', '42'])).toBe('e32');
+    expect(store.room).toBe(0);
+    expect(texts(store).slice(-4)).toEqual(['7*8+1', '40', '41', '42']);
+    store.undo();
+    expect(texts(store).slice(-2)).toEqual(['7*8', '']);
+  });
+
   it('starts a new undo step when typing moves to another row or after a checkpoint', () => {
     const { store } = setup();
     store.edit('e1', '1');
