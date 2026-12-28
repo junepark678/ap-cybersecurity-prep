@@ -430,3 +430,7 @@ done
 (cd "$out" && sha256sum --quiet -c "$proof/bank.sha256")
 uv run --offline python tests/bc_bank_manifest.py --artifacts "$out" --check "$out/bank.json"
 ```
+
+## Calculator worksheet print proof renewed (2026-12-28)
+
+Commit `ee94c7dab` changed how the calculator is used in the BC study worksheets. The A4 and Letter proofs and source digests were renewed only for the changed sheets; no question or key changed. The refreshed render checks pass with zero failures.
