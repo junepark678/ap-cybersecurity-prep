@@ -33,9 +33,10 @@ const UNEVEN = 0.38;
  */
 export class Pieces {
   /** The width of a piece: a share of the view. */
-  private step = 1;
+  private step: number;
   private readonly known = new Map<CallNode, Known>();
 
+  constructor(width = CUTS) { this.step = width / CUTS; }
   view(width: number): void { this.step = width / CUTS; }
   /** About the width of a column of pixels. */
   get column(): number { return this.step / 16; }

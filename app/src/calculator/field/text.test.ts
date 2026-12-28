@@ -8,7 +8,8 @@ import curves from '../plot/curves-corpus.json';
 import points from '../plot/points-corpus.json';
 import { print } from './print';
 import { read } from './read';
-import { box, char, chars, tokens, word, type Row } from './tree';
+import { typeChar } from './edit';
+import { box, char, chars, isBox, letterOf, tokens, word, type Row } from './tree';
 
 const again = (text: string) => print(read(text).row).text;
 
@@ -107,5 +108,32 @@ describe('a line of text and its tree', () => {
     const printed = print(row);
     expect(printed.text).toBe('1+x/(2y)');
     expect(printed.spans.get(fraction)).toEqual({ start: 2, end: 8 });
+  });
+});
+
+describe('the letter of an integral or a derivative is the one the engine takes, beside functions called x, y, r and t (#720)', () => {
+  const names = namesOf(['x(t) = t^2', 'y(t) = t^3 - 3t', 'r(t) = 1 + t', 't(s) = 2s', 'f(x) = x^2']);
+  const without = (name: string) => new Map([...names].filter(([other]) => other !== name));
+  const drawn = (row: Row, known: typeof names): string | null => row.flatMap(atom => (isBox(atom) ? [letterOf(atom, known)] : [])).find(letter => letter !== null) ?? null;
+  const taken = (text: string, known: typeof names): string => {
+    const outcome = parseRow(text, known);
+    if (!outcome.ok || outcome.row.kind !== 'expression' || outcome.row.expression.type !== 'call') throw new Error(text);
+    return outcome.row.expression.variable ?? 'x';
+  };
+  it.each([
+    ["sqrt(x'(t)^2+y'(t)^2)", 't'], ["x'(t)", 't'], ["y'(t)", 't'], ['x(t)', 't'], ["x''(t)", 't'], ["r'(t)", 't'], ['x(t)y(t)', 't'], ["f(x(t))x'(t)", 't'], ["y(t)x'(t)", 't'],
+    ["x'(s)", 's'], ["r(theta)^2/2", 'theta'], ["x'(x)", 'x'], ["f(x)", 'x'], ["f(x)x'(2)", 'x'], ['x(2)', 'x'], ['x(t)+x', 'x'], ["t'(s)", 's'], ["t'(x)", 'x'], ["x(t(s))", 's']
+  ])('%s: d%s', (inside, letter) => {
+    // `t` is a function in the last ones only: beside it, a t alone has no meaning.
+    const known = /t\(s|t'/.test(inside) ? names : without('t');
+    for (const text of [`integral(${inside}, 0, 2)`, `derivative(${inside})`]) {
+      expect(taken(text, known)).toBe(letter);
+      const pasted = read(text, known).row;
+      const typed = [...text].reduce((state, c) => typeChar(state, c, known), { row: [], anchor: { path: [], at: 0 }, head: { path: [], at: 0 } } as Parameters<typeof typeChar>[0]).row;
+      for (const row of [pasted, typed]) {
+        expect(drawn(row, known)).toBe(letter);
+        expect(taken(print(row, known).text, known)).toBe(letter);
+      }
+    }
   });
 });

@@ -204,6 +204,12 @@ function tanRadians(x: number): number {
   if (atQuarterTurn(x, 1)) throw new MathFailure('invalidDomain', 'tan is undefined');
   return Math.tan(x);
 }
+/** Whether a function is 0 at the angle that x is written for: the double nearest pi is not pi either, and its sine is 1.2e-16. */
+const ZERO_TURNS: ReadonlyMap<string, 0 | 1> = new Map([['sin', 0], ['tan', 0], ['cos', 1], ['cot', 1]]);
+export function isZeroThere(name: string, x: number): boolean {
+  const parity = ZERO_TURNS.get(name);
+  return parity !== undefined && atQuarterTurn(x, parity);
+}
 
 /** Whether x is a whole number of quarter turns, an odd one (`parity` 1) or an even one (0), as near as a double can be. */
 function atQuarterTurn(x: number, parity: 0 | 1): boolean {

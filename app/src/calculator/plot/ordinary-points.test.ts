@@ -21,26 +21,26 @@ function ordinaryPoints(text: string, columns: number, viewport = view): Records
 }
 
 describe('ordinary graph points compared with 123290d4', () => {
-  // Ordinary rows are frozen at 123290d4. The expanded cubic is the #483 regression and records the new brackets.
+  // Ordinary rows are frozen at 123290d4. A zero that rounding hides in a band too narrow to see is still a dot, known to that
+  // band (#720). The expanded cubic is the #483 regression and records the brackets.
   it.each(baseline.rows)('compares roots and notes of $text', ({ text, results }) => {
     const rowView = text === '(x^3-3*x^2+3*x-1)/2' ? { ...view, xMin: 0.99, xMax: 1.01 } : view;
     for (const [index, columns] of baseline.widths.entries()) {
       const actual = ordinaryPoints(text, columns, rowView);
       const expected = results[index]! as Records;
-      const bands = actual.notes.filter(note => note.kind === 'rootBand');
       const context = `${columns} columns`;
-      if (!bands.length || text === '(x^3-3*x^2+3*x-1)/2') {
-        expect(actual, context).toEqual(expected);
-        continue;
+      expect(actual.notes, context).toEqual(expected.notes);
+      // At one width the steep corner on the x axis was missed then; both zeros are found now.
+      if (text === '1000*abs(x^2-2)' && !expected.roots.length) { expect(actual.roots.map(root => root.xText), context).toEqual(['-1.414214', '1.414214']); continue; }
+      const narrow = (rowView.xMax - rowView.xMin) / columns / 1024;
+      expect(actual.roots.map(({ kinds, touch }) => ({ kinds, touch })), context).toEqual(expected.roots.map(({ kinds, touch }) => ({ kinds, touch })));
+      for (const [at, root] of actual.roots.entries()) {
+        const before = expected.roots[at]!;
+        if (root.xError === before.xError) { expect(root, context).toEqual(before); continue; }
+        expect(root.xError, context).toBeGreaterThan(before.xError);
+        expect(root.xError, context).toBeLessThanOrEqual(narrow);
+        expect(Math.abs(root.x - before.x), context).toBeLessThanOrEqual(root.xError);
       }
-      // Ruling 3 permits a changed record when the legacy interval cannot contain the bracket.
-      const replaced = expected.roots.filter(root => bands.some(band => band.from <= root.x + root.xError && band.to >= root.x - root.xError &&
-        (band.from < root.x - root.xError || band.to > root.x + root.xError)));
-      if (text === '1000*abs(x^2-2)') {
-        expect(bands.every(band => [-Math.SQRT2, Math.SQRT2].some(x => band.from <= x && band.to >= x)), context).toBe(true);
-      } else expect(replaced.length, context).toBeGreaterThan(0);
-      expect(actual.roots, context).toEqual(expected.roots.filter(root => !replaced.includes(root)));
-      expect(actual.notes.filter(note => note.kind !== 'rootBand'), context).toEqual(expected.notes);
     }
   });
 });

@@ -150,8 +150,8 @@ describe('R3: derivatives of ordinary functions and of large offsets', () => {
     expectValueOrCode('derivative(1e10+x,1)', 1, 1e-8, 'notConverged');
     // The two sides of a cusp differ by 2, however large the offset that hides it from a tiny step.
     expectCode('derivative(1e9+abs(x),0)', 'notConverged');
-    // The offset is so large that no step gives the derivative: say so rather than return 0.
-    expectCode('derivative(1e15+sin(x),1)', 'notConverged');
+    // The offset is so large that no step gives the derivative; the rules for slopes do not see it (K12).
+    expectValueOrCode('derivative(1e15+sin(x),1)', Math.cos(1), 1e-8, 'notConverged');
   });
   it('shows a derivative that is zero up to its own error as exactly 0', () => {
     expect(valueOf(evaluateExpression('derivative(sin(x),pi/2)'))).toBe(0);
@@ -254,8 +254,8 @@ describe('R8: failures other than an undefined sample keep their own code', () =
   it('keeps illConditioned from the trigonometric argument bound', () => {
     expectCode('integral(sin(1e9*x),0,1)', 'illConditioned');
   });
-  it('keeps notConverged from a nested derivative', () => {
-    expectCode('integral(derivative(abs(x),x),-1,1)', 'notConverged');
+  it('keeps notConverged from a nested integral', () => {
+    expectCode('integral(integral(1/(x*t),0,1,t),1,2)', 'notConverged');
   });
   it('evaluates a nested derivative that does converge', () => {
     expect(valueOf(evaluateExpression('integral(derivative(exp(x),x),0,1)'))).toBeCloseTo(Math.E - 1, 6);

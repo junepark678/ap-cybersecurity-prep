@@ -89,7 +89,9 @@ function fromOrdinal(position: bigint): number {
 const DERIVATIVE_TOLERANCE = 1e-8;
 /** The same for a curve that is drawn. */
 const DRAWN_TOLERANCE = 1e-7;
-/** What is still good enough for it, once closer steps no longer make it better: the samples have a noise of their own. */
+/** For a slope that an integral asks for: an error that is this part of the steepest slope near by is as good. */
+const INSIDE_TOLERANCE = 1e-10;
+/** What is still good enough for a curve, once closer steps no longer make it better: the samples have a noise of their own. */
 const DRAWN_ENOUGH = 1e-4;
 /** Each one-sided estimate must itself converge, and agree with the central one, to this fraction of the local slope scale. */
 const SIDE_TOLERANCE = 1e-6;
@@ -116,12 +118,14 @@ interface Row { readonly central: number[]; readonly right: number[]; readonly l
  * estimates converge on their own and agree with it. Two adjacent rows must agree, so a cusp, a corner or a jump
  * (whose side slopes differ, or diverge) fails with `notConverged`, as does rounding that hides the derivative.
  *
- * `drawn`, for a curve alone (#720), is about the width of a column: the ladder begins there, and the tolerance is also met by
- * an error that is as small a part of the steepest slope it has seen. Beside a zero of the derivative its own size says
- * nothing, and the curve would have a hole there. The derivative of a derivative or of an integral has samples that are only
- * nearly right: there the best estimate is taken when the next is no better.
+ * `part` is there for a slope that is a part of something larger (#720), an integral or a curve: the tolerance is also met by
+ * an error that is a small part of the `steepest` slope known or seen. Beside a zero of the derivative its own size says nothing,
+ * and the integral would have no value, the curve a hole. For a curve `column` is about the width of one: the ladder begins
+ * there. The derivative of a derivative or of an integral has samples that are only nearly right: there the best estimate
+ * is taken when the next is no better.
  */
-export function* derivative(fn: Sample, x: number, span: Span, drawn?: number): Generator<void, number> {
+export function* derivative(fn: Sample, x: number, span: Span, part?: { readonly column: number | undefined; readonly steepest: number }): Generator<void, number> {
+  const drawn = part?.column;
   const center = yield* fn(x);
   const whole = 2 ** exponentOf(Math.max(1, Math.abs(x)));
   const base = drawn === undefined ? whole : Math.min(whole, Math.max(32 * drawn, whole / 64));
@@ -159,10 +163,11 @@ export function* derivative(fn: Sample, x: number, span: Span, drawn?: number): 
   let candidate: { readonly value: number; readonly zero: boolean } | null = null;
   let anyRow = false;
   let sidesDisagree = false;
-  let steepest = 0;
+  let steepest = part?.steepest ?? 0;
   /** For a curve: the last estimate that is good enough, and whether one before it agreed. */
   let enough: { readonly value: number; readonly error: number; readonly sure: boolean } | null = null;
-  const tolerance = drawn !== undefined ? DRAWN_TOLERANCE : DERIVATIVE_TOLERANCE;
+  const tolerance = (value: number): number =>
+    (drawn !== undefined ? DRAWN_TOLERANCE * Math.max(Math.abs(value), steepest) : Math.max(DERIVATIVE_TOLERANCE * Math.abs(value), INSIDE_TOLERANCE * steepest));
 
   for (let index = 0; index < LADDER_ROWS; index += 1) {
     const step = base * 2 ** -(FIRST_SHIFT + index);
@@ -192,7 +197,7 @@ export function* derivative(fn: Sample, x: number, span: Span, drawn?: number): 
       right: [(rightScaled - center0) / stepRight],
       left: [(center0 - leftScaled) / stepLeft]
     };
-    if (drawn !== undefined && run === 0) steepest = Math.max(steepest, Math.abs(row.right[0]!), Math.abs(row.left[0]!));
+    if (part && run === 0) steepest = Math.max(steepest, Math.abs(row.right[0]!), Math.abs(row.left[0]!));
     for (let order = 1; order <= Math.min(run, WINDOW - 1); order += 1) {
       const centralRatio = 4 ** order - 1;
       const sideRatio = 2 ** order - 1;
@@ -236,7 +241,7 @@ export function* derivative(fn: Sample, x: number, span: Span, drawn?: number): 
     const spread = (table: 'central' | 'right' | 'left'): number =>
       Math.max(Math.abs(row[table][order]! - row[table][order - 1]!), Math.abs(row[table][order]! - prior![table][order - 1]!));
     const value = row.central[order]!;
-    const size = drawn !== undefined ? Math.max(Math.abs(value), steepest) : Math.abs(value);
+    const size = Math.max(Math.abs(value), steepest);
     const centralError = spread('central') + noise;
     const rightValue = row.right[order]!;
     const leftValue = row.left[order]!;
@@ -259,9 +264,9 @@ export function* derivative(fn: Sample, x: number, span: Span, drawn?: number): 
     if (rightResolved && leftResolved && sidesAgree) {
       // A zero is certified only from ordinates that have their full precision: below ~1e-308 they have not.
       if (Math.abs(value) <= centralError && centralError <= ZERO_ERROR * scale) current = subnormalRun ? null : { value: 0, zero: true };
-      else if (centralError <= tolerance * size) current = { value, zero: false };
+      else if (centralError <= tolerance(value)) current = { value, zero: false };
     }
-    if (current && candidate && (agree(candidate, current) || (drawn !== undefined && Math.abs(current.value - candidate.value) <= tolerance * size))) {
+    if (current && candidate && (agree(candidate, current) || (part && Math.abs(current.value - candidate.value) <= tolerance(value)))) {
       if (current.zero) return 0;
       const result = scalb(current.value, -scaleExponent);
       // The extrapolation is finite in the scaled units; converting back can still overflow.
@@ -469,32 +474,63 @@ export function* integrate(fn: Sample, a: number, b: number, span: Span): Genera
 /** The two ways agree in every digit that is shown, and one more. */
 const SAME_INTEGRAL = 1e-11;
 
+/** What is left of an integrand where numbers end, as a part of the integral, is this small: beyond, it counts as 0. */
+const LEFT_OVER = 1e-20;
+/** As far from the finite bound as this, differences are lost to rounding. */
+const BESIDE = 1e-12;
+
 /**
  * The integral of `fn` with one bound or both at ∞ (#720): from the finite one on, with x = a + ((1 - t) / t)^p for t from 0 to 1,
  * once with p = 1 and once with p = 3. What the first way does not see of a tail or a peak the second sees elsewhere, so a
  * value is given only where both have one and it is the same. A tail that goes down as slowly as 1/x never has one.
+ * `e^x` in `x / e^x` is too large far out, and `cos(x)` has no digits: such an integrand is 0 from there on if it is next to
+ * nothing before.
  */
 export function* integrateToInfinity(fn: Sample, a: number, b: number, span: Span): Generator<void, number> {
   if (a === b) throw notConverged(span, 'no interval');
   if (a > b) return -(yield* integrateToInfinity(fn, b, a, span));
   if (!Number.isFinite(a) && !Number.isFinite(b)) return (yield* integrateToInfinity(fn, a, 0, span)) + (yield* integrateToInfinity(fn, 0, b, span));
   const [from, side] = Number.isFinite(a) ? [a, 1] : [b, -1];
+  let reach = Infinity;
+  let left = 0;
+  /** The integrand `far` from the finite bound, or null where numbers have ended. */
+  const height = function* (far: number): Generator<void, number | null> {
+    try {
+      return yield* fn(from + side * far);
+    } catch (error) {
+      if (error instanceof CalcFailure && (error.code === 'overflow' || error.code === 'illConditioned')) return null;
+      // `e^x - 1` is 0 right beside 0. One place there weighs nothing: whether the integrand has an end, those around it say.
+      if (error instanceof CalcFailure && error.code === 'divisionByZero' && far < BESIDE) return 0;
+      throw error;
+    }
+  };
+  /** Finds how far the integrand goes, once it has no value at `far`: to within a hundredth. */
+  const findReach = function* (far: number): Generator<void> {
+    let [near, step] = [far / 2, far / 4];
+    while (near > 1e-3 && (yield* height(near)) === null) [near, step] = [near / 2, near / 4];
+    for (; step > near / 100; step /= 2) if ((yield* height(near + step)) !== null) near += step;
+    reach = near;
+    for (const part of [1, 0.99, 0.97]) left = Math.max(left, Math.abs((yield* height(near * part)) ?? Infinity) * near);
+  };
   const along = (p: number): Sample => function* (t) {
     const s = (1 - t) / t;
-    let value = NaN;
-    try {
-      value = (yield* fn(from + side * s ** p)) * p * s ** (p - 1) / t / t;
-    } catch (error) {
-      // `e^x` in `x / e^x` is too large far out: the function is not undefined there, only out of reach.
-      if (!(error instanceof CalcFailure && error.code === 'overflow')) throw error;
+    const far = s ** p;
+    if (far > reach) return 0;
+    const value = yield* height(far);
+    if (value !== null) {
+      const weighed = value * p * s ** (p - 1) / t / t;
+      if (Number.isFinite(weighed)) return weighed;
+    } else if (reach === Infinity) {
+      yield* findReach(far);
+      return 0;
     }
-    if (!Number.isFinite(value)) throw notConverged(span, 'too far out');
-    return value;
+    throw notConverged(span, 'too far out');
   };
   const first = yield* integrate(along(1), 0, 1, span);
   const second = yield* integrate(along(3), 0, 1, span);
   // Nothing at all is what a peak far out looks like to both.
   if (!(Math.abs(first - second) <= SAME_INTEGRAL * Math.abs(first)) || first === 0) throw notConverged(span, 'two ways differ');
+  if (!(left <= LEFT_OVER * Math.abs(first))) throw notConverged(span, 'too far out');
   return first;
 }
 

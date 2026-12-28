@@ -893,6 +893,26 @@ test.describe('calculator workspace', () => {
     await expect.poll(() => texts(page)).toEqual(['y=x^2', 'a=3', '2*a', '7*8+1', '']);
   });
 
+  test('shows a long value in the table of a function whole, beside its x', async ({ page, appUrl, shot }) => {
+    for (const [look, width] of [['exam', 1440], ['exam', 960], ['phone', 360]] as const) {
+      await open(page, appUrl, { query: `&look=${look}`, width, height: 640, seed: seedOf(['y=-e^(-10x^2)']) });
+      await box(page, 1).focus();
+      // The table that was opened at the first size is still there at the next.
+      if (width === 1440) {
+        await part(line(page, 1), 'menu').click();
+        await page.getByRole('menuitemradio', { name: words.table, exact: true }).click();
+      }
+      const last = line(page, 1).locator('.WkValues__y').nth(4);
+      await expect(last).toContainText('−4.248354255×10');
+      const over = await line(page, 1).locator('.WkValues').evaluate(table => [...table.querySelectorAll<HTMLElement>('.WkValues__y')]
+        .filter(cell => cell.firstElementChild && cell.firstElementChild.getBoundingClientRect().left < cell.getBoundingClientRect().left).length);
+      expect(over, `${look} ${width}`).toBe(0);
+      const cells = await line(page, 1).locator('.WkValues__x').evaluateAll(list => list.map(cell => cell.getBoundingClientRect().width));
+      expect(Math.min(...cells), `${look} ${width}`).toBeGreaterThan(40);
+      await shot(`values-${look}-${width}`, 'viewport');
+    }
+  });
+
   test('has keys for the mean, the median, the deviations, percent and the prime (#720)', async ({ page, appUrl, shot }) => {
     await open(page, appUrl, { query: '&look=exam', seed: seedOf(['f(x)=x^3', '']) });
     await part(page.locator('.WkBar'), 'keypad').click();

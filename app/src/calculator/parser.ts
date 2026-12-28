@@ -386,10 +386,12 @@ class RowParser {
     const call = this.parseCall(name, depth) as CallNode;
     if (call.args.length !== 1) return call;
     const { span, nameSpan } = call;
-    const x = (): Node => this.make({ type: 'name', name: 'x', span });
-    let body: Node = this.make<CallNode>({ ...call, args: [x()] });
+    // `x'(2)` of `x(t) = t^2`: with the letter x it would no longer be a function inside.
+    const variable = name.text === 'x' ? 't' : 'x';
+    const letter = (): Node => this.make({ type: 'name', name: variable, span });
+    let body: Node = this.make<CallNode>({ ...call, args: [letter()] });
     for (; primes > 0; primes -= 1) {
-      body = this.make<CallNode>({ type: 'call', name: 'derivative', nameSpan, args: [body, primes > 1 ? x() : call.args[0]!], span });
+      body = this.make<CallNode>({ type: 'call', name: 'derivative', nameSpan, args: [body, primes > 1 ? letter() : call.args[0]!], span, ...(variable === 'x' ? {} : { variable }) });
     }
     return body;
   }

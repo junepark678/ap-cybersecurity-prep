@@ -1,11 +1,15 @@
-import { boundBy, endless, mentionsName, type BinaryNode, type CallNode, type Comparison, type ComparisonOp, type NameNode, type Node, type NumberNode, type PiecewiseNode } from './ast';
-import { derivative, integrate, integrateToInfinity, isUndefinedSample, type Sample } from './calculus';
+import { boundBy, chainHolds, endless, literalRatio, mentionsName, type BinaryNode, type CallNode, type NameNode, type Node, type PiecewiseNode } from './ast';
+import { derivative, integrate, integrateToInfinity, type Sample } from './calculus';
 import { CalcFailure, MathFailure } from './errors';
-import { BUILTINS, CONSTANTS, factorial, power, reduce, type Rational } from './functions';
+import { BUILTINS, CONSTANTS, factorial, isZeroThere, power } from './functions';
+import { SMALLEST } from './jets';
 import { LIMITS } from './limits';
-import type { Pieces } from './pieces';
+import { Pieces } from './pieces';
 import type { AnalyzedRow } from './row-model';
+import { slopeOf, type Host, type Scope } from './slope';
 import type { Angle, Failure, RowResult, Span } from './types';
+
+export { literalRatio };
 
 /**
  * What a defined name stands for, derived from the row that defines it. A function keeps its syntax tree so
@@ -19,8 +23,12 @@ export type Binding =
 /** Steps left in one evaluation job. Shared by every row the job computes, function calls included. */
 export interface Budget { remaining: number }
 
-/** How many derivatives and integrals are being evaluated at once in this job (`LIMITS.maxCalculusDepth`). */
-export interface Nesting { depth: number }
+export interface Nesting {
+  /** How many derivatives and integrals are being evaluated at once in this job (`LIMITS.maxCalculusDepth`). */
+  depth: number;
+  /** For the integral being evaluated: the steepest slope each derivative in it has had so far, and how far the integrals under them are known. */
+  inside?: { readonly steepest: Map<CallNode, number>; readonly pieces: Pieces };
+}
 
 export interface EvalContext {
   readonly angle: Angle;
@@ -28,17 +36,11 @@ export interface EvalContext {
   readonly nesting: Nesting;
   /** The binding of a row-defined name, or undefined when no single row defines it. */
   readonly bindingFor: (name: string) => Binding | undefined;
+  /** For the number of a row: `sin(pi)` is 0. The points of a curve are searched on what the function gives. */
+  readonly shown?: true;
   /** For the drawing of a curve: the integrals known so far, and the name whose value `bindingFor` changes from place to place. */
   readonly drawing?: { readonly pieces: Pieces; readonly moving: string | null };
 }
-
-/**
- * The names a body can see besides rows and constants, innermost first: the parameter of the user function
- * being evaluated, and the letter of a derivative or an integral. A calculus operator adds its letter in front of the
- * scope around it, so that the function's own parameter stays visible inside.
- */
-type Scope = Frame | null;
-interface Frame { readonly name: string; readonly value: number; readonly parent: Scope }
 
 /** A computed row: its result plus, for a row that defines a name, what that name now stands for. */
 export interface ComputedRow { readonly result: RowResult; readonly binding: Binding | null }
@@ -265,7 +267,8 @@ function* apply(node: Node, scope: Scope, tasks: Task[], values: number[], ctx: 
       const args = values.splice(values.length - node.args.length);
       const builtin = BUILTINS.get(node.name);
       if (builtin) {
-        values.push(guarded(node.span, () => builtin.apply(args, ctx.angle), node.args));
+        const value = guarded(node.span, () => builtin.apply(args, ctx.angle), node.args);
+        values.push(ctx.shown && ctx.angle === 'radians' && isZeroThere(node.name, args[0]!) ? 0 : value);
         return;
       }
       const binding = ctx.bindingFor(node.name);
@@ -282,22 +285,6 @@ function* apply(node: Node, scope: Scope, tasks: Task[], values: number[], ctx: 
 const endlessBound = (node: CallNode, index: number): number => (node.name === 'integral' && index > 0 ? endless(node.args[index]!) : 0);
 const isCalculus = (node: CallNode): boolean => node.name === 'derivative' || node.name === 'integral';
 const isSum = (node: CallNode): boolean => node.name === 'sum';
-
-/** Whether `a op b` holds. `=` is exact equality of the two doubles. */
-export function compares(op: ComparisonOp, a: number, b: number): boolean {
-  switch (op) {
-    case '<': return a < b;
-    case '<=': return a <= b;
-    case '>': return a > b;
-    case '>=': return a >= b;
-    case '=': return a === b;
-  }
-}
-
-/** Whether every comparison of a chain holds, given the values of its operands in order (`1 < x <= 3` holds when both do). */
-export function chainHolds(condition: Comparison, values: readonly number[]): boolean {
-  return condition.ops.every((op, index) => compares(op, values[index]!, values[index + 1]!));
-}
 
 /** The first piece to try, or the next after one whose condition did not hold; no piece left means the function has no value here. */
 function startPiece(node: PiecewiseNode, index: number, scope: Scope, tasks: Task[]): void {
@@ -373,76 +360,117 @@ function* calculus(node: CallNode, operands: readonly number[], scope: Scope, ct
   nest(node, ctx);
   try {
     const sample: Sample = x => evaluateNode(node.args[0]!, { name: boundBy(node)!, value: x, parent: scope }, ctx);
-    if (node.name === 'derivative') {
-      const slope = ctx.drawing ? yield* slopeOfIntegral(node, operands[0]!, scope, ctx, ctx.drawing.pieces.column) : null;
-      return slope ?? (yield* derivative(sample, operands[0]!, node.span, ctx.drawing?.pieces.column));
-    }
+    if (node.name === 'derivative') return yield* slope(node, operands[0]!, sample, scope, ctx);
+    const around = ctx.nesting.inside;
     const [lower, upper] = operands as [number, number];
-    if (!Number.isFinite(lower) || !Number.isFinite(upper)) return yield* integrateToInfinity(sample, lower, upper, node.span);
-    if (ctx.drawing && !changes(node, scope, ctx.drawing.moving)) {
-      return yield* ctx.drawing.pieces.integral(node, lower, upper, { sample, whole: (from, to) => integrate(sample, from, to, node.span) });
+    ctx.nesting.inside = { steepest: new Map(), pieces: new Pieces(Math.abs(upper - lower)) };
+    try {
+      if (!Number.isFinite(lower) || !Number.isFinite(upper)) return yield* integrateToInfinity(sample, lower, upper, node.span);
+      if (ctx.drawing && !changes(node, scope, ctx.drawing.moving)) {
+        return yield* ctx.drawing.pieces.integral(node, lower, upper, { sample, whole: (from, to) => integrate(sample, from, to, node.span) });
+      }
+      return yield* inParts(sample, lower, upper, node.span, MOST_CORNERS);
+    } finally {
+      ctx.nesting.inside = around;
     }
-    return yield* integrate(sample, lower, upper, node.span);
   } finally {
     ctx.nesting.depth -= 1;
   }
 }
 
-/**
- * For a curve (#720): the slope at `at` of an integral whose bounds move, as in `f'(x)` with `f(x) = integral(g(t), 0, x)`, is the
- * integrand at each bound times the slope of the bound, when the integral has a value and the integrand is level close by.
- * Null for everything else, which is measured as any slope is; a value that is shown always is.
- */
-function* slopeOfIntegral(node: CallNode, at: number, scope: Scope, ctx: EvalContext, column: number): Generator<void, number | null> {
-  let body = node.args[0]!;
-  let letter = boundBy(node)!;
-  let around = scope;
-  const isLetter = (bound: Node | undefined): boolean => bound?.type === 'name' && bound.name === letter;
-  while (body.type === 'call' && body.args.length === 1 && isLetter(body.args[0])) {
-    const binding = BUILTINS.has(body.name) ? null : ctx.bindingFor(body.name);
-    if (binding?.kind !== 'function') return null;
-    ({ body, parameter: letter } = binding);
-    around = null;
-  }
-  if (body.type !== 'call' || body.name !== 'integral' || body.args.length !== 3) return null;
-  const [integrand, lower, upper] = body.args as [Node, Node, Node];
-  const inside = boundBy(body)!;
-  if (inside !== letter && mentionsName(integrand, letter)) return null;
-  const inScope = (value: number): Scope => ({ name: letter, value, parent: around });
-  try {
-    yield* evaluateNode(body, inScope(at), ctx);
-    let slope = 0;
-    for (const bound of [lower, upper]) {
-      if (!mentionsName(bound, letter)) continue;
-      const place = yield* evaluateNode(bound, inScope(at), ctx);
-      const speed = isLetter(bound) ? 1 : yield* derivative(x => evaluateNode(bound, inScope(x), ctx), at, node.span, column);
-      const height = yield* levelAt(x => evaluateNode(integrand, { name: inside, value: x, parent: inScope(at) }, ctx), place, column);
-      if (height === null) return null;
-      slope += bound === upper ? height * speed : -height * speed;
+/** Corners that one integral can go over, one after the other. */
+const MOST_CORNERS = 4;
+
+/** An integral over a function that may have no value at a few places, as a slope has none at a corner: each is made a bound, which is never asked. */
+function* inParts(fn: Sample, from: number, to: number, span: Span, corners: number): Generator<void, number> {
+  let corner = NaN;
+  const sample: Sample = function* (x) {
+    try {
+      return yield* fn(x);
+    } catch (error) {
+      if (error instanceof CalcFailure && error.code === 'notConverged') corner = x;
+      throw error;
     }
-    return slope;
+  };
+  try {
+    return yield* integrate(sample, from, to, span);
   } catch (error) {
-    if (error instanceof CalcFailure && error.code !== 'budgetExceeded') return null;
-    throw error;
+    if (Number.isNaN(corner) || !corners || !(error instanceof CalcFailure && error.code === 'notConverged')) throw error;
   }
+  return (yield* inParts(fn, from, corner, span, corners - 1)) + (yield* inParts(fn, corner, to, span, corners - 1));
 }
 
-/** The value at `at` of a function that is level right beside it, or null where it steps or is too steep to tell. */
-function* levelAt(sample: Sample, at: number, column: number): Generator<void, number | null> {
-  const near = Math.max(column * 2 ** -30, Math.abs(at) * 2 ** -44);
-  const value = yield* sample(at);
-  const step = Math.max(Math.abs((yield* sample(at - near)) - value), Math.abs((yield* sample(at + near)) - value));
-  let size = Math.abs(value);
-  // A column away only says how large the values are hereabouts, where there is one.
-  for (const x of [at - column, at + column]) {
-    try {
-      size = Math.max(size, Math.abs(yield* sample(x)));
-    } catch (error) {
-      if (!isUndefinedSample(error)) throw error;
-    }
+/** A slope is shown as it is when its error is this part of it: every digit on the screen is right. */
+const SURE = 1e-11;
+/** Below that only the digits that are known are shown, once a measured slope would be no better, */
+const AS_MEASURED = 1e-8;
+/** or once there is none, as `f'(1.000001)` beside a zero of the slope: two digits at least. */
+const TWO_DIGITS = 1e-2;
+/** Nothing larger than this is taken for 0, and nothing that is only too small for its digits. */
+const NOTHING = 1e-10;
+/** For an integral and for a curve an error counts beside the slope elsewhere and the size of the function: near a zero of the slope its own says nothing. */
+const INSIDE = 1e-12;
+const DRAWN = 1e-7;
+
+/**
+ * The slope of the expression at `at` (#720): by the rules for slopes (slope.ts) where they can say, with the error they give,
+ * and measured (`derivative`) elsewhere: at a corner, at an edge, and where too much cancels.
+ */
+function* slope(node: CallNode, at: number, sample: Sample, scope: Scope, ctx: EvalContext): Generator<void, number> {
+  const found = yield* slopeOf(node, at, scope, hostOf(ctx));
+  const { v, e } = found?.slope ?? { v: 0, e: Infinity };
+  const size = Math.abs(v);
+  if (ctx.drawing || ctx.nesting.depth > 1) {
+    const column = ctx.drawing?.pieces.column;
+    const known = ctx.nesting.inside?.steepest;
+    const steepest = Math.max(known?.get(node) ?? 0, found ? Math.abs(found.height.v) / Math.max(1, Math.abs(at)) : 0);
+    if (!known?.has(node)) known?.set(node, 0);
+    const enough = e <= Math.max(SURE * size, (ctx.drawing ? DRAWN : INSIDE) * steepest);
+    // Rounding alone would keep an integral of nothing from ending.
+    const value = enough ? (size <= e ? 0 : v) : yield* derivative(sample, at, node.span, { column, steepest });
+    known?.set(node, Math.max(known.get(node)!, Math.abs(value)));
+    return value;
   }
-  return step <= 1e-4 * size ? value : null;
+  if (e <= AS_MEASURED * size) return knownDigits(v, e);
+  if (size <= e && e <= NOTHING && (e === 0 || e > 1e9 * SMALLEST)) return 0;
+  const known = e <= TWO_DIGITS * size;
+  try {
+    const measured = yield* derivative(sample, at, node.span);
+    if (measured !== 0 || !known) return measured;
+  } catch (error) {
+    if (!known || !(error instanceof CalcFailure && error.code === 'notConverged')) throw error;
+  }
+  return knownDigits(v, e);
 }
+
+/** `value` without the digits that an error of `error` leaves open. */
+function knownDigits(value: number, error: number): number {
+  if (error <= SURE * Math.abs(value)) return value;
+  return Number(value.toPrecision(Math.max(1, Math.floor(Math.log10(Math.abs(value) / error / 5)))));
+}
+
+const hostOf = (ctx: EvalContext): Host => ({
+  angle: ctx.angle,
+  spend: node => { spend(ctx, node.span); },
+  nested: function* (node, inside) {
+    nest(node, ctx);
+    try {
+      return yield* inside;
+    } finally {
+      ctx.nesting.depth -= 1;
+    }
+  },
+  value: (node, scope, aside) => {
+    const pieces = ctx.nesting.inside?.pieces;
+    return evaluateNode(node, scope, aside && pieces && !ctx.drawing ? { ...ctx, drawing: { pieces, moving: null } } : ctx);
+  },
+  row: node => lookup(node, null, ctx),
+  body: call => {
+    const binding = ctx.bindingFor(call.name);
+    if (binding?.kind !== 'function') throw new CalcFailure('unknownName', call.nameSpan, `Unknown function '${call.name}'.`);
+    return binding;
+  }
+});
 
 /** Whether the integrand uses a name around it whose value changes while a curve is drawn, so that no piece can be kept. */
 function changes(node: CallNode, scope: Scope, moving: string | null): boolean {
@@ -496,30 +524,4 @@ function finite(value: number, span: Span): number {
   if (Number.isNaN(value)) throw new CalcFailure('invalidDomain', span, 'not a number');
   if (!Number.isFinite(value)) throw new CalcFailure('overflow', span, 'too large');
   return value;
-}
-
-/**
- * An exponent written as a ratio of integer literals, such as `1/3`, `-2/5` or `-(1/3)`, with any number of
- * unary signs in front; null for anything else (a computed exponent has no exact ratio).
- */
-export function literalRatio(node: Node, exact?: (node: NumberNode) => boolean): Rational | null {
-  if (node.type === 'unary') {
-    const inner = literalRatio(node.operand, exact);
-    return inner && node.op === '-' ? { numerator: -inner.numerator, denominator: inner.denominator } : inner;
-  }
-  const whole = literalInteger(node, exact);
-  if (whole !== null) return { numerator: whole, denominator: 1 };
-  if (node.type !== 'binary' || node.op !== '/') return null;
-  const numerator = literalInteger(node.left, exact);
-  const denominator = literalInteger(node.right, exact);
-  return numerator === null || denominator === null || denominator === 0 ? null : reduce(numerator, denominator);
-}
-
-function literalInteger(node: Node, exact?: (node: NumberNode) => boolean): number | null {
-  if (node.type === 'number') return Number.isInteger(node.value) && (exact?.(node) ?? true) ? node.value : null;
-  if (node.type === 'unary' && node.operand.type === 'number') {
-    const operand = literalInteger(node.operand, exact);
-    return operand === null || node.op === '+' ? operand : -operand;
-  }
-  return null;
 }

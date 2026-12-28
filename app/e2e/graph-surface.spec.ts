@@ -25,7 +25,7 @@ const live = (page: Page) => page.locator('.GraphSurface__live');
 const home = (page: Page) => page.locator('.GraphSurface__home');
 const state = (page: Page) => page.locator('#lab-state');
 /** The graph is at rest and all its rows are sampled for the view it shows. */
-const settled = (page: Page) => expect(canvas(page)).toHaveAttribute('data-render', 'done', { timeout: 15_000 });
+const settled = (page: Page, timeout = 15_000) => expect(canvas(page)).toHaveAttribute('data-render', 'done', { timeout });
 
 async function openLab(page: Page, appUrl: string, query = 'preset=start&size=720x420'): Promise<void> {
   const errors: string[] = [];
@@ -1191,7 +1191,7 @@ test.describe('the second look (#720)', () => {
     const rows = ['f(x)=x^3-3x', 'derivative(f(x), x)', "y=f'(x)", "y=f''(x)"];
     await openLab(page, appUrl, lab(rows, '&chosen=4&size=720x420'));
     await expect(canvas(page)).toHaveAttribute('data-notes', '');
-    await says(page, 0, 0, "Root of y=f''(x): (0, 0)");
+    await says(page, 0, 0, "Intersection of f(x) and y=f''(x): (0, 0)");
     await shot('n3-cubic-second', page.locator('.GraphSurface'));
     await openLab(page, appUrl, lab(rows, '&chosen=3&size=720x420'));
     await expect(canvas(page)).toHaveAttribute('data-notes', '');
@@ -1246,7 +1246,7 @@ test.describe('the second look (#720)', () => {
 
   test('T4: the pole reads (0, 0), and a long label stays inside a small graph', async ({ page, appUrl, shot }) => {
     await openLab(page, appUrl, lab(['r=3sin(theta)'], '&chosen=1&size=720x420'));
-    await says(page, 0.02, 0, 'r=3sin(theta): θ = 6.2832 (0, 0)');
+    await says(page, 0.02, 0, 'Pole of r=3sin(theta): θ = 0, 3.1416 (0, 0)');
     await shot('t4-pole', page.locator('.GraphSurface'));
     // A path far from the origin, in a graph 200 pixels wide: its label is wider than the graph on one line.
     await openLab(page, appUrl, lab(['(-1234567.891-t, -2345678.912-t)'], '&chosen=1&size=200x180&view=-1234575,-1234565,-2345686,-2345677'));
@@ -1256,6 +1256,8 @@ test.describe('the second look (#720)', () => {
     const text = (await live(page).textContent())!;
     // Three decimals and no more on a number of seven digits.
     expect(text).toMatch(/\(−12345\d\d\.\d{3}, −23456\d\d\.\d{3}\)$/);
+    // The label is on the picture a frame after it is said.
+    await expect(canvas(page)).toHaveAttribute('data-labels', /\d/);
     const [left, top, width, height] = (await canvas(page).getAttribute('data-labels'))!.split(' ').map(Number);
     expect(left).toBeGreaterThanOrEqual(0);
     expect(top).toBeGreaterThanOrEqual(0);
@@ -1283,5 +1285,94 @@ test.describe('the second look (#720)', () => {
     await openLab(page, appUrl, lab(['x^2+y^2=25'], '&chosen=1&size=720x420'));
     await says(page, 5, 0, 'X-intercept of x^2+y^2=25: (5, 0)');
     await says(page, 0, 5, 'Y-intercept of x^2+y^2=25: (0, 5)');
+  });
+});
+
+test.describe('the third look (#720)', () => {
+  const lab = (rows: readonly string[], more: string): string => `rows=${encodeURIComponent(rows.join(';'))}${more}`;
+  /** A click on the point (x, y) of the graph, and what is then said. */
+  async function says(page: Page, x: number, y: number, text: string | RegExp): Promise<void> {
+    const at = await place(page, x, y);
+    await page.mouse.click(at.x, at.y);
+    await expect(live(page)).toHaveText(text);
+  }
+
+  for (const size of ['343x350', '720x420', '935x610']) {
+    test(`A: x^3 - 3x + 1 has its three zeros, at ${size}`, async ({ page, appUrl, shot }) => {
+      for (const [x, said] of [[-1.8794, '(−1.8794, 0)'], [0.3473, '(0.34730, 0)'], [1.5321, '(1.5321, 0)']] as const) {
+        // Anew for each: a label may lie over the next dot.
+        await openLab(page, appUrl, lab(['f(x)=x^3-3x+1'], `&chosen=1&size=${size}`));
+        await expect(canvas(page)).toHaveAttribute('data-notes', '');
+        // Three zeros, a maximum, a minimum and the crossing of the y axis.
+        await expect(canvas(page)).toHaveAttribute('data-dots', '6');
+        await says(page, x, 0, `Root of f(x): ${said}`);
+      }
+      await shot(`a-cubic-${size}`, page.locator('.GraphSurface'));
+    });
+  }
+
+  test('B: the derivative of tan(x) is 1 at 0, and derivatives beside a pole have their zeros', async ({ page, appUrl, shot }) => {
+    await openLab(page, appUrl, lab(['f(x)=tan(x)', "y=f'(x)"], '&chosen=2&size=720x420'));
+    await expect(canvas(page)).toHaveAttribute('data-notes', '');
+    await says(page, 0, 1, "Minimum of y=f'(x): (0, 1)");
+    await says(page, Math.PI, 1, "Minimum of y=f'(x): (3.1416, 1)");
+    await shot('b-tan', page.locator('.GraphSurface'));
+    await openLab(page, appUrl, lab(['f(x)=(x^2+1)/(x-2)', "y=f'(x)"], '&chosen=2&size=720x420'));
+    await expect(canvas(page)).toHaveAttribute('data-notes', '');
+    await says(page, 2 - Math.sqrt(5), 0, "Root of y=f'(x): (−0.23607, 0)");
+    await says(page, 2 + Math.sqrt(5), 0, "Root of y=f'(x): (4.2361, 0)");
+    await shot('b-rational', page.locator('.GraphSurface'));
+  });
+
+  test('F: a derivative and an integral across a circle, both numbers with four places', async ({ page, appUrl, shot }) => {
+    await openLab(page, appUrl, lab(['f(x)=x^3-3x', "y=f'(x)", 'x^2+y^2=4'], '&chosen=2&size=720x420'));
+    await says(page, 1.2347, 1.5734, "Intersection of y=f'(x) and x^2+y^2=4: (1.2347, 1.5734)");
+    await says(page, -0.6037, -1.9067, "Intersection of y=f'(x) and x^2+y^2=4: (−0.60368, −1.9067)");
+    await shot('f-derivative-circle', page.locator('.GraphSurface'));
+    await openLab(page, appUrl, lab(['y=integral(cos(t),0,x)', 'x^2+y^2=4'], '&chosen=1&size=720x420'));
+    // sin(x) on the circle: x^2 + sin(x)^2 = 4.
+    await says(page, 1.7414, 0.9855, /: \(1\.7\d{3}, 0\.98\d{3}\)$/);
+  });
+
+  test('G: r = 2 is a circle beside a polar row, and crosses it', async ({ page, appUrl, shot }) => {
+    await openLab(page, appUrl, lab(['r=2', 'r=3+2cos(theta)'], '&chosen=1&size=720x420'));
+    expect(await inked(page, 2, 0, LIGHT[0]!)).toBeGreaterThan(4);
+    expect(await inked(page, 0, -2, LIGHT[0]!)).toBeGreaterThan(4);
+    await says(page, -1, Math.sqrt(3), 'Intersection of r=2 and r=3+2cos(theta): θ = 2.0944 (−1, 1.7321)');
+    await says(page, -1, -Math.sqrt(3), 'Intersection of r=2 and r=3+2cos(theta): θ = 4.1888 (−1, −1.7321)');
+    await shot('g-circle', page.locator('.GraphSurface'));
+    // The other rows read it as the number it is, and with nothing polar it is not drawn.
+    await openLab(page, appUrl, lab(['r=2', 'y=r x'], '&chosen=2&size=720x420'));
+    expect(await inked(page, 2, 0, LIGHT[0]!)).toBe(0);
+    expect(await inked(page, 1, 2, LIGHT[1]!)).toBeGreaterThan(4);
+  });
+
+  test('H: a tap on the pole lands on it and says its angle, in degrees too', async ({ page, appUrl, shot }) => {
+    await openLab(page, appUrl, lab(['r=2+2cos(theta)'], '&chosen=1&size=720x420'));
+    await says(page, 0, 0, 'Pole of r=2+2cos(theta): θ = 3.1416 (0, 0)');
+    await shot('h-cardioid', page.locator('.GraphSurface'));
+    await openLab(page, appUrl, lab(['r=1+2cos(theta)'], '&chosen=1&size=720x420&angle=degrees'));
+    await says(page, 0, 0, 'Pole of r=1+2cos(theta): θ = 120°, 240° (0, 0)');
+    await shot('h-limacon-degrees', page.locator('.GraphSurface'));
+  });
+
+  test('a curve that is still made says so at once, and the keyboard does not say that it has no points', async ({ page, appUrl, shot }) => {
+    test.setTimeout(90_000);
+    await page.goto(new URL(`gallery-surface.html?${lab(['g(x)=integral(cos(t^2),0,x)', "y=g'(x)"], '&chosen=2&size=720x420')}`, appUrl).href);
+    await expect(canvas(page)).toHaveAttribute('data-notes', 'Finding points…');
+    await canvas(page).focus();
+    await page.keyboard.press('n');
+    await expect(live(page)).not.toHaveText('No points here.');
+    await shot('finding-points', page.locator('.GraphSurface'));
+    await settled(page, 60_000);
+    await expect(canvas(page)).not.toHaveAttribute('data-notes', /Finding/);
+  });
+
+  test('what was drawn of a curve that takes too long stays', async ({ page, appUrl, shot }) => {
+    test.setTimeout(90_000);
+    const rows = ['x^2', 'sum(sum(sin(n k x), n, 1, 400), k, 1, 400)'];
+    await page.goto(new URL(`gallery-surface.html?${lab(rows, '&chosen=1&size=343x350')}`, appUrl).href);
+    await expect(canvas(page)).toHaveAttribute('data-notes', /Too long to draw/, { timeout: 60_000 });
+    await shot('cut', page.locator('.GraphSurface'));
   });
 });

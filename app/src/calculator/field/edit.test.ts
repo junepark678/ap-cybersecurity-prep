@@ -53,6 +53,7 @@ describe('typing', () => {
     ['min(1,2)', 'min(1,2)'], ['f(x)=x^2', 'f(x)=x^2'], ['sin((x+1)/2)', 'sin((x+1)/2)'], ['tan(x', 'tan(x)'],
     ['sqrt(x)+1', 'sqrt(x)+1'], ['sqrtx+1', 'sqrt(x+1)'], ['sqrt2→+1', 'sqrt(2)+1'], ['sqrt((x+1)(x-1))', 'sqrt((x+1)(x-1))'], ['y=sqrtx=3', 'y=sqrt(x)=3'], ['(sqrtx)+1', '(sqrt(x))+1'],
     ['abs(x)-2', 'abs(x)-2'], ['|x|-2', 'abs(x)-2'], ['floor(x)', 'floor(x)'], ['nthroot(8,3)+1', 'nthroot(8,3)+1'], ['nthroot3→8→', 'nthroot(8,3)'], ['cbrt(8)+1', 'nthroot(8,3)+1'],
+    ['log10(100)', 'log_10(100)'], ['2log10(x+1)/3', '2log_10(x+1)/3'], ['log(10(2))', 'log(10(2))'], ['log 10', 'log(10)'], ['log10', 'log(10)'], ['log100(2)', 'log(100(2))'],
     ['integral(x^2,0,1)+1', 'integral(x^2,0,1)+1'], ['integral0→1→x^2', 'integral(x^2,0,1)'], ['derivative(x^3,2)', 'derivative(x^3,2)'], ['derivativex^3→→2', 'derivative(x^3,2)'],
     ['integral((x+1)^2/2,a,b)', 'integral((x+1)^2/2,a,b)'], ['integral(1/x,1,2)', 'integral(1/x,1,2)'], ['derivative(sqrt(x)/2,4)', 'derivative(sqrt(x)/2,4)'], ['max(1/2,1/3)', 'max(1/2,1/3)'],
     ['sum(k^2,k,1,10)', 'sum(k^2,k,1,10)'], ['sumk=1→10→k^2', 'sum(k^2,k,1,10)'], ['max(sqrt(4),1)', 'max(sqrt(4),1)'], ['seq(2n+1,n,1,10)', 'seq(2n+1,n,1,10)'],
@@ -206,7 +207,8 @@ describe('text from elsewhere', () => {
   it.each([
     ['|x - 1| + |x|', 'abs(x-1)+abs(x)'], ['||x| - 2|', 'abs(abs(x)-2)'], ['2|x|', '2abs(x)'], ['∣x∣', 'abs(x)'], ['$1,250.50 * 3', '1250.50*3'], ['(1,200)', '(1,200)'], ['max(1,200)', 'max(1,200)'],
     ['5 – 3 — 1 ‑ 1 － 1', '5-3-1-1-1'], ['x\u00a0+\u20091\u200b', 'x+1'], ['sin x', 'sin(x)'], ['sin^2 x', 'sin(x)^2'], ['log_2 8', 'log_2(8)'], ['ln x + 1', 'ln(x)+1'], ['f’(2)', "f'(2)"],
-    ['arcsin(1)', 'asin(1)'], ['arcsec(2)', 'asec(2)'], ['∫(1/x^2, 1, ∞)', 'integral(1/x^2,1,infinity)'], ['inf', 'infinity'], ['sec^-1 2', 'asec(2)'], ['int(x^2, 0, 1)', 'integral(x^2,0,1)'], ['50％', '50%']
+    ['arcsin(1)', 'asin(1)'], ['arcsec(2)', 'asec(2)'], ['∫(1/x^2, 1, ∞)', 'integral(1/x^2,1,infinity)'], ['inf', 'infinity'], ['sec^-1 2', 'asec(2)'], ['int(x^2, 0, 1)', 'integral(x^2,0,1)'], ['50％', '50%'],
+    ['log10(100)', 'log_10(100)'], ['1/log10(x)^2', '1/log_10(x)^2'], ['log10', 'log(10)'], ['log(10)', 'log(10)'], ['cbrt(8)', 'nthroot(8,3)'], ['2cbrt(x+1)/3', '2nthroot(x+1,3)/3'], ['1/cbrt(x)', '1/nthroot(x,3)']
   ])('%s is %s', (from, line) => { expect(text(insertText(hand(''), from)).replace(/ /g, '')).toBe(line); });
   it('is a row for each line', () => {
     expect(linesOf('y = x²\r\n\n a = 3\u2028|x|')).toEqual(['y = x²', ' a = 3', '|x|']);

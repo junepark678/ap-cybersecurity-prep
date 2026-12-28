@@ -16,15 +16,16 @@ import { viewKey } from './view';
  *   every frame would never get past its first rows. Changed rows, and the view that came to rest, start at once.
  * - While the view moves, slices are shorter and are run after a frame is drawn, in the time the frame has left.
  * - The points of the curves are looked for when the view rests: the chosen row first, and shown as they are found where
- *   nothing whole is there to show meanwhile (#720). A search that takes longer than a moment is said on the picture.
+ *   nothing whole is there to show meanwhile (#720). What takes longer than a moment, a curve or its points, is said on the
+ *   picture until the points are known.
  */
 
 /** A slice while the view moves, in milliseconds: half of the engine's own, which is a whole frame at 120 Hz. */
 const MOVING_SLICE_MS = 4;
 /** Kept free at the end of a frame, in milliseconds, for the frame's own drawing to begin on time. */
 const FRAME_ROOM_MS = 3;
-/** A search for points that has run this long, in milliseconds, is said on the picture. */
-const LATE_MS = 400;
+/** Curves and points that are not there this long after they were asked for, in milliseconds, are said on the picture: at once, but no flash for what is there at once. */
+const LATE_MS = 120;
 
 /**
  * The scheduler and clock of the graph's jobs. At rest it is the engine's browser scheduler: a message turn a slice.
@@ -116,7 +117,7 @@ export class Sampling {
   found: Found | null = null;
   /** True from a request until its rows and points are in. */
   busy = false;
-  /** The points have been looked for longer than a moment. */
+  /** The view rests, and its curves and points have been under way for longer than a moment. */
   late = false;
 
   private readonly plot: LatestJob;
@@ -158,8 +159,17 @@ export class Sampling {
 
   private rest(): void {
     clearTimeout(this.timer);
+    this.timer = undefined;
     this.busy = false;
     this.late = false;
+  }
+
+  private work(): void {
+    this.busy = true;
+    this.timer ??= setTimeout(() => {
+      this.late = true;
+      this.onChange();
+    }, LATE_MS);
   }
 
   private start(wanted: Wanted): void {
@@ -168,7 +178,7 @@ export class Sampling {
     this.rest();
     this.waiting = null;
     this.running = wanted;
-    this.busy = true;
+    if (wanted.moving) this.busy = true; else this.work();
     // Rows that are gone leave the picture at once; the others stay until they are sampled again.
     const ids = new Set(wanted.rows.map(row => row.id));
     let dropped = false;
@@ -190,13 +200,8 @@ export class Sampling {
 
   private search(wanted: Wanted, entries: PlotEntry[]): void {
     this.points.cancel();
-    this.rest();
     this.plotted = { wanted, entries };
-    this.busy = true;
-    this.timer = setTimeout(() => {
-      this.late = this.busy;
-      if (this.late) this.onChange();
-    }, LATE_MS);
+    this.work();
     const { rows, signature } = wanted;
     // What is found is shown as it comes, unless the points of an earlier view are whole and stay until these are.
     const stream = unfinished(this.found);

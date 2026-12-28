@@ -334,3 +334,14 @@ describe('what the rows are read as (#717)', () => {
     expect(store.sheet.tables[0]!.model).toBe('linear');
   });
 });
+
+it('has 0 in a table where a row has 0: a sine at a whole number of half turns (#720)', () => {
+  const at = (texts: readonly string[], xs: readonly string[]) => valuesAt(texts.map((text, index) => ({ id: `e${index}`, text, visible: true })), 'radians', 'e0', xs);
+  expect(at(['f(x)=sin(pi x)'], ['1', '2', '0.5'])).toEqual([0, 0, 1]);
+  expect(at(['f(x)=x+sin(pi)'], ['0'])).toEqual([0]);
+  expect(at(['f(x)=g(x)', 'g(x)=cos(pi x/2)'], ['1'])).toEqual([0]);
+  expect(at(['f(x)=a x', 'a=cos(pi/2)'], ['1'])).toEqual([0]);
+  // A function with the parameter of another as a row of its own is called by name.
+  expect(at(['f(x)=g(x)', 'g(t)=sin(pi t)', 't=5'], ['1'])).toEqual([0]);
+  expect(at(['g(t)=sin(pi t)', 't=5'], ['1'])).toEqual([0]);
+});

@@ -4,7 +4,7 @@ import corpus from './calculus-contract-corpus.json';
 import { CalculatorSession, evaluateExpression, evaluateRows, isFailure, type RowInput, type RowResult, type SessionUpdate } from './index';
 
 /**
- * The frozen calculus reliability contract (issue #359, PR #428; reconciliation rulings K1-K11). Every row of
+ * The frozen calculus reliability contract (issue #359, PR #428; reconciliation rulings K1-K11, and K12 and K13 of #720). Every row of
  * `calculus-contract-corpus.json` is a gate unless it is a documented limitation. A row has one of these outcomes:
  *
  *   value             the number, within its tolerance, and nothing else

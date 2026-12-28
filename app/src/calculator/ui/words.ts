@@ -19,6 +19,7 @@ function open(text: string): number {
  * row parsed to; a row that only a graph can show says so where there is no graph.
  */
 export function problemWords(failure: Failure, text: string, kind: RowKind): string {
+  if (failure.twice) return wt('definedTwice', { name: nameAt(failure, text) });
   if (kind === 'relation' || kind === 'parametric' || kind === 'polar' || kind === 'sequence') return wt('noGraph');
   switch (failure.code) {
     case 'syntax':

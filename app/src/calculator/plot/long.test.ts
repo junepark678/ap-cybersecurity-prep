@@ -66,13 +66,14 @@ describe('a curve that takes long', () => {
     expect([heightAt(step, -4), heightAt(step, 4)].map(y => +y.toFixed(6))).toEqual([-1, 1]);
   }, 30_000);
 
-  it('says that the steps ran out, and draws no gap for it', () => {
+  it('keeps the part that was drawn when the steps run out, and marks no gap in it', () => {
     const [entry] = finish(plotJob(texts('sum(sum(sin(n k x), n, 1, 400), k, 1, 400)'), spec()));
-    expect(entry).toMatchObject({ curve: null, reason: 'failure', failure: { code: 'budgetExceeded' } });
+    expect(entry).toMatchObject({ failure: null, curve: { growing: true, cut: true, breaks: [] } });
+    expect(entry!.curve!.segments.length).toBeGreaterThan(0);
   }, 60_000);
 
   it('grows to its end, comes after the short ones, and takes its place among them', () => {
-    const rows = texts('integral(sin(cos(t)), 0, x)', 'x^2', "f(x) = integral(e^(sin(t)), 0, x)", "f''(x)");
+    const rows = texts('integral(sin(cos(t)), 0, x)', 'x^2', "f(x) = integral(e^(sin(t)), 0, x)", 'integral(e^(sin(x t)), 0, 3, t)');
     const heard: { id: string; growing: boolean; end: number }[] = [];
     const entries = finish(plotJob(rows, spec(), entry => {
       heard.push({ id: entry.id.split('-')[1]!, growing: entry.curve?.growing ?? false, end: back(back(entry.curve?.segments), 2) ?? NaN });

@@ -330,7 +330,7 @@ function checkVariable(ref: Reference, rows: readonly Draft[], definers: Readonl
   const found = definers.get(ref.name);
   if (!found && BUILTINS.has(ref.name)) return fail('unknownName', ref.span, `'${ref.name}' is a function`);
   if (!found) return fail('unknownName', ref.span, `Unknown name '${ref.name}'.`);
-  if (found.length > 1) return fail('unknownName', ref.span, `'${ref.name}' is defined by more than one row.`);
+  if (found.length > 1) return { ...fail('unknownName', ref.span, `'${ref.name}' is defined by more than one row.`), twice: true };
   if (rows[found[0]!]!.kind === 'function') return fail('unknownName', ref.span, `'${ref.name}' is a function`);
   return null;
 }
@@ -345,7 +345,7 @@ function checkCall(ref: Reference, rows: readonly Draft[], definers: ReadonlyMap
   }
   const found = definers.get(ref.name);
   if (!found) return fail('unknownName', ref.span, `Unknown function '${ref.name}'.`);
-  if (found.length > 1) return fail('unknownName', ref.span, `'${ref.name}' is defined by more than one row.`);
+  if (found.length > 1) return { ...fail('unknownName', ref.span, `'${ref.name}' is defined by more than one row.`), twice: true };
   if (rows[found[0]!]!.kind !== 'function') {
     return fail('unknownName', ref.span, `'${ref.name}' is not a function`);
   }

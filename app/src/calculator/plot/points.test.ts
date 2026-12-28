@@ -230,9 +230,11 @@ describe('every canvas width', () => {
 });
 
 describe('what is said in words', () => {
-  it('says where sin(1/x) could not be resolved and that there are more roots and extrema; every root it lists is one', () => {
+  it('says where sin(1/x) could not be resolved and that there are more roots; every root it lists is one', () => {
     const result = run(['sin(1/x)'], { xMin: -1, xMax: 1, yMin: -2, yMax: 2 });
     expect(result.notes.map(note => note.kind)).toEqual(expect.arrayContaining(['unresolved', 'more']));
+    // A pole that is too steep to follow hides none.
+    expect(run(['e^(1/x)']).notes.map(note => note.kind)).not.toContain('more');
     const listed = roots(result);
     expect(listed.length).toBeGreaterThan(10);
     for (const x of listed) {
@@ -326,8 +328,8 @@ describe('the job', () => {
     budget.steps = 4_000;
     try {
       const result = run(['sin(x)', 'cos(x)']);
-      // A step or two over at most: an evaluation that has started finishes its step.
-      expect(result.spent).toBeLessThanOrEqual(4_000 + 4);
+      // Each of the three searches has no more than the job's steps, and a step or two over: an evaluation finishes its step.
+      expect(result.spent).toBeLessThanOrEqual(3 * (4_000 + 4));
       expect(result.points.length).toBeLessThan(whole.points.length);
       expect(result.notes.filter(note => note.kind === 'unfinished').length).toBeGreaterThan(0);
       // Whatever it listed is still right: roots of sin at k pi, of cos at pi/2 + k pi.

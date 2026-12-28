@@ -40,7 +40,7 @@ export interface PlottableFunction {
   readonly drawn?: (width: number) => PlottableFunction['evaluate'];
   /** With `drawn`: everything the values depend on, so that a curve can be known again. */
   readonly source?: string;
-  /** Evaluates at one point at once, with a fresh budget. For readouts, where one point costs microseconds. */
+  /** Evaluates at one point at once, with a fresh budget. For readouts, where one point costs microseconds: `sin(pi x)` at 1 is 0, as in a row. */
   readonly valueAt: (x: number) => number | Failure;
   /**
    * A bound on how far `evaluate(x)` can be from the function's exact value at x through rounding alone, output and arguments
@@ -200,7 +200,7 @@ class Definitions {
     const budget: Budget = { remaining: LIMITS.maxSteps };
     for (const index of this.model.order) {
       const row = this.model.rows[index]!;
-      const { binding } = yield* evaluateRow(row, { angle: this.angle, budget, nesting: { depth: 0 }, bindingFor: name => bindings.get(name) });
+      const { binding } = yield* evaluateRow(row, { angle: this.angle, shown: true, budget, nesting: { depth: 0 }, bindingFor: name => bindings.get(name) });
       if (!binding || !row.defines || this.model.definers.get(row.defines)?.length !== 1) continue;
       bindings.set(row.defines, binding);
       if (binding.kind === 'value' && row.parsed?.kind === 'variable') {
@@ -246,6 +246,7 @@ export function compileAll(inputs: readonly PlotFunction[], angle: Angle): Compi
   assertUniqueIds(inputs);
   const model = finish(planRowModel(inputs, bareAsDefinition()));
   const definitions = new Definitions(model, angle);
+  const polar = model.rows.some(row => row.parsed?.kind === 'polar');
   const result: CompiledFunction[] = [];
   for (const [position, input] of inputs.entries()) {
     if (input.visible === false) continue;
@@ -254,6 +255,11 @@ export function compileAll(inputs: readonly PlotFunction[], angle: Angle): Compi
     const unplottable = refusal(input, fallback);
     const parsed = row.parsed;
     if (row.kind === 'blank') { result.push(unplottable('blank', null)); continue; }
+    // Beside a polar row `r = 2` is the circle as well as the value (#720).
+    if (parsed?.kind === 'variable' && parsed.name === 'r' && polar && !row.staticFailure) {
+      result.push(pathRow(input, row, { kind: 'polar', radius: parsed.expression, range: null, span: parsed.expression.span }, position, definitions, angle));
+      continue;
+    }
     if (parsed?.kind === 'variable') { result.push(unplottable('notFunction', null, { label: parsed.name })); continue; }
     if (parsed?.kind === 'relation') { result.push(relationRow(input, row, parsed.comparison, position, definitions, model, angle)); continue; }
     if (parsed?.kind === 'parametric' || parsed?.kind === 'polar') { result.push(pathRow(input, row, parsed, position, definitions, angle)); continue; }
@@ -296,8 +302,8 @@ function plottable(
     const binding = (yield* definitions.ready()).get(name);
     return binding?.kind === 'error' ? binding.failure : null;
   }
-  function* evaluate(x: number, budget: Budget, pieces?: Pieces): Generator<void, number | Failure> {
-    const ctx = yield* definitions.context(budget, pieces && { pieces, moving: direct ? parameter : null });
+  function* evaluate(x: number, budget: Budget, pieces?: Pieces, shown?: true): Generator<void, number | Failure> {
+    const ctx = { ...(yield* definitions.context(budget, pieces && { pieces, moving: direct ? parameter : null })), shown };
     const { result } = yield* direct
       ? evaluateRow(bodyRow, { ...ctx, bindingFor: key => (key === parameter ? { kind: 'value', value: x } : ctx.bindingFor(key)) })
       : evaluateRow(callRow(x), ctx);
@@ -312,7 +318,7 @@ function plottable(
     yield;
     return bound === 'budget' ? TOO_LONG : bound;
   }
-  const valueAt = (x: number): number | Failure => finish(evaluate(x, { remaining: LIMITS.maxSteps }));
+  const valueAt = (x: number): number | Failure => finish(evaluate(x, { remaining: LIMITS.maxSteps }, undefined, true));
   return { ok: true, id: input.id, text: input.text, label, evaluate: (x, budget) => evaluate(x, budget), valueAt, definition, rounding,
     ...drawnWith(row, model, angle, evaluate),
     rootRounding: (x, budget, checkOutside) => rounding(x, budget, true, checkOutside) };

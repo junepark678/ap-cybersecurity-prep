@@ -433,6 +433,8 @@ function typeOne(state: State, c: string, names: Names): State {
     case '_': return done(lower(caret), { back: bare });
     case '/': return done(divide(caret, just), { back: bare, just: 'opened' });
     case '(': {
+      const base = tenth(caret);
+      if (base) return done(base, { back: bare });
       if (just === 'opened' && inside?.atom.t === 'paren') {
         // The parentheses of `sin(` are there already.
         return done(changeBox(caret, atom => ({ ...atom, how: undefined, soft: true })), { back: bare });
@@ -481,6 +483,15 @@ function calls(caret: Caret): boolean {
   if (!inside || !script(inside.atom) || !here(caret).length || !atEnd(caret)) return false;
   const outer = parent(caret.place, false);
   return inside.atom.t === 'sub' || rowAt(caret.row, outer.path)[outer.at - 1]?.t === 'word';
+}
+
+/** `log10(`: the 10 that went into the parentheses of `log` was its base. */
+function tenth(caret: Caret): Caret | null {
+  const inside = around(caret);
+  if (inside?.atom.t !== 'paren' || inside.atom.how !== 'auto' || !atEnd(caret) || textBefore(caret) !== '10') return null;
+  const outer = parent(caret.place, false);
+  const on = rowAt(caret.row, outer.path)[outer.at - 1];
+  return on?.t === 'word' && on.name === 'log' ? open(dissolve(caret, [box('sub', [here(caret)])], 1), box('paren', [[]], { soft: true }), 0) : null;
 }
 
 /** Typing over a selection: some signs take it in, everything else replaces it. */
