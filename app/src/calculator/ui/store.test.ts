@@ -70,6 +70,28 @@ describe('the calculator store (#347, #719)', () => {
     expect(store.insert(null)).toBeNull();
   });
 
+  it('opens used sheets in an unpersisted trailing row and keeps it out of undo until typing', () => {
+    const { store, saved } = setup({ v: 1, angle: 'radians', mode: 'scientific', viewport: null, tables: [], expressions: [{ id: 'e1', text: '3', visible: true }] });
+    expect(store.ensureTrailingRow()).toBe('e2');
+    expect(texts(store)).toEqual(['3', '']);
+    expect(saved).toEqual([]);
+    expect(store.undo()).toBeNull();
+
+    store.edit('e2', '4');
+    expect(saved).toHaveLength(1);
+    expect(saved[0]?.expressions).toEqual([{ id: 'e1', text: '3', visible: true }, { id: 'e2', text: '4', visible: true }]);
+    expect(store.undo()).toMatchObject({ id: 'e2' });
+    expect(texts(store)).toEqual(['3', '']);
+  });
+
+  it('returns the last row as the typing target when all 32 slots are already used', () => {
+    const { store } = setup();
+    for (let row = 1; row < LIMITS.maxRows; row += 1) store.insert(null, String(row));
+    expect(store.room).toBe(0);
+    expect(store.ensureTrailingRow()).toBe('e32');
+    expect(texts(store)).toHaveLength(LIMITS.maxRows);
+  });
+
   it('undoes a burst of typing in one step, and redoes it, with focus and caret for each', () => {
     const { store, advance } = setup();
     for (const text of ['s', 'si', 'sin', 'sin(', 'sin(1', 'sin(1)']) { store.edit('e1', text); advance(100); }

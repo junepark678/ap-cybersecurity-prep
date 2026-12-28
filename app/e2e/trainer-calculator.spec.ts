@@ -533,13 +533,66 @@ test('what is typed stays for the next question and after a restart, on this dev
   await expect(page.locator('.TrainerQuestion .Blocks').first()).toBeVisible();
   await expect(panel(page)).toHaveCount(0);
   await opener(page).click();
+  await expect(row(page, 2)).toBeFocused();
+  await page.keyboard.type('1+1');
+  await expect(result(page, 2)).toHaveAttribute('data-value', '2');
   await expect(result(page, 1)).toHaveAttribute('data-value', '42');
 
   // It is under one key of this device, and in no record of the log.
   const kept = JSON.parse(await page.evaluate(key => localStorage.getItem(key), KEY) ?? 'null') as { expressions: { text: string }[] };
-  expect(kept.expressions.map(({ text }) => text)).toEqual(['7*6']);
+  expect(kept.expressions.map(({ text }) => text)).toEqual(['7*6', '1+1']);
   const records = await log(page);
   expect(records).not.toBe('');
   expect(records).not.toContain('7*6');
   expect(records).not.toMatch(/calculator/i);
+});
+
+test('a fresh question starts typing after the saved rows when the Trainer calculator is reopened by key', async ({ page, appUrl }) => {
+  await open(page, appUrl, [SAT, SAT_CHOICE]);
+  await page.keyboard.press('k');
+  await expect(row(page, 1)).toBeFocused();
+  await page.keyboard.type('k');
+  await page.keyboard.press('Enter');
+  await page.keyboard.type('(17-5)/3');
+  await page.keyboard.press('Enter');
+  await page.keyboard.type('7*8');
+  await expect(result(page, 2)).toHaveAttribute('data-value', '4');
+  await expect(result(page, 3)).toHaveAttribute('data-value', '56');
+  await page.keyboard.press('Escape');
+  await expect(panel(page)).toHaveCount(0);
+
+  await page.getByLabel(setText.answer, { exact: true }).fill('4');
+  await page.waitForTimeout(SETTLE);
+  await page.getByRole('button', { name: setText.check, exact: true }).click();
+  await expect(page.locator('.TrainerVerdict')).toBeVisible();
+  await page.waitForTimeout(SETTLE);
+  await page.locator('.TrainerButton--primary').click();
+  await expect(heading(page, 2)).toBeFocused();
+
+  await opener(page).click();
+  await expect(row(page, 4)).toBeFocused();
+  await page.keyboard.type('k');
+  await page.keyboard.press('Enter');
+  await page.keyboard.type('(37-2)/5');
+  await expect(result(page, 5)).toHaveAttribute('data-value', '7');
+});
+
+test('Escape in a Trainer slider end cancels the edit and keeps the next key in the row', async ({ page, appUrl, shot }) => {
+  await open(page, appUrl, [SAT_CHOICE]);
+  await opener(page).click();
+  await page.keyboard.type('y=ax');
+  await panel(page).locator('.WkRow').first().locator('[data-offer="a"]').click();
+  await panel(page).getByRole('button', { name: /from/ }).click();
+  await page.keyboard.press('Control+a');
+  await page.keyboard.type('9');
+  await page.keyboard.press('Escape');
+  await expect(panel(page)).toBeVisible();
+  await expect(row(page, 2)).toBeFocused();
+  await shot('trainer-slider-cancelled', 'viewport');
+  await page.keyboard.press('n');
+  await expect(panel(page)).toBeVisible();
+  await expect(chosen(page)).toHaveCount(0);
+  await expect(page.locator('.TrainerVerdict')).toHaveCount(0);
+  await page.keyboard.press('Escape');
+  await expect(panel(page)).toHaveCount(0);
 });
