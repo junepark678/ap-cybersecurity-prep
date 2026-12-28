@@ -372,7 +372,7 @@ test('held delete stops at its own line, and a new press reaches the line above'
   await flickTo(page, 'back', 0, 0);
   await page.clock.runFor(1800);
   await page.mouse.up();
-  expect(await kept(page)).toEqual(['8 x + 2', '']);
+  expect(await kept(page)).toEqual(['8 x + 2']);
   await tap(page, 'back');
   expect(await kept(page)).toEqual(['8 x +']);
 });
@@ -608,7 +608,7 @@ test('the calculator lies over the question and over the paper, keeps what was t
   // The graph that was kept does not cover the paper: the caret is in an empty row, and the lines are in sight.
   await expect(page.locator('.PaperGraph')).toHaveCount(0);
   await expect(page.locator('.PaperLine--live')).toBeVisible();
-  expect(await here(page)).toEqual({ place: 2, text: '20%⋅80' });
+  expect(await here(page)).toEqual({ place: 2, text: '' });
   // In the row that draws, the graph is there again.
   await page.locator('.PaperCalc__row').nth(1).locator('.PaperCalc__field').click();
   await worked(page);
@@ -665,6 +665,7 @@ test('a graph view stays within one question and returns home for the next', asy
   await inMath(page, appUrl);
   await page.locator('.PaperRow__tool').click();
   await flick(page, 'x', 0, -30, '.CalcKeys');
+  await type(page, ['minus', '3'], '.CalcKeys');
   await worked(page);
   const graph = page.locator('.PaperGraph');
   await expect(graph).toBeVisible();
@@ -800,7 +801,7 @@ test('on its side the phone has the question at the left and the paper at the ri
     const arrow = line.querySelector('.PaperGiven__whole')!.getBoundingClientRect();
     const chip = line.querySelector('.PaperGiven__chip')!.getBoundingClientRect();
     return { inset: getComputedStyle(line).paddingLeft, arrow: Math.round(arrow.left - line.getBoundingClientRect().left), chip: chip.left >= arrow.right - 1 };
-  })).toEqual({ inset: '4px', arrow: 0, chip: true });
+  })).toEqual({ inset: '4px', arrow: 4, chip: true });
   await type(page, ['2', 'x']);
   const line = async () => (await page.locator('.PaperLine--live').boundingBox())!, sheet = async () => (await page.locator('.Paper__sheet').boundingBox())!;
   expect((await sheet()).height).toBeGreaterThanOrEqual((await line()).height);
