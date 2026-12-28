@@ -576,3 +576,23 @@ test('a fresh question starts typing after the saved rows when the Trainer calcu
   await page.keyboard.type('(37-2)/5');
   await expect(result(page, 5)).toHaveAttribute('data-value', '7');
 });
+
+test('Escape in a Trainer slider end cancels the edit and keeps the next key in the row', async ({ page, appUrl, shot }) => {
+  await open(page, appUrl, [SAT_CHOICE]);
+  await opener(page).click();
+  await page.keyboard.type('y=ax');
+  await panel(page).locator('.WkRow').first().locator('[data-offer="a"]').click();
+  await panel(page).getByRole('button', { name: /from/ }).click();
+  await page.keyboard.press('Control+a');
+  await page.keyboard.type('9');
+  await page.keyboard.press('Escape');
+  await expect(panel(page)).toBeVisible();
+  await expect(row(page, 2)).toBeFocused();
+  await shot('trainer-slider-cancelled', 'viewport');
+  await page.keyboard.press('n');
+  await expect(panel(page)).toBeVisible();
+  await expect(chosen(page)).toHaveCount(0);
+  await expect(page.locator('.TrainerVerdict')).toHaveCount(0);
+  await page.keyboard.press('Escape');
+  await expect(panel(page)).toHaveCount(0);
+});
