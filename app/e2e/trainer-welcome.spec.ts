@@ -6,7 +6,7 @@ import { expectNoHorizontalOverflow } from './harness.ts';
 import { appRoot } from './support/paths.ts';
 import { beginPlan, chooseProgram, endSection, questionButton, startSection } from './support/plan-flow.ts';
 import { finishedRecord, questionPackage, recordKey } from './support/sitting.ts';
-import { bankItems, releaseBank, serveBank } from './support/trainer-bank.ts';
+import { bankItems, READING_ONLY, releaseBank, serveBank } from './support/trainer-bank.ts';
 import { enterTrainer } from './support/trainer-open.ts';
 import { RELEASE_PROGRAMS } from '../scripts/trainer-packs.mjs';
 import type {} from './support/trainer-native.ts';
@@ -35,7 +35,7 @@ test.beforeAll(async () => {
   test.setTimeout(600_000);
   // The tests of the release need its bank, which takes longer to compile than a test may take.
   releaseBank();
-  bank = releaseBank(['sat-rw']);
+  bank = releaseBank(READING_ONLY);
   items = bankItems(bank);
   const { outputFiles: [script] } = await build({ entryPoints: [join(appRoot, 'e2e/support/trainer-native.ts')], bundle: true, write: false });
   bridge = script.text;
