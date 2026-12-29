@@ -4,7 +4,8 @@
 import { readdirSync, readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { runInNewContext } from 'node:vm';
-import { afterEach, beforeEach, expect, it, vi } from 'vitest';
+import { act } from 'preact/test-utils';
+import { afterEach, beforeEach, expect, it, onTestFinished, vi } from 'vitest';
 import { outlook } from '../../screens/trainer';
 import { NOW } from '../../testing/trainer-learners';
 import { syntheticLog } from '../../testing/trainer-log';
@@ -43,9 +44,10 @@ async function phone(length: 0 | 5) {
     snapshot: (message: string) => { Object.assign(parts, (JSON.parse(message) as Snapshot).parts); },
     gestureExclusion: () => {}, clearGestureExclusion: () => {},
   };
-  mountPhone(document.body.appendChild(document.createElement('div')), shell, async () => backend = await openBackend({
+  const unmount = mountPhone(document.body.appendChild(document.createElement('div')), shell, async () => backend = await openBackend({
     index: async () => index, pack: async skill => packs.find(pack => pack.id === index.packs.find(({ skills }) => skills.includes(skill))!.id)!,
   }, null, localStorage));
+  onTestFinished(() => act(unmount));
   await vi.waitFor(() => expect(parts.practice).toBeDefined());
   send({ type: 'length', length });
   await vi.waitFor(() => expect(parts.practice!.length).toBe(length));

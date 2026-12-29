@@ -65,12 +65,14 @@ export const minutesOf = ({ prefs }: LearnerState): Exclude<Length, 0> =>
 
 /**
  * Runs the Trainer for the native screens of `shell`, and draws the document into `element`. `open` gives the backend,
- * as it does for the desktop. Nothing here is asked twice: what the phone says before the backend is open waits for it.
+ * as it does for the desktop. What the phone says before the backend is open waits for it.
+ * The returned function stops the host before its document is discarded.
  */
-export function mountPhone(element: HTMLElement, shell: PhoneShell, open: () => Promise<TrainerBackend>): void {
+export function mountPhone(element: HTMLElement, shell: PhoneShell, open: () => Promise<TrainerBackend>): () => void {
   const root = document.documentElement;
   root.classList.add('Phone');
-  watchRoom(root);
+  const unsubscribe = [watchRoom(root)];
+  let closed = false;
 
   let at: At = { page: 'practice', skill: null, serial: 0 };
   let backend: TrainerBackend | null = null;
@@ -141,6 +143,7 @@ export function mountPhone(element: HTMLElement, shell: PhoneShell, open: () => 
     blank = false;
   }
   function signal(what: Signal) {
+    if (closed) return;
     if (at.page === 'question' && (what.type === 'ended' || what.type === 'leave' || what.type === 'placed')) {
       if (finished) return;
       finished = true;
@@ -394,6 +397,7 @@ export function mountPhone(element: HTMLElement, shell: PhoneShell, open: () => 
   }
 
   function flush() {
+    if (closed) return;
     queued = false;
     // Practice can prepare and publish the next question while the document and its serial stay together.
     const held = hold();
@@ -406,7 +410,7 @@ export function mountPhone(element: HTMLElement, shell: PhoneShell, open: () => 
       const { serial } = at, frame = shown;
       // After the frame that holds it: the phone shows the web view at once.
       requestAnimationFrame(() => {
-        if (serial !== at.serial || drawnFor === serial || !settled() || (at.page === 'question' && frame !== shown)) return;
+        if (closed || serial !== at.serial || drawnFor === serial || !settled() || (at.page === 'question' && frame !== shown)) return;
         drawnFor = serial;
         publish();
       });
@@ -430,7 +434,7 @@ export function mountPhone(element: HTMLElement, shell: PhoneShell, open: () => 
     // The first page can be used: Practice has what it shows, or the question it opens with is drawn.
     if (!toldDrawn && sent.has('practice') && (at.page !== 'question' || drawnFor === at.serial)) {
       toldDrawn = true;
-      requestAnimationFrame(() => requestAnimationFrame(() => signal({ type: 'drawn' })));
+      requestAnimationFrame(() => { if (!closed) requestAnimationFrame(() => signal({ type: 'drawn' })); });
     }
   }
   /**
@@ -452,7 +456,7 @@ export function mountPhone(element: HTMLElement, shell: PhoneShell, open: () => 
   }
   /** Sends what has changed, once for everything that changes in one go. */
   function publish() {
-    if (queued) return;
+    if (closed || queued) return;
     queued = true;
     queueMicrotask(flush);
   }
@@ -497,6 +501,7 @@ export function mountPhone(element: HTMLElement, shell: PhoneShell, open: () => 
    * time is its own.
    */
   function clock() {
+    if (closed) return;
     const on = running(), up = backend?.next?.up.sets;
     if (up && on !== up && nextOn()) void up.setHidden(true);
     void on?.setHidden(!timed());
@@ -807,11 +812,12 @@ export function mountPhone(element: HTMLElement, shell: PhoneShell, open: () => 
     event.stopImmediatePropagation();
   }
 
+  const inputEvents = ['click', 'keydown', 'keyup', 'input', 'submit', 'pointerdown', 'pointerup', 'touchstart', 'touchend'];
   function arrive(to: At) {
     const from = at;
     at = to;
     element.inert = !hasDocument(to.page);
-    for (const type of ['click', 'keydown', 'keyup', 'input', 'submit', 'pointerdown', 'pointerup', 'touchstart', 'touchend']) {
+    for (const type of inputEvents) {
       if (element.inert) element.addEventListener(type, refuse, true);
       else element.removeEventListener(type, refuse, true);
     }
@@ -854,6 +860,7 @@ export function mountPhone(element: HTMLElement, shell: PhoneShell, open: () => 
   }
 
   function act(intent: Intent) {
+    if (closed) return;
     if (intent.type === 'look') return look(intent);
     if (intent.type === 'at') return arrive(intent);
     if (intent.type === 'retry') {
@@ -911,18 +918,20 @@ export function mountPhone(element: HTMLElement, shell: PhoneShell, open: () => 
 
   function attempt() {
     open().then(opened => {
+      if (closed) return;
       backend = opened;
       awake();
       const changed = () => { version += 1; publish(); };
-      opened.log.subscribe(changed);
-      opened.bank?.subscribe(changed);
-      opened.sync?.subscribe(publish);
+      unsubscribe.push(opened.log.subscribe(changed));
+      if (opened.bank) unsubscribe.push(opened.bank.subscribe(changed));
+      if (opened.sync) unsubscribe.push(opened.sync.subscribe(publish));
+      if (opened.packs) unsubscribe.push(opened.packs.subscribe(publish));
       settings = createSettings({
         sync: opened.sync ?? null, packs: opened.packs ?? null, dev: () => opened.log.dev, stored: () => opened.log.stored(), version: appVersion, publish, save: savePrefs,
       });
       settings.arrive(at.page);
-      opened.next?.up.sets.subscribe(publish);
-      opened.sets?.subscribe(() => {
+      if (opened.next) unsubscribe.push(opened.next.up.sets.subscribe(publish));
+      if (opened.sets) unsubscribe.push(opened.sets.subscribe(() => {
         const view = opened.sets!.view();
         if (view.phase === 'ended') {
           if (view.saved === 'saved') notes.drop(view.plan.set);
@@ -945,7 +954,7 @@ export function mountPhone(element: HTMLElement, shell: PhoneShell, open: () => 
         // A set of so many minutes is over, or one of a skill's page.
         if (view.phase === 'ended' && view.saved === 'saved' && view.plan.set !== summed?.set && (visit?.sets === opened.sets || !nextOn() || view.plan.mode !== 'quick')) ended(learner(), view);
         publish();
-      });
+      }));
       void prepare().then(() => { for (const intent of waiting.splice(0)) act(intent); });
     }, () => fail('open', attempt));
   }
@@ -958,17 +967,34 @@ export function mountPhone(element: HTMLElement, shell: PhoneShell, open: () => 
   // The document is inert then: a tap on it comes here.
   document.addEventListener('click', keepEnd);
   window.phoneEngine = { receive };
-  document.addEventListener('visibilitychange', () => {
+  function visibilityChanged() {
     clock();
     publish();
     if (!document.hidden) keepEnd();
     // Seen again on Practice: after half a day the set that was left is over, and Practice names what Start begins now.
     if (!document.hidden && at.page === 'practice' && ready) void prepare();
-  });
+  }
+  document.addEventListener('visibilitychange', visibilityChanged);
   for (const message of JSON.parse(shell.hello()) as string[]) receive(message);
   attempt();
   // The fonts of the questions, once the first page is drawn, which they would hold up, and before a question is opened.
-  requestAnimationFrame(() => setTimeout(() => {
+  const fontsFrame = requestAnimationFrame(() => setTimeout(() => {
+    if (closed) return;
     for (const family of ['Noto Serif', 'Noto Sans Math', 'Roboto Mono']) document.fonts.load(`16px "${family}"`).catch(() => {});
   }));
+
+  return () => {
+    if (closed) return;
+    closed = true;
+    if (leaving) clearTimeout(leaving);
+    clearTimeout(departed);
+    cancelAnimationFrame(fontsFrame);
+    letGo?.();
+    for (const stop of unsubscribe) stop();
+    document.removeEventListener('click', keepEnd);
+    document.removeEventListener('visibilitychange', visibilityChanged);
+    for (const type of inputEvents) element.removeEventListener(type, refuse, true);
+    if (window.phoneEngine?.receive === receive) delete window.phoneEngine;
+    render(null, element);
+  };
 }
