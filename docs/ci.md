@@ -13,6 +13,18 @@ Each follow-up CI issue adds its own workflow file; it does not edit `.github/wo
 
 Pushes to `main` never cancel or queue behind each other (each `main` run gets its own concurrency group via `github.run_id`); other refs cancel superseded runs. The `content` job runs `make -k check`, so a lint failure still lets the tests run and write their JUnit report, and the job keeps its failing status.
 
+## App releases and browser checks
+
+[Verify public app releases](../.github/workflows/app-release.yml) downloads and
+checks the published assets for changed release records on pull requests and
+on `main`. For an older release, dispatch it with the tag. It has read-only
+access. [Signing and publication](app-releases.md) run on the maintainer’s machine.
+
+The browser job runs all three Playwright projects on both pull requests and
+`main`, with a 90-minute limit. No project or test group is dropped on pull
+requests. Core CI installs the Latin Modern math font and its lookup tools.
+The desktop tests install qpdf for the release archive checks.
+
 ## Accepting local or hosted verification
 
 Both `verified-content` and `verified-guard` must succeed on the same PR head commit.

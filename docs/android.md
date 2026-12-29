@@ -1,6 +1,10 @@
-# The Trainer on your phone
+# Maintaining the Android release
 
-The app is signed with one key that only you have. Android installs an update
+For a normal install or update, follow the [Trainer guide](trainer.md).
+For GitHub Releases, use the [app release guide](app-releases.md) after signing.
+The device and folder commands below are for direct delivery.
+
+The maintainer signs updates with one local key. Android installs an update
 over the app, and keeps your progress, only when it is signed with that same key.
 
 **Never uninstall the app to get an update.** Uninstalling deletes the progress

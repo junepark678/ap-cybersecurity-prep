@@ -1,7 +1,8 @@
 # Practice Exam app guide
 
-The internal Linux x86-64 AppImage has five forms each for Cybersecurity,
-Calculus BC and SAT, in that order. Distribution approval is pending.
+[Download the Linux x86-64 AppImage](https://github.com/junepark678/ap-cybersecurity-prep/releases/tag/v0.1.0-rc.1)
+from the public prerelease. It has five forms each for Cybersecurity,
+Calculus BC and SAT, in that order.
 The Calculus AB profile is used only for development.
 
 On Home, select a program and then **Choose** beside a form. For SAT,

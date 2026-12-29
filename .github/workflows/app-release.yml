@@ -1,0 +1,59 @@
+name: Verify public app releases
+
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Published app tag to download and check
+        type: string
+        required: true
+  pull_request:
+    paths:
+      - 'release/apps/**'
+      - 'tools/apcy/app_release.py'
+      - '.github/workflows/app-release.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'release/apps/**'
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@0c5e2b8115b80b4c7c5ddf6ffdd634974642d182
+        with:
+          version: '0.11.29'
+      - run: uv sync --locked --python 3.12
+      - name: Check source commits, release notes, tag and downloaded bytes
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ inputs.tag }}
+          BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
+        shell: python
+        run: |
+          import os
+          import subprocess
+          from pathlib import Path
+
+          if os.environ["GITHUB_EVENT_NAME"] == "workflow_dispatch":
+              tags = {os.environ["TAG"]}
+          else:
+              changes = subprocess.check_output([
+                  "git", "diff", "--no-renames", "--name-only", "-z",
+                  os.environ["BASE"], "HEAD", "--", "release/apps/",
+              ]).decode().split("\0")
+              tags = {Path(name).stem for name in changes if name}
+              if not tags:
+                  tags = {path.stem for path in Path("release/apps").glob("*.json")}
+          for tag in sorted(tags):
+              subprocess.run(["uv", "run", "--locked", "python", "-m", "apcy.app_release",
+                              "verify", tag], check=True)
