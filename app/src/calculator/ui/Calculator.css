@@ -322,7 +322,7 @@
   /* The keypad. Every key has one height; its face stands a little inside its box, so the finger has all of it. */
   .Wk__pad { grid-area: pad; align-self: end; min-width: 0; background: var(--wk-pad); border-top: 1px solid var(--wk-hair); }
   .Wk[data-pad="beside"] .Wk__pad { border-top: 0; border-left: 1px solid var(--wk-hair); align-self: stretch; display: flex; align-items: flex-end; }
-  .WkPad { width: 100%; padding: 4px 3px; touch-action: none; user-select: none; -webkit-user-select: none; }
+  .WkPad { container-type: inline-size; width: 100%; padding: 4px 3px; touch-action: none; user-select: none; -webkit-user-select: none; }
   .Wk[data-look="exam"] .WkPad { padding: 6px 4px; max-width: 560px; margin: 0 auto; }
   .WkPad__row { display: flex; }
   .WkKey { position: relative; flex: 1 1 0; min-width: 0; height: var(--wk-key); padding: 2px; -webkit-touch-callout: none; }
@@ -330,6 +330,12 @@
     position: relative; display: flex; align-items: center; justify-content: center; gap: 3px; width: 100%; height: 100%; border: 1px solid var(--wk-key-edge); border-radius: var(--wk-key-radius);
     background: var(--wk-key-sign); font-size: calc(var(--wk-type-key-word) * var(--wk-text) * var(--wk-key-text)); line-height: 1; white-space: nowrap;
     transition: background-color 120ms, border-radius 160ms;
+  }
+  /* On narrow keypads give the face more of the same touch target. A paired
+     sign uses the size of a long word so the hint fits even in wider fonts. */
+  @container (max-width: 400px) {
+    .WkKey { padding-inline: 1px; }
+    .WkKey__face:has(.WkKey__more) { --wk-type-key-word: 14px; gap: 2px; }
   }
   .WkKey--digit .WkKey__face { background: var(--wk-key-digit); font-size: calc(var(--wk-type-key) * var(--wk-text) * var(--wk-key-text)); }
   .WkKey--act .WkKey__face { background: var(--wk-key-act); border-color: transparent; color: var(--wk-on-key-act); }

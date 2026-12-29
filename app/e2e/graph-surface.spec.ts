@@ -812,9 +812,18 @@ test.describe('fingers', () => {
     await settled(page);
     expectView(await viewOf(page), { xMin: -10 - 80 / 36, xMax: 10 - 80 / 36, yMin: HOME.yMin + 40 / 36, yMax: HOME.yMax + 40 / 36 }, 6);
 
+    // Measure an 8 ms sample interval in the page, independent of the time each
+    // Playwright round trip takes. A 40 ms pause before lifting cancels a throw.
+    await page.clock.install();
+    await page.clock.pauseAt(await page.evaluate(() => Date.now() + 1000));
     await finger(page, 'pointerdown', 11, 600, 60);
-    await slide(page, 11, { x: 600, y: 60 }, { x: 440, y: 60 }, 8, 8);
+    for (let x = 580; x >= 440; x -= 20) {
+      await page.clock.runFor(8);
+      await finger(page, 'pointermove', 11, x, 60);
+    }
+    await page.clock.runFor(8);
     await finger(page, 'pointerup', 11, 440, 60);
+    await page.clock.resume();
     await settled(page);
     // 160 pixels with the finger, less the few before it counted as a move; then on by itself.
     expect((( await viewOf(page)).xMin + 10 + 80 / 36) * 36).toBeGreaterThan(175);
