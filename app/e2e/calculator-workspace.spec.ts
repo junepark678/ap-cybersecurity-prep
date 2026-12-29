@@ -559,6 +559,8 @@ test.describe('calculator workspace', () => {
       if (look === 'exam') await part(page.locator('.WkBar'), 'keypad').click();
       for (const name of ['numbers', 'functions'] as const) {
         if (name === 'functions') await key(page, 'page-functions').click();
+        // Opening a keypad page can load additional font subsets after the workspace is ready.
+        await page.evaluate(() => document.fonts.ready);
         const at = `${look} ${width} ${name}`;
         const faults = await page.locator('.WkKey').evaluateAll(keys => keys.flatMap(one => {
           const [own, more, face] = [one.querySelector('.WkKey__face > .WkKey__text'), one.querySelector('.WkKey__more'), one.querySelector('.WkKey__face')!.getBoundingClientRect()];

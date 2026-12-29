@@ -49,6 +49,10 @@ jobs:
       - run: pnpm install --frozen-lockfile
       - run: pnpm gen
       - run: pnpm test:desktop
+      - name: Install the PDF scanner used by the archive tests
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends qpdf util-linux
       - run: node --test scripts/desktop-ci/*.test.mjs scripts/release-no-python.test.mjs
       - run: pnpm build && node scripts/check-desktop-config.mjs && node scripts/check-no-python.mjs
 
