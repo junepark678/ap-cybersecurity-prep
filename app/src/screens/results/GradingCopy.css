@@ -1,0 +1,91 @@
+/*
+ * The grading copy, printed alone. It takes the content styles at paper sizes: about 10 pt reading text, black on white,
+ * with rules in place of tints, which printers leave out. On screen it is laid out but never shown, at the width it
+ * prints at, so its faces and figures are ready and its formulas fitted (grading-print.ts) before it prints. That width
+ * fits Letter and A4 at ordinary margins; the engine scales the pages down where the margins leave less.
+ */
+@layer screens {
+  .GradingPrint {
+    --type-reading: 13.5px; --line-stem: 19px; --type-code: 11.5px; --line-code: 16px; --type-table: 11.5px; --line-table: 16px;
+    --type-caption: 11.5px; --type-control: 12px; --block-gap: 10px; --block-pad: 8px; --cell-pad-x: 7px; --cell-pad-y: 4px;
+    --colour-ink: #000; --colour-disabled-ink: #000; --editor-indent: 24px;
+    position: fixed; top: 0; left: 0; width: 7in; height: 0; overflow: hidden; visibility: hidden;
+  }
+  .GradingCopy { color: #000; font-family: var(--font-ui); font-size: var(--type-reading); line-height: var(--line-stem); }
+  .GradingCopy :is(h1, h2, h3, h4, h5, p, dl, dd, ol, ul) { margin: 0; }
+  /*
+   * Page breaks, for WebKit: it cuts through the lines of a grid or a flex box that crosses a page, so whatever may cross
+   * one is laid out in blocks, and it does not honour "avoid" after a heading, so a heading is kept in one box with what
+   * it heads, or asks for room for a few lines below itself.
+   */
+  .GradingKeep { break-inside: avoid; }
+  .GradingCopy :is(.GradingPage__heading, .Blocks__caption) { break-inside: avoid; }
+  .GradingCopy :is(.GradingPage__heading, .Blocks__caption)::after { content: ""; display: block; height: 5em; margin-bottom: -5em; }
+  .GradingBlank { display: inline-block; min-width: 1.4in; height: 1.2em; border-bottom: 1px solid #000; }
+
+  .GradingSheet { display: grid; gap: 14px; }
+  .GradingSheet__form { font-weight: var(--weight-medium); }
+  .GradingSheet__title { font-size: 26px; font-weight: var(--weight-medium); line-height: 32px; }
+  .GradingSheet__who { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 32px; }
+  .GradingSheet__who > div { display: flex; align-items: baseline; gap: 8px; min-width: 0; }
+  .GradingSheet__who dt { flex: none; }
+  .GradingSheet__who dd { flex: 1; min-width: 0; font-weight: var(--weight-bold); overflow-wrap: anywhere; }
+  .GradingSheet__who .GradingBlank { width: 100%; }
+  .GradingSheet__heading { margin-top: 6px; font-size: 17px; line-height: 22px; }
+  .GradingSheet__scores { width: 100%; border-collapse: collapse; }
+  .GradingSheet__scores :is(th, td) { padding: 6px 10px; border: 1px solid #000; text-align: left; font-variant-numeric: tabular-nums; }
+  .GradingSheet__scores :is(td, thead th + th) { width: 1.5in; }
+  .GradingSheet__scores tbody th { font-weight: var(--weight-regular); }
+  .GradingSheet__scores :is(tfoot th, tfoot td) { border-top-width: 2px; font-weight: var(--weight-bold); }
+  .GradingSheet__scores tr { break-inside: avoid; }
+  .GradingCopy .Results__noScale { margin: 0; padding: 0; border: 0; background: none; font-size: var(--type-control); font-weight: var(--weight-regular); }
+
+  .GradingPage { break-before: page; display: block; }
+  .GradingPage__head { display: flex; align-items: baseline; justify-content: space-between; gap: 24px; padding-bottom: 6px; border-bottom: 2px solid #000; }
+  .GradingPage__title { flex: none; font-size: 20px; line-height: 26px; }
+  .GradingPage__head span { min-width: 0; overflow-wrap: anywhere; font-size: var(--type-control); }
+  .GradingPage__section { margin-top: 16px; }
+  .GradingPage__heading { margin-bottom: 6px !important; font-size: 15px; line-height: 20px; }
+  .GradingPage__empty { font-style: italic; }
+  .GradingCopy .ResponseView { padding: 10px 12px; border: 1px solid #000; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+
+  .GradingGuide { margin-top: 16px; }
+  .GradingGuide + .GradingGuide { margin-top: 18px; padding-top: 12px; border-top: 1px solid #000; }
+  .GradingGuide__head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 14px; margin-bottom: 8px; font-size: var(--type-control); }
+  .GradingGuide__title { font-size: 15px; line-height: 20px; }
+  .GradingCriterion { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 20px; padding: 8px 0; border-top: 1px solid #a9a9a9; break-inside: avoid; }
+  .GradingCriterion > .PlanMark__examples { grid-column: 1 / -1; margin: 4px 0 0; }
+  .GradingCriterion__title { display: flex; flex-wrap: wrap; gap: 0 14px; font-size: var(--type-control); font-weight: var(--weight-bold); }
+  .GradingCriterion__boxes { padding: 0; list-style: none; font-size: var(--type-control); white-space: nowrap; }
+  .GradingCriterion__boxes li { display: flex; align-items: center; gap: 7px; }
+  .GradingCriterion__boxes li + li { margin-top: 5px; }
+  .GradingCriterion__boxes li::before { content: ""; width: 13px; height: 13px; border: 1.5px solid #000; }
+  .GradingPoints { display: flex; align-items: baseline; justify-content: flex-end; gap: 8px; padding: 10px 0 2px; border-top: 1px solid #a9a9a9; font-weight: var(--weight-bold); break-inside: avoid; }
+  .GradingPoints .GradingBlank { min-width: 0.7in; }
+  .GradingCopy .Guide__list { margin-top: 10px; break-inside: avoid; }
+  .GradingCopy .Guide__list .Guide__listTitle { margin-bottom: 3px; color: #000; }
+  .GradingCopy .Guide__list ul { display: block; }
+  .GradingCopy .Guide__list li + li { margin-top: 3px; }
+  .GradingCopy .Guide__list .Guide__evidence { padding: 0; }
+  .GradingCopy .Guide__list .Guide__evidence li { display: inline-block; margin: 0 16px 0 0; }
+  .GradingComments { height: 1.2in; margin-top: 12px; padding: 8px 12px; border: 1px solid #000; break-inside: avoid; }
+
+  /* Paper has no scroll bars: long lines wrap, and what a pane would scroll is laid out in full. */
+  .GradingCopy :is(.Blocks__scroll, .Math__scroll, .Math__inline, .PlanFigure__scroll, .Flow__label) { overflow: visible; }
+  .GradingCopy .Math__inline[data-wide] { display: inline; padding: 0; }
+  .GradingCopy [data-overflow] { box-shadow: none; }
+  .GradingCopy .Code, .GradingCopy .Log__text { min-width: 0; white-space: pre-wrap; overflow-wrap: anywhere; }
+  .GradingCopy .Log__rows { display: block; }
+  .GradingCopy .Table__table { width: 100%; }
+  .GradingCopy .Table__table :is(th, td), .GradingCopy .Table__table .Blocks__chip { white-space: normal; overflow-wrap: break-word; }
+  .GradingCopy :is(.Log__n, .Table__n) { position: static; }
+  .GradingCopy :is(tr, .Log__row, .Figure, .PlanFigure__figure, .Flow__step, .Message__headers, .PartScoring__prompt) { break-inside: avoid; }
+  .GradingCopy .PlanFigure__description { display: none; }
+  .GradingCopy .Blocks__caption { line-height: 16px; }
+  .GradingCopy .Code { border: 1px solid #a9a9a9; }
+
+  @media print {
+    body:has(> .GradingPrint) > :not(.GradingPrint) { display: none !important; }
+    .GradingPrint { position: static; height: auto; margin: 0 auto; overflow: visible; visibility: visible; }
+  }
+}

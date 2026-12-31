@@ -1,4 +1,5 @@
-//! Where "Print summary" saves by default (#307). The print dialog still opens,
+//! Where a print from the results saves by default (#307): "Print summary", or
+//! the copy of the written work for hand grading. The print dialog still opens,
 //! with Print to File preselected (platform.rs sets the dialog up). Its output
 //! goes to a private stage inside Downloads, never to a public name: GTK would
 //! replace, or write through, anything that appeared at a public name after
@@ -14,6 +15,20 @@ use std::path::{Path, PathBuf};
 
 use crate::export::{Stage, Unpublished};
 
+/// What a print is, which names its file. The page gives its document the
+/// grading copy's name as a title while that prints
+/// (app/src/screens/results/grading-print.ts); any other title is a summary's.
+/// The title only chooses between these names, and never becomes one.
+const SUMMARY: &str = "practice-summary";
+const GRADING: &str = "practice-grading";
+
+pub fn kind(title: Option<&str>) -> &'static str {
+    match title {
+        Some(GRADING) => GRADING,
+        _ => SUMMARY,
+    }
+}
+
 /// One print dialog's default output.
 pub struct Job {
     stage: Stage,
@@ -21,8 +36,8 @@ pub struct Job {
 
 impl Job {
     /// Creates the stage in `downloads` (and Downloads itself, if missing).
-    pub fn create(downloads: &Path, stamp: &str) -> io::Result<Self> {
-        let stem = format!("practice-summary-{stamp}");
+    pub fn create(downloads: &Path, kind: &'static str, stamp: &str) -> io::Result<Self> {
+        let stem = format!("{kind}-{stamp}");
         let file = format!("{stem}.pdf");
         let stage = Stage::new(downloads, "print", stem, vec![file])?;
         Ok(Self { stage })
@@ -134,7 +149,7 @@ mod tests {
     #[test]
     fn the_dialog_writes_into_a_private_stage_not_a_public_name() {
         let d = Dir::new();
-        let job = Job::create(&d.0, STAMP).unwrap();
+        let job = Job::create(&d.0, SUMMARY, STAMP).unwrap();
         let output = job.output();
         let stage = output.parent().unwrap();
         assert_eq!(stage.parent(), Some(d.0.as_path()));
@@ -159,7 +174,7 @@ mod tests {
     #[test]
     fn a_finished_print_is_published_under_the_bare_name_and_the_stage_removed() {
         let d = Dir::new();
-        let job = Job::create(&d.0, STAMP).unwrap();
+        let job = Job::create(&d.0, SUMMARY, STAMP).unwrap();
         d.print(&job);
         let published = job.publish().unwrap().unwrap();
         assert_eq!(published, d.0.join(BARE));
@@ -173,9 +188,22 @@ mod tests {
     }
 
     #[test]
+    fn only_the_grading_copys_own_title_changes_the_name() {
+        let d = Dir::new();
+        for title in [None, Some(""), Some("Practice Exam"), Some("../practice-grading")] {
+            assert_eq!(kind(title), SUMMARY);
+        }
+        let job = Job::create(&d.0, kind(Some("practice-grading")), STAMP).unwrap();
+        d.print(&job);
+        let published = job.publish().unwrap().unwrap();
+        assert_eq!(published, d.0.join("practice-grading-20261220-093000.pdf"));
+        assert_eq!(d.names(), ["practice-grading-20261220-093000.pdf"]);
+    }
+
+    #[test]
     fn a_late_regular_file_at_the_chosen_name_is_kept_and_the_pdf_numbered() {
         let d = Dir::new();
-        let job = Job::create(&d.0, STAMP).unwrap();
+        let job = Job::create(&d.0, SUMMARY, STAMP).unwrap();
         // Appears while the dialog is open, after GTK checked the name.
         fs::write(d.0.join(BARE), "earlier").unwrap();
         d.print(&job);
@@ -194,7 +222,7 @@ mod tests {
     fn a_late_dangling_symlink_is_never_written_through() {
         let d = Dir::new();
         let target = d.0.join("elsewhere.pdf");
-        let job = Job::create(&d.0, STAMP).unwrap();
+        let job = Job::create(&d.0, SUMMARY, STAMP).unwrap();
         std::os::unix::fs::symlink(&target, d.0.join(BARE)).unwrap();
         d.print(&job);
         let published = job.publish().unwrap().unwrap();
@@ -210,7 +238,7 @@ mod tests {
     #[test]
     fn a_late_directory_is_kept_and_the_pdf_numbered() {
         let d = Dir::new();
-        let job = Job::create(&d.0, STAMP).unwrap();
+        let job = Job::create(&d.0, SUMMARY, STAMP).unwrap();
         fs::create_dir(d.0.join(BARE)).unwrap();
         fs::write(d.0.join(BARE).join("inside"), "x").unwrap();
         d.print(&job);
@@ -232,7 +260,7 @@ mod tests {
         fs::write(d.0.join(BARE), "earlier").unwrap();
         // An export at the same second does not take a summary name.
         fs::write(d.0.join("practice-attempt-20261220-093000.json"), "{}").unwrap();
-        let job = Job::create(&d.0, STAMP).unwrap();
+        let job = Job::create(&d.0, SUMMARY, STAMP).unwrap();
         fs::create_dir(d.0.join("practice-summary-20261220-093000-2.pdf")).unwrap();
         d.print(&job);
         let published = job.publish().unwrap().unwrap();
@@ -246,13 +274,13 @@ mod tests {
     fn cancellation_leaves_nothing_behind() {
         let d = Dir::new();
         let downloads = d.0.join("Downloads");
-        let job = Job::create(&downloads, STAMP).unwrap();
+        let job = Job::create(&downloads, SUMMARY, STAMP).unwrap();
         assert_eq!(fs::read_dir(&downloads).unwrap().count(), 1);
         // Cancel: WebKit finishes without writing, or the operation goes away.
         drop(job);
         assert_eq!(fs::read_dir(&downloads).unwrap().count(), 0);
         // Finished, but the user had picked a printer or a file of their own.
-        let job = Job::create(&downloads, STAMP).unwrap();
+        let job = Job::create(&downloads, SUMMARY, STAMP).unwrap();
         assert_eq!(job.publish().unwrap(), None);
         assert_eq!(fs::read_dir(&downloads).unwrap().count(), 0);
     }
@@ -260,7 +288,7 @@ mod tests {
     #[test]
     fn a_failed_print_discards_its_partial_output() {
         let d = Dir::new();
-        let job = Job::create(&d.0, STAMP).unwrap();
+        let job = Job::create(&d.0, SUMMARY, STAMP).unwrap();
         fs::write(job.output(), &PDF[..10]).unwrap();
         drop(job);
         assert!(d.names().is_empty());
@@ -269,7 +297,7 @@ mod tests {
     #[test]
     fn any_extension_written_into_the_stage_is_kept() {
         let d = Dir::new();
-        let job = Job::create(&d.0, STAMP).unwrap();
+        let job = Job::create(&d.0, SUMMARY, STAMP).unwrap();
         let ps = job.output().with_extension("ps");
         fs::write(&ps, "%!PS").unwrap();
         let published = job.publish().unwrap().unwrap();
@@ -281,7 +309,7 @@ mod tests {
     #[test]
     fn a_staged_symlink_is_never_published_and_is_kept() {
         let d = Dir::new();
-        let job = Job::create(&d.0, STAMP).unwrap();
+        let job = Job::create(&d.0, SUMMARY, STAMP).unwrap();
         fs::write(d.0.join("secret"), "x").unwrap();
         std::os::unix::fs::symlink(d.0.join("secret"), job.output()).unwrap();
         let stage = job.output().parent().unwrap().to_owned();
@@ -296,7 +324,7 @@ mod tests {
     fn a_missing_downloads_directory_is_created_like_an_export() {
         let d = Dir::new();
         let downloads = d.0.join("Downloads");
-        let job = Job::create(&downloads, STAMP).unwrap();
+        let job = Job::create(&downloads, SUMMARY, STAMP).unwrap();
         assert!(downloads.is_dir());
         assert_eq!(
             job.output().parent().unwrap().parent(),
@@ -310,14 +338,14 @@ mod tests {
         let file = d.0.join("Downloads");
         fs::write(&file, "").unwrap();
         for dir in [PathBuf::from("Downloads"), file] {
-            assert!(Job::create(&dir, STAMP).is_err());
+            assert!(Job::create(&dir, SUMMARY, STAMP).is_err());
         }
         #[cfg(unix)]
         {
             let link = d.0.join("linked");
             std::os::unix::fs::symlink(&d.0, &link).unwrap();
             assert_eq!(
-                Job::create(&link, STAMP).err().unwrap().kind(),
+                Job::create(&link, SUMMARY, STAMP).err().unwrap().kind(),
                 io::ErrorKind::NotADirectory
             );
         }
@@ -328,7 +356,7 @@ mod tests {
     fn a_downloads_folder_replaced_by_a_symlink_before_publishing_gets_nothing() {
         let d = Dir::new();
         let downloads = d.0.join("Downloads");
-        let job = Job::create(&downloads, STAMP).unwrap();
+        let job = Job::create(&downloads, SUMMARY, STAMP).unwrap();
         d.print(&job);
         let moved = d.0.join("moved");
         fs::rename(&downloads, &moved).unwrap();
@@ -343,7 +371,7 @@ mod tests {
     fn a_renamed_file_is_published_under_its_own_name() {
         let d = Dir::new();
         fs::write(d.0.join("my-summary.pdf"), "earlier").unwrap();
-        let job = Job::create(&d.0, STAMP).unwrap();
+        let job = Job::create(&d.0, SUMMARY, STAMP).unwrap();
         // The user typed another basename in the chooser, which opens in the stage.
         let renamed = job.output().with_file_name("my-summary.pdf");
         fs::write(&renamed, PDF).unwrap();
@@ -357,7 +385,7 @@ mod tests {
         assert_eq!(d.names(), ["my-summary-2.pdf", "my-summary.pdf"]);
 
         // A name with no extension keeps having none.
-        let job = Job::create(&d.0, STAMP).unwrap();
+        let job = Job::create(&d.0, SUMMARY, STAMP).unwrap();
         fs::write(job.output().with_file_name("notes"), PDF).unwrap();
         assert_eq!(job.publish().unwrap().unwrap(), d.0.join("notes"));
         assert_eq!(fs::read(d.0.join("notes")).unwrap(), PDF);
@@ -366,7 +394,7 @@ mod tests {
     #[test]
     fn an_empty_stage_publishes_nothing_and_goes() {
         let d = Dir::new();
-        let job = Job::create(&d.0, STAMP).unwrap();
+        let job = Job::create(&d.0, SUMMARY, STAMP).unwrap();
         // Finished, but the user picked a printer or a file outside the stage.
         assert_eq!(job.publish().unwrap(), None);
         assert!(d.names().is_empty());
@@ -375,7 +403,7 @@ mod tests {
     #[test]
     fn two_files_in_the_stage_are_kept_and_neither_published() {
         let d = Dir::new();
-        let job = Job::create(&d.0, STAMP).unwrap();
+        let job = Job::create(&d.0, SUMMARY, STAMP).unwrap();
         d.print(&job);
         fs::write(job.output().with_file_name("other.pdf"), "other").unwrap();
         let stage = job.output().parent().unwrap().to_owned();
@@ -394,7 +422,7 @@ mod tests {
     fn a_failed_publish_keeps_the_staged_pdf() {
         use std::os::unix::fs::PermissionsExt;
         let d = Dir::new();
-        let job = Job::create(&d.0, STAMP).unwrap();
+        let job = Job::create(&d.0, SUMMARY, STAMP).unwrap();
         d.print(&job);
         let staged = job.output();
         fs::set_permissions(&d.0, fs::Permissions::from_mode(0o500)).unwrap();
@@ -428,7 +456,7 @@ mod tests {
     #[test]
     fn a_pdf_that_cannot_be_read_before_publishing_is_kept() {
         let d = Dir::new();
-        let job = Job::create(&d.0, STAMP).unwrap();
+        let job = Job::create(&d.0, SUMMARY, STAMP).unwrap();
         d.print(&job);
         let staged = job.output();
         LOOKUP_FAILURE.set(Some((0, EIO)));
@@ -462,7 +490,7 @@ mod tests {
     #[test]
     fn a_downloads_folder_replaced_by_a_real_directory_keeps_everything_on_cancel() {
         let d = Dir::new();
-        let job = Job::create(&d.0.join("Downloads"), STAMP).unwrap();
+        let job = Job::create(&d.0.join("Downloads"), SUMMARY, STAMP).unwrap();
         d.print(&job);
         let (original, replacement) = replace_downloads(&d, &job);
         drop(job);
@@ -474,7 +502,7 @@ mod tests {
     fn a_downloads_folder_replaced_by_a_real_directory_publishes_nothing() {
         let d = Dir::new();
         let downloads = d.0.join("Downloads");
-        let job = Job::create(&downloads, STAMP).unwrap();
+        let job = Job::create(&downloads, SUMMARY, STAMP).unwrap();
         d.print(&job);
         let (original, replacement) = replace_downloads(&d, &job);
         let unpublished = job.publish().unwrap_err();

@@ -7,6 +7,8 @@ import { useDispatch, useEngineState } from '../../shell/hooks';
 import { t, text } from '../../text/catalogue';
 import { NO_FILTERS, reviewItems, scoringModel, summaryModel, type ReviewFilters } from './model';
 import { Review } from './Review';
+import { SectionTwoCopy } from './GradingCopy';
+import { useGradingPrint } from './grading-print';
 import { Scoring } from './Scoring';
 import { cyberBreakdown } from './breakdown';
 import { Summary } from './Summary';
@@ -49,10 +51,11 @@ function SaveNotice({ status, file, onRetry }: { status: SaveState; file?: Expor
 
 /**
  * Results (B3.7; docs/decisions/practice-and-results.md): our own screen, opened from a finished attempt on Home. A
- * header names the form, the student and the attempt, with Print summary and Return to Home; three tabs hold the
+ * header names the form, the student and the attempt, with the two prints and Return to Home; three tabs hold the
  * summary, the read-only question review and Section II self-scoring. Every figure is the engine's, rebuilt from the
  * validated answers on each opening; judgments are `scoreCriterion` commands the storage binding saves with the
- * attempt. Printing shows the summary alone, with the no-official-scale statement.
+ * attempt. Print summary prints the summary alone, with the no-official-scale statement; Print Section II for grading
+ * prints every response with its guidelines, for someone to score by hand (GradingCopy.tsx).
  */
 export function ResultsScreen({ questions, answers, form, saveStatus, file, onRetrySave, onHome, onPrint, notice }: ResultsScreenProps) {
   const attempt = useEngineState(state => state.attempt, Object.is) as Attempt;
@@ -70,6 +73,7 @@ export function ResultsScreen({ questions, answers, form, saveStatus, file, onRe
   const breakdown = useMemo(() => cyberBreakdown(summary), [summary]);
   const items = useMemo(() => reviewItems(attempt, questions, answers), [attempt, questions, answers]);
   const parts = useMemo(() => scoringModel(attempt, results, questions, answers), [attempt, results, questions, answers]);
+  const grading = useGradingPrint();
   const decide = (criterion: string, value: Decision) => { dispatch({ type: 'scoreCriterion', criterion, value }); };
   const openView = (id: ResultsView) => {
     setView(id);
@@ -96,7 +100,10 @@ export function ResultsScreen({ questions, answers, form, saveStatus, file, onRe
           // Continue here can restore focus to Print or Home before Enter is released.
           if (event.key === 'Enter' && event.repeat) event.preventDefault();
         }}>
-          <Pill variant="secondary" size="nav" onClick={() => (onPrint ?? (() => window.print()))()}>{text.resultsPrint}</Pill>
+          <Pill variant="secondary" size="nav" onClick={() => { grading.clear(); (onPrint ?? (() => window.print()))(); }}>{text.resultsPrint}</Pill>
+          <Pill variant="secondary" size="nav" onClick={() => {
+            void grading.print(<SectionTwoCopy parts={parts} questions={questions} form={form} name={attempt.studentName} attempt={attempt.id} />);
+          }}>{text.gradingPrint}</Pill>
           <Pill variant="primary" size="nav" onClick={onHome}>{text.resultsHome}</Pill>
         </div>
       </div>

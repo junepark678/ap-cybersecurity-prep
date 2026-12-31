@@ -9,13 +9,12 @@ import { Blocks } from '../../render';
 import { t, text } from '../../text/catalogue';
 import { annotationsFor } from '../../annotations';
 import { blocksOf, data, domId, inlineBlocks, notesIn, type CriterionView, type PartScoring, type SubpartView } from './model';
+import { GuideNotes, pointsPossible, subLabel, subpartKey } from './Guide';
 import { Notes } from './Review';
 
 const PARTS = 'scoring-part';
 const SOURCES = 'scoring-sources';
 const COMPACT = 'compact';
-/** List tones: guidance, does not earn, earns. Fixed values, never shown. */
-const TONE = { info: 'info', no: 'no', yes: 'yes' } as const;
 /** Radio values for the three judgments; `scoreCriterion` takes 1, 0 or null (unscored, initial or cleared). */
 type Choice = 'earned' | 'not' | 'unscored';
 const toChoice = (decision: Decision): Choice => decision === 1 ? 'earned' : decision === 0 ? 'not' : 'unscored';
@@ -26,18 +25,7 @@ const CHOICES = [
   { value: 'unscored', label: text.scoringUnscored, tone: 'neutral' },
 ] as const;
 
-const subLabel = (sub: string | null) => sub ? t('subpartLabel', { sub }) : '';
 const layer = (store: AnnotationStore, key: string) => ({ ...annotationsFor(store, key), reopen: false });
-
-function InlineList({ title, items, scope, exam, tone }: { title: string; items: readonly unknown[]; scope: string; exam: string; tone: string }) {
-  if (!items.length) return null;
-  return <section class={`Guide__list Guide__list--${tone}`}>
-    <h5 class="Guide__listTitle">{title}</h5>
-    <ul>{items.map((item, index) => <li key={index}>
-      <Blocks blocks={inlineBlocks(item as Parameters<typeof inlineBlocks>[0])} scope={domId(scope, index)} exam={exam} />
-    </li>)}</ul>
-  </section>;
-}
 
 function Criterion({ part, sub, criterion, exam, readOnly, onDecide }: {
   part: string; sub: string | null; criterion: CriterionView; exam: string; readOnly: boolean; onDecide: (id: string, value: Decision) => void;
@@ -57,26 +45,16 @@ function Guidelines({ letter, subpart, exam, readOnly, onDecide }: {
   letter: string; subpart: SubpartView; exam: string; readOnly: boolean; onDecide: (id: string, value: Decision) => void;
 }) {
   const [model, setModel] = useState(false);
-  const key = `${letter}${subpart.sub ? `-${subpart.sub}` : ''}`;
+  const key = subpartKey(letter, subpart.sub);
   return <section class="Guide" aria-labelledby={`guide-${key}`} data-subpart={key}>
     <header class="Guide__head">
       <h4 class="Guide__title" id={`guide-${key}`}>{t('scoringSubpartTitle', { part: letter, sub: subLabel(subpart.sub) })}</h4>
-      <span class="Guide__points">{subpart.points === 1 ? text.scoringPointsOne : t('scoringPoints', { points: subpart.points })}</span>
+      <span class="Guide__points">{pointsPossible(subpart.points)}</span>
       <span class="Guide__skill">{t('scoringSkill', { skill: subpart.skill, lo: subpart.lo.join(', ') })}</span>
     </header>
     <ol class="Guide__criteria">{subpart.criteria.map(criterion =>
       <Criterion key={criterion.id} part={letter} sub={subpart.sub} criterion={criterion} exam={exam} readOnly={readOnly} onDecide={onDecide} />)}</ol>
-    <InlineList title={text.scoringGuidance} items={subpart.guidance} scope={domId('guide', key, 'guidance')} exam={exam} tone={TONE.info} />
-    <InlineList title={text.scoringNoEarn} items={subpart.noEarn} scope={domId('guide', key, 'noearn')} exam={exam} tone={TONE.no} />
-    <InlineList title={text.scoringEarnExamples} items={subpart.earnExamples} scope={domId('guide', key, 'earn-ex')} exam={exam} tone={TONE.yes} />
-    <InlineList title={text.scoringNoEarnExamples} items={subpart.noEarnExamples} scope={domId('guide', key, 'noearn-ex')} exam={exam} tone={TONE.no} />
-    {subpart.notes ? <section class="Guide__list Guide__list--info">
-      <h5 class="Guide__listTitle">{text.scoringNotes}</h5><p class="Guide__note">{subpart.notes}</p>
-    </section> : null}
-    {subpart.evidence.length ? <section class="Guide__list Guide__list--info">
-      <h5 class="Guide__listTitle">{text.scoringEvidence}</h5>
-      <ul class="Guide__evidence">{subpart.evidence.map(row => <li key={`${row.source}-${row.row}`}>{t('scoringEvidenceRow', { source: row.source, row: row.row })}</li>)}</ul>
-    </section> : null}
+    <GuideNotes subpart={subpart} scope={domId('guide', key)} exam={exam} />
     <div class="Guide__model">
       <Disclosure open={model} onToggle={() => setModel(!model)} controls={domId('model', key)}>{model ? text.scoringModelHide : text.scoringModelShow}</Disclosure>
       <section class="Guide__modelBody" id={domId('model', key)} hidden={!model} aria-label={text.scoringModel}>

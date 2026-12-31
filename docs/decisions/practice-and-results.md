@@ -133,6 +133,13 @@ unscored. Save each judgment locally and allow revision on reopening.
 Clearing any judgment immediately hides the points total and composite.
 In a read-only window disable scoring until takeover.
 
+*Added on 2026-12-31.* Results can also print Section II for hand grading, as
+one document: a score sheet, then each prompt, written response, criterion,
+note and model response, then the sources. Every criterion has an empty box
+for Earned and for Not earned, whatever was judged on screen, and the sheet
+carries the no-official-scale statement. Points counted by hand are not entered
+back except by judging the criteria in the app.
+
 **Check.** With 40 correct, nine ones and four zeros give 13/14 scored and
 no composite. A final zero gives 9/14 points and **65.95%**. Change that
 zero to one for 10/14 and **68.10%**. Clear it and reopen to see 13/14

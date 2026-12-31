@@ -6,9 +6,10 @@
 //! exam page, so the response is refused here, where the engine tells a
 //! document load from a download. WebKitGTK supplies this response policy.
 //!
-//! It also presets GTK's print dialog so that a printed summary is staged in
-//! Downloads and published there once printing has finished (#307), and says
-//! where a printed summary or an export was kept if it could not be published.
+//! It also presets GTK's print dialog so that a printed summary or grading copy
+//! is staged in Downloads and published there once printing has finished (#307),
+//! and says where a printed file or an export was kept if it could not be
+//! published.
 
 use std::path::Path;
 
@@ -49,13 +50,13 @@ pub fn turn_off_webgl(window: &WebviewWindow) {
     });
 }
 
-/// "Print summary" calls `window.print()`, and WebKitGTK then runs GTK's print
-/// dialog. Left alone, its Print to File writes `output.pdf` into whatever
-/// directory the app was started from. Preselect Print to File, as a PDF in a
-/// private stage inside Downloads, and publish whatever single file the job
-/// wrote there under a free name once it has finished (print.rs). The dialog
-/// still opens, modal, and any printer or file GTK offers can be chosen; the
-/// shell never touches a path the user picked outside the stage. A finished
+/// The results' print buttons call `window.print()`, and WebKitGTK then runs
+/// GTK's print dialog. Left alone, its Print to File writes `output.pdf` into
+/// whatever directory the app was started from. Preselect Print to File, as a
+/// PDF in a private stage inside Downloads, and publish whatever single file
+/// the job wrote there under a free name once it has finished (print.rs). The
+/// dialog still opens, modal, and any printer or file GTK offers can be chosen;
+/// the shell never touches a path the user picked outside the stage. A finished
 /// file that cannot be published stays in the stage, and a dialog says where.
 pub fn print_to_downloads(window: &WebviewWindow) {
     use std::cell::RefCell;
@@ -65,8 +66,9 @@ pub fn print_to_downloads(window: &WebviewWindow) {
     let _ = window.with_webview(move |webview| {
         webview.inner().connect_print(move |view, operation| {
             let stamp = crate::guard::utc_stamp(std::time::SystemTime::now());
+            let kind = crate::print::kind(view.title().as_deref());
             let Some(job) = crate::export::downloads(&app)
-                .and_then(|dir| crate::print::Job::create(&dir, &stamp).ok())
+                .and_then(|dir| crate::print::Job::create(&dir, kind, &stamp).ok())
             else {
                 return false;
             };
@@ -100,9 +102,9 @@ pub fn print_to_downloads(window: &WebviewWindow) {
                     Ok(Some(_)) => {}
                     Ok(None) => eprintln!("Printed to a printer or a file outside the stage"),
                     Err(unpublished) => {
-                        eprintln!("Could not save the printed summary: {unpublished}");
+                        eprintln!("Could not save the printed file: {unpublished}");
                         if let Some(folder) = &unpublished.kept {
-                            tell_kept(&view, "The printed summary", folder);
+                            tell_kept(&view, "The printed file", folder);
                         }
                     }
                 }
