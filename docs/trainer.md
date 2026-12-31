@@ -3,7 +3,8 @@
 The Trainer asks questions on the skills that need work, one after another or in
 short sets, and has one-page sheets to read. Every answer is explained.
 
-You have two files:
+Choose your device on the [GitHub Releases page](https://github.com/junepark678/ap-cybersecurity-prep/releases).
+Open the release’s **Assets** list. You only need the file for your device.
 
 - the **AppImage**, for your Linux computer. It holds the mock exams and the
   Trainer.
@@ -279,7 +280,9 @@ answers stay on the computer.
 
 ## Update
 
-You keep your progress: it is stored apart from the two files.
+Download the new file from [GitHub Releases](https://github.com/junepark678/ap-cybersecurity-prep/releases).
+Your progress is stored separately. If you already have Android build 29974741,
+the first public prerelease is the same build.
 
 **Computer:** close the app. Put the new AppImage where the old one was, allow
 it to run, and open it. Delete the old file.

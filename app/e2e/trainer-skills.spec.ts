@@ -418,6 +418,9 @@ test.describe('export', () => {
     test.setTimeout(90_000);
     await openHarness(page, appUrl, `${YEAR}&home`);
     await go(page, 'progress');
+    // The mistakes list loads above Save and can move it between pointer down and pointer up.
+    await expect(heading(page, trainerText.progress)).toBeVisible();
+    await expect(page.getByText(numbersText.mistakesLooking)).toHaveCount(0);
     const [download] = await Promise.all([page.waitForEvent('download'), button(page, skillsText.exportAction).click()]);
     expect(download.suggestedFilename()).toBe('trainer-log-2026-12-24.jsonl');
     await expect(page.getByText(skillsText.exportSent)).toBeVisible();

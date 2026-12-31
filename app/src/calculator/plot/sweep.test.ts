@@ -233,7 +233,7 @@ describe('exact repros of round 4', () => {
       if (curve.roots.length !== 3 || !curve.roots.every((root, index) => (index === 1 ? root === 0 : Math.abs(root - wanted[index]!) <= Math.max(dx / 4, 1e-6)))) problems.push(`${columns}: ${curve.roots}`);
     }
     expect(problems.slice(0, 12)).toEqual([]);
-  });
+  }, 30_000); // This case samples all 1,141 widths, which can exceed 5 s on shared runners.
 
   it('tan(x) at 601 columns still reads its root at 0 exactly, and floor(x) still reads a zero stretch from 0 to 1 (J-SNAP)', () => {
     expect(mapped('tan(x)', DEFAULT, 601, 400).curve.roots).toContain(0);

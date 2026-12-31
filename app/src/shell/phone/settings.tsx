@@ -149,7 +149,7 @@ export function settingsBase(learner: Learner, dev: string, sync: SyncPart, pack
 /** What the engine gives Settings to work with. */
 export interface SettingsHost {
   sync: SyncSetup | null;
-  packs: { readonly list: readonly ListedPack[]; subscribe(listener: () => void): () => void } | null;
+  packs: { readonly list: readonly ListedPack[] } | null;
   /** This device, whose id a copied installation changes. */
   dev(): string;
   /** Every line this device holds: a reset covers all of them. */
@@ -185,7 +185,6 @@ export function createSettings({ sync, packs, dev, stored, version, publish, sav
   let listing = false;
   /** The stars that were asked for and are still being written: a tap that follows is held against them, not against the record. */
   const starring = new Map<string, boolean>();
-  packs?.subscribe(publish);
 
   function readList() {
     if (listing || list) return;

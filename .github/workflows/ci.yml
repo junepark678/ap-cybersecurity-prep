@@ -26,6 +26,11 @@ jobs:
       - uses: astral-sh/setup-uv@0c5e2b8115b80b4c7c5ddf6ffdd634974642d182 # v5.4.1
         with:
           enable-cache: true
+      - name: Install the print font used by the shared formula corpus
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends fontconfig texlive-base lmodern
+          kpsewhich latinmodern-math.otf
       - name: Set up and check content
         id: checks
         shell: bash

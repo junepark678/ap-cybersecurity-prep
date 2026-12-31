@@ -4,7 +4,7 @@ import type { Page } from '@playwright/test';
 import { expect, test } from './fixtures.ts';
 import { expectNoHorizontalOverflow } from './harness.ts';
 import { appRoot } from './support/paths.ts';
-import { bankItems, releaseBank, serveBank } from './support/trainer-bank.ts';
+import { bankItems, BEFORE_BC, releaseBank, serveBank } from './support/trainer-bank.ts';
 import { enterTrainer } from './support/trainer-open.ts';
 import type {} from './support/trainer-native.ts';
 import type { TrainerItem } from '../src/trainer/types.ts';
@@ -25,13 +25,12 @@ test.use({ deviceScaleFactor: 1, timezoneId: 'UTC', locale: 'en-US' });
 const NOW = Date.UTC(2027, 0, 15, 9), DAY = 86_400_000;
 /** Longer than the time in which a second tap is taken for a slip. */
 const SETTLED = 400;
-const BEFORE = ['cy', 'sat-rw', 'sat-math'];
 const added = fill(startText.added, { program: programNames.bc });
 
 let before: string, after: string, items: Map<string, TrainerItem>, bridge: string;
 test.beforeAll(async () => {
   test.setTimeout(600_000);
-  before = releaseBank(BEFORE);
+  before = releaseBank(BEFORE_BC);
   after = releaseBank();
   items = bankItems(after);
   const { outputFiles: [script] } = await build({ entryPoints: [join(appRoot, 'e2e/support/trainer-native.ts')], bundle: true, write: false });

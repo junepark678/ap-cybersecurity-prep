@@ -17,9 +17,9 @@ beforeEach(() => {
 });
 afterEach(() => rmSync(work, { recursive: true, force: true }));
 
-/** What `releaseBank` answers in a process of its own, as in a Playwright worker. */
-const worker = (env: Record<string, string> = {}) => new Promise<string>((done, failed) => {
-  const code = `import(${JSON.stringify(helper)}).then(m => process.stdout.write(m.releaseBank(['sat-rw'])))`;
+/** Run the bank helper in a separate process, as in global setup and Playwright workers. */
+const worker = (env: Record<string, string> = {}, action = "process.stdout.write(m.releaseBank(['sat-rw']))") => new Promise<string>((done, failed) => {
+  const code = `import(${JSON.stringify(helper)}).then(m => { ${action} })`;
   const child = spawn(process.execPath, ['-e', code], {
     env: { ...process.env, UV_BIN: join(work, 'uv'), APCY_E2E_OUT: join(work, 'out'), APCY_E2E_RUN_ID: 'run', APCY_E2E_BANKS: '', ...env }
   });
@@ -44,4 +44,14 @@ test('a bank that is handed in is used as it is', async () => {
   mkdirSync(handed, { recursive: true });
   expect(await worker({ APCY_E2E_BANKS: join(work, 'banks') })).toBe(handed);
   expect(() => compiled()).toThrow('ENOENT');
+}, 30_000);
+
+test('full setup prepares all three banks for workers without a compiler', async () => {
+  await worker({}, 'm.prepareTrainerBanks()');
+  expect(compiled()).toBe(3);
+  await worker({ UV_BIN: join(work, 'missing') }, `
+    m.releaseBank();
+    m.releaseBank(['cy', 'sat-rw', 'sat-math']);
+    m.releaseBank(['sat-rw']);
+  `);
 }, 30_000);

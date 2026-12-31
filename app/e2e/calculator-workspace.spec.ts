@@ -554,12 +554,16 @@ test.describe('calculator workspace', () => {
   });
 
   test('draws the relative of a key beside the key\'s own sign, never across it (S1)', async ({ page, appUrl, shot }) => {
-    for (const [look, width, height] of [['exam', 960, 540], ['exam', 400, 540], ['phone', 412, 870], ['phone', 360, 640]] as const) {
+    for (const [look, width, height, wideFont] of [['exam', 960, 540], ['exam', 400, 540], ['phone', 412, 870], ['phone', 360, 640], ['phone', 360, 640, true]] as const) {
       await open(page, appUrl, { query: `&look=${look}`, width, height });
+      // A wider system face can change the width of cos and tan. Use a bundled font for a repeatable case.
+      if (wideFont) await page.evaluate(() => document.documentElement.style.setProperty('--font-ui', 'var(--font-code)'));
       if (look === 'exam') await part(page.locator('.WkBar'), 'keypad').click();
       for (const name of ['numbers', 'functions'] as const) {
         if (name === 'functions') await key(page, 'page-functions').click();
-        const at = `${look} ${width} ${name}`;
+        // Opening a keypad page can load additional font subsets after the workspace is ready.
+        await page.evaluate(() => document.fonts.ready);
+        const at = `${look} ${width} ${name}${wideFont ? ' wide font' : ''}`;
         const faults = await page.locator('.WkKey').evaluateAll(keys => keys.flatMap(one => {
           const [own, more, face] = [one.querySelector('.WkKey__face > .WkKey__text'), one.querySelector('.WkKey__more'), one.querySelector('.WkKey__face')!.getBoundingClientRect()];
           if (!own || !more) return [];

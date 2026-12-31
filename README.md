@@ -1,5 +1,16 @@
 # AP Cybersecurity Prep
 
+**[Download Practice Exam and Trainer v0.1.0-rc.1](https://github.com/junepark678/ap-cybersecurity-prep/releases/tag/v0.1.0-rc.1)** · Public prerelease
+
+| Device | Download | What's included |
+| --- | --- | --- |
+| Android 8+ phone | [Trainer for ARM64](https://github.com/junepark678/ap-cybersecurity-prep/releases/download/v0.1.0-rc.1/trainer-0.1.0-29974741-arm64.apk) | Daily practice and focus sheets |
+| Linux x86-64 | [Practice Exam AppImage](https://github.com/junepark678/ap-cybersecurity-prep/releases/download/v0.1.0-rc.1/Practice_Exam-release-x86_64.AppImage) | All 15 mock exams and the Trainer |
+
+For Android x86-64, checksums and known limits, see the [release notes](https://github.com/junepark678/ap-cybersecurity-prep/releases/tag/v0.1.0-rc.1).
+Both apps work offline. Follow the [installation and sync guide](docs/trainer.md)
+to share progress. On Android, install updates over your existing app.
+
 Start with the [study plan](study/plan.md). Pick a topic on the
 [checklist](study/checklist.md), read its guide, then try the linked worksheet
 before opening the answers. The [study index](study/README.md) also lists the
@@ -58,8 +69,7 @@ PDFs, or start in the `pdf/` folder if you already have them.
 
 ## Open Practice Exam
 
-The internal Linux x86-64 AppImage includes all 15 forms. Distribution
-approval is pending. See the [desktop build instructions](app/README.md#desktop-builds)
+The Linux x86-64 AppImage includes all 15 forms. See the [desktop build instructions](app/README.md#desktop-builds)
 and [native verification](docs/app/native-verification.md). The app is for practice and self-review.
 Its scores and timing are not official exam results or predictions. See the
 [app guide](app/README.md) for setup, saved work, printing, and limits.
@@ -191,6 +201,11 @@ uv run apcy compile exams/exam-1 -o "$out/exam-1" --check
 uv run apcy render exams/exam-1 -o "$out/pdf"
 uv run apcy render exams/exam-1 -o "$out/pdf" --check
 ```
+
+### Release the apps
+
+Follow the [app release guide](docs/app-releases.md) to prepare, verify and publish
+the Linux and Android downloads. The print rehearsal below uses test content.
 
 ### Rehearse a fixture release
 

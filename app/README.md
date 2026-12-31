@@ -1,7 +1,8 @@
 # Practice Exam app guide
 
-The internal Linux x86-64 AppImage has five forms each for Cybersecurity,
-Calculus BC and SAT, in that order. Distribution approval is pending.
+[Download the Linux x86-64 AppImage](https://github.com/junepark678/ap-cybersecurity-prep/releases/tag/v0.1.0-rc.1)
+from the public prerelease. It has five forms each for Cybersecurity,
+Calculus BC and SAT, in that order.
 The Calculus AB profile is used only for development.
 
 On Home, select a program and then **Choose** beside a form. For SAT,
@@ -54,7 +55,7 @@ This folder builds a static browser app from the committed fixture packages. Run
 
 Every build can carry the Trainer's compiled bank in `trainer/` ([ADR 0010](../docs/decisions/0010-trainer.md) section 3.5). Development builds take the committed output of the `fxtrainer` fixture, need no Python, and add `gallery-trainer.html`, the Trainer on its own. `APCY_TRAINER_BANK=<dir>` gives a development build another bank that `apcy trainer compile -o <dir>` wrote; a release ignores it. `node scripts/build.mjs --trainer-only` writes `dist-trainer/`, the Trainer without exam code or data. With `--release` it also needs `APCY_APK_LICENCES`, the file that `scripts/android/apk-licences.mjs` writes; `tools/android.sh` sees to that.
 
-The browser tests that need a release's bank (`releaseBank` in [e2e/support/trainer-bank.ts](e2e/support/trainer-bank.ts)) compile each one once for a run, in the first worker that asks while the others wait. `APCY_E2E_BANKS=<dir>` hands in banks already compiled from the same sources: a directory in it named `trainer-bank-cy-bc-sat-rw-sat-math`, or with the programs of a part, is used as it is.
+The browser tests compile each [Trainer bank](e2e/support/trainer-bank.ts) once per run. By default the first worker that needs a bank builds it while the others wait. Full CI sets `APCY_E2E_PREPARE_BANKS=1` to compile all three banks in sequence before the workers start. To reuse banks compiled from the same sources, set `APCY_E2E_BANKS=<dir>`. The tests use subdirectories named after the included programs, such as `trainer-bank-cy-bc-sat-rw-sat-math`.
 
 A release holds the questions of the programs in `RELEASE_PROGRAMS` in [trainer-packs.mjs](scripts/trainer-packs.mjs), and no others: at present Cybersecurity (`cy`), Calculus BC (`bc`), Reading and Writing (`sat-rw`) and Math (`sat-math`). The change that lands a program's last content adds its name. The app offers a program only when the build has a question for it. A release, on the web and in the AppImage, runs `apcy trainer compile --program` and `apcy trainer coverage --require-release` for the listed programs, and refuses a bank that lacks the pack, questions or a sheet of one of their skills, holds another program's pack, lists a pack with another hash, holds fixture content or a mock exam id, or is over a limit:
 

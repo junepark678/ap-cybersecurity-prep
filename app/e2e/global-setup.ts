@@ -4,6 +4,7 @@ import { cp, mkdir, readdir, readFile, rm, stat, writeFile } from 'node:fs/promi
 import { join, relative } from 'node:path';
 import { startStaticServer } from './static-server.ts';
 import { distDir, fileRootDir, outDir, runId } from './support/paths.ts';
+import { prepareTrainerBanks } from './support/trainer-bank.ts';
 
 async function listFiles(root: string, directory = root): Promise<string[]> {
   const found: string[] = [];
@@ -46,6 +47,7 @@ export default async function globalSetup() {
   if (JSON.stringify(source) !== JSON.stringify(copy)) throw new Error('The file:// copy of dist does not list the same files as dist.');
   for (const name of source) if (await digest(join(dist, name)) !== await digest(join(destination, name))) throw new Error(`The file:// copy of dist differs from dist at ${name}.`);
 
+  if (process.env.APCY_E2E_PREPARE_BANKS === '1') prepareTrainerBanks();
   const server = await startStaticServer(dist);
   process.env.APCY_HTTP_ORIGIN = server.origin;
   return async () => { await server.close(); };

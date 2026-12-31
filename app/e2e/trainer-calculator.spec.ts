@@ -323,6 +323,9 @@ test('after every action in the calculator the next key is still the calculator\
   expect(await rows()).toBe(count);
 
   // The plus: a row, a table, and put away.
+  // Keep a curve on screen for the clicks beside the menus. The last deleted curve's graph goes away on a timer.
+  await write('y=x');
+  await expect(outsidePopup).toBeVisible();
   await wk('add').click();
   await choice(words.expression).click();
   await untouched('Expression, pointer');

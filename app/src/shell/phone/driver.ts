@@ -3,7 +3,7 @@
 import { readdirSync, readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { runInNewContext } from 'node:vm';
-import { render } from 'preact';
+import { act } from 'preact/test-utils';
 import { afterEach, beforeEach, expect, vi } from 'vitest';
 import { fakeDeviceHost, fakePrivateStore, fakeSyncFolder } from '../../trainer/fakes';
 import type { TrainerIndex, TrainerItem, TrainerPack } from '../../trainer/types';
@@ -60,17 +60,14 @@ export async function phone(native: Device = device(), page: PhonePage = 'onboar
   const parts: Told = {}, signals: Signal[] = [];
   const root = document.body.appendChild(document.createElement('div'));
   let serial = 1, under = !!place?.over;
-  const listens = vi.spyOn(document, 'addEventListener');
   const snapshots = new Set<() => void>();
-  mountPhone(root, {
+  const unmount = mountPhone(root, {
     // As `Bridge.kt` says it: where the phone stands, and then what waited.
     hello: () => JSON.stringify([{ type: 'at', page, skill: place?.skill ?? null, serial, over: under }, ...restored ? [{ type: 'restored' }] : []].map(intent => JSON.stringify(intent))),
     snapshot: message => { Object.assign(parts, (JSON.parse(message) as Snapshot).parts); for (const see of snapshots) see(); },
     signal: message => { signals.push(JSON.parse(message) as Signal); },
     gestureExclusion: () => {}, clearGestureExclusion: () => {},
   }, async () => backend);
-  const listeners = listens.mock.calls.filter(([type]) => type === 'visibilitychange').map(([, listener]) => listener);
-  listens.mockRestore();
   const send = (intent: Intent) => { window.phoneEngine!.receive(JSON.stringify(intent)); };
   let last = page;
   /**
@@ -84,7 +81,6 @@ export async function phone(native: Device = device(), page: PhonePage = 'onboar
     return serial;
   };
   const log = (type: string) => backend.log.lines().filter(line => line.type === type).map(({ raw }) => JSON.parse(raw) as Record<string, unknown>);
-  await vi.waitFor(() => { expect(parts.practice).toBeTruthy(); }, { timeout: 4000 });
   /** Holds the next write to the store until `release` is called, as slow storage does. */
   const slow = () => {
     let release = () => {};
@@ -106,11 +102,11 @@ export async function phone(native: Device = device(), page: PhonePage = 'onboar
   const close = () => {
     closed = true;
     running.delete(close);
-    for (const listener of listeners) document.removeEventListener('visibilitychange', listener);
-    render(null, root);
+    void act(unmount);
     root.remove();
   };
   running.add(close);
+  await vi.waitFor(() => { expect(parts.practice).toBeTruthy(); }, { timeout: 4000 });
   return { native, backend, parts, signals, snapshots, root, send, at, log, slow, tap, hide, close, sets: backend.sets!, up: backend.next!.up.sets };
 }
 export type Phone = Awaited<ReturnType<typeof phone>>;

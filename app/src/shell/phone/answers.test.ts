@@ -140,6 +140,20 @@ describe('what was entered stays until it is saved', () => {
 });
 
 describe('after the system has closed the app', () => {
+  it('does not redraw a departing question after the phone has closed', async () => {
+    const app = await begun();
+    await vi.waitFor(() => expect(app.parts.document?.serial).toBe(2));
+    vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout'] });
+    try {
+      app.at('practice');
+      app.close();
+      await vi.advanceTimersByTimeAsync(1000);
+      expect(app.root.childElementCount).toBe(0);
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
   it('puts a set of a skill\'s page back on the question page with what was entered, and the next choice goes to it', async () => {
     const before = await drilling();
     const first = asked(before.sets.view());

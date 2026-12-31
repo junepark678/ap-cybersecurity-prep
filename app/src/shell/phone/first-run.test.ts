@@ -3,7 +3,8 @@
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { runInNewContext } from 'node:vm';
-import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { act } from 'preact/test-utils';
+import { afterEach, beforeEach, describe, expect, it, onTestFinished, vi } from 'vitest';
 import type { TrainerPackLoader } from '../../content/trainer-packs';
 import { lineWriter } from '../../testing/trainer-log';
 import { fakeDeviceHost, fakePrivateStore, fakeSyncFolder } from '../../trainer/fakes';
@@ -35,7 +36,8 @@ async function start(native = device()): Promise<Phone> {
     gestureExclusion: () => {}, clearGestureExclusion: () => {},
   };
   const backend = await openBackend(loader, native, localStorage);
-  mountPhone(document.createElement('div'), shell, async () => backend);
+  const unmount = mountPhone(document.createElement('div'), shell, async () => backend);
+  onTestFinished(() => act(unmount));
   let serial = 0;
   const send = (intent: Intent) => { window.phoneEngine!.receive(JSON.stringify(intent)); };
   const phone: Phone = { parts, signals, send, backend, at: page => { send({ type: 'at', page, skill: null, serial: ++serial }); } };

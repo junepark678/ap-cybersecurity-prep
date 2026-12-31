@@ -475,7 +475,7 @@ export function mountTrainer(element: HTMLElement): void {
   // Before anything is drawn: the effect that asks for it runs only after the first paint.
   void openForWindow();
   // The phone app has native screens (#706): the page then only keeps the Trainer running and shows a document.
-  if (window.PhoneShell) return mountPhone(element, window.PhoneShell, openForWindow);
+  if (window.PhoneShell) return void mountPhone(element, window.PhoneShell, openForWindow);
   const nav = createTrainerNav();
   async function open(): Promise<TrainerBackend> {
     const backend = await openForWindow();

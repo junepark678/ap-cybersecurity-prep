@@ -6,8 +6,19 @@ import { RELEASE_PROGRAMS } from '../../scripts/trainer-packs.mjs';
 import type { TrainerItem, TrainerPack } from '../../src/trainer/types';
 import { outDir, repoRoot, runId } from './paths.ts';
 
-/** The longest that a worker waits for another's bank, which is the time a test's preparation may take. */
+/** The longest that a worker waits for another's bank in a run with on-demand compilation. */
 const COMPILE_MS = 600_000;
+
+export const BEFORE_BC = ['cy', 'sat-rw', 'sat-math'] as const;
+export const READING_ONLY = ['sat-rw'] as const;
+
+/** Two cold compiles can together exceed the beforeAll timeout. Run them serially outside the workers in full CI. */
+export function prepareTrainerBanks() {
+  for (const programs of [RELEASE_PROGRAMS, BEFORE_BC, READING_ONLY]) {
+    console.log('Preparing Trainer bank for', programs.join(', '));
+    releaseBank(programs);
+  }
+}
 
 /**
  * The question bank that a release holds, or its part for `programs`, compiled from `trainer/content` once for a run of
