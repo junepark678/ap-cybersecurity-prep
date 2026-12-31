@@ -1,0 +1,16 @@
+{
+  "androidCommit": "b6fba8b7ed949b1345c783bdf20b64b7a3e75655",
+  "certificateSha256": "f3a156de1e39957137989acf5b03f959c48ea5000236a46082e85d6c72d0c932",
+  "desktopCommit": "e033758f08f8bd3450ebca05e6069f4b31fe3f95",
+  "sha256": {
+    "Practice_Exam-release-x86_64.AppImage": "16d7801571d3ed11f80aa7cafc16a314b527c540fe65761bea86f25135d24682",
+    "THIRD-PARTY-LICENSES.txt": "1d50a76a918bb1615554f6e7390cf1adff71840cdadffc83c0f931b7a05d7955",
+    "trainer-0.1.0-29974741-arm64.apk": "08bb71d4a18039110bf65caa954b910e81b9434e0fee4c696702d548f43f1bdb",
+    "trainer-0.1.0-29974741-x86_64.apk": "c0a52d778313df3fad63e09f227d52a0677d765a1d4d0572d38fe725248940f7"
+  },
+  "tag": "v0.1.0-rc.2",
+  "target": "e033758f08f8bd3450ebca05e6069f4b31fe3f95",
+  "trainerSha256": "0e008cd0075dd7ce908233e4f116300c3f8f2de8b151bc1e4d000e8ed0ef2888",
+  "version": "0.1.0",
+  "versionCode": 29974741
+}
