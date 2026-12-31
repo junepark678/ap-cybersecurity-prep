@@ -1,13 +1,13 @@
 # AP Cybersecurity Prep
 
-**[Download Practice Exam and Trainer v0.1.0-rc.1](https://github.com/junepark678/ap-cybersecurity-prep/releases/tag/v0.1.0-rc.1)** · Public prerelease
+**[Download Practice Exam and Trainer v0.1.0-rc.2](https://github.com/junepark678/ap-cybersecurity-prep/releases/tag/v0.1.0-rc.2)** · Public prerelease
 
 | Device | Download | What's included |
 | --- | --- | --- |
-| Android 8+ phone | [Trainer for ARM64](https://github.com/junepark678/ap-cybersecurity-prep/releases/download/v0.1.0-rc.1/trainer-0.1.0-29974741-arm64.apk) | Daily practice and focus sheets |
-| Linux x86-64 | [Practice Exam AppImage](https://github.com/junepark678/ap-cybersecurity-prep/releases/download/v0.1.0-rc.1/Practice_Exam-release-x86_64.AppImage) | All 15 mock exams and the Trainer |
+| Android 8+ phone | [Trainer for ARM64](https://github.com/junepark678/ap-cybersecurity-prep/releases/download/v0.1.0-rc.2/trainer-0.1.0-29974741-arm64.apk) | Daily practice and focus sheets |
+| Linux x86-64 | [Practice Exam AppImage](https://github.com/junepark678/ap-cybersecurity-prep/releases/download/v0.1.0-rc.2/Practice_Exam-release-x86_64.AppImage) | All 15 mock exams and the Trainer |
 
-For Android x86-64, checksums and known limits, see the [release notes](https://github.com/junepark678/ap-cybersecurity-prep/releases/tag/v0.1.0-rc.1).
+For Android x86-64, checksums and known limits, see the [release notes](https://github.com/junepark678/ap-cybersecurity-prep/releases/tag/v0.1.0-rc.2).
 Both apps work offline. Follow the [installation and sync guide](docs/trainer.md)
 to share progress. On Android, install updates over your existing app.
 

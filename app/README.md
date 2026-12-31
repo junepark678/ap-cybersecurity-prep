@@ -1,6 +1,6 @@
 # Practice Exam app guide
 
-[Download the Linux x86-64 AppImage](https://github.com/junepark678/ap-cybersecurity-prep/releases/tag/v0.1.0-rc.1)
+[Download the Linux x86-64 AppImage](https://github.com/junepark678/ap-cybersecurity-prep/releases/tag/v0.1.0-rc.2)
 from the public prerelease. It has five forms each for Cybersecurity,
 Calculus BC and SAT, in that order.
 The Calculus AB profile is used only for development.

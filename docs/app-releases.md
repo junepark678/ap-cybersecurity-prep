@@ -47,7 +47,7 @@ key in the local keyring. GitHub Actions needs no signing key or write access.
 set -euo pipefail
 git fetch origin main
 target=$(git rev-parse origin/main)
-tag=v0.1.0-rc.2  # example for the next candidate
+tag=v0.1.0-rc.3  # example for the next candidate
 out="$HOME/.cache/apcy-releases/$tag"
 android=${APCY_ANDROID_CACHE:-${XDG_CACHE_HOME:-$HOME/.cache}/apcy-android}
 uv run --locked python -m apcy.app_release prepare "$tag" --target "$target" \
