@@ -209,6 +209,105 @@ test.describe('the summary', () => {
   });
 });
 
+test.describe('the grading copy', () => {
+  /** Records the document's title at every print, in place of a dialog. */
+  const watchPrints = (page: Page) => page.addInitScript(() => {
+    const titles: string[] = [];
+    Object.assign(window, { titles });
+    window.print = () => { titles.push(document.title); };
+  });
+  const prints = (page: Page) => page.evaluate(() => (window as unknown as { titles: string[] }).titles);
+
+  test('one print holds every prompt, response and criterion, with blank boxes whatever was judged', async ({ page, appUrl, shot }) => {
+    await watchPrints(page);
+    await seedAndOpen(page, appUrl, scripted([...Array(9).fill(1), ...Array(5).fill(0)]));
+    const title = await page.title();
+    await page.getByRole('button', { name: text.gradingPrint, exact: true }).click();
+    await expect.poll(() => prints(page), 'the shell names the PDF by this title').toEqual(['practice-grading']);
+    await expect(page).toHaveTitle(title);
+    // On screen nothing changes: the copy is neither seen nor read out, and adds no scrolling.
+    const copy = page.locator('.GradingPrint');
+    await expect(copy).toBeHidden();
+    await expect(page.getByRole('heading', { name: text.gradingTitle })).toHaveCount(0);
+    await expect(page.getByRole('heading', { level: 1, name: text.resultsTitle })).toBeVisible();
+    await expectNoHorizontalOverflow(page);
+
+    await page.emulateMedia({ media: 'print' });
+    await expect(copy).toBeVisible();
+    for (const element of await page.locator('body > :not(.GradingPrint):not(script)').all()) await expect(element).toBeHidden();
+    // The score sheet: whose work it is, every part's points, their total, and no official scale.
+    const sheet = copy.locator('.GradingSheet');
+    for (const fact of [text.gradingTitle, 'Robin', ID, text.resultsNoScale]) await expect(sheet).toContainText(fact);
+    const criteria = Object.keys(engineResults(scripted()).criteria);
+    await expect(sheet.locator('tbody tr')).toHaveCount(await copy.locator('.GradingGuide').count());
+    await expect(sheet.locator('tfoot td').first()).toHaveText(String(criteria.length));
+    await expect(sheet.locator('tfoot td').last()).toHaveText('');
+    // Every criterion, in the engine's order, with two empty boxes and no control or judgment.
+    expect(await copy.locator('[data-criterion]').evaluateAll(all => all.map(one => (one as HTMLElement).dataset.criterion))).toEqual(criteria);
+    await expect(copy.locator('[data-criterion] .GradingCriterion__boxes li')).toHaveText(criteria.flatMap(() => [text.scoringEarned, text.scoringNotEarned]));
+    await expect(copy.locator('input, button, mark')).toHaveCount(0);
+    // Each part's page has its own prompt, and its own criteria and model answer in words, from the exam's files.
+    const part = (letter: string) => copy.locator(`[data-page="${letter}"]`);
+    for (const [index, { part: letter, sub, earn_rules, model_response }] of ANSWERS.scoring.parts.entries()) {
+      for (const block of FULL.section2.parts[index].prompt) await expect(part(letter)).toContainText('text' in block ? String(block.text) : '');
+      const guide = part(letter).locator(`[data-subpart="${sub ? `${letter}-${sub}` : letter}"]`);
+      for (const rule of earn_rules) await expect(guide.locator(`[data-criterion="${letter}${sub ? `.${sub}` : ''}.${rule.id}"]`)).toContainText(rule.text);
+      await expect(guide).toContainText(model_response[0].text);
+    }
+    // The responses, formatting kept, each on its own part's page; a part left empty says so.
+    await expect(part('A').locator('.ResponseView')).toHaveText('The rows show repeated failures from one address.');
+    await expect(part('A').locator('.ResponseView strong')).toHaveText('repeated failures');
+    await expect(part('C').locator('.ResponseView')).toHaveText('Block the address at the edge.');
+    await expect(part('B')).toContainText(text.scoringEmpty);
+    for (const source of FULL.section2.sources) await expect(copy.locator('[data-page="grading"]')).toContainText(source.title);
+    await shot('grading-copy');
+  });
+
+  test('Print summary afterwards prints the summary alone, and leaving takes the copy away', async ({ page, appUrl }) => {
+    await watchPrints(page);
+    await seedAndOpen(page, appUrl);
+    const title = await page.title();
+    const grade = page.getByRole('button', { name: text.gradingPrint, exact: true });
+    await grade.dblclick();
+    await expect.poll(() => prints(page), 'a double click is one print').toEqual(['practice-grading']);
+    await page.getByRole('button', { name: text.resultsPrint }).click();
+    expect(await prints(page)).toEqual(['practice-grading', title]);
+    await expect(page.locator('.GradingPrint')).toHaveCount(0);
+    await page.emulateMedia({ media: 'print' });
+    await expect(figure(page, 'mcq-correct')).toBeVisible();
+    await page.emulateMedia({ media: null });
+    await grade.click();
+    await expect.poll(async () => (await prints(page)).length).toBe(3);
+    await expect(page.locator('.GradingPrint')).toHaveCount(1);
+    await page.getByRole('button', { name: text.resultsHome }).click();
+    await expect(page.locator('.Results')).toHaveCount(0);
+    await expect(page.locator('.GradingPrint')).toHaveCount(0);
+  });
+
+  test('nothing is wider than the paper, and every part asks for a new page', async ({ page, appUrl, browserName }, info) => {
+    await watchPrints(page);
+    await seedAndOpen(page, appUrl);
+    await page.getByRole('button', { name: text.gradingPrint, exact: true }).click();
+    await expect.poll(() => prints(page)).toHaveLength(1);
+    await page.emulateMedia({ media: 'print' });
+    const copy = page.locator('.GradingPrint');
+    const over = await copy.evaluate(host => {
+      const edge = host.getBoundingClientRect().right;
+      return [...host.querySelectorAll('*')].filter(one => one.getBoundingClientRect().right > edge + 1).map(one => `${one.tagName}.${one.className}`);
+    });
+    expect(over).toEqual([]);
+    for (const one of await copy.locator('.GradingPage').all()) await expect(one).toHaveCSS('break-before', 'page');
+    if (browserName !== 'chromium') return;
+    const margin = { top: '0.4in', bottom: '0.4in', left: '0.4in', right: '0.4in' };
+    for (const format of ['Letter', 'A4'] as const) {
+      const pdf = await page.pdf({ format, margin });
+      await info.attach(`grading-${format}.pdf`, { body: pdf, contentType: 'application/pdf' });
+      // The score sheet, then at least a page for each part and for the sources.
+      expect(pdf.toString('latin1').match(/\/Type\s*\/Page\b/g)!.length, format).toBeGreaterThan(await copy.locator('.GradingPage').count());
+    }
+  });
+});
+
 test.describe('answer data', () => {
   test('the answers file is never requested during a sitting and is requested when Results opens', async ({ page, appUrl }) => {
     const requested: string[] = [];
@@ -705,7 +804,7 @@ test.describe('saving, windows and the way home', () => {
     await shot('storage-unavailable', 'viewport');
   });
 
-  for (const action of [text.resultsPrint, text.resultsHome]) {
+  for (const action of [text.resultsPrint, text.gradingPrint, text.resultsHome]) {
     test(`holding Enter on Continue here cannot activate the restored ${action} button`, async ({ page, appUrl }) => {
       await seedAndOpen(page, appUrl);
       await page.evaluate(() => {
@@ -723,9 +822,10 @@ test.describe('saving, windows and the way home', () => {
       await page.keyboard.up('Enter');
       await expect(button).toBeFocused();
       await expect(page.locator('body')).not.toHaveAttribute('data-printed', 'yes');
+      await expect(page.locator('.GradingPrint')).toHaveCount(0);
       await page.keyboard.press('Enter');
-      if (action === text.resultsPrint) await expect(page.locator('body')).toHaveAttribute('data-printed', 'yes');
-      else await expect(page.locator('.Results')).toHaveCount(0);
+      if (action === text.resultsHome) await expect(page.locator('.Results')).toHaveCount(0);
+      else await expect(page.locator('body')).toHaveAttribute('data-printed', 'yes');
       await other.close();
     });
   }

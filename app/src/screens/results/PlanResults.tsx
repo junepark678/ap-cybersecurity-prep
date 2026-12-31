@@ -1,12 +1,15 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'preact/hooks';
-import { annotationsFor, planAnnotationStore, planScope, planSurface, type AnnotationStore } from '../../annotations';
-import { Disclosure, Segmented, Tabs, tabIds, tabPanel } from '../../components';
+import { planAnnotationStore, type AnnotationStore } from '../../annotations';
+import { Disclosure, Pill, Segmented, Tabs, tabIds, tabPanel } from '../../components';
 import type { VersionedAnswers, VersionedQuestions } from '../../content/types';
 import { numericGraderOf, type PlanSession, type PlanState } from '../../engine/plan-session';
 import { PlanBlocks, type FigureSource } from '../../render';
 import { paragraphs } from '../../render/versioned-plan';
 import { t, text } from '../../text/catalogue';
 import { planBreakdown } from './breakdown';
+import { WrittenQuestionsCopy } from './GradingCopy';
+import { useGradingPrint } from './grading-print';
+import { CriterionExamples, PlanPrompt } from './PlanPrompt';
 import { planResultsModel, type FrqCriterion, type FrqView } from './plan-results';
 import { QuestionReview } from './QuestionReview';
 import { Summary } from './Summary';
@@ -58,17 +61,6 @@ function progressOf(frqs: readonly FrqView[]) {
   return { decided, total, done: total > 0 && decided === total && frqs.every(frq => frq.criteria !== null) };
 }
 
-function CriterionExamples({ feedback, scope }: { feedback: NonNullable<FrqCriterion['feedback']>; scope: string }) {
-  const entries = [
-    ['earning', text.planMarkEarningExample, feedback.examples.earning],
-    ['not-earning', text.planMarkNonEarningExample, feedback.examples.not_earning],
-  ] as const;
-  return <dl class="PlanMark__examples">{entries.map(([id, label, { response, verdict }]) => <div key={id} data-example={id}>
-    <dt>{label}</dt>
-    <dd><PlanBlocks blocks={paragraphs([response, verdict])} scope={domId(scope, id)} /></dd>
-  </div>)}</dl>;
-}
-
 function Question({ frq, prompt, figures, onJudge, shown, saving, highlights }: {
   frq: FrqView; prompt: VersionedQuestions['items'][number] | undefined; figures?: FigureSource; onJudge: Judge; shown: Shown; saving: boolean;
   highlights: AnnotationStore;
@@ -82,20 +74,7 @@ function Question({ frq, prompt, figures, onJudge, shown, saving, highlights }: 
       : !frq.criteria?.[0]?.feedback ? <p class="PlanMark__subject">{text.planMarkNoSubject}</p> : null}
     <section class="PlanMark__block" aria-labelledby={domId('mark-prompt', key)}>
       <h4 id={domId('mark-prompt', key)}>{text.planMarkPrompt}</h4>
-      {/* The prompt's saved highlights, painted to read: nothing reopens them here (ADR 0007). A passage (#373) comes
-          first, as in the review, with its figures (ADR 0008) and its own surface's highlights. A written part's stem
-          (#360) is drawn outside the stem surface, so it has none; the rubric and the worked answer are not annotatable. */}
-      {prompt?.passage ? <div class="PlanMark__passage" data-passage={key}>
-        <h5 class="PlanMark__partTitle">{text.planReviewPassage}</h5>
-        <PlanBlocks blocks={prompt.passage} scope={domId('mark-passage', key)} figures={figures}
-          annotations={{ ...annotationsFor(highlights, planScope(key, planSurface.passage)), reopen: false }} />
-      </div> : null}
-      {prompt ? <PlanBlocks blocks={prompt.stem} scope={domId('mark-stem', key)} figures={figures}
-        annotations={{ ...annotationsFor(highlights, planScope(key, planSurface.stem)), reopen: false }} /> : null}
-      {prompt?.parts?.map(part => <div class="PlanMark__part" key={part.part} data-part={part.part}>
-        <h5 class="PlanMark__partTitle">{t('paperPart', { part: part.part })}</h5>
-        <PlanBlocks blocks={part.stem} scope={domId('mark-part', key, part.part)} figures={figures} />
-      </div>)}
+      {prompt ? <PlanPrompt prompt={prompt} id={key} scope={MARK} figures={figures} highlights={highlights} /> : null}
     </section>
     <section class="PlanMark__block" aria-labelledby={domId('mark-response', key)}>
       <h4 id={domId('mark-response', key)}>{text.planMarkResponse}</h4>
@@ -188,7 +167,8 @@ function Marking({ frqs, questions, figures, state, selected, onSelect, onJudge,
  * The results of a finished plan sitting (#361): the summary any profile's score provider draws, and a second view
  * for judging each written question criterion by criterion. A judgment is a `judge` command the session saves with
  * the attempt, so it survives leaving, restoring, export and import, and it belongs to this attempt alone. The
- * totals, the practice composite among them, stay withheld until every criterion is judged.
+ * totals, the practice composite among them, stay withheld until every criterion is judged. The written questions can
+ * also be printed with their rubrics, for someone to grade by hand (GradingCopy.tsx).
  */
 export function PlanResults({ session, state, onJudge, figures }: { session: PlanSession; state: PlanState; onJudge: Judge; figures?: FigureSource }) {
   // A judgment is not part of the sitting until the session accepts it, and the save can take a while. Until every
@@ -250,6 +230,7 @@ export function PlanResults({ session, state, onJudge, figures }: { session: Pla
     } catch { return 'failed' as const; }
   }, [session, loaded, visited, routes, items, decisions, numericGrader, times]);
   const highlights = useMemo(() => planAnnotationStore(items), [items]);
+  const grading = useGradingPrint();
 
   if (results === null) return <p role="status">{text.planResultsLoading}</p>;
   if (results === 'failed') return <p role="alert">{text.planResultsError}</p>;
@@ -263,7 +244,12 @@ export function PlanResults({ session, state, onJudge, figures }: { session: Pla
     document.getElementById(tabIds(VIEWS, id).tab)?.focus();
   };
   return <section class="PlanResults" aria-labelledby="plan-results-title" {...data('results', 'plan')}>
-    <h2 id="plan-results-title">{text.planResultsTitle}</h2>
+    <div class="PlanResults__head">
+      <h2 id="plan-results-title">{text.planResultsTitle}</h2>
+      {model.frqs.length ? <Pill variant="secondary" size="nav" onClick={() => {
+        void grading.print(<WrittenQuestionsCopy frqs={model.frqs} questions={questions} figures={figures} form={session.manifest.plan.title} attempt={session.id} />);
+      }}>{text.gradingPrintQuestions}</Pill> : null}
+    </div>
     {/* One live region for both views, always present so a change in it is announced wherever the student is. */}
     {/* The shell can repeat the save alert on Linux, where Orca misses the page's alert.
         In the browser only the existing alert speaks the error and offers Retry. */}

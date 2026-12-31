@@ -195,6 +195,38 @@ test.describe('six rubrics and the practice composite', () => {
   });
 });
 
+test('one print holds all six written questions with their rubrics and worked answers, for grading by hand', async ({ page, appUrl, shot }) => {
+  await page.addInitScript(() => { window.print = () => { document.body.dataset.printed = document.title; }; });
+  await open(page, appUrl);
+  await importAttempt(page, finishedAttempt('graded', () => null, judgedAll(1)));
+  await resume(page);
+  await page.getByRole('button', { name: text.gradingPrintQuestions, exact: true }).click();
+  await expect(page.locator('body')).toHaveAttribute('data-printed', 'practice-grading');
+  const copy = page.locator('.GradingPrint');
+  await expect(copy).toBeHidden();
+  await page.emulateMedia({ media: 'print' });
+  for (const element of await page.locator('body > :not(.GradingPrint):not(script)').all()) await expect(element).toBeHidden();
+  const sheet = copy.locator('.GradingSheet');
+  await expect(sheet).toContainText(TITLE);
+  await expect(sheet).toContainText(text.gradingPaperPages);
+  await expect(sheet.locator('tbody td:nth-of-type(1)')).toHaveText(WRITTEN.map(({ criteria }) => String(criteria.reduce((sum, [, points]) => sum + points, 0))));
+  await expect(sheet.locator('tfoot td').first()).toHaveText('19');
+  for (const { id, module, number, criteria } of WRITTEN) {
+    const question = copy.locator(`[data-page="${id}"]`);
+    await expect(question).toContainText(text.gradingPaperDone);
+    await expect(question).toContainText(`Synthetic worked answer for ${id.slice(FORM.length + 1)}`);
+    expect(await question.locator('[data-criterion]').evaluateAll(all => all.map(one => (one as HTMLElement).dataset.criterion))).toEqual(criteria.map(([name]) => name));
+    const rubric = keysOf(module)[id].scoring.criteria as { id: string; text: string }[];
+    await expect(question).toContainText(`Synthetic written question ${module.replace(`${FORM}-`, '')} number ${number}`);
+    for (const rule of rubric) await expect(question.locator(`[data-criterion="${rule.id}"]`)).toContainText(rule.text);
+  }
+  // The judgments made on screen are not carried over: every box is blank, and nothing in the copy can be operated.
+  await expect(copy.locator('.GradingCriterion__boxes li')).toHaveCount(32);
+  await expect(copy.locator('input, button')).toHaveCount(0);
+  await expect(copy).not.toContainText(/judged/i);
+  await shot('grading-copy');
+});
+
 test.describe('judgments are part of the attempt', () => {
   test('leaving and reopening shows the same state, and another attempt of the form is never touched', async ({ page, appUrl }) => {
     await open(page, appUrl);
@@ -413,6 +445,8 @@ test.describe('keyboard and layout', () => {
     await expect(page.getByRole('button', { name: 'Export', exact: true })).toBeFocused();
     await page.keyboard.press('Tab');
     await expect(page.getByRole('button', { name: 'Back to Home', exact: true })).toBeFocused();
+    await page.keyboard.press('Tab');
+    await expect(page.getByRole('button', { name: text.gradingPrintQuestions, exact: true })).toBeFocused();
     await page.keyboard.press('Tab');
     expect(await focused()).toBe('Summary');
     await page.keyboard.press('ArrowRight');
